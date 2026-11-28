@@ -16,6 +16,7 @@ Performance-Architektur:
 
 from __future__ import annotations
 
+import argparse
 import os
 import builtins
 import math
@@ -82,6 +83,8 @@ TABLE_RAW        = "rohdaten"
 TABLE_ACTIVE     = "kstars_active"
 TABLE_CANDIDATES = "candidates_v2"
 RECHECK_STATUSES = ("NEW", "RECHECK", "RECHECK_NEW_SECTOR")
+REEVALUATE_EXISTING = False
+REEVALUATE_TICS = []
 
 # --- Pipeline-Stufen ---
 IMPORT_FROM_MAST  = True
@@ -1930,25 +1933,23 @@ def _row_value(row, name: str):
 def save_candidate(conn, row, cand: dict, lc_path: Optional[str], worker_result: dict,
                    commit: bool = True) -> bool:
     tic = int(_row_value(row, "TIC"))
-    if candidate_exists(conn, tic, float(cand["period"])):
+    if not REEVALUATE_EXISTING and candidate_exists(conn, tic, float(cand["period"])):
         return False
     teff = _row_value(row, "teff")
     distance_ly = _row_value(row, "distance_ly")
     radius = _row_value(row, "radius")
     logg = _row_value(row, "logg")
     fp = worker_result.get("fp", {})
-    conn.execute(f"""
-    INSERT INTO {TABLE_CANDIDATES}
-    (TIC, gaia_id, teff, distance_ly, stellar_radius, stellar_logg,
+    columns = """TIC, gaia_id, teff, distance_ly, stellar_radius, stellar_logg,
      best_period, duration, depth, transit_time, power, planet_radius_earth, lightcurve_dir,
      transit_snr, transit_count, n_in_transit, duration_fraction,
      oe_ratio, sec_ratio, baseline_delta, baseline_std_delta, oot_scatter_ratio,
      fp_oe_flag, fp_sec_flag, fp_baseline_flag, fp_baseline_std_flag, fp_scatter_flag, is_fp,
      hz_status, hz_class, sector_count, clean_sector_count, sector_quality_summary,
      visible_transits, spc_class, revisit_priority, next_recheck, notes,
-     hz_cons_inner_d, hz_cons_outer_d, hz_opt_inner_d, hz_opt_outer_d, status)
-    VALUES ({','.join(['?'] * 43)})
-    """, (
+     hz_cons_inner_d, hz_cons_outer_d, hz_opt_inner_d, hz_opt_outer_d, status"""
+    names = [name.strip() for name in columns.split(",")]
+    values = (
         tic,
         _row_value(row, "gaia_id"),
         float(teff)        if pd.notna(teff)        else None,
@@ -1985,7 +1986,16 @@ def save_candidate(conn, row, cand: dict, lc_path: Optional[str], worker_result:
         worker_result.get("hz_cons_inner_d"), worker_result.get("hz_cons_outer_d"),
         worker_result.get("hz_opt_inner_d"),  worker_result.get("hz_opt_outer_d"),
         worker_result.get("status") or "CANDIDATE",
-    ))
+    )
+    if REEVALUATE_EXISTING:
+        candidate_id = int(_row_value(row, "reassessment_candidate_id"))
+        assignments = ", ".join(f"{name}=?" for name in names)
+        conn.execute(f"UPDATE {TABLE_CANDIDATES} SET {assignments} WHERE id=? AND TIC=?", (*values, candidate_id, tic))
+    else:
+        conn.execute(
+            f"INSERT INTO {TABLE_CANDIDATES} ({columns}) VALUES ({','.join(['?'] * len(names))})",
+            values,
+        )
     if commit:
         conn.commit()
     return True
@@ -2016,6 +2026,18 @@ def update_status(conn, tic_id, status, period=None, rp=None, lc_dir=None, err=N
 
 def get_scan_targets(conn) -> pd.DataFrame:
     limit = f"LIMIT {int(DOWNLOAD_LIMIT)}" if DOWNLOAD_LIMIT else ""
+    if REEVALUATE_EXISTING:
+        selection = ""
+        params = []
+        if REEVALUATE_TICS:
+            selection = f"WHERE c.TIC IN ({','.join('?' for _ in REEVALUATE_TICS)})"
+            params = REEVALUATE_TICS
+        return pd.read_sql_query(f"""
+            SELECT r.*, c.id AS reassessment_candidate_id
+            FROM {TABLE_CANDIDATES} c JOIN {TABLE_RAW} r ON r.TIC=c.TIC
+            {selection}
+            ORDER BY c.TIC {limit}
+        """, conn, params=params)
     return pd.read_sql_query(f"""
         SELECT * FROM {TABLE_ACTIVE}
         WHERE status IS NULL
@@ -2071,6 +2093,14 @@ def run_scan_loop(conn: sqlite3.Connection) -> None:
             for row in batch_rows:
                 tic = int(row.TIC)
                 cached = try_load_lc_cache_with_aux(tic)
+                if REEVALUATE_EXISTING and cached is not None:
+                    newest = conn.execute(
+                        "SELECT last_new_sector_at FROM tess_sector_inventory WHERE TIC=?", (tic,)
+                    ).fetchone()
+                    if newest and newest[0]:
+                        changed_at = datetime.fromisoformat(newest[0]).timestamp()
+                        if get_lc_cache_path(tic).stat().st_mtime < changed_at:
+                            cached = None
                 if cached:
                     t, f, sap, pdc = prepare_arrays_with_aux(*cached)
                     cached_arrays[tic] = (t, f, sap, pdc, str(get_lc_cache_path(tic)))
@@ -2169,6 +2199,12 @@ def run_scan_loop(conn: sqlite3.Connection) -> None:
                     _, worker_result = fut.result()
 
                     if worker_result is None:
+                        if REEVALUATE_EXISTING:
+                            conn.execute(
+                                f"UPDATE {TABLE_CANDIDATES} SET status='RECHECK', "
+                                "notes=COALESCE(notes,'') || '; REASSESSMENT_NO_SIGNAL' WHERE id=?",
+                                (int(row.reassessment_candidate_id),),
+                            )
                         update_status(conn, tic, "SCANNED_NO_SIGNAL", lc_dir=path, commit=False)
                         stats["no_signal"] += 1
                         continue
@@ -2227,6 +2263,11 @@ def run_scan_loop(conn: sqlite3.Connection) -> None:
     log(f"  HZ-Revisit   : {stats['hz_revisit']}")
     log(f"  Fehler       : {stats['errors']}")
     log("=" * 65)
+    if REEVALUATE_EXISTING and (stats["no_lc"] or stats["errors"]):
+        raise RuntimeError(
+            f"Reassessment incomplete: {stats['no_lc']} missing light curves, "
+            f"{stats['errors']} scan errors. Retry these targets before continuing vetting."
+        )
 
 
 # ============================================================
@@ -2271,6 +2312,11 @@ def load_lightcurve_arrays_for_candidate(tic: int, lc_path: object) -> Optional[
 
 def refresh_revisit_fields(conn: sqlite3.Connection) -> None:
     try:
+        selection = ""
+        params = []
+        if REEVALUATE_EXISTING and REEVALUATE_TICS:
+            selection = f"AND TIC IN ({','.join('?' for _ in REEVALUATE_TICS)})"
+            params = REEVALUATE_TICS
         df = pd.read_sql_query(f"""
             SELECT TIC, teff, distance_ly, stellar_radius, best_period, duration,
                    depth, transit_time, transit_snr, transit_count, lightcurve_dir,
@@ -2279,7 +2325,8 @@ def refresh_revisit_fields(conn: sqlite3.Connection) -> None:
                    fp_scatter_flag, is_fp
             FROM {TABLE_CANDIDATES}
             WHERE best_period IS NOT NULL
-        """, conn)
+            {selection}
+        """, conn, params=params)
     except Exception as e:
         log(f"⚠️  Revisit-Nachklassifikation übersprungen: {fmt_exc(e)}")
         return
@@ -2336,6 +2383,9 @@ def refresh_revisit_fields(conn: sqlite3.Connection) -> None:
         )
         status = str(row.status or "")
         new_status = followup["status"]
+        if "REASSESSMENT_NO_SIGNAL" in str(row.notes or ""):
+            new_status = "RECHECK"
+            followup["spc_class"] = "SPC_ART"
         if status in protected and new_status != "FP" and not followup["is_hz_revisit_candidate"]:
             new_status = status
         updates.append(
@@ -2521,24 +2571,35 @@ def show_report(conn):
 # ============================================================
 
 def main():
+    global REEVALUATE_EXISTING, REEVALUATE_TICS
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--reevaluate-existing", action="store_true", help="Re-scan existing candidates and update their stored parameters.")
+    parser.add_argument("--tic", type=int, action="append", help="Restrict an existing-candidate re-evaluation to these TICs. Repeatable.")
+    args = parser.parse_args()
+    REEVALUATE_EXISTING = args.reevaluate_existing
+    if args.tic and not REEVALUATE_EXISTING:
+        parser.error("--tic requires --reevaluate-existing")
+    REEVALUATE_TICS = args.tic or []
     ensure_dirs()
     conn = connect_db()
     try:
         log("🛠️  Initialisiere Tabellen ...")
         ensure_raw_table(conn)
-        ensure_active_table(conn)
+        if not REEVALUATE_EXISTING:
+            ensure_active_table(conn)
         ensure_candidates_table(conn)
 
-        if IMPORT_FROM_MAST:
+        if IMPORT_FROM_MAST and not REEVALUATE_EXISTING:
             log("🌌 Lade TIC-Katalog ...")
             import_blocks_to_rohdaten(conn)
 
-        if CHECK_TESS_DATA:
+        if CHECK_TESS_DATA and not REEVALUATE_EXISTING:
             log("📡 TESS-Verfügbarkeit prüfen ...")
             update_tess_availability(conn)
 
         log("🎯 Aktive Scan-Tabelle aufbauen ...")
-        build_active_table(conn)
+        if not REEVALUATE_EXISTING:
+            build_active_table(conn)
 
         if RUN_BLS_SCAN:
             log("🚀 BLS-Scan starten ...")

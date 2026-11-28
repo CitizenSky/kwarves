@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import math
 import os
@@ -115,10 +116,10 @@ def binned_median(x: np.ndarray, y: np.ndarray, bins: int = 90) -> tuple[np.ndar
 
 
 def reference_plot(tic: str) -> Path | None:
-    matches = sorted(REFERENCE_DIR.glob(f"TIC_{tic}_*_combined.png"))
+    matches = sorted(REFERENCE_DIR.glob(f"TIC_{tic}_*_combined.png"), key=lambda path: path.stat().st_mtime_ns, reverse=True)
     if matches:
         return matches[0]
-    matches = sorted(GENERATED_ROOT.glob(f"TIC_{tic}_*_combined.png"))
+    matches = sorted(GENERATED_ROOT.glob(f"TIC_{tic}_*_combined.png"), key=lambda path: path.stat().st_mtime_ns, reverse=True)
     return matches[0] if matches else None
 
 
@@ -203,6 +204,9 @@ def plot_combined(row: dict[str, Any], out_path: Path) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-existing", action="store_true", help="Replace existing combined images with the newest reference plot.")
+    args = parser.parse_args()
     manifest = read_manifest()
     db = load_db_rows()
     stats: dict[str, int] = {}
@@ -212,9 +216,9 @@ def main() -> int:
         candidate_dir = PROJECT_ROOT / manifest_row["candidate_folder"]
         png_dir = candidate_dir / "lichtkurven_png"
         combined = png_dir / "LICHTKURVE_COMBINED.png"
-        status = "already_exists" if combined.exists() and not combined.is_symlink() else ""
+        status = "already_exists" if combined.exists() and not combined.is_symlink() and not args.refresh_existing else ""
         source = ""
-        if combined.is_symlink() and combined.exists():
+        if combined.is_symlink() and combined.exists() and not args.refresh_existing:
             source_path = combined.resolve()
             materialize_png(source_path, combined)
             status = "materialized_symlink"

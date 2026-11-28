@@ -8,6 +8,8 @@ ranked, explainable targets for follow-up or slow Bayesian vetting.
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import argparse
 import csv
 import html
@@ -115,6 +117,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--dry-run", action="store_true", help="Write files, but do not update SQLite.")
     parser.add_argument("--no-dashboard", action="store_true", help="Skip static HTML dashboard export.")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel candidate analyses; database writes stay in the parent process.")
     return parser.parse_args()
 
 
@@ -1803,9 +1806,12 @@ def main() -> int:
     followup_rows: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
 
+    pool = ProcessPoolExecutor(max_workers=max(1, args.workers))
+    jobs = [pool.submit(analyze_candidate, candidate) for candidate in candidates]
     for idx, candidate in enumerate(candidates, start=1):
         try:
-            payload = analyze_candidate(candidate)
+            payload = jobs[idx - 1].result()
+            jobs[idx - 1] = None
             row = payload["result"]
             row["run_id"] = run_id
             row["output_dir"] = str(run_dir)
@@ -1851,6 +1857,7 @@ def main() -> int:
             errors.append(error)
             logger.exception("TIC %s failed: %s", candidate.tic, error["error"])
 
+    pool.shutdown()
     result_rows.sort(key=lambda r: float(r["evidence_score"]), reverse=True)
     followup_rows.sort(key=lambda r: float(r["followup_score"]), reverse=True)
     advanced_rows = [row for row in result_rows if int(row.get("bayes_recommended", 0))]

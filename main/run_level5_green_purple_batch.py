@@ -207,7 +207,7 @@ def load_candidates(priority_rows: list[dict[str, str]]) -> list[Candidate]:
 
 
 def load_lightcurve(path: Path) -> tuple[np.ndarray, np.ndarray]:
-    arr = np.loadtxt(path, delimiter=",", skiprows=1, usecols=(0, 1), ndmin=2)
+    arr = np.genfromtxt(path, delimiter=",", skip_header=1, usecols=(0, 1), ndmin=2)
     time = arr[:, 0].astype(float)
     flux = arr[:, 1].astype(float)
     mask = np.isfinite(time) & np.isfinite(flux)
@@ -656,15 +656,27 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         writer.writerows([{key: clean_json(value) for key, value in row.items()} for row in rows])
 
 
+def select_plot_events(candidate: Candidate, time: np.ndarray, event_rows: list[dict[str, Any]], max_panels: int = 60) -> list[dict[str, Any]]:
+    """Show observed windows across the baseline; retain all measurements in CSV."""
+    window = max(4.0 * candidate.duration, 0.35)
+    observed = [event for event in event_rows if
+                np.searchsorted(time, event["expected_time"] + window, side="right") >
+                np.searchsorted(time, event["expected_time"] - window, side="left")]
+    if len(observed) > max_panels:
+        return [observed[index] for index in np.linspace(0, len(observed) - 1, max_panels, dtype=int)]
+    return observed
+
+
 def plot_single_transits(path: Path, candidate: Candidate, time: np.ndarray, flux: np.ndarray, event_rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    n = max(1, len(event_rows))
+    plotted_events = select_plot_events(candidate, time, event_rows)
+    n = max(1, len(plotted_events))
     cols = min(3, n)
     rows = int(math.ceil(n / cols))
     fig, axs = plt.subplots(rows, cols, figsize=(cols * 4.2, rows * 3.1), dpi=150, squeeze=False)
     for ax in axs.flat:
         ax.axis("off")
-    for ax, event in zip(axs.flat, event_rows):
+    for ax, event in zip(axs.flat, plotted_events):
         center = event["expected_time"]
         window = max(4.0 * candidate.duration, 0.35)
         mask = np.abs(time - center) <= window
@@ -678,7 +690,8 @@ def plot_single_transits(path: Path, candidate: Candidate, time: np.ndarray, flu
         ax.set_xlabel("hours from transit")
         ax.set_ylabel("flux")
         ax.grid(alpha=0.2)
-    fig.suptitle(f"TIC {candidate.tic} Level5 single transits", fontsize=13)
+    fig.suptitle(f"TIC {candidate.tic} Level5 overview: {len(plotted_events)} observed windows shown\n"
+                 f"All {len(event_rows)} expected epochs and measurements are retained in the CSV", fontsize=13)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)

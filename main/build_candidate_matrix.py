@@ -418,12 +418,16 @@ def load_csv_by_tic(path: Path, tic_field: str = "TIC") -> dict[int, dict[str, s
     return rows
 
 
-def load_level5_rows() -> dict[int, dict[str, str]]:
+def load_level5_rows(summaries: list[Path] | None = None) -> dict[int, dict[str, str]]:
     merged: dict[int, dict[str, str]] = {}
-    for path in LEVEL5_SUMMARIES:
+    paths = sorted(
+        (path for path in (LEVEL5_SUMMARIES if summaries is None else summaries) if path.exists()),
+        key=lambda path: (path.stat().st_mtime_ns, str(path)),
+    )
+    for path in paths:
         tic_field = "tic" if path.name.startswith(("green", "level5")) else "TIC"
         for tic, row in load_csv_by_tic(path, tic_field=tic_field).items():
-            merged.setdefault(tic, {}).update(row)
+            merged[tic] = row
     return merged
 
 
@@ -456,7 +460,7 @@ def load_level5_single_transit_data(root: Path = LEVEL5_SINGLE_TRANSIT_ROOT) -> 
     data: dict[int, dict[str, Any]] = {}
     if not root.exists():
         return data
-    for csv_path in sorted(root.glob("**/TIC_*_visible_single_transits_level5.csv")):
+    for csv_path in sorted(root.glob("**/TIC_*_visible_single_transits_level5.csv"), key=lambda path: (path.stat().st_mtime_ns, str(path))):
         match = re.search(r"TIC_(\d+)_visible_single_transits_level5\.csv$", csv_path.name)
         if not match:
             continue
@@ -777,7 +781,10 @@ def decide(metrics: dict[str, Any], components: dict[str, int]) -> tuple[str, st
     secondary_ok = metrics["secondary_eclipse"] == "NO"
     data_window_ok = metrics["data_gap_risk"] == "LOW" and metrics["sector_edge_risk"] == "LOW"
 
-    if n_transits < 3:
+    if metrics.get("reassessment_no_signal"):
+        status, color = "SPC_ART", "YELLOW"
+        reasons.append("Aktuelle Neusuche ohne Signal: alte Ephemeride nur zur Nachpruefung erhalten.")
+    elif n_transits < 3:
         status, color = "IGNORE", "GRAY"
         reasons.append("Ntr<3: Einzelereignis/zu wenige Transits.")
     elif n_transits < 5:
@@ -825,6 +832,8 @@ def decide(metrics: dict[str, Any], components: dict[str, int]) -> tuple[str, st
 
 
 def extended_class(status: str, interpretation: str, metrics: dict[str, Any]) -> str:
+    if metrics.get("reassessment_no_signal"):
+        return "SPC_ART"
     if status == "SPC" and interpretation == "SPC_STRONG":
         return "SPC_STRONG"
     if status == "SPC":
@@ -847,6 +856,8 @@ def extended_class(status: str, interpretation: str, metrics: dict[str, Any]) ->
 
 
 def next_step(status: str, metrics: dict[str, Any]) -> str:
+    if metrics.get("reassessment_no_signal"):
+        return "Kein Signal in aktueller Neusuche; Ephemeride und Datenabdeckung manuell pruefen."
     if status == "IGNORE":
         return "Nicht weiter verfolgen, ausser neue Daten liefern unabhaengige Transits."
     if status == "NEEDS_MORE_DATA":
@@ -918,6 +929,7 @@ def build_row(
         "rotation_risk": rotation_risk(row),
         "source_status": row["status"] or "",
         "source_spc_class": row["spc_class"] or "",
+        "reassessment_no_signal": "REASSESSMENT_NO_SIGNAL" in str(row["notes"] or ""),
         "hz_status": row["hz_status"] or "",
         "distance_ly": safe_float(row["distance_ly"]),
         "visible_transits": safe_int(row["visible_transits"]),
