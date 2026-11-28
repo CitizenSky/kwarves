@@ -8,8 +8,9 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 2
+VERSION = 3
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports")
 
 
@@ -69,6 +70,11 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
             sources[key][name] = record
 
     tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    if "candidates_v2" in tables:
+        tics = [int(row[0]) for row in conn.execute("SELECT DISTINCT TIC FROM candidates_v2")]
+        for tic, record in load_catalogue_sources(root, tics).items():
+            if record["data"]["sources"]:
+                sources.setdefault(tic, {})["catalogue_identity"] = record
     level2 = root / "level2_planetencheck/level2_planetencheck_results.csv"
     if level2.exists():
         for data in csv_rows(level2):
@@ -284,7 +290,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             next_step = "Widerspruechliche Zusatzbefunde manuell klaeren, bevor ein Level-6-Dossier oder eine Freigabe vorbereitet wird."
         reason += " Zusammengefuehrte Pruefhinweise: " + ", ".join(review) + "."
         next_step += " Offene Befunde der zusammengefuehrten Analysen pruefen."
-    payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records),
+    catalogue = identify_catalogue(candidate, records.get("catalogue_identity"))
+    payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
                "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
@@ -293,4 +300,6 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             "decision_reason": reason, "next_step": next_step,
             "analysis_status": "REVIEW_REQUIRED" if review else "CONSISTENT",
             "analysis_review_required": int(bool(review)), "analysis_flags": ";".join(review),
+            "catalogue_status": catalogue["status"], "catalogue_names": "; ".join(catalogue["planetNames"]),
+            "catalogue_json": json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")),
             "analysis_sources_json": json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)}
