@@ -5,6 +5,7 @@ import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses } from './integratedAnalyses.js';
+import { renderCatalogueStatus } from './catalogueStatus.js';
 
 export function candidateChip(candidate) {
   return `<button class="chip" type="button" data-stat-tic="${candidate.tic}">TIC ${candidate.tic} · ${formatMaybe(candidate.evidenceScore, 0)}</button>`;
@@ -241,7 +242,7 @@ function renderCandidateSummaryHeader(candidate) {
   const visible = candidate.matrixVisibleTransits ?? candidate.visibleTransits ?? "-";
   const total = candidate.matrixTransits ?? candidate.transits ?? "-";
   const summaryItems = [
-    ["Status", compactStatus(candidate)],
+    ["Lokale Prüfung", compactStatus(candidate)],
     ["Distanz", candidate.distance ? `${candidate.distance} ly` : "-"],
     ["SNR", candidate.snr ? formatFloat(candidate.snr, 1) : "-"],
     ["Evidence", evidence],
@@ -251,7 +252,7 @@ function renderCandidateSummaryHeader(candidate) {
   return `
     <section class="candidate-summary-header">
       <div class="candidate-summary-main">
-        <span>Kandidat</span>
+        <span>Objekt</span>
         <strong>TIC ${candidate.tic}</strong>
       </div>
       <div class="candidate-summary-grid">
@@ -396,6 +397,7 @@ export function renderSelected() {
       </div>
     ` : ""}
     ${renderCandidateSummaryHeader(candidate)}
+    ${renderCatalogueStatus(candidate)}
     ${renderIntegratedAnalyses(candidate)}
     ${renderVettingProgressTree(candidate)}
     ${renderBlockingIssuesPanel(candidate)}

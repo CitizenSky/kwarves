@@ -70,7 +70,11 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(2);
+      expect(analysis.version).toBe(3);
+      expect(detail.catalogueReference).toEqual(analysis.catalogue);
+      for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
+        expect(candidate[field]).toEqual(detail[field]);
+      }
       expect(Object.keys(analysis.sources)).toHaveLength(10);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
@@ -96,6 +100,7 @@ describe('pipeline end-to-end consistency', () => {
         expect(Number(row.evidence_score)).toBe(detail.evidenceScore);
         expect(row.decision_reason).toBe(detail.decisionReason);
         expect(JSON.parse(row.analysis_sources_json)).toEqual(analysis);
+        expect(JSON.parse(row.catalogue_json)).toEqual(detail.catalogueReference);
       }
     }
   }, 20000);

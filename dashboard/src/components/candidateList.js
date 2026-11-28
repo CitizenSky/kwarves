@@ -2,11 +2,15 @@ import { state } from '../state.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
+import { catalogueBadge } from './catalogueStatus.js';
 
 export function matchesCandidate(candidate, term) {
   if (!term) return true;
   return [
     candidate.tic,
+    candidate.catalogueLabel,
+    ...(candidate.cataloguePlanetNames || []),
+    ...(candidate.catalogueToiIds || []).map((id) => `TOI ${id}`),
     candidate.status,
     candidate.matrixStatus,
     candidate.matrixClass,
@@ -277,7 +281,7 @@ export function renderTable() {
     else { prio = "Niedrig"; prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${hzBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${selectedBadge}</td>
       <td data-label="Status"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="Evidence">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="Distanz">${candidate.distance ? candidate.distance + " ly" : "-"}</td>

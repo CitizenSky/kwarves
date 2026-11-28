@@ -137,5 +137,48 @@ class AnalysisIntegrationTest(unittest.TestCase):
             fetch.assert_called_once_with([1, 2])
 
 
+    def test_catalogue_identity_is_separate_from_local_quality(self):
+        from catalogue_identity import identify_catalogue
+        entries = [
+            {"kind": "CONFIRMED", "name": "TOI-2134 b", "toi": "", "disposition": "CP", "period": 9.2292078},
+            {"kind": "CONFIRMED", "name": "TOI-2134 b", "toi": "", "disposition": "CP", "period": 9.229198},
+            {"kind": "TOI", "name": "", "toi": "2134.01", "disposition": "CP", "period": 9.2292078},
+            {"kind": "TOI", "name": "", "toi": "2134.02", "disposition": "CP", "period": 95.853},
+        ]
+        candidate = {**self.candidate, "best_period": 9.229291}
+        records = {"catalogue_identity": self.record({"entries": entries, "sources": [{"path": "catalogue.csv"}]}),
+                   "gp_bic": self.record({"period": 9.229291, "bayes_class": "MODEL_NOT_FAVORED"})}
+        result = integrate(self.base, candidate, records)
+        identity = json.loads(result["catalogue_json"])
+        self.assertEqual(identity["status"], "CONFIRMED_PLANET")
+        self.assertEqual(identity["planetNames"], ["TOI-2134 b"])
+        self.assertEqual(identity["toiIds"], ["2134.01"])
+        self.assertEqual((result["status_color"], result["evidence_score"]), ("YELLOW", 96))
+        self.assertEqual(identify_catalogue({**candidate, "best_period": 12}, records["catalogue_identity"])["status"], "HOST_ONLY")
+        self.assertNotEqual(input_fingerprint(candidate, {}), input_fingerprint(candidate, records))
+
+    def test_toi_candidate_is_not_confirmation_and_conflicts_are_explicit(self):
+        from catalogue_identity import identify_catalogue
+        entry = {"kind": "TOI", "name": "", "toi": "1.01", "disposition": "PC", "period": 10.}
+        record = self.record({"entries": [entry], "sources": [{"path": "toi.csv"}]})
+        self.assertEqual(identify_catalogue(self.candidate, record)["status"], "TOI_CANDIDATE")
+        record["data"]["entries"] = [{**entry, "disposition": "CP"}, {**entry, "disposition": "FP"}]
+        self.assertEqual(identify_catalogue(self.candidate, record)["status"], "CATALOGUE_CONFLICT")
+        self.assertEqual(identify_catalogue(self.candidate, None)["status"], "NOT_CHECKED")
+        self.assertEqual(identify_catalogue({**self.candidate, "best_period": None}, record)["planetNames"], [])
+
+    def test_catalogue_loader_matches_tic_exactly_and_records_provenance(self):
+        from catalogue_identity import load_catalogue_sources
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cache = root / "level3_externe_katalogpruefung/level3_00_externe_catalog_cache"
+            cache.mkdir(parents=True)
+            (cache / "nasa_exoplanet_archive_confirmed_planets.csv").write_text(
+                "tic_id,pl_name,pl_orbper\nTIC 123,Planet b,10\nTIC 1234,Other b,10\n")
+            record = load_catalogue_sources(root, [123])[123]
+            self.assertEqual([e["name"] for e in record["data"]["entries"]], ["Planet b"])
+            self.assertTrue(record["data"]["sources"][0]["updatedAt"])
+
+
 if __name__ == "__main__":
     unittest.main()
