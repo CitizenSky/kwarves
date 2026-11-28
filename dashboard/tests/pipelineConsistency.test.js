@@ -70,7 +70,7 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(1);
+      expect(analysis.version).toBe(2);
       expect(Object.keys(analysis.sources)).toHaveLength(10);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);

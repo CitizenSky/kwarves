@@ -32,9 +32,12 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertIn("INCOMPLETE_DIAGNOSTICS", source["flags"])
 
     def test_negative_gp_model_gates_green_without_changing_or_averaging_score(self):
-        result = integrate(self.base, self.candidate, {"gp_bic": self.record({"period": 10, "epoch": 100, "bayes_class": "MODEL_NOT_FAVORED", "evidence_score": 85, "delta_bic": -12})})
+        base = {**self.base, "next_step": "Level6-Dossier vorbereiten."}
+        result = integrate(base, self.candidate, {"gp_bic": self.record({"period": 10, "epoch": 100, "bayes_class": "MODEL_NOT_FAVORED", "evidence_score": 85, "delta_bic": -12})})
         self.assertEqual((result["status"], result["status_color"], result["evidence_score"]), ("SPC_ART", "YELLOW", 96))
         self.assertIn("GP_BIC_MODEL_NOT_FAVORED", result["analysis_flags"])
+        self.assertTrue(result["next_step"].startswith("Widerspruechliche Zusatzbefunde manuell klaeren"))
+        self.assertNotIn("Level6-Dossier vorbereiten", result["next_step"])
 
     def test_positive_model_cannot_override_hard_rejection(self):
         base = {**self.base, "status": "FP", "status_color": "RED", "extended_class": "EB_RISK"}
