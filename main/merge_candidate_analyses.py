@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 4
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup")
+VERSION = 5
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3")
 
 
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
@@ -150,6 +150,9 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     for path in (root / 'reports').glob('tic*_focus/*/focused_analysis.json'):
         data = read_json(path)
         put(data.get('TIC'), 'focused_followup', data, path)
+    for path in (root / 'reports').glob('tic*_gaia_dr3/*/gaia_astrometry_review.json'):
+        data = read_json(path)
+        put(data.get('TIC'), 'gaia_dr3', data, path)
     return sources
 
 
@@ -199,7 +202,11 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source_rows[name] = {"status": "NOT_COMPUTED", "effect": "NONE", "metrics": {}, "flags": []}
             continue
         data = record["data"]
-        stale = freshness(record, candidate)
+        # Gaia catalogue astrometry is independent of TESS epochs and LC files.
+        if name == 'gaia_dr3':
+            stale = [] if str(data.get('source_id')) == str(candidate.get('gaia_id')) else ['GAIA_SOURCE_ID_CHANGED']
+        else:
+            stale = freshness(record, candidate)
         source = {"status": "STALE" if stale else "CURRENT", "effect": "EXCLUDED" if stale else "INFORMATION",
                   "path": record["path"], "updatedAt": record["timestamp"], "flags": stale, "metrics": {}}
         source_rows[name] = source
@@ -283,6 +290,13 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source["metrics"] = data.get("summary") or {}
             source["result"] = data.get("status")
             risks.extend(source["metrics"].get("review_flags") or [])
+        elif name == 'gaia_dr3':
+            source['metrics'] = data.get('summary') or {}
+            source['result'] = source['metrics'].get('status')
+            if source['result'] == 'EXCESS_NOISE_WITHOUT_NSS_SOLUTION':
+                risks.append('GAIA_EXCESS_NOISE_REQUIRES_CONTEXT')
+            elif source['result'] in {'ASTROMETRY_NEEDS_REVIEW','NSS_SOLUTION_REPORTED','INCOMPLETE_NSS_CHECK'}:
+                risks.append('GAIA_' + source['result'])
         if risks:
             source["effect"] = "REVIEW_REQUIRED"
             source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))

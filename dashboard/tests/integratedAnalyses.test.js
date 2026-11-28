@@ -1,10 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { renderIntegratedAnalyses, renderFocusedFollowup } from '../src/components/integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review } from '../src/components/integratedAnalyses.js';
 import { evaluateVvt } from '../src/logic/vvtScoring.js';
 import { computeFinalDecision } from '../src/logic/finalDecision.js';
 import { isVvtShortlistCandidate } from '../src/logic/candidateFilters.js';
 
 describe('integrated analyses', () => {
+  it('shows Gaia diagnostics without claiming a planet or a measured orbit', () => {
+    const candidate = { analysisIntegration: { sources: { gaia_dr3: { status: 'CURRENT', metrics: {
+      ruwe: 1.122, astrometric_excess_noise_mas: .096, nss_query_complete: true,
+      nss_rows: { orbit: 0, acceleration: 0 }, interpretation_de: '<No planet evidence>',
+      source_id: '1264654395913772416', limitations_de: 'Kein Bahnfit aus Einzelmessungen'
+    } } } } };
+    const html = renderGaiaDr3Review(candidate);
+    expect(html).toContain('0.096 mas');
+    expect(html).toContain('veröffentlichte Lösungen: 0');
+    expect(html).toContain('&lt;No planet evidence&gt;');
+    expect(html).toContain('1264654395913772416');
+    candidate.analysisIntegration.sources.gaia_dr3.metrics.nss_query_complete = false;
+    expect(renderGaiaDr3Review(candidate)).toContain('nicht vollständig geklärt');
+    candidate.analysisIntegration.sources.gaia_dr3.status = 'STALE';
+    expect(renderGaiaDr3Review(candidate)).toBe('');
+  });
   it('shows current focused findings with conditional size/HZ and only safe plot links', () => {
     const candidate = { analysisIntegration: { sources: { focused_followup: { status: 'CURRENT', metrics: {
       interpretation_de: '<risk>', product_count: 7, single_event_injection_count: 54,

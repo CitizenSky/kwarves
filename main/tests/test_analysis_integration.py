@@ -86,7 +86,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
     def test_missing_optional_analyses_are_explicit_not_passed(self):
         result = integrate(self.base, self.candidate, {})
         sources = json.loads(result["analysis_sources_json"])["sources"]
-        self.assertEqual(len(sources), 11)
+        self.assertEqual(len(sources), 12)
         self.assertTrue(all(source["status"] == "NOT_COMPUTED" for source in sources.values()))
 
     def test_diagnostic_fp_cannot_override_canonical_data_limited_decision(self):

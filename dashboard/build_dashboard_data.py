@@ -1860,6 +1860,13 @@ def build_astro_monitor_result(
         warnings.append("No lightcurve products available")
     ruwe = safe_float((gaia_coord or {}).get("ruwe"))
     duplicated_source = bool((gaia_coord or {}).get("duplicated_source"))
+    gaia_source = json.loads((matrix or {}).get('analysis_sources_json') or '{}').get('sources', {}).get('gaia_dr3', {})
+    if gaia_source.get('status') == 'CURRENT':
+        gaia_metrics = gaia_source.get('metrics') or {}
+        ruwe = safe_float(gaia_metrics.get('ruwe'))
+        duplicated_source = bool(gaia_metrics.get('duplicated_source'))
+        if gaia_source.get('effect') == 'REVIEW_REQUIRED':
+            warnings.append(gaia_metrics.get('interpretation_de') or 'Gaia astrometry requires context')
     if ruwe is not None and ruwe > 1.4:
         warnings.append("Gaia RUWE elevated")
     if duplicated_source:
@@ -1976,7 +1983,12 @@ def build_multi_method_evidence(
 
     gaia_ruwe = safe_float(monitor_result.get("gaiaRuwe"))
     gaia_duplicated = bool(monitor_result.get("gaiaDuplicatedSource"))
-    if gaia_ruwe is not None and gaia_ruwe > 1.4:
+    gaia_review_source = json.loads(matrix.get('analysis_sources_json') or '{}').get('sources', {}).get('gaia_dr3', {})
+    gaia_review = gaia_review_source.get('metrics', {}) if gaia_review_source.get('status') == 'CURRENT' else {}
+    if gaia_review:
+        gaia_status = gaia_review.get('status') or 'NOT_AVAILABLE'
+        flags.append(_method_flag('gaia_astrometry', gaia_status, 'review', gaia_review.get('interpretation_de', ''), 50))
+    elif gaia_ruwe is not None and gaia_ruwe > 1.4:
         gaia_status = "RUWE_ELEVATED"
         flags.append(_method_flag("gaia_astrometry", gaia_status, "weaken", f"Gaia RUWE {gaia_ruwe:.2f} is elevated.", 35))
     elif gaia_duplicated:
