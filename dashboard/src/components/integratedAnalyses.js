@@ -3,7 +3,8 @@ const LABELS = {
   level4: 'Level 4', evidence: 'Evidenzprüfung', gp_bic: 'GP-/BIC-Modellvergleich',
   full_fits: 'Ergänzende FITS-Prüfung', tls_artifact: 'TLS-/Artefaktprüfung',
   ttv: 'Transitzeitvariationen', spc_assessment: 'SPC-Einzelfallprüfung', special_reports: 'Historische Spezialberichte',
-  focused_followup: 'Gezielte Prüfung der Originalprodukte'
+  focused_followup: 'Gezielte Prüfung der Originalprodukte',
+  gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
@@ -22,6 +23,22 @@ export function renderFocusedFollowup(candidate) {
     <p>Radius und habitable Zone gelten nur unter der Annahme, dass das Signal ein Planet ist und die angenommene Periode stimmt.</p>
     <p>${esc(metrics.product_count)} Archivprodukte verglichen · ${esc(metrics.single_event_injection_count)} künstliche Einzelereignisse geprüft. Dieser Empfindlichkeitstest bestätigt keine Umlaufperiode.</p>
     ${plots.map((path, index) => `<a href="${esc(path)}" target="_blank" rel="noopener noreferrer">Originaldaten-Vergleich ${index + 1}</a>`).join(' · ')}
+  </section>`;
+}
+
+export function renderGaiaDr3Review(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.gaia_dr3;
+  if (source?.status !== 'CURRENT') return '';
+  const m = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const fmt = (value, digits = 3) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+  return `<section class="vetting-progress-panel"><strong>Gaia DR3 · Prüfung auf Sternwackeln</strong>
+    <p>${esc(m.interpretation_de)}</p>
+    <p>RUWE: <strong>${fmt(m.ruwe)}</strong> · astrometrische Zusatzstreuung: <strong>${fmt(m.astrometric_excess_noise_mas)} mas</strong> · formale Signifikanz D: ${fmt(m.astrometric_excess_noise_significance, 2)}.</p>
+    <p>Begleitertabellen: ${m.nss_query_complete ? 'alle vier erfolgreich geprüft' : 'Abfrage unvollständig'} · veröffentlichte Lösungen: ${m.nss_query_complete ? esc(Object.values(m.nss_rows || {}).filter(Number.isFinite).reduce((sum, n) => sum + n, 0)) : 'nicht vollständig geklärt'}.</p>
+    <p>Radialgeschwindigkeit: ${fmt(m.radial_velocity_kms)} km/s · Konstantheitsprüfung p = ${fmt(m.rv_chisq_pvalue)}. Die mittlere Geschwindigkeit ist keine Wackelamplitude.</p>
+    <p>${esc(m.limitations_de)}</p>
+    <small>Gaia DR3 ${esc(m.source_id)} · ${esc(m.data_origin)} · Abfrage ${esc(m.retrieved_at_utc)}</small>
   </section>`;
 }
 
