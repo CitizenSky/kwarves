@@ -4,6 +4,7 @@ import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, cand
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
+import { renderIntegratedAnalyses } from './integratedAnalyses.js';
 
 export function candidateChip(candidate) {
   return `<button class="chip" type="button" data-stat-tic="${candidate.tic}">TIC ${candidate.tic} · ${formatMaybe(candidate.evidenceScore, 0)}</button>`;
@@ -395,6 +396,7 @@ export function renderSelected() {
       </div>
     ` : ""}
     ${renderCandidateSummaryHeader(candidate)}
+    ${renderIntegratedAnalyses(candidate)}
     ${renderVettingProgressTree(candidate)}
     ${renderBlockingIssuesPanel(candidate)}
     ${renderNewFdPanel(candidate)}

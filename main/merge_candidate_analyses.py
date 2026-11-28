@@ -1,0 +1,282 @@
+"""Join analysis provenance and review gates without averaging unrelated scores."""
+from __future__ import annotations
+
+import csv
+import json
+import hashlib
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+VERSION = 1
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports")
+
+
+def input_fingerprint(candidate: dict, records: dict) -> str:
+    fields = ("id", "TIC", "best_period", "transit_time", "duration", "depth", "status", "spc_class", "notes", "transit_count", "transit_snr", "sector_quality_summary")
+    curve = Path(candidate.get("lightcurve_dir") or "")
+    payload = {"candidate": {key: candidate.get(key) for key in fields}, "sources": records,
+               "curve_mtime_ns": curve.stat().st_mtime_ns if curve.is_file() else None}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def number(value: Any) -> float | None:
+    try:
+        value = float(value)
+        return value if math.isfinite(value) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def csv_rows(path: Path) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def path_label(root: Path, path: Path) -> str:
+    return str(path.relative_to(root))
+
+
+def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
+    """Read each source once. Newest results win, including unsuccessful results."""
+    sources: dict[int, dict[str, dict]] = {}
+
+    def put(tic, name, payload, path, timestamp=None):
+        if not tic:
+            return
+        record = {"data": payload, "path": path_label(root, path) if isinstance(path, Path) else path,
+                  "timestamp": timestamp or (datetime.fromtimestamp(path.stat().st_mtime).isoformat() if isinstance(path, Path) else "")}
+        key = int(tic)
+        previous = sources.setdefault(key, {}).get(name)
+        if not previous or record["timestamp"] >= previous["timestamp"]:
+            sources[key][name] = record
+
+    tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    level2 = root / "level2_planetencheck/level2_planetencheck_results.csv"
+    if level2.exists():
+        for data in csv_rows(level2):
+            put(data.get("TIC"), "level2", data, level2)
+    summaries = root / "level5_detailvalidierung/level5_06_bestanden"
+    paths = [summaries / name for name in ("green_purple_A_level5_summary.csv", "level5_all_6_summary.csv", "level5_recheck_summary.csv")]
+    for path in sorted((p for p in paths if p.exists()), key=lambda p: (p.stat().st_mtime_ns, str(p))):
+        for data in csv_rows(path):
+            put(data.get("tic"), "level5", data, path)
+    if "level4_filter_results" in tables:
+        for row in conn.execute("SELECT * FROM level4_filter_results"):
+            data = dict(row)
+            payload = json.loads(data["result_json"])
+            stamp = datetime.fromisoformat(data["updated_at"]).replace(tzinfo=timezone.utc).astimezone().replace(tzinfo=None).isoformat()
+            put(data["TIC"], "level4", payload, "database:level4_filter_results", stamp)
+    # CSV run IDs use local time, as do the pipeline and light-curve timestamps.
+    for name, directory, filename in (
+        ("evidence", "evidence_vetting", "evidence_vetting_results.csv"),
+        ("gp_bic", "advanced_bayesian_vetting", "advanced_vetting_results.csv"),
+    ):
+        for path in sorted((root / directory).glob(f"*/{filename}")):
+            for data in csv_rows(path):
+                run_id = data.get("run_id", "")
+                try:
+                    stamp = datetime.strptime(run_id, "%Y%m%d_%H%M%S").isoformat()
+                except ValueError:
+                    stamp = None
+                put(data.get("TIC"), name, data, path, stamp)
+    paths = list((root / "vetting_reports").glob("TIC_*/vetting_summary.json"))
+    paths += list((root / "reports/project_reassessment").glob("*/fits_vetting/TIC_*/vetting_summary.json"))
+    for path in sorted(paths, key=lambda p: (p.stat().st_mtime_ns, str(p))):
+        data = read_json(path)
+        put(data.get("tic"), "full_fits", data, path, data.get("generated_at"))
+    for directory in (root / "reports/project_reassessment", root / "level4_TTV_analyse"):
+        for path in directory.rglob("vetting_report.json") if directory.exists() else []:
+            if "backup" in path.relative_to(directory).parts:
+                continue
+            data = read_json(path)
+            if "flux_products" in data:
+                put(data.get("tic_id"), "tls_artifact", data, path)
+    batch = root / "batch_vetting_pipeline/batch_results.jsonl"
+    if batch.exists():
+        latest = {}
+        for line in batch.open(encoding="utf-8"):
+            data = json.loads(line)
+            latest[int(data["tic"])] = data
+        for tic, data in latest.items():
+            metrics = data.get("ocTtvMetrics") or {}
+            path = Path(metrics.get("csv") or "")
+            if data.get("status") == "processed" and path.is_file():
+                rows = csv_rows(path)
+                payload = {"measurement_count": len(rows), "status": "TIMING_MEASURED" if rows else "NOT_ENOUGH_TRANSITS"}
+                if len(rows) >= 2:
+                    a, b = rows[0], rows[-1]
+                    delta = float(b["epoch"]) - float(a["epoch"])
+                    if delta:
+                        payload["period"] = (float(b["expected_time_btjd"]) - float(a["expected_time_btjd"])) / delta
+                        payload["epoch"] = float(a["expected_time_btjd"]) - float(a["epoch"]) * payload["period"]
+                put(tic, "ttv", payload, path)
+    for path in (root / "level4_TTV_analyse/level4_08_spc_target_checks").glob("TIC_*/*_spc_assessment.json"):
+        data = read_json(path)
+        put(data.get("TIC"), "spc_assessment", data, path)
+    # Historical analyses have heterogeneous formats: retain their reports as
+    # provenance rather than inventing numerical equivalences with matrix scores.
+    for run in sorted((root / "reports/project_reassessment").glob("*/extra_results.json")):
+        for job in json.loads(run.read_text()):
+            command = job.get("command") or []
+            if "13096842" in " ".join(command) and "--tic" not in command:
+                previous = sources.get(13096842, {}).get("special_reports", {}).get("data", {})
+                jobs = list(previous.get("jobs", []))
+                jobs.append({"name": job["name"], "exit_code": job["exit_code"]})
+                put(13096842, "special_reports", {"jobs": jobs}, run)
+    return sources
+
+
+def freshness(record: dict, candidate: dict) -> list[str]:
+    data = record["data"]
+    if "database_snapshot" in data:
+        data = data["database_snapshot"].get("candidates_v2") or {}
+    reasons = []
+    period = number(candidate.get("best_period"))
+    other = next((number(data[k]) for k in ("period", "best_period", "period_days", "period_input", "candidate_period_days") if number(data.get(k)) is not None), None)
+    if period and other is not None and not math.isclose(period, other, rel_tol=1e-5, abs_tol=1e-7):
+        reasons.append("INPUT_PERIOD_CHANGED")
+    duration = number(candidate.get("duration"))
+    other_duration = next((number(data[k]) for k in ("duration", "duration_days", "candidate_duration_days") if number(data.get(k)) is not None), None)
+    if duration is not None and other_duration is not None and not math.isclose(duration, other_duration, rel_tol=1e-5, abs_tol=1e-7):
+        reasons.append("INPUT_DURATION_CHANGED")
+    depth, other_depth = number(candidate.get("depth")), number(data.get("depth"))
+    if depth is not None and other_depth is not None and not math.isclose(depth, other_depth, rel_tol=1e-5, abs_tol=1e-8):
+        reasons.append("INPUT_DEPTH_CHANGED")
+    epoch = number(candidate.get("transit_time"))
+    other_epoch = next((number(data[k]) for k in ("epoch", "transit_time", "candidate_t0") if number(data.get(k)) is not None), None)
+    if period and epoch is not None and other_epoch is not None:
+        delta = abs((other_epoch - epoch + period / 2) % period - period / 2)
+        if delta > max(1e-5, (number(candidate.get("duration")) or .01) * .1):
+            reasons.append("INPUT_EPOCH_CHANGED")
+    candidate_id = number(data.get("candidate_id") or data.get("id"))
+    if candidate_id is not None and int(candidate_id) != int(candidate["id"]):
+        reasons.append("CANDIDATE_ID_CHANGED")
+    curve = Path(candidate.get("lightcurve_dir") or "")
+    if curve.is_file() and record.get("timestamp"):
+        try:
+            if datetime.fromisoformat(record["timestamp"]).timestamp() + 1 < curve.stat().st_mtime:
+                reasons.append("LIGHTCURVE_UPDATED_AFTER_ANALYSIS")
+        except ValueError:
+            reasons.append("UNVERIFIABLE_TIMESTAMP")
+    return reasons
+
+
+def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
+    """Adverse supplemental findings gate green; positive scores never erase risks."""
+    source_rows = {}
+    review = []
+    notes = []
+    for name in SOURCE_NAMES:
+        record = records.get(name)
+        if not record:
+            source_rows[name] = {"status": "NOT_COMPUTED", "effect": "NONE", "metrics": {}, "flags": []}
+            continue
+        data = record["data"]
+        stale = freshness(record, candidate)
+        source = {"status": "STALE" if stale else "CURRENT", "effect": "EXCLUDED" if stale else "INFORMATION",
+                  "path": record["path"], "updatedAt": record["timestamp"], "flags": stale, "metrics": {}}
+        source_rows[name] = source
+        if stale:
+            notes.append(name + ": " + ", ".join(stale))
+            continue
+        flags = [x for x in str(data.get("flags") or "").split(";") if x] if not isinstance(data.get("flags"), list) else data["flags"]
+        source["flags"] = flags
+        risks = []
+        if name == "evidence":
+            source["metrics"] = {key: data.get(key) for key in ("evidence_class", "evidence_score", "n_visible_transits", "data_window_score", "activity_score")}
+            source["result"] = data.get("evidence_class")
+            risks = sorted(set(flags) & {"SAP_PDCSAP_MISMATCH", "PDCSAP_ONLY_SIGNAL", "SAP_ONLY_SIGNAL", "DEPTH_UNSTABLE", "ACTIVE_STAR_RISK"})
+            if data.get("evidence_class") in {"EB_RISK", "REJECTED", "SPC_ART", "NEEDS_MORE_TESS_DATA"}:
+                risks.append("EVIDENCE_" + data["evidence_class"])
+        elif name == "gp_bic":
+            source["metrics"] = {key: data.get(key) for key in ("bayes_class", "evidence_score", "delta_bic", "gp_signal_change", "posterior_period")}
+            source["result"] = data.get("bayes_class")
+            if data.get("bayes_class") in {"MODEL_NOT_FAVORED", "GP_SENSITIVE", "ACTIVITY_DOMINATED", "FAILED"}:
+                risks.append("GP_BIC_" + data["bayes_class"])
+            if "MCMC_UNAVAILABLE" in flags:
+                notes.append("GP/BIC model comparison; no complete MCMC validation")
+        elif name == "tls_artifact":
+            windows = [w for product in data.get("flux_products", {}).values() for w in product.values()]
+            period = number(candidate.get("best_period")) or 0
+            periods = [number(w.get("tls", {}).get("period_days")) for w in windows]
+            valid = [p for p in periods if p is not None]
+            recovery = sum(abs(p - period) / period <= .01 for p in valid) if period else 0
+            injected = [number(w.get("injection_tls", {}).get("period_days")) for w in windows]
+            injection_count = sum(abs(p - period) / period <= .01 for p in injected if p is not None) if period else 0
+            source["metrics"] = {"comparisons": len(windows), "tls_periods_days": periods, "candidate_period_matches": recovery,
+                                 "injection_recoveries": injection_count, "aperture_results": len(data.get("aperture_sweep") or [])}
+            source["result"] = "PERIOD_REPRODUCED" if windows and recovery == len(windows) else "WINDOW_DEPENDENT_SIGNAL"
+            if valid and recovery != len(windows):
+                risks.append("TLS_PERIOD_NOT_STABLE")
+            if windows and injection_count != len(windows):
+                risks.append("TLS_INJECTION_WINDOW_DEPENDENT")
+        elif name == "full_fits":
+            source["metrics"] = {key: data.get(key) for key in ("classification", "evidence_score", "visible_transits", "rotation_period", "sap_pdcsap_ratio", "todo_modules")}
+            source["result"] = data.get("classification")
+            source["effect"] = "SUPPLEMENTARY_ONLY"
+            if data.get("todo_modules"):
+                source["flags"] = list(flags) + ["INCOMPLETE_DIAGNOSTICS"]
+            if "FAST_ROTATION_ACTIVITY_RECHECK" in flags:
+                risks.append("FITS_ACTIVITY_RECHECK")
+            # A fitted epoch is a result, not necessarily the input epoch. Keep
+            # disagreement visible instead of replacing the scanner's ephemeris.
+            epoch = number(data.get("t0_btjd"));t0 = number(candidate.get("transit_time"));period = number(candidate.get("best_period"))
+            if epoch is not None and t0 is not None and period:
+                delta = abs((epoch - t0 + period / 2) % period - period / 2)
+                if delta > max(number(candidate.get("duration")) or .01, .01):
+                    risks.append("FITS_EPOCH_DISAGREEMENT")
+        elif name == "level2":
+            source["result"] = data.get("level2_planet_label") or "CORE_MATRIX_INPUT"
+            source["effect"] = "BASE_SCORE_INPUT"
+            source["metrics"] = {key: data.get(key) for key in ("level2_planet_score", "period", "shape_status", "measured_depth_ppt", "secondary_ratio_measured") if key in data}
+        elif name == "level5":
+            source["result"] = data.get("status")
+            source["effect"] = "BASE_SCORE_INPUT"
+            source["metrics"] = {key: data.get(key) for key in ("visible_transits_level5", "robust_transits", "median_single_snr", "odd_even_ratio_independent", "secondary_best_ratio_independent", "gaia_status")}
+            if data.get("status") in {"HOLD_RECHECK", "REJECT_LEVEL5_LOCAL"}:
+                risks.append("LEVEL5_" + data["status"])
+        elif name == "level4":
+            source["result"] = data.get("level4_label")
+            source["metrics"] = {key: data.get(key) for key in ("level4_score", "level4_reasons", "visible_transits", "external_catalog_group", "exofop_toi_count", "confirmed_planet_count", "external_fp_flag", "simbad_fp_flag")}
+            if data.get("level4_label") in {"FP_ART", "RECHECK"}:
+                risks.append("LEVEL4_" + data["level4_label"])
+        elif name == "ttv":
+            source["result"] = data.get("status")
+            source["metrics"] = data
+            source["effect"] = "TIMING_REVIEW_ONLY"
+        elif name == "spc_assessment":
+            source["metrics"] = data.get("summary") or {}
+            source["result"] = source["metrics"].get("recommendation")
+            source["effect"] = "SUPPLEMENTARY_ONLY"
+        elif name == "special_reports":
+            source["metrics"] = data
+            source["result"] = "HISTORICAL_REPORTS"
+            source["effect"] = "SUPPLEMENTARY_ONLY"
+        if risks:
+            source["effect"] = "REVIEW_REQUIRED"
+            source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))
+            review.extend(risks)
+    review = sorted(set(review))
+    status, color, extended = base["status"], base["status_color"], base["extended_class"]
+    reason, next_step = base["decision_reason"], base["next_step"]
+    if review:
+        if color == "GREEN":
+            status, color, extended = "SPC_ART", "YELLOW", "SPC_ART"
+        reason += " Zusammengefuehrte Pruefhinweise: " + ", ".join(review) + "."
+        next_step += " Offene Befunde der zusammengefuehrten Analysen pruefen."
+    payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records),
+               "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
+               "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
+               "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
+               "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
+    return {**base, "status": status, "status_color": color, "extended_class": extended,
+            "decision_reason": reason, "next_step": next_step,
+            "analysis_status": "REVIEW_REQUIRED" if review else "CONSISTENT",
+            "analysis_review_required": int(bool(review)), "analysis_flags": ";".join(review),
+            "analysis_sources_json": json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)}

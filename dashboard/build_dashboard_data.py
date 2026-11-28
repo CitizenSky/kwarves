@@ -876,17 +876,7 @@ def load_db_rows() -> tuple[
         try:
             matrix_rows = conn.execute(
                 """
-                SELECT tic_id, n_transits, n_sectors, depth_ppt, duration_hours,
-                       sap_pdcsap_match, odd_even_result, transit_shape,
-                       transit_shape_score, transit_shape_source, shape_status, shape_snr,
-                       measured_depth_ppt, secondary_depth_ppt, secondary_ratio_measured,
-                       baseline_left_right_delta_ppt, oot_scatter_ppt, folded_lc_quality,
-                       v_shape_score, shape_blocking_issues, shape_metrics_json,
-                       depth_stability,
-                       data_gap_risk, sector_edge_risk, secondary_eclipse, period_alias_risk,
-                       rotation_risk, status, status_color, extended_class, evidence_score,
-                       score_interpretation, decision_reason, next_step, visible_transits,
-                       clean_sector_count, level0_candidate_folder, reference_plot
+                SELECT *
                   FROM candidate_matrix
                 """
             ).fetchall()
@@ -960,6 +950,29 @@ def load_full_vetting_reports() -> dict[int, dict[str, Any]]:
         if tic and (tic not in reports or report_rank(payload) > report_rank(reports[tic])):
             reports[tic] = payload
     return reports
+
+
+def ensure_integrated_matrix_current(args: argparse.Namespace, matrix_rows: dict[int, dict]) -> bool:
+    """A late analysis may not silently miss the next dashboard export."""
+    sys.path.insert(0, str(SCRIPT_ROOT / "main"))
+    from merge_candidate_analyses import VERSION, input_fingerprint, load_sources
+    with sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True, timeout=60) as conn:
+        conn.row_factory = sqlite3.Row
+        sources = load_sources(conn, PROJECT_ROOT)
+        candidates = conn.execute("SELECT * FROM candidates_v2").fetchall()
+    outdated = []
+    for row in candidates:
+        candidate = dict(row)
+        tic = int(candidate["TIC"])
+        integration = json.loads(matrix_rows.get(tic, {}).get("analysis_sources_json") or "{}")
+        if integration.get("version") != VERSION or integration.get("inputFingerprint") != input_fingerprint(candidate, sources.get(tic, {})):
+            outdated.append(tic)
+    if not outdated:
+        return False
+    if args.no_auto_update:
+        raise RuntimeError(f"Integrated matrix outdated for {len(outdated)} candidates (examples: {outdated[:5]}). Run main/build_candidate_matrix.py before exporting.")
+    subprocess.run([sys.executable, str(SCRIPT_ROOT / "main/build_candidate_matrix.py"), "--no-color-index"], check=True, timeout=args.matrix_build_timeout)
+    return True
 
 
 def is_public_green_matrix(matrix: dict[str, Any] | None) -> bool:
@@ -1049,7 +1062,7 @@ def color_for(row: dict[str, Any], matrix: dict[str, Any] | None = None) -> str:
     if matrix_color:
         return {
             "YELLOW": "yellow",
-            "PURPLE": "yellow",
+            "PURPLE": "violet",
             "RED": "red",
             "GRAY": "gray",
         }.get(matrix_color, "gray")
@@ -2102,6 +2115,7 @@ def build_vvt_assessment(
     evidence_score: float | None,
     multi_method: dict[str, Any],
     monitor_result: dict[str, Any],
+    analysis_review_required: bool = False,
 ) -> dict[str, Any]:
     blocking_issues: list[str] = []
     review_notes: list[str] = []
@@ -2113,6 +2127,8 @@ def build_vvt_assessment(
     clean_for_exofop = bool(multi_method.get("cleanForExofop"))
     score = round(((evidence_score or 0.0) * 0.45) + (safe_float(multi_method.get("score")) or 0.0) * 0.55)
     text = candidate_text.upper()
+    if analysis_review_required:
+        blocking_issues.append("Unresolved integrated analysis findings require review")
 
     if monitor_result.get("dataStatus") == "NO_TESS_DATA" or observed_sector_count <= 0:
         blocking_issues.append("No TESS/lightcurve data available")
@@ -2227,8 +2243,8 @@ def build_candidate(
         or single_transit_statistics.get("individual_transit_plot_path")
     )
     color = color_for(merged, matrix)
-    is_violet = clean_text(merged.get("hz_markierung")).upper() == "VIOLETT"
     hz_status = clean_text(merged.get("hz_status") or merged.get("hz_class"))
+    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN"}
     distance = safe_float(merged.get("distance_ly")) or 0.0
     period = safe_float(merged.get("best_period")) or 0.0
     snr = safe_float(merged.get("transit_snr")) or 0.0
@@ -2265,7 +2281,6 @@ def build_candidate(
     new_sectors = list(sector.get("newSectors") or [])
     recheck = recheck_model(observed_sectors, tess_state)
     full_vetting = full_vetting or {}
-    full_vetting_promotes = is_full_vetting_exofop_prep(full_vetting)
     dashboard_exofop_readiness = clean_text(full_vetting.get("exofop_readiness"))
     dashboard_full_vetting_status = clean_text(full_vetting.get("status"))
     display_labels: list[str] = []
@@ -2274,49 +2289,20 @@ def build_candidate(
     rotation_risk = clean_text(matrix.get("rotation_risk"))
     matrix_transits = safe_int_or_none(matrix.get("n_transits"))
     matrix_visible_transits = safe_int_or_none(matrix.get("visible_transits"))
-    if full_vetting_promotes:
-        color = "yellow"
-        vetted_score = safe_float(full_vetting.get("evidence_score"))
-        if vetted_score is not None:
-            evidence_score = round(max(evidence_score or 0.0, vetted_score), 1)
-        full_flags = [clean_text(flag).upper() for flag in full_vetting.get("flags", []) if clean_text(flag)]
-        full_visible_transits = safe_int_or_none(full_vetting.get("visible_transits"))
-        reason_tags = [
-            "Y_LONG_PERIOD",
-            "Y_ACTIVITY_RISK",
-            "Y_MANUAL_REVIEW",
-            "Y_STRONG_BUT_UNCONFIRMED",
-        ]
-        next_checks = ["Gaia Companion Check", "TPF Pixel Test", "Centroid Shift Analysis", "TLS Refit", "Rotation/activity check"]
-        followup_strength = "STRONG"
-        yellow_summary = "Gelb: hoch interessanter HZ-Kandidat, intern priorisiert, aber nicht fuer ExoFOP-Upload freigegeben"
-        matrix_status_color = "YELLOW"
-        matrix_status = "HIGH_VALUE_HZ_RECHECK"
-        matrix_class = "FOLLOWUP_PRIORITY"
-        matrix_score_band = "NOT_EXOFOP_READY"
+    # Matrix is the single published decision. Supplemental reports remain
+    # visible as evidence and cannot silently replace status, score or ephemeris.
+    matrix_status = clean_text(matrix.get("status"))
+    matrix_class = clean_text(matrix.get("extended_class"))
+    matrix_score_band = clean_text(matrix.get("score_interpretation"))
+    decision_reason = clean_text(matrix.get("decision_reason"))
+    next_step = clean_text(matrix.get("next_step"))
+    display_labels = [label for label in [matrix_class, matrix_status, matrix_score_band] if label]
+    analysis_integration = json.loads(matrix.get("analysis_sources_json") or "{}")
+    analysis_review_required = bool(analysis_integration.get("reviewRequired"))
+    if full_vetting.get("todo_modules") or analysis_review_required:
         dashboard_exofop_readiness = "NOT_EXOFOP_READY"
-        dashboard_full_vetting_status = "HIGH_VALUE_HZ_RECHECK / NOT_EXOFOP_READY"
-        display_labels = [
-            "FOLLOWUP_PRIORITY",
-            "HIGH_VALUE_HZ_RECHECK",
-            "NOT_EXOFOP_READY",
-            "SAP_PDCSAP_OK",
-            "ODD_EVEN_OK",
-            *full_flags,
-        ]
-        sap_pdcsap_match = "OK"
-        odd_even_result = "OK"
-        rotation_risk = "FAST_ROTATION_ACTIVITY_RECHECK" if "FAST_ROTATION_ACTIVITY_RECHECK" in full_flags else rotation_risk
-        matrix_visible_transits = full_visible_transits or matrix_visible_transits
-        decision_reason = "Full Vetting: SAP/PDCSAP konsistent, Odd-Even OK, HZ-Ziel mit starkem Follow-up-Wert; wegen Aktivitaet/Recheck nicht fuer ExoFOP-Upload freigeben."
-        next_step = "Intern weiter verfolgen: RV-Feasibility, Pixel-/Centroid-Checks und Aktivitaets-Recheck priorisieren."
-    else:
-        matrix_status = clean_text(matrix.get("status"))
-        matrix_class = clean_text(matrix.get("extended_class"))
-        matrix_score_band = clean_text(matrix.get("score_interpretation"))
-        decision_reason = clean_text(matrix.get("decision_reason"))
-        next_step = clean_text(matrix.get("next_step"))
-        display_labels = [label for label in [matrix_class, matrix_status, matrix_score_band] if label]
+    if analysis_review_required:
+        next_checks = list(dict.fromkeys([*next_checks, "Zusammengefuehrte Analysebefunde pruefen"]))
 
     if candidate_folder:
         path = PROJECT_ROOT / candidate_folder / "lichtkurven_png" / "LICHTKURVE_COMBINED.png"
@@ -2350,6 +2336,9 @@ def build_candidate(
         hz=hz_status,
         is_violet=is_violet,
     )
+    if analysis_review_required:
+        multi_method["cleanForExofop"] = False
+        multi_method["flags"].append({"method": "Integrated analyses", "status": "REVIEW_REQUIRED", "effect": "Manual review before release", "reason": ", ".join(analysis_integration.get("reviewFlags") or [])})
     if not multi_method["cleanForExofop"] and dashboard_exofop_readiness.upper() in {"EXOFOP_READY", "READY_FOR_EXOFOP"}:
         dashboard_exofop_readiness = "NOT_EXOFOP_READY"
     final_decision = compute_final_decision(
@@ -2362,7 +2351,13 @@ def build_candidate(
         monitor_result=monitor_result,
         single_transit_data=single_transit_data,
     )
-    if final_decision.get("vettingStage2Class") == "WAIT_FOR_TESS":
+    if analysis_review_required:
+        message = "Unresolved integrated analysis findings require review"
+        final_decision["blockers"] = list(dict.fromkeys([*(final_decision.get("blockers") or []), message]))
+        final_decision["check_tree"] = [*(final_decision.get("check_tree") or []), {"name": "Integrated analyses", "status": "warning", "reason": message}]
+        if re.search("GREEN|EXOFOP", final_decision.get("vettingStage2Class") or final_decision.get("status") or ""):
+            final_decision.update(status="YELLOW_RECHECK", vettingStage2Class="YELLOW_RECHECK", reason=message, decisionReason=message, next_action="manual_review_required")
+    if not matrix and final_decision.get("vettingStage2Class") == "WAIT_FOR_TESS":
         color = "gray"
         matrix_status = "WAIT_FOR_TESS"
         matrix_status_color = "GRAY"
@@ -2384,10 +2379,10 @@ def build_candidate(
         display_notes = ""
         display_folder = candidate_folder
     else:
-        display_reason = reason_for(merged, color, is_violet)
-        display_markierung = clean_text(merged.get("markierung"))
-        display_markierungs_klasse = clean_text(merged.get("markierungs_klasse"))
-        display_notes = clean_text(merged.get("notes"))
+        display_reason = decision_reason or reason_for(merged, color, is_violet)
+        display_markierung = matrix_status_color or clean_text(merged.get("markierung"))
+        display_markierungs_klasse = matrix_class or clean_text(merged.get("markierungs_klasse"))
+        display_notes = decision_reason or clean_text(merged.get("notes"))
         display_folder = candidate_folder
     spc_art_stage2_export = final_decision.get("spcArtStage2") or {}
     real_vetting_source = real_vetting_data_source(single_transit_statistics, spc_art_stage2_export)
@@ -2431,6 +2426,7 @@ def build_candidate(
         evidence_score=evidence_score,
         multi_method=multi_method,
         monitor_result=monitor_result,
+        analysis_review_required=analysis_review_required,
     )
     candidate_flags = list(dict.fromkeys(
         clean_text(flag)
@@ -2446,9 +2442,12 @@ def build_candidate(
         candidate_flags = list(dict.fromkeys(candidate_flags))
     return {
         "tic": tic,
-        "status": "WAIT_FOR_TESS" if final_decision.get("vettingStage2Class") == "WAIT_FOR_TESS" else clean_text(merged.get("status")),
+        "status": matrix_status or clean_text(merged.get("status")),
+        "sourceStatus": clean_text(merged.get("status")),
+        "sourceSpcClass": clean_text(merged.get("spc_class")),
+        "sourceNotes": clean_text(merged.get("notes")),
         "color": color,
-        "colorLabel": color_label("violet" if is_violet else color),
+        "colorLabel": color_label(color),
         "baseColorLabel": color_label(color),
         "isViolet": is_violet,
         "reason": display_reason,
@@ -2478,6 +2477,9 @@ def build_candidate(
         "candidateFlags": candidate_flags,
         "candidate_flags": candidate_flags,
         "evidenceScore": evidence_score,
+        "analysisIntegration": analysis_integration,
+        "analysisReviewRequired": analysis_review_required,
+        "analysisStatus": clean_text(matrix.get("analysis_status")),
         "reasonTags": reason_tags,
         "nextChecks": next_checks,
         "followupStrength": followup_strength,
@@ -2641,7 +2643,8 @@ def build_tree(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 {"label": "Gruen", "count": bucket(colors, "green"), "meaning": "Matrix-bestaetigter SPC-Kandidat mit erfuellten Vetting-Kriterien."},
                 {"label": "Gelb", "count": bucket(colors, "yellow"), "meaning": "Noch nicht genug Daten oder unklare Lage."},
                 {"label": "Rot", "count": bucket(colors, "red"), "meaning": "False Positive, Artefakt oder Systematik-Risiko."},
-                {"label": "Violett", "count": violet, "meaning": "HZ-Ziel oder Top-Tier; liegt als Zusatzfarbe ueber gruen/gelb/rot."},
+                {"label": "Violett: mehr Daten", "count": bucket(colors, "violet"), "meaning": "Matrixstatus NEEDS_MORE_DATA."},
+                {"label": "HZ-Markierung", "count": violet, "meaning": "Unabhaengige Markierung fuer konservative oder optimistische innere HZ."},
             ],
         },
         {
@@ -2765,6 +2768,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",
         "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource",
         "matrixStatus", "matrixColor", "matrixClass", "matrixScoreBand",
+        "analysisReviewRequired", "analysisStatus",
         "displayLabels", "candidateFlags", "followupStrength", "decisionReason", "nextStep",
         "visibleTransits", "transits", "matrixVisibleTransits", "matrixTransits",
         "observedSectors", "plannedSectors", "observedSectorCount", "recheckStatus",
@@ -2822,6 +2826,8 @@ def main() -> int:
         print(f"[auto-update] ERROR {type(exc).__name__}: {exc}", flush=True)
         summary_counts["failed"] += 1
     db_rows, matrix_rows, sector_rows, local_coord_rows = load_db_rows()
+    if ensure_integrated_matrix_current(args, matrix_rows):
+        db_rows, matrix_rows, sector_rows, local_coord_rows = load_db_rows()
     with MANIFEST_PATH.open(newline="", encoding="utf-8") as handle:
         manifest_rows = list(csv.DictReader(handle))
     original_manifest_count = len(manifest_rows)
@@ -2919,6 +2925,8 @@ def main() -> int:
             return 1
     # Override color based on final decision status
     for candidate in candidates:
+        if candidate.get("analysisStatus"):
+            continue
         fd = candidate.get("finalDecision", {})
         final_status = fd.get("status", "")
         if final_status == "EXOFOP_BEREIT":

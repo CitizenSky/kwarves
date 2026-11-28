@@ -51,6 +51,9 @@ export function evaluateVvt(candidate) {
 
   const blockingIssues = [];
   const reviewNotes = [];
+  if (candidate.analysisReviewRequired || candidate.analysisIntegration?.reviewRequired) {
+    blockingIssues.push('Unresolved integrated analysis findings require review');
+  }
   let score = Math.round((evidenceScore * 0.45) + (multiMethodScore * 0.55));
 
   if (candidate.dataStatus === "NO_TESS_DATA" || candidate.monitorStatus === "NO_TESS_DATA" || sectors <= 0) {

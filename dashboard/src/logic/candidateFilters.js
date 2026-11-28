@@ -92,6 +92,7 @@ export function isVvtBroadReviewCandidate(candidate) {
 }
 
 export function isVvtShortlistCandidate(candidate) {
+  if (candidate?.analysisReviewRequired || candidate?.analysisIntegration?.reviewRequired) return false;
   const vvt = candidate?.vvtStatus ? candidate : evaluateVvt(candidate);
   const vvtStatus = candidate?.vvtStatus || vvt.vvtStatus;
   const vvtScore = numberOrZero(candidate?.vvtScore ?? vvt.vvtScore);

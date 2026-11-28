@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from merge_candidate_analyses import integrate, load_sources
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -110,6 +111,10 @@ FIELDS = [
     "level0_candidate_folder",
     "reference_plot",
     "updated_at",
+    "analysis_status",
+    "analysis_review_required",
+    "analysis_flags",
+    "analysis_sources_json",
 ]
 
 
@@ -1042,6 +1047,10 @@ def ensure_table(conn: sqlite3.Connection) -> None:
     )
     existing = {row[1] for row in conn.execute("PRAGMA table_info(candidate_matrix)").fetchall()}
     column_types = {
+        "analysis_status": "TEXT",
+        "analysis_review_required": "INTEGER",
+        "analysis_flags": "TEXT",
+        "analysis_sources_json": "TEXT",
         "individual_transit_count": "INTEGER",
         "visible_transit_count": "INTEGER",
         "robust_transit_count": "INTEGER",
@@ -1233,6 +1242,7 @@ def main() -> int:
     conn = connect_db()
     try:
         candidate_rows = load_candidates(conn, args.limit, args.tic)
+        analysis_sources = load_sources(conn, PROJECT_ROOT)
         rows = [
             build_row(
                 row,
@@ -1244,6 +1254,8 @@ def main() -> int:
             )
             for row in candidate_rows
         ]
+        by_tic = {int(row["TIC"]): dict(row) for row in candidate_rows}
+        rows = [integrate(row, by_tic[row["tic_id"]], analysis_sources.get(row["tic_id"], {})) for row in rows]
         rows.sort(key=lambda row: (COLOR_ORDER.get(row["status_color"], 99), -safe_float(row["evidence_score"]), row["tic_id"]))
         write_csv_output(rows)
         write_markdown(rows)

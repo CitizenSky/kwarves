@@ -29,6 +29,10 @@ describe('colorClass', () => {
   it('returns color field as fallback', () => {
     expect(colorClass(makeCandidate({ color: 'red' }))).toBe('red');
   });
+  it('uses the canonical matrix color for integrated candidates independently of HZ marks', () => {
+    expect(colorClass(makeCandidate({ analysisStatus: 'REVIEW_REQUIRED', matrixColor: 'RED', isViolet: true }))).toBe('red');
+    expect(colorClass(makeCandidate({ analysisStatus: 'REVIEW_REQUIRED', matrixColor: 'PURPLE', color: 'yellow' }))).toBe('violet');
+  });
 });
 
 describe('isSpcPrepCandidate', () => {

@@ -54,6 +54,51 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('uses the canonical integrated decision in every summary, detail and matrix row', () => {
+    const summary = readJson('candidates-summary.json');
+    const sourceRows = new Map();
+    if (hasLocalPipeline) {
+      const lines = fs.readFileSync(matrixCsvPath, 'utf8').trimEnd().split(/\r?\n/);
+      const headers = parseCsvLine(lines.shift());
+      for (const line of lines) {
+        const values = parseCsvLine(line);
+        const row = Object.fromEntries(headers.map((header, index) => [header, values[index]]));
+        sourceRows.set(Number(row.tic_id), row);
+      }
+      expect(sourceRows.size).toBe(summary.candidates.length);
+    }
+    for (const candidate of summary.candidates) {
+      const detail = readJson(candidate.detailsPath);
+      const analysis = detail.analysisIntegration;
+      expect(analysis.version).toBe(1);
+      expect(Object.keys(analysis.sources)).toHaveLength(10);
+      expect(detail.matrixStatus).toBe(analysis.decision.status);
+      expect(detail.status).toBe(detail.matrixStatus);
+      expect(detail.matrixColor).toBe(analysis.decision.color);
+      expect(detail.color).toBe({ GREEN: 'green', YELLOW: 'yellow', PURPLE: 'violet', RED: 'red', GRAY: 'gray' }[analysis.decision.color]);
+      expect(detail.matrixClass).toBe(analysis.decision.class);
+      expect(detail.evidenceScore).toBe(analysis.decision.score);
+      for (const field of ['matrixStatus', 'matrixColor', 'matrixClass', 'evidenceScore', 'decisionReason', 'nextStep', 'analysisReviewRequired']) {
+        expect(candidate[field]).toEqual(detail[field]);
+      }
+      expect(candidate).not.toHaveProperty('analysisIntegration');
+      if (analysis.reviewRequired) {
+        expect(detail.matrixColor).not.toBe('GREEN');
+        expect(detail.vvtStatus).not.toBe('EXOFOP_READY');
+        expect(detail.multiMethodCleanForExofop).toBe(false);
+      }
+      if (hasLocalPipeline) {
+        const row = sourceRows.get(candidate.tic);
+        expect(row.status).toBe(detail.matrixStatus);
+        expect(row.status_color).toBe(detail.matrixColor);
+        expect(row.extended_class).toBe(detail.matrixClass);
+        expect(Number(row.evidence_score)).toBe(detail.evidenceScore);
+        expect(row.decision_reason).toBe(detail.decisionReason);
+        expect(JSON.parse(row.analysis_sources_json)).toEqual(analysis);
+      }
+    }
+  }, 20000);
+
   it.skipIf(!hasLocalPipeline)('keeps Candidate Matrix source fields required by dashboard vetting', () => {
     const header = parseCsvLine(fs.readFileSync(matrixCsvPath, 'utf8').split(/\r?\n/, 1)[0]);
     const requiredHeaders = [

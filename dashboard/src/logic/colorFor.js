@@ -56,6 +56,7 @@ export function matrixColorClass(candidate) {
 }
 
 export function localizedBaseColorLabel(candidate) {
+  if (candidate.analysisStatus && String(candidate.matrixColor).toUpperCase() === 'PURPLE') return t('color_needs_data');
   const explicit = String(candidate.color || "").toLowerCase();
   const raw = String(candidate.baseColorLabel || "").toLowerCase();
   if (explicit === "green" || raw.includes("gruen") || raw.includes("green") || raw.includes("vert")) return t("filter_green");
@@ -75,6 +76,7 @@ export function colorName(candidate) {
 }
 
 export function colorClass(candidate) {
+  if (candidate.analysisStatus) return matrixColorClass(candidate);
   if (isSpcPrepCandidate(candidate)) return "spc-prep";
   if (candidate.isViolet) return "violet";
   return candidate.color;
