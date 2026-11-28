@@ -2,12 +2,27 @@ const LABELS = {
   level2: 'Level 2 / Signalform', level5: 'Level 5 / Einzeltransits',
   level4: 'Level 4', evidence: 'Evidenzprüfung', gp_bic: 'GP-/BIC-Modellvergleich',
   full_fits: 'Ergänzende FITS-Prüfung', tls_artifact: 'TLS-/Artefaktprüfung',
-  ttv: 'Transitzeitvariationen', spc_assessment: 'SPC-Einzelfallprüfung', special_reports: 'Historische Spezialberichte'
+  ttv: 'Transitzeitvariationen', spc_assessment: 'SPC-Einzelfallprüfung', special_reports: 'Historische Spezialberichte',
+  focused_followup: 'Gezielte Prüfung der Originalprodukte'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
 export function escapeAnalysisText(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
+}
+
+export function renderFocusedFollowup(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.focused_followup;
+  if (source?.status !== 'CURRENT') return '';
+  const metrics = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const plots = (metrics.plot_files || []).filter((path) => /^lightcurves\/TIC_\d+_focus_event_\d+\.png$/.test(path));
+  return `<section class="vetting-progress-panel"><strong>Vertiefte Prüfung der Originaldaten</strong>
+    <p>${esc(metrics.interpretation_de)}</p>
+    <p>Radius und habitable Zone gelten nur unter der Annahme, dass das Signal ein Planet ist und die angenommene Periode stimmt.</p>
+    <p>${esc(metrics.product_count)} Archivprodukte verglichen · ${esc(metrics.single_event_injection_count)} künstliche Einzelereignisse geprüft. Dieser Empfindlichkeitstest bestätigt keine Umlaufperiode.</p>
+    ${plots.map((path, index) => `<a href="${esc(path)}" target="_blank" rel="noopener noreferrer">Originaldaten-Vergleich ${index + 1}</a>`).join(' · ')}
+  </section>`;
 }
 
 export function renderIntegratedAnalyses(candidate) {

@@ -70,12 +70,12 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(3);
+      expect(analysis.version).toBe(4);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
-      expect(Object.keys(analysis.sources)).toHaveLength(10);
+      expect(Object.keys(analysis.sources)).toHaveLength(11);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);

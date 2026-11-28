@@ -25,3 +25,14 @@ Verbesserungsbedarf:
   - Ergebnisse optional direkt als Level-4-kompatibles CSV/JSON exportieren.
   - Download-/Cache-Verhalten dokumentieren.
 
+
+Gezielter Sparse-Transit-Vergleich:
+  focus_transit_candidate.py vergleicht bereits geladene FITS-Produkte anhand
+  eines products.json-Manifests. Verwendet die Standardqualitaetsmaske,
+  vorzeichenbehaftete lokale Box-/Trendfits und mehrere zeitlich definierte
+  Glaettungsfenster. Berichtet fehlende beidseitige Basislinien ausdruecklich.
+  Perioden-Aliase werden nur gegen die vorhandene zeitliche Abdeckung geprueft.
+  Synthetische Einzelereignisse pruefen bekannte Zeitpunkte, keine blinde
+  Perioden-Wiederentdeckung. Diagnostische SNR sind keine Falschalarmp-Werte.
+  focused_analysis.json unter reports/tic*_focus/RUN/ wird von der Matrix als
+  focused_followup eingelesen und darf allein keine Planetenbestaetigung liefern.
