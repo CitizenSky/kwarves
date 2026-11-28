@@ -9,6 +9,8 @@ the flags instead of producing overconfident pseudo-posteriors.
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import argparse
 import csv
 import json
@@ -58,6 +60,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_ROOT, help="Output root.")
     parser.add_argument("--max-candidates", type=int, default=None, help="Maximum candidates.")
     parser.add_argument("--dry-run", action="store_true", help="List targets, but skip fitting and DB writes.")
+    parser.add_argument("--workers", type=int, default=2, help="Parallel model fits.")
     return parser.parse_args()
 
 
@@ -628,9 +631,12 @@ def main() -> int:
 
     rows: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
+    pool = ProcessPoolExecutor(max_workers=max(1, args.workers))
+    jobs = [pool.submit(analyze_candidate, candidate) for candidate in candidates]
     for idx, candidate in enumerate(candidates, start=1):
         try:
-            row = analyze_candidate(candidate)
+            row = jobs[idx - 1].result()
+            jobs[idx - 1] = None
             row["run_id"] = run_id
             row["output_dir"] = str(run_dir)
             rows.append(row)
@@ -653,6 +659,7 @@ def main() -> int:
             errors.append(err)
             logger.exception("TIC %s failed: %s", candidate.tic, err["error"])
 
+    pool.shutdown()
     write_csv(run_dir / "advanced_vetting_results.csv", rows)
     if errors:
         write_csv(run_dir / "errors.csv", errors)

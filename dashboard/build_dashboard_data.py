@@ -656,7 +656,7 @@ def load_level5_single_transit_data(root: Path = LEVEL5_SINGLE_TRANSIT_ROOT) -> 
     data: dict[int, dict[str, Any]] = {}
     if not root.exists():
         return data
-    for csv_path in sorted(root.glob("**/TIC_*_visible_single_transits_level5.csv")):
+    for csv_path in sorted(root.glob("**/TIC_*_visible_single_transits_level5.csv"), key=lambda path: (path.stat().st_mtime_ns, str(path))):
         match = re.search(r"TIC_(\d+)_visible_single_transits_level5\.csv$", csv_path.name)
         if not match:
             continue
@@ -804,7 +804,7 @@ def load_ttv_oc_metrics(root: Path = TTV_OC_ROOT) -> dict[int, dict[str, Any]]:
     data: dict[int, dict[str, Any]] = {}
     if not root.exists():
         return data
-    for csv_path in sorted(root.glob("**/TIC_*_oc_measurements.csv")):
+    for csv_path in sorted(root.glob("**/TIC_*_oc_measurements.csv"), key=lambda path: (path.stat().st_mtime_ns, str(path))):
         match = re.search(r"TIC_(\d+)_oc_measurements\.csv$", csv_path.name)
         if not match:
             continue

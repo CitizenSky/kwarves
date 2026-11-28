@@ -7,6 +7,8 @@ screening table and folders for manual review. TTV is deliberately ignored here.
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import argparse
 import csv
 import math
@@ -67,6 +69,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--limit", type=int, default=None, help="Maximum number of candidates.")
     parser.add_argument("--overwrite", action="store_true", help="Recreate category folders.")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel light-curve measurements.")
     return parser.parse_args()
 
 
@@ -177,7 +180,7 @@ def lightcurve_path(candidate: Candidate) -> Path:
 
 
 def reference_plot_path(tic: int) -> str:
-    matches = sorted(REFERENCE_PLOTS.glob(f"TIC_{tic}_*.png"))
+    matches = sorted(REFERENCE_PLOTS.glob(f"TIC_{tic}_*.png"), key=lambda path: path.stat().st_mtime_ns, reverse=True)
     return str(matches[0]) if matches else ""
 
 
@@ -429,9 +432,12 @@ def main() -> int:
     print(f"Kandidaten: {len(candidates)} | source={args.source}", flush=True)
 
     rows: list[dict[str, object]] = []
+    pool = ProcessPoolExecutor(max_workers=max(1, args.workers))
+    jobs = [pool.submit(measure_shape, candidate) for candidate in candidates]
     for idx, candidate in enumerate(candidates, start=1):
         try:
-            metrics = measure_shape(candidate)
+            metrics = jobs[idx - 1].result()
+            jobs[idx - 1] = None
             label, score, reason = classify(candidate, metrics)
             status = "ok"
         except Exception as exc:
@@ -463,6 +469,7 @@ def main() -> int:
         rows.append(row)
         print(f"{idx}/{len(candidates)} TIC {candidate.tic}: {label} score={score}", flush=True)
 
+    pool.shutdown()
     rows.sort(key=lambda r: (str(r["level2_planet_label"]), -float(r["level2_planet_score"])))
     for rank, row in enumerate(rows, start=1):
         row["level2_rank"] = rank

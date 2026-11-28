@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import csv
 import sqlite3
 from pathlib import Path
@@ -150,8 +152,10 @@ def plot_candidate(row: sqlite3.Row) -> tuple[str, str]:
     half_duration = duration_hours / 2.0
     zoom_hours = min(period * 12.0, max(6.0, 6.0 * duration_hours))
     zoom_mask = np.abs(phase_hours) <= zoom_hours
-    if np.count_nonzero(zoom_mask) < 20:
-        return "too_few_zoom_points", ""
+    limited_coverage = np.count_nonzero(zoom_mask) < 20
+    if limited_coverage:
+        zoom_mask = np.ones(len(phase_hours), dtype=bool)
+        zoom_hours = period * 12.0
 
     raw_t, raw_y = sample_arrays(time, rel_ppt, MAX_RAW_POINTS)
     fold_x = phase_hours[zoom_mask]
@@ -195,6 +199,8 @@ def plot_candidate(row: sqlite3.Row) -> tuple[str, str]:
     ax2.set_ylim(*robust_ylim(fold_y, min_abs=6.0))
     ax2.set_xlabel("Phase relativ zum Transitzentrum [Stunden]")
     ax2.set_ylabel("relative flux [ppt]")
+    if limited_coverage:
+        ax2.text(0.02, 0.96, "Insufficient coverage near expected transit; full phase shown", transform=ax2.transAxes, va="top", fontsize=8)
     ax2.grid(alpha=0.25)
 
     fig.tight_layout()
@@ -203,9 +209,19 @@ def plot_candidate(row: sqlite3.Row) -> tuple[str, str]:
     return "created", str(out_path)
 
 
+def plot_record(row: dict) -> tuple[str, str]:
+    try:
+        return plot_candidate(row)
+    except Exception as exc:
+        plt.close("all")
+        return f"error:{type(exc).__name__}", ""
+
+
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     rows = row_dicts()
+    pool = ProcessPoolExecutor(max_workers=4)
+    jobs = [pool.submit(plot_record, dict(row)) for row in rows]
     stats: dict[str, int] = {}
     with MANIFEST_PATH.open("w", newline="") as fh:
         writer = csv.DictWriter(
@@ -224,11 +240,7 @@ def main() -> int:
         )
         writer.writeheader()
         for idx, row in enumerate(rows, start=1):
-            try:
-                status, path = plot_candidate(row)
-            except Exception as exc:
-                plt.close("all")
-                status, path = f"error:{type(exc).__name__}", ""
+            status, path = jobs[idx - 1].result()
             stats[status] = stats.get(status, 0) + 1
             writer.writerow(
                 {
@@ -245,6 +257,7 @@ def main() -> int:
             )
             if idx % 100 == 0 or idx == len(rows):
                 print(f"{idx}/{len(rows)} Kandidaten verarbeitet | {stats}", flush=True)
+    pool.shutdown()
     print(f"Fertig. Output: {OUT_DIR}")
     print(f"Manifest: {MANIFEST_PATH}")
     print(stats)

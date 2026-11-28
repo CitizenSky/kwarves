@@ -208,6 +208,7 @@ def save_inventory(
         (tic,),
     ).fetchone()
     previous = {int(s) for s in old[0].split(",") if s.strip().isdigit()} if old else set()
+    current = previous | current
     new_sectors = current - previous
     changed = old is not None and bool(new_sectors)
     new_sectors_text = sector_text(new_sectors) if changed else ""

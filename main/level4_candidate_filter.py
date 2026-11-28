@@ -17,6 +17,8 @@ candidates_v2/rohdaten/kstars_active.
 
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
+
 import argparse
 import csv
 import io
@@ -118,6 +120,7 @@ def parse_args() -> argparse.Namespace:
         help="Write conservative SPC/RECHECK/FP_ART status back to candidate tables.",
     )
     parser.add_argument("--overwrite", action="store_true", help="Overwrite existing plots.")
+    parser.add_argument("--workers", type=int, default=4, help="Parallel diagnostic analyses; database writes stay in the parent process.")
     return parser.parse_args()
 
 
@@ -851,6 +854,16 @@ def write_readme() -> None:
     )
 
 
+def initialize_catalog_worker(toi, ps, args) -> None:
+    global worker_catalogs
+    worker_catalogs = (toi, ps, args)
+
+
+def analyze_catalog_candidate(candidate: Candidate) -> dict:
+    toi, ps, args = worker_catalogs
+    return analyze_candidate(candidate, toi, ps, args)
+
+
 def main() -> int:
     args = parse_args()
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
@@ -862,11 +875,14 @@ def main() -> int:
     toi, ps = load_external_catalogs(args.refresh_catalogs)
 
     conn = sqlite3.connect(DB_PATH)
+    pool = ProcessPoolExecutor(max_workers=max(1, args.workers), initializer=initialize_catalog_worker, initargs=(toi, ps, args))
+    jobs = [pool.submit(analyze_catalog_candidate, candidate) for candidate in candidates]
     rows: list[dict[str, Any]] = []
     try:
         for idx, candidate in enumerate(candidates, start=1):
             try:
-                row = analyze_candidate(candidate, toi, ps, args)
+                row = jobs[idx - 1].result()
+                jobs[idx - 1] = None
                 save_result_to_db(conn, candidate, row, args.apply_status)
                 rows.append(row)
                 log(f"{idx}/{len(candidates)} TIC {candidate.tic}: {row['level4_label']} score={row['level4_score']} {row['level4_reasons']}")
@@ -882,6 +898,7 @@ def main() -> int:
                 rows.append(row)
                 log(f"{idx}/{len(candidates)} TIC {candidate.tic}: ERROR {type(exc).__name__}: {exc}")
     finally:
+        pool.shutdown()
         conn.close()
 
     rows.sort(key=lambda r: (str(r.get("level4_label")), -safe_float(r.get("level4_score")), int(r.get("TIC", 0))))

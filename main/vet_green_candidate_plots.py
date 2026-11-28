@@ -18,11 +18,13 @@ import re
 import shutil
 import sqlite3
 from collections import Counter
+from functools import lru_cache
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+from build_candidate_matrix import load_level5_rows
 
 
 PROJECT_ROOT = Path(os.environ.get("ASTRO_PROJECT_ROOT", "/Users/koni/astro_projects"))
@@ -190,6 +192,10 @@ def load_tables() -> dict[str, dict[int, dict[str, Any]]]:
             read_csv_rows(LEVEL5_ROOT / "level5_06_bestanden" / "level5_all_6_summary.csv"),
             key="tic",
         ),
+        "level5_latest": load_level5_rows([
+            LEVEL5_ROOT / "level5_06_bestanden" / name for name in
+            ("green_purple_A_level5_summary.csv", "level5_all_6_summary.csv", "level5_recheck_summary.csv")
+        ]),
         "db_candidates": load_db_latest("candidates_v2"),
         "db_evidence": load_db_latest("evidence_vetting_results"),
         "db_advanced": load_db_latest("advanced_vetting_results"),
@@ -300,8 +306,22 @@ def load_json(path: Path | None) -> dict[str, Any]:
         return {}
 
 
+@lru_cache(maxsize=1)
+def level5_file_index(root: Path) -> dict[str, Path]:
+    files: dict[str, Path] = {}
+    for path in root.rglob("TIC_*"):
+        if not path.is_file():
+            continue
+        previous = files.get(path.name)
+        if previous is None or (path.stat().st_mtime_ns, str(path)) > (previous.stat().st_mtime_ns, str(previous)):
+            files[path.name] = path
+    return files
+
+
 def first_glob(pattern: str) -> Path | None:
-    matches = sorted(LEVEL5_ROOT.glob(pattern))
+    if pattern.startswith("**/") and not any(char in pattern[3:] for char in "*?["):
+        return level5_file_index(LEVEL5_ROOT).get(pattern[3:])
+    matches = sorted(LEVEL5_ROOT.glob(pattern), key=lambda path: (path.stat().st_mtime_ns, str(path)), reverse=True)
     return matches[0] if matches else None
 
 
@@ -596,7 +616,10 @@ def merge_candidate_row(
         "level5_all",
         "level5_recheck",
         "level5_final",
+        "level5_latest",
     ):
+        if name in {"level5_all", "level5_recheck", "level5_final"} and tic in tables.get("level5_latest", {}):
+            continue
         row.update(tables.get(name, {}).get(tic, {}))
     row.update(manifest_row)
     row["TIC"] = tic

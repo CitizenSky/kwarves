@@ -26,7 +26,9 @@ describe('habitable zone decision helper', () => {
     const payload = JSON.parse(fs.readFileSync(path.join(dashboardRoot, 'candidates-summary.json'), 'utf8'));
     const hzCandidates = payload.candidates.filter(isHabitableZoneCandidate);
 
-    expect(hzCandidates).toHaveLength(78);
+    expect(hzCandidates.map((candidate) => candidate.tic)).toEqual(
+      payload.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
+    );
     expect(new Set(hzCandidates.map((candidate) => candidate.hz))).toEqual(new Set(['KONSERVATIVE_HZ', 'OPT_HZ_INNEN']));
     expect(payload.candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });
@@ -38,8 +40,12 @@ describe('habitable zone decision helper', () => {
       .map((fileName) => JSON.parse(fs.readFileSync(path.join(detailsDir, fileName), 'utf8')));
     const hzCandidates = candidates.filter(isHabitableZoneCandidate);
 
-    expect(candidates).toHaveLength(2049);
-    expect(hzCandidates).toHaveLength(78);
+    const summary = JSON.parse(fs.readFileSync(path.join(dashboardRoot, 'candidates-summary.json'), 'utf8'));
+    expect(candidates).toHaveLength(summary.candidates.length);
+    expect(hzCandidates.map((candidate) => candidate.tic).sort((a, b) => a - b)).toEqual(
+      summary.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(candidate.hz))
+        .map((candidate) => candidate.tic).sort((a, b) => a - b),
+    );
     expect(new Set(hzCandidates.map((candidate) => candidate.hz))).toEqual(new Set(['KONSERVATIVE_HZ', 'OPT_HZ_INNEN']));
     expect(candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });

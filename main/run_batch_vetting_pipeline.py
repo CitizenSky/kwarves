@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from concurrent.futures import ProcessPoolExecutor
 import json
 import math
 import signal
@@ -24,6 +25,7 @@ from typing import Any
 
 from run_level5_green_purple_batch import Candidate as Level5Candidate
 from run_level5_green_purple_batch import process_candidate as process_level5_candidate
+from run_level5_green_purple_batch import ODD_EVEN_ROOT, write_summary
 from ttv_analyse import Candidate as TtvCandidate
 from ttv_analyse import analyze_candidate as process_ttv_candidate
 
@@ -67,6 +69,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=None, help="Optional safety limit for development runs.")
     parser.add_argument("--batch-size", type=int, default=50, help="Candidates per batch.")
     parser.add_argument("--resume", action="store_true", help="Skip TICs already marked done/skipped in the resume file.")
+    parser.add_argument("--overwrite", action="store_true", help="Recompute Level-5 and TTV artifacts from the current light curves.")
+    parser.add_argument("--workers", type=int, default=None, help="Parallel candidate workers; defaults to four for a full overwrite, otherwise one.")
     parser.add_argument("--offline-cache", action="store_true", help="Use local caches only; disables online Gaia fallback.")
     parser.add_argument("--skip-no-lightcurve", action="store_true", help="Skip candidates whose lightcurve CSV is missing.")
     parser.add_argument("--skip-not-enough-transits", action="store_true", help="Skip candidates with fewer than three visible/transit events.")
@@ -306,7 +310,7 @@ def process_one(candidate: BatchCandidate, args: argparse.Namespace) -> dict[str
     level5_payload = process_level5_candidate(
         to_level5_candidate(candidate),
         online_gaia_missing=not args.offline_cache,
-        overwrite=False,
+        overwrite=args.overwrite,
     )
     result["level5Status"] = level5_payload.get("status", "")
     result["level5Flags"] = ";".join(level5_payload.get("flags") or [])
@@ -328,7 +332,7 @@ def process_one(candidate: BatchCandidate, args: argparse.Namespace) -> dict[str
     ttv_row = process_ttv_candidate(
         to_ttv_candidate(candidate),
         min_points=10,
-        overwrite=False,
+        overwrite=args.overwrite,
     )
     result["ttvStatus"] = ttv_row.get("status", "")
     result["ttvPriority"] = ttv_row.get("priority", "")
@@ -363,6 +367,18 @@ def run_subprocess(cmd: list[str], cwd: Path) -> None:
     subprocess.run(cmd, cwd=cwd, check=True)
 
 
+def process_record(candidate: BatchCandidate, args: argparse.Namespace) -> dict[str, Any]:
+    try:
+        return process_one_with_timeout(candidate, args)
+    except Exception as exc:
+        return {
+            "tic": candidate.tic,
+            "status": "error",
+            "error": f"{type(exc).__name__}: {exc}",
+            "updatedAt": datetime.now().isoformat(timespec="seconds"),
+        }
+
+
 def rebuild_dashboard(args: argparse.Namespace) -> None:
     run_subprocess([sys.executable, "main/build_candidate_matrix.py"], SCRIPT_ROOT)
     dashboard_cmd = [sys.executable, "dashboard/build_dashboard_data.py"]
@@ -385,19 +401,14 @@ def main() -> int:
         batch_index = batch_start // batch_size + 1
         batch_rows: list[dict[str, Any]] = []
         print(f"[batch] {batch_index}: {batch_start + 1}-{batch_start + len(batch)} / {total}", flush=True)
-        for offset, candidate in enumerate(batch, start=1):
+        selected = [candidate for candidate in batch if not (
+            args.resume and processed.get(str(candidate.tic), {}).get("status") in {"processed", "skipped"}
+        )]
+        workers = max(1, args.workers or (4 if args.overwrite and args.all_candidates else 1))
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(process_record, selected, [args] * len(selected)))
+        for offset, (candidate, row) in enumerate(zip(selected, rows), start=1):
             key = str(candidate.tic)
-            if args.resume and key in processed and processed[key].get("status") in {"processed", "skipped"}:
-                continue
-            try:
-                row = process_one_with_timeout(candidate, args)
-            except Exception as exc:
-                row = {
-                    "tic": candidate.tic,
-                    "status": "error",
-                    "error": f"{type(exc).__name__}: {exc}",
-                    "updatedAt": datetime.now().isoformat(timespec="seconds"),
-                }
             append_result(row)
             processed[key] = {
                 "status": row.get("status"),
@@ -419,10 +430,19 @@ def main() -> int:
         rewrite_results_csv()
         print(f"[batch] {batch_index}: saved intermediate results", flush=True)
 
+    if args.overwrite and args.all_candidates:
+        payloads = []
+        for candidate in candidates:
+            if processed.get(str(candidate.tic), {}).get("status") != "processed":
+                continue
+            path = ODD_EVEN_ROOT / f"{candidate.rank:02d}_TIC_{candidate.tic}" / f"TIC_{candidate.tic}_odd_even_level5.json"
+            payloads.append(json.loads(path.read_text(encoding="utf-8")))
+        if payloads:
+            write_summary(payloads)
     if not args.no_dashboard_rebuild:
         rebuild_dashboard(args)
     print(f"[done] results={RESULTS_JSONL} resume={RESUME_PATH}", flush=True)
-    return 0
+    return int(any(item.get("status") == "error" for item in processed.values()))
 
 
 if __name__ == "__main__":
