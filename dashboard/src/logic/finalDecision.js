@@ -502,7 +502,7 @@ export function determineMatrixCell(signalQuality, dataQuality, status) {
   return signalQuality + "_" + dataQuality;
 }
 
-export function computeFinalDecision(candidate) {
+function computeFinalDecisionBase(candidate) {
   if (!candidate || typeof candidate !== "object") {
     return {
       status: "NO_PLANET",
@@ -871,5 +871,19 @@ export function computeFinalDecision(candidate) {
     not_run_checks: cats.notRun,
     blockers: cats.blockers.map(function(b) { return b.check + ": " + b.reason; }),
     check_tree: checkTree
+  };
+}
+
+export function computeFinalDecision(candidate) {
+  const result = computeFinalDecisionBase(candidate);
+  if (!(candidate?.analysisReviewRequired || candidate?.analysisIntegration?.reviewRequired)) return result;
+  const message = 'Unresolved integrated analysis findings require review';
+  const ready = /GREEN|EXOFOP/.test(result.vettingStage2Class || result.status || '');
+  return {
+    ...result,
+    ...(ready ? { status: 'YELLOW_RECHECK', vettingStage2Class: 'YELLOW_RECHECK', reason: message, decisionReason: message, next_action: 'manual_review_required' } : {}),
+    blockers: [...new Set([...(result.blockers || []), message])],
+    warnings: [...new Set([...(result.warnings || []), message])],
+    check_tree: [...(result.check_tree || []), { name: 'Integrated analyses', status: 'warning', reason: message }]
   };
 }

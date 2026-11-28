@@ -23,6 +23,33 @@ Reihenfolge:
   7. TTV-Grafiken, Kandidatenmatrix, HZ- und Prioritaetsberichte neu erstellen.
   8. Das vollstaendige Dashboard mit --require-complete exportieren.
 
+Gemeinsame Bewertung:
+
+  - build_candidate_matrix.py verwendet merge_candidate_analyses.py, um Level 2,
+    Level 4, Level 5, Evidenz, GP/BIC, FITS-Berichte, TLS/Artefaktpruefung, TTV,
+    SPC-Einzelfallpruefungen und historische Spezialberichte zusammenzufuehren.
+  - analysis_sources_json speichert je Quelle Ergebnis, Herkunft, Zeitpunkt,
+    Messwerte, Hinweise und Status CURRENT / STALE / NOT_COMPUTED. Die Quellen
+    untersuchen teilweise dieselben Daten; ihre Scores werden nicht als
+    unabhaengige Wahrscheinlichkeiten gemittelt oder nach Maximum ausgewaehlt.
+  - Der Matrixscore bleibt der Score der Kernpruefungen. Zusaetzliche negative
+    oder widerspruechliche Befunde verhindern eine automatische gruene Freigabe.
+    Sie machen aus einem Kandidaten nicht automatisch einen bestaetigten FP.
+  - Eingangsperiode, Epoche, Dauer, Tiefe, Kandidaten-ID und Zeitpunkt der
+    Lichtkurve werden soweit in der Quelle vorhanden auf Aktualitaet geprueft.
+  - TLS-Perioden und Injektionswiedergewinnung werden getrennt dokumentiert;
+    ein Prozent Periodentoleranz dient ausschliesslich als Nachpruefkriterium.
+  - TTV-Messungen allein fuehren nicht zu einer False-Positive-Einstufung.
+    Unvollstaendige FITS-Diagnostik und historische Berichte bleiben ergaenzend.
+  - Das Dashboard zeigt die Matrixwerte unveraendert. Die Detailansicht hat
+    einen aufklappbaren Bereich "Zusammengefuehrte Analysen". Violett als
+    Grundfarbe bedeutet mehr Daten; die HZ-Markierung wird getrennt gefuehrt.
+  - Bei Aenderungen an den Entscheidungsregeln muss VERSION im Merge-Modul
+    erhoeht werden, damit vorhandene Fingerprints nicht als aktuell gelten.
+  - Ein Eingabefingerprint erkennt spaeter fertig gewordene Analysen. Ohne
+    --no-auto-update baut der Dashboard-Exporter eine veraltete Matrix neu;
+    mit --no-auto-update stoppt er und nennt den notwendigen Matrix-Neubau.
+
 Grenzen und Fehlerbehandlung:
 
   - Ein fehlender neuer Signalfund behaelt die alte Ephemeride zur Nachpruefung;

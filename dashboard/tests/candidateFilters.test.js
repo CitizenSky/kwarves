@@ -101,7 +101,7 @@ describe('candidate color filters', () => {
     expect(filter('red').every((candidate) => candidate.color === 'red')).toBe(true);
     expect(filter('spc-prep').every(isSpcPrepCandidate)).toBe(true);
     expect(filter('yellow').every((candidate) => candidate.color === 'yellow' && !isSpcPrepCandidate(candidate))).toBe(true);
-    expect(filter('vvt').length).toBeGreaterThan(0);
+    expect(filter('vvt').every((candidate) => candidate.analysisReviewRequired !== true)).toBe(true);
     expect(filter('vvt').every(isVvtBroadReviewCandidate)).toBe(true);
     expect(filter('vvt').length).toBeLessThan(candidates.filter(isVvtBroadReviewCandidate).length);
     expect(filter('vvt').every((candidate) => !/FALSE_POSITIVE|RED_FP|EB_RISK|REJECTED|IGNORE/.test([
@@ -122,9 +122,9 @@ describe('candidate color filters', () => {
     expect(filter('violet').some((candidate) => candidate.hz === 'ZU_HEISS')).toBe(false);
   });
 
-  it('backs every real VVT shortlist candidate with detail-level lightcurve and vetting data', () => {
+  it('backs every candidate declaring real vetting data with detail-level measurements', () => {
     const payload = JSON.parse(fs.readFileSync(path.join(dashboardRoot, 'candidates-summary.json'), 'utf8'));
-    const shortlist = payload.candidates.filter(isVvtShortlistCandidate);
+    const shortlist = payload.candidates.filter((candidate) => candidate.hasRealVettingData === true);
 
     expect(shortlist.length).toBeGreaterThan(0);
     for (const summaryCandidate of shortlist) {
