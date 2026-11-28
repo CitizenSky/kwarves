@@ -14,9 +14,8 @@ SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits",
 
 
 def input_fingerprint(candidate: dict, records: dict) -> str:
-    fields = ("id", "TIC", "best_period", "transit_time", "duration", "depth", "status", "spc_class", "notes", "transit_count", "transit_snr", "sector_quality_summary")
     curve = Path(candidate.get("lightcurve_dir") or "")
-    payload = {"candidate": {key: candidate.get(key) for key in fields}, "sources": records,
+    payload = {"candidate": dict(candidate), "sources": records,
                "curve_mtime_ns": curve.stat().st_mtime_ns if curve.is_file() else None}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
