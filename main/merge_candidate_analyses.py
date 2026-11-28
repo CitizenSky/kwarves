@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 3
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports")
+VERSION = 4
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup")
 
 
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
@@ -147,6 +147,9 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
                 jobs = list(previous.get("jobs", []))
                 jobs.append({"name": job["name"], "exit_code": job["exit_code"]})
                 put(13096842, "special_reports", {"jobs": jobs}, run)
+    for path in (root / 'reports').glob('tic*_focus/*/focused_analysis.json'):
+        data = read_json(path)
+        put(data.get('TIC'), 'focused_followup', data, path)
     return sources
 
 
@@ -276,6 +279,10 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source["metrics"] = data
             source["result"] = "HISTORICAL_REPORTS"
             source["effect"] = "SUPPLEMENTARY_ONLY"
+        elif name == "focused_followup":
+            source["metrics"] = data.get("summary") or {}
+            source["result"] = data.get("status")
+            risks.extend(source["metrics"].get("review_flags") or [])
         if risks:
             source["effect"] = "REVIEW_REQUIRED"
             source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))
@@ -291,6 +298,10 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         reason += " Zusammengefuehrte Pruefhinweise: " + ", ".join(review) + "."
         next_step += " Offene Befunde der zusammengefuehrten Analysen pruefen."
     catalogue = identify_catalogue(candidate, records.get("catalogue_identity"))
+    focused = source_rows.get('focused_followup', {})
+    if focused.get('status') == 'CURRENT' and focused.get('flags'):
+        reason += ' ' + focused['metrics'].get('interpretation_de', '')
+        next_step = focused['metrics'].get('next_step_de') or next_step
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],

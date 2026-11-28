@@ -1,10 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { renderIntegratedAnalyses } from '../src/components/integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup } from '../src/components/integratedAnalyses.js';
 import { evaluateVvt } from '../src/logic/vvtScoring.js';
 import { computeFinalDecision } from '../src/logic/finalDecision.js';
 import { isVvtShortlistCandidate } from '../src/logic/candidateFilters.js';
 
 describe('integrated analyses', () => {
+  it('shows current focused findings with conditional size/HZ and only safe plot links', () => {
+    const candidate = { analysisIntegration: { sources: { focused_followup: { status: 'CURRENT', metrics: {
+      interpretation_de: '<risk>', product_count: 7, single_event_injection_count: 54,
+      plot_files: ['lightcurves/TIC_229902009_focus_event_1.png','javascript:alert(1)']
+    } } } } };
+    const html = renderFocusedFollowup(candidate);
+    expect(html).toContain('&lt;risk&gt;');
+    expect(html).toContain('Radius und habitable Zone gelten nur unter der Annahme');
+    expect(html).toContain('lightcurves/TIC_229902009_focus_event_1.png');
+    expect(html).not.toContain('javascript:');
+    candidate.analysisIntegration.sources.focused_followup.status = 'STALE';
+    expect(renderFocusedFollowup(candidate)).toBe('');
+  });
   it('shows source freshness, independent scores and safely escaped findings', () => {
     const html = renderIntegratedAnalyses({ analysisIntegration: { reviewRequired: true, sources: {
       evidence: { status: 'CURRENT', effect: 'REVIEW_REQUIRED', result: '<script>alert(1)</script>', metrics: { evidence_score: 75 }, flags: ['SAP_ONLY_SIGNAL'] },

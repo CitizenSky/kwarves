@@ -107,6 +107,10 @@ def candidate_from_row(row: pd.Series, fallback_id: int) -> AdvancedCandidate:
 def load_candidates_from_csv(path: Path, args: argparse.Namespace) -> list[AdvancedCandidate]:
     df = pd.read_csv(path)
     candidates = [candidate_from_row(row, idx + 1) for idx, row in df.iterrows()]
+    # An explicitly requested target must not silently disappear through the
+    # automatic batch recommendation filter.
+    if args.tic:
+        return filter_candidates(candidates, args)
     if "bayes_recommended" in df.columns:
         recommended = pd.to_numeric(df["bayes_recommended"], errors="coerce").fillna(0).astype(int)
         candidates = [cand for cand, keep in zip(candidates, recommended) if keep]
@@ -155,11 +159,12 @@ def load_candidates_from_db(db_path: Path, args: argparse.Namespace) -> list[Adv
             LEFT JOIN candidates_v2 c
               ON c.TIC=e.TIC AND c.id=e.candidate_id
             WHERE (
-              e.bayes_recommended=1
+              ?=1
+              OR e.bayes_recommended=1
               OR e.evidence_class IN ('SPC_STRONG','SPC_FOLLOWUP_READY','SPC_RV_NEEDED')
             )
             """
-            params: list[Any] = []
+            params: list[Any] = [int(bool(args.tic))]
             if args.tic:
                 placeholders = ",".join("?" for _ in args.tic)
                 sql += f" AND e.TIC IN ({placeholders})"
@@ -185,12 +190,13 @@ def load_candidates_from_db(db_path: Path, args: argparse.Namespace) -> list[Adv
               AND duration IS NOT NULL
               AND depth IS NOT NULL
               AND (
-                COALESCE(spc_class, '') IN ('SPC-A','SPC-B','SPC-C')
+                ?=1
+                OR COALESCE(spc_class, '') IN ('SPC-A','SPC-B','SPC-C')
                 OR COALESCE(status, '') LIKE 'SPC%'
                 OR COALESCE(hz_class, hz_status, '') IN ('KONSERVATIVE_HZ','OPT_HZ_INNEN','OPT_HZ_AUSSEN')
               )
             """
-            params = []
+            params = [int(bool(args.tic))]
             if args.tic:
                 placeholders = ",".join("?" for _ in args.tic)
                 sql += f" AND TIC IN ({placeholders})"

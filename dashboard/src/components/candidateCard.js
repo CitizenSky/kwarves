@@ -4,7 +4,7 @@ import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, cand
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
-import { renderIntegratedAnalyses } from './integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
 
 export function candidateChip(candidate) {
@@ -398,6 +398,7 @@ export function renderSelected() {
     ` : ""}
     ${renderCandidateSummaryHeader(candidate)}
     ${renderCatalogueStatus(candidate)}
+    ${renderFocusedFollowup(candidate)}
     ${renderIntegratedAnalyses(candidate)}
     ${renderVettingProgressTree(candidate)}
     ${renderBlockingIssuesPanel(candidate)}
