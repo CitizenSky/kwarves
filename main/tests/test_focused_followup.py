@@ -56,6 +56,7 @@ class FocusedFollowupTest(unittest.TestCase):
         result=integrate(base,candidate,{'focused_followup':record})
         self.assertEqual((result['status_color'],result['evidence_score']),('YELLOW',96))
         self.assertEqual(result['next_step'],'Resolve product mismatch')
+        self.assertEqual(result['sap_pdcsap_match'],'MISMATCH')
         record['data']['period']=11
         result=integrate(base,candidate,{'focused_followup':record})
         self.assertEqual(result['status_color'],'GREEN')

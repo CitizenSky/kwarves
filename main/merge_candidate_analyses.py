@@ -302,12 +302,16 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     if focused.get('status') == 'CURRENT' and focused.get('flags'):
         reason += ' ' + focused['metrics'].get('interpretation_de', '')
         next_step = focused['metrics'].get('next_step_de') or next_step
+    sap_comparison = base.get('sap_pdcsap_match', '')
+    if 'FOCUS_SIGNAL_NOT_REPRODUCED_IN_SAP_QLP' in focused.get('flags', []) and focused.get('status') == 'CURRENT':
+        sap_comparison = 'MISMATCH'
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
                "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
     return {**base, "status": status, "status_color": color, "extended_class": extended,
+            "sap_pdcsap_match": sap_comparison,
             "decision_reason": reason, "next_step": next_step,
             "analysis_status": "REVIEW_REQUIRED" if review else "CONSISTENT",
             "analysis_review_required": int(bool(review)), "analysis_flags": ";".join(review),
