@@ -91,6 +91,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
         updated = input_fingerprint(self.candidate, {"tls_artifact": self.record({"candidate_period_days": 10})})
         self.assertNotEqual(original, updated)
         self.assertEqual(updated, input_fingerprint(dict(self.candidate), {"tls_artifact": self.record({"candidate_period_days": 10})}))
+        self.assertNotEqual(original, input_fingerprint({**self.candidate, "stellar_radius": 1.2}, {}))
 
     def test_export_refuses_late_analysis_when_automatic_rebuild_is_disabled(self):
         module_path = Path(__file__).resolve().parents[2] / "dashboard/build_dashboard_data.py"
