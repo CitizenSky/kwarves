@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-VERSION = 1
+VERSION = 2
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports")
 
 
@@ -280,6 +280,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     if review:
         if color == "GREEN":
             status, color, extended = "SPC_ART", "YELLOW", "SPC_ART"
+            reason = "Kernpruefung zunaechst positiv; zusaetzliche Befunde verhindern eine automatische SPC-Freigabe."
+            next_step = "Widerspruechliche Zusatzbefunde manuell klaeren, bevor ein Level-6-Dossier oder eine Freigabe vorbereitet wird."
         reason += " Zusammengefuehrte Pruefhinweise: " + ", ".join(review) + "."
         next_step += " Offene Befunde der zusammengefuehrten Analysen pruefen."
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records),
