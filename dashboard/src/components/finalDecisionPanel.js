@@ -219,7 +219,7 @@ export function renderFinalDecisionPanel(candidate) {
   return '<div class="fd-panel">' +
     '<button class="fd-toggle" type="button" aria-expanded="' + String(!collapsed) + '" data-fd-target="' + panelContentId + '">' +
       '<span class="fd-toggle-icon">' + toggleIcon + '</span>' +
-      '<span class="fd-toggle-label">FINAL DECISION</span>' +
+      '<span class="fd-toggle-label">GESAMTBEWERTUNG</span>' +
       '<span class="fd-badge ' + statusClass + '">' + statusLabel + '</span>' +
     '</button>' +
       '<div id="' + panelContentId + '" class="fd-content"' + (collapsed ? ' style="display:none"' : "") + '>' +

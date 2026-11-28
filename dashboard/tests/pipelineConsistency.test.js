@@ -78,6 +78,7 @@ describe('pipeline end-to-end consistency', () => {
       expect(detail.color).toBe({ GREEN: 'green', YELLOW: 'yellow', PURPLE: 'violet', RED: 'red', GRAY: 'gray' }[analysis.decision.color]);
       expect(detail.matrixClass).toBe(analysis.decision.class);
       expect(detail.evidenceScore).toBe(analysis.decision.score);
+      expect(detail.finalDecision.status).toBe({ SPC: 'GREEN_SPC', SPC_ART: 'PURPLE_SPC_ART', NEEDS_MORE_DATA: 'YELLOW_RECHECK', FP: 'RED_FP', IGNORE: 'LOW_CONFIDENCE' }[analysis.decision.status]);
       for (const field of ['matrixStatus', 'matrixColor', 'matrixClass', 'evidenceScore', 'decisionReason', 'nextStep', 'analysisReviewRequired']) {
         expect(candidate[field]).toEqual(detail[field]);
       }

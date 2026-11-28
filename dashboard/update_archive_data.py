@@ -27,7 +27,10 @@ def write_json(path: Path, payload: dict) -> None:
 
 
 def refresh_tess(summary: dict, stamp: str) -> int:
-    candidates = [item for item in summary["candidates"] if item.get("status") in DEFAULT_SOURCE_STATUSES]
+    candidates = [item for item in summary["candidates"] if (
+        str(item.get("matrixColor")).upper() != "RED" if item.get("matrixColor")
+        else item.get("status") in DEFAULT_SOURCE_STATUSES
+    )]
     try:
         available = fetch_tess_sectors([item["tic"] for item in candidates])
     except (OSError, RuntimeError) as exc:

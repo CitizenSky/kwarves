@@ -31,4 +31,13 @@ describe('integrated analyses', () => {
       evidenceScore: 99, vvtBlockingIssues: [], hasRealVettingData: true, lightcurveImg: 'real.png' };
     expect(isVvtShortlistCandidate(candidate)).toBe(false);
   });
+  it('keeps a diagnostic FP label from overwriting the shared data-limited classification', () => {
+    const candidate = { matrixStatus: 'NEEDS_MORE_DATA', analysisStatus: 'REVIEW_REQUIRED',
+      decisionReason: 'More data needed', nextStep: 'Wait for sectors',
+      finalDecision: { status: 'RED_FP', vettingStage2Class: 'RED_FP', check_tree: [{ name: 'Decision', status: 'failed' }] } };
+    const decision = computeFinalDecision(candidate);
+    expect(decision.status).toBe('YELLOW_RECHECK');
+    expect(decision.reason).toBe('More data needed');
+    expect(decision.check_tree.filter((item) => item.name === 'Decision')).toHaveLength(1);
+  });
 });
