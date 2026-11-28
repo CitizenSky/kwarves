@@ -13,6 +13,19 @@ VERSION = 1
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports")
 
 
+def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
+    decision = integration.get("decision") or {}
+    if not decision:
+        return diagnostic
+    status = {"SPC": "GREEN_SPC", "SPC_ART": "PURPLE_SPC_ART", "NEEDS_MORE_DATA": "YELLOW_RECHECK", "FP": "RED_FP", "IGNORE": "LOW_CONFIDENCE"}.get(decision.get("status"), "LOW_CONFIDENCE")
+    action = {"FP": "exclude", "NEEDS_MORE_DATA": "wait_for_more_sectors", "IGNORE": "wait_for_more_transits"}.get(decision.get("status"), "manual_review_required")
+    tree = [item for item in diagnostic.get("check_tree", []) if item.get("name") != "Decision"]
+    tree.append({"name": "Decision", "status": "passed" if status == "GREEN_SPC" else "failed" if status == "RED_FP" else "warning", "reason": reason})
+    return {**diagnostic, "diagnosticStatus": diagnostic.get("status"), "diagnosticReason": diagnostic.get("reason"),
+            "status": status, "vettingStage2Class": status, "reason": reason, "decisionReason": reason,
+            "next_action": action, "suggestedAction": next_step, "check_tree": tree}
+
+
 def input_fingerprint(candidate: dict, records: dict) -> str:
     curve = Path(candidate.get("lightcurve_dir") or "")
     payload = {"candidate": dict(candidate), "sources": records,

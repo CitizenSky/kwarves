@@ -876,6 +876,18 @@ function computeFinalDecisionBase(candidate) {
 
 export function computeFinalDecision(candidate) {
   const result = computeFinalDecisionBase(candidate);
+  if (candidate?.analysisStatus || candidate?.analysisIntegration?.version) {
+    const decision = candidate.analysisIntegration?.decision || { status: candidate.matrixStatus };
+    const status = { SPC: 'GREEN_SPC', SPC_ART: 'PURPLE_SPC_ART', NEEDS_MORE_DATA: 'YELLOW_RECHECK', FP: 'RED_FP', IGNORE: 'LOW_CONFIDENCE' }[decision.status] || 'LOW_CONFIDENCE';
+    const message = 'Unresolved integrated analysis findings require review';
+    const review = candidate.analysisReviewRequired || candidate.analysisIntegration?.reviewRequired;
+    const tree = (result.check_tree || []).filter((item) => item.name !== 'Decision');
+    tree.push({ name: 'Decision', status: status === 'GREEN_SPC' ? 'passed' : status === 'RED_FP' ? 'failed' : 'warning', reason: candidate.decisionReason || '' });
+    return { ...result, diagnosticStatus: result.diagnosticStatus || result.status,
+      status, vettingStage2Class: status, reason: candidate.decisionReason || '', decisionReason: candidate.decisionReason || '',
+      suggestedAction: candidate.nextStep || '', check_tree: tree,
+      blockers: [...new Set([...(result.blockers || []), ...(review ? [message] : [])])] };
+  }
   if (!(candidate?.analysisReviewRequired || candidate?.analysisIntegration?.reviewRequired)) return result;
   const message = 'Unresolved integrated analysis findings require review';
   const ready = /GREEN|EXOFOP/.test(result.vettingStage2Class || result.status || '');

@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from merge_candidate_analyses import integrate, load_sources, input_fingerprint, VERSION
+from merge_candidate_analyses import integrate, load_sources, input_fingerprint, canonical_final_decision, VERSION
 
 
 class AnalysisIntegrationTest(unittest.TestCase):
@@ -86,6 +86,13 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertEqual(len(sources), 10)
         self.assertTrue(all(source["status"] == "NOT_COMPUTED" for source in sources.values()))
 
+    def test_diagnostic_fp_cannot_override_canonical_data_limited_decision(self):
+        diagnostic = {"status": "RED_FP", "check_tree": [{"name": "Decision", "status": "failed"}]}
+        final = canonical_final_decision(diagnostic, {"decision": {"status": "NEEDS_MORE_DATA"}}, "Data limited", "Wait")
+        self.assertEqual(final["status"], "YELLOW_RECHECK")
+        self.assertEqual(final["diagnosticStatus"], "RED_FP")
+        self.assertEqual(len(final["check_tree"]), 1)
+
     def test_late_analysis_changes_the_persisted_input_fingerprint(self):
         original = input_fingerprint(self.candidate, {})
         updated = input_fingerprint(self.candidate, {"tls_artifact": self.record({"candidate_period_days": 10})})
@@ -111,6 +118,20 @@ class AnalysisIntegrationTest(unittest.TestCase):
                 report.parent.mkdir(parents=True);report.write_text(json.dumps({"tic_id":123,"candidate_period_days":10,"flux_products":{}}))
                 with self.assertRaisesRegex(RuntimeError, "Integrated matrix outdated"):
                     builder.ensure_integrated_matrix_current(args, rows)
+
+    def test_archive_watch_keeps_data_limited_candidates_with_canonical_status(self):
+        module_path = Path(__file__).resolve().parents[2] / "dashboard/update_archive_data.py"
+        sys.path.insert(0, str(module_path.parent))
+        spec = importlib.util.spec_from_file_location("archive_updater_test", module_path)
+        updater = importlib.util.module_from_spec(spec);spec.loader.exec_module(updater)
+        summary = {"candidates": [
+            {"tic": 1, "status": "NEEDS_MORE_DATA", "matrixColor": "PURPLE"},
+            {"tic": 2, "status": "IGNORE", "matrixColor": "GRAY"},
+            {"tic": 3, "status": "FP", "matrixColor": "RED"},
+        ]}
+        with patch.object(updater, "fetch_tess_sectors", return_value={1: set(), 2: set()}) as fetch:
+            self.assertEqual(updater.refresh_tess(summary, "2026-11-28"), 0)
+            fetch.assert_called_once_with([1, 2])
 
 
 if __name__ == "__main__":

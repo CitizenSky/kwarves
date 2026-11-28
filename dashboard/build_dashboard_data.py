@@ -2357,6 +2357,9 @@ def build_candidate(
         final_decision["check_tree"] = [*(final_decision.get("check_tree") or []), {"name": "Integrated analyses", "status": "warning", "reason": message}]
         if re.search("GREEN|EXOFOP", final_decision.get("vettingStage2Class") or final_decision.get("status") or ""):
             final_decision.update(status="YELLOW_RECHECK", vettingStage2Class="YELLOW_RECHECK", reason=message, decisionReason=message, next_action="manual_review_required")
+    if analysis_integration:
+        from merge_candidate_analyses import canonical_final_decision
+        final_decision = canonical_final_decision(final_decision, analysis_integration, decision_reason, next_step)
     if not matrix and final_decision.get("vettingStage2Class") == "WAIT_FOR_TESS":
         color = "gray"
         matrix_status = "WAIT_FOR_TESS"
