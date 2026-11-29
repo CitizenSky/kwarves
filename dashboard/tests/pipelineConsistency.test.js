@@ -54,6 +54,30 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('includes every current HZ candidate, including gray cases, in the follow-up', () => {
+    const candidates = readJson('candidates-summary.json').candidates;
+    const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(row.hz));
+    expect(hz.length).toBeGreaterThan(0);
+    for (const row of candidates) {
+      const detail = readJson(row.detailsPath);
+      const source = detail.analysisIntegration.sources.hz_followup;
+      if (hz.includes(row)) {
+        expect(source.status).toBe('CURRENT');
+        expect(source.metrics.status).toBe(row.hzFollowupStatus);
+        expect(source.metrics.usable_events).toBe(row.hzPixelUsableEvents);
+        expect(source.metrics.detected_events).toBe(row.hzPixelDetectedEvents);
+        expect(source.metrics.hgca.status).toBe(row.hgcaStatus);
+        expect(detail.analysisIntegration.sources.gaia_dr3.status).toBe('CURRENT');
+        expect(typeof detail.gaiaSourceId).toBe('string');
+        expect(detail.gaiaSourceId).toBe(detail.analysisIntegration.sources.gaia_dr3.metrics.source_id);
+        for (const plot of source.metrics.plot_files || []) {
+          expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
+        }
+      } else {
+        expect(source.status).toBe('NOT_COMPUTED');
+      }
+    }
+  }, 20000);
   it('uses the canonical integrated decision in every summary, detail and matrix row', () => {
     const summary = readJson('candidates-summary.json');
     const sourceRows = new Map();
@@ -70,12 +94,12 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(5);
+      expect(analysis.version).toBe(6);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
-      expect(Object.keys(analysis.sources)).toHaveLength(12);
+      expect(Object.keys(analysis.sources)).toHaveLength(13);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);

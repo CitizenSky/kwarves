@@ -1,10 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review } from '../src/components/integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderHzFollowup } from '../src/components/integratedAnalyses.js';
 import { evaluateVvt } from '../src/logic/vvtScoring.js';
 import { computeFinalDecision } from '../src/logic/finalDecision.js';
 import { isVvtShortlistCandidate } from '../src/logic/candidateFilters.js';
 
 describe('integrated analyses', () => {
+  it('keeps HZ pixel detections, catalogue availability and planet validation separate', () => {
+    const candidate = { analysisIntegration: { sources: { hz_followup: { status: 'CURRENT', metrics: {
+      interpretation_de: '<uncertain>', usable_events: 3, detected_events: 2,
+      hgca: { status: 'HGCA_ACCELERATION_REVIEW', matches: [{ HIP: '104214', chi_squared_constant_pm_2dof: 317 }] },
+      harps: { status: 'MEASUREMENTS_AVAILABLE', measurement_count: 45 },
+      plot_files: ['lightcurves/TIC_123_hz_pixel_0.png', 'javascript:alert(1)']
+    } } } } };
+    const html = renderHzFollowup(candidate);
+    expect(html).toContain('&lt;uncertain&gt;');
+    expect(html).toContain('bestätigt noch keinen Planeten');
+    expect(html).toContain('45 öffentliche RV-Messungen');
+    expect(html).toContain('kein RV-Bahnfit');
+    expect(html).toContain('HIP 104214');
+    expect(html).not.toContain('javascript:');
+    candidate.analysisIntegration.sources.hz_followup.status = 'STALE';
+    expect(renderHzFollowup(candidate)).toBe('');
+  });
+  it('shows distinct NSS solutions and official Gaia identity links without counting planets', () => {
+    const html = renderGaiaDr3Review({ analysisIntegration: { sources: { gaia_dr3: { status: 'CURRENT', metrics: {
+      nss_solutions: [{ solution_type: 'SB2', period_days: 5.9773 }, { solution_type: 'OrbitalTargetedSearch', period_days: 32.266 }],
+      association: { original_source_id: '111', resolved_source_id: '222' }
+    } } } } });
+    expect(html).toContain('SB2: 5.97730 Tage');
+    expect(html).toContain('nicht automatisch mehrere Begleiter');
+    expect(html).toContain('DR2 111 → DR3 222');
+  });
   it('shows Gaia diagnostics without claiming a planet or a measured orbit', () => {
     const candidate = { analysisIntegration: { sources: { gaia_dr3: { status: 'CURRENT', metrics: {
       ruwe: 1.122, astrometric_excess_noise_mas: .096, nss_query_complete: true,

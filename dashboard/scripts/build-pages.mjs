@@ -31,6 +31,9 @@ try {
   await copyFile(new URL('../candidates-summary.json', import.meta.url), distCandidateSummary);
   await cp(new URL('../candidate-details', import.meta.url), distCandidateDetails, { recursive: true });
   await copyFile(new URL('../dashboard-notifications.js', import.meta.url), distNotifications);
+  for (const file of ['hz-followup-summary.csv', 'hz-followup-run.json']) {
+    await copyFile(new URL(`../${file}`, import.meta.url), new URL(`../dist/${file}`, import.meta.url));
+  }
 } finally {
   await writeFile(pagesIndex, originalIndex);
 }

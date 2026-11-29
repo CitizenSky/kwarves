@@ -4,7 +4,8 @@ const LABELS = {
   full_fits: 'Ergänzende FITS-Prüfung', tls_artifact: 'TLS-/Artefaktprüfung',
   ttv: 'Transitzeitvariationen', spc_assessment: 'SPC-Einzelfallprüfung', special_reports: 'Historische Spezialberichte',
   focused_followup: 'Gezielte Prüfung der Originalprodukte',
-  gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter'
+  gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter',
+  hz_followup: 'HZ-Nachprüfung / Pixel, HGCA und HARPS'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
@@ -36,9 +37,41 @@ export function renderGaiaDr3Review(candidate) {
     <p>${esc(m.interpretation_de)}</p>
     <p>RUWE: <strong>${fmt(m.ruwe)}</strong> · astrometrische Zusatzstreuung: <strong>${fmt(m.astrometric_excess_noise_mas)} mas</strong> · formale Signifikanz D: ${fmt(m.astrometric_excess_noise_significance, 2)}.</p>
     <p>Begleitertabellen: ${m.nss_query_complete ? 'alle vier erfolgreich geprüft' : 'Abfrage unvollständig'} · veröffentlichte Lösungen: ${m.nss_query_complete ? esc(Object.values(m.nss_rows || {}).filter(Number.isFinite).reduce((sum, n) => sum + n, 0)) : 'nicht vollständig geklärt'}.</p>
+    ${(m.nss_solutions || []).length ? `<p>${m.nss_solutions.map((s) => `${esc(s.solution_type)}: ${fmt(s.period_days, 5)} Tage`).join(' · ')}. Mehrere Lösungen bedeuten nicht automatisch mehrere Begleiter. SB2 bezeichnet ein Doppelsternspektrum mit Linien beider Sterne; eine Katalogperiode ist dem TESS-Signal nicht automatisch zugeordnet.</p>` : ''}
+    ${m.association ? `<p>Offizielle eindeutige Gaia-Zuordnung: DR2 ${esc(m.association.original_source_id)} → DR3 ${esc(m.association.resolved_source_id)}.</p>` : ''}
     <p>Radialgeschwindigkeit: ${fmt(m.radial_velocity_kms)} km/s · Konstantheitsprüfung p = ${fmt(m.rv_chisq_pvalue)}. Die mittlere Geschwindigkeit ist keine Wackelamplitude.</p>
     <p>${esc(m.limitations_de)}</p>
     <small>Gaia DR3 ${esc(m.source_id)} · ${esc(m.data_origin)} · Abfrage ${esc(m.retrieved_at_utc)}</small>
+  </section>`;
+}
+
+export function renderHzFollowup(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.hz_followup;
+  if (source?.status !== 'CURRENT') return '';
+  const m = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const hgca = m.hgca || {};
+  const harps = m.harps || {};
+  const plots = (m.plot_files || []).filter((path) => /^lightcurves\/TIC_\d+_hz_pixel_\d+\.png$/.test(path));
+  const hgcaText = hgca.status === 'HGCA_ACCELERATION_REVIEW'
+    ? 'Beschleunigungshinweis im kalibrierten Hipparcos–Gaia-Katalog; bekannte Begleiter und perspektivische Effekte im Kontext prüfen.'
+    : hgca.status === 'HGCA_MATCH_NO_STRONG_ACCELERATION_FLAG'
+      ? 'Katalogtreffer ohne starken Beschleunigungshinweis in dieser Prüfung.'
+      : hgca.status === 'NO_MATCH_IN_HGCA_EDR3' ? 'Kein Treffer im HGCA-Katalog; keine Beschleunigungsgrenze abgeleitet.' : 'HGCA-Prüfung nicht vollständig verfügbar.';
+  return `<section class="vetting-progress-panel"><strong>HZ-Nachprüfung · eigene Pixelphotometrie und Zusatzkataloge</strong>
+    <p>${esc(m.interpretation_de)}</p>
+    <p>FFI-Abschnitte: ${esc(m.pixel_sectors_audited)} von ${esc(m.pixel_sectors_available)} ausgewertet · vorhergesagte Ereignisse: ${esc(m.covered_events)} · ausreichend abgedeckt: ${esc(m.usable_events)} · mit diagnostischem SNR ≥ 3: ${esc(m.detected_events)}.</p>
+    <p>Ereigniszählung aus der Referenzblende mit 1,5 Pixel Radius, Hintergrundabzug und Trendkorrektur mit 2-Tage-Fenster; zusätzlich wurden andere Blenden und Trendfenster geprüft.</p>
+    <p>Native Archivlichtkurven: ${esc(m.native_products_audited)} Produkte geprüft · SAP/PDCSAP-Widersprüche mit ausreichender Empfindlichkeit: ${esc((m.native_product_disagreements || []).length)}.</p>
+    <p>Die eigene Extraktion und Archivlichtkurven verwenden dieselben TESS-Beobachtungen. Eine wiedergefundene Absenkung bestätigt noch keinen Planeten. Radius und habitable Zone bleiben von Signal und angenommener Periode abhängig.</p>
+    <p>${esc(m.single_event_injections)} künstliche Einzelereignisse zu bekannten Zeiten geprüft; keine blinde Vollständigkeitsmessung. Nicht durch die Abtastung ausgeschlossene Alternativperioden: ${esc(m.alternative_periods_not_excluded_by_sampling)}${m.alias_scan_performed ? '' : ' (kein Alias-Test möglich)'}.</p>
+    <p>Differenzbilder: ${esc(m.localization_offset_reviews || 0)} Hinweise auf einen möglichen Quellenversatz, jeweils manuell zu prüfen. Archivfehler: ${esc(m.archive_errors)}.</p>
+    <p><strong>HGCA:</strong> ${hgcaText} ${(hgca.matches || []).map((r) => `HIP ${esc(r.HIP)}, χ² = ${esc(r.chi_squared_constant_pm_2dof)} (2 Freiheitsgrade)`).join(' · ')} Keine automatische Zuordnung zu dieser TESS-Periode.</p>
+    <p><strong>HARPS:</strong> ${harps.status === 'MEASUREMENTS_AVAILABLE' ? `${esc(harps.measurement_count)} öffentliche RV-Messungen gefunden; Identität und Instrumentepochen vor einem Bahnfit prüfen.` : harps.status === 'NO_MATCH_IN_HARPS_RVCAT_V1' ? 'Kein Treffer in HARPS_RVCAT_V1; andere Archive können Daten enthalten.' : 'Verfügbarkeit oder Zuordnung noch ungeklärt.'} Es wurde kein RV-Bahnfit durchgeführt.</p>
+    <p>${esc(m.next_step_de)}</p>
+    <small>Auswertung: ${esc(source.updatedAt)}. Später verfügbare Archivdaten benötigen eine erneute wissenschaftliche Auswertung.</small>
+    <p><a href="hz-followup-summary.csv" download>Gesamtauswertung aller geprüften HZ-Kandidaten (CSV)</a></p>
+    ${plots.map((path, index) => `<a href="${esc(path)}" target="_blank" rel="noopener noreferrer">Pixel- und Differenzbild ${index + 1}</a>`).join(' · ')}
   </section>`;
 }
 
