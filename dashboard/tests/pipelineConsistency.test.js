@@ -54,6 +54,25 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('publishes a Gaia review for every candidate without inferring planet multiplicity', () => {
+    const manifest = readJson('gaia-astrometry-run.json');
+    const candidates = readJson('candidates-summary.json').candidates;
+    expect(manifest.targets).toBe(candidates.length);
+    const reviewed = new Map(manifest.candidates.map((row) => [row.tic, row]));
+    expect(reviewed.size).toBe(candidates.length);
+    expect(manifest.planet_multiplicity_determined).toBe(0);
+    for (const candidate of candidates) {
+      const row = reviewed.get(candidate.tic);
+      const detail = readJson(candidate.detailsPath);
+      const source = detail.analysisIntegration.sources.gaia_dr3;
+      expect(source.status).toBe('CURRENT');
+      expect(source.metrics.status).toBe(row.gaia_status);
+      expect(candidate.gaiaAstrometryStatus).toBe(row.gaia_status);
+      expect(source.metrics.source_id).toBe(row.dr3_source_id);
+      expect(typeof source.metrics.source_id).toBe('string');
+      expect(source.metrics.planet_multiplicity_status).toBe('NOT_DETERMINABLE_FROM_DR3_CATALOGUE');
+    }
+  }, 20000);
   it('publishes exactly the deep review manifest and keeps summary/detail results consistent', () => {
     const manifest = readJson('hz-deep-run.json');
     const targets = new Set(manifest.candidates.map((r) => r.tic));

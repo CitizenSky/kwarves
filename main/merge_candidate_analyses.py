@@ -156,6 +156,12 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     for path in (root / 'reports/hz_followup').glob('*/TIC_*/gaia_astrometry_review.json'):
         data = read_json(path)
         put(data.get('TIC'), 'gaia_dr3', data, path)
+    for run in (root / 'reports/gaia_all_candidates').glob('*'):
+        if not (run / 'complete.json').is_file():
+            continue
+        for path in run.glob('TIC_*/gaia_astrometry_review.json'):
+            data = read_json(path)
+            put(data.get('TIC'), 'gaia_dr3', data, path)
     for path in (root / 'reports/hz_followup').glob('*/TIC_*/hz_followup.json'):
         data = read_json(path)
         if data.get('published_summary_ready'):
