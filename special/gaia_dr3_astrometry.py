@@ -37,7 +37,7 @@ def summarize(query_result, source_id):
     elif ruwe is not None and ruwe>1.4:
         status='ASTROMETRY_NEEDS_REVIEW';interpretation='RUWE erhöht, aber keine veröffentlichte NSS-Lösung. Ursache ungeklärt; kein Planetenbeleg.'
     elif noise is not None and noise>0 and sig is not None and sig>2:
-        status='EXCESS_NOISE_WITHOUT_NSS_SOLUTION';interpretation='Kleine formal signifikante astrometrische Zusatzstreuung, keine veröffentlichte Bahn- oder Beschleunigungslösung. Kein belastbarer Nachweis eines planetaren Sternwackelns.'
+        status='EXCESS_NOISE_WITHOUT_NSS_SOLUTION';interpretation='Formal signifikante astrometrische Zusatzstreuung, keine veröffentlichte Bahn- oder Beschleunigungslösung. Kein belastbarer Nachweis eines planetaren Sternwackelns.'
     else:
         status='NO_STRONG_CATALOGUE_INDICATOR';interpretation='Keine starke Auffälligkeit in den geprüften DR3-Katalogindikatoren. Kleine Planeten sind dadurch nicht ausgeschlossen.'
     result=dict(status=status,interpretation_de=interpretation,source_id=str(source_id),ruwe=ruwe,
@@ -48,6 +48,7 @@ def summarize(query_result, source_id):
         visibility_periods_used=number(row,'visibility_periods_used'),
         ipd_frac_multi_peak=number(row,'ipd_frac_multi_peak'),
         parallax_mas=number(row,'parallax'),parallax_error_mas=number(row,'parallax_error'),
+        ra_deg=number(row,'ra'),dec_deg=number(row,'dec'),reference_epoch=number(row,'ref_epoch'),
         pmra_masyr=number(row,'pmra'),pmdec_masyr=number(row,'pmdec'),
         radial_velocity_kms=number(row,'radial_velocity'),radial_velocity_error_kms=number(row,'radial_velocity_error'),
         rv_nb_transits=number(row,'rv_nb_transits'),rv_chisq_pvalue=number(row,'rv_chisq_pvalue'),
@@ -55,6 +56,11 @@ def summarize(query_result, source_id):
         data_origin='Gaia DR3 via Gaia@AIP TAP',retrieved_at_utc=query_result.get('retrieved_at_utc'),
         source_url='https://gaia.aip.de/metadata/gaiadr3/gaia_source/',
         limitations_de='DR3 liefert hier keine astrometrischen Einzelmessungen zum eigenen Bahnfit. Excess noise ist keine Bahnamplitude; seine Signifikanz ist kein Gauß-Sigma-Planetennachweis. Unauffällige Katalogindikatoren schließen kleine Planeten nicht aus.')
+    result['nss_solutions'] = [dict(table=name, solution_type=r.get('nss_solution_type'),
+        period_days=number(r,'period'), period_error_days=number(r,'period_error'),
+        eccentricity=number(r,'eccentricity'), significance=number(r,'significance'),
+        goodness_of_fit=number(r,'goodness_of_fit'))
+        for name in NSS_TABLES for r in tables.get(name,{}).get('data',[])]
     return result
 
 

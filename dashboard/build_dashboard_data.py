@@ -2261,8 +2261,16 @@ def build_candidate(
     period = safe_float(merged.get("best_period")) or 0.0
     snr = safe_float(merged.get("transit_snr")) or 0.0
     gaia_source_id = parse_gaia_source_id(merged.get("gaia_id"))
+    original_gaia_source_id = gaia_source_id
     coord_from_cache = gaia_cache.get(gaia_source_id) if gaia_source_id else None
     gaia_coord = coord_from_cache or gaia_row or {}
+    current_gaia = json.loads(matrix.get('analysis_sources_json') or '{}').get('sources', {}).get('gaia_dr3', {})
+    if current_gaia.get('status') == 'CURRENT':
+        metrics = current_gaia.get('metrics') or {}
+        if metrics.get('ra_deg') is not None and metrics.get('dec_deg') is not None:
+            gaia_source_id = parse_gaia_source_id(metrics.get('source_id')) or gaia_source_id
+            gaia_coord = {**gaia_coord, 'ra': metrics['ra_deg'], 'dec': metrics['dec_deg'],
+                          'parallax': metrics.get('parallax_mas'), 'ruwe': metrics.get('ruwe')}
     map_coord, map_source = build_map_coordinates(tic, distance, snr, max_distance, gaia_coord)
     candidate_folder = clean_text(merged.get("candidate_folder") or matrix.get("level0_candidate_folder"))
     lightcurve_img = ""
@@ -2476,7 +2484,8 @@ def build_candidate(
         "period": round(period, 4),
         "radius": round(safe_float(merged.get("planet_radius_earth")) or 0.0, 2),
         "snr": round(snr, 2),
-        "gaiaSourceId": gaia_source_id,
+        "gaiaSourceId": str(gaia_source_id) if gaia_source_id else None,
+        "gaiaOriginalSourceId": str(original_gaia_source_id) if original_gaia_source_id != gaia_source_id else None,
         "raDeg": safe_float(gaia_coord.get("ra")) if gaia_coord else None,
         "decDeg": safe_float(gaia_coord.get("dec")) if gaia_coord else None,
         "parallaxMas": safe_float(gaia_coord.get("parallax")) if gaia_coord else None,
@@ -2493,6 +2502,11 @@ def build_candidate(
         "candidate_flags": candidate_flags,
         "evidenceScore": evidence_score,
         "analysisIntegration": analysis_integration,
+        "hzFollowupStatus": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics') or {}).get('status'),
+        "hzPixelUsableEvents": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics') or {}).get('usable_events'),
+        "hzPixelDetectedEvents": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics') or {}).get('detected_events'),
+        "hgcaStatus": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics', {}).get('hgca') or {}).get('status'),
+        "harpsMeasurementCount": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics', {}).get('harps') or {}).get('measurement_count'),
         "catalogueReference": analysis_integration.get("catalogue") or {},
         "catalogueStatus": (analysis_integration.get("catalogue") or {}).get("status", "NOT_CHECKED"),
         "catalogueLabel": (analysis_integration.get("catalogue") or {}).get("label", "Katalogabgleich nicht verfügbar"),
@@ -2789,6 +2803,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
         "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource",
         "matrixStatus", "matrixColor", "matrixClass", "matrixScoreBand",
         "analysisReviewRequired", "analysisStatus",
+        "hzFollowupStatus", "hzPixelUsableEvents", "hzPixelDetectedEvents", "hgcaStatus", "harpsMeasurementCount",
         "catalogueStatus", "catalogueLabel", "cataloguePlanetNames", "catalogueToiIds",
         "displayLabels", "candidateFlags", "followupStrength", "decisionReason", "nextStep",
         "visibleTransits", "transits", "matrixVisibleTransits", "matrixTransits",
@@ -2805,6 +2820,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
 
 
 def write_candidate_summary_data(data: dict[str, Any]) -> None:
+    previous_summary = json.loads(CANDIDATE_SUMMARY_PATH.read_text()) if CANDIDATE_SUMMARY_PATH.exists() else {}
     summary_payload = {
         "generatedAt": data.get("generatedAt"),
         "summary": data.get("summary"),
@@ -2814,6 +2830,8 @@ def write_candidate_summary_data(data: dict[str, Any]) -> None:
         "splitDataVersion": 1,
         "detailsPattern": "candidate-details/TIC_{tic}.json",
     }
+    if 'archiveWatch' in previous_summary:
+        summary_payload['archiveWatch'] = previous_summary['archiveWatch']
     CANDIDATE_SUMMARY_PATH.write_text(
         json.dumps(summary_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",

@@ -39,6 +39,28 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertTrue(result["next_step"].startswith("Widerspruechliche Zusatzbefunde manuell klaeren"))
         self.assertNotIn("Level6-Dossier vorbereiten", result["next_step"])
 
+    def test_hz_followup_retains_core_score_and_excludes_changed_ephemerides(self):
+        self.candidate['gaia_id']='111'
+        data={'period':10.,'epoch':100.,'duration':.2,'summary':{
+            'status':'SIGNAL_NOT_ESTABLISHED','usable_events':3,'detected_events':0,
+            'plot_paths':['/private/report.png'],'plot_files':['lightcurves/TIC_123_hz_pixel_0.png'],
+            'review_flags':['HZ_PIXEL_SIGNAL_NOT_ESTABLISHED'],'next_step_de':'Review original pixels',
+            'hgca':{'status':'NO_MATCH_IN_HGCA_EDR3'},'harps':{'measurement_count':0}}}
+        result=integrate(self.base,self.candidate,{'hz_followup':self.record(data)})
+        self.assertEqual((result['status_color'],result['evidence_score']),('YELLOW',96))
+        self.assertEqual(result['hz_pixel_detected_events'],0)
+        self.assertEqual(result['next_step'],'Review original pixels')
+        metrics=json.loads(result['analysis_sources_json'])['sources']['hz_followup']['metrics']
+        self.assertNotIn('plot_paths',metrics)
+        self.assertEqual(len(metrics['plot_files']),1)
+        data['period']=11.
+        stale=integrate(self.base,self.candidate,{'hz_followup':self.record(data)})
+        self.assertIsNone(stale['hz_pixel_detected_events'])
+        self.assertEqual(stale['status_color'],'GREEN')
+        data['period']=10.;data['input_gaia_id']='222'
+        stale=integrate(self.base,self.candidate,{'hz_followup':self.record(data)})
+        self.assertIn('INPUT_GAIA_ID_CHANGED',stale['analysis_sources_json'])
+
     def test_positive_model_cannot_override_hard_rejection(self):
         base = {**self.base, "status": "FP", "status_color": "RED", "extended_class": "EB_RISK"}
         result = integrate(base, self.candidate, {"gp_bic": self.record({"period": 10, "bayes_class": "BAYES_STRONG", "delta_bic": 1000})})
@@ -86,7 +108,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
     def test_missing_optional_analyses_are_explicit_not_passed(self):
         result = integrate(self.base, self.candidate, {})
         sources = json.loads(result["analysis_sources_json"])["sources"]
-        self.assertEqual(len(sources), 12)
+        self.assertEqual(len(sources), 13)
         self.assertTrue(all(source["status"] == "NOT_COMPUTED" for source in sources.values()))
 
     def test_diagnostic_fp_cannot_override_canonical_data_limited_decision(self):
@@ -102,6 +124,19 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertNotEqual(original, updated)
         self.assertEqual(updated, input_fingerprint(dict(self.candidate), {"tls_artifact": self.record({"candidate_period_days": 10})}))
         self.assertNotEqual(original, input_fingerprint({**self.candidate, "stellar_radius": 1.2}, {}))
+
+    def test_science_rebuild_preserves_cloud_archive_watch_state(self):
+        module_path = Path(__file__).resolve().parents[2] / 'dashboard/build_dashboard_data.py'
+        spec = importlib.util.spec_from_file_location('dashboard_writer_test', module_path)
+        builder = importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'candidates-summary.json'
+            path.write_text(json.dumps({'archiveWatch': {'latestGaiaRelease': 3}, 'candidates': [{'tic': 999}]}))
+            with patch.object(builder, 'CANDIDATE_SUMMARY_PATH', path):
+                builder.write_candidate_summary_data({'candidates': [{'tic':123}], 'generatedAt':'now'})
+            result = json.loads(path.read_text())
+            self.assertEqual(result['archiveWatch'], {'latestGaiaRelease':3})
+            self.assertEqual([r['tic'] for r in result['candidates']], [123])
 
     def test_export_refuses_late_analysis_when_automatic_rebuild_is_disabled(self):
         module_path = Path(__file__).resolve().parents[2] / "dashboard/build_dashboard_data.py"

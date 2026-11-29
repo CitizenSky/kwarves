@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 5
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3")
+VERSION = 6
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup")
 
 
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
@@ -153,6 +153,13 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     for path in (root / 'reports').glob('tic*_gaia_dr3/*/gaia_astrometry_review.json'):
         data = read_json(path)
         put(data.get('TIC'), 'gaia_dr3', data, path)
+    for path in (root / 'reports/hz_followup').glob('*/TIC_*/gaia_astrometry_review.json'):
+        data = read_json(path)
+        put(data.get('TIC'), 'gaia_dr3', data, path)
+    for path in (root / 'reports/hz_followup').glob('*/TIC_*/hz_followup.json'):
+        data = read_json(path)
+        if data.get('published_summary_ready'):
+            put(data.get('TIC'), 'hz_followup', data, path)
     return sources
 
 
@@ -161,6 +168,8 @@ def freshness(record: dict, candidate: dict) -> list[str]:
     if "database_snapshot" in data:
         data = data["database_snapshot"].get("candidates_v2") or {}
     reasons = []
+    if data.get('input_gaia_id') is not None and str(data['input_gaia_id']) != str(candidate.get('gaia_id')):
+        reasons.append('INPUT_GAIA_ID_CHANGED')
     period = number(candidate.get("best_period"))
     other = next((number(data[k]) for k in ("period", "best_period", "period_days", "period_input", "candidate_period_days") if number(data.get(k)) is not None), None)
     if period and other is not None and not math.isclose(period, other, rel_tol=1e-5, abs_tol=1e-7):
@@ -204,7 +213,15 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         data = record["data"]
         # Gaia catalogue astrometry is independent of TESS epochs and LC files.
         if name == 'gaia_dr3':
-            stale = [] if str(data.get('source_id')) == str(candidate.get('gaia_id')) else ['GAIA_SOURCE_ID_CHANGED']
+            association = data.get('association') or {}
+            link = association.get('link') or {}
+            original, resolved = str(candidate.get('gaia_id')), str(data.get('source_id'))
+            linked = (association.get('method') == 'gaiadr3.dr2_neighbourhood'
+                and str(association.get('original_source_id')) == original
+                and str(association.get('resolved_source_id')) == resolved
+                and str(link.get('dr2_source_id')) == original and str(link.get('dr3_source_id')) == resolved
+                and association.get('match_count') == 1 and association.get('ambiguous') is False)
+            stale = [] if original == resolved or linked else ['GAIA_SOURCE_ID_CHANGED']
         else:
             stale = freshness(record, candidate)
         source = {"status": "STALE" if stale else "CURRENT", "effect": "EXCLUDED" if stale else "INFORMATION",
@@ -295,8 +312,14 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source['result'] = source['metrics'].get('status')
             if source['result'] == 'EXCESS_NOISE_WITHOUT_NSS_SOLUTION':
                 risks.append('GAIA_EXCESS_NOISE_REQUIRES_CONTEXT')
-            elif source['result'] in {'ASTROMETRY_NEEDS_REVIEW','NSS_SOLUTION_REPORTED','INCOMPLETE_NSS_CHECK'}:
+            elif source['result'] in {'ASTROMETRY_NEEDS_REVIEW','NSS_SOLUTION_REPORTED','INCOMPLETE_NSS_CHECK','GAIA_SOURCE_UNRESOLVED'}:
                 risks.append('GAIA_' + source['result'])
+        elif name == 'hz_followup':
+            source['metrics'] = {k: v for k, v in (data.get('summary') or {}).items()
+                                 if k not in {'plot_paths', 'localization_statuses'}}
+            source['result'] = source['metrics'].get('status')
+            risks.extend(source['metrics'].get('review_flags') or [])
+            source['effect'] = 'SUPPLEMENTARY_ONLY'
         if risks:
             source["effect"] = "REVIEW_REQUIRED"
             source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))
@@ -319,12 +342,24 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     sap_comparison = base.get('sap_pdcsap_match', '')
     if 'FOCUS_SIGNAL_NOT_REPRODUCED_IN_SAP_QLP' in focused.get('flags', []) and focused.get('status') == 'CURRENT':
         sap_comparison = 'MISMATCH'
+    hz_review = source_rows.get('hz_followup', {})
+    if hz_review.get('status') == 'CURRENT':
+        reason += ' ' + hz_review['metrics'].get('interpretation_de', '')
+        next_step = hz_review['metrics'].get('next_step_de') or next_step
+        if 'HZ_NATIVE_SAP_PDCSAP_DISAGREEMENT' in hz_review.get('flags', []):
+            sap_comparison = 'MISMATCH'
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
                "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
+    hz_metrics = hz_review.get('metrics', {}) if hz_review.get('status') == 'CURRENT' else {}
     return {**base, "status": status, "status_color": color, "extended_class": extended,
+            "hz_followup_status": hz_metrics.get('status'),
+            "hz_pixel_usable_events": hz_metrics.get('usable_events'),
+            "hz_pixel_detected_events": hz_metrics.get('detected_events'),
+            "hgca_status": (hz_metrics.get('hgca') or {}).get('status'),
+            "harps_measurement_count": (hz_metrics.get('harps') or {}).get('measurement_count'),
             "sap_pdcsap_match": sap_comparison,
             "decision_reason": reason, "next_step": next_step,
             "analysis_status": "REVIEW_REQUIRED" if review else "CONSISTENT",

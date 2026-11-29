@@ -9,6 +9,19 @@ from gaia_dr3_astrometry import NSS_TABLES,summarize,reflex_scale
 from merge_candidate_analyses import integrate
 
 class GaiaDr3AstrometryTest(unittest.TestCase):
+    def test_official_unique_dr2_link_is_required_for_changed_source_identity(self):
+        candidate={'id':1,'TIC':123,'gaia_id':'111','best_period':10.}
+        base={'status':'SPC','status_color':'GREEN','extended_class':'SPC_STRONG','evidence_score':96,'decision_reason':'Core','next_step':'Review'}
+        association={'method':'gaiadr3.dr2_neighbourhood','original_source_id':'111','resolved_source_id':'222',
+                     'match_count':1,'ambiguous':False,'link':{'dr2_source_id':'111','dr3_source_id':'222'}}
+        data={'source_id':'222','association':association,'summary':{'status':'NO_STRONG_CATALOGUE_INDICATOR'}}
+        record={'data':data,'timestamp':'2000-01-01','path':'gaia.json'}
+        def state():
+            result=integrate(base,candidate,{'gaia_dr3':record})
+            return json.loads(result['analysis_sources_json'])['sources']['gaia_dr3']['status']
+        self.assertEqual(state(),'CURRENT')
+        association['ambiguous']=True;self.assertEqual(state(),'STALE')
+        association['ambiguous']=False;association['link']['dr3_source_id']='333';self.assertEqual(state(),'STALE')
     def fixture(self):
         row={'source_id':'1264654395913772416','ruwe':'1.122','astrometric_excess_noise':'.096','astrometric_excess_noise_sig':'16.42','duplicated_source':'False'}
         tables={name:{'status':'SUCCESS','rows':0,'data':[]} for name in NSS_TABLES}

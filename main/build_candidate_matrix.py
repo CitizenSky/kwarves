@@ -115,6 +115,11 @@ FIELDS = [
     "analysis_review_required",
     "analysis_flags",
     "analysis_sources_json",
+    "hz_followup_status",
+    "hz_pixel_usable_events",
+    "hz_pixel_detected_events",
+    "hgca_status",
+    "harps_measurement_count",
     "catalogue_status",
     "catalogue_names",
     "catalogue_json",
@@ -1057,6 +1062,11 @@ def ensure_table(conn: sqlite3.Connection) -> None:
         "analysis_review_required": "INTEGER",
         "analysis_flags": "TEXT",
         "analysis_sources_json": "TEXT",
+        "hz_followup_status": "TEXT",
+        "hz_pixel_usable_events": "INTEGER",
+        "hz_pixel_detected_events": "INTEGER",
+        "hgca_status": "TEXT",
+        "harps_measurement_count": "INTEGER",
         "individual_transit_count": "INTEGER",
         "visible_transit_count": "INTEGER",
         "robust_transit_count": "INTEGER",
@@ -1181,7 +1191,7 @@ def write_html(rows: list[dict[str, Any]]) -> None:
         f"<p>Updated: {html.escape(datetime.now().isoformat(timespec='seconds'))} | Candidates: {len(rows)}</p>",
         "<table><thead><tr>",
     ]
-    headers = ["TIC", "Local status", "Color", "Score", "P", "Rp", "SNR", "Ntr", "Shape", "Odd/Even", "Secondary", "Reason", "Next step", "Catalogue identity (TIC + period)"]
+    headers = ["TIC", "Local status", "Color", "Score", "P", "Rp", "SNR", "Ntr", "Shape", "Odd/Even", "Secondary", "Reason", "Next step", "Catalogue identity (TIC + period)", "HZ pixel follow-up", "HGCA / HARPS"]
     parts.extend(f"<th>{h}</th>" for h in headers)
     parts.append("</tr></thead><tbody>")
     for row in rows_sorted:
@@ -1202,6 +1212,10 @@ def write_html(rows: list[dict[str, Any]]) -> None:
             row["decision_reason"],
             row["next_step"],
             f"{row.get('catalogue_status', 'NOT_CHECKED')} {row.get('catalogue_names', '')}",
+            (f"{row['hz_followup_status']} | {row['hz_pixel_detected_events']} / {row['hz_pixel_usable_events']} Ereignisse"
+             if row.get('hz_followup_status') else 'Nicht berechnet'),
+            (f"{row['hgca_status']} | HARPS: {row['harps_measurement_count']}"
+             if row.get('hz_followup_status') else 'Nicht berechnet'),
         ]
         for idx, cell in enumerate(cells):
             td_class = " class='num'" if idx in {0, 3, 4, 5, 6, 7} else ""
