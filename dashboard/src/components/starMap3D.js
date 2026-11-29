@@ -2,6 +2,8 @@ import { state, colors, mapZoom } from '../state.js';
 import { els, data, three, isSpcPrepCandidate, selectedMapFocus } from '../dataLoader.js';
 import { filteredCandidates } from './candidateList.js';
 
+const MAP_GROUPS = ["green", "spc-prep", "yellow", "red", "violet", "gray"];
+
 export function map3dPosition(candidate) {
   return {
     x: candidate.map.x * 1.85,
@@ -31,7 +33,7 @@ export function update3dData() {
   if (!state.sceneReady) return;
   const candidates = filteredCandidates().filter((candidate) => candidate.color !== "gray");
   const temp = new THREE.Object3D();
-  ["green", "spc-prep", "yellow", "red", "gray"].forEach((key) => {
+  MAP_GROUPS.forEach((key) => {
     const subset = candidates.filter((candidate) => key === "spc-prep" ? isSpcPrepCandidate(candidate) : (!isSpcPrepCandidate(candidate) && candidate.color === key));
     subset.forEach((candidate, index) => {
       const position = map3dPosition(candidate);
@@ -131,7 +133,7 @@ export function init3dMap() {
 
   const groups = {};
   const maxInstances = Math.max(1, (data.candidates || []).length);
-  ["green", "spc-prep", "yellow", "red", "gray"].forEach((key) => {
+  MAP_GROUPS.forEach((key) => {
     const geometry = new THREE.SphereGeometry(0.0065, 12, 10);
     const material = new THREE.MeshBasicMaterial({
       color: key === "spc-prep" ? colors.spcPrep : colors[key],

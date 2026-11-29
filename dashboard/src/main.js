@@ -5,6 +5,7 @@ import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSI
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { draw2dMap } from './components/starMap2D.js';
 import { init3dMap, update3dData, update3dSelection, resize3d } from './components/starMap3D.js';
+import { setupColorFilterControls } from './logic/colorFilterControls.js';
 import { renderTable, renderTopCandidates, renderFollowupCandidates, renderVisitorKpis, renderKpis, filteredCandidates, publicCandidatePool, publicVisibleCandidates, setFollowupCollapsed } from './components/candidateList.js';
 import { renderSelected, renderYellowReasonPanel } from './components/candidateCard.js';
 import { renderMatrixStats, renderVisitorTimeline, renderLabelLegend } from './components/matrixView.js';
@@ -946,6 +947,8 @@ export function applyLanguageToUi() {
   setLegendText("#mapPanel .map-note .legend-item:nth-child(5)", t("map_legend_violet"));
   setText("#mapPanel .map-note .legend-item:nth-child(6)", t("map_legend_selected"));
   setLegendText("#mapPanel .map-note .legend-item:nth-child(7)", t("map_legend_sun"));
+  setText('[data-map-legend-filter="all"]', t('filter_all'));
+  setText('[data-map-legend-filter="violet"]', t('filter_violet'));
   setText("#mapPanel .map-side .notice", currentMapNoticeText());
   setText("#mapPanel .map-status:nth-of-type(1) span", labels.mapSelected);
   setText("#mapPanel .map-status:nth-of-type(2) span", labels.mapObserved);
@@ -1135,16 +1138,13 @@ document.querySelectorAll("[data-doc-anchor]").forEach((link) => {
   });
 });
 
-document.querySelectorAll("[data-color-filter]").forEach((button) => {
-  button.addEventListener("click", () => {
-    state.colorFilter = button.dataset.colorFilter;
-    document.querySelectorAll("[data-color-filter]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    state.tablePage = 0;
+const colorFilterControls = setupColorFilterControls({
+  root: document, state,
+  onChange: () => {
     draw2dMap();
     update3dData();
     renderTable();
-  });
+  }
 });
 
 document.querySelectorAll("[data-map-mode]").forEach((button) => {
@@ -1400,12 +1400,7 @@ document.getElementById("openCurveCandidate").addEventListener("click", () => {
 });
 
 document.getElementById("focusHz").addEventListener("click", () => {
-  state.colorFilter = "violet";
-  document.querySelectorAll("[data-color-filter]").forEach((item) => item.classList.remove("active"));
-  document.querySelector('[data-color-filter="violet"]').classList.add("active");
-  renderTable();
-  draw2dMap();
-  update3dData();
+  colorFilterControls.setFilter('violet');
   showToast(t("toast_filter_hz"));
 });
 

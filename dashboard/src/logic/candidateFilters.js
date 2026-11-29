@@ -140,6 +140,8 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
       return true;
     case 'violet':
       return isHabitableZoneCandidate(candidate);
+    case 'needs-data':
+      return ['PURPLE', 'VIOLET'].includes(normalize(candidate?.matrixColor)) || (!candidate?.matrixColor && candidate?.color === 'violet');
     case 'spc-prep':
       return isSpcPrepCandidate(candidate);
     case 'vvt':

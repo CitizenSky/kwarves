@@ -1530,6 +1530,21 @@
         gap: 8px;
       }
 
+      .map-note button.legend-item {
+        color: var(--ink);
+      }
+
+      .map-note button.legend-item:hover,
+      .map-note button.legend-item.active {
+        border-color: var(--green);
+        background: var(--soft);
+      }
+
+      .map-note button.legend-item:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 2px;
+      }
+
       .legend-item {
         gap: 6px;
         min-height: 28px;
