@@ -120,7 +120,7 @@ def run_batch(run, targets, batch_size=75, refresh=False):
     if failed_queries:
         raise RuntimeError(f'{len(failed_queries)} candidates have failed catalogue queries; resume before publishing')
     with (run / 'gaia_astrometry_summary.csv').open('w', newline='') as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
     summary = {'targets': len(rows), 'completed_at_utc': datetime.now(timezone.utc).isoformat(),
