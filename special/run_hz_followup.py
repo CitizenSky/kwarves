@@ -28,11 +28,16 @@ def initialize(run):
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path);p.add_argument('--workers',type=int,default=3)
  p.add_argument('--rebuild-dashboard',action='store_true',help='Rebuild local matrix and dashboard after the complete batch; does not push Git')
+ p.add_argument('--deep-review',action='store_true',help='Run PRF, period and sensitivity follow-up for every few-event case')
  args=p.parse_args();run=args.run_dir or ROOT/'reports/hz_followup'/datetime.now().strftime('%Y%m%d_%H%M%S')
  initialize(run)
  stages=[['special/hz_catalogue_followup.py','--run-dir',str(run)],
          ['special/hz_followup_batch.py','--run-dir',str(run),'--workers',str(args.workers),'--retry-errors'],
          ['special/finalize_hz_followup.py','--run-dir',str(run)]]
+ if args.deep_review:
+  deep=ROOT/'reports/hz_deep_followup'/run.name
+  stages.extend([['special/hz_deep_followup.py','--source-run',str(run),'--run-dir',str(deep)],
+                 ['special/finalize_hz_deep_followup.py','--run-dir',str(deep)]])
  if args.rebuild_dashboard:stages.extend([['main/build_candidate_matrix.py','--no-color-index'],['dashboard/build_dashboard_data.py','--no-auto-update','--require-complete']])
  for stage in stages:subprocess.run([sys.executable,*stage],cwd=SCRIPTS,check=True)
  print('Complete:',run)

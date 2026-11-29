@@ -99,7 +99,7 @@ def main() -> int:
             ("ttv_graphics", [python, "main/ttv_make_graphics.py"]),
             ("matrix", [python, "main/build_candidate_matrix.py", "--no-color-index"]),
             ("dashboard_hz_inputs", [python, "dashboard/build_dashboard_data.py", "--no-auto-update", "--require-complete"]),
-            ("hz_followup", [python, "special/run_hz_followup.py", "--rebuild-dashboard"]),
+            ("hz_followup", [python, "special/run_hz_followup.py", "--deep-review", "--rebuild-dashboard"]),
             ("hz_review", [python, "main/build_green_purple_hz_review.py"]),
             ("level5_priority", [python, "main/build_level5_spc_followup_priority.py"]),
             ("green_review", [python, "main/vet_green_candidate_plots.py"]),

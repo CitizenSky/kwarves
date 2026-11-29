@@ -5,7 +5,8 @@ const LABELS = {
   ttv: 'Transitzeitvariationen', spc_assessment: 'SPC-Einzelfallprüfung', special_reports: 'Historische Spezialberichte',
   focused_followup: 'Gezielte Prüfung der Originalprodukte',
   gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter',
-  hz_followup: 'HZ-Nachprüfung / Pixel, HGCA und HARPS'
+  hz_followup: 'HZ-Nachprüfung / Pixel, HGCA und HARPS',
+  hz_deep: 'Vertiefte HZ-Prüfung / PRF, Perioden und Empfindlichkeit'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
@@ -75,6 +76,35 @@ export function renderHzFollowup(candidate) {
   </section>`;
 }
 
+export function renderHzDeep(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.hz_deep;
+  if (source?.status !== 'CURRENT') return '';
+  const m = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const n = m.nominal_period_test || {};
+  const sourceLabels = {
+    SOURCE_UNRESOLVED_LOW_SNR: 'Signal zu schwach für eine belastbare Quellenzuordnung',
+    SOURCE_UNRESOLVED_BROAD: 'Quellenposition bleibt unscharf',
+    SOURCE_MODEL_UNRESOLVED: 'Szenenmodell oder Nachbarkatalog reicht nicht aus',
+    SOURCE_MODEL_UNAVAILABLE: 'PRF-Modellierung nicht verfügbar',
+    OFFSET_REQUIRES_REVIEW: 'Mögliche Nachbarquelle: manuelle Prüfung erforderlich',
+    TARGET_REGION_COMPATIBLE_NOT_VALIDATED: 'Mit Zielsternregion vereinbar; kein Planetenbeleg'
+  };
+  const plots = (m.plot_files || []).filter((p) => /^lightcurves\/TIC_\d+_deep_(?:prf|controls)\.png$/.test(p));
+  return `<section class="vetting-progress-panel"><strong>Vertiefte HZ-Prüfung · Quelle, Wiederholung und Empfindlichkeit</strong>
+    <p>${esc(m.interpretation_de)}</p>
+    <p><strong>Quellenmodell:</strong> ${esc(sourceLabels[m.source_status] || m.source_status)}. Offizielle TESS-Pixelantwort (SPOC-PRF), Gaia-Nachbarn und zeitlich geblockte Rauschtests. Die Häufigkeit einer Quellenwahl im Bootstrap ist keine Planeten- oder Quellenwahrscheinlichkeit.</p>
+    <p><strong>Wiederholung bei der angenommenen Periode:</strong> ${esc(n.additional_covered_events)} weitere ausreichend abgedeckte Termine, ${esc(n.additional_detections)} weitere diagnostische Absenkungen. ${esc(n.conditionally_sensitive_missing_events)} bedingt empfindliche Termine ohne entsprechende Absenkung. Das ist ein modellabhängiger Prüfhinweis, kein endgültiger Periodenausschluss.</p>
+    <p>${esc(m.period_hypotheses)} Periodenhypothesen untersucht. Die freie Phasenoptimierung an diesen Perioden ersetzt keine vollständige blinde Suche.</p>
+    ${(m.excluded_sectors || []).length ? `<p>Ohne nutzbare Referenzphotometrie und deshalb ausgeschlossen: ${m.excluded_sectors.map((s) => `S${esc(s.sector)}`).join(', ')}. Diese Abschnitte liefern keinen negativen Transitnachweis.</p>` : ''}
+    <p><strong>Empfindlichkeit:</strong> ${esc(m.injection_trials)} künstliche trapezförmige Ereignisse zu bekannten Zeiten. Getestet wurden die Katalogtiefe und die Tiefe der beobachteten Absenkung. Erkannt bedeutet: diagnostisches SNR ≥ 3 und mindestens 50 % der eingefügten Tiefe zusätzlich wiedergefunden.</p>
+    <details><summary>Einfügungsversuche pro Sektor anzeigen</summary><ul>${(m.sensitivity_controls || []).map((r) => `<li>S${esc(r.sector)} · ${r.depth_label === 'catalogue_apparent_depth' ? 'Katalogtiefe' : 'beobachtete Tiefe'}: ${esc(r.recoveries)}/${esc(r.trials)} erkannt${Number.isFinite(r.recovery_fraction) ? ` (${(100 * r.recovery_fraction).toFixed(0)} %)` : ''}</li>`).join('')}</ul></details>
+    <p>${esc(m.limitations_de)}</p><p>${esc(m.next_step_de)}</p>
+    ${plots.map((p) => `<a href="${esc(p)}" target="_blank" rel="noopener noreferrer">${p.endsWith('_prf.png') ? 'PRF-Quellenmodell' : 'Ereignisse und Einfügungstests'}</a>`).join(' · ')}
+    <p><a href="hz-deep-summary.csv" download>Vergleich der vertieft geprüften Kandidaten (CSV)</a></p>
+  </section>`;
+}
+
 export function renderIntegratedAnalyses(candidate) {
   const analysis = candidate?.analysisIntegration;
   if (!analysis?.sources) return '';
@@ -86,6 +116,7 @@ export function renderIntegratedAnalyses(candidate) {
     <div class="vetting-progress-grid">${Object.entries(analysis.sources).map(([name, source]) => {
       const state = source.status !== 'CURRENT' || source.effect === 'SUPPLEMENTARY_ONLY' ? 'locked' : source.effect === 'REVIEW_REQUIRED' ? 'review' : 'pass';
       const metrics = Object.entries(source.metrics || {}).filter(([, value]) => value !== null && value !== undefined && value !== '')
+        .filter(([key]) => name !== 'hz_deep' || !['source_model', 'nominal_period_test', 'sensitivity_controls', 'phase_optimized_bls_peaks'].includes(key))
         .map(([key, value]) => `${key}: ${typeof value === 'object' ? JSON.stringify(value) : value}`).join(' · ');
       return `<article class="vetting-step status-${state}"><strong>${esc(LABELS[name] || name)}</strong>
         <span>${esc(STATUS[source.status] || source.status)}</span>

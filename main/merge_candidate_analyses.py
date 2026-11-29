@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 6
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup")
+VERSION = 7
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep")
 
 
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
@@ -160,6 +160,10 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
         data = read_json(path)
         if data.get('published_summary_ready'):
             put(data.get('TIC'), 'hz_followup', data, path)
+    for path in (root / 'reports/hz_deep_followup').glob('*/TIC_*/deep_review.json'):
+        data = read_json(path)
+        if data.get('published_summary_ready'):
+            put(data.get('TIC'), 'hz_deep', data, path)
     return sources
 
 
@@ -224,6 +228,11 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             stale = [] if original == resolved or linked else ['GAIA_SOURCE_ID_CHANGED']
         else:
             stale = freshness(record, candidate)
+        if name == 'hz_deep' and data.get('parent_hz_fingerprint'):
+            parent = records.get('hz_followup', {}).get('data')
+            parent_hash = hashlib.sha256(json.dumps(parent, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+            if parent_hash != data['parent_hz_fingerprint']:
+                stale.append('PARENT_HZ_ANALYSIS_CHANGED')
         source = {"status": "STALE" if stale else "CURRENT", "effect": "EXCLUDED" if stale else "INFORMATION",
                   "path": record["path"], "updatedAt": record["timestamp"], "flags": stale, "metrics": {}}
         source_rows[name] = source
@@ -314,7 +323,7 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
                 risks.append('GAIA_EXCESS_NOISE_REQUIRES_CONTEXT')
             elif source['result'] in {'ASTROMETRY_NEEDS_REVIEW','NSS_SOLUTION_REPORTED','INCOMPLETE_NSS_CHECK','GAIA_SOURCE_UNRESOLVED'}:
                 risks.append('GAIA_' + source['result'])
-        elif name == 'hz_followup':
+        elif name in {'hz_followup', 'hz_deep'}:
             source['metrics'] = {k: v for k, v in (data.get('summary') or {}).items()
                                  if k not in {'plot_paths', 'localization_statuses'}}
             source['result'] = source['metrics'].get('status')
@@ -348,6 +357,10 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         next_step = hz_review['metrics'].get('next_step_de') or next_step
         if 'HZ_NATIVE_SAP_PDCSAP_DISAGREEMENT' in hz_review.get('flags', []):
             sap_comparison = 'MISMATCH'
+    deep_review = source_rows.get('hz_deep', {})
+    if deep_review.get('status') == 'CURRENT':
+        reason += ' ' + deep_review['metrics'].get('interpretation_de', '')
+        next_step = deep_review['metrics'].get('next_step_de') or next_step
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
