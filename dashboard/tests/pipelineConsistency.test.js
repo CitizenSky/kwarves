@@ -66,6 +66,7 @@ describe('pipeline end-to-end consistency', () => {
       if (targets.has(c.tic)) {
         expect(c.hzDeepStatus).toBe(source.metrics.status);
         expect(c.hzDeepSourceStatus).toBe(source.metrics.source_status);
+        expect(source.metrics.anchor_sampling_fraction).toBeGreaterThanOrEqual(.7);
         expect(d.matrixColor).not.toBe('GREEN');
         for (const plot of source.metrics.plot_files || []) expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
       }

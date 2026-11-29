@@ -2,10 +2,19 @@ import sys,unittest,tempfile,json
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'special'))
-from hz_deep_followup import prf_stamp,bracket,pixel_difference,source_fit,trapezoid,period_windows,sensitivity
+from hz_deep_followup import prf_stamp,bracket,pixel_difference,source_fit,trapezoid,period_windows,sensitivity,select_anchor,prf_grid
 from finalize_hz_deep_followup import finalize
 
 class DeepHzTest(unittest.TestCase):
+ def test_photometry_kernels_do_not_get_mixed_into_the_commissioning_prf_grid(self):
+  html='<a href="tess2019107181901-prf-4-2-row0001-col0045.fits">a</a><a href="tess-prf-phot-4-2-row0256-col0768.fits">b</a>'
+  self.assertEqual(list(prf_grid(html)),[(1,45)])
+ def test_stronger_partial_event_cannot_replace_the_fully_sampled_anchor(self):
+  common={'aperture':'r1.5','variant':'background_subtracted','processing':'masked_flatten_2d','status':'MEASURED','two_sided_baseline':True}
+  partial={**common,'transit_sampling_fraction':.45,'diagnostic_snr':10.,'sector':6}
+  full={**common,'transit_sampling_fraction':.99,'diagnostic_snr':3.6,'sector':29}
+  self.assertEqual(select_anchor([partial,full])['sector'],29)
+  with self.assertRaises(ValueError):select_anchor([partial])
  def test_future_empty_selection_publishes_an_empty_manifest_without_inventing_results(self):
   with tempfile.TemporaryDirectory() as name:
    root=Path(name);run=root/'run';dashboard=root/'dashboard';run.mkdir();dashboard.mkdir()
