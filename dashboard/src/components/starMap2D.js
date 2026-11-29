@@ -66,8 +66,8 @@ export function draw2dMap() {
       : height / 2 + candidate.map.y * height * 0.42 * mapZoom;
     if (x < -30 || x > width + 30 || y < -30 || y > height + 30) return;
     const isSelected = state.selected && state.selected.tic === candidate.tic;
-    var size = Math.max(1.5, Math.min(5, Math.sqrt(candidate.snr || 1) * 0.65 + 0.8));
-    if (isSelected) size = Math.max(size, 4);
+    var size = Math.max(0.9, Math.min(2.4, Math.sqrt(candidate.snr || 1) * 0.23 + 0.5));
+    if (isSelected) size = Math.max(size, 2.8);
     plotted.push({ x, y, size, candidate, isSelected });
   });
 
@@ -84,9 +84,9 @@ export function draw2dMap() {
 
     // subtle glow for selected point
     if (p.isSelected) {
-      ctx.globalAlpha = 0.25;
+      ctx.globalAlpha = 0.18;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size + 3, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.size + 1.8, 0, Math.PI * 2);
       ctx.fillStyle = "#fff";
       ctx.fill();
       ctx.globalAlpha = 1;
