@@ -36,8 +36,10 @@ export function renderGaiaDr3Review(candidate) {
   const fmt = (value, digits = 3) => Number.isFinite(value) ? value.toFixed(digits) : '—';
   return `<section class="vetting-progress-panel"><strong>Gaia DR3 · Prüfung auf Sternwackeln</strong>
     <p>${esc(m.interpretation_de)}</p>
+    ${m.planet_multiplicity_status ? '<p><strong>Mehrere Planeten: mit diesen DR3-Katalogdaten nicht bestimmbar.</strong> Auffällige Astrometrie erfordert eine Prüfung auf Begleitsterne und Messprobleme sowie ergänzende Bahn- oder Radialgeschwindigkeitsdaten.</p>' : ''}
     <p>RUWE: <strong>${fmt(m.ruwe)}</strong> · astrometrische Zusatzstreuung: <strong>${fmt(m.astrometric_excess_noise_mas)} mas</strong> · formale Signifikanz D: ${fmt(m.astrometric_excess_noise_significance, 2)}.</p>
     <p>Begleitertabellen: ${m.nss_query_complete ? 'alle vier erfolgreich geprüft' : 'Abfrage unvollständig'} · veröffentlichte Lösungen: ${m.nss_query_complete ? esc(Object.values(m.nss_rows || {}).filter(Number.isFinite).reduce((sum, n) => sum + n, 0)) : 'nicht vollständig geklärt'}.</p>
+    ${m.planet_multiplicity_status ? '<p><a href="gaia-astrometry-summary.csv" download>Gaia-Prüfung aller Kandidaten (CSV)</a></p>' : ''}
     ${(m.nss_solutions || []).length ? `<p>${m.nss_solutions.map((s) => `${esc(s.solution_type)}: ${fmt(s.period_days, 5)} Tage`).join(' · ')}. Mehrere Lösungen bedeuten nicht automatisch mehrere Begleiter. SB2 bezeichnet ein Doppelsternspektrum mit Linien beider Sterne; eine Katalogperiode ist dem TESS-Signal nicht automatisch zugeordnet.</p>` : ''}
     ${m.association ? `<p>Offizielle eindeutige Gaia-Zuordnung: DR2 ${esc(m.association.original_source_id)} → DR3 ${esc(m.association.resolved_source_id)}.</p>` : ''}
     <p>Radialgeschwindigkeit: ${fmt(m.radial_velocity_kms)} km/s · Konstantheitsprüfung p = ${fmt(m.rv_chisq_pvalue)}. Die mittlere Geschwindigkeit ist keine Wackelamplitude.</p>

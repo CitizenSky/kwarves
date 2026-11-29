@@ -41,6 +41,7 @@ def summarize(query_result, source_id):
     else:
         status='NO_STRONG_CATALOGUE_INDICATOR';interpretation='Keine starke Auffälligkeit in den geprüften DR3-Katalogindikatoren. Kleine Planeten sind dadurch nicht ausgeschlossen.'
     result=dict(status=status,interpretation_de=interpretation,source_id=str(source_id),ruwe=ruwe,
+        planet_multiplicity_status='NOT_DETERMINABLE_FROM_DR3_CATALOGUE',
         astrometric_excess_noise_mas=noise,astrometric_excess_noise_significance=sig,
         nss_query_complete=complete,nss_rows=counts,non_single_star=number(row,'non_single_star'),
         duplicated_source=str(row.get('duplicated_source')).lower() in {'true','1'},

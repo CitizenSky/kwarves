@@ -22,3 +22,22 @@ DR3 astrometry; changing the Gaia source ID excludes the old association.
 The dashboard reports the review without granting automatic planet confirmation.
 
 Primary documentation: https://gaia.aip.de/metadata/gaiadr3/gaia_source/
+
+## All-candidate screening
+
+`python3 special/run_all_gaia_astrometry.py --publish-summary` freezes all current
+dashboard TICs and their exact database Gaia identifiers. It queries the main
+source and all four NSS tables in batches of 75, saving raw VOTables and request
+metadata under `reports/gaia_all_candidates/RUN/`. Unique official DR2 links are
+retained explicitly; ambiguous identities stay unresolved. Resume with the same
+`--run-dir` and batch size. Failed queries are retried and never counted as empty
+catalogues. Only runs with a `complete.json` marker enter matrix integration.
+
+The CSV and JSON summaries include missing/incomplete results as well as positive
+catalogue flags. `planet_multiplicity_status` explicitly states that the planet
+count cannot be determined from this screening. NSS solution counts and periods
+must not be interpreted as numbers of planets or as TESS associations.
+
+After screening, rebuild the matrix and dashboard with
+`main/build_candidate_matrix.py --no-color-index` and
+`dashboard/build_dashboard_data.py --no-auto-update --require-complete`.
