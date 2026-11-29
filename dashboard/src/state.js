@@ -46,6 +46,7 @@ export const colors = {
   spcPrep: "#e0b24a",
   red: "#d75047",
   violet: "#806cf0",
+  hz: "#06b6d4",
   gray: "#a9b4b0",
   sun: "#f4c96d"
 };

@@ -948,7 +948,7 @@ export function applyLanguageToUi() {
   setText("#mapPanel .map-note .legend-item:nth-child(6)", t("map_legend_selected"));
   setLegendText("#mapPanel .map-note .legend-item:nth-child(7)", t("map_legend_sun"));
   setText('[data-map-legend-filter="all"]', t('filter_all'));
-  setText('[data-map-legend-filter="violet"]', t('filter_violet'));
+  setLegendText('[data-map-legend-filter="violet"]', t('map_legend_hz'));
   setText("#mapPanel .map-side .notice", currentMapNoticeText());
   setText("#mapPanel .map-status:nth-of-type(1) span", labels.mapSelected);
   setText("#mapPanel .map-status:nth-of-type(2) span", labels.mapObserved);

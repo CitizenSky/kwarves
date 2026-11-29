@@ -14,6 +14,9 @@
         --yellow: #d87118;
         --red: #bf3e36;
         --violet: #6956c5;
+        --hz: #06b6d4;
+        --hz-ink: #0e7490;
+        --hz-soft: #cffafe;
         --blue: #315dba;
         --shadow: 0 8px 22px rgba(19, 34, 31, 0.06);
         --bg-secondary: #f1f5f3;
@@ -7684,4 +7687,28 @@
         .fd-badge {
           justify-self: start;
         }
+      }
+
+      /* HZ is an independent turquoise marker, separate from status violet. */
+      .dot.hz {
+        background: transparent;
+        border: 1.5px solid var(--hz);
+      }
+      #focusHz,
+      #tablePanel [data-color-filter="violet"],
+      .map-note button.legend-item[data-map-legend-filter="violet"] {
+        background: var(--hz-soft) !important;
+        border-color: var(--hz-ink) !important;
+        color: var(--hz-ink) !important;
+      }
+      #tablePanel [data-color-filter="violet"].active,
+      .map-note button.legend-item[data-map-legend-filter="violet"].active {
+        background: var(--hz-ink) !important;
+        color: white !important;
+      }
+      .hz-pill,
+      .table-hz-badge {
+        background: var(--hz-soft) !important;
+        color: var(--hz-ink) !important;
+        border: 1px solid var(--hz);
       }

@@ -1,6 +1,7 @@
 import { state, colors, mapZoom } from '../state.js';
 import { els, data, three, isSpcPrepCandidate, selectedMapFocus } from '../dataLoader.js';
 import { filteredCandidates } from './candidateList.js';
+import { candidateHzColor } from '../logic/colorFor.js';
 
 const MAP_GROUPS = ["green", "spc-prep", "yellow", "red", "violet", "gray"];
 
@@ -46,6 +47,15 @@ export function update3dData() {
     three.groups[key].mesh.count = subset.length;
     three.groups[key].mesh.instanceMatrix.needsUpdate = true;
   });
+  const hz = candidates.filter((candidate) => candidateHzColor(candidate));
+  const positions = new Float32Array(hz.length * 3);
+  hz.forEach((candidate, index) => {
+    const p = map3dPosition(candidate);
+    positions.set([p.x, p.y, p.z], index * 3);
+  });
+  three.hzMarkers.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  three.hzMarkers.visible = hz.length > 0;
+  if (hz.length) three.hzMarkers.geometry.computeBoundingSphere();
   update3dSelection();
 }
 
@@ -152,7 +162,22 @@ export function init3dMap() {
   const selectedMesh = new THREE.Mesh(selectedGeometry, selectedMaterial);
   scene.add(selectedMesh);
 
-  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, earthMesh, rotation: 0 });
+  // Transparent point sprites remain circular as the 3D scene rotates.
+  const ring = document.createElement('canvas');
+  ring.width = ring.height = 64;
+  const ringContext = ring.getContext('2d');
+  ringContext.strokeStyle = colors.hz;
+  ringContext.lineWidth = 3;
+  ringContext.beginPath();
+  ringContext.arc(32, 32, 25, 0, Math.PI * 2);
+  ringContext.stroke();
+  const hzMarkers = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({
+    map: new THREE.CanvasTexture(ring), size: 0.035,
+    transparent: true, depthWrite: false, alphaTest: 0.01
+  }));
+  scene.add(hzMarkers);
+
+  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, earthMesh, hzMarkers, rotation: 0 });
   state.sceneReady = true;
   update3dCameraZoom();
   update3dData();
