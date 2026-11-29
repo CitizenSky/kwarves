@@ -1,5 +1,6 @@
 import { colors } from '../state.js';
 import { t, formatNumber, formatFloat } from '../i18n.js';
+import { isHabitableZoneCandidate } from './habitableZone.js';
 
 export function matrixText(candidate) {
   return [
@@ -89,6 +90,10 @@ export function candidateVisualClass(candidate) {
 
 export function candidateMapColor(candidate) {
   return isSpcPrepCandidate(candidate) ? colors.spcPrep : (colors[candidate.color] || colors.gray);
+}
+
+export function candidateHzColor(candidate) {
+  return isHabitableZoneCandidate(candidate) ? colors.hz : null;
 }
 
 export function candidateGroupLabel(candidate) {

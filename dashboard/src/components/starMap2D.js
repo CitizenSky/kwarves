@@ -2,6 +2,7 @@ import { state, colors, mapZoom } from '../state.js';
 import { t, formatNumber } from '../i18n.js';
 import { els, data, selectedMapFocus, candidateMapColor, points2d } from '../dataLoader.js';
 import { filteredCandidates } from './candidateList.js';
+import { candidateHzColor } from '../logic/colorFor.js';
 
 export function setupCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
@@ -94,6 +95,15 @@ export function draw2dMap() {
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(255,255,255,0.85)";
       ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    const hzColor = candidateHzColor(p.candidate);
+    if (hzColor) {
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size + 1.6, 0, Math.PI * 2);
+      ctx.strokeStyle = hzColor;
+      ctx.lineWidth = 0.9;
       ctx.stroke();
     }
   }

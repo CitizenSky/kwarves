@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../src/state.js', () => ({
-  colors: { green: '#2ca98c', yellow: '#e3b341', red: '#d35a5a', violet: '#9b59b6', gray: '#888888', spcPrep: '#d4a030' }
+  colors: { green: '#2ca98c', yellow: '#e3b341', red: '#d35a5a', violet: '#9b59b6', gray: '#888888', spcPrep: '#d4a030', hz: '#06b6d4' }
 }));
 vi.mock('../src/i18n.js', () => ({
   t: (key) => key,
@@ -9,7 +9,23 @@ vi.mock('../src/i18n.js', () => ({
   formatFloat: (n, d, f) => f ?? String(n)
 }));
 
-const { colorClass, isSpcPrepCandidate, isSpcArt, matrixColorClass, matrixText } = await import('../src/logic/colorFor.js');
+const { colorClass, candidateMapColor, candidateHzColor, isSpcPrepCandidate, isSpcArt, matrixColorClass, matrixText } = await import('../src/logic/colorFor.js');
+
+describe('HZ marker color', () => {
+  it('marks HZ independently while preserving the status color', () => {
+    for (const [color, expected] of [['violet', '#9b59b6'], ['red', '#d35a5a']]) {
+      const candidate = { color, hz: 'KONSERVATIVE_HZ' };
+      expect(candidateMapColor(candidate)).toBe(expected);
+      expect(candidateHzColor(candidate)).toBe('#06b6d4');
+    }
+    expect(candidateHzColor({ hz: 'OPT_HZ_INNEN' })).toBe('#06b6d4');
+  });
+
+  it('does not mark a violet or hot candidate as HZ', () => {
+    expect(candidateHzColor({ color: 'violet', isViolet: true, hz: 'ZU_HEISS' })).toBeNull();
+    expect(candidateHzColor({ color: 'violet', isViolet: true })).toBeNull();
+  });
+});
 
 function makeCandidate(overrides = {}) {
   return { color: 'yellow', tic: 123456789, evidenceScore: 75, isViolet: false, matrixClass: '', matrixStatus: '', status: '', ...overrides };
