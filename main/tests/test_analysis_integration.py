@@ -1,5 +1,6 @@
 import csv
 import json
+import hashlib
 import os
 from pathlib import Path
 import sqlite3
@@ -66,6 +67,27 @@ class AnalysisIntegrationTest(unittest.TestCase):
         result = integrate(base, self.candidate, {"gp_bic": self.record({"period": 10, "bayes_class": "BAYES_STRONG", "delta_bic": 1000})})
         self.assertEqual(result["status_color"], "RED")
 
+    def test_deep_single_event_review_cannot_promote_and_stale_period_is_excluded(self):
+        data={'period':10.,'summary':{'status':'DEEP_REVIEW_UNRESOLVED','review_flags':['DEEP_SINGLE_EVENT_NOT_PERIOD_VALIDATION'],
+                                    'next_step_de':'Need independent events','interpretation_de':'Source unresolved'}}
+        record=self.record(data)
+        result=integrate(self.base,self.candidate,{'hz_deep':record})
+        self.assertEqual((result['status_color'],result['evidence_score']),('YELLOW',96))
+        self.assertEqual(result['next_step'],'Need independent events')
+        data['period']=11.
+        result=integrate(self.base,self.candidate,{'hz_deep':record})
+        self.assertEqual(result['status_color'],'GREEN')
+        self.assertIn('INPUT_PERIOD_CHANGED',result['analysis_sources_json'])
+        data['period']=10.
+        parent=self.record({'period':10.,'summary':{}})
+        data['parent_hz_fingerprint']=hashlib.sha256(json.dumps(parent['data'],sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+        result=integrate(self.base,self.candidate,{'hz_deep':record,'hz_followup':parent})
+        self.assertIn('DEEP_SINGLE_EVENT_NOT_PERIOD_VALIDATION',result['analysis_flags'])
+        parent['data']['new_sector']=99
+        result=integrate(self.base,self.candidate,{'hz_deep':record,'hz_followup':parent})
+        self.assertIn('PARENT_HZ_ANALYSIS_CHANGED',result['analysis_sources_json'])
+        self.assertEqual(result['status_color'],'GREEN')
+
     def test_tls_disagreement_and_injection_recovery_remain_separate(self):
         windows = {str(i): {"tls": {"period_days": 8+i*.1}, "injection_tls": {"period_days": 10 if i < 3 else 12}} for i in range(6)}
         result = integrate(self.base, self.candidate, {"tls_artifact": self.record({"candidate_period_days": 10, "candidate_t0": 100, "flux_products": {"SAP": windows}})})
@@ -108,7 +130,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
     def test_missing_optional_analyses_are_explicit_not_passed(self):
         result = integrate(self.base, self.candidate, {})
         sources = json.loads(result["analysis_sources_json"])["sources"]
-        self.assertEqual(len(sources), 13)
+        self.assertEqual(len(sources), 14)
         self.assertTrue(all(source["status"] == "NOT_COMPUTED" for source in sources.values()))
 
     def test_diagnostic_fp_cannot_override_canonical_data_limited_decision(self):

@@ -1,10 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderHzFollowup } from '../src/components/integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderHzFollowup, renderHzDeep } from '../src/components/integratedAnalyses.js';
 import { evaluateVvt } from '../src/logic/vvtScoring.js';
 import { computeFinalDecision } from '../src/logic/finalDecision.js';
 import { isVvtShortlistCandidate } from '../src/logic/candidateFilters.js';
 
 describe('integrated analyses', () => {
+  it('shows conditional deep checks without claiming calibrated completeness or a planet', () => {
+    const c = { analysisIntegration: { sources: { hz_deep: { status: 'CURRENT', metrics: {
+      interpretation_de: '<uncertain>', source_status: 'SOURCE_UNRESOLVED_LOW_SNR',
+      nominal_period_test: { additional_covered_events: 1, additional_detections: 0, conditionally_sensitive_missing_events: 0 },
+      sensitivity_controls: [{ sector: 57, depth_label: 'catalogue_apparent_depth', trials: 40, recoveries: 12, recovery_fraction: .3 }],
+      plot_files: ['lightcurves/TIC_352786602_deep_prf.png', 'javascript:alert(1)']
+    } } } } };
+    const html = renderHzDeep(c);
+    expect(html).toContain('&lt;uncertain&gt;');
+    expect(html).toContain('Signal zu schwach');
+    expect(html).toContain('12/40 erkannt (30 %)');
+    expect(html).toContain('keine vollständige blinde Suche');
+    expect(html).not.toContain('javascript:');
+    c.analysisIntegration.sources.hz_deep.status = 'STALE';
+    expect(renderHzDeep(c)).toBe('');
+  });
   it('keeps HZ pixel detections, catalogue availability and planet validation separate', () => {
     const candidate = { analysisIntegration: { sources: { hz_followup: { status: 'CURRENT', metrics: {
       interpretation_de: '<uncertain>', usable_events: 3, detected_events: 2,

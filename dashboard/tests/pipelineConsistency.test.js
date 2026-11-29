@@ -54,6 +54,23 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('publishes exactly the deep review manifest and keeps summary/detail results consistent', () => {
+    const manifest = readJson('hz-deep-run.json');
+    const targets = new Set(manifest.candidates.map((r) => r.tic));
+    expect(targets.size).toBe(manifest.targets);
+    for (const c of readJson('candidates-summary.json').candidates) {
+      const d = readJson(c.detailsPath);const source = d.analysisIntegration.sources.hz_deep;
+      if (targets.has(c.tic)) expect(source.status).toBe('CURRENT');
+      else expect(['NOT_COMPUTED', 'STALE']).toContain(source.status);
+      expect(c.hzDeepStatus).toEqual(d.hzDeepStatus);
+      if (targets.has(c.tic)) {
+        expect(c.hzDeepStatus).toBe(source.metrics.status);
+        expect(c.hzDeepSourceStatus).toBe(source.metrics.source_status);
+        expect(d.matrixColor).not.toBe('GREEN');
+        for (const plot of source.metrics.plot_files || []) expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
+      }
+    }
+  }, 20000);
   it('includes every current HZ candidate, including gray cases, in the follow-up', () => {
     const candidates = readJson('candidates-summary.json').candidates;
     const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(row.hz));
@@ -94,12 +111,12 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(6);
+      expect(analysis.version).toBe(7);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
-      expect(Object.keys(analysis.sources)).toHaveLength(13);
+      expect(Object.keys(analysis.sources)).toHaveLength(14);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);
