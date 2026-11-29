@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 from hz_followup_batch import save
-from hz_deep_followup import sector_data,pixel_difference,official_prf,prf_stamp,SOURCE_LABELS
+from hz_deep_followup import sector_data,pixel_difference,official_prf,prf_stamp,SOURCE_LABELS,select_anchor
 from scipy.optimize import lsq_linear
 
 def redraw_prf(run,r,target):
@@ -41,6 +41,12 @@ def finalize(run,dashboard):
  for t in targets:
   r=json.loads((run/f"TIC_{t['tic']}/deep_review.json").read_text())
   if r['TIC']!=t['tic'] or r['candidate_id']!=t['candidate']['id']:raise RuntimeError('Identity mismatch')
+  parent=json.loads((Path(r['source_batch'])/f"TIC_{t['tic']}/hz_followup.json").read_text());anchor=select_anchor(parent['event_measurements'])
+  if anchor['sector']!=r['summary']['anchor_sector'] or abs(anchor['center_btjd']-r['summary']['anchor_btjd'])>1e-8:raise RuntimeError('Anchor is not the sufficiently sampled reference event')
+  if not np.isclose(r['summary']['observed_event_depth_ppt'],anchor['signed_depth_ppt'],rtol=1e-9,atol=1e-9):raise RuntimeError('Observed depth does not match the reference event')
+  expected_depths={'catalogue_apparent_depth':r['summary']['catalogue_depth_ppt'],'observed_event_depth':anchor['signed_depth_ppt']}
+  if any(not np.isclose(v['injected_depth_ppt'],expected_depths[v['depth_label']],rtol=1e-9,atol=1e-9) for v in r['injections']):raise RuntimeError('Injection controls use a different reference depth')
+  r['summary']['anchor_sampling_fraction']=anchor['transit_sampling_fraction'];r['summary']['anchor_diagnostic_snr']=anchor['diagnostic_snr']
   reports.append(r)
  rows=[]
  for r,target in zip(reports,targets):
@@ -60,7 +66,7 @@ def finalize(run,dashboard):
    trial['recovered']=bool(trial['recovered'] and trial['recovered_increment_fraction']>=.5)
   if r['injections']:
    with (run/f'TIC_{tic}/injection_controls.csv').open('w',newline='') as handle:
-    writer=csv.DictWriter(handle,fieldnames=list(r['injections'][0]));writer.writeheader();writer.writerows(r['injections'])
+    writer=csv.DictWriter(handle,fieldnames=list(r['injections'][0]),lineterminator='\n');writer.writeheader();writer.writerows(r['injections'])
   for group in controls:
    group_rows=[v for v in r['injections'] if v['sector']==group['sector'] and v['depth_label']==group['depth_label']]
    group['recoveries']=sum(v['recovered'] for v in group_rows)
@@ -96,7 +102,7 @@ def finalize(run,dashboard):
           'known_time_injections':sum(r['known_time_injections'] for r in rows),'prf_errors':sum(r['prf_errors'] for r in rows),'analysis_errors':sum(r['analysis_errors'] for r in rows),
           'limitations':'Conditional source/period screening, no posterior source probability, no exhaustive blind search, no planet validation; primary matrix scores retained.'}
  with (run/'deep_summary.csv').open('w',newline='') as f:
-  writer=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ['tic','source_status']);writer.writeheader();writer.writerows(rows)
+  writer=csv.DictWriter(f,fieldnames=list(rows[0]) if rows else ['tic','source_status'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
  shutil.copy2(run/'deep_summary.csv',dashboard/'hz-deep-summary.csv');save(dashboard/'hz-deep-run.json',{**summary,'candidates':rows})
  save(run/'summary.json',summary);print(json.dumps(summary,indent=2))
 

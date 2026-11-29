@@ -36,6 +36,12 @@ SOURCE_LABELS={
  'OFFSET_REQUIRES_REVIEW':'Eine mögliche Nachbarquelle muss manuell geprüft werden.',
  'TARGET_REGION_COMPATIBLE_NOT_VALIDATED':'Die Zielsternregion ist vereinbar; dies bestätigt keinen Planeten.'}
 
+def select_anchor(events):
+    usable=[e for e in events if e['aperture']=='r1.5' and e['variant']=='background_subtracted' and e['processing']=='masked_flatten_2d'
+            and e.get('status')=='MEASURED' and e.get('two_sided_baseline') and e.get('transit_sampling_fraction',0)>=.7 and (e.get('diagnostic_snr') or 0)>=3]
+    if not usable:raise ValueError('No sufficiently sampled reference event')
+    return max(usable,key=lambda e:e['diagnostic_snr'])
+
 def prf_stamp(image,x,y,shape):
     yy,xx=np.indices(shape)
     # FITS CRPIX=(59,59), 1-based; NSAMP=9, 13 physical pixels.
@@ -46,14 +52,19 @@ def bracket(values,x):
     lo,hi=vals[i:i+2];f=float(np.clip((x-lo)/(hi-lo),0,1))
     return [(lo,1-f),(hi,f)]
 
+def prf_grid(listing):
+    # A directory can also contain 33x33 photometry kernels with different
+    # sampling. Only the dated commissioning 9x9-sampled exports belong here.
+    names=re.findall(r'href="(tess\d+-prf-[^"]+-row\d+-col\d+\.fits)"',listing)
+    return {(int(re.search(r'row(\d+)',n)[1]),int(re.search(r'col(\d+)',n)[1])):n for n in names}
+
 def official_prf(tpf,x,y,cache):
     start='s0001' if int(tpf.sector)<4 else 's0004'
     base=f'https://archive.stsci.edu/missions/tess/models/prf_fitsfiles/start_{start}/cam{tpf.camera}_ccd{tpf.ccd}/'
     cache.mkdir(parents=True,exist_ok=True);listing=cache/f'{start}_{tpf.camera}_{tpf.ccd}.html'
     if not listing.exists():
         with urlopen(base,timeout=25) as response:listing.write_bytes(response.read())
-    names=re.findall(r'href="([^"]+-row\d+-col\d+\.fits)"',listing.read_text())
-    grid={(int(re.search(r'row(\d+)',n)[1]),int(re.search(r'col(\d+)',n)[1])):n for n in names}
+    grid=prf_grid(listing.read_text())
     if not grid:raise RuntimeError('No official PRF grid files')
     rows=bracket([k[0] for k in grid],float(tpf.row)+y);cols=bracket([k[1] for k in grid],float(tpf.column)+x)
     output=np.zeros((117,117));provenance=[]
@@ -224,8 +235,7 @@ def run_target(target,source,run,gaia,trials,bootstraps):
     base=json.loads((source/f'TIC_{tic}/hz_followup.json').read_text());c=target['candidate']
     target={**target,'gaia_metrics':json.loads((source/f'TIC_{tic}/gaia_astrometry_review.json').read_text())['summary']}
     period=float(c['best_period']);epoch=float(c['transit_time']);duration=float(c['duration']);rng=np.random.default_rng(tic)
-    detections=[e for e in base['event_measurements'] if e['aperture']=='r1.5' and e['variant']=='background_subtracted' and e['processing']=='masked_flatten_2d' and e.get('two_sided_baseline') and (e.get('diagnostic_snr') or 0)>=3]
-    anchor=max(detections,key=lambda e:e['diagnostic_snr']);center=anchor['center_btjd'];observed_depth=anchor['signed_depth_ppt']/1000
+    anchor=select_anchor(base['event_measurements']);center=anchor['center_btjd'];observed_depth=anchor['signed_depth_ppt']/1000
     depths={'catalogue_apparent_depth':float(c['depth']),'observed_event_depth':observed_depth}
     sectors=[];controls=[];source_results=[];graphics=None;errors=[]
     for info in base['sector_reports']:
@@ -268,6 +278,7 @@ def run_target(target,source,run,gaia,trials,bootstraps):
     if errors:flags.append('DEEP_PARTIAL_ANALYSIS')
     interpretation=f"Ein Einzelereignis vertieft geprüft. {SOURCE_LABELS[source_status]} Bei der angenommenen Periode {period:.4f} Tage: {original['additional_covered_events']} weitere ausreichend abgedeckte Termine, {original['additional_detections']} weitere diagnostische Absenkungen. Eine eindeutige Umlaufperiode und ein Planet sind nicht nachgewiesen."
     summary={'status':'DEEP_REVIEW_UNRESOLVED','interpretation_de':interpretation,'review_flags':flags,'anchor_sector':anchor['sector'],'anchor_btjd':center,
+             'anchor_sampling_fraction':anchor['transit_sampling_fraction'],'anchor_diagnostic_snr':anchor['diagnostic_snr'],
              'usable_sectors':len(sectors),'excluded_sectors':[e for e in errors if e['stage']=='input_sector'],
              'period_days':period,'catalogue_depth_ppt':float(c['depth'])*1000,'observed_event_depth_ppt':observed_depth*1000,'source_status':source_status,
              'source_model':source_results[0] if source_results else None,'period_hypotheses':len(aliases),'nominal_period_test':original,

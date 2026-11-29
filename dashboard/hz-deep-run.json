@@ -1,10 +1,9 @@
 {
   "targets": 10,
-  "completed_at_utc": "2026-11-29T09:01:29.944396+00:00",
+  "completed_at_utc": "2026-11-29T09:09:59.181132+00:00",
   "source_outcomes": {
-    "SOURCE_UNRESOLVED_LOW_SNR": 6,
-    "SOURCE_UNRESOLVED_BROAD": 3,
-    "TARGET_REGION_COMPATIBLE_NOT_VALIDATED": 1
+    "SOURCE_UNRESOLVED_LOW_SNR": 7,
+    "SOURCE_UNRESOLVED_BROAD": 3
   },
   "manifest_sha256": "2278c8ab783a73590af055a255db2881ef6c7661f24fd96795e928745490ddd5",
   "known_time_injections": 6426,
@@ -56,17 +55,17 @@
     },
     {
       "tic": 25132999,
-      "source_status": "TARGET_REGION_COMPATIBLE_NOT_VALIDATED",
+      "source_status": "SOURCE_UNRESOLVED_LOW_SNR",
       "period_days": 56.62444946864216,
-      "anchor_sector": 6,
-      "nominal_additional_covered_events": 18,
+      "anchor_sector": 29,
+      "nominal_additional_covered_events": 17,
       "nominal_additional_detections": 0,
-      "nominal_conditionally_sensitive_missing_events": 18,
+      "nominal_conditionally_sensitive_missing_events": 1,
       "tested_periods": 43,
       "known_time_injections": 3302,
       "prf_errors": 0,
       "analysis_errors": 1,
-      "interpretation": "Ein Einzelereignis vertieft geprüft. Die Zielsternregion ist vereinbar; dies bestätigt keinen Planeten. Bei der angenommenen Periode 56.6244 Tage: 18 weitere ausreichend abgedeckte Termine, 0 weitere diagnostische Absenkungen. Eine eindeutige Umlaufperiode und ein Planet sind nicht nachgewiesen. An 18 weiteren Terminen wäre ein zusätzlich eingefügtes Ereignis mit der beobachteten scheinbaren Tiefe diagnostisch erkennbar gewesen. Dies stellt die angenommene Periode unter dieser Tiefenannahme infrage."
+      "interpretation": "Ein Einzelereignis vertieft geprüft. Das Signal ist zu schwach für eine belastbare Quellenzuordnung. Bei der angenommenen Periode 56.6244 Tage: 17 weitere ausreichend abgedeckte Termine, 0 weitere diagnostische Absenkungen. Eine eindeutige Umlaufperiode und ein Planet sind nicht nachgewiesen."
     },
     {
       "tic": 29106824,
