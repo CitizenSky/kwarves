@@ -343,19 +343,26 @@ describe('pipeline end-to-end consistency', () => {
   it('keeps dashboard light curves matched to their candidate TICs', () => {
     const summary = readJson('candidates-summary.json');
     const referencedDeployFiles = new Set();
+    const curves = readJson('native-lightcurves.json').candidates;
 
     for (const candidate of summary.candidates) {
       const detail = readJson(`candidate-details/TIC_${candidate.tic}.json`);
       const deployPath = detail.lightcurveImgDeploy || detail.lightcurveImg;
       const localPath = detail.lightcurveImgLocal;
 
-      expect(candidate.lightcurveImg).toBe(`lightcurves/v3_TIC_${candidate.tic}_events.svg`);
+      expect(candidate.lightcurveImg).toBe(`lightcurves/v3_TIC_${candidate.tic}_lightcurve.png`);
       expect(detail.lightcurveImg).toBe(candidate.lightcurveImg);
       expect(deployPath).toBe(candidate.lightcurveImg);
       expect(localPath).toBe(candidate.lightcurveImg);
 
       const deployFullPath = resolveDashboardRelativePath(deployPath);
       expect(fs.existsSync(deployFullPath)).toBe(true);
+      const metadata = curves[String(candidate.tic)];
+      expect(metadata.points).toBeGreaterThan(0);
+      expect(metadata.image_sha256).toBe(sha256(deployFullPath));
+      expect(fs.readFileSync(deployFullPath).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+      expect(metadata.event_plot).toBe(`lightcurves/v3_TIC_${candidate.tic}_events.svg`);
+      expect(detail.nativeLightcurve).toEqual(metadata);
       if (hasLocalPipeline) {
         const localFullPath = resolveDashboardRelativePath(localPath);
         expect(fs.existsSync(localFullPath)).toBe(true);
@@ -367,7 +374,7 @@ describe('pipeline end-to-end consistency', () => {
     }
 
     const deployedLightcurves = fs.readdirSync(path.join(dashboardRoot, 'lightcurves'))
-      .filter((fileName) => /^v3_TIC_\d+_events\.svg$/.test(fileName));
+      .filter((fileName) => /^v3_TIC_\d+_lightcurve\.png$/.test(fileName));
     expect(deployedLightcurves.sort()).toEqual([...referencedDeployFiles].sort());
   }, 20000);
 

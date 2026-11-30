@@ -35,7 +35,7 @@ try {
     await copyFile(new URL(`../${file}`, import.meta.url), new URL(`../dist/${file}`, import.meta.url));
   }
   await copyFile(new URL('../../special/docs/confirmed_matrix_audit.md', import.meta.url), new URL('../dist/matrix-calibration-audit.md', import.meta.url));
-  for (const file of ['quality-control-latest.json', 'reassessment-v3-run.json']) {
+  for (const file of ['quality-control-latest.json', 'reassessment-v3-run.json', 'native-lightcurves.json']) {
     await copyFile(new URL(`../${file}`, import.meta.url), new URL(`../dist/${file}`, import.meta.url));
   }
 } finally {

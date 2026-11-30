@@ -123,3 +123,6 @@ OPENBLAS_NUM_THREADS=1 /opt/anaconda3/bin/python3 main/quality_control.py \
 Changing thresholds merely to make controls pass is not the process. A previous
 QC failure exposed single-transient selection in 3.0.0; repeatability was corrected,
 a regression test was added, and all 2049 targets were rerun under 3.0.1.
+
+
+Dashboard-Lichtkurven: `main/export_native_lightcurves.py --run-dir <Lauf>` rendert alle vorhandenen trendbereinigten PDCSAP-Messpunkte, die gesamte Phasenfaltung und ein Transitfenster. Es findet keine neue Messung oder Modellanpassung statt. Originaldaten und Scores bleiben unverändert. `dashboard/native-lightcurves.json` dokumentiert Messpunktzahl, CSV- und Bild-SHA256 sowie Ephemeride und Core-Version. Der Datenexport verweigert veraltete Bilder; monatliche und Freigabe-QC prüfen Identität, Ephemeriden und Bildprüfsummen. Einzelereignis-Tiefendiagramme bleiben separat in den Kandidatendetails verlinkt. Ein Klick auf die Lichtkurve öffnet das Bild in voller Größe.

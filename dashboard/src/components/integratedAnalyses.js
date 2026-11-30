@@ -43,6 +43,7 @@ export function renderNativeReview(candidate) {
     <details><summary>Punkte und Messverfahren</summary><ul>${Object.entries(m.score_components || {}).map(([key, value]) => `<li>${esc(labels[key] || key)}: ${esc(value)}</li>`).join('')}</ul>
     <p>Keine Entfernung negativer Transitabsenkungen. Zeitbasierte Trendfenster, signierte Tiefen, beidseitige Referenzdaten und Fehlerbalken. SAP und PDCSAP sind korreliert und gelten nicht als unabhängige Nachweise.</p></details>
     <p>Quellenmischung, Aktivität und physikalische Planeteninterpretation erfordern weitere Validierung. Radius und habitable Zone setzen voraus, dass das Signal planetar ist und zum Zielstern gehört. Historische Auswertungen aus der alten Verarbeitung sind als veraltet ausgeschlossen.</p>
+    <p><a href="lightcurves/v3_TIC_${esc(candidate.tic)}_lightcurve.png" target="_blank" rel="noopener noreferrer">Lichtkurve und Phasenfaltung in voller Größe öffnen</a> · <a href="lightcurves/v3_TIC_${esc(candidate.tic)}_events.svg" target="_blank" rel="noopener noreferrer">Einzelne Transittiefen mit Fehlerbalken</a></p>
     <p><a href="reassessment-v3-run.json" download>Gesamtlauf und Vorher/Nachher-Werte</a> · <a href="https://github.com/CitizenSky/kwarves/actions/workflows/monthly-quality.yml" target="_blank" rel="noopener noreferrer">Monatliche Qualitätskontrolle</a></p>
   </section>`;
 }
