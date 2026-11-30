@@ -1,11 +1,22 @@
 from pathlib import Path
-import sys,unittest
+import sys,unittest,tempfile,json
+from unittest.mock import patch
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from photometry_v3 import prepare,event,assess,phase
 
 
 class NativePhotometryTest(unittest.TestCase):
+    def test_release_gate_rejects_results_from_a_changed_core(self):
+        import quality_control
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'dashboard').mkdir();(root/'main').mkdir()
+            (root/'main/photometry_v3.py').write_text('changed scientific code')
+            (root/'dashboard/candidates-summary.json').write_text(json.dumps({'candidates':[{'tic':123,'nativeReassessmentVersion':'3.0.1'}]}))
+            (root/'dashboard/reassessment-v3-run.json').write_text(json.dumps({'version':'3.0.1','core_sha256':'old'}))
+            with patch.object(quality_control,'SCRIPTS',root):
+                with self.assertRaisesRegex(ValueError,'different photometry core'):quality_control.data_checks()
+
     def test_deep_negative_transits_are_not_removed_and_depth_is_preserved(self):
         t=np.arange(0,20,1/720);f=1+np.random.default_rng(13).normal(0,.0002,len(t))
         inside=np.abs(phase(t,3.,.7))<.06;f[inside]-=.01
