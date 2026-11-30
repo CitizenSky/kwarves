@@ -146,7 +146,10 @@ export function renderCurveViewer() {
     const src = sources[index];
     tried.push(src);
     const img = document.createElement("img");
-    img.alt = `${t("loading_curve").replace(" ...", "")} TIC ${candidate.tic}`;
+    img.alt = `TIC ${candidate.tic}: TESS-Helligkeitsverlauf, Phasenfaltung und Transitvergrößerung`;
+    img.title = "Zum Vergrößern anklicken";
+    img.style.cursor = "zoom-in";
+    img.addEventListener("click", () => window.open(src, "_blank", "noopener,noreferrer"));
     img.loading = "lazy";
     let settled = false;
     const settle = (ok) => {

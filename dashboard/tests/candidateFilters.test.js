@@ -145,7 +145,7 @@ describe('candidate color filters', () => {
 
       expect(summaryCandidate.hasRealLightcurve).toBe(true);
       expect(summaryCandidate.hasRealVettingData).toBe(true);
-      expect(detail.lightcurveImg).toBe(`lightcurves/v3_TIC_${summaryCandidate.tic}_events.svg`);
+      expect(detail.lightcurveImg).toBe(`lightcurves/v3_TIC_${summaryCandidate.tic}_lightcurve.png`);
       expect(detail.hasRealVettingData).toBe(true);
       expect(hasLevel5 || hasStage2 || hasNative).toBe(true);
     }

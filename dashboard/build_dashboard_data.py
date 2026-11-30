@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from collections import Counter
+from functools import lru_cache
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -2227,6 +2228,27 @@ def real_vetting_data_source(
 
 
 
+@lru_cache(maxsize=1)
+def native_lightcurve_manifest():
+    path = DASHBOARD_DIR / 'native-lightcurves.json'
+    return json.loads(path.read_text())['candidates'] if path.exists() else {}
+
+
+@lru_cache(maxsize=1)
+def native_lightcurve_core_hash():
+    return json.loads((DASHBOARD_DIR / 'reassessment-v3-run.json').read_text()).get('core_sha256')
+
+
+def matched_native_lightcurve(tic, metrics):
+    entry = native_lightcurve_manifest().get(str(tic), {})
+    search = metrics.get('search', {})
+    core = native_lightcurve_core_hash() if entry else None
+    if entry and entry.get('tic') == tic and entry.get('version') == metrics.get('version') and entry.get('core_sha256') == core and all(entry.get(k) == search.get(k) for k in ('period', 'epoch', 'duration')):
+        if (DASHBOARD_DIR / entry['image']).is_file():
+            return entry
+    return {}
+
+
 def build_candidate(
     row: dict[str, Any],
     db_row: dict[str, Any] | None,
@@ -2348,7 +2370,10 @@ def build_candidate(
                 lightcurve_img_deploy = rel_from_dashboard(deploy_path)
             lightcurve_img = lightcurve_img_deploy or lightcurve_img_local
     if native_metrics:
-        lightcurve_img = native_metrics['plot_file']
+        native_curve = matched_native_lightcurve(tic, native_metrics)
+        if not native_curve:
+            raise ValueError(f'Missing or stale measured light curve for TIC {tic}; run export_native_lightcurves.py')
+        lightcurve_img = native_curve['image']
         lightcurve_img_deploy = lightcurve_img
         lightcurve_img_local = lightcurve_img
     monitor_result = build_astro_monitor_result(
@@ -2685,6 +2710,7 @@ def build_candidate(
         } if full_vetting else None,
         "finalDecision": final_decision,
         "folder": display_folder,
+        "nativeLightcurve": matched_native_lightcurve(tic, native_metrics) if native_metrics else None,
         "lightcurveImg": lightcurve_img,
         "lightcurveImgLocal": lightcurve_img_local,
         "lightcurveImgDeploy": lightcurve_img_deploy,

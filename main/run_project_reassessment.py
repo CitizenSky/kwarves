@@ -25,6 +25,7 @@ def main():
         ['main/quality_control.py','--native'],
         ['main/reassess_v3.py','--run-dir',str(args.run_dir),'--inventory',str(inventory),'--workers',str(args.workers)],
         ['main/publish_reassessment_v3.py','--run-dir',str(args.run_dir)],
+        ['main/export_native_lightcurves.py','--run-dir',str(args.run_dir),'--workers',str(args.workers)],
         ['main/build_candidate_matrix.py','--no-color-index'],
         ['dashboard/build_dashboard_data.py','--no-auto-update','--offline-cache','--require-complete'],
         ['main/quality_control.py','--native']]

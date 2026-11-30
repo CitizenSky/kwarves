@@ -78,14 +78,15 @@ def holdout_checks(cache):
 
 def data_checks():
     summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text());candidates=summary['candidates']
+    current_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
     native_expected=any(c.get('nativeReassessmentVersion') for c in candidates)
     if native_expected:
         run=json.loads((SCRIPTS/'dashboard/reassessment-v3-run.json').read_text())
-        current_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
         if run.get('version')!=VERSION or run.get('core_sha256')!=current_hash:
             raise ValueError('Published candidates were evaluated with a different photometry core; reassess before release')
     if len({c['tic'] for c in candidates})!=len(candidates):raise ValueError('Duplicate dashboard identity')
     checks=[]
+    curves=json.loads((SCRIPTS/'dashboard/native-lightcurves.json').read_text())['candidates']
     for c in candidates:
         d=json.loads((SCRIPTS/'dashboard'/c['detailsPath']).read_text())
         valid=all(d.get(k)==c.get(k) for k in ['tic','period','evidenceScore','matrixStatus','matrixColor'])
@@ -101,6 +102,14 @@ def data_checks():
             valid=valid and all(sources.get(name,{}).get('status')!='CURRENT' for name in legacy)
             if c.get('ttvStatus')=='NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT':
                 valid=valid and 'MULTI_PLANET_CANDIDATE' not in c.get('candidateFlags',[])
+        curve=curves.get(str(c['tic']), {})
+        expected=f"lightcurves/v3_TIC_{c['tic']}_lightcurve.png"
+        image=SCRIPTS/'dashboard'/expected
+        valid=valid and c.get('lightcurveImg')==expected and all(d.get(k)==expected for k in ('lightcurveImg','lightcurveImgLocal','lightcurveImgDeploy'))
+        valid=valid and curve.get('core_sha256')==current_hash and curve.get('points',0)>0
+        valid=valid and curve.get('image')==expected and d.get('nativeLightcurve')==curve
+        valid=valid and all(curve.get(k)==native.get('metrics',{}).get('search',{}).get(k) for k in ('period','epoch','duration'))
+        valid=valid and image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest()==curve.get('image_sha256')
         checks.append({'name':f"data_TIC_{c['tic']}",'passed':bool(valid)})
     return checks
 
