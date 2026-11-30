@@ -54,6 +54,27 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('integrates exactly the 157 reviewed Gaia companions without confirming planets', () => {
+    const manifest = readJson('gaia-companion-run.json');
+    const targets = new Map(manifest.candidates.map((r) => [r.tic, r]));
+    expect(targets.size).toBe(157);
+    expect(manifest.multiple_planets_established).toBe(0);
+    for (const candidate of readJson('candidates-summary.json').candidates) {
+      const source = readJson(candidate.detailsPath).analysisIntegration.sources.gaia_companion;
+      if (!targets.has(candidate.tic)) {
+        expect(source.status).toBe('NOT_COMPUTED');
+        continue;
+      }
+      const row = targets.get(candidate.tic);
+      expect(source.status).toBe('CURRENT');
+      expect(source.effect).toBe('SUPPLEMENTARY_ONLY');
+      expect(source.metrics.status).toBe(row.category);
+      expect(source.metrics.rv.measurement_count).toBe(row.harps_measurements);
+      expect(source.metrics.multiple_planets_established).toBe(false);
+      expect(source.metrics.new_planet_confirmed).toBe(false);
+    }
+    expect(fs.existsSync(path.join(dashboardRoot, 'lightcurves/gaia_companion_harps_review.png'))).toBe(true);
+  }, 20000);
   it('publishes a Gaia review for every candidate without inferring planet multiplicity', () => {
     const manifest = readJson('gaia-astrometry-run.json');
     const candidates = readJson('candidates-summary.json').candidates;
@@ -131,12 +152,12 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(7);
+      expect(analysis.version).toBe(8);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
-      expect(Object.keys(analysis.sources)).toHaveLength(14);
+      expect(Object.keys(analysis.sources)).toHaveLength(15);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);

@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderHzFollowup, renderHzDeep } from '../src/components/integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderHzFollowup, renderHzDeep } from '../src/components/integratedAnalyses.js';
+
+describe('Gaia companion mass and RV review', () => {
+  it('keeps missing upper bounds missing and hides scatter until identity is verified', () => {
+    const source = { status: 'CURRENT', metrics: {
+      interpretation_de: '<model>', mass_models: [{ combination_method: 'SB1+M1', m2: '', m2_lower: '.007', m2_upper: '' }],
+      rv: { measurement_count: 2, identity_status: 'IDENTITY_REQUIRES_REVIEW', rv_peak_to_peak_kms: 123.4567 }
+    } };
+    const candidate = { analysisIntegration: { sources: { gaia_companion: source } } };
+    const html = renderGaiaCompanionReview(candidate);
+    expect(html).toContain('&lt;model&gt;');
+    expect(html).toContain('oben: —');
+    expect(html).not.toContain('123.4567');
+    expect(html).toContain('Kein Mehrplanetensystem');
+    source.status = 'STALE';
+    expect(renderGaiaCompanionReview(candidate)).toBe('');
+  });
+});
 import { evaluateVvt } from '../src/logic/vvtScoring.js';
 import { computeFinalDecision } from '../src/logic/finalDecision.js';
 import { isVvtShortlistCandidate } from '../src/logic/candidateFilters.js';

@@ -6,7 +6,8 @@ const LABELS = {
   focused_followup: 'Gezielte Prüfung der Originalprodukte',
   gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter',
   hz_followup: 'HZ-Nachprüfung / Pixel, HGCA und HARPS',
-  hz_deep: 'Vertiefte HZ-Prüfung / PRF, Perioden und Empfindlichkeit'
+  hz_deep: 'Vertiefte HZ-Prüfung / PRF, Perioden und Empfindlichkeit',
+  gaia_companion: 'Gaia-Begleiter / Massen, TESS und HARPS'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
@@ -45,6 +46,26 @@ export function renderGaiaDr3Review(candidate) {
     <p>Radialgeschwindigkeit: ${fmt(m.radial_velocity_kms)} km/s · Konstantheitsprüfung p = ${fmt(m.rv_chisq_pvalue)}. Die mittlere Geschwindigkeit ist keine Wackelamplitude.</p>
     <p>${esc(m.limitations_de)}</p>
     <small>Gaia DR3 ${esc(m.source_id)} · ${esc(m.data_origin)} · Abfrage ${esc(m.retrieved_at_utc)}</small>
+  </section>`;
+}
+
+export function renderGaiaCompanionReview(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.gaia_companion;
+  if (source?.status !== 'CURRENT') return '';
+  const m = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const fmt = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)) ? Number(value).toFixed(4) : '—';
+  const rv = m.rv || {};
+  const verified = rv.identity_status === 'EXACT_GAIA_SIMBAD_ALIAS_VERIFIED';
+  return `<section class="vetting-progress-panel"><strong>Gaia-Begleiter · Massen, TESS und HARPS</strong>
+    <p>${esc(m.interpretation_de)}</p>
+    ${(m.mass_models || []).length ? `<ul>${m.mass_models.map((r) => `<li>${esc(r.combination_method)} · M2: ${fmt(r.m2)} · unten: ${fmt(r.m2_lower)} · oben: ${fmt(r.m2_upper)} Sonnenmassen (modellabhängig).</li>`).join('')}</ul>` : '<p>Keine Begleitermasse in der geprüften Gaia-Tabelle veröffentlicht.</p>'}
+    <p>TESS-Periode: ${fmt(m.tess_period_days)} Tage · vorhandener Timing-Befund: ${esc(m.ttv_status)}. Ein TTV-Flag bestätigt keine weiteren Planeten.</p>
+    <p>HARPS: ${esc(rv.measurement_count ?? 0)} Katalogmessungen · ${verified ? 'Gaia-Kennung und SIMBAD-Alias eindeutig abgeglichen' : rv.measurement_count ? 'Quellenzuordnung noch zu prüfen' : rv.archive_status === 'QUERY_UNAVAILABLE' ? 'Archivabfrage nicht verfügbar' : 'kein Treffer im geprüften Katalog'}.</p>
+    ${verified ? `<p>${esc(rv.valid_rv_count ?? 0)} verschiedene auswertbare Aufnahmen · ${fmt(rv.baseline_days)} Tage Zeitspanne · RV-Spannweite: ${fmt(rv.rv_peak_to_peak_kms)} km/s. Diese Spannweite ist keine planetare Bahnamplitude.${rv.ccf_width_above_30_kms ? ' Auffällig breite Korrelationsprofile: Spektren und RV-Qualität prüfen.' : ''}</p>` : ''}
+    <p><strong>Kein Mehrplanetensystem durch diese Prüfung nachgewiesen.</strong> ${esc(m.limitations_de)}</p>
+    <p>${esc(m.next_step_de)}</p>
+    <p><a href="gaia-companion-summary.csv" download>Vergleich aller 157 Begleiterfälle (CSV)</a> · <a href="lightcurves/gaia_companion_harps_review.png" target="_blank" rel="noopener noreferrer">HARPS-Messreihen ansehen</a></p>
   </section>`;
 }
 

@@ -10,8 +10,13 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 7
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep")
+VERSION = 8
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "gaia_companion")
+
+
+def analysis_sources_fingerprint(sources):
+    parents = {k: v for k, v in sources.items() if k != 'gaia_companion'}
+    return hashlib.sha256(json.dumps(parents, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
@@ -170,6 +175,12 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
         data = read_json(path)
         if data.get('published_summary_ready'):
             put(data.get('TIC'), 'hz_deep', data, path)
+    for run in (root / 'reports/gaia_companion_followup').glob('*'):
+        if not (run / 'complete.json').is_file():
+            continue
+        for path in run.glob('TIC_*/companion_review.json'):
+            data = read_json(path)
+            put(data.get('TIC'), 'gaia_companion', data, path)
     return sources
 
 
@@ -239,6 +250,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             parent_hash = hashlib.sha256(json.dumps(parent, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
             if parent_hash != data['parent_hz_fingerprint']:
                 stale.append('PARENT_HZ_ANALYSIS_CHANGED')
+        if name == 'gaia_companion' and data.get('parent_sources_fingerprint') != analysis_sources_fingerprint(source_rows):
+            stale.append('PARENT_ANALYSES_CHANGED')
         source = {"status": "STALE" if stale else "CURRENT", "effect": "EXCLUDED" if stale else "INFORMATION",
                   "path": record["path"], "updatedAt": record["timestamp"], "flags": stale, "metrics": {}}
         source_rows[name] = source
@@ -334,6 +347,10 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
                                  if k not in {'plot_paths', 'localization_statuses'}}
             source['result'] = source['metrics'].get('status')
             risks.extend(source['metrics'].get('review_flags') or [])
+            source['effect'] = 'SUPPLEMENTARY_ONLY'
+        elif name == 'gaia_companion':
+            source['metrics'] = data.get('summary') or {}
+            source['result'] = source['metrics'].get('status')
             source['effect'] = 'SUPPLEMENTARY_ONLY'
         if risks:
             source["effect"] = "REVIEW_REQUIRED"
