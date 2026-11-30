@@ -1,7 +1,7 @@
 import { state, colors, mapZoom } from '../state.js';
 import { t, formatNumber } from '../i18n.js';
 import { els, data, selectedMapFocus, candidateMapColor, points2d } from '../dataLoader.js';
-import { filteredCandidates } from './candidateList.js';
+import { filteredMapCandidates } from './candidateList.js';
 import { candidateHzColor } from '../logic/colorFor.js';
 
 export function setupCanvas(canvas) {
@@ -16,7 +16,7 @@ export function setupCanvas(canvas) {
 
 export function draw2dMap() {
   const { ctx, width, height } = setupCanvas(els.mapCanvas);
-  const candidates = filteredCandidates().filter((candidate) => candidate.color !== "gray");
+  const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray");
   const focus = selectedMapFocus(candidates);
   const focusBaseX = width / 2;
   const focusBaseY = height / 2;

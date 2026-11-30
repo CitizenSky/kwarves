@@ -1,3 +1,4 @@
+import { activeResearchCandidates } from './candidateLifecycle.js';
 import { t } from '../i18n.js';
 import { state } from '../state.js';
 import { data } from '../dataLoader.js';
@@ -145,7 +146,7 @@ export function exofopCriteriaFulfilled(candidate) {
 
 export function exofopUploadCandidates(term = "") {
   const normalizedTerm = String(term || "").trim().toLowerCase();
-  return [...(data.candidates || [])]
+  return [...activeResearchCandidates(data.candidates || [])]
     .filter((candidate) => exofopReadiness(candidate) === "READY_FOR_EXOFOP")
     .filter((candidate) => matchesCandidate(candidate, normalizedTerm))
     .sort((a, b) => (
@@ -169,7 +170,7 @@ export function top20Candidates() {
 }
 
 export function followupCandidates() {
-  return [...(data.candidates || [])]
+  return [...activeResearchCandidates(data.candidates || [])]
     .filter((candidate) => (
       isSpcPrepCandidate(candidate) ||
       isRvNeeded(candidate) ||
@@ -189,7 +190,7 @@ export function followupCandidates() {
 }
 
 export function vvtQueueCandidates() {
-  return [...(data.candidates || [])]
+  return [...activeResearchCandidates(data.candidates || [])]
     .filter(isVvtShortlistCandidate)
     .sort((a, b) => (
       (Number((b.vvtScore ?? evaluateVvt(b).vvtScore) || 0) - Number((a.vvtScore ?? evaluateVvt(a).vvtScore) || 0))
@@ -200,7 +201,7 @@ export function vvtQueueCandidates() {
 }
 
 export function vvtBroadReviewCandidates() {
-  return [...(data.candidates || [])].filter(isVvtBroadReviewCandidate);
+  return [...activeResearchCandidates(data.candidates || [])].filter(isVvtBroadReviewCandidate);
 }
 
 export function numericBucket(value, buckets) {
@@ -209,5 +210,5 @@ export function numericBucket(value, buckets) {
 }
 
 export function chartRows(labels, picker) {
-  return countBuckets(data.candidates || [], labels, picker);
+  return countBuckets(activeResearchCandidates(data.candidates || []), labels, picker);
 }

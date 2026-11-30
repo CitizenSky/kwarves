@@ -66,6 +66,8 @@ where tic_id is not null
 """
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass(frozen=True)
 class Candidate:
     tic: int
@@ -152,6 +154,7 @@ def extract_tics_from_folder(folder: Path) -> list[int]:
     return sorted(tics)
 
 
+@research_targets
 def load_candidates(args: argparse.Namespace) -> list[Candidate]:
     folder_tics = extract_tics_from_folder(args.from_folder) if args.from_folder else []
     sql = """

@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 from PIL import Image
+from candidate_lifecycle import active_targets
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 DASHBOARD = SCRIPTS / 'dashboard'
@@ -70,13 +71,14 @@ def main():
     parser.add_argument('--run-dir',type=Path,required=True)
     parser.add_argument('--workers',type=int,default=4)
     args=parser.parse_args()
-    targets=json.loads((args.run_dir/'targets.json').read_text())
+    targets=active_targets(json.loads((args.run_dir/'targets.json').read_text()))
     files=[str(args.run_dir/f"TIC_{t['TIC']}/reassessment.json") for t in targets]
-    records={}
+    existing=DASHBOARD/'native-lightcurves.json'
+    records=json.loads(existing.read_text())['candidates'] if existing.exists() else {}
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        for tic, metadata in pool.map(render, files, chunksize=4):
+        for count, (tic, metadata) in enumerate(pool.map(render, files, chunksize=4),1):
             records[tic]=metadata
-            if len(records)%100 == 0:print(f'Rendered {len(records)}/{len(files)}',flush=True)
+            if count%100 == 0:print(f'Rendered {count}/{len(files)}',flush=True)
     (DASHBOARD/'native-lightcurves.json').write_text(json.dumps({'schema':1,'candidates':records},indent=2)+'\n')
     # Update the existing published bundle without altering scientific results.
     path=DASHBOARD/'candidates-summary.json'; summary=json.loads(path.read_text())

@@ -54,6 +54,8 @@ FOLLOWUP_CLASSES = {"SPC_STRONG", "SPC_FOLLOWUP_READY", "SPC_RV_NEEDED", "SPC_WE
 ADVANCED_CLASSES = {"SPC_STRONG", "SPC_FOLLOWUP_READY", "SPC_RV_NEEDED"}
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass(frozen=True)
 class Candidate:
     tic: int
@@ -261,6 +263,7 @@ def candidate_from_csv_row(row: pd.Series, fallback_id: int) -> Candidate:
     )
 
 
+@research_targets
 def load_candidates_from_csv(path: Path, args: argparse.Namespace) -> list[Candidate]:
     df = pd.read_csv(path)
     candidates = [candidate_from_csv_row(row, idx + 1) for idx, row in df.iterrows()]
@@ -281,6 +284,7 @@ def load_candidates_from_csv(path: Path, args: argparse.Namespace) -> list[Candi
     return candidates
 
 
+@research_targets
 def load_candidates_from_db(db_path: Path, args: argparse.Namespace) -> list[Candidate]:
     sql = """
     SELECT

@@ -39,6 +39,8 @@ RESULTS_JSONL = OUT_ROOT / "batch_results.jsonl"
 RESULTS_CSV = OUT_ROOT / "batch_results.csv"
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass(frozen=True)
 class BatchCandidate:
     rank: int
@@ -130,6 +132,7 @@ def ttv_priority(row: sqlite3.Row) -> str:
     return "NIEDRIG"
 
 
+@research_targets
 def load_candidates(args: argparse.Namespace) -> list[BatchCandidate]:
     if not args.all_candidates and args.tic is None:
         raise SystemExit("Use --all-candidates or --tic.")

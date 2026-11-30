@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 from astropy.io import fits
 from photometry_v3 import VERSION,CONFIG,prepare,assess
+from candidate_lifecycle import active_targets, should_investigate
 
 SCRIPTS=Path(__file__).resolve().parents[1];ROOT=SCRIPTS.parent
 
@@ -40,6 +41,7 @@ def load_product(path,tic):
 
 
 def worker(target,run_path,manifest_hash):
+    if not should_investigate(target['TIC'],target.get('best_period')):return target['TIC'],None
     run=Path(run_path);folder=run/f"TIC_{target['TIC']}";folder.mkdir(exist_ok=True)
     out=folder/'reassessment.json'
     core_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
@@ -82,12 +84,13 @@ def worker(target,run_path,manifest_hash):
 def initialize(run,inventory):
     run.mkdir(parents=True,exist_ok=True)
     manifest=run/'targets.json'
-    if manifest.exists():return json.loads(manifest.read_text())
+    if manifest.exists():return active_targets(json.loads(manifest.read_text()))
     backup=run/'backup';backup.mkdir(exist_ok=True)
     with sqlite3.connect(f'file:{ROOT}/database/planet_hunter.db?mode=ro',uri=True) as db:
         with sqlite3.connect(backup/'planet_hunter.db') as copy:db.backup(copy)
         db.row_factory=sqlite3.Row
         rows=[dict(r) for r in db.execute('SELECT id,TIC,gaia_id,best_period,transit_time,duration,depth,stellar_radius,teff,hz_status FROM candidates_v2 ORDER BY TIC')]
+    rows=active_targets(rows)
     data=json.loads(inventory.read_text());targets=[]
     for row in rows:
         paths=sorted(set(data.get(str(row['TIC']),[])))

@@ -1,9 +1,9 @@
 import { state, colors, mapZoom } from '../state.js';
 import { els, data, three, isSpcPrepCandidate, selectedMapFocus } from '../dataLoader.js';
-import { filteredCandidates } from './candidateList.js';
+import { filteredMapCandidates } from './candidateList.js';
 import { candidateHzColor } from '../logic/colorFor.js';
 
-const MAP_GROUPS = ["green", "spc-prep", "yellow", "red", "violet", "gray"];
+const MAP_GROUPS = ["darkgreen", "green", "spc-prep", "yellow", "red", "violet", "gray"];
 
 export function map3dPosition(candidate) {
   return {
@@ -32,7 +32,7 @@ export function update3dCameraZoom() {
 
 export function update3dData() {
   if (!state.sceneReady) return;
-  const candidates = filteredCandidates().filter((candidate) => candidate.color !== "gray");
+  const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray");
   const temp = new THREE.Object3D();
   MAP_GROUPS.forEach((key) => {
     const subset = candidates.filter((candidate) => key === "spc-prep" ? isSpcPrepCandidate(candidate) : (!isSpcPrepCandidate(candidate) && candidate.color === key));

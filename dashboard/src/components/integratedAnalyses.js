@@ -35,6 +35,7 @@ export function renderNativeReview(candidate) {
   if (source?.status !== 'CURRENT') return '';
   const m = source.metrics || {};
   const esc = escapeAnalysisText;
+  if (candidate.investigationStatus === 'COMPLETED_CONFIRMED') return `<section class="vetting-progress-panel completed-archive"><strong>Bestätigter Planet · abgeschlossen · 100 Evidenz</strong><p>Das bestätigte Signal wurde anhand von TIC und Periode zugeordnet. Keine weitere Kandidatenuntersuchung. Der Wert 100 kennzeichnet den bestätigten Archivstatus, keine neue lokale Wahrscheinlichkeitsberechnung.</p><p>Die folgenden Messdaten und Lichtkurven sind historische Ergebnisse. Sie begrenzen den bestätigten Archivstatus nicht.</p><a href="lightcurves/v3_TIC_${Number(candidate.tic)}_lightcurve.png" target="_blank" rel="noopener noreferrer">Archivierte Lichtkurve öffnen</a></section>`;
   const a = candidate.candidateAssessment;
   const labels = { signal: 'Signalstärke', repeated_events: 'Wiederholte Ereignisse', native_data: 'Originaldaten', sap_pdc: 'SAP/PDCSAP vorhanden', odd_even: 'Odd/Even', secondary: 'Secondary-Prüfung', depth_consistency: 'Tiefen mit Unsicherheiten' };
   return `<section class="vetting-progress-panel"><strong>Neue Auswertung ${esc(m.version)} · originale TESS-Photometrie</strong>

@@ -19,20 +19,20 @@ describe('map legend filters', () => {
     const candidates = JSON.parse(fs.readFileSync(new URL('../candidates-summary.json', import.meta.url), 'utf8')).candidates;
     const template = fs.readFileSync(new URL('../index.src.html', import.meta.url), 'utf8');
     const values = [...template.matchAll(/data-map-legend-filter="([^"]+)"/g)].map((m) => m[1]);
-    expect(values).toEqual(['green', 'yellow', 'spc-prep', 'red', 'needs-data', 'all', 'violet']);
+    expect(values).toEqual(['darkgreen', 'green', 'yellow', 'spc-prep', 'red', 'needs-data', 'all', 'violet']);
     const controls = values.map((v) => button('mapLegendFilter', v));
     const state = { colorFilter: 'all', tablePage: 4 };let shown = [];
     setupColorFilterControls({ root: { querySelectorAll: () => controls }, state,
       onChange: () => { shown = candidates.filter((c) => candidateMatchesColorFilter(c, state.colorFilter)); } });
-    controls[4].click();
+    controls.find(c=>c.dataset.mapLegendFilter==='needs-data').click();
     expect(state.tablePage).toBe(0);
     expect(shown.map((c) => c.tic)).toEqual(candidates.filter((c) => c.matrixColor === 'PURPLE').map((c) => c.tic));
     expect(shown.some((c) => c.hz === 'ZU_HEISS')).toBe(true);
-    controls[6].click();
+    controls.find(c=>c.dataset.mapLegendFilter==='violet').click();
     expect(shown.map((c) => c.tic)).toEqual(candidates.filter((c) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(c.hz)).map((c) => c.tic));
-    controls[6].click();
+    controls.find(c=>c.dataset.mapLegendFilter==='violet').click();
     expect(state.colorFilter).toBe('all');expect(shown.length).toBe(candidates.length);
-    expect(controls[5].attributes['aria-pressed']).toBe('true');
+    expect(controls.find(c=>c.dataset.mapLegendFilter==='all').attributes['aria-pressed']).toBe('true');
   });
 
   it('synchronizes table, legend and the HZ focus action', () => {

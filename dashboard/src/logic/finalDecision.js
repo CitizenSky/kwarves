@@ -875,6 +875,11 @@ function computeFinalDecisionBase(candidate) {
 }
 
 export function computeFinalDecision(candidate) {
+  if (candidate?.investigationStatus === 'COMPLETED_CONFIRMED' && candidate?.catalogueStatus === 'CONFIRMED_PLANET') return {
+    status:'COMPLETED_CONFIRMED', vettingStage2Class:'COMPLETED_CONFIRMED', next_action:'none_completed',
+    reason:candidate.decisionReason, decisionReason:candidate.decisionReason, suggestedAction:'Abgeschlossen; keine weiteren Untersuchungen.',
+    blockers:[], check_tree:[{name:'Bestätigter Planet',status:'passed',reason:'Abgeschlossener Archivstatus'}]
+  };
   const result = computeFinalDecisionBase(candidate);
   if (candidate?.analysisStatus || candidate?.analysisIntegration?.version) {
     const decision = candidate.analysisIntegration?.decision || { status: candidate.matrixStatus };

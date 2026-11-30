@@ -196,6 +196,8 @@ VERBOSE         = True
 # LOGGING
 # ============================================================
 
+from candidate_lifecycle import should_investigate
+
 def log(msg: str) -> None:
     if VERBOSE:
         ts = datetime.now().strftime("%H:%M:%S")
@@ -1947,6 +1949,8 @@ def _row_value(row, name: str):
 def save_candidate(conn, row, cand: dict, lc_path: Optional[str], worker_result: dict,
                    commit: bool = True) -> bool:
     tic = int(_row_value(row, "TIC"))
+    if not should_investigate(tic, float(cand["period"])):
+        return False
     if not REEVALUATE_EXISTING and candidate_exists(conn, tic, float(cand["period"])):
         return False
     teff = _row_value(row, "teff")
@@ -2351,6 +2355,8 @@ def refresh_revisit_fields(conn: sqlite3.Connection) -> None:
     protected = {"FP", "FP_ART", "FALSE_POSITIVE"}
     for row in df.itertuples(index=False):
         tic = int(row.TIC)
+        if not should_investigate(tic, row.best_period):
+            continue
         hz_class = compute_hz_class(row.teff, row.stellar_radius, row.best_period)
         if hz_class == "UNKNOWN":
             hz_class = normalize_hz_class(row.hz_status)

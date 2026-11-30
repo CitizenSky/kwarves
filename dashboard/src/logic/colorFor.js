@@ -48,6 +48,7 @@ export function isSpcPrepCandidate(candidate) {
 
 export function matrixColorClass(candidate) {
   const raw = String(candidate.matrixColor || "").toLowerCase();
+  if (raw === "dark_green" || raw === "darkgreen") return "darkgreen";
   if (raw === "green") return "green";
   if (raw === "yellow") return "yellow";
   if (raw === "red") return "red";
@@ -58,6 +59,7 @@ export function matrixColorClass(candidate) {
 
 export function localizedBaseColorLabel(candidate) {
   if (candidate.analysisStatus && String(candidate.matrixColor).toUpperCase() === 'PURPLE') return t('color_needs_data');
+  if (candidate.investigationStatus === "COMPLETED_CONFIRMED") return "Dunkelgrün · bestätigt / abgeschlossen";
   const explicit = String(candidate.color || "").toLowerCase();
   const raw = String(candidate.baseColorLabel || "").toLowerCase();
   if (explicit === "green" || raw.includes("gruen") || raw.includes("green") || raw.includes("vert")) return t("filter_green");

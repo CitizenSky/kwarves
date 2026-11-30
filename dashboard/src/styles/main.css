@@ -7712,3 +7712,10 @@
         color: var(--hz-ink) !important;
         border: 1px solid var(--hz);
       }
+
+/* Confirmed objects are a closed archive, separate from research candidates. */
+.completed-archive { border: 1px solid #08713f; border-radius: 10px; padding: 12px; margin-top: 12px; }
+.completed-archive summary { color: #73dba3; font-weight: 700; cursor: pointer; }
+.completed-archive-scroll { max-height: 220px; overflow: auto; }
+.pill.darkgreen, .dot.darkgreen { background: #08713f; color: #fff; }
+tr.darkgreen { border-left: 3px solid #08713f; }

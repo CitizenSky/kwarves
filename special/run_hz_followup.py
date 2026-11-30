@@ -7,10 +7,15 @@ from pathlib import Path
 SCRIPTS=Path(__file__).resolve().parents[1]
 ROOT=SCRIPTS.parent
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def initialize(run):
  if (run/'targets.json').exists():return
  summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text())
- selected=[row for row in summary['candidates'] if row.get('hz') in {'KONSERVATIVE_HZ','OPT_HZ_INNEN'}]
+ selected=[row for row in active_targets(summary['candidates']) if row.get('hz') in {'KONSERVATIVE_HZ','OPT_HZ_INNEN'}]
  if not selected:raise RuntimeError('No current HZ candidates')
  targets=[]
  with sqlite3.connect(f'file:{ROOT}/database/planet_hunter.db?mode=ro',uri=True) as db:

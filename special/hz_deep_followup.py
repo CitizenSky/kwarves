@@ -36,6 +36,11 @@ SOURCE_LABELS={
  'OFFSET_REQUIRES_REVIEW':'Eine mögliche Nachbarquelle muss manuell geprüft werden.',
  'TARGET_REGION_COMPATIBLE_NOT_VALIDATED':'Die Zielsternregion ist vereinbar; dies bestätigt keinen Planeten.'}
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def select_anchor(events):
     usable=[e for e in events if e['aperture']=='r1.5' and e['variant']=='background_subtracted' and e['processing']=='masked_flatten_2d'
             and e.get('status')=='MEASURED' and e.get('two_sided_baseline') and e.get('transit_sampling_fraction',0)>=.7 and (e.get('diagnostic_snr') or 0)>=3]
@@ -300,7 +305,7 @@ def run_target(target,source,run,gaia,trials,bootstraps):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--source-run',type=Path,required=True);p.add_argument('--run-dir',type=Path,required=True)
     p.add_argument('--trials-per-sector',type=int,default=40);p.add_argument('--bootstrap',type=int,default=100);p.add_argument('--tic',type=int,action='append');args=p.parse_args()
-    args.run_dir.mkdir(parents=True,exist_ok=True);all_targets=json.loads((args.source_run/'targets.json').read_text())
+    args.run_dir.mkdir(parents=True,exist_ok=True);all_targets=active_targets(json.loads((args.source_run/'targets.json').read_text()))
     targets=[t for t in all_targets if json.loads((args.source_run/f"TIC_{t['tic']}/hz_followup.json").read_text())['summary']['status']=='FEW_REPRODUCED_EVENTS']
     targets.sort(key=lambda t:(t['tic']!=352786602,t['tic']))
     if args.tic:targets=[t for t in targets if t['tic'] in args.tic]

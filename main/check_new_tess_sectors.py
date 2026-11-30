@@ -161,6 +161,9 @@ def fetch_available_sectors_with_retry(tic: int, retries: int, retry_sleep: floa
     raise last_exc
 
 
+from candidate_lifecycle import research_targets
+
+@research_targets
 def candidate_rows(conn: sqlite3.Connection, limit: int | None, tic: int | None) -> list[sqlite3.Row]:
     conn.row_factory = sqlite3.Row
     if tic is not None:
@@ -187,7 +190,7 @@ def mark_recheck_new_sector(conn: sqlite3.Connection, tic: int) -> None:
             UPDATE {table}
             SET status='RECHECK_NEW_SECTOR'
             WHERE TIC=?
-              AND COALESCE(status, '') NOT IN ('FP', 'FP_ART', 'FALSE_POSITIVE')
+              AND COALESCE(status, '') NOT IN ('FP', 'FP_ART', 'FALSE_POSITIVE', 'COMPLETED_CONFIRMED')
             """,
             (tic,),
         )

@@ -91,13 +91,21 @@ def data_checks():
     for c in candidates:
         d=json.loads((SCRIPTS/'dashboard'/c['detailsPath']).read_text())
         valid=all(d.get(k)==c.get(k) for k in ['tic','period','evidenceScore','matrixStatus','matrixColor'])
+        completed=c.get('investigationStatus')=='COMPLETED_CONFIRMED'
         sources=d.get('analysisIntegration',{}).get('sources',{})
         native=sources.get('native_v3',{})
         if native_expected:valid=valid and native.get('status')=='CURRENT'
         if native.get('status')=='CURRENT':
             m=native['metrics'];assessment=assess_candidate(m)
-            valid=valid and m['version']==VERSION and assessment==d.get('candidateAssessment')==c.get('candidateAssessment')
-            valid=valid and assessment['score']==c['evidenceScore'] and m['evidence_score']==c.get('localSignalScore')
+            if completed:
+                archived=c.get('candidateAssessment',{})
+                valid=valid and c.get('catalogueStatus')=='CONFIRMED_PLANET' and c['evidenceScore']==100 and c['matrixColor']=='DARK_GREEN'
+                valid=valid and archived==d.get('candidateAssessment') and archived.get('basis')=='CATALOGUE_CONFIRMED_PLANET'
+                valid=valid and c.get('researchEligible') is False and d.get('vvtStatus')=='COMPLETED' and not d.get('analysisReviewRequired')
+                valid=valid and not d.get('nextChecks') and d.get('finalDecision',{}).get('next_action')=='none_completed'
+            else:
+                valid=valid and m['version']==VERSION and assessment==d.get('candidateAssessment')==c.get('candidateAssessment')
+                valid=valid and assessment['score']==c['evidenceScore'] and m['evidence_score']==c.get('localSignalScore')
             valid=valid and sum(m['score_components'].values())==m['evidence_score'] and m['confirmation']=='NOT_A_PLANET_CONFIRMATION'
             if m.get('blend_check')=='NOT_RECOMPUTED':
                 valid=valid and c.get('matrixColor')!='GREEN' and d.get('vvtStatus')!='EXOFOP_READY'
@@ -110,7 +118,7 @@ def data_checks():
         expected=f"lightcurves/v3_TIC_{c['tic']}_lightcurve.png"
         image=SCRIPTS/'dashboard'/expected
         valid=valid and c.get('lightcurveImg')==expected and all(d.get(k)==expected for k in ('lightcurveImg','lightcurveImgLocal','lightcurveImgDeploy'))
-        valid=valid and curve.get('core_sha256')==current_hash and curve.get('points',0)>0
+        valid=valid and (completed or curve.get('core_sha256')==current_hash) and curve.get('points',0)>0
         valid=valid and curve.get('image')==expected and d.get('nativeLightcurve')==curve
         valid=valid and all(curve.get(k)==native.get('metrics',{}).get('search',{}).get(k) for k in ('period','epoch','duration'))
         valid=valid and image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest()==curve.get('image_sha256')
@@ -128,7 +136,7 @@ def main():
                                   cwd=SCRIPTS,capture_output=True,text=True,timeout=180)
         checks.append({'name':'photometry_core_regression_tests','passed':regression.returncode==0,
                        'failure_log':(regression.stdout+regression.stderr)[-4000:] if regression.returncode else None})
-        policy_tests=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_candidate_assessment.py'],cwd=SCRIPTS,capture_output=True,text=True,timeout=60)
+        policy_tests=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_candidate_*.py'],cwd=SCRIPTS,capture_output=True,text=True,timeout=60)
         checks.append({'name':'candidate_assessment_regression_tests','passed':policy_tests.returncode==0,
                        'failure_log':(policy_tests.stdout+policy_tests.stderr)[-4000:] if policy_tests.returncode else None})
         checks+=synthetic_checks();checks+=data_checks()

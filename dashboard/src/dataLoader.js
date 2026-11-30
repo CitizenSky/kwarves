@@ -1,3 +1,4 @@
+import { activeResearchCandidates } from './logic/candidateLifecycle.js';
 import { state, tessYear8SectorSet } from './state.js';
 import { t, normalizeSectorList, formatDateRange, daysDiff, formatDate, formatNumber, formatSectorList } from './i18n.js';
 import { isSpcPrepCandidate, matrixText, localizedBaseColorLabel } from './logic/colorFor.js';
@@ -20,7 +21,7 @@ function applyDashboardPayload(payload, source = "unknown") {
   data.tree = payload.tree || [];
   data.candidates = payload.candidates || [];
   data.lightcurveCandidates = payload.lightcurveCandidates || data.candidates.filter((candidate) => candidate.lightcurveImg);
-  data.priorityCandidates = payload.priorityCandidates || data.lightcurveCandidates;
+  data.priorityCandidates = activeResearchCandidates(payload.priorityCandidates || data.lightcurveCandidates);
   data.splitDataVersion = payload.splitDataVersion || null;
   data.detailsPattern = payload.detailsPattern || "";
   window.ASTRO_DASHBOARD_DATA = data;
@@ -324,7 +325,7 @@ export function matchesCandidate(candidate, term) {
 }
 
 export function publicVisibleCandidates() {
-  return data.candidates || [];
+  return activeResearchCandidates(data.candidates || []);
 }
 
 export function filteredCandidates() {
@@ -336,7 +337,7 @@ export function filteredCandidates() {
 }
 
 export function publicCandidatePool() {
-  return (data.candidates || []).filter((candidate) => (
+  return activeResearchCandidates(data.candidates || []).filter((candidate) => (
     candidate.color === "green" ||
     isSpcPrepCandidate(candidate) ||
     (

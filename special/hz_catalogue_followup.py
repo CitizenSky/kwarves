@@ -17,6 +17,11 @@ from astropy.coordinates import SkyCoord
 from gaia_dr3_astrometry import NSS_TABLES,summarize
 
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def save(path,data):
     temp=path.with_suffix(path.suffix+'.tmp');temp.write_text(json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False));temp.replace(path)
 
@@ -148,7 +153,7 @@ def check_harps(targets,run,refresh=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True);p.add_argument('--refresh',action='store_true');args=p.parse_args()
-    run=args.run_dir;targets=json.loads((run/'targets.json').read_text());(run/'catalogues').mkdir(exist_ok=True)
+    run=args.run_dir;targets=active_targets(json.loads((run/'targets.json').read_text()));(run/'catalogues').mkdir(exist_ok=True)
     fingerprint=hashlib.sha256((run/'targets.json').read_bytes()).hexdigest();stamp=run/'catalogue_input_fingerprint.json'
     if stamp.exists() and json.loads(stamp.read_text())['sha256']!=fingerprint:raise RuntimeError('Frozen target manifest changed; start a new run')
     save(stamp,{'sha256':fingerprint,'targets':len(targets)})

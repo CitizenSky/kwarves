@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 from merge_candidate_analyses import integrate, load_sources, freshness
 from native_matrix import build_native_row
+from candidate_lifecycle import close_matching_confirmed
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -1137,7 +1138,7 @@ def write_markdown(rows: list[dict[str, Any]]) -> None:
         "## Colors",
         "",
     ]
-    for color in ("GREEN", "YELLOW", "PURPLE", "RED", "GRAY"):
+    for color in ("DARK_GREEN", "GREEN", "YELLOW", "PURPLE", "RED", "GRAY"):
         lines.append(f"- {color}: {counts.get(color, 0)}")
     lines.extend(["", "## Status", ""])
     for status, count in status_counts.most_common():
@@ -1177,6 +1178,7 @@ def write_html(rows: list[dict[str, Any]]) -> None:
     table { border-collapse: collapse; width: 100%; font-size: 13px; }
     th, td { border-bottom: 1px solid #d8dee6; padding: 6px 8px; text-align: left; vertical-align: top; }
     th { position: sticky; top: 0; background: #f7f9fb; z-index: 1; }
+    .DARK_GREEN { background: #08713f; color: white; }
     .GREEN { background: #e8f6ed; }
     .YELLOW { background: #fff6d8; }
     .PURPLE { background: #f0e9ff; }
@@ -1263,8 +1265,9 @@ def main() -> int:
     level0 = load_csv_by_tic(LEVEL0_MANIFEST)
     conn = connect_db()
     try:
-        candidate_rows = load_candidates(conn, args.limit, args.tic)
         analysis_sources = load_sources(conn, PROJECT_ROOT)
+        close_matching_confirmed(conn, analysis_sources)
+        candidate_rows = load_candidates(conn, args.limit, args.tic)
         rows = [
             build_native_row(dict(row), analysis_sources[int(row['TIC'])]['native_v3'], updated_at)
             if 'native_v3' in analysis_sources.get(int(row['TIC']), {}) and not freshness(analysis_sources[int(row['TIC'])]['native_v3'], dict(row))

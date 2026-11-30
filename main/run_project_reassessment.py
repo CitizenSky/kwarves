@@ -3,6 +3,7 @@
 import argparse,json,os,re,subprocess,sys
 from datetime import datetime
 from pathlib import Path
+from candidate_lifecycle import active_targets
 
 SCRIPTS=Path(__file__).resolve().parents[1];ROOT=SCRIPTS.parent
 
@@ -13,7 +14,7 @@ def main():
     args=parser.parse_args();args.run_dir.mkdir(parents=True,exist_ok=True)
     inventory=args.run_dir/'original_inventory.json'
     if not inventory.exists():
-        ids={c['tic'] for c in json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text())['candidates']};rows={}
+        ids={c['tic'] for c in active_targets(json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text())['candidates'])};rows={}
         for base in [Path.home()/'.lightkurve/cache',ROOT/'tess_fits']:
             for path in base.rglob('*lc.fits'):
                 match=re.search(r's\d{4}-(\d{16})-',path.name)

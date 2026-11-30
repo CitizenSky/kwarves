@@ -1062,6 +1062,7 @@ def color_for(row: dict[str, Any], matrix: dict[str, Any] | None = None) -> str:
     matrix_color = clean_text((matrix or {}).get("status_color")).upper()
     if matrix_color:
         return {
+            "DARK_GREEN": "darkgreen",
             "YELLOW": "yellow",
             "PURPLE": "violet",
             "RED": "red",
@@ -2239,11 +2240,11 @@ def native_lightcurve_core_hash():
     return json.loads((DASHBOARD_DIR / 'reassessment-v3-run.json').read_text()).get('core_sha256')
 
 
-def matched_native_lightcurve(tic, metrics):
+def matched_native_lightcurve(tic, metrics, completed=False):
     entry = native_lightcurve_manifest().get(str(tic), {})
     search = metrics.get('search', {})
     core = native_lightcurve_core_hash() if entry else None
-    if entry and entry.get('tic') == tic and entry.get('version') == metrics.get('version') and entry.get('core_sha256') == core and all(entry.get(k) == search.get(k) for k in ('period', 'epoch', 'duration')):
+    if entry and entry.get('tic') == tic and entry.get('version') == metrics.get('version') and (completed or entry.get('core_sha256') == core) and all(entry.get(k) == search.get(k) for k in ('period', 'epoch', 'duration')):
         if (DASHBOARD_DIR / entry['image']).is_file():
             return entry
     return {}
@@ -2370,7 +2371,7 @@ def build_candidate(
                 lightcurve_img_deploy = rel_from_dashboard(deploy_path)
             lightcurve_img = lightcurve_img_deploy or lightcurve_img_local
     if native_metrics:
-        native_curve = matched_native_lightcurve(tic, native_metrics)
+        native_curve = matched_native_lightcurve(tic, native_metrics, analysis_integration.get("investigationStatus") == "COMPLETED_CONFIRMED")
         if not native_curve:
             raise ValueError(f'Missing or stale measured light curve for TIC {tic}; run export_native_lightcurves.py')
         lightcurve_img = native_curve['image']
@@ -2528,7 +2529,11 @@ def build_candidate(
         candidate_flags.append("MULTI_SIGNAL_CANDIDATE")
         candidate_flags.append("MULTI_PLANET_CANDIDATE")
         candidate_flags = list(dict.fromkeys(candidate_flags))
+    completed = analysis_integration.get("investigationStatus") == "COMPLETED_CONFIRMED"
     return {
+        "investigationStatus": "COMPLETED_CONFIRMED" if completed else "ACTIVE",
+        "researchEligible": not completed,
+        "signalPeriodDays": native_metrics.get("search", {}).get("period", period),
         "tic": tic,
         "status": matrix_status or clean_text(merged.get("status")),
         "sourceStatus": clean_text(merged.get("status")),
@@ -2722,7 +2727,7 @@ def build_candidate(
         } if full_vetting else None,
         "finalDecision": final_decision,
         "folder": display_folder,
-        "nativeLightcurve": matched_native_lightcurve(tic, native_metrics) if native_metrics else None,
+        "nativeLightcurve": matched_native_lightcurve(tic, native_metrics, analysis_integration.get("investigationStatus") == "COMPLETED_CONFIRMED") if native_metrics else None,
         "lightcurveImg": lightcurve_img,
         "lightcurveImgLocal": lightcurve_img_local,
         "lightcurveImgDeploy": lightcurve_img_deploy,
@@ -2869,6 +2874,7 @@ def apply_candidate_ranking(candidates: list[dict[str, Any]], previous_by_tic: d
 def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
     fields = [
         "tic", "status", "color", "colorLabel", "baseColorLabel", "isViolet", "hz",
+        "investigationStatus", "researchEligible", "signalPeriodDays",
         "distance", "period", "snr", "evidenceScore", "localSignalScore", "candidateAssessment", "multiMethodScore",
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",
         "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource", "nativeReassessmentVersion",
@@ -3059,6 +3065,14 @@ def main() -> int:
             if not fd.get("failed_checks") and candidate.get("color") == "red":
                 candidate["color"] = "gray"
 
+    for candidate in candidates:
+        if candidate.get('investigationStatus') == 'COMPLETED_CONFIRMED':
+            candidate.update(color='darkgreen', matrixColor='DARK_GREEN', evidenceScore=100,
+                             colorLabel='Dunkelgrün · abgeschlossen', baseColorLabel='Dunkelgrün · abgeschlossen',
+                             followupStrength='COMPLETED', nextChecks=[], vvtStatus='COMPLETED', vvtBlockingIssues=[],
+                             vvtReviewNotes=[], recheckStatus='COMPLETED', recheck_status='COMPLETED',
+                             nextPlannedSector=None, next_planned_sector=None, nextRecheck=None,
+                             revisitPriority=None, analysisReviewRequired=False, analysisStatus='COMPLETED')
     apply_candidate_ranking(candidates, previous_by_tic)
     summary_counts["updated"] = sum(1 for candidate in candidates if candidate.get("updateStatus") == "UPDATED")
 
@@ -3080,6 +3094,8 @@ def main() -> int:
 
     summary = {
         "total": len(candidates),
+        "active": sum(c.get("researchEligible", True) for c in candidates),
+        "completedConfirmed": sum(c.get("investigationStatus")=="COMPLETED_CONFIRMED" for c in candidates),
         "green": sum(1 for candidate in candidates if candidate["color"] == "green"),
         "yellow": sum(1 for candidate in candidates if candidate["color"] == "yellow"),
         "red": sum(1 for candidate in candidates if candidate["color"] == "red"),

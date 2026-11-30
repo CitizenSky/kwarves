@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime,timezone
 from collections import Counter
 from photometry_v3 import VERSION
+from candidate_lifecycle import should_investigate
 from reassess_v3 import ROOT,SCRIPTS,save
 
 
@@ -34,6 +35,7 @@ def main():
     from masterscript_v2 import compute_hz_class
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True);args=p.parse_args();run=args.run_dir
     complete=json.loads((run/'complete.json').read_text());targets=json.loads((run/'targets.json').read_text())
+    if any(not should_investigate(t['TIC'],t.get('best_period')) for t in targets):raise ValueError('Run contains completed confirmed planets; use a new active-target run instead of overwriting archived cases')
     if complete['targets']!=len(targets) or complete['version']!=VERSION:raise ValueError('Incomplete or incompatible run')
     qc=json.loads((SCRIPTS/'dashboard/quality-control-latest.json').read_text())
     age=(datetime.now(timezone.utc)-datetime.fromisoformat(qc['checked_at_utc'])).total_seconds()

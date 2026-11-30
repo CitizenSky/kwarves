@@ -30,6 +30,8 @@ PROTECTED_STATUSES = {"FP", "FP_ART", "FALSE_POSITIVE", "REJECT_LEVEL5_LOCAL"}
 DROP_ACTIONS = {"DROP_FROM_TOPLIST_RECHECK_FP"}
 
 
+from candidate_lifecycle import research_targets
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Monitor insufficient-data candidates for new TESS information.")
     parser.add_argument("--limit", type=int, default=None, help="Limit candidates checked.")
@@ -89,6 +91,7 @@ def insufficiency_reasons(row: sqlite3.Row, level5: dict[str, str] | None) -> li
     return reasons
 
 
+@research_targets
 def load_targets(conn: sqlite3.Connection, limit: int | None) -> list[dict[str, Any]]:
     level5_actions = load_level5_actions()
     rows = conn.execute(

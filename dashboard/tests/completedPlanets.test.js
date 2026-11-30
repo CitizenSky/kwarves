@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import { isCompletedPlanet, activeResearchCandidates, completedPlanets } from '../src/logic/candidateLifecycle.js';
+import { candidateMapColor, matrixColorClass } from '../src/logic/colorFor.js';
+import { computeFinalDecision } from '../src/logic/finalDecision.js';
+import { isVvtShortlistCandidate, isTtvMultiPlanetReviewCandidate } from '../src/logic/candidateFilters.js';
+
+const summary=JSON.parse(fs.readFileSync(new URL('../candidates-summary.json',import.meta.url)));
+describe('completed confirmed planet archive', () => {
+ it('separates completed planets from active research while retaining all map objects', () => {
+   const closed=completedPlanets(summary.candidates), active=activeResearchCandidates(summary.candidates);
+   expect(closed.length).toBeGreaterThan(0);
+   expect(closed.length+active.length).toBe(summary.candidates.length);
+   expect(active.every(c=>c.catalogueStatus!=='CONFIRMED_PLANET')).toBe(true);
+   for (const c of closed) {
+     expect(c.evidenceScore).toBe(100);expect(c.researchEligible).toBe(false);
+     expect(matrixColorClass(c)).toBe('darkgreen');expect(candidateMapColor(c)).toBe('#08713f');
+     expect(computeFinalDecision(c).status).toBe('COMPLETED_CONFIRMED');
+     expect(computeFinalDecision(c).blockers).toEqual([]);
+     expect(isVvtShortlistCandidate(c)).toBe(false);expect(isTtvMultiPlanetReviewCandidate(c)).toBe(false);
+     expect(c.mapSource).toBe('gaia_dr3');
+   }
+ });
+ it('does not close an open TOI or a different signal around a known host', () => {
+   for (const catalogueStatus of ['TOI_CANDIDATE','HOST_ONLY','CATALOGUE_CONFLICT']) {
+     const c={tic:123,catalogueStatus,investigationStatus:'ACTIVE'};
+     expect(isCompletedPlanet(c)).toBe(false);expect(activeResearchCandidates([c])).toEqual([c]);
+   }
+ });
+});
