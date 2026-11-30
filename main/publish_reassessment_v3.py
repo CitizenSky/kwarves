@@ -45,6 +45,7 @@ def main():
     for target in targets:
         path=run/f"TIC_{target['TIC']}/reassessment.json";record=json.loads(path.read_text());m=record['summary']
         if record['status']!='COMPLETE' or record['version']!=VERSION:raise ValueError('Invalid target result')
+        if record.get('core_sha256')!=sha:raise ValueError('Target was evaluated with a different photometry core')
         chosen={v['sector'] for v in m['products']};available=set(old[target['TIC']].get('observedSectors',[]))
         m['known_observed_sectors']=sorted(available);m['native_sectors_reprocessed']=sorted(chosen)
         m['native_coverage_status']='PARTIAL_ARCHIVE_COVERAGE' if available-chosen else 'KNOWN_SECTORS_COVERED'

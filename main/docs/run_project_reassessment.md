@@ -89,6 +89,8 @@ No Mac or private database is required for the cloud checks.
 
 The reusable `.github/workflows/quality.yml` tests:
 
+- the shared photometry core's executable regression tests, including deep
+  isolated transients and rejection of candidate results from a different core;
 - 16 injected transit scenarios, including trends, phase and depth changes;
 - 8 deterministic null light curves;
 - an alternating-eclipse negative control;
@@ -107,6 +109,9 @@ the repository. Passed reports trigger the gated Pages deployment. Failed checks
 stop release; they do not rewrite science results. Each deployment separately
 runs the same controls and publishes its actual report in the site header.
 Pinned scientific dependencies are in `requirements-quality.txt`.
+QC also rejects accidental automatic green release with an unvalidated blend
+check, current flags from the replaced photometry, and uncomputed TTV results
+presented as new multi-planet candidates. Builds and checks use the same commit.
 
 Local QC:
 

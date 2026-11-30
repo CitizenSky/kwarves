@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scientific release gate and monthly QC, independent of the private database."""
 from __future__ import annotations
-import argparse,hashlib,json,sys,urllib.parse,urllib.request
+import argparse,hashlib,json,sys,subprocess,urllib.parse,urllib.request
 from datetime import datetime,timezone
 from pathlib import Path
 import numpy as np
@@ -79,6 +79,11 @@ def holdout_checks(cache):
 def data_checks():
     summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text());candidates=summary['candidates']
     native_expected=any(c.get('nativeReassessmentVersion') for c in candidates)
+    if native_expected:
+        run=json.loads((SCRIPTS/'dashboard/reassessment-v3-run.json').read_text())
+        current_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
+        if run.get('version')!=VERSION or run.get('core_sha256')!=current_hash:
+            raise ValueError('Published candidates were evaluated with a different photometry core; reassess before release')
     if len({c['tic'] for c in candidates})!=len(candidates):raise ValueError('Duplicate dashboard identity')
     checks=[]
     for c in candidates:
@@ -90,6 +95,12 @@ def data_checks():
         if native.get('status')=='CURRENT':
             m=native['metrics'];valid=valid and m['version']==VERSION and m['evidence_score']==c['evidenceScore']
             valid=valid and sum(m['score_components'].values())==m['evidence_score'] and m['confirmation']=='NOT_A_PLANET_CONFIRMATION'
+            if m.get('blend_check')=='NOT_RECOMPUTED':
+                valid=valid and c.get('matrixColor')!='GREEN' and d.get('vvtStatus')!='EXOFOP_READY'
+            legacy={'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
+            valid=valid and all(sources.get(name,{}).get('status')!='CURRENT' for name in legacy)
+            if c.get('ttvStatus')=='NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT':
+                valid=valid and 'MULTI_PLANET_CANDIDATE' not in c.get('candidateFlags',[])
         checks.append({'name':f"data_TIC_{c['tic']}",'passed':bool(valid)})
     return checks
 
@@ -100,6 +111,10 @@ def main():
     parser.add_argument('--output',type=Path,default=SCRIPTS/'dashboard/quality-control-latest.json')
     args=parser.parse_args();checks=[];errors=[]
     try:
+        regression=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_photometry_v3.py'],
+                                  cwd=SCRIPTS,capture_output=True,text=True,timeout=180)
+        checks.append({'name':'photometry_core_regression_tests','passed':regression.returncode==0,
+                       'failure_log':(regression.stdout+regression.stderr)[-4000:] if regression.returncode else None})
         checks+=synthetic_checks();checks+=data_checks()
         if args.native:
             checks+=native_checks(args.cache);checks+=holdout_checks(args.cache)
