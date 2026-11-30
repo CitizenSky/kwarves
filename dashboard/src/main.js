@@ -433,7 +433,7 @@ export function applyLanguageToUi() {
       aboutProjectHtml: `
         <h3>Methodology</h3>
         <p>From Gaia stellar parameters to provisional SPC/SPC_ART classification.</p>
-        <p>Gaia provides stellar parameters and distance. TESS provides light curves and sector windows. BLS/TLS searches for periodic transit signals. The Evidence Score rates data coverage and signal quality. SPC means strong planet candidate; SPC_ART means strong candidate with artifact or systematics concern.</p>
+        <p>Gaia provides stellar parameters and distance. TESS provides light curves and sector windows. BLS/TLS searches for periodic transit signals. The overall score includes signal screening and completed validation; it is not a planet probability. SPC means strong planet candidate; SPC_ART means strong candidate with artifact or systematics concern.</p>
         <h3>Notice</h3>
         <p>Kwarves is an independent citizen-science project analyzing publicly available TESS and Gaia data. Displayed results are not a confirmation of an exoplanet and do not claim completeness or scientific finality.</p>
       `
@@ -540,7 +540,7 @@ export function applyLanguageToUi() {
       aboutProjectHtml: `
         <h3>Methodologie</h3>
         <p>Des parametres stellaires Gaia a la classification provisoire SPC/SPC_ART.</p>
-        <p>Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. L'Evidence Score evalue la couverture de donnees et la qualite du signal. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.</p>
+        <p>Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. Le score global inclut le signal et les validations terminees; ce n'est pas une probabilite planetaire. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.</p>
         <h3>Avis</h3>
         <p>Kwarves est un projet citizen-science independant pour l'analyse de donnees TESS et Gaia publiquement disponibles. Les resultats affiches ne constituent pas une confirmation d'exoplanete et ne pretendent ni a l'exhaustivite ni a une finalite scientifique.</p>
       `
@@ -646,7 +646,7 @@ export function applyLanguageToUi() {
       aboutProjectHtml: `
         <h3>Methodik</h3>
         <p>Von Gaia-Sternparametern bis zur vorlaeufigen SPC/SPC_ART-Klassifikation.</p>
-        <p>Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Der Evidence Score bewertet Datenlage und Signalqualitaet. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.</p>
+        <p>Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Die Gesamtbewertung berücksichtigt Signalprüfung und abgeschlossene Validierungen; sie ist keine Planetenwahrscheinlichkeit. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.</p>
         <h3>Hinweis</h3>
         <p>Kwarves ist ein unabhaengiges Citizen-Science-Projekt zur Analyse oeffentlich verfuegbarer TESS- und Gaia-Daten. Die dargestellten Ergebnisse stellen keine Bestaetigung eines Exoplaneten dar und erheben keinen Anspruch auf Vollstaendigkeit oder wissenschaftliche Endgueltigkeit.</p>
       `
@@ -691,13 +691,13 @@ export function applyLanguageToUi() {
       ],
       methodTitle: "Methodology",
       methodSub: "From Gaia stellar parameters to provisional SPC/SPC_ART classification.",
-      methodNotice: "Gaia provides stellar parameters and distance. TESS provides light curves and sector windows. BLS/TLS searches for periodic transit signals. The Evidence Score rates data coverage and signal quality. SPC means strong planet candidate; SPC_ART means strong candidate with artifact or systematics concern.",
+      methodNotice: "Gaia provides stellar parameters and distance. TESS provides light curves and sector windows. BLS/TLS searches for periodic transit signals. The overall score includes signal screening and completed validation; it is not a planet probability. SPC means strong planet candidate; SPC_ART means strong candidate with artifact or systematics concern.",
       methodSteps: [
         ["Gaia DR3", "Stellar parameters, distance, and astrometry."],
         ["K-dwarf filter", "Structure nearby K, G, and M stars."],
         ["TESS sectors", "Check light curves and observing windows."],
         ["BLS/TLS search", "Search for periodic transit signals."],
-        ["Evidence Score", "Rate data coverage and signal quality."],
+        ["Overall score", "Rate signal screening and completed validation."],
         ["SPC / SPC_ART", "Separate strong candidates from artifact risks."],
         ["HZ review", "Prioritize habitable-zone context and follow-up."]
       ],
@@ -706,12 +706,12 @@ export function applyLanguageToUi() {
       labelHeaders: ["Label", "Meaning"],
       topTitle: "Top Candidates",
       topSub: "Compact decision list. Details open in the candidate profile.",
-      topHeaders: ["Rank", "TIC", "Distance ly", "Period days", "HZ class", "Evidence", "Label", "Next step"],
+      topHeaders: ["Rank", "TIC", "Distance ly", "Period days", "HZ class", "Overall /100", "Label", "Next step"],
       followupTitle: "Follow-up Candidates",
       followupSub: "Internal follow-up cases, separated from ordinary orange.",
       statsTitle: "Statistics Plots",
       statsSub: "Distributions from existing matrix and candidate fields.",
-      chartTitles: ["Evidence Score", "Transit count", "Distance", "HZ classes", "Label distribution", "TESS sectors"],
+      chartTitles: ["Overall score /100", "Transit count", "Distance", "HZ classes", "Label distribution", "TESS sectors"],
       signalTitle: "Data Coverage vs. Signal",
       signalSub: "Why strong signals can still remain yellow when the data basis is uncertain.",
       signalCells: [
@@ -741,13 +741,13 @@ export function applyLanguageToUi() {
         ],
         methodTitle: "Methodologie",
         methodSub: "Des parametres stellaires Gaia a la classification provisoire SPC/SPC_ART.",
-        methodNotice: "Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. L'Evidence Score evalue la couverture de donnees et la qualite du signal. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.",
+        methodNotice: "Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. Le score global inclut le signal et les validations terminees; ce n'est pas une probabilite planetaire. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.",
         methodSteps: [
           ["Gaia DR3", "Parametres stellaires, distance et astrometrie."],
           ["Filtre naines K", "Structurer les etoiles K, G et M proches."],
           ["Secteurs TESS", "Verifier courbes de lumiere et fenetres d'observation."],
           ["Recherche BLS/TLS", "Chercher des signaux de transit periodiques."],
-          ["Evidence Score", "Evaluer couverture des donnees et qualite du signal."],
+          ["Score global", "Evaluer le signal et les validations terminees."],
           ["SPC / SPC_ART", "Separer candidats forts et risques d'artefacts."],
           ["Revue HZ", "Prioriser zone habitable et suivi."]
         ],
@@ -756,12 +756,12 @@ export function applyLanguageToUi() {
         labelHeaders: ["Label", "Signification"],
         topTitle: "Top candidats",
         topSub: "Liste compacte pour decider. Les details s'ouvrent dans le profil candidat.",
-        topHeaders: ["Rang", "TIC", "Distance al", "Periode jours", "Classe HZ", "Evidence", "Label", "Prochaine etape"],
+        topHeaders: ["Rang", "TIC", "Distance al", "Periode jours", "Classe HZ", "Global /100", "Label", "Prochaine etape"],
         followupTitle: "Candidats de suivi",
         followupSub: "Cas internes de suivi, separes de l'orange ordinaire.",
         statsTitle: "Graphiques statistiques",
         statsSub: "Distributions issues des champs matrice et candidats existants.",
-        chartTitles: ["Evidence Score", "Nombre de transits", "Distance", "Classes HZ", "Distribution labels", "Secteurs TESS"],
+        chartTitles: ["Score global /100", "Nombre de transits", "Distance", "Classes HZ", "Distribution labels", "Secteurs TESS"],
         signalTitle: "Donnees vs signal",
         signalSub: "Pourquoi un signal fort peut rester jaune lorsque la base de donnees est incertaine.",
         signalCells: [
@@ -790,13 +790,13 @@ export function applyLanguageToUi() {
         ],
         methodTitle: "Methodik",
         methodSub: "Von Gaia-Sternparametern bis zur vorlaeufigen SPC/SPC_ART-Klassifikation.",
-        methodNotice: "Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Der Evidence Score bewertet Datenlage und Signalqualitaet. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.",
+        methodNotice: "Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Die Gesamtbewertung berücksichtigt Signalprüfung und abgeschlossene Validierungen; sie ist keine Planetenwahrscheinlichkeit. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.",
         methodSteps: [
           ["Gaia DR3", "Sternparameter, Distanz und Astrometrie."],
           ["K-Zwerg Filter", "Nahe K-, G- und M-Sterne strukturieren."],
           ["TESS-Sektoren", "Lichtkurven und Datenfenster pruefen."],
           ["BLS/TLS-Suche", "Periodische Transit-Signale suchen."],
-          ["Evidence Score", "Datenlage und Signalqualitaet bewerten."],
+          ["Gesamtbewertung", "Signal und abgeschlossene Validierungen bewerten."],
           ["SPC / SPC_ART", "Starke Kandidaten von Artefakt-Risiken trennen."],
           ["HZ-Review", "Habitable-Zone-Kontext und Follow-up priorisieren."]
         ],
@@ -805,12 +805,12 @@ export function applyLanguageToUi() {
         labelHeaders: ["Label", "Bedeutung"],
         topTitle: "Top Kandidaten",
         topSub: "Kompakte Entscheidungsliste. Details stehen im Kandidatenprofil.",
-        topHeaders: ["Rang", "TIC", "Distanz ly", "Periode Tage", "HZ-Klasse", "Evidence", "Label", "Naechster Schritt"],
+        topHeaders: ["Rang", "TIC", "Distanz ly", "Periode Tage", "HZ-Klasse", "Gesamt /100", "Label", "Naechster Schritt"],
         followupTitle: "Follow-up Kandidaten",
         followupSub: "Alle internen Follow-up-Faelle, getrennt von normalem Orange.",
         statsTitle: "Statistik-Plots",
         statsSub: "Verteilungen aus den vorhandenen Matrix- und Kandidatenfeldern.",
-        chartTitles: ["Evidence Score", "Transitanzahl", "Distanz", "HZ-Klassen", "Label-Verteilung", "TESS-Sektoren"],
+        chartTitles: ["Gesamtbewertung /100", "Transitanzahl", "Distanz", "HZ-Klassen", "Label-Verteilung", "TESS-Sektoren"],
         signalTitle: "Datenlage vs. Signal",
         signalSub: "Warum starke Signale trotzdem gelb bleiben koennen, wenn die Datenlage unsicher ist.",
         signalCells: [

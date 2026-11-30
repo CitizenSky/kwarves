@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 9
+from candidate_assessment import assess_candidate, policy_hash
+
+VERSION = 10
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "native_v3", "gaia_companion")
 LEGACY_PHOTOMETRY = {'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
 
@@ -35,7 +37,7 @@ def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, n
 
 def input_fingerprint(candidate: dict, records: dict) -> str:
     curve = Path(candidate.get("lightcurve_dir") or "")
-    payload = {"candidate": dict(candidate), "sources": records,
+    payload = {"candidate": dict(candidate), "sources": records, "assessmentPolicy": policy_hash(),
                "curve_mtime_ns": curve.stat().st_mtime_ns if curve.is_file() else None}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
@@ -372,6 +374,15 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source["effect"] = "REVIEW_REQUIRED"
             source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))
             review.extend(risks)
+    assessment = None
+    if native_current:
+        assessment = assess_candidate(source_rows['native_v3']['metrics'])
+        review.extend(assessment['reviewFlags'])
+        base = {**base, 'evidence_score': assessment['score'],
+                'score_interpretation': 'VALIDATION_PENDING',
+                'decision_reason': base['decision_reason'] + ' Gesamtbewertung berücksichtigt ausstehende Validierungen; Signalqualität separat ausgewiesen.'}
+        if 'SECONDARY_DIP_REQUIRES_REVIEW' in assessment['reviewFlags']:
+            base.update(secondary_eclipse='REVIEW', extended_class='NATIVE_SECONDARY_REVIEW')
     review = sorted(set(review))
     status, color, extended = base["status"], base["status_color"], base["extended_class"]
     reason, next_step = base["decision_reason"], base["next_step"]
@@ -404,7 +415,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         reason += ' ' + deep_review['metrics'].get('interpretation_de', '')
         next_step = deep_review['metrics'].get('next_step_de') or next_step
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
-               "policy": "Keep matrix score; supplemental risks gate green. No averaging or maximum of unrelated scores.",
+               "candidateAssessment": assessment,
+               "policy": "Native candidates: 60 points signal screening + 40 completed validation; missing validation earns no credit. Not a planet probability. Catalogue status gives no bonus.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
                "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}

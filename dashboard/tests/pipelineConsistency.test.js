@@ -64,7 +64,7 @@ describe('pipeline end-to-end consistency', () => {
     for (const control of audit.controls) {
       const candidate = confirmed.find((c) => c.tic === control.tic);
       expect(control.score).toBe(reassessed.get(candidate.tic).previous_score);
-      expect(candidate.evidenceScore).toBe(reassessed.get(candidate.tic).new_score);
+      expect(candidate.localSignalScore).toBe(reassessed.get(candidate.tic).new_score);
       expect(Object.values(control.components).reduce((sum, value) => sum + value, 0)).toBe(control.score);
       expect(control.native_product.status).toBe('SUCCESS');
       expect(control.native_product.tic).toBe(control.tic);
@@ -169,15 +169,18 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(9);
+      expect(analysis.version).toBe(10);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
       expect(Object.keys(analysis.sources)).toHaveLength(16);
       expect(analysis.sources.native_v3.status).toBe('CURRENT');
-      expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.evidenceScore);
-      expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.evidenceScore);
+      expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.localSignalScore);
+      expect(detail.candidateAssessment.score).toBe(detail.evidenceScore);
+      expect(candidate.candidateAssessment).toEqual(detail.candidateAssessment);
+      expect(detail.evidenceScore).toBeLessThanOrEqual(70);
+      expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.localSignalScore);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);

@@ -17,7 +17,7 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/index-H6TljEIn.js"></script>
+    <script type="module" crossorigin src="./assets/index-BTahWMXI.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DLpFvQZh.css">
   </head>
   <body>
@@ -673,7 +673,7 @@
             <div class="panel-header">
               <div>
                 <h2 id="topCandidatesTitle">Top Kandidaten</h2>
-                <p class="panel-subtitle" id="topCandidatesSub">Sortiert nach Evidence Score, HZ-Priorität und Follow-up-Reife. Klick bereitet ein Kandidatenprofil vor.</p>
+                <p class="panel-subtitle" id="topCandidatesSub">Sortiert nach Gesamtbewertung, HZ-Priorität und Follow-up-Reife. Klick bereitet ein Kandidatenprofil vor.</p>
               </div>
             </div>
             <div class="panel-body table-wrap">
@@ -685,7 +685,7 @@
                     <th>Distance ly</th>
                     <th>Period days</th>
                     <th>HZ class</th>
-                    <th>Evidence</th>
+                    <th>Gesamt /100</th>
                     <th>Label</th>
                     <th>Next step</th>
                   </tr>
@@ -791,7 +791,7 @@
               </div>
             </div>
             <div class="panel-body chart-grid">
-              <article class="chart-card"><h3>Evidence Score</h3><canvas id="chartEvidence"></canvas></article>
+              <article class="chart-card"><h3>Gesamtbewertung</h3><canvas id="chartEvidence"></canvas></article>
               <article class="chart-card"><h3>Transitanzahl</h3><canvas id="chartTransits"></canvas></article>
               <article class="chart-card"><h3>Distanz</h3><canvas id="chartDistance"></canvas></article>
               <article class="chart-card"><h3>HZ-Klassen</h3><canvas id="chartHz"></canvas></article>
@@ -856,13 +856,13 @@
                 <article class="method-step"><span>2</span><strong>K-Zwerg Filter</strong><p class="mini">Nahe K-, G- und M-Sterne strukturieren.</p></article>
                 <article class="method-step"><span>3</span><strong>TESS Sectors</strong><p class="mini">Lichtkurven und Datenfenster prüfen.</p></article>
                 <article class="method-step"><span>4</span><strong>BLS/TLS Search</strong><p class="mini">Periodische Transit-Signale suchen.</p></article>
-                <article class="method-step"><span>5</span><strong>Evidence Score</strong><p class="mini">Datenlage und Signalqualität bewerten.</p></article>
+                <article class="method-step"><span>5</span><strong>Gesamtbewertung</strong><p class="mini">Datenlage und Signalqualität bewerten.</p></article>
                 <article class="method-step"><span>6</span><strong>SPC / SPC_ART</strong><p class="mini">Starke Kandidaten von Artefakt-Risiken trennen.</p></article>
                 <article class="method-step"><span>7</span><strong>HZ Review</strong><p class="mini">Habitable-Zone-Kontext und Follow-up priorisieren.</p></article>
               </div>
               <div class="notice" id="methodNotice" style="margin-top: 12px;">
                 Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven/Sektoren. BLS/TLS sucht periodische Transit-Signale.
-                Der Evidence Score bewertet Datenlage und Signalqualität. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.
+                Der Gesamtbewertung bewertet Datenlage und Signalqualität. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.
               </div>
             </div>
           </section>

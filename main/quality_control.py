@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 from photometry_v3 import VERSION,CONFIG,prepare,assess,phase
 from reassess_v3 import load_product,save
+from candidate_assessment import assess_candidate
 
 SCRIPTS=Path(__file__).resolve().parents[1]
 
@@ -94,12 +95,15 @@ def data_checks():
         native=sources.get('native_v3',{})
         if native_expected:valid=valid and native.get('status')=='CURRENT'
         if native.get('status')=='CURRENT':
-            m=native['metrics'];valid=valid and m['version']==VERSION and m['evidence_score']==c['evidenceScore']
+            m=native['metrics'];assessment=assess_candidate(m)
+            valid=valid and m['version']==VERSION and assessment==d.get('candidateAssessment')==c.get('candidateAssessment')
+            valid=valid and assessment['score']==c['evidenceScore'] and m['evidence_score']==c.get('localSignalScore')
             valid=valid and sum(m['score_components'].values())==m['evidence_score'] and m['confirmation']=='NOT_A_PLANET_CONFIRMATION'
             if m.get('blend_check')=='NOT_RECOMPUTED':
                 valid=valid and c.get('matrixColor')!='GREEN' and d.get('vvtStatus')!='EXOFOP_READY'
             legacy={'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
             valid=valid and all(sources.get(name,{}).get('status')!='CURRENT' for name in legacy)
+            valid=valid and not any(f.get('effect')=='support' for f in d.get('methodEvidenceFlags',[]) if f.get('method') in {'ttv','blend','variability','known_object'})
             if c.get('ttvStatus')=='NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT':
                 valid=valid and 'MULTI_PLANET_CANDIDATE' not in c.get('candidateFlags',[])
         curve=curves.get(str(c['tic']), {})
@@ -124,6 +128,9 @@ def main():
                                   cwd=SCRIPTS,capture_output=True,text=True,timeout=180)
         checks.append({'name':'photometry_core_regression_tests','passed':regression.returncode==0,
                        'failure_log':(regression.stdout+regression.stderr)[-4000:] if regression.returncode else None})
+        policy_tests=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_candidate_assessment.py'],cwd=SCRIPTS,capture_output=True,text=True,timeout=60)
+        checks.append({'name':'candidate_assessment_regression_tests','passed':policy_tests.returncode==0,
+                       'failure_log':(policy_tests.stdout+policy_tests.stderr)[-4000:] if policy_tests.returncode else None})
         checks+=synthetic_checks();checks+=data_checks()
         if args.native:
             checks+=native_checks(args.cache);checks+=holdout_checks(args.cache)

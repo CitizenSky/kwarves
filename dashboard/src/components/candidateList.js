@@ -283,7 +283,7 @@ export function renderTable() {
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
       <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${selectedBadge}</td>
       <td data-label="Status"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
-      <td data-label="Evidence">${formatFloat(candidate.evidenceScore, 0)}</td>
+      <td data-label="Gesamt /100">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="Distanz">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
       <td data-label="Prioritaet">
         <span class="prio-pill ${prioClass}">${prio}</span>
