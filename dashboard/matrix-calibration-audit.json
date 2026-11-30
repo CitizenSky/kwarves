@@ -1,0 +1,975 @@
+{
+  "targets": 7,
+  "score_at_least_90": 1,
+  "production_scores_changed": false,
+  "controls": [
+    {
+      "tic": 75878355,
+      "name": "TOI-2134 b",
+      "score": 96.0,
+      "local_status": "SPC_ART",
+      "components": {
+        "transit_stability_score": 20,
+        "sap_pdcsap_score": 20,
+        "odd_even_score": 15,
+        "data_window_score": 15,
+        "shape_score": 10,
+        "activity_score": 6,
+        "followup_score": 10
+      },
+      "lightcurve_sha256": "1df436a9ef4ebd63d0ee29ba13385225e5485862e634f15a97bad88c7041b080",
+      "local_period_days": 9.229291337086476,
+      "local_epoch_btjd": 2010.685272263105,
+      "local_duration_days": 0.12,
+      "local_columns": "time,flux,sap_flux,pdcsap_flux",
+      "level5": {
+        "rank": "1804",
+        "tic": "75878355",
+        "status": "HOLD_RECHECK",
+        "recommended_action": "MANUAL_REVIEW_BEFORE_LEVEL6",
+        "flags": "odd_even_recheck",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC-A",
+        "hz_status": "ZU_HEISS",
+        "period_days": "9.229291337086476",
+        "radius_rearth": "2.2222611596532285",
+        "transit_snr": "61.894905326308525",
+        "distance_ly": "73.82552462352278",
+        "expected_transits": "86",
+        "visible_transits_level5": "12",
+        "robust_transits": "12",
+        "median_single_snr": "19.04046288952869",
+        "median_depth_ppt": "0.7507924156134327",
+        "min_depth_ratio": "0.6680140006055054",
+        "depth_cv": "0.16708100230497916",
+        "odd_even_ratio_independent": "1.2001564791886699",
+        "odd_even_ratio_points": "0.9424455871688294",
+        "secondary_half_phase_ratio": "0.0",
+        "secondary_best_phase_independent": "0.54",
+        "secondary_best_ratio_independent": "0.04198070732618718",
+        "secondary_best_snr_independent": "2.9945855538645727",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 0.8835913349045654,
+        "even_depth_ppt_independent": 0.7362301085120926,
+        "odd_even_ratio_independent": 1.2001564791886699,
+        "odd_even_delta_sigma_independent": 3.7125484708558005,
+        "odd_depth_ppt_points": 0.764826850004896,
+        "even_depth_ppt_points": 0.6992822517668529,
+        "odd_even_ratio_points": 1.0937312481082335,
+        "odd_event_count": 5,
+        "even_event_count": 7,
+        "odd_n_points": 418,
+        "even_n_points": 584,
+        "odd_even_flag_level5": true
+      },
+      "segments": [
+        {
+          "start": 2010.270272263105,
+          "end": 2035.1369792439618,
+          "points": 16919,
+          "cadence_seconds": 120.00074971365393,
+          "rms_ppt": 0.3683444289099259,
+          "odd_even_visible_depth_ratio": 0.7782271670516151,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2390.6563079059038,
+          "end": 2418.855996899943,
+          "points": 19588,
+          "cadence_seconds": 119.99887928541284,
+          "rms_ppt": 0.37081546976753216,
+          "odd_even_visible_depth_ratio": 0.8330138932512944,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2743.9991602718123,
+          "end": 2796.1305252785637,
+          "points": 35186,
+          "cadence_seconds": 119.99817441974301,
+          "rms_ppt": 0.35659008429513656,
+          "odd_even_visible_depth_ratio": 1.2179182578403362,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 9.2292005,
+        "epoch_btjd": 2407.544929999858,
+        "duration_days": 0.12479166666666668,
+        "timing_error_envelope_days": 0.0005411860408430335,
+        "reference": "<a refstr=RESCIGNO_ET_AL_2024 href=https://ui.adsabs.harvard.edu/abs/2024MNRAS.527.5385R/abstract target=ref>Rescigno et al. 2024</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.004036236753214517,
+      "max_offset_in_local_durations": 0.033635306276787645,
+      "legacy_scatter_flag": 0,
+      "old_spc_class": "SPC-A",
+      "old_notes": "",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "OK",
+        "depth_stability": "STABLE",
+        "odd_even_result": "OK",
+        "secondary_eclipse": "NO",
+        "rotation_risk": "UNKNOWN"
+      },
+      "native_product": {
+        "tic": 75878355,
+        "status": "SUCCESS",
+        "sector": 80,
+        "product": "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2024170053053-s0080-0000000075878355-0275-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 80,
+        "points": 18552,
+        "fits_sha256": "13a1b8a27218aa5c8d3a4a0a0dd736422eaae155bbbfef6e881b08e4432d25d7",
+        "local": {
+          "signed_folded_depth_ppt": 1.3428387037435208,
+          "in_transit_points": 268,
+          "white_noise_diagnostic_snr": 59.780603628407256
+        },
+        "published": {
+          "signed_folded_depth_ppt": 1.3403330469711205,
+          "in_transit_points": 269,
+          "white_noise_diagnostic_snr": 58.7472998641175
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 0.7624580759517663,
+          "remaining_in_transit_points": 264
+        }
+      }
+    },
+    {
+      "tic": 142937186,
+      "name": "TOI-2427 b",
+      "score": 82.0,
+      "local_status": "SPC_ART",
+      "components": {
+        "transit_stability_score": 12,
+        "sap_pdcsap_score": 20,
+        "odd_even_score": 15,
+        "data_window_score": 15,
+        "shape_score": 10,
+        "activity_score": 5,
+        "followup_score": 5
+      },
+      "lightcurve_sha256": "63d25d8602f918fcdbfad3710358ec26a3e2193f77cf1ec4faa0d6c4ace7339c",
+      "local_period_days": 1.3062274508618024,
+      "local_epoch_btjd": 2145.773600661986,
+      "local_duration_days": 0.05,
+      "local_columns": "time,flux,sap_flux,pdcsap_flux",
+      "level5": {
+        "rank": "1832",
+        "tic": "142937186",
+        "status": "REJECT_LEVEL5_LOCAL",
+        "recommended_action": "DROP_FROM_TOPLIST_RECHECK_FP",
+        "flags": "low_median_single_snr;secondary_reject_signal",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC_ART",
+        "hz_status": "ZU_HEISS",
+        "period_days": "1.3062274508618024",
+        "radius_rearth": "1.072775604701843",
+        "transit_snr": "17.083438339711613",
+        "distance_ly": "93.07919076959078",
+        "expected_transits": "1664",
+        "visible_transits_level5": "40",
+        "robust_transits": "3",
+        "median_single_snr": "3.3433088886078357",
+        "median_depth_ppt": "0.35423287703245654",
+        "min_depth_ratio": "0.5341376478024409",
+        "depth_cv": "0.3595166562200456",
+        "odd_even_ratio_independent": "1.183980504095104",
+        "odd_even_ratio_points": "1.193301446731165",
+        "secondary_half_phase_ratio": "0.027994891981618395",
+        "secondary_best_phase_independent": "0.26",
+        "secondary_best_ratio_independent": "0.41977091654051774",
+        "secondary_best_snr_independent": "7.256282077982952",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 0.2416887056257977,
+        "even_depth_ppt_independent": 0.20413233561689115,
+        "odd_even_ratio_independent": 1.183980504095104,
+        "odd_even_delta_sigma_independent": 0.7356074205955268,
+        "odd_depth_ppt_points": 0.20720817051977924,
+        "even_depth_ppt_points": 0.17665497004282216,
+        "odd_even_ratio_points": 1.1729540950336739,
+        "odd_event_count": 38,
+        "even_event_count": 39,
+        "odd_n_points": 1271,
+        "even_n_points": 1302,
+        "odd_even_flag_level5": false
+      },
+      "segments": [
+        {
+          "start": 2144.518600661986,
+          "end": 2169.9476359044234,
+          "points": 16628,
+          "cadence_seconds": 119.99940365203656,
+          "rms_ppt": 0.6472961362636571,
+          "odd_even_visible_depth_ratio": null,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 4207.241232630444,
+          "end": 4305.153814188401,
+          "points": 48008,
+          "cadence_seconds": 120.00716542534065,
+          "rms_ppt": 0.6198247058029914,
+          "odd_even_visible_depth_ratio": 1.23793304770073,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 4310.431794263197,
+          "end": 4318.3459472594495,
+          "points": 4925,
+          "cadence_seconds": 120.0041675067041,
+          "rms_ppt": 0.60872437739157,
+          "odd_even_visible_depth_ratio": 0.5178301962049058,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 1.3060011,
+        "epoch_btjd": 2169.620199999772,
+        "duration_days": null,
+        "timing_error_envelope_days": 0.017181764289516076,
+        "reference": "<a refstr=GIACALONE_ET_AL__2022 href=https://ui.adsabs.harvard.edu/abs/2022AJ....163...99G/abstract target=ref>Giacalone et al. 2022</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.3385795377858447,
+      "max_offset_in_local_durations": 6.771590755716894,
+      "legacy_scatter_flag": 1,
+      "old_spc_class": "SPC_ART",
+      "old_notes": "ARTIFACT_OR_SYSTEMATICS_RISK",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "OK",
+        "depth_stability": "UNSTABLE",
+        "odd_even_result": "OK",
+        "secondary_eclipse": "BORDERLINE",
+        "rotation_risk": "POSSIBLE"
+      },
+      "native_product": {
+        "tic": 142937186,
+        "status": "SUCCESS",
+        "sector": 108,
+        "product": "tess2026250081459-s0108-0000000142937186-0310-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2026250081459-s0108-0000000142937186-0310-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 108,
+        "points": 10548,
+        "fits_sha256": "b1aa95f3ba60892abc6f128a802ff82fc670f864dc346ac9be790e84b3133d01",
+        "local": {
+          "signed_folded_depth_ppt": 0.36383025840702743,
+          "in_transit_points": 419,
+          "white_noise_diagnostic_snr": 11.94379208509366
+        },
+        "published": {
+          "signed_folded_depth_ppt": 0.09522747214874006,
+          "in_transit_points": 439,
+          "white_noise_diagnostic_snr": 3.3271427407075933
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 0.061773049996993734,
+          "remaining_in_transit_points": 439
+        }
+      }
+    },
+    {
+      "tic": 17385917,
+      "name": "TOI-5543 b",
+      "score": 77.0,
+      "local_status": "SPC_ART",
+      "components": {
+        "transit_stability_score": 12,
+        "sap_pdcsap_score": 10,
+        "odd_even_score": 15,
+        "data_window_score": 15,
+        "shape_score": 10,
+        "activity_score": 5,
+        "followup_score": 10
+      },
+      "lightcurve_sha256": "4111ec7ace3a203d727ffaa780166f929ba9b4c7a6924905e39186004a1432c2",
+      "local_period_days": 3.542485779230792,
+      "local_epoch_btjd": 2474.856504914635,
+      "local_duration_days": 0.085,
+      "local_columns": "time,flux",
+      "level5": {
+        "rank": "329",
+        "tic": "17385917",
+        "status": "PASS_LEVEL5_LOCAL",
+        "recommended_action": "KEEP_REVIEW",
+        "flags": "",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC_ART",
+        "hz_status": "ZU_HEISS",
+        "period_days": "3.542485779230792",
+        "radius_rearth": "3.156757200003302",
+        "transit_snr": "26.30603959664701",
+        "distance_ly": "409.79417063909875",
+        "expected_transits": "222",
+        "visible_transits_level5": "24",
+        "robust_transits": "12",
+        "median_single_snr": "5.001011440182149",
+        "median_depth_ppt": "1.2338576396339063",
+        "min_depth_ratio": "0.41942968317523627",
+        "depth_cv": "0.34709701996214926",
+        "odd_even_ratio_independent": "0.9674115348873875",
+        "odd_even_ratio_points": "0.9056405370115704",
+        "secondary_half_phase_ratio": "0.06765259488610754",
+        "secondary_best_phase_independent": "0.19",
+        "secondary_best_ratio_independent": "0.12159805711158518",
+        "secondary_best_snr_independent": "4.596792252640226",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 1.2073836799393334,
+        "even_depth_ppt_independent": 1.2480559063003938,
+        "odd_even_ratio_independent": 0.9674115348873875,
+        "odd_even_delta_sigma_independent": 0.1715981315993436,
+        "odd_depth_ppt_points": 1.1319909898440672,
+        "even_depth_ppt_points": 1.063848263632372,
+        "odd_even_ratio_points": 1.0640530501775043,
+        "odd_event_count": 12,
+        "even_event_count": 13,
+        "odd_n_points": 732,
+        "even_n_points": 761,
+        "odd_even_flag_level5": false
+      },
+      "segments": [
+        {
+          "start": 2474.169004914635,
+          "end": 2524.4448580377307,
+          "points": 31444,
+          "cadence_seconds": 120.0088787911227,
+          "rms_ppt": 1.5429115812920362,
+          "odd_even_visible_depth_ratio": 1.1374113860354904,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 3208.928759409225,
+          "end": 3259.37798701321,
+          "points": 30402,
+          "cadence_seconds": 120.0083558782353,
+          "rms_ppt": 1.8798213438856606,
+          "odd_even_visible_depth_ratio": 0.9386704245244893,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 3.5424576,
+        "epoch_btjd": 2474.8568000001833,
+        "duration_days": null,
+        "timing_error_envelope_days": 0.001879458276019009,
+        "reference": "<a refstr=COLLIER_ET_AL_2026 href=https://ui.adsabs.harvard.edu/abs/2026arXiv260821560C/abstract target=ref>Collier et al. 2026</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.005932524456809807,
+      "max_offset_in_local_durations": 0.06979440537423301,
+      "legacy_scatter_flag": 1,
+      "old_spc_class": "SPC_ART",
+      "old_notes": "ARTIFACT_OR_SYSTEMATICS_RISK",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "UNKNOWN",
+        "depth_stability": "UNSTABLE",
+        "odd_even_result": "OK",
+        "secondary_eclipse": "NO",
+        "rotation_risk": "POSSIBLE"
+      },
+      "native_product": {
+        "tic": 17385917,
+        "status": "SUCCESS",
+        "sector": 71,
+        "product": "tess2023289093419-s0071-0000000017385917-0266-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2023289093419-s0071-0000000017385917-0266-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 71,
+        "points": 15361,
+        "fits_sha256": "19493a06cf31b6dc59ab9322bc56002ba5a444a115785901f83063640b492ecc",
+        "local": {
+          "signed_folded_depth_ppt": 1.930646876965647,
+          "in_transit_points": 368,
+          "white_noise_diagnostic_snr": 17.545657598633667
+        },
+        "published": {
+          "signed_folded_depth_ppt": 1.9600127109975496,
+          "in_transit_points": 367,
+          "white_noise_diagnostic_snr": 17.621864755744618
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 1.356863166139033,
+          "remaining_in_transit_points": 367
+        }
+      }
+    },
+    {
+      "tic": 32296259,
+      "name": "TOI-6434 b",
+      "score": 73.0,
+      "local_status": "SPC_ART",
+      "components": {
+        "transit_stability_score": 12,
+        "sap_pdcsap_score": 10,
+        "odd_even_score": 15,
+        "data_window_score": 11,
+        "shape_score": 10,
+        "activity_score": 5,
+        "followup_score": 10
+      },
+      "lightcurve_sha256": "1a65ffbb2edb8eac0da2afde13c2bdb1c8262ee67a2c4a1d3c1735e05b4bafe5",
+      "local_period_days": 2.7775722963490974,
+      "local_epoch_btjd": 1492.9081743594706,
+      "local_duration_days": 0.085,
+      "local_columns": "time,flux",
+      "level5": {
+        "rank": "783",
+        "tic": "32296259",
+        "status": "HOLD_RECHECK",
+        "recommended_action": "KEEP_REVIEW",
+        "flags": "inconsistent_visible_depths",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC_ART",
+        "hz_status": "ZU_HEISS",
+        "period_days": "2.7775722963490974",
+        "radius_rearth": "3.992077546709391",
+        "transit_snr": "30.25293575831358",
+        "distance_ly": "419.0453675878257",
+        "expected_transits": "802",
+        "visible_transits_level5": "25",
+        "robust_transits": "20",
+        "median_single_snr": "6.146881119445342",
+        "median_depth_ppt": "3.624260471499996",
+        "min_depth_ratio": "0.31658797285960705",
+        "depth_cv": "0.2670634876398491",
+        "odd_even_ratio_independent": "1.0412066491172767",
+        "odd_even_ratio_points": "1.1316610912781528",
+        "secondary_half_phase_ratio": "0.0",
+        "secondary_best_phase_independent": "0.6",
+        "secondary_best_ratio_independent": "0.031292139218610626",
+        "secondary_best_snr_independent": "0.9264205414619916",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 3.087343372027651,
+        "even_depth_ppt_independent": 2.96515910136097,
+        "odd_even_ratio_independent": 1.0412066491172767,
+        "odd_even_delta_sigma_independent": 0.20758741264094924,
+        "odd_depth_ppt_points": 3.183819706412905,
+        "even_depth_ppt_points": 2.7991264833175933,
+        "odd_even_ratio_points": 1.1374333119235698,
+        "odd_event_count": 17,
+        "even_event_count": 18,
+        "odd_n_points": 512,
+        "even_n_points": 522,
+        "odd_even_flag_level5": false
+      },
+      "segments": [
+        {
+          "start": 1491.6406743594707,
+          "end": 1516.0782595976452,
+          "points": 1080,
+          "cadence_seconds": 1800.0066921507823,
+          "rms_ppt": 0.010083842603784254,
+          "odd_even_visible_depth_ratio": null,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2229.1752022529017,
+          "end": 2254.063907620535,
+          "points": 3335,
+          "cadence_seconds": 599.9955978222715,
+          "rms_ppt": 1.9855466869133793,
+          "odd_even_visible_depth_ratio": 0.748879693398889,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2963.4827518329284,
+          "end": 2988.2278006863453,
+          "points": 9876,
+          "cadence_seconds": 199.9973505429807,
+          "rms_ppt": 3.549975470508566,
+          "odd_even_visible_depth_ratio": 1.019804172807033,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 3690.157342233116,
+          "end": 3717.9279113085704,
+          "points": 19183,
+          "cadence_seconds": 119.99841522920178,
+          "rms_ppt": 3.7346346661452157,
+          "odd_even_visible_depth_ratio": 1.2425111828271644,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 2.7775786,
+        "epoch_btjd": 2987.239351999946,
+        "duration_days": 0.07916666666666666,
+        "timing_error_envelope_days": 0.003532216533062971,
+        "reference": "<a refstr=EXOFOP href=https://exofop.ipac.caltech.edu/tess/view_toi.php target=ref>ExoFOP</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.006109159524814167,
+      "max_offset_in_local_durations": 0.07187246499781373,
+      "legacy_scatter_flag": 1,
+      "old_spc_class": "SPC_ART",
+      "old_notes": "ARTIFACT_OR_SYSTEMATICS_RISK",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "UNKNOWN",
+        "depth_stability": "UNSTABLE",
+        "odd_even_result": "OK",
+        "secondary_eclipse": "NO",
+        "rotation_risk": "POSSIBLE"
+      },
+      "native_product": {
+        "tic": 32296259,
+        "status": "SUCCESS",
+        "sector": 88,
+        "product": "tess2025014115807-s0088-0000000032296259-0285-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2025014115807-s0088-0000000032296259-0285-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 88,
+        "points": 19183,
+        "fits_sha256": "9c380003d12b37bdb779d9a060bb626ad607def8d7ec4c83099aa79247d0b085",
+        "local": {
+          "signed_folded_depth_ppt": 5.001781646922443,
+          "in_transit_points": 565,
+          "white_noise_diagnostic_snr": 31.580754051049293
+        },
+        "published": {
+          "signed_folded_depth_ppt": 5.006567200313561,
+          "in_transit_points": 566,
+          "white_noise_diagnostic_snr": 31.52687281576882
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 3.792807454739533,
+          "remaining_in_transit_points": 566
+        }
+      }
+    },
+    {
+      "tic": 318753380,
+      "name": "TOI-2443 b",
+      "score": 52.0,
+      "local_status": "NEEDS_MORE_DATA",
+      "components": {
+        "transit_stability_score": 8,
+        "sap_pdcsap_score": 10,
+        "odd_even_score": 8,
+        "data_window_score": 8,
+        "shape_score": 10,
+        "activity_score": 6,
+        "followup_score": 2
+      },
+      "lightcurve_sha256": "c58a0f5cb7630d16b40e5ae788e3602367c704bb3dd3d2b37c05a16fd92ea85b",
+      "local_period_days": 15.655820347767687,
+      "local_epoch_btjd": 2148.102819229486,
+      "local_duration_days": 0.155,
+      "local_columns": "time,flux",
+      "level5": {
+        "rank": "1952",
+        "tic": "318753380",
+        "status": "HOLD_RECHECK",
+        "recommended_action": "MANUAL_REVIEW_BEFORE_LEVEL6",
+        "flags": "only_2_robust_transits;secondary_borderline",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC-B",
+        "hz_status": "ZU_HEISS",
+        "period_days": "15.655820347767687",
+        "radius_rearth": "1.9733806468764852",
+        "transit_snr": "26.712805351430067",
+        "distance_ly": "78.08940072305886",
+        "expected_transits": "2",
+        "visible_transits_level5": "2",
+        "robust_transits": "2",
+        "median_single_snr": "18.067772241662645",
+        "median_depth_ppt": "0.6396676755639485",
+        "min_depth_ratio": "0.6691137878759754",
+        "depth_cv": "0.3308862121240246",
+        "odd_even_ratio_independent": "1.9890282284404412",
+        "odd_even_ratio_points": "1.0152573744437714",
+        "secondary_half_phase_ratio": "0.030708653631029245",
+        "secondary_best_phase_independent": "0.56",
+        "secondary_best_ratio_independent": "0.5400533492236795",
+        "secondary_best_snr_independent": "2.230268888412776",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 0.851324889749483,
+        "even_depth_ppt_independent": 0.42801046137841414,
+        "odd_even_ratio_independent": 1.9890282284404412,
+        "odd_even_delta_sigma_independent": null,
+        "odd_depth_ppt_points": 0.8457823795458008,
+        "even_depth_ppt_points": 0.42801046137841414,
+        "odd_even_ratio_points": 1.976078754762082,
+        "odd_event_count": 1,
+        "even_event_count": 1,
+        "odd_n_points": 148,
+        "even_n_points": 154,
+        "odd_even_flag_level5": false
+      },
+      "segments": [
+        {
+          "start": 2144.5203192294866,
+          "end": 2169.9492902609577,
+          "points": 22726,
+          "cadence_seconds": 119.9971716167056,
+          "rms_ppt": 0.4032061331136328,
+          "odd_even_visible_depth_ratio": 1.9890282284404412,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 15.66858,
+        "epoch_btjd": 2148.099390000105,
+        "duration_days": 0.1895,
+        "timing_error_envelope_days": 0.0006494504177203856,
+        "reference": "<a refstr=NAPONIELLO_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025A&A...693A...7N/abstract target=ref>Naponiello et al. 2025</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.009330422851216547,
+      "max_offset_in_local_durations": 0.060196276459461594,
+      "legacy_scatter_flag": 0,
+      "old_spc_class": "SPC-B",
+      "old_notes": "",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "UNKNOWN",
+        "depth_stability": "STABLE",
+        "odd_even_result": "BORDERLINE",
+        "secondary_eclipse": "YES",
+        "rotation_risk": "UNKNOWN"
+      },
+      "native_product": {
+        "tic": 318753380,
+        "status": "SUCCESS",
+        "sector": 31,
+        "product": "tess2020294194027-s0031-0000000318753380-0198-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2020294194027-s0031-0000000318753380-0198-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 31,
+        "points": 16171,
+        "fits_sha256": "ee9aa53a62301cf4e028941d78cfd42720ed96708966aec6662271d13d154ca1",
+        "local": {
+          "signed_folded_depth_ppt": 1.17988679362091,
+          "in_transit_points": 271,
+          "white_noise_diagnostic_snr": 38.618836932416905
+        },
+        "published": {
+          "signed_folded_depth_ppt": 1.1693378406956167,
+          "in_transit_points": 272,
+          "white_noise_diagnostic_snr": 38.26435777569662
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 0.6309780725022307,
+          "remaining_in_transit_points": 272
+        }
+      }
+    },
+    {
+      "tic": 34077285,
+      "name": "TOI-880 c",
+      "score": 57.0,
+      "local_status": "SPC_ART",
+      "components": {
+        "transit_stability_score": 12,
+        "sap_pdcsap_score": 10,
+        "odd_even_score": 7,
+        "data_window_score": 8,
+        "shape_score": 5,
+        "activity_score": 5,
+        "followup_score": 10
+      },
+      "lightcurve_sha256": "3394945acc7afdc5eddf2df8ff611b2b74743b4b1ecacabba3cf537f18c325cb",
+      "local_period_days": 6.392460486373398,
+      "local_epoch_btjd": 1469.3395936896413,
+      "local_duration_days": 0.085,
+      "local_columns": "time,flux",
+      "level5": {
+        "rank": "822",
+        "tic": "34077285",
+        "status": "HOLD_RECHECK",
+        "recommended_action": "KEEP_REVIEW",
+        "flags": "weak_visible_transits;low_median_single_snr;sector_consistency_recheck",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC_ART",
+        "hz_status": "ZU_HEISS",
+        "period_days": "6.392460486373398",
+        "radius_rearth": "1.7960253553845624",
+        "transit_snr": "18.923237765373468",
+        "distance_ly": "198.21931045380234",
+        "expected_transits": "348",
+        "visible_transits_level5": "4",
+        "robust_transits": "0",
+        "median_single_snr": "4.065950057303633",
+        "median_depth_ppt": "0.25248042861814035",
+        "min_depth_ratio": "0.5180046415230186",
+        "depth_cv": "0.2516750136486492",
+        "odd_even_ratio_independent": "",
+        "odd_even_ratio_points": "",
+        "secondary_half_phase_ratio": "0.0",
+        "secondary_best_phase_independent": "0.1",
+        "secondary_best_ratio_independent": "0.0",
+        "secondary_best_snr_independent": "0.0",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 0.0,
+        "even_depth_ppt_independent": 0.0,
+        "odd_even_ratio_independent": null,
+        "odd_even_delta_sigma_independent": 0.0,
+        "odd_depth_ppt_points": 0.0,
+        "even_depth_ppt_points": 0.0,
+        "odd_even_ratio_points": null,
+        "odd_event_count": 6,
+        "even_event_count": 6,
+        "odd_n_points": 985,
+        "even_n_points": 982,
+        "odd_even_flag_level5": false
+      },
+      "segments": [
+        {
+          "start": 1468.3070936896413,
+          "end": 1490.0362525604578,
+          "points": 974,
+          "cadence_seconds": 1800.0006833084626,
+          "rms_ppt": 0.006566975039446584,
+          "odd_even_visible_depth_ratio": null,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2201.7373569289794,
+          "end": 2227.5760680325902,
+          "points": 17458,
+          "cadence_seconds": 119.99918197689112,
+          "rms_ppt": 0.02817926765779098,
+          "odd_even_visible_depth_ratio": null,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 3663.048682834861,
+          "end": 3689.9421047276737,
+          "points": 111359,
+          "cadence_seconds": 19.999709016701672,
+          "rms_ppt": 1.2804210558433975,
+          "odd_even_visible_depth_ratio": 0.6319199084513822,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 6.3872703,
+        "epoch_btjd": 2403.6751100001857,
+        "duration_days": 0.097625,
+        "timing_error_envelope_days": 0.0018700722876109788,
+        "reference": "<a refstr=ZHANG_ET_AL__2025 href=https://ui.adsabs.harvard.edu/abs/2025AJ....170..175Z/abstract target=ref>Zhang et al. 2025</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 1.7940525105443643,
+      "max_offset_in_local_durations": 21.106500124051344,
+      "legacy_scatter_flag": 1,
+      "old_spc_class": "SPC_ART",
+      "old_notes": "ARTIFACT_OR_SYSTEMATICS_RISK",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "UNKNOWN",
+        "depth_stability": "UNSTABLE",
+        "odd_even_result": "UNKNOWN",
+        "secondary_eclipse": "NO",
+        "rotation_risk": "POSSIBLE"
+      },
+      "native_product": {
+        "tic": 34077285,
+        "status": "SUCCESS",
+        "sector": 107,
+        "product": "tess2026221103959-s0107-0000000034077285-0309-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2026221103959-s0107-0000000034077285-0309-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 107,
+        "points": 15037,
+        "fits_sha256": "75d61dd10ad0ac319018216d92202b0e5b37c2377c7bf77857bcc005b2e1b761",
+        "local": {
+          "signed_folded_depth_ppt": 0.2530612620770256,
+          "in_transit_points": 259,
+          "white_noise_diagnostic_snr": 5.627142551402101
+        },
+        "published": {
+          "signed_folded_depth_ppt": 3.2317376930663944,
+          "in_transit_points": 273,
+          "white_noise_diagnostic_snr": 74.6271470978291
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 1.6994383469848273,
+          "remaining_in_transit_points": 268
+        }
+      }
+    },
+    {
+      "tic": 28230919,
+      "name": "HAT-P-11 b",
+      "score": 56.0,
+      "local_status": "FP",
+      "components": {
+        "transit_stability_score": 12,
+        "sap_pdcsap_score": 10,
+        "odd_even_score": 0,
+        "data_window_score": 8,
+        "shape_score": 10,
+        "activity_score": 6,
+        "followup_score": 10
+      },
+      "lightcurve_sha256": "15fc6c6513b1302f9a07abec51b280588805cd5b253a23c6a9573e461f7121fb",
+      "local_period_days": 4.887857118185648,
+      "local_epoch_btjd": 1687.1985021626597,
+      "local_duration_days": 0.085,
+      "local_columns": "time,flux",
+      "level5": {
+        "rank": "672",
+        "tic": "28230919",
+        "status": "REJECT_LEVEL5_LOCAL",
+        "recommended_action": "DROP_FROM_TOPLIST_RECHECK_FP",
+        "flags": "odd_even_recheck",
+        "notes": "NO_LOCAL_GAIA_FILE",
+        "db_status": "SPC-B",
+        "hz_status": "ZU_HEISS",
+        "period_days": "4.887857118185648",
+        "radius_rearth": "2.3324682560033567",
+        "transit_snr": "81.79291551854286",
+        "distance_ly": "123.3066674731955",
+        "expected_transits": "156",
+        "visible_transits_level5": "6",
+        "robust_transits": "6",
+        "median_single_snr": "20.65796922561637",
+        "median_depth_ppt": "0.8933894450925961",
+        "min_depth_ratio": "0.5685331340787897",
+        "depth_cv": "0.24001128864450175",
+        "odd_even_ratio_independent": "0.08158220174890964",
+        "odd_even_ratio_points": "1.0388615375388932",
+        "secondary_half_phase_ratio": "0.0",
+        "secondary_best_phase_independent": "0.1",
+        "secondary_best_ratio_independent": "0.0",
+        "secondary_best_snr_independent": "0.0",
+        "nearby_star_count": "0",
+        "nearby_bright_count": "0",
+        "nearest_neighbor_sep_arcsec": "",
+        "brightest_neighbor_delta_g": "",
+        "gaia_status": "NO_LOCAL_GAIA_FILE"
+      },
+      "recomputed_odd_even": {
+        "odd_depth_ppt_independent": 0.049552986344847394,
+        "even_depth_ppt_independent": 0.6073994729556276,
+        "odd_even_ratio_independent": 0.08158220174890964,
+        "odd_even_delta_sigma_independent": 9.070821821236752,
+        "odd_depth_ppt_points": 0.7759823396676913,
+        "even_depth_ppt_points": 0.6495214419862672,
+        "odd_even_ratio_points": 1.1946985726825288,
+        "odd_event_count": 8,
+        "even_event_count": 7,
+        "odd_n_points": 1544,
+        "even_n_points": 1514,
+        "odd_even_flag_level5": true
+      },
+      "segments": [
+        {
+          "start": 1683.3560021626597,
+          "end": 1737.4115080296704,
+          "points": 33547,
+          "cadence_seconds": 120.00031094066799,
+          "rms_ppt": 0.10849597882714439,
+          "odd_even_visible_depth_ratio": null,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        },
+        {
+          "start": 2419.991294561907,
+          "end": 2446.5826076133085,
+          "points": 127849,
+          "cadence_seconds": 19.999990216456354,
+          "rms_ppt": 0.8906462703618626,
+          "odd_even_visible_depth_ratio": 1.6676319745601673,
+          "note": "Visible-event comparison is selection-biased; diagnostic only, not a replacement significance test."
+        }
+      ],
+      "published_reference": {
+        "period": 4.887802443,
+        "epoch_btjd": -2042.1867932998575,
+        "duration_days": 0.09815083333333334,
+        "timing_error_envelope_days": 3.652428973159864e-05,
+        "reference": "<a refstr=BASILICATA_ET_AL__2024 href=https://ui.adsabs.harvard.edu/abs/2024A&A...686A.127B/abstract target=ref>Basilicata et al. 2024</a>",
+        "selection": "Smallest linear period+epoch error envelope over local observation endpoints, before flux inspection."
+      },
+      "max_ephemeris_offset_days": 0.007968546482991279,
+      "max_offset_in_local_durations": 0.09374760568225034,
+      "legacy_scatter_flag": 0,
+      "old_spc_class": "SPC-B",
+      "old_notes": "",
+      "matrix_inputs": {
+        "sap_pdcsap_match": "UNKNOWN",
+        "depth_stability": "BORDERLINE",
+        "odd_even_result": "BAD",
+        "secondary_eclipse": "NO",
+        "rotation_risk": "UNKNOWN"
+      },
+      "native_product": {
+        "tic": 28230919,
+        "status": "SUCCESS",
+        "sector": 83,
+        "product": "tess2024249191853-s0083-0000000028230919-0280-s_lc.fits",
+        "data_uri": "mast:TESS/product/tess2024249191853-s0083-0000000028230919-0280-s_lc.fits"
+      },
+      "native_comparison": {
+        "status": "NATIVE_DIAGNOSTIC",
+        "sector": 83,
+        "points": 17330,
+        "fits_sha256": "e00a987afeee087166835fd4dd1ca09ebcee4fa594c047f328b1877e55ede7df",
+        "local": {
+          "signed_folded_depth_ppt": 3.667939419665034,
+          "in_transit_points": 354,
+          "white_noise_diagnostic_snr": 142.59026904668227
+        },
+        "published": {
+          "signed_folded_depth_ppt": 3.666037436752756,
+          "in_transit_points": 354,
+          "white_noise_diagnostic_snr": 142.444156612834
+        },
+        "original_401_point_preparation": {
+          "signed_folded_depth_ppt": 1.4604454980516879,
+          "remaining_in_transit_points": 55
+        }
+      }
+    }
+  ],
+  "limitations": "Known-planet, catalogue-informed diagnostic audit; not a blind detection benchmark. Native comparisons use one SPOC product per target. White-noise SNR is not a calibrated significance. No scoring weights or scores are changed by this audit."
+}

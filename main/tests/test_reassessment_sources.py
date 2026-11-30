@@ -19,6 +19,23 @@ import vet_green_candidate_plots as green_review
 
 
 class ReassessmentSourcesTest(unittest.TestCase):
+    def test_odd_even_points_keep_ingress_and_egress_in_the_same_epoch(self):
+        candidate = SimpleNamespace(period=2., t0=0., duration=.2)
+        times, fluxes = [], []
+        for epoch in range(6):
+            depth = .03 if epoch % 2 else .01
+            for offset in [-.5, -.3, -.08, -.04, 0., .04, .08, .3, .5]:
+                times.append(epoch * 2 + offset)
+                fluxes.append(1. - depth if abs(offset) < .1 else 1.)
+        result = level5.analyze_odd_even(candidate, np.array(times), np.array(fluxes), [])
+        self.assertAlmostEqual(result['odd_even_ratio_points'], 3.)
+        self.assertEqual(result['odd_n_points'], 15)
+        self.assertEqual(result['even_n_points'], 15)
+        # Moving the epoch by a whole period swaps parity and inverts the ratio.
+        candidate.t0 = 2.
+        swapped = level5.analyze_odd_even(candidate, np.array(times), np.array(fluxes), [])
+        self.assertAlmostEqual(swapped['odd_even_ratio_points'], 1/3)
+
     def test_green_review_uses_newest_rank_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

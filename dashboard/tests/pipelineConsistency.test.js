@@ -54,6 +54,21 @@ function sha256(filePath) {
 }
 
 describe('pipeline end-to-end consistency', () => {
+  it('keeps the confirmed-control audit separate from production scores', () => {
+    const audit = readJson('matrix-calibration-audit.json');
+    const confirmed = readJson('candidates-summary.json').candidates.filter((c) => c.catalogueStatus === 'CONFIRMED_PLANET');
+    expect(audit.production_scores_changed).toBe(false);
+    expect(audit.targets).toBe(confirmed.length);
+    expect(new Set(audit.controls.map((r) => r.tic))).toEqual(new Set(confirmed.map((c) => c.tic)));
+    for (const control of audit.controls) {
+      const candidate = confirmed.find((c) => c.tic === control.tic);
+      expect(control.score).toBe(candidate.evidenceScore);
+      expect(Object.values(control.components).reduce((sum, value) => sum + value, 0)).toBe(control.score);
+      expect(control.native_product.status).toBe('SUCCESS');
+      expect(control.native_product.tic).toBe(control.tic);
+      expect(control.native_comparison.fits_sha256).toMatch(/^[a-f0-9]{64}$/);
+    }
+  });
   it('integrates exactly the 157 reviewed Gaia companions without confirming planets', () => {
     const manifest = readJson('gaia-companion-run.json');
     const targets = new Map(manifest.candidates.map((r) => [r.tic, r]));
