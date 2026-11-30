@@ -7,7 +7,8 @@ const LABELS = {
   gaia_dr3: 'Gaia DR3 / Astrometrie und Begleiter',
   hz_followup: 'HZ-Nachprüfung / Pixel, HGCA und HARPS',
   hz_deep: 'Vertiefte HZ-Prüfung / PRF, Perioden und Empfindlichkeit',
-  gaia_companion: 'Gaia-Begleiter / Massen, TESS und HARPS'
+  gaia_companion: 'Gaia-Begleiter / Massen, TESS und HARPS',
+  native_v3: 'Neue Originaldaten-Auswertung / Version 3'
 };
 const STATUS = { CURRENT: 'Aktuell', STALE: 'Veraltet / ausgeschlossen', NOT_COMPUTED: 'Nicht berechnet' };
 
@@ -26,6 +27,23 @@ export function renderFocusedFollowup(candidate) {
     <p>Radius und habitable Zone gelten nur unter der Annahme, dass das Signal ein Planet ist und die angenommene Periode stimmt.</p>
     <p>${esc(metrics.product_count)} Archivprodukte verglichen · ${esc(metrics.single_event_injection_count)} künstliche Einzelereignisse geprüft. Dieser Empfindlichkeitstest bestätigt keine Umlaufperiode.</p>
     ${plots.map((path, index) => `<a href="${esc(path)}" target="_blank" rel="noopener noreferrer">Originaldaten-Vergleich ${index + 1}</a>`).join(' · ')}
+  </section>`;
+}
+
+export function renderNativeReview(candidate) {
+  const source = candidate?.analysisIntegration?.sources?.native_v3;
+  if (source?.status !== 'CURRENT') return '';
+  const m = source.metrics || {};
+  const esc = escapeAnalysisText;
+  const labels = { signal: 'Signalstärke', repeated_events: 'Wiederholte Ereignisse', native_data: 'Originaldaten', sap_pdc: 'SAP/PDCSAP vorhanden', odd_even: 'Odd/Even', secondary: 'Secondary-Prüfung', depth_consistency: 'Tiefen mit Unsicherheiten' };
+  return `<section class="vetting-progress-panel"><strong>Neue Auswertung ${esc(m.version)} · originale TESS-Photometrie</strong>
+    <p>Lokale Evidenz: <strong>${esc(m.evidence_score)}/100 Punkte</strong>. Der Wert ist keine Planetenwahrscheinlichkeit. Katalogstatus und lokale Wiedererkennung bleiben getrennt.</p>
+    <p>${esc(m.covered_events)} ausreichend abgedeckte Ereignisse · ${esc(m.detected_events)} mit diagnostischem SNR ≥ 3 · ${esc((m.products || []).length)} native Sektoren.</p>
+    <p>${m.native_coverage_status === 'PARTIAL_ARCHIVE_COVERAGE' ? 'Weitere bekannte Beobachtungssektoren sind in diesem Originaldatenlauf nicht vollständig enthalten.' : 'Die bekannten Sektoren sind durch diesen Originaldatenlauf abgedeckt.'} Die Periodensuche verfeinert die vorhandene lokale Hypothese; sie ist keine vollständige blinde Suche.</p>
+    <details><summary>Punkte und Messverfahren</summary><ul>${Object.entries(m.score_components || {}).map(([key, value]) => `<li>${esc(labels[key] || key)}: ${esc(value)}</li>`).join('')}</ul>
+    <p>Keine Entfernung negativer Transitabsenkungen. Zeitbasierte Trendfenster, signierte Tiefen, beidseitige Referenzdaten und Fehlerbalken. SAP und PDCSAP sind korreliert und gelten nicht als unabhängige Nachweise.</p></details>
+    <p>Quellenmischung, Aktivität und physikalische Planeteninterpretation erfordern weitere Validierung. Radius und habitable Zone setzen voraus, dass das Signal planetar ist und zum Zielstern gehört. Historische Auswertungen aus der alten Verarbeitung sind als veraltet ausgeschlossen.</p>
+    <p><a href="reassessment-v3-run.json" download>Gesamtlauf und Vorher/Nachher-Werte</a> · <a href="https://github.com/CitizenSky/kwarves/actions/workflows/monthly-quality.yml" target="_blank" rel="noopener noreferrer">Monatliche Qualitätskontrolle</a></p>
   </section>`;
 }
 
@@ -139,6 +157,7 @@ export function renderIntegratedAnalyses(candidate) {
     <div class="vetting-progress-grid">${Object.entries(analysis.sources).map(([name, source]) => {
       const state = source.status !== 'CURRENT' || source.effect === 'SUPPLEMENTARY_ONLY' ? 'locked' : source.effect === 'REVIEW_REQUIRED' ? 'review' : 'pass';
       const metrics = Object.entries(source.metrics || {}).filter(([, value]) => value !== null && value !== undefined && value !== '')
+        .filter(([key]) => name !== 'native_v3' || !['events', 'products', 'secondary_search', 'sap_pdc', 'odd_even_by_product'].includes(key))
         .filter(([key]) => name !== 'hz_deep' || !['source_model', 'nominal_period_test', 'sensitivity_controls', 'phase_optimized_bls_peaks'].includes(key))
         .map(([key, value]) => `${key}: ${typeof value === 'object' ? JSON.stringify(value) : value}`).join(' · ');
       return `<article class="vetting-step status-${state}"><strong>${esc(LABELS[name] || name)}</strong>

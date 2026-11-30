@@ -19,6 +19,14 @@ import vet_green_candidate_plots as green_review
 
 
 class ReassessmentSourcesTest(unittest.TestCase):
+    def test_legacy_array_adapter_preserves_negative_transits(self):
+        from masterscript_v2 import prepare_arrays_with_aux
+        t=np.arange(1000,dtype=float);f=np.ones(1000);f[200:220]=.98;f[900]=1.3
+        x,y,_,_=prepare_arrays_with_aux(t,f)
+        self.assertEqual(sum((x>=200)&(x<220)),20)
+        self.assertLess(float(y[(x>=200)&(x<220)].mean()),.99)
+        self.assertNotIn(900,x)
+
     def test_odd_even_points_keep_ingress_and_egress_in_the_same_epoch(self):
         candidate = SimpleNamespace(period=2., t0=0., duration=.2)
         times, fluxes = [], []

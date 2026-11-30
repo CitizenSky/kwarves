@@ -1,0 +1,41 @@
+name: Monthly scientific quality control
+on:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: false
+        default: main
+permissions:
+  contents: read
+jobs:
+  scientific-qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.ref || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/cache@v4
+        with:
+          path: .qc-native
+          key: native-qc-${{ hashFiles('special/audits/confirmed_controls/*products.json') }}
+      - name: Injection, null, binary, native-planet and full dashboard checks
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python main/quality_control.py --native --cache .qc-native --output quality-control-latest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scientific-quality-control
+          path: quality-control-latest.json
+          retention-days: 90

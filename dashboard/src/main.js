@@ -316,7 +316,18 @@ export function renderDocs() {
   if (window.lucide) window.lucide.createIcons();
 }
 
+let qualityControlReport = null;
+function renderQualityControlStatus() {
+  const label = document.getElementById('qualityControlStatus');
+  const monthly = document.getElementById('monthlyQualityLink');
+  const words = {de:['Freigabeprüfung bestanden','Prüfbericht nicht verfügbar','Monatliche Kontrolle'], en:['Release checks passed','Quality report unavailable','Monthly checks'], fr:['Contrôles réussis','Rapport indisponible','Contrôle mensuel']}[state.lang] || ['Release checks passed','Quality report unavailable','Monthly checks'];
+  if (monthly) monthly.textContent = words[2];
+  if (label) label.textContent = qualityControlReport?.status === 'PASS'
+    ? `${words[0]} · ${new Date(qualityControlReport.checked_at_utc).toLocaleDateString(currentLocale())}` : words[1];
+}
+
 export function applyLanguageToUi() {
+  renderQualityControlStatus();
   document.documentElement.lang = state.lang;
   document.title = t("app_title");
 
@@ -1551,6 +1562,10 @@ syncMobileOverviewPlacement();
 mobileOverviewQuery.addEventListener("change", syncMobileOverviewPlacement);
 
 loadData().then(async (ok) => {
+  fetch('quality-control-latest.json').then((response) => {
+    if (!response.ok) throw new Error('Quality report unavailable');
+    return response.json();
+  }).then((report) => { qualityControlReport = report; renderQualityControlStatus(); }).catch(() => renderQualityControlStatus());
   if (!ok) {
     console.error('[kwarves] Data load failed - showing error');
     const errorDiv = document.createElement('div');

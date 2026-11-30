@@ -4,7 +4,7 @@ import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, cand
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
-import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
 
 export function candidateChip(candidate) {
@@ -400,6 +400,7 @@ export function renderSelected() {
     ${renderCatalogueStatus(candidate)}
     ${renderFocusedFollowup(candidate)}
     ${renderGaiaDr3Review(candidate)}
+    ${renderNativeReview(candidate)}
     ${renderGaiaCompanionReview(candidate)}
     ${renderHzFollowup(candidate)}
     ${renderHzDeep(candidate)}

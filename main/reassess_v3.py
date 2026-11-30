@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Immutable, resumable native-TESS reassessment of every existing candidate."""
+from __future__ import annotations
+import argparse,hashlib,json,os,shutil,sqlite3,subprocess,sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor,as_completed
+from datetime import datetime,timezone
+from pathlib import Path
+import numpy as np
+from astropy.io import fits
+from photometry_v3 import VERSION,CONFIG,prepare,assess
+
+SCRIPTS=Path(__file__).resolve().parents[1];ROOT=SCRIPTS.parent
+
+
+def save(path,value):
+    def clean(x):
+        if isinstance(x,dict):return {k:clean(v) for k,v in x.items()}
+        if isinstance(x,(list,tuple)):return [clean(v) for v in x]
+        if isinstance(x,np.generic):x=x.item()
+        if isinstance(x,float) and not np.isfinite(x):return None
+        return x
+    tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(clean(value),ensure_ascii=False,indent=2,allow_nan=False));tmp.replace(path)
+
+
+def load_product(path,tic):
+    with fits.open(path,memmap=False) as h:
+        if int(h[0].header.get('TICID',-1))!=tic:raise ValueError('Original FITS TIC mismatch')
+        d=h[1].data;names=set(d.names)
+        if not {'TIME','PDCSAP_FLUX','SAP_FLUX','QUALITY'}<=names:raise ValueError('Native SPOC columns unavailable')
+        t=np.array(d['TIME'],dtype=float);pdc=np.array(d['PDCSAP_FLUX'],dtype=float);sap=np.array(d['SAP_FLUX'],dtype=float)
+        mask=np.isfinite(t)&np.isfinite(pdc)&np.isfinite(sap)&(d['QUALITY']==0)&(pdc>0)&(sap>0)
+        t,pdc,sap=t[mask],pdc[mask],sap[mask]
+        time,flux=prepare(t,pdc);st,sf=prepare(t,sap)
+        if not np.array_equal(time,st):raise ValueError('SAP/PDC sampling differs')
+        result={'time':time,'flux':flux,'sap':sf,'sector':int(h[0].header['SECTOR']),
+                'product':Path(path).name,'crowdsap':h[1].header.get('CROWDSAP'),
+                'cadence_seconds':float(np.median(np.diff(time))*86400)}
+    return result
+
+
+def worker(target,run_path,manifest_hash):
+    run=Path(run_path);folder=run/f"TIC_{target['TIC']}";folder.mkdir(exist_ok=True)
+    out=folder/'reassessment.json'
+    core_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
+    signatures={path:{'size':Path(path).stat().st_size,'mtime_ns':Path(path).stat().st_mtime_ns} for path in target['products']}
+    fingerprint=hashlib.sha256(json.dumps({'target':target,'version':VERSION,'config':CONFIG,'core_sha256':core_hash,'original_signatures':signatures},sort_keys=True).encode()).hexdigest()
+    if out.exists():
+        old=json.loads(out.read_text())
+        if old.get('fingerprint')==fingerprint and old.get('status')=='COMPLETE':return target['TIC'],old['summary']['evidence_score']
+    products=[];errors=[]
+    for path in target['products']:
+        try:products.append(load_product(path,target['TIC']))
+        except Exception as e:errors.append({'product':Path(path).name,'error':str(e)})
+    if not products:raise RuntimeError(f"TIC {target['TIC']}: no usable originals: {errors}")
+    # One cadence/reduction per sector avoids counting the same photons twice.
+    chosen={}
+    for p in products:
+        key=p['sector'];rank=abs(np.log(max(p['cadence_seconds'],1)/120))
+        if key not in chosen or rank<chosen[key][0]:chosen[key]=(rank,p)
+    products=[value[1] for _,value in sorted(chosen.items())]
+    result=assess(products,target['best_period'],target['transit_time'],target['duration'])
+    t=np.concatenate([p['time'] for p in products]);f=np.concatenate([p['flux'] for p in products]);order=np.argsort(t)
+    # New products, never overwrite the historical cache.
+    curve=folder/'lightcurve.csv'
+    np.savetxt(curve,np.column_stack((t[order],f[order])),delimiter=',',header='time,flux',comments='',fmt='%.12g')
+    provenance=[]
+    byname={Path(path).name:path for path in target['products']}
+    for p in products:
+        path=Path(byname[p['product']]);provenance.append({'product':p['product'],'sector':p['sector'],
+            'cadence_seconds':p['cadence_seconds'],'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'native_path':str(path)})
+    result['products']=provenance;result['product_errors']=errors
+    if errors:result['review_flags'].append('PARTIAL_NATIVE_PRODUCT_COVERAGE')
+    record={'TIC':target['TIC'],'candidate_id':target['id'],'input_gaia_id':target['gaia_id'],
+            'input_period':target['best_period'],'input_epoch':target['transit_time'],
+            'fingerprint':fingerprint,'manifest_sha256':manifest_hash,'status':'COMPLETE','version':VERSION,
+            'lightcurve_path':str(curve),'summary':result,'core_sha256':core_hash,'original_signatures':signatures}
+    save(out,record)
+    return target['TIC'],result['evidence_score']
+
+
+def initialize(run,inventory):
+    run.mkdir(parents=True,exist_ok=True)
+    manifest=run/'targets.json'
+    if manifest.exists():return json.loads(manifest.read_text())
+    backup=run/'backup';backup.mkdir(exist_ok=True)
+    with sqlite3.connect(f'file:{ROOT}/database/planet_hunter.db?mode=ro',uri=True) as db:
+        with sqlite3.connect(backup/'planet_hunter.db') as copy:db.backup(copy)
+        db.row_factory=sqlite3.Row
+        rows=[dict(r) for r in db.execute('SELECT id,TIC,gaia_id,best_period,transit_time,duration,depth,stellar_radius,teff,hz_status FROM candidates_v2 ORDER BY TIC')]
+    data=json.loads(inventory.read_text());targets=[]
+    for row in rows:
+        paths=sorted(set(data.get(str(row['TIC']),[])))
+        if not paths:raise ValueError(f"Missing native products: TIC {row['TIC']}")
+        targets.append({**row,'products':paths})
+    for name in ['candidates-summary.json','gaia-companion-run.json','gaia-astrometry-run.json']:
+        shutil.copy2(SCRIPTS/'dashboard'/name,backup/name)
+    shutil.copytree(SCRIPTS/'dashboard/candidate-details',backup/'candidate-details')
+    shutil.copytree(ROOT/'candidate_matrix',backup/'candidate_matrix',symlinks=True)
+    save(manifest,targets)
+    save(run/'run_inputs.json',{'version':VERSION,'config':CONFIG,'git_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=SCRIPTS,text=True).strip(),
+        'started_utc':datetime.now(timezone.utc).isoformat(),'originals_are_read_only':True,'historical_lightcurves_untouched':True})
+    return targets
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True)
+    p.add_argument('--inventory',type=Path,default=Path('/private/tmp/astro-original-lc-inventory.json'));p.add_argument('--workers',type=int,default=4)
+    p.add_argument('--limit',type=int);args=p.parse_args()
+    targets=initialize(args.run_dir,args.inventory);fingerprint=hashlib.sha256((args.run_dir/'targets.json').read_bytes()).hexdigest()
+    history=args.run_dir/'processing_versions.json'
+    versions=json.loads(history.read_text()) if history.exists() else []
+    core_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
+    versions.append({'version':VERSION,'core_sha256':core_hash,'config':CONFIG,'started_utc':datetime.now(timezone.utc).isoformat()})
+    save(history,versions)
+    (args.run_dir/'complete.json').unlink(missing_ok=True)
+    selected=targets[:args.limit] if args.limit else targets;completed=0;failures=[]
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        tasks={pool.submit(worker,t,str(args.run_dir),fingerprint):t['TIC'] for t in selected}
+        for future in as_completed(tasks):
+            tic=tasks[future]
+            try:_,score=future.result();completed+=1;print(f'DONE {tic} score={score} {completed}/{len(selected)}',flush=True)
+            except Exception as e:failures.append({'tic':tic,'error':str(e)});print(f'ERROR {tic}: {e}',flush=True)
+            save(args.run_dir/'progress.json',{'completed':completed,'selected':len(selected),'targets':len(targets),'failures':failures,'manifest_sha256':fingerprint})
+    if failures:raise RuntimeError(f'{len(failures)} targets failed; resume same run')
+    if len(selected)!=len(targets):return
+    save(args.run_dir/'complete.json',{'targets':len(targets),'manifest_sha256':fingerprint,'version':VERSION,'finished_utc':datetime.now(timezone.utc).isoformat()})
+
+
+if __name__=='__main__':main()

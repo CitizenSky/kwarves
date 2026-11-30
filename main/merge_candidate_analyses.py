@@ -10,8 +10,9 @@ from pathlib import Path
 from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
-VERSION = 8
-SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "gaia_companion")
+VERSION = 9
+SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "native_v3", "gaia_companion")
+LEGACY_PHOTOMETRY = {'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
 
 
 def analysis_sources_fingerprint(sources):
@@ -181,6 +182,12 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
         for path in run.glob('TIC_*/companion_review.json'):
             data = read_json(path)
             put(data.get('TIC'), 'gaia_companion', data, path)
+    for run in (root / 'reports/reassessment_v3').glob('*'):
+        if not (run / 'published.json').is_file():
+            continue
+        for path in run.glob('TIC_*/reassessment.json'):
+            data=read_json(path)
+            put(data.get('TIC'),'native_v3',data,path)
     return sources
 
 
@@ -226,6 +233,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     source_rows = {}
     review = []
     notes = []
+    native=records.get('native_v3')
+    native_current=bool(native and not freshness(native,candidate))
     for name in SOURCE_NAMES:
         record = records.get(name)
         if not record:
@@ -245,6 +254,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             stale = [] if original == resolved or linked else ['GAIA_SOURCE_ID_CHANGED']
         else:
             stale = freshness(record, candidate)
+        if native_current and name in LEGACY_PHOTOMETRY:
+            stale=list(dict.fromkeys([*stale,'REPLACED_BY_NATIVE_PHOTOMETRY_V3']))
         if name == 'hz_deep' and data.get('parent_hz_fingerprint'):
             parent = records.get('hz_followup', {}).get('data')
             parent_hash = hashlib.sha256(json.dumps(parent, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
@@ -352,6 +363,11 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             source['metrics'] = data.get('summary') or {}
             source['result'] = source['metrics'].get('status')
             source['effect'] = 'SUPPLEMENTARY_ONLY'
+        elif name == 'native_v3':
+            source['metrics']=data.get('summary') or {}
+            source['result']='NATIVE_REASSESSMENT_COMPLETE'
+            risks.extend(source['metrics'].get('review_flags') or [])
+            risks.append('NATIVE_BLEND_ACTIVITY_VALIDATION_PENDING')
         if risks:
             source["effect"] = "REVIEW_REQUIRED"
             source["flags"] = list(dict.fromkeys([*source["flags"], *risks]))
@@ -367,6 +383,9 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         reason += " Zusammengefuehrte Pruefhinweise: " + ", ".join(review) + "."
         next_step += " Offene Befunde der zusammengefuehrten Analysen pruefen."
     catalogue = identify_catalogue(candidate, records.get("catalogue_identity"))
+    if native_current and catalogue['status']=='CATALOGUE_FALSE_POSITIVE':
+        status,color,extended='FP','RED','CATALOGUE_FALSE_POSITIVE'
+        reason+=' Externer Katalog ordnet dieses TIC/Periodensignal als False Positive ein.'
     focused = source_rows.get('focused_followup', {})
     if focused.get('status') == 'CURRENT' and focused.get('flags'):
         reason += ' ' + focused['metrics'].get('interpretation_de', '')

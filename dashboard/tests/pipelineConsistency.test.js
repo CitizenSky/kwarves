@@ -57,12 +57,14 @@ describe('pipeline end-to-end consistency', () => {
   it('keeps the confirmed-control audit separate from production scores', () => {
     const audit = readJson('matrix-calibration-audit.json');
     const confirmed = readJson('candidates-summary.json').candidates.filter((c) => c.catalogueStatus === 'CONFIRMED_PLANET');
+    const reassessed = new Map(readJson('reassessment-v3-run.json').candidates.map((c) => [c.tic, c]));
     expect(audit.production_scores_changed).toBe(false);
     expect(audit.targets).toBe(confirmed.length);
     expect(new Set(audit.controls.map((r) => r.tic))).toEqual(new Set(confirmed.map((c) => c.tic)));
     for (const control of audit.controls) {
       const candidate = confirmed.find((c) => c.tic === control.tic);
-      expect(control.score).toBe(candidate.evidenceScore);
+      expect(control.score).toBe(reassessed.get(candidate.tic).previous_score);
+      expect(candidate.evidenceScore).toBe(reassessed.get(candidate.tic).new_score);
       expect(Object.values(control.components).reduce((sum, value) => sum + value, 0)).toBe(control.score);
       expect(control.native_product.status).toBe('SUCCESS');
       expect(control.native_product.tic).toBe(control.tic);
@@ -115,13 +117,15 @@ describe('pipeline end-to-end consistency', () => {
     expect(targets.size).toBe(manifest.targets);
     for (const c of readJson('candidates-summary.json').candidates) {
       const d = readJson(c.detailsPath);const source = d.analysisIntegration.sources.hz_deep;
-      if (targets.has(c.tic)) expect(source.status).toBe('CURRENT');
+      if (targets.has(c.tic)) {
+        expect(source.status).toBe('STALE');
+        expect(source.flags).toContain('REPLACED_BY_NATIVE_PHOTOMETRY_V3');
+      }
       else expect(['NOT_COMPUTED', 'STALE']).toContain(source.status);
       expect(c.hzDeepStatus).toEqual(d.hzDeepStatus);
       if (targets.has(c.tic)) {
-        expect(c.hzDeepStatus).toBe(source.metrics.status);
-        expect(c.hzDeepSourceStatus).toBe(source.metrics.source_status);
-        expect(source.metrics.anchor_sampling_fraction).toBeGreaterThanOrEqual(.7);
+        expect(c.hzDeepStatus).toBeNull();
+        expect(c.hzDeepSourceStatus).toBeNull();
         expect(d.matrixColor).not.toBe('GREEN');
         for (const plot of source.metrics.plot_files || []) expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
       }
@@ -135,11 +139,9 @@ describe('pipeline end-to-end consistency', () => {
       const detail = readJson(row.detailsPath);
       const source = detail.analysisIntegration.sources.hz_followup;
       if (hz.includes(row)) {
-        expect(source.status).toBe('CURRENT');
-        expect(source.metrics.status).toBe(row.hzFollowupStatus);
-        expect(source.metrics.usable_events).toBe(row.hzPixelUsableEvents);
-        expect(source.metrics.detected_events).toBe(row.hzPixelDetectedEvents);
-        expect(source.metrics.hgca.status).toBe(row.hgcaStatus);
+        expect(source.status).toBe('STALE');
+        expect(source.flags).toContain('REPLACED_BY_NATIVE_PHOTOMETRY_V3');
+        expect(row.hzFollowupStatus).toBeNull();
         expect(detail.analysisIntegration.sources.gaia_dr3.status).toBe('CURRENT');
         expect(typeof detail.gaiaSourceId).toBe('string');
         expect(detail.gaiaSourceId).toBe(detail.analysisIntegration.sources.gaia_dr3.metrics.source_id);
@@ -167,12 +169,15 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(8);
+      expect(analysis.version).toBe(9);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
       }
-      expect(Object.keys(analysis.sources)).toHaveLength(15);
+      expect(Object.keys(analysis.sources)).toHaveLength(16);
+      expect(analysis.sources.native_v3.status).toBe('CURRENT');
+      expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.evidenceScore);
+      expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.evidenceScore);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);
@@ -247,12 +252,12 @@ describe('pipeline end-to-end consistency', () => {
       const visible = detail.individualTransitEvents.filter((event) => event.visible).length;
       const robust = detail.individualTransitEvents.filter((event) => Number(event.localSnr) >= 5 && Number(event.depthPpt) > 0).length;
 
-      expect(stats.source).toBe('LEVEL5_SINGLE_TRANSITS');
+      expect(stats.source).toBe('NATIVE_V3');
       expect(stats.csvAvailable).toBe(true);
       expect(stats.individualTransitCount).toBe(events);
       expect(stats.visibleTransitCount).toBe(visible);
       expect(stats.robustTransitCount).toBe(robust);
-      expect(events).toBeGreaterThan(0);
+      expect(events).toBeGreaterThanOrEqual(0);
       expect(visible).toBeLessThanOrEqual(events);
       expect(robust).toBeLessThanOrEqual(visible);
       if (hasLocalPipeline) {
@@ -265,8 +270,8 @@ describe('pipeline end-to-end consistency', () => {
         expect(robust).toBe(countFlag('robust'));
       }
       expect(Number(stats.depthScatterPpt)).toBeGreaterThanOrEqual(0);
-      expect(Number(stats.medianSingleTransitSnr)).toBeGreaterThan(0);
-      expect(stats.individualTransitPlotPath).toContain(`TIC_${tic}_single_transits.png`);
+      if (visible) expect(Number(stats.medianSingleTransitSnr)).toBeGreaterThan(0);
+      expect(stats.individualTransitPlotPath).toContain(`v3_TIC_${tic}_events.svg`);
       if (hasLocalPipeline) {
         expect(fs.existsSync(resolveDashboardRelativePath(stats.individualTransitPlotPath))).toBe(true);
       }
@@ -317,7 +322,7 @@ describe('pipeline end-to-end consistency', () => {
       vvtStatus: expect.any(String),
       hasRealLightcurve: true,
       hasRealVettingData: true,
-      realVettingDataSource: 'LEVEL5_SINGLE_TRANSITS',
+      realVettingDataSource: 'NATIVE_V3',
     }));
 
     const heavyFields = [
@@ -344,10 +349,10 @@ describe('pipeline end-to-end consistency', () => {
       const deployPath = detail.lightcurveImgDeploy || detail.lightcurveImg;
       const localPath = detail.lightcurveImgLocal;
 
-      expect(candidate.lightcurveImg).toBe(`lightcurves/TIC_${candidate.tic}.png`);
-      expect(detail.lightcurveImg).toBe(`lightcurves/TIC_${candidate.tic}.png`);
-      expect(deployPath).toBe(`lightcurves/TIC_${candidate.tic}.png`);
-      expect(localPath).toContain(`TIC_${candidate.tic}/`);
+      expect(candidate.lightcurveImg).toBe(`lightcurves/v3_TIC_${candidate.tic}_events.svg`);
+      expect(detail.lightcurveImg).toBe(candidate.lightcurveImg);
+      expect(deployPath).toBe(candidate.lightcurveImg);
+      expect(localPath).toBe(candidate.lightcurveImg);
 
       const deployFullPath = resolveDashboardRelativePath(deployPath);
       expect(fs.existsSync(deployFullPath)).toBe(true);
@@ -362,7 +367,7 @@ describe('pipeline end-to-end consistency', () => {
     }
 
     const deployedLightcurves = fs.readdirSync(path.join(dashboardRoot, 'lightcurves'))
-      .filter((fileName) => /^TIC_\d+\.png$/.test(fileName));
+      .filter((fileName) => /^v3_TIC_\d+_events\.svg$/.test(fileName));
     expect(deployedLightcurves.sort()).toEqual([...referencedDeployFiles].sort());
   }, 20000);
 
