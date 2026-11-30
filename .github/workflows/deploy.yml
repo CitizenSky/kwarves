@@ -6,6 +6,14 @@ on:
     paths:
       - 'dashboard/**'
       - 'main/watch_astro_data.py'
+      - 'main/photometry_v3.py'
+      - 'main/quality_control.py'
+      - 'main/reassess_v3.py'
+      - 'main/native_matrix.py'
+      - 'main/tests/test_photometry_v3.py'
+      - 'requirements-quality.txt'
+      - 'special/audits/confirmed_controls/**'
+      - '.github/workflows/quality.yml'
       - 'main/check_new_tess_sectors.py'
       - '.github/workflows/deploy.yml'
       - 'index.html'
@@ -67,10 +75,19 @@ jobs:
             echo 'deploy=true' >> "$GITHUB_OUTPUT"
           fi
 
-  build:
+  quality:
     needs: watch
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || needs.watch.outputs.deploy == 'true')
+    uses: ./.github/workflows/quality.yml
+    with:
+      ref: ${{ needs.watch.outputs.commit || github.sha }}
+
+  build:
+    needs: [watch, quality]
+    if: >-
+      !cancelled() && needs.quality.result == 'success' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || needs.watch.outputs.deploy == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -95,6 +112,7 @@ jobs:
           npm test
           npm run build
       - name: Assemble GitHub Pages site
+        # The reusable scientific job must pass before reaching this step.
         run: |
           mkdir -p _site/dashboard
           cp index.html favicon.svg robots.txt sitemap.xml .nojekyll _site/
@@ -112,6 +130,12 @@ jobs:
                   if path and not (dashboard / path).is_file():
                       raise SystemExit(f'Pages artifact is missing {path}')
           PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: scientific-quality-control
+          path: .qc-release
+      - name: Publish the release's actual quality report
+        run: cp .qc-release/quality-control-latest.json _site/dashboard/quality-control-latest.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

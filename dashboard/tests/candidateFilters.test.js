@@ -103,7 +103,8 @@ describe('candidate color filters', () => {
     expect(filter('yellow').every((candidate) => candidate.color === 'yellow' && !isSpcPrepCandidate(candidate))).toBe(true);
     expect(filter('vvt').every((candidate) => candidate.analysisReviewRequired !== true)).toBe(true);
     expect(filter('vvt').every(isVvtBroadReviewCandidate)).toBe(true);
-    expect(filter('vvt').length).toBeLessThan(candidates.filter(isVvtBroadReviewCandidate).length);
+    expect(filter('vvt').length).toBeLessThanOrEqual(candidates.filter(isVvtBroadReviewCandidate).length);
+    if (candidates.every((c) => c.nativeReassessmentVersion)) expect(filter('vvt')).toHaveLength(0);
     expect(filter('vvt').every((candidate) => !/FALSE_POSITIVE|RED_FP|EB_RISK|REJECTED|IGNORE/.test([
       candidate.status,
       candidate.matrixStatus,
@@ -139,12 +140,14 @@ describe('candidate color filters', () => {
         stage2.stage2Completed !== false &&
         String(stage2.computationStatus || '').toUpperCase() !== 'NOT_COMPUTED'
       );
+      const native = detail.analysisIntegration?.sources?.native_v3;
+      const hasNative = native?.status === 'CURRENT' && native.metrics.products.length > 0 && native.metrics.confirmation === 'NOT_A_PLANET_CONFIRMATION';
 
       expect(summaryCandidate.hasRealLightcurve).toBe(true);
       expect(summaryCandidate.hasRealVettingData).toBe(true);
-      expect(detail.lightcurveImg).toBe(`lightcurves/TIC_${summaryCandidate.tic}.png`);
+      expect(detail.lightcurveImg).toBe(`lightcurves/v3_TIC_${summaryCandidate.tic}_events.svg`);
       expect(detail.hasRealVettingData).toBe(true);
-      expect(hasLevel5 || hasStage2).toBe(true);
+      expect(hasLevel5 || hasStage2 || hasNative).toBe(true);
     }
   });
 

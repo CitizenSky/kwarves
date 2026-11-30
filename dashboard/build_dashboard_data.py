@@ -2244,6 +2244,21 @@ def build_candidate(
     matrix = matrix_row or {}
     sector = sector_row or {}
     tic = safe_int(merged.get("TIC"))
+    native_source = json.loads(matrix.get('analysis_sources_json') or '{}').get('sources', {}).get('native_v3', {})
+    native_metrics = native_source.get('metrics', {}) if native_source.get('status') == 'CURRENT' else {}
+    if native_metrics:
+        single_transit_data = {'statistics': json.loads(matrix.get('individual_transit_statistics_json') or '{}'),
+                              'events': json.loads(matrix.get('individual_transit_events_json') or '[]')}
+        statistics = single_transit_data['statistics']
+        for key,value in list(statistics.items()):
+            bits=key.split('_');statistics[bits[0]+''.join(part.title() for part in bits[1:])] = value
+        for key in ['csvPath','csv_path','individualTransitPlotPath','individual_transit_plot_path']:
+            if statistics.get(key):statistics[key]=rel_from_dashboard(PROJECT_ROOT/statistics[key])
+        for event_row in single_transit_data['events']:
+            for key,value in list(event_row.items()):
+                bits=key.split('_');event_row[bits[0]+''.join(part.title() for part in bits[1:])] = value
+        ttv_oc_data = {'metrics': {}, 'measurements': []}
+        full_vetting = {}
     single_transit_data = single_transit_data or missing_level5_single_transit_data()
     single_transit_statistics = dict(single_transit_data.get("statistics") or {})
     single_transit_events = list(single_transit_data.get("events") or [])
@@ -2332,6 +2347,10 @@ def build_candidate(
             if deploy_path and deploy_path.exists():
                 lightcurve_img_deploy = rel_from_dashboard(deploy_path)
             lightcurve_img = lightcurve_img_deploy or lightcurve_img_local
+    if native_metrics:
+        lightcurve_img = native_metrics['plot_file']
+        lightcurve_img_deploy = lightcurve_img
+        lightcurve_img_local = lightcurve_img
     monitor_result = build_astro_monitor_result(
         tic=tic,
         observed_sectors=observed_sectors,
@@ -2356,6 +2375,11 @@ def build_candidate(
         hz=hz_status,
         is_violet=is_violet,
     )
+    if native_metrics:
+        multi_method['ttvStatus'] = 'NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT'
+        ttv_oc_metrics['ttvStatus'] = multi_method['ttvStatus']
+        multi_method['ttvOcMetrics'] = {}
+        multi_method['cleanForExofop'] = False
     if analysis_review_required:
         multi_method["cleanForExofop"] = False
         multi_method["flags"].append({"method": "Integrated analyses", "status": "REVIEW_REQUIRED", "effect": "Manual review before release", "reason": ", ".join(analysis_integration.get("reviewFlags") or [])})
@@ -2408,7 +2432,13 @@ def build_candidate(
         display_notes = decision_reason or clean_text(merged.get("notes"))
         display_folder = candidate_folder
     spc_art_stage2_export = final_decision.get("spcArtStage2") or {}
+    if native_metrics:
+        spc_art_stage2_export.update(source='NATIVE_V3',stage2Completed=False,fallbackUsed=False,
+                                    computationStatus='NATIVE_PHOTOMETRY_ONLY',
+                                    blockingIssues=['Quellenzuordnung und Aktivität noch unabhängig validieren'])
     real_vetting_source = real_vetting_data_source(single_transit_statistics, spc_art_stage2_export)
+    if native_metrics:
+        real_vetting_source = 'NATIVE_V3'
     raw_transit_shape = clean_text(matrix.get("transit_shape"))
     raw_depth_stability = clean_text(matrix.get("depth_stability"))
     exported_transit_shape = spc_art_stage2_export.get("transitShape") or raw_transit_shape
@@ -2502,6 +2532,7 @@ def build_candidate(
         "candidate_flags": candidate_flags,
         "evidenceScore": evidence_score,
         "analysisIntegration": analysis_integration,
+        "nativeReassessmentVersion": native_metrics.get('version'),
         "hzFollowupStatus": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics') or {}).get('status'),
         "hzDeepStatus": (analysis_integration.get('sources', {}).get('hz_deep', {}).get('metrics') or {}).get('status'),
         "hzDeepSourceStatus": (analysis_integration.get('sources', {}).get('hz_deep', {}).get('metrics') or {}).get('source_status'),
@@ -2802,7 +2833,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
         "tic", "status", "color", "colorLabel", "baseColorLabel", "isViolet", "hz",
         "distance", "period", "snr", "evidenceScore", "multiMethodScore",
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",
-        "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource",
+        "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource", "nativeReassessmentVersion",
         "matrixStatus", "matrixColor", "matrixClass", "matrixScoreBand",
         "analysisReviewRequired", "analysisStatus",
         "hzFollowupStatus", "hzPixelUsableEvents", "hzPixelDetectedEvents", "hgcaStatus", "harpsMeasurementCount",

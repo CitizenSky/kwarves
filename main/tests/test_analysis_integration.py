@@ -130,8 +130,22 @@ class AnalysisIntegrationTest(unittest.TestCase):
     def test_missing_optional_analyses_are_explicit_not_passed(self):
         result = integrate(self.base, self.candidate, {})
         sources = json.loads(result["analysis_sources_json"])["sources"]
-        self.assertEqual(len(sources), 15)
+        self.assertEqual(len(sources), 16)
         self.assertTrue(all(source["status"] == "NOT_COMPUTED" for source in sources.values()))
+
+    def test_native_reassessment_excludes_legacy_rejections_but_keeps_gaia(self):
+        candidate={**self.candidate,'gaia_id':'123'}
+        base={**self.base,'status':'SPC_ART','status_color':'YELLOW','evidence_score':93}
+        records={'native_v3':self.record({'period':10.,'summary':{'version':'3.0.1','evidence_score':93,'review_flags':[]}}),
+                 'level5':self.record({'status':'REJECT_LEVEL5_LOCAL'}),
+                 'gaia_dr3':self.record({'source_id':'123','summary':{'status':'NSS_SOLUTION_REPORTED'}})}
+        result=integrate(base,candidate,records);sources=json.loads(result['analysis_sources_json'])['sources']
+        self.assertEqual(result['evidence_score'],93)
+        self.assertEqual(sources['native_v3']['status'],'CURRENT')
+        self.assertEqual(sources['level5']['status'],'STALE')
+        self.assertIn('REPLACED_BY_NATIVE_PHOTOMETRY_V3',sources['level5']['flags'])
+        self.assertEqual(sources['gaia_dr3']['status'],'CURRENT')
+        self.assertNotEqual(result['status_color'],'GREEN')
 
     def test_diagnostic_fp_cannot_override_canonical_data_limited_decision(self):
         diagnostic = {"status": "RED_FP", "check_tree": [{"name": "Decision", "status": "failed"}]}

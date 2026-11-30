@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Scientific release gate and monthly QC, independent of the private database."""
+from __future__ import annotations
+import argparse,hashlib,json,sys,urllib.parse,urllib.request
+from datetime import datetime,timezone
+from pathlib import Path
+import numpy as np
+from photometry_v3 import VERSION,CONFIG,prepare,assess,phase
+from reassess_v3 import load_product,save
+
+SCRIPTS=Path(__file__).resolve().parents[1]
+
+
+def synthetic_checks():
+    checks=[];t=np.arange(0,27,1/720)
+    for seed in range(16):
+        rng=np.random.default_rng(60100+seed);p=[2.3,4.1,9.2,3.7][seed%4];epoch=.4+(seed%3)*.3
+        depth=[.001,.002,.004,.003][seed%4];duration=[.08,.12,.18,.1][seed%4]
+        raw=1+.001*np.sin(2*np.pi*t/11)+rng.normal(0,.0003,len(t))
+        inside=np.abs(phase(t,p,epoch))<duration/2;raw[inside]-=depth
+        x,f=prepare(t,raw);retention=(np.median(f[~inside])-np.median(f[inside]))/depth
+        m=assess([{'time':x,'flux':f,'sap':f,'product':'injection','sector':1}],p*1.001,epoch,duration)
+        recovered=abs(m['search']['period']/p-1)<.002 and m['detected_events']>=2 and m['diagnostic_snr']>=7
+        checks.append({'name':f'injection_{seed}','passed':bool(recovered and len(x)==len(t) and retention>=.8),
+                       'retention':float(retention),'period_recovered':bool(recovered)})
+    for seed in range(8):
+        raw=1+np.random.default_rng(71000+seed).normal(0,.001,len(t));x,f=prepare(t,raw)
+        m=assess([{'time':x,'flux':f,'sap':f,'product':'null','sector':1}],3.2,.5,.12)
+        checks.append({'name':f'null_{seed}','passed':bool(m['diagnostic_snr']<7 or m['detected_events']<2),
+                       'diagnostic_snr':m['diagnostic_snr']})
+    # Eclipsing controls must remain flagged when genuine alternating dips exist.
+    raw=1+np.random.default_rng(812).normal(0,.0003,len(t));inside=np.abs(phase(t,2.,.5))<.06
+    epochs=np.floor((t-.5)/2+.5).astype(int)
+    raw[inside]-=np.where(epochs[inside]%2,.009,.003)
+    x,f=prepare(t,raw);m=assess([{'time':x,'flux':f,'sap':f,'product':'eb','sector':1}],2.,.5,.12)
+    checks.append({'name':'alternating_eclipses','passed':m['odd_even_status']=='SIGNIFICANT_DIFFERENCE_REVIEW'})
+    return checks
+
+
+def native_checks(cache):
+    products=json.loads((SCRIPTS/'special/audits/confirmed_controls/products.json').read_text())
+    controls={c['tic']:c for c in json.loads((SCRIPTS/'dashboard/matrix-calibration-audit.json').read_text())['controls']}
+    cache.mkdir(parents=True,exist_ok=True);checks=[]
+    for source in products:
+        path=cache/source['product'];control=controls[source['tic']]
+        expected=control['native_comparison']['fits_sha256']
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+            url='https://mast.stsci.edu/api/v0.1/Download/file?'+urllib.parse.urlencode({'uri':source['data_uri']})
+            with urllib.request.urlopen(url,timeout=120) as response:path.write_bytes(response.read())
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:raise ValueError('Frozen native product changed')
+        product=load_product(path,source['tic'])
+        # These are regression controls with a local hypothesis, not blind discoveries.
+        m=assess([product],control['local_period_days'],control['local_epoch_btjd'],control['local_duration_days'])
+        required_events=min(2,m['covered_events'])
+        checks.append({'name':f"native_TIC_{source['tic']}",'passed':bool(required_events>=1 and m['diagnostic_snr']>=7 and m['detected_events']>=required_events),
+                       'score':m['evidence_score'],'diagnostic_snr':m['diagnostic_snr'],'detected_events':m['detected_events'],
+                       'covered_events':m['covered_events'],'required_events':required_events,
+                       'product_sha256':expected,'note':'Known-target regression, no catalogue score bonus.'})
+    return checks
+
+
+def holdout_checks(cache):
+    controls=json.loads((SCRIPTS/'special/audits/confirmed_controls/holdout_products.json').read_text())
+    checks=[]
+    for c in controls:
+        path=cache/c['product']
+        if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=c['sha256']:
+            url='https://mast.stsci.edu/api/v0.1/Download/file?'+urllib.parse.urlencode({'uri':c['data_uri']})
+            with urllib.request.urlopen(url,timeout=120) as response:path.write_bytes(response.read())
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=c['sha256']:raise ValueError('Holdout product changed')
+        m=assess([load_product(path,c['tic'])],c['pl_orbper'],c['pl_tranmid']-2457000,c['pl_trandur']/24)
+        required=min(2,m['covered_events'])
+        checks.append({'name':f"holdout_TIC_{c['tic']}",'passed':bool(required>=1 and m['diagnostic_snr']>=7 and m['detected_events']>=required),
+                       'score':m['evidence_score'],'diagnostic_snr':m['diagnostic_snr'],'covered_events':m['covered_events'],
+                       'detected_events':m['detected_events'],'role':c['role'],'core_frozen_before_first_test':c['core_sha256_frozen_before_test']})
+    return checks
+
+
+def data_checks():
+    summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text());candidates=summary['candidates']
+    native_expected=any(c.get('nativeReassessmentVersion') for c in candidates)
+    if len({c['tic'] for c in candidates})!=len(candidates):raise ValueError('Duplicate dashboard identity')
+    checks=[]
+    for c in candidates:
+        d=json.loads((SCRIPTS/'dashboard'/c['detailsPath']).read_text())
+        valid=all(d.get(k)==c.get(k) for k in ['tic','period','evidenceScore','matrixStatus','matrixColor'])
+        sources=d.get('analysisIntegration',{}).get('sources',{})
+        native=sources.get('native_v3',{})
+        if native_expected:valid=valid and native.get('status')=='CURRENT'
+        if native.get('status')=='CURRENT':
+            m=native['metrics'];valid=valid and m['version']==VERSION and m['evidence_score']==c['evidenceScore']
+            valid=valid and sum(m['score_components'].values())==m['evidence_score'] and m['confirmation']=='NOT_A_PLANET_CONFIRMATION'
+        checks.append({'name':f"data_TIC_{c['tic']}",'passed':bool(valid)})
+    return checks
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--native',action='store_true')
+    parser.add_argument('--cache',type=Path,default=Path('/private/tmp/astro-qc-native'))
+    parser.add_argument('--output',type=Path,default=SCRIPTS/'dashboard/quality-control-latest.json')
+    args=parser.parse_args();checks=[];errors=[]
+    try:
+        checks+=synthetic_checks();checks+=data_checks()
+        if args.native:
+            checks+=native_checks(args.cache);checks+=holdout_checks(args.cache)
+    except Exception as e:errors.append(f'{type(e).__name__}: {e}')
+    failed=[c for c in checks if not c['passed']]
+    result={'status':'FAIL' if failed or errors else 'PASS','version':VERSION,'config':CONFIG,
+            'core_sha256':hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest(),
+            'checked_at_utc':datetime.now(timezone.utc).isoformat(),'native_controls_run':args.native,
+            'passed':len(checks)-len(failed),'failed':len(failed),'errors':errors,'checks':checks,
+            'monthly_schedule':'27 3 1 * * (UTC)','limitations':'Regression and finite injection/null controls. Not a guarantee of completeness or a calibrated planet probability. No blind rediscovery claim.'}
+    save(args.output,result)
+    print(json.dumps({k:v for k,v in result.items() if k not in {'checks','config'}},indent=2))
+    for check in failed:print('FAILED',check)
+    return 1 if result['status']!='PASS' else 0
+
+
+if __name__=='__main__':raise SystemExit(main())

@@ -26,6 +26,7 @@ import sqlite3
 import sys
 import time
 import warnings
+import json
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
@@ -1236,6 +1237,13 @@ def try_load_lc_cache_with_aux(
     path = get_lc_cache_path(tic_id)
     if not path.exists():
         return None
+    provenance = path.with_suffix('.provenance.json')
+    if not provenance.exists():
+        log(f'⚠️ TIC {tic_id}: unversionierter Alt-Cache wird nicht wiederverwendet.')
+        return None
+    from photometry_v3 import VERSION as photometry_version
+    if json.loads(provenance.read_text()).get('version') != photometry_version:
+        return None
     try:
         df = pd.read_csv(path)
         if {"time", "flux"}.issubset(df.columns):
@@ -1298,7 +1306,8 @@ def prepare_arrays_with_aux(
     med = np.nanmedian(f)
     std = np.nanstd(f)
     if np.isfinite(std) and std > 0:
-        mask2 = np.abs(f - med) < 5 * std
+        # Negative excursions may be transits; only high positive spikes are cut.
+        mask2 = (f - med) < 8 * std
         t, f  = t[mask2], f[mask2]
         if sap is not None:
             sap = sap[mask2]
@@ -1339,19 +1348,22 @@ def _lightcurve_column(lc, names: tuple[str, ...]) -> Optional[np.ndarray]:
 def prepare_lc_fresh_with_aux(lc) -> Tuple[np.ndarray, np.ndarray, Optional[np.ndarray], Optional[np.ndarray]]:
     """Vollständige Vorbereitung für frisch heruntergeladene lightkurve-Objekte."""
     lc = lc.remove_nans()
-    try:
-        lc = lc.remove_outliers(sigma=5)
-    except Exception:
-        pass
-    try:
-        lc = lc.flatten(window_length=401)
-    except Exception:
-        pass
     t = np.asarray(lc.time.value, dtype=float)
     f = np.asarray(lc.flux.value if hasattr(lc.flux, "value") else lc.flux, dtype=float)
     sap = _lightcurve_column(lc, ("sap_flux", "SAP_FLUX"))
     pdc = _lightcurve_column(lc, ("pdcsap_flux", "PDCSAP_FLUX"))
-    return prepare_arrays_with_aux(t, f, sap, pdc)
+    from photometry_v3 import prepare
+    valid=np.isfinite(t)&np.isfinite(f)&(f>0)
+    order=np.argsort(t[valid]);original_t=t[valid][order]
+    _,unique=np.unique(original_t,return_index=True)
+    new_t,new_f=prepare(original_t,f[valid][order])
+    def auxiliary(values):
+        if values is None:return None
+        raw=values[valid][order]
+        if not np.all(np.isfinite(raw)&(raw>0)):return None
+        at,af=prepare(original_t,raw)
+        return af if np.array_equal(at,new_t) else None
+    return new_t,new_f,auxiliary(sap),auxiliary(pdc)
 
 
 def prepare_lc_fresh(lc) -> Tuple[np.ndarray, np.ndarray]:
@@ -1378,6 +1390,8 @@ def save_lightcurve_csv(
     if pdcsap_flux_arr is not None and len(pdcsap_flux_arr) == len(time_arr):
         data["pdcsap_flux"] = np.asarray(pdcsap_flux_arr, dtype=float)
     pd.DataFrame(data).to_csv(path, index=False)
+    from photometry_v3 import VERSION
+    path.with_suffix('.provenance.json').write_text(json.dumps({'version':VERSION,'preprocessing':'native_time_based_transit_preserving'}))
     return str(path)
 
 

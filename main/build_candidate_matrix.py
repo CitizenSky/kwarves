@@ -15,7 +15,8 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
-from merge_candidate_analyses import integrate, load_sources
+from merge_candidate_analyses import integrate, load_sources, freshness
+from native_matrix import build_native_row
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -1265,7 +1266,9 @@ def main() -> int:
         candidate_rows = load_candidates(conn, args.limit, args.tic)
         analysis_sources = load_sources(conn, PROJECT_ROOT)
         rows = [
-            build_row(
+            build_native_row(dict(row), analysis_sources[int(row['TIC'])]['native_v3'], updated_at)
+            if 'native_v3' in analysis_sources.get(int(row['TIC']), {}) and not freshness(analysis_sources[int(row['TIC'])]['native_v3'], dict(row))
+            else build_row(
                 row,
                 level2.get(int(row["TIC"]), {}),
                 level5.get(int(row["TIC"]), {}),

@@ -1,0 +1,43 @@
+name: Monthly quality report
+on:
+  schedule:
+    - cron: '27 3 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: monthly-scientific-quality
+  cancel-in-progress: false
+jobs:
+  check:
+    uses: ./.github/workflows/quality.yml
+    with:
+      ref: main
+  publish-report:
+    needs: check
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: scientific-quality-control
+          path: .qc-report
+      - name: Preserve monthly result in repository
+        run: |
+          cp .qc-report/quality-control-latest.json dashboard/quality-control-latest.json
+          git add dashboard/quality-control-latest.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record monthly scientific quality control'
+            git push origin HEAD:main
+          fi
+      - name: Publish passed quality report
+        if: needs.check.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

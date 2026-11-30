@@ -1,82 +1,120 @@
-Vollstaendige Neubewertung bestehender Kandidaten
-================================================
+# Native TESS reassessment and monthly quality control
 
-Start aus scripts mit der wissenschaftlichen Python-Umgebung:
+The supported entry point is `main/run_project_reassessment.py`, using Python
+3.13 with the existing scientific environment:
 
-    python main/run_project_reassessment.py
+```sh
+MPLCONFIGDIR=/private/tmp/astro-matplotlib OPENBLAS_NUM_THREADS=1 \
+  /opt/anaconda3/bin/python3 main/run_project_reassessment.py --workers 4
+```
 
-Der Lauf sichert zuerst die Datenbank sowie Analyse- und Dashboard-Artefakte
-unter astro_projects/reports/project_reassessment/<Zeitstempel>/backup.
-status.json und einzelne Stufenlogs dokumentieren den Fortschritt. Der Starter
-verwendet die lokale Projektdatenbank; er ist kein GitHub-Actions-Workflow.
+This replaces the old orchestration that repeatedly combined historical flags
+and already processed CSVs. Historical scripts/reports remain available for
+provenance. They are not authoritative measurements for the new matrix.
 
-Reihenfolge:
+## Processing
 
-  1. TESS-Sektorinventar und Gaia-Release pruefen.
-  2. Bestehende Kandidaten erneut mit BLS scannen und ihre Parameter anhand
-     ihrer Kandidaten-ID aktualisieren. Keine neuen Kandidaten-Dubletten.
-  3. Referenzplots und Level-0-Lichtkurvenbilder aktualisieren.
-  4. Level 2, externe Kataloge, Shortlist und Level 4 neu berechnen.
-  5. Evidenzpruefung fuer alle Kandidaten und vertiefte GP/BIC-Modellvergleiche
-     fuer die von der Evidenzpruefung ausgewaehlten Kandidaten durchfuehren.
-  6. Level 5 und TTV mit --overwrite aus den aktuellen Lichtkurven berechnen.
-  7. TTV-Grafiken, Kandidatenmatrix, HZ- und Prioritaetsberichte neu erstellen.
-  8. Das vollstaendige Dashboard mit --require-complete exportieren.
+1. Freeze candidate identifiers and local ephemerides; back up SQLite, matrix
+   exports and dashboard details. Preserve historical curves and original FITS.
+2. Load cached original SPOC products with exact FITS TICID validation. Reject
+   unusable data explicitly. Use one reduction/cadence per sector (closest to
+   120 seconds), avoiding repeated use of the same photons.
+3. Apply time-based, gap-aware detrending without deleting negative transits.
+   Iterative clipping masks only trend estimation. Preserve signed depths and
+   require in-transit coverage plus before/after reference data.
+4. Refine each existing local hypothesis over ±0.5% in period. Compare the
+   refined hypothesis with the original using repeatability; one deep transient
+   cannot displace a coherent repeated signal. This is not an exhaustive blind
+   period search and does not use catalogue labels to select periods or scores.
+5. Measure events with local linear baselines, diagnostic correlated-noise error
+   inflation, product-controlled odd/even contrasts, a 17-phase secondary scan,
+   uncertainty-aware depth consistency, and available SAP/PDC comparisons.
+   SAP/PDC share data and are not independent detections; dilution differences
+   require review. The diagnostic uncertainty model is not calibrated completeness.
+6. Store per-candidate reports and new curves under an immutable run directory.
+   Original signatures, code hash, configuration, version and manifest identify
+   cached results. Failures prevent completion and publication.
+7. Require scientific QC for the exact core hash before a database transaction.
+   Update period hypotheses, depth, conditional radius/HZ and current source
+   fields. Generate fresh event-depth plots. Do not invent new morphology,
+   activity, timing or blend results from a box fit.
+8. Rebuild the matrix and dashboard. Integration version 9 has 16 sources;
+   `native_v3` supplies the canonical local evidence. Previous photometric,
+   TTV, pixel and deep-review packages are explicitly stale/excluded. Independent
+   Gaia DR3 identities and astrometry remain available. Joint Gaia/TESS reports
+   must be regenerated against the new parent fingerprint.
+9. Repeat scientific QC and frontend tests before publishing. GitHub Pages runs
+   the scientific release gate before every build/deployment as well.
 
-Gemeinsame Bewertung:
+Full, completed runs are marked `complete.json`; applied runs additionally have
+`applied.json` and `published.json`. A failed stage records its log and stops.
+The application and public site never silently substitute failed results with
+older successful metrics.
 
-  - build_candidate_matrix.py verwendet merge_candidate_analyses.py, um Level 2,
-    Level 4, Level 5, Evidenz, GP/BIC, FITS-Berichte, TLS/Artefaktpruefung, TTV,
-    SPC-Einzelfallpruefungen und historische Spezialberichte zusammenzufuehren.
-  - analysis_sources_json speichert je Quelle Ergebnis, Herkunft, Zeitpunkt,
-    Messwerte, Hinweise und Status CURRENT / STALE / NOT_COMPUTED. Die Quellen
-    untersuchen teilweise dieselben Daten; ihre Scores werden nicht als
-    unabhaengige Wahrscheinlichkeiten gemittelt oder nach Maximum ausgewaehlt.
-  - Der Matrixscore bleibt der Score der Kernpruefungen. Zusaetzliche negative
-    oder widerspruechliche Befunde verhindern eine automatische gruene Freigabe.
-    Sie machen aus einem Kandidaten nicht automatisch einen bestaetigten FP.
-  - Eingangsperiode, Epoche, Dauer, Tiefe, Kandidaten-ID und Zeitpunkt der
-    Lichtkurve werden soweit in der Quelle vorhanden auf Aktualitaet geprueft.
-  - TLS-Perioden und Injektionswiedergewinnung werden getrennt dokumentiert;
-    ein Prozent Periodentoleranz dient ausschliesslich als Nachpruefkriterium.
-  - TTV-Messungen allein fuehren nicht zu einer False-Positive-Einstufung.
-    Unvollstaendige FITS-Diagnostik und historische Berichte bleiben ergaenzend.
-  - Das Dashboard zeigt die Matrixwerte unveraendert. Die Detailansicht hat
-    einen aufklappbaren Bereich "Zusammengefuehrte Analysen". Violett als
-    Grundfarbe bedeutet mehr Daten; die HZ-Markierung wird getrennt gefuehrt.
-  - Bei Aenderungen an den Entscheidungsregeln muss VERSION im Merge-Modul
-    erhoeht werden, damit vorhandene Fingerprints nicht als aktuell gelten.
-  - Ein Eingabefingerprint erkennt spaeter fertig gewordene Analysen. Ohne
-    --no-auto-update baut der Dashboard-Exporter eine veraltete Matrix neu;
-    mit --no-auto-update stoppt er und nennt den notwendigen Matrix-Neubau.
+## Meaning of the new score
 
-Grenzen und Fehlerbehandlung:
+The sum is a local diagnostic evidence/quality score, not a calibrated planet
+probability: signal strength 30, repeated events 15, original data 10, available
+SAP/PDC comparison 10, odd/even 15, secondary 10 and depth consistency 10.
+Unknown tests receive explicitly partial points. Catalogue confirmation grants
+no bonus. A high score cannot establish a planet, source localization, activity
+independence, orbital mass, or a habitable planet. Known catalogue false positives
+at the matching signal retain their external disposition.
 
-  - Ein fehlender neuer Signalfund behaelt die alte Ephemeride zur Nachpruefung;
-    REASSESSMENT_NO_SIGNAL verhindert eine gruene Matrix-Einstufung daraus.
-  - Fehlende Lichtkurven oder Scanfehler unterbrechen die Neubewertung. Ein
-    erfolgreicher Prozessabschluss darf keine unvollstaendige Suche verdecken.
-  - Level-5-Diagramme zeigen hoechstens 60 beobachtete Fenster ueber die gesamte
-    Zeitbasis. Alle erwarteten Epochen und Messungen bleiben in der CSV.
-  - Level 5 verwendet lokale Gaia-Nachbarstern-Caches. Fehlende Daten bleiben
-    entsprechend gekennzeichnet. Ein Gaia-Releasecheck importiert keinen
-    vollstaendigen neuen Gaia-Katalog.
-  - Die vertiefte Modellpruefung verwendet GP/BIC; sie ist kein vollstaendiger
-    MCMC-Validierungslauf.
-  - Kandidatenspezifische Spezialanalysen werden separat mit den aktuellen
-    Parametern gestartet. Aufraeum- und Loeschskripte gehoeren nicht zum Lauf.
-  - Der Starter beendet sich bei einer fehlgeschlagenen Stufe. Er besitzt kein
-    automatisches Resume fuer die gesamte Pipeline. Fuer Level 5 gibt es
-    --resume; fuer den Transit-Scanner wiederholbare --tic-Argumente zusammen
-    mit --reevaluate-existing.
+All candidates remain gated from automatic green/ExoFOP release pending independent
+blend/activity validation. Two measured transits are not equivalent to complete
+parity coverage: TOI-2443 b therefore has 87 points, rather than a forced value
+above 90. The other six original confirmed regression targets have 92–100.
 
-Pruefungen nach dem Lauf:
+## Current run and limitations
 
-    python -m unittest discover -s main/tests -v
-    cd dashboard
-    npm test
-    npm run build
+Run: `reports/reassessment_v3/20261130_native`, version 3.0.1.
+All 2049 targets were processed successfully. Cached native products cover the
+known sectors for 1062 targets; 987 are explicitly marked partial coverage.
+This run does not promise all newly available archive sectors, FFI products,
+blind searches, new TTV fits, GP/BIC, PRF or RV orbital fits. Those old dependent
+results must not be presented as current after the new ephemerides/data changes.
+Gaia companion mass/HARPS availability was rejoined to the new TESS context in
+`reports/gaia_companion_followup/20261130_v3`.
 
-Tests und Build nacheinander ausfuehren: Der Build ersetzt index.html temporaer
-und stellt die Datei danach wieder her. GitHub Pages ergaenzt die PNG-Dateien
-beim Zusammenbauen des Deploy-Artefakts; dist allein enthaelt sie nicht.
+Public run comparison: `dashboard/reassessment-v3-run.json`.
+The earlier seven-target audit remains a historical before/after reference.
+
+## Recurring quality control
+
+`.github/workflows/monthly-quality.yml` runs on day 1 of every month at **03:27
+UTC** (04:27 German winter time, 05:27 summer time), and can be dispatched manually.
+GitHub may queue scheduled jobs; this is not an exact-time availability guarantee.
+No Mac or private database is required for the cloud checks.
+
+The reusable `.github/workflows/quality.yml` tests:
+
+- 16 injected transit scenarios, including trends, phase and depth changes;
+- 8 deterministic null light curves;
+- an alternating-eclipse negative control;
+- 7 original SPOC regression products, fixed by archive URI and SHA-256;
+- 2 additional native holdout systems selected after freezing the core parameters;
+- all 2049 public summary/detail pairs, scores, versions and source identity.
+
+The finite controls are regression tests, not a statistical claim of universal
+accuracy or unbiased completeness. One-covered-event controls can verify a
+signal measurement, but cannot establish a period. The exact covered-event count
+is retained. The two holdouts were not used to choose parameters; after their first
+evaluation they also act as regression cases for future versions.
+
+The monthly run uploads its JSON report for 90 days and records PASS or FAIL in
+the repository. Passed reports trigger the gated Pages deployment. Failed checks
+stop release; they do not rewrite science results. Each deployment separately
+runs the same controls and publishes its actual report in the site header.
+Pinned scientific dependencies are in `requirements-quality.txt`.
+
+Local QC:
+
+```sh
+OPENBLAS_NUM_THREADS=1 /opt/anaconda3/bin/python3 main/quality_control.py \
+  --native --cache /private/tmp/astro-qc-native
+```
+
+Changing thresholds merely to make controls pass is not the process. A previous
+QC failure exposed single-transient selection in 3.0.0; repeatability was corrected,
+a regression test was added, and all 2049 targets were rerun under 3.0.1.
