@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "description": "Manually verified primary-literature validations missing from the local NASA catalogue cache. Require an exact TIC/TOI/period identity match; preserve contradictory catalogue dispositions.",
+  "entries": [
+    {
+      "tic": 19025965,
+      "toi": "493.01",
+      "name": "TOI-493 b",
+      "period_days": 5.944441,
+      "status": "VALIDATED_PLANET",
+      "method": "TRICERATOPS statistical validation",
+      "reference": {
+        "title": "Validation of Ariel candidates orbiting K-M stars",
+        "authors": "Piccinini et al.",
+        "url": "https://arxiv.org/html/2611.20785v1#A2.T5",
+        "arxiv": "2611.20785v1",
+        "accepted": "2026-11-14",
+        "published": "2026-11-16",
+        "location": "Table 5, newly validated planets; section 3.2"
+      },
+      "identity_evidence": "Local NASA TOI table identifies TIC 19025965 as TOI 493.01 at 5.944441 days; Table 5 identifies TOI-493 b at the same period.",
+      "verified_at_utc": "2026-11-30T15:12:57.124124+00:00"
+    }
+  ]
+}

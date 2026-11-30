@@ -1,9 +1,12 @@
 """Catalogue identity is separate from the quality of a local signal analysis."""
 import csv
+import json
 from datetime import datetime
 import math
 from pathlib import Path
 import re
+
+PUBLISHED_VALIDATIONS = Path(__file__).resolve().parents[1] / 'special/catalogue/published_validations.json'
 
 PERIOD_TOLERANCE = .001  # TIC must match exactly; period agreement within 0.1%.
 
@@ -31,7 +34,23 @@ def load_catalogue_sources(root: Path, tics: list[int]) -> dict:
                 entries.setdefault(tic, []).append({"kind": kind, "name": row.get("pl_name") or "", "host": row.get("hostname") or "",
                     "toi": row.get("toi") or "", "disposition": "CP" if kind == "CONFIRMED" else row.get("tfopwg_disp", ""),
                     "period": period if math.isfinite(period) and period > 0 else None})
-    return {tic: {"data": {"entries": entries.get(tic, []), "sources": sources},
+    supplemental = {}
+    if PUBLISHED_VALIDATIONS.exists():
+        for row in json.loads(PUBLISHED_VALIDATIONS.read_text()).get('entries', []):
+            tic = int(row['tic'])
+            period = float(row['period_days'])
+            if tic not in targets or row.get('status') != 'VALIDATED_PLANET' or not math.isfinite(period) or period <= 0:
+                continue
+            # A paper's TOI name must be linked to this exact TIC and signal.
+            identities = [e for e in entries.get(tic, []) if e.get('toi') == row['toi'] and e.get('period') and abs(e['period']-period)/period <= PERIOD_TOLERANCE]
+            if not identities:
+                continue
+            reference = {**row['reference'], 'method':row['method'], 'verifiedAt':row['verified_at_utc']}
+            entries[tic].append({'kind':'PUBLISHED_VALIDATED','name':row['name'],'toi':row['toi'],
+                                 'disposition':'VP','period':period,'validationReference':reference})
+            supplemental.setdefault(tic, []).append({'path':'special/catalogue/published_validations.json',
+                'url':reference['url'],'updatedAt':row['verified_at_utc'],'kind':'PUBLISHED_VALIDATION'})
+    return {tic: {"data": {"entries": entries.get(tic, []), "sources": sources + supplemental.get(tic, [])},
                   "path": "NASA Exoplanet Archive catalogue caches", "timestamp": max((x["updatedAt"] for x in sources), default="")}
             for tic in tics}
 
@@ -45,12 +64,12 @@ def identify_catalogue(candidate: dict, record: dict | None) -> dict:
         period = 0
     matching = [entry for entry in entries if period > 0 and entry.get("period") and abs(entry["period"] - period) / period <= PERIOD_TOLERANCE]
     dispositions = sorted({entry["disposition"] for entry in matching if entry.get("disposition")})
-    confirmed = any(entry["kind"] == "CONFIRMED" or entry["disposition"] in {"CP", "KP"} for entry in matching)
+    confirmed = any(entry["kind"] in {"CONFIRMED", "PUBLISHED_VALIDATED"} or entry["disposition"] in {"CP", "KP"} for entry in matching)
     rejected = any(entry["disposition"] in {"FP", "FA"} for entry in matching)
     if confirmed and rejected:
         status, label = "CATALOGUE_CONFLICT", "Widersprüchliche Katalogeinträge"
     elif confirmed:
-        status, label = "CONFIRMED_PLANET", "Bestätigter Planet"
+        status, label = "CONFIRMED_PLANET", "Statistisch validierter Planet" if any(e["kind"] == "PUBLISHED_VALIDATED" for e in matching) else "Bestätigter Planet"
     elif any(entry["disposition"] in {"PC", "APC"} for entry in matching):
         status, label = "TOI_CANDIDATE", "TOI-Planetenkandidat"
     elif rejected:
@@ -66,5 +85,6 @@ def identify_catalogue(candidate: dict, record: dict | None) -> dict:
     return {"status": status, "label": label, "planetNames": sorted({entry["name"] for entry in matching if entry["name"]}),
             "toiIds": sorted({entry["toi"] for entry in matching if entry["toi"]}), "dispositions": dispositions,
             "cataloguePeriodsDays": sorted({entry["period"] for entry in matching}), "periodToleranceFraction": PERIOD_TOLERANCE,
+            "validationReferences": [e["validationReference"] for e in matching if e.get("validationReference")],
             "matchBasis": "Exact TIC and compatible period; not a new confirmation", "sources": data.get("sources") or [],
             "sourceUrl": f"https://exofop.ipac.caltech.edu/tess/target.php?id={int(candidate['TIC'])}"}

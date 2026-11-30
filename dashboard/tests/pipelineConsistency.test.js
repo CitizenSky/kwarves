@@ -56,7 +56,7 @@ function sha256(filePath) {
 describe('pipeline end-to-end consistency', () => {
   it('keeps the confirmed-control audit separate from production scores', () => {
     const audit = readJson('matrix-calibration-audit.json');
-    const confirmed = readJson('candidates-summary.json').candidates.filter((c) => c.catalogueStatus === 'CONFIRMED_PLANET');
+    const confirmed = readJson('candidates-summary.json').candidates.filter((c) => c.catalogueStatus === 'CONFIRMED_PLANET' && !readJson(c.detailsPath).catalogueReference?.validationReferences?.length);
     const reassessed = new Map(readJson('reassessment-v3-run.json').candidates.map((c) => [c.tic, c]));
     expect(audit.production_scores_changed).toBe(false);
     expect(audit.targets).toBe(confirmed.length);
