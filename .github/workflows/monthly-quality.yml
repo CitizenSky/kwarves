@@ -12,7 +12,7 @@ jobs:
   check:
     uses: ./.github/workflows/quality.yml
     with:
-      ref: main
+      ref: ${{ github.sha }}
   publish-report:
     needs: check
     if: always() && !cancelled()

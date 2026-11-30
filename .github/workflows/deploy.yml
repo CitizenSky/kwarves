@@ -97,7 +97,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ needs.watch.outputs.commit || 'main' }}
+          ref: ${{ needs.watch.outputs.commit || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
