@@ -233,7 +233,11 @@ def write_db_note(tic: int, summary: dict[str, Any], out_dir: Path) -> None:
 
 
 def main() -> int:
+    from candidate_lifecycle import should_investigate
     args = parse_args()
+    if not should_investigate(args.tic):
+        print('Bestätigter Planet; Untersuchung abgeschlossen.')
+        return 0
     tic_dir = OUT_ROOT / f"TIC_{args.tic}"
     tic_dir.mkdir(parents=True, exist_ok=True)
 

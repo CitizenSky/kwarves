@@ -1,3 +1,5 @@
+import { renderCompletedPlanets } from './completedPlanets.js';
+import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
@@ -25,7 +27,7 @@ export function matchesCandidate(candidate, term) {
 }
 
 export function publicVisibleCandidates() {
-  return data.candidates || [];
+  return activeResearchCandidates(data.candidates || []);
 }
 
 export function publicMatrixCandidates() {
@@ -42,7 +44,7 @@ export function filteredCandidates() {
 }
 
 export function publicCandidatePool() {
-  return (data.candidates || []).filter((candidate) => (
+  return activeResearchCandidates(data.candidates || []).filter((candidate) => (
     candidate.color === "green" ||
     isSpcPrepCandidate(candidate) ||
     (
@@ -58,7 +60,7 @@ export function renderKpis() {
   const publicRows = publicVisibleCandidates();
   
 
-  document.getElementById("kpiTotal").textContent = formatNumber(data.summary.total);
+  document.getElementById("kpiTotal").textContent = formatNumber(publicRows.length);
   document.getElementById("kpiGreen").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "green"));
   document.getElementById("kpiYellow").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "yellow" && !isSpcPrepCandidate(candidate)));
   document.getElementById("kpiSpcPrep").textContent = formatNumber(countWhere(publicRows, isSpcPrepCandidate));
@@ -220,7 +222,13 @@ function candidateTablePageSize(total) {
   return clamp(dynamicSize || MIN_DYNAMIC_PAGE_SIZE, MIN_DYNAMIC_PAGE_SIZE, Math.min(MAX_DYNAMIC_PAGE_SIZE, total));
 }
 
+export function filteredMapCandidates() {
+  const term = els.globalSearch.value.trim().toLowerCase();
+  return (data.candidates || []).filter((c) => candidateMatchesColorFilter(c, state.colorFilter) && matchesCandidate(c, term));
+}
+
 export function renderTable() {
+  renderCompletedPlanets();
   let rows = filteredCandidates();
   const sortBy = state.sortBy || "evidence";
   const sortOrder = state.sortOrder || "desc";

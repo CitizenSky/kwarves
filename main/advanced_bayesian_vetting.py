@@ -38,6 +38,8 @@ ADVANCED_CLASSES = {"SPC_STRONG", "SPC_FOLLOWUP_READY", "SPC_RV_NEEDED"}
 HZ_CLASSES = {"KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"}
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass(frozen=True)
 class AdvancedCandidate:
     tic: int
@@ -104,6 +106,7 @@ def candidate_from_row(row: pd.Series, fallback_id: int) -> AdvancedCandidate:
     )
 
 
+@research_targets
 def load_candidates_from_csv(path: Path, args: argparse.Namespace) -> list[AdvancedCandidate]:
     df = pd.read_csv(path)
     candidates = [candidate_from_row(row, idx + 1) for idx, row in df.iterrows()]
@@ -131,6 +134,7 @@ def evidence_table_exists(conn: sqlite3.Connection) -> bool:
     return row is not None
 
 
+@research_targets
 def load_candidates_from_db(db_path: Path, args: argparse.Namespace) -> list[AdvancedCandidate]:
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=60)
     conn.row_factory = sqlite3.Row

@@ -358,6 +358,12 @@ export function renderSelected() {
   state.selected = candidate;
   state.selectedCandidate = candidate;
   state.activeCandidateId = candidate.tic;
+  if (candidate.investigationStatus === 'COMPLETED_CONFIRMED') {
+    if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · bestätigt`;
+    if (els.selectedCardTic) els.selectedCardTic.textContent = '100 Evidenz · abgeschlossen';
+    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">Bestätigt · abgeschlossen</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
+    return;
+  }
   const detailLoadError = candidate._detailLoadError;
   const evidence = candidate.evidenceScore !== null && candidate.evidenceScore !== undefined ? formatFloat(candidate.evidenceScore, 0) : "-";
   const hzLabel = candidate.hz || "-";

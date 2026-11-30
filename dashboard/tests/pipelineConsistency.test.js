@@ -169,7 +169,7 @@ describe('pipeline end-to-end consistency', () => {
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
-      expect(analysis.version).toBe(10);
+      expect(analysis.version).toBe(11);
       expect(detail.catalogueReference).toEqual(analysis.catalogue);
       for (const field of ['catalogueStatus', 'catalogueLabel', 'cataloguePlanetNames', 'catalogueToiIds']) {
         expect(candidate[field]).toEqual(detail[field]);
@@ -179,15 +179,15 @@ describe('pipeline end-to-end consistency', () => {
       expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.localSignalScore);
       expect(detail.candidateAssessment.score).toBe(detail.evidenceScore);
       expect(candidate.candidateAssessment).toEqual(detail.candidateAssessment);
-      expect(detail.evidenceScore).toBeLessThanOrEqual(70);
+      if (detail.investigationStatus === 'COMPLETED_CONFIRMED') { expect(detail.evidenceScore).toBe(100); expect(detail.researchEligible).toBe(false); } else expect(detail.evidenceScore).toBeLessThanOrEqual(70);
       expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.localSignalScore);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);
       expect(detail.matrixColor).toBe(analysis.decision.color);
-      expect(detail.color).toBe({ GREEN: 'green', YELLOW: 'yellow', PURPLE: 'violet', RED: 'red', GRAY: 'gray' }[analysis.decision.color]);
+      expect(detail.color).toBe({ DARK_GREEN: 'darkgreen', GREEN: 'green', YELLOW: 'yellow', PURPLE: 'violet', RED: 'red', GRAY: 'gray' }[analysis.decision.color]);
       expect(detail.matrixClass).toBe(analysis.decision.class);
       expect(detail.evidenceScore).toBe(analysis.decision.score);
-      expect(detail.finalDecision.status).toBe({ SPC: 'GREEN_SPC', SPC_ART: 'PURPLE_SPC_ART', NEEDS_MORE_DATA: 'YELLOW_RECHECK', FP: 'RED_FP', IGNORE: 'LOW_CONFIDENCE' }[analysis.decision.status]);
+      expect(detail.finalDecision.status).toBe({ COMPLETED_CONFIRMED: 'COMPLETED_CONFIRMED', SPC: 'GREEN_SPC', SPC_ART: 'PURPLE_SPC_ART', NEEDS_MORE_DATA: 'YELLOW_RECHECK', FP: 'RED_FP', IGNORE: 'LOW_CONFIDENCE' }[analysis.decision.status]);
       for (const field of ['matrixStatus', 'matrixColor', 'matrixClass', 'evidenceScore', 'decisionReason', 'nextStep', 'analysisReviewRequired']) {
         expect(candidate[field]).toEqual(detail[field]);
       }

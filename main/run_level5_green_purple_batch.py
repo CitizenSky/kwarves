@@ -61,6 +61,8 @@ LOCAL_GAIA_DIR = (
 GAIA_TAP_URL = "https://gea.esac.esa.int/tap-server/tap/sync"
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass
 class Candidate:
     rank: int
@@ -159,6 +161,7 @@ def load_priority_rows(path: Path, group: str, limit: int | None, tic: int | Non
     return rows[:limit] if limit else rows
 
 
+@research_targets
 def load_candidates(priority_rows: list[dict[str, str]]) -> list[Candidate]:
     tics = [safe_int(row["TIC"]) for row in priority_rows]
     rank_by_tic = {safe_int(row["TIC"]): safe_int(row["rank"]) for row in priority_rows}

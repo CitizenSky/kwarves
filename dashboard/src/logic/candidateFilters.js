@@ -1,3 +1,4 @@
+import { isCompletedPlanet } from './candidateLifecycle.js';
 import { isSpcPrepCandidate, matrixText } from './colorFor.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
 import { evaluateVvt } from './vvtScoring.js';
@@ -82,6 +83,7 @@ export function hasHardVvtBlocker(candidate, evaluatedVvt = null) {
 }
 
 export function isVvtBroadReviewCandidate(candidate) {
+  if (isCompletedPlanet(candidate)) return false;
   const vvt = candidate?.vvtStatus ? candidate : evaluateVvt(candidate);
   const text = matrixText(candidate);
   return (
@@ -92,6 +94,7 @@ export function isVvtBroadReviewCandidate(candidate) {
 }
 
 export function isVvtShortlistCandidate(candidate) {
+  if (isCompletedPlanet(candidate)) return false;
   if (candidate?.analysisReviewRequired || candidate?.analysisIntegration?.reviewRequired) return false;
   const vvt = candidate?.vvtStatus ? candidate : evaluateVvt(candidate);
   const vvtStatus = candidate?.vvtStatus || vvt.vvtStatus;
@@ -125,6 +128,7 @@ export const isVvtCandidate = isVvtShortlistCandidate;
 const TTV_REVIEW_STATUSES = new Set(["POSSIBLE_TTV", "STRONG_TTV", "IRREGULAR_TTV"]);
 
 export function isTtvMultiPlanetReviewCandidate(candidate) {
+  if (isCompletedPlanet(candidate)) return false;
   const ttvStatus = normalize(candidate?.ttvStatus || candidate?.ttv_status);
   const text = candidateFlagText({
     ...candidate,
@@ -150,6 +154,7 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
       return isTtvMultiPlanetReviewCandidate(candidate);
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
+    case 'darkgreen':
     case 'green':
     case 'red':
     case 'gray':

@@ -32,6 +32,11 @@ HZ_CLASSES={'KONSERVATIVE_HZ','OPT_HZ_INNEN'}
 VERSION=2
 
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def save(path,data):
     path=Path(path);temporary=path.with_suffix(path.suffix+'.tmp')
     temporary.write_text(json.dumps(clean_json(data),ensure_ascii=False,indent=2,allow_nan=False));temporary.replace(path)
@@ -374,7 +379,7 @@ def run_target(target,run_dir,retry_errors=False):
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True);p.add_argument('--tic',type=int,action='append');p.add_argument('--workers',type=int,default=2)
     p.add_argument('--retry-errors',action='store_true',help='Recompute completed reports that contain archive errors')
-    args=p.parse_args();targets=json.loads((args.run_dir/'targets.json').read_text())
+    args=p.parse_args();targets=active_targets(json.loads((args.run_dir/'targets.json').read_text()))
     stamp=args.run_dir/'catalogue_input_fingerprint.json'
     if stamp.exists() and json.loads(stamp.read_text())['sha256']!=hashlib.sha256((args.run_dir/'targets.json').read_bytes()).hexdigest():
         raise RuntimeError('Frozen target manifest changed; start a new run')

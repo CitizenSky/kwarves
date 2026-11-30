@@ -14,6 +14,7 @@ from auto_update_and_publish import build_notifications, write_notifications
 DASHBOARD = Path(__file__).resolve().parent
 sys.path.insert(0, str(DASHBOARD.parent / "main"))
 
+from candidate_lifecycle import is_completed
 from check_new_tess_sectors import DEFAULT_SOURCE_STATUSES
 from watch_astro_data import PROJECT_GAIA_RELEASE, fetch_gaia_release, fetch_tess_sectors
 
@@ -27,7 +28,7 @@ def write_json(path: Path, payload: dict) -> None:
 
 
 def refresh_tess(summary: dict, stamp: str) -> int:
-    candidates = [item for item in summary["candidates"] if (
+    candidates = [item for item in summary["candidates"] if not is_completed(item) and (
         str(item.get("matrixColor")).upper() != "RED" if item.get("matrixColor")
         else item.get("status") in DEFAULT_SOURCE_STATUSES
     )]

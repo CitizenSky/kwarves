@@ -28,6 +28,8 @@ OUT_ROOT = PROJECT_ROOT / "level4_TTV_analyse" / "level4_04_oc_ergebnisse"
 LIGHTCURVE_ROOT = PROJECT_ROOT / "lightcurves"
 
 
+from candidate_lifecycle import research_targets
+
 def priority_folder(priority: str) -> str:
     return priority if priority.startswith("level4_") else f"level4_{priority}"
 
@@ -111,6 +113,7 @@ def priority_expr() -> str:
     """
 
 
+@research_targets
 def load_candidates(priority: str, tic: int | None, limit: int | None) -> list[Candidate]:
     sql = f"""
     SELECT

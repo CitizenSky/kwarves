@@ -37,6 +37,11 @@ LIMITATIONS = ('Gaia-Massen und Grenzen hängen vom veröffentlichten Katalogmod
                'Keine Daten in diesem HARPS-Katalog schließen Messungen in anderen Archiven nicht aus.')
 
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def mass_assessment(rows, solution_types, source_id):
     if source_id in BAD_DR3_ORBITS:
         return 'KNOWN_DR3_ORBIT_FALSE_POSITIVE', 'Veröffentlichte DR3-NSS-Lösung laut Gaia-Korrekturhinweis ungültig.'
@@ -142,6 +147,7 @@ def acquire(run, source_run, refresh=False):
             targets.append({'tic': row['tic'], 'source_id': row['dr3_source_id'], 'dashboard': detail,
                             'detail_sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
         save(manifest, targets)
+    targets = active_targets(targets)
     if not targets or len({t['tic'] for t in targets}) != len(targets):
         raise ValueError('Empty or duplicate manifest')
     for target in targets:

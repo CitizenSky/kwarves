@@ -41,6 +41,7 @@ export const GLOBAL_ANALYTICS_CONFIG = {
 };
 
 export const colors = {
+  darkgreen: "#08713f",
   green: "#24a085",
   yellow: "#d08a24",
   spcPrep: "#e0b24a",

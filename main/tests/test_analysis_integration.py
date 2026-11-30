@@ -208,7 +208,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
             fetch.assert_called_once_with([1, 2])
 
 
-    def test_catalogue_identity_is_separate_from_local_quality(self):
+    def test_catalogue_confirmation_closes_matched_signal_despite_local_diagnostics(self):
         from catalogue_identity import identify_catalogue
         entries = [
             {"kind": "CONFIRMED", "name": "TOI-2134 b", "toi": "", "disposition": "CP", "period": 9.2292078},
@@ -224,7 +224,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertEqual(identity["status"], "CONFIRMED_PLANET")
         self.assertEqual(identity["planetNames"], ["TOI-2134 b"])
         self.assertEqual(identity["toiIds"], ["2134.01"])
-        self.assertEqual((result["status_color"], result["evidence_score"]), ("YELLOW", 96))
+        self.assertEqual((result["status_color"], result["evidence_score"]), ("DARK_GREEN", 100))
         self.assertEqual(identify_catalogue({**candidate, "best_period": 12}, records["catalogue_identity"])["status"], "HOST_ONLY")
         self.assertNotEqual(input_fingerprint(candidate, {}), input_fingerprint(candidate, records))
 

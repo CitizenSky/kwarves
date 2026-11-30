@@ -26,11 +26,16 @@ LIMITATIONS = ('Gaia DR3-Katalogprüfung, kein eigener Bahnfit. Auffällige Astr
                'unauffällige Werte schließen Planeten nicht aus.')
 
 
+import sys as _lifecycle_sys
+from pathlib import Path as _LifecyclePath
+_lifecycle_sys.path.insert(0, str(_LifecyclePath(__file__).resolve().parents[1] / 'main'))
+from candidate_lifecycle import active_targets
+
 def initialize(run):
     manifest = run / 'targets.json'
     if manifest.exists():
-        return json.loads(manifest.read_text())
-    entries = json.loads((SCRIPTS / 'dashboard/candidates-summary.json').read_text())['candidates']
+        return active_targets(json.loads(manifest.read_text()))
+    entries = active_targets(json.loads((SCRIPTS / 'dashboard/candidates-summary.json').read_text())['candidates'])
     if not entries or len({c['tic'] for c in entries}) != len(entries):
         raise ValueError('Expected one dashboard entry per TIC')
     with sqlite3.connect(f'file:{ROOT}/database/planet_hunter.db?mode=ro', uri=True) as db:

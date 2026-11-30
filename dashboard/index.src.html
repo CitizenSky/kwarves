@@ -152,6 +152,7 @@
                   </table>
                   <div id="tablePageNav" class="page-nav"></div>
                 </div>
+
               </section>
             </div>
 
@@ -258,6 +259,7 @@
                         </div>
                       </div>
                       <div class="map-note">
+                        <button type="button" class="legend-item" data-map-legend-filter="darkgreen" aria-pressed="false" aria-label="Bestätigte Planeten abgeschlossen"><span class="dot darkgreen"></span> Dunkelgrün = bestätigt / abgeschlossen</button>
                         <button type="button" class="legend-item" data-map-legend-filter="green" aria-pressed="false"><span class="dot"></span> Grün = Kandidat</button>
                         <button type="button" class="legend-item" data-map-legend-filter="yellow" aria-pressed="false"><span class="dot yellow"></span> Orange = in Prüfung</button>
                         <button type="button" class="legend-item" data-map-legend-filter="spc-prep" aria-pressed="false"><span class="dot spc-prep"></span> Gelb = SPC Prep</button>
@@ -306,6 +308,11 @@
               </section>
             </div>
           </div>
+                <details class="panel completed-archive" id="completedPlanetsArchive" open>
+                  <summary>Bestätigte Planeten – abgeschlossen (<span id="completedPlanetCount">0</span>)</summary>
+                  <p class="mini">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
+                  <div class="completed-archive-scroll"><table><thead><tr><th>Planet</th><th>Status</th><th>Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                </details>
           <!-- C-H) Detail Sections -->
 
           <section class="panel compact-hidden" id="treePanel">

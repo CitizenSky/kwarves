@@ -26,6 +26,8 @@ REFERENCE_PLOTS = PROJECT_ROOT / "level1_rohkandidaten" / "level1_alle_kandidate
 OUT_ROOT = PROJECT_ROOT / "level2_planetencheck"
 
 
+from candidate_lifecycle import research_targets
+
 @dataclass(frozen=True)
 class Candidate:
     tic: int
@@ -73,6 +75,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+@research_targets
 def load_candidates(args: argparse.Namespace) -> list[Candidate]:
     sql = """
     SELECT

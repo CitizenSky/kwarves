@@ -12,7 +12,9 @@ from catalogue_identity import load_catalogue_sources, identify_catalogue
 
 from candidate_assessment import assess_candidate, policy_hash
 
-VERSION = 10
+from candidate_lifecycle import completed_assessment
+
+VERSION = 11
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "native_v3", "gaia_companion")
 LEGACY_PHOTOMETRY = {'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
 
@@ -26,8 +28,12 @@ def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, n
     decision = integration.get("decision") or {}
     if not decision:
         return diagnostic
-    status = {"SPC": "GREEN_SPC", "SPC_ART": "PURPLE_SPC_ART", "NEEDS_MORE_DATA": "YELLOW_RECHECK", "FP": "RED_FP", "IGNORE": "LOW_CONFIDENCE"}.get(decision.get("status"), "LOW_CONFIDENCE")
-    action = {"FP": "exclude", "NEEDS_MORE_DATA": "wait_for_more_sectors", "IGNORE": "wait_for_more_transits"}.get(decision.get("status"), "manual_review_required")
+    status = {"SPC": "GREEN_SPC", "SPC_ART": "PURPLE_SPC_ART", "NEEDS_MORE_DATA": "YELLOW_RECHECK", "FP": "RED_FP", "IGNORE": "LOW_CONFIDENCE", "COMPLETED_CONFIRMED": "COMPLETED_CONFIRMED"}.get(decision.get("status"), "LOW_CONFIDENCE")
+    action = {"FP": "exclude", "NEEDS_MORE_DATA": "wait_for_more_sectors", "IGNORE": "wait_for_more_transits", "COMPLETED_CONFIRMED": "none_completed"}.get(decision.get("status"), "manual_review_required")
+    if status == 'COMPLETED_CONFIRMED':
+        return {**diagnostic, 'archivedDiagnostic': diagnostic, 'status':status, 'vettingStage2Class':status,
+                'reason':reason,'decisionReason':reason,'next_action':'none_completed','suggestedAction':next_step,
+                'blockers':[],'failed_checks':[],'check_tree':[{'name':'Confirmed archive','status':'passed','reason':reason}]}
     tree = [item for item in diagnostic.get("check_tree", []) if item.get("name") != "Decision"]
     tree.append({"name": "Decision", "status": "passed" if status == "GREEN_SPC" else "failed" if status == "RED_FP" else "warning", "reason": reason})
     return {**diagnostic, "diagnosticStatus": diagnostic.get("status"), "diagnosticReason": diagnostic.get("reason"),
@@ -414,11 +420,20 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     if deep_review.get('status') == 'CURRENT':
         reason += ' ' + deep_review['metrics'].get('interpretation_de', '')
         next_step = deep_review['metrics'].get('next_step_de') or next_step
+    completed = catalogue['status'] == 'CONFIRMED_PLANET'
+    if completed:
+        assessment = completed_assessment(assessment or {}, catalogue, candidate["TIC"])
+        status, color, extended = 'COMPLETED_CONFIRMED', 'DARK_GREEN', 'COMPLETED_CONFIRMED'
+        base = {**base, 'evidence_score':100, 'score_interpretation':'CONFIRMED_ARCHIVE'}
+        reason = 'Bestätigter Planet: passendes TIC- und Periodensignal im Katalog. Evidenz 100 gemäß Archivregel; Untersuchung abgeschlossen.'
+        next_step = 'Abgeschlossen; keine weitere Kandidatenuntersuchung. Historische Messungen bleiben archiviert.'
     payload = {"version": VERSION, "inputFingerprint": input_fingerprint(candidate, records), "catalogue": catalogue,
                "candidateAssessment": assessment,
                "policy": "Native candidates: 60 points signal screening + 40 completed validation; missing validation earns no credit. Not a planet probability. Catalogue status gives no bonus.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
-               "reviewRequired": bool(review), "reviewFlags": review, "notes": notes, "sources": source_rows,
+               "investigationStatus": "COMPLETED_CONFIRMED" if completed else "ACTIVE",
+               "researchEligible": not completed, "archivedReviewFlags": review if completed else [],
+               "reviewRequired": bool(review) and not completed, "reviewFlags": [] if completed else review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
     hz_metrics = hz_review.get('metrics', {}) if hz_review.get('status') == 'CURRENT' else {}
     return {**base, "status": status, "status_color": color, "extended_class": extended,
@@ -429,7 +444,7 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             "harps_measurement_count": (hz_metrics.get('harps') or {}).get('measurement_count'),
             "sap_pdcsap_match": sap_comparison,
             "decision_reason": reason, "next_step": next_step,
-            "analysis_status": "REVIEW_REQUIRED" if review else "CONSISTENT",
+            "analysis_status": "COMPLETED" if completed else "REVIEW_REQUIRED" if review else "CONSISTENT",
             "analysis_review_required": int(bool(review)), "analysis_flags": ";".join(review),
             "catalogue_status": catalogue["status"], "catalogue_names": "; ".join(catalogue["planetNames"]),
             "catalogue_json": json.dumps(catalogue, ensure_ascii=False, separators=(",", ":")),
