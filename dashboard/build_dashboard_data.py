@@ -2396,7 +2396,7 @@ def build_candidate(
         distance=distance,
         period=period,
         snr=snr,
-        evidence_score=evidence_score,
+        evidence_score=native_metrics.get("evidence_score", evidence_score),
         hz=hz_status,
         is_violet=is_violet,
     )
@@ -2405,6 +2405,16 @@ def build_candidate(
         ttv_oc_metrics['ttvStatus'] = multi_method['ttvStatus']
         multi_method['ttvOcMetrics'] = {}
         multi_method['cleanForExofop'] = False
+        multi_method['blendStatus'] = 'NOT_VALIDATED'
+        multi_method['variabilityStatus'] = 'NOT_CHECKED'
+        multi_method['flags'] = [flag for flag in multi_method['flags'] if flag.get('method') not in {'ttv','blend','variability','known_object'}]
+        multi_method['flags'] += [
+            _method_flag('ttv', 'NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT', 'neutral', 'Keine aktuelle TTV-Auswertung; kein positiver Nachweis.', 0),
+            _method_flag('blend', 'NOT_VALIDATED', 'review', 'Quellenzuordnung nicht unabhängig validiert.', 0),
+            _method_flag('variability', 'NOT_CHECKED', 'review', 'Aktivität und Systematik nicht unabhängig ausgeschlossen.', 0),
+            _method_flag('known_object', multi_method.get('knownObjectStatus','UNKNOWN'), 'neutral', 'Katalogstatus ist Kontext und kein lokaler Planetenbeweis.', 0)]
+        multi_method['score'] = evidence_score
+
     if analysis_review_required:
         multi_method["cleanForExofop"] = False
         multi_method["flags"].append({"method": "Integrated analyses", "status": "REVIEW_REQUIRED", "effect": "Manual review before release", "reason": ", ".join(analysis_integration.get("reviewFlags") or [])})
@@ -2556,6 +2566,8 @@ def build_candidate(
         "candidateFlags": candidate_flags,
         "candidate_flags": candidate_flags,
         "evidenceScore": evidence_score,
+        "candidateAssessment": analysis_integration.get("candidateAssessment"),
+        "localSignalScore": native_metrics.get("evidence_score"),
         "analysisIntegration": analysis_integration,
         "nativeReassessmentVersion": native_metrics.get('version'),
         "hzFollowupStatus": (analysis_integration.get('sources', {}).get('hz_followup', {}).get('metrics') or {}).get('status'),
@@ -2857,7 +2869,7 @@ def apply_candidate_ranking(candidates: list[dict[str, Any]], previous_by_tic: d
 def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
     fields = [
         "tic", "status", "color", "colorLabel", "baseColorLabel", "isViolet", "hz",
-        "distance", "period", "snr", "evidenceScore", "multiMethodScore",
+        "distance", "period", "snr", "evidenceScore", "localSignalScore", "candidateAssessment", "multiMethodScore",
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",
         "hasRealLightcurve", "hasRealVettingData", "realVettingDataSource", "nativeReassessmentVersion",
         "matrixStatus", "matrixColor", "matrixClass", "matrixScoreBand",

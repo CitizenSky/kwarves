@@ -35,9 +35,14 @@ export function renderNativeReview(candidate) {
   if (source?.status !== 'CURRENT') return '';
   const m = source.metrics || {};
   const esc = escapeAnalysisText;
+  const a = candidate.candidateAssessment;
   const labels = { signal: 'Signalstärke', repeated_events: 'Wiederholte Ereignisse', native_data: 'Originaldaten', sap_pdc: 'SAP/PDCSAP vorhanden', odd_even: 'Odd/Even', secondary: 'Secondary-Prüfung', depth_consistency: 'Tiefen mit Unsicherheiten' };
   return `<section class="vetting-progress-panel"><strong>Neue Auswertung ${esc(m.version)} · originale TESS-Photometrie</strong>
-    <p>Lokale Evidenz: <strong>${esc(m.evidence_score)}/100 Punkte</strong>. Der Wert ist keine Planetenwahrscheinlichkeit. Katalogstatus und lokale Wiedererkennung bleiben getrennt.</p>
+    ${a ? `<p><strong>Gesamtbewertung: ${esc(a.score)}/100 Punkte · Validierung ausstehend</strong>. Signalprüfung: ${esc(a.signalPoints)}/60 · abgeschlossene Validierungen: ${esc(a.validationPoints)}/40. Keine Planetenwahrscheinlichkeit.</p>
+    <p>Reiner lokaler Signal-Score: ${esc(m.evidence_score)}/100. Nach Berücksichtigung offener Signalhinweise: ${esc(a.screenedSignalScore)}/100. Fehlende Prüfungen erhalten keine Validierungspunkte.</p>
+    <ul><li>Transitform: noch nicht validiert</li><li>Quellenzuordnung / Nachbarsterne: noch nicht validiert</li><li>Aktivität und Instrumenteneffekte: noch nicht unabhängig ausgeschlossen</li><li>Wiederholung in mindestens zwei Sektoren: ${a.validations.sector_repeatability.status === 'PASS' ? 'nachgewiesen (mindestens zwei Ereignisse je Sektor)' : 'noch nicht ausreichend belegt'}</li></ul>
+    ${a.reviewFlags.includes('SECONDARY_DIP_REQUIRES_REVIEW') ? `<p><strong>Mögliche zusätzliche Verdunkelung prüfen:</strong> maximaler diagnostischer SNR ${esc(Number(a.secondaryMaxDiagnosticSnr).toFixed(2))}. Die Prüfschwelle 3 ist kein Entdeckungsnachweis und berücksichtigt keine kalibrierte Fehlalarmwahrscheinlichkeit.</p>` : ''}` : ''}
+    <p>Der Signal-Score allein bestätigt keinen Planeten. Katalogstatus und lokale Wiedererkennung bleiben getrennt.</p>
     <p>${esc(m.covered_events)} ausreichend abgedeckte Ereignisse · ${esc(m.detected_events)} mit diagnostischem SNR ≥ 3 · ${esc((m.products || []).length)} native Sektoren.</p>
     <p>${m.native_coverage_status === 'PARTIAL_ARCHIVE_COVERAGE' ? 'Weitere bekannte Beobachtungssektoren sind in diesem Originaldatenlauf nicht vollständig enthalten.' : 'Die bekannten Sektoren sind durch diesen Originaldatenlauf abgedeckt.'} Die Periodensuche verfeinert die vorhandene lokale Hypothese; sie ist keine vollständige blinde Suche.</p>
     <details><summary>Punkte und Messverfahren</summary><ul>${Object.entries(m.score_components || {}).map(([key, value]) => `<li>${esc(labels[key] || key)}: ${esc(value)}</li>`).join('')}</ul>

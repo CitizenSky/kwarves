@@ -140,7 +140,7 @@ class AnalysisIntegrationTest(unittest.TestCase):
                  'level5':self.record({'status':'REJECT_LEVEL5_LOCAL'}),
                  'gaia_dr3':self.record({'source_id':'123','summary':{'status':'NSS_SOLUTION_REPORTED'}})}
         result=integrate(base,candidate,records);sources=json.loads(result['analysis_sources_json'])['sources']
-        self.assertEqual(result['evidence_score'],93)
+        self.assertEqual(result['evidence_score'],55.8)
         self.assertEqual(sources['native_v3']['status'],'CURRENT')
         self.assertEqual(sources['level5']['status'],'STALE')
         self.assertIn('REPLACED_BY_NATIVE_PHOTOMETRY_V3',sources['level5']['flags'])

@@ -10,6 +10,8 @@ on:
       - 'main/quality_control.py'
       - 'main/reassess_v3.py'
       - 'main/native_matrix.py'
+      - 'main/candidate_assessment.py'
+      - 'main/tests/test_candidate_assessment.py'
       - 'main/tests/test_photometry_v3.py'
       - 'requirements-quality.txt'
       - 'special/audits/confirmed_controls/**'

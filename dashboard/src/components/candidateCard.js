@@ -139,7 +139,7 @@ function renderExecutiveSummary(candidate) {
   if (candidate.snr) items.push({ type: "good", text: `SNR ${formatFloat(candidate.snr, 1)}` });
   if (candidate.visibleTransits) items.push({ type: "good", text: `${candidate.visibleTransits} sichtbare Transits` });
   if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: "HZ-Fokus Kandidat" });
-  if (candidate.evidenceScore >= 80) items.push({ type: "good", text: `Evidence ${formatFloat(candidate.evidenceScore, 0)} — hohe Priorität` });
+  if (candidate.evidenceScore >= 80) items.push({ type: "good", text: `Gesamtbewertung ${formatFloat(candidate.evidenceScore, 0)}/100 — hohe Priorität` });
 
   if (fd && fd.check_tree) {
     fd.check_tree.forEach((check) => {
@@ -245,7 +245,7 @@ function renderCandidateSummaryHeader(candidate) {
     ["Lokale Prüfung", compactStatus(candidate)],
     ["Distanz", candidate.distance ? `${candidate.distance} ly` : "-"],
     ["SNR", candidate.snr ? formatFloat(candidate.snr, 1) : "-"],
-    ["Evidence", evidence],
+    ["Gesamtbewertung /100", evidence],
     ["Visible Transits", `${visible}/${total}`],
     ["Next Action", nextActionText(candidate)]
   ];
@@ -382,7 +382,7 @@ export function renderSelected() {
   }
   if (els.selectedCardTic) {
     const meta = [];
-    meta.push(`E ${evidence}`);
+    meta.push(`Gesamt ${evidence}/100`);
     if (isHabitableZoneCandidate(candidate)) meta.push(hzLabel);
     meta.push(distLabel);
     els.selectedCardTic.textContent = meta.join(" · ");
@@ -412,7 +412,7 @@ export function renderSelected() {
     <div class="chips">${chips}</div>
     <div class="selected-quick-metrics">
       <span class="pill ${colorClass(candidate)}">${candidateGroupLabel(candidate)}</span>
-      <span class="pill">E ${evidence}</span>
+      <span class="pill">Gesamt ${evidence}/100</span>
       ${isHabitableZoneCandidate(candidate) ? `<span class="pill hz-pill">${candidate.hz}</span>` : ""}
       <span class="pill">${distLabel}</span>
       <span class="pill">SNR ${snrLabel}</span>
