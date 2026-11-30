@@ -21,6 +21,12 @@ describe('completed confirmed planet archive', () => {
      expect(c.mapSource).toBe('gaia_dr3');
    }
  });
+ it('archives TOI-493 b with the primary publication reference', () => {
+   const c=summary.candidates.find(c=>c.tic===19025965);
+   expect(isCompletedPlanet(c)).toBe(true);expect(c.evidenceScore).toBe(100);
+   const detail=JSON.parse(fs.readFileSync(new URL('../'+c.detailsPath,import.meta.url)));
+   expect(detail.catalogueReference.validationReferences[0].arxiv).toBe('2611.20785v1');
+ });
  it('does not close an open TOI or a different signal around a known host', () => {
    for (const catalogueStatus of ['TOI_CANDIDATE','HOST_ONLY','CATALOGUE_CONFLICT']) {
      const c={tic:123,catalogueStatus,investigationStatus:'ACTIVE'};

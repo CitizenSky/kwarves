@@ -139,6 +139,9 @@ def main():
         policy_tests=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_candidate_*.py'],cwd=SCRIPTS,capture_output=True,text=True,timeout=60)
         checks.append({'name':'candidate_assessment_regression_tests','passed':policy_tests.returncode==0,
                        'failure_log':(policy_tests.stdout+policy_tests.stderr)[-4000:] if policy_tests.returncode else None})
+        published_tests=subprocess.run([sys.executable,'-m','unittest','discover','-s','main/tests','-p','test_published_validation.py'],cwd=SCRIPTS,capture_output=True,text=True,timeout=60)
+        checks.append({'name':'published_validation_identity_tests','passed':published_tests.returncode==0,
+                       'failure_log':(published_tests.stdout+published_tests.stderr)[-4000:] if published_tests.returncode else None})
         checks+=synthetic_checks();checks+=data_checks()
         if args.native:
             checks+=native_checks(args.cache);checks+=holdout_checks(args.cache)
