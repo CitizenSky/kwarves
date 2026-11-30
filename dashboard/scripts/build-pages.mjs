@@ -31,7 +31,7 @@ try {
   await copyFile(new URL('../candidates-summary.json', import.meta.url), distCandidateSummary);
   await cp(new URL('../candidate-details', import.meta.url), distCandidateDetails, { recursive: true });
   await copyFile(new URL('../dashboard-notifications.js', import.meta.url), distNotifications);
-  for (const file of ['hz-followup-summary.csv', 'hz-followup-run.json', 'hz-deep-summary.csv', 'hz-deep-run.json', 'gaia-astrometry-summary.csv', 'gaia-astrometry-run.json']) {
+  for (const file of ['hz-followup-summary.csv', 'hz-followup-run.json', 'hz-deep-summary.csv', 'hz-deep-run.json', 'gaia-astrometry-summary.csv', 'gaia-astrometry-run.json', 'gaia-companion-summary.csv', 'gaia-companion-run.json']) {
     await copyFile(new URL(`../${file}`, import.meta.url), new URL(`../dist/${file}`, import.meta.url));
   }
 } finally {
