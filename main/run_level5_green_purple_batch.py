@@ -322,7 +322,8 @@ def analyze_odd_even(candidate: Candidate, time: np.ndarray, flux: np.ndarray, e
     delta_sigma = abs(odd_depth - even_depth) / denom if np.isfinite(denom) and denom > 0 else float("nan")
 
     ph = phase_days(time, candidate.period, candidate.t0)
-    transit_n = np.floor((time - candidate.t0) / candidate.period).astype(int)
+    # Assign the whole transit to its nearest epoch, including the ingress side.
+    transit_n = np.floor((time - candidate.t0) / candidate.period + 0.5).astype(int)
     inside = np.abs(ph) <= candidate.duration / 2.0
     outside = np.abs(ph) >= 2.0 * candidate.duration
     baseline = float(np.nanmedian(flux[outside])) if np.count_nonzero(outside) >= 10 else 1.0
@@ -700,7 +701,7 @@ def plot_single_transits(path: Path, candidate: Candidate, time: np.ndarray, flu
 def plot_odd_even(path: Path, candidate: Candidate, time: np.ndarray, flux: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     ph = phase_days(time, candidate.period, candidate.t0) * 24.0
-    transit_n = np.floor((time - candidate.t0) / candidate.period).astype(int)
+    transit_n = np.floor((time - candidate.t0) / candidate.period + 0.5).astype(int)
     window = max(candidate.duration * 24.0 * 5.0, 8.0)
     mask = np.abs(ph) <= window
     fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=150)
