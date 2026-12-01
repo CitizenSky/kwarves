@@ -2,6 +2,7 @@ import { state } from '../state.js';
 import { t, formatNumber, formatMaybe, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, colorName, countWhere, DASHBOARD_UI_VERSION, isHabitableZoneCandidate } from '../dataLoader.js';
 import { matchesCandidate } from './candidateList.js';
+import { transitWindowCoverage } from '../logic/transitCoverage.js';
 
 export function curveMatchesFilter(candidate, filter = state.curveFilter) {
   if (filter === "all") return true;
@@ -116,6 +117,15 @@ export function renderCurveViewer() {
     return sources;
   }
 
+  function coverageNotice(item) {
+    if (transitWindowCoverage(item).status !== "NOT_COVERED") return "";
+    return tr(
+      "Kein erwarteter Transit ist in den Messdaten ausreichend abgedeckt (mit Messpunkten vor, während und nach dem Transit). Im gefalteten Fenster sind deshalb höchstens Teilstücke zu sehen. Eine fehlende Absenkung ist hier kein Hinweis gegen ein Signal.",
+      "No expected transit is covered well enough by the measurements (with points before, during and after the transit). The folded window can therefore show partial data at most. A missing dip here is not evidence against a signal.",
+      "Aucun transit attendu n’est suffisamment couvert par les mesures (avec des points avant, pendant et après le transit). La fenêtre repliée ne peut donc montrer que des données partielles. L’absence de baisse n’est pas ici une preuve contre un signal."
+    );
+  }
+
   function renderMissingCurve(item, triedSources) {
     const triedList = triedSources
       .map((src) => `<li><code>${src}</code></li>`)
@@ -158,6 +168,14 @@ export function renderCurveViewer() {
       clearTimeout(timer);
       if (!ok) {
         tryLoad(index + 1);
+        return;
+      }
+      const notice = coverageNotice(candidate);
+      if (notice) {
+        const box = document.createElement("div");
+        box.className = "notice curve-coverage-notice";
+        box.textContent = notice;
+        els.curveImageWrap.appendChild(box);
       }
     };
     img.onerror = () => settle(false);
