@@ -1,5 +1,5 @@
 import { colors } from '../state.js';
-import { t, formatNumber, formatFloat } from '../i18n.js';
+import { t, formatNumber, formatFloat, tr } from '../i18n.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
 
 export function matrixText(candidate) {
@@ -59,7 +59,7 @@ export function matrixColorClass(candidate) {
 
 export function localizedBaseColorLabel(candidate) {
   if (candidate.analysisStatus && String(candidate.matrixColor).toUpperCase() === 'PURPLE') return t('color_needs_data');
-  if (candidate.investigationStatus === "COMPLETED_CONFIRMED") return "Dunkelgrün · bestätigt / abgeschlossen";
+  if (candidate.investigationStatus === "COMPLETED_CONFIRMED") return tr("Dunkelgrün · bestätigt / abgeschlossen", "Dark green · confirmed / closed", "Vert foncé · confirmé / clôturé");
   const explicit = String(candidate.color || "").toLowerCase();
   const raw = String(candidate.baseColorLabel || "").toLowerCase();
   if (explicit === "green" || raw.includes("gruen") || raw.includes("green") || raw.includes("vert")) return t("filter_green");

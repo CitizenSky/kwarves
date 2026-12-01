@@ -82,19 +82,19 @@ export const tessMission = {
   year8Description:
     "Year 8 umfasst S97-S107; S97/98 sind 4-Orbit-Sektoren, danach folgen 9 gedrehte Ueberlappungssektoren.",
   geometryDescription:
-    "Sektor-Footprint ca. 24x96 Grad; 4 Kameras in Streifenanordnung, Sektorlaenge typischerweise 27 Tage.",
+    "Sektor-Footprint ca. 24x96 Grad; 4 Kameras in Streifenanordnung, Sektorlänge typischerweise 27 Tage.",
   year8Sectors: [
-    { sector: 97, start: "2025-09-15", end: "2025-11-09", arrangement: "Suedpol (4 Orbits)" },
-    { sector: 98, start: "2025-11-09", end: "2026-01-05", arrangement: "Suedpol (4 Orbits)" },
-    { sector: 99, start: "2026-01-05", end: "2026-02-02", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 100, start: "2026-02-02", end: "2026-03-01", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 101, start: "2026-03-01", end: "2026-03-27", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 102, start: "2026-03-27", end: "2026-04-21", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 103, start: "2026-04-21", end: "2026-05-17", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 104, start: "2026-05-17", end: "2026-06-13", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 105, start: "2026-06-13", end: "2026-07-11", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 106, start: "2026-07-11", end: "2026-08-09", arrangement: "Suedpol, 40 Grad Roll/Shift" },
-    { sector: 107, start: "2026-08-09", end: "2026-09-07", arrangement: "Suedpol, 40 Grad Roll/Shift" }
+    { sector: 97, start: "2025-09-15", end: "2025-11-09", arrangement: "Südpol (4 Orbits)" },
+    { sector: 98, start: "2025-11-09", end: "2026-01-05", arrangement: "Südpol (4 Orbits)" },
+    { sector: 99, start: "2026-01-05", end: "2026-02-02", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 100, start: "2026-02-02", end: "2026-03-01", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 101, start: "2026-03-01", end: "2026-03-27", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 102, start: "2026-03-27", end: "2026-04-21", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 103, start: "2026-04-21", end: "2026-05-17", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 104, start: "2026-05-17", end: "2026-06-13", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 105, start: "2026-06-13", end: "2026-07-11", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 106, start: "2026-07-11", end: "2026-08-09", arrangement: "Südpol, 40 Grad Roll/Shift" },
+    { sector: 107, start: "2026-08-09", end: "2026-09-07", arrangement: "Südpol, 40 Grad Roll/Shift" }
   ]
 };
 

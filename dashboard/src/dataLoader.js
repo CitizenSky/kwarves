@@ -1,6 +1,6 @@
 import { activeResearchCandidates } from './logic/candidateLifecycle.js';
 import { state, tessYear8SectorSet } from './state.js';
-import { t, normalizeSectorList, formatDateRange, daysDiff, formatDate, formatNumber, formatSectorList } from './i18n.js';
+import { t, normalizeSectorList, formatDateRange, daysDiff, formatDate, formatNumber, formatSectorList, tr } from './i18n.js';
 import { isSpcPrepCandidate, matrixText, localizedBaseColorLabel } from './logic/colorFor.js';
 import { isHabitableZoneCandidate } from './logic/habitableZone.js';
 import { candidateMatchesColorFilter } from './logic/candidateFilters.js';
@@ -47,29 +47,29 @@ function setDataStatusError(message) {
 
 export function loadData() {
   const statusEl = document.getElementById("dataStatus");
-  if (statusEl) statusEl.textContent = "Lade Kandidaten-Summary...";
+  if (statusEl) statusEl.textContent = tr("Lade Kandidatenübersicht …", "Loading candidate summary …", "Chargement de la synthèse des candidats …");
   return fetchJson("candidates-summary.json")
     .then((payload) => applyDashboardPayload(payload, "candidates-summary.json"))
     .catch((error) => {
       console.error("[kwarves] candidates-summary.json unavailable; dashboard cannot start.", error);
       data.loadError = {
         type: "SUMMARY_LOAD_FAILED",
-        message: "Kandidaten-Summary konnte nicht geladen werden.",
+        message: tr("Kandidatenübersicht konnte nicht geladen werden.", "Candidate summary could not be loaded.", "La synthèse des candidats n’a pas pu être chargée."),
         detail: error?.message || String(error)
       };
-      setDataStatusError("Datenfehler: candidates-summary.json konnte nicht geladen werden.");
+      setDataStatusError(tr("Datenfehler: candidates-summary.json konnte nicht geladen werden.", "Data error: candidates-summary.json could not be loaded.", "Erreur de données : candidates-summary.json n’a pas pu être chargé."));
       return false;
     })
     .then((ok) => {
       const count = data.candidates?.length || 0;
       if (statusEl) {
         if (ok && count > 0) {
-          statusEl.textContent = "Daten geladen: " + count + " Kandidaten";
+          statusEl.textContent = tr(`Daten geladen: ${count} Kandidaten`, `Data loaded: ${count} candidates`, `Données chargées : ${count} candidats`);
           statusEl.style.background = "#00b894";
           statusEl.style.color = "#fff";
           setTimeout(() => { statusEl.style.opacity = "0"; setTimeout(() => statusEl.remove(), 500); }, 3000);
         } else if (!data.loadError) {
-          statusEl.textContent = "Datenfehler: 0 Kandidaten geladen";
+          statusEl.textContent = tr("Datenfehler: 0 Kandidaten geladen", "Data error: 0 candidates loaded", "Erreur de données : 0 candidat chargé");
           statusEl.style.background = "#ff4444";
           statusEl.style.color = "#fff";
         }
@@ -97,7 +97,7 @@ export async function loadCandidateDetails(candidateOrTic) {
       if (existing) {
         existing._detailLoadError = {
           type: "DETAIL_LOAD_FAILED",
-          message: `Detaildaten fuer TIC ${tic} konnten nicht geladen werden.`,
+          message: tr(`Detaildaten für TIC ${tic} konnten nicht geladen werden.`, `Detail data for TIC ${tic} could not be loaded.`, `Les données détaillées de TIC ${tic} n’ont pas pu être chargées.`),
           detail: error?.message || String(error)
         };
         return existing;
@@ -106,7 +106,7 @@ export async function loadCandidateDetails(candidateOrTic) {
         tic,
         _detailLoadError: {
           type: "DETAIL_LOAD_FAILED",
-          message: `Detaildaten fuer TIC ${tic} konnten nicht geladen werden.`,
+          message: tr(`Detaildaten für TIC ${tic} konnten nicht geladen werden.`, `Detail data for TIC ${tic} could not be loaded.`, `Les données détaillées de TIC ${tic} n’ont pas pu être chargées.`),
           detail: error?.message || String(error)
         }
       };

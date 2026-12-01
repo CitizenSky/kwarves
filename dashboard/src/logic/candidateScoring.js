@@ -1,5 +1,6 @@
 import { activeResearchCandidates } from './candidateLifecycle.js';
-import { t } from '../i18n.js';
+import { t, tr } from '../i18n.js';
+import { localizeText } from './displayText.js';
 import { state } from '../state.js';
 import { data } from '../dataLoader.js';
 import { matrixText, localizedBaseColorLabel, isSpcStrong, isSpcPrepCandidate, isSpcArt, isSpc, isRvNeeded } from '../logic/colorFor.js';
@@ -101,9 +102,9 @@ export function followupShortLabel(candidate) {
 }
 
 export function candidateNotes(candidate) {
-  if (candidate.color !== "green" && expectedTransits(candidate) < 5) return "Recheck: weniger als 5 Transits";
-  if (candidate.nextStep) return candidate.nextStep;
-  if (candidate.decisionReason) return candidate.decisionReason;
+  if (candidate.color !== "green" && expectedTransits(candidate) < 5) return tr("Recheck: weniger als 5 Transits", "Recheck: fewer than 5 transits", "Revérification : moins de 5 transits");
+  if (candidate.nextStep) return localizeText(candidate.nextStep);
+  if (candidate.decisionReason) return localizeText(candidate.decisionReason);
   return candidate.reason || "-";
 }
 
