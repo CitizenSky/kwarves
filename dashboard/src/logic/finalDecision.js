@@ -30,7 +30,7 @@ export function checkFoldedLightCurve(candidate) {
   const shape = (candidate.transitShape || "").toUpperCase();
   const missingShapeStatuses = ["UNKNOWN", "NOT_COMPUTED", "MISSING_RAW_DATA", "INSUFFICIENT_TRANSITS", ""];
   if (shape === "V_SHAPE") {
-    return { status: "failed", reason: "V-shape transit suggests EB而非 planet" };
+    return { status: "failed", reason: "V-shape transit suggests EB rather than planet" };
   }
   if (missingShapeStatuses.includes(shape) || !shape) {
     return { status: "warning", reason: "Transit shape " + (shape || "UNKNOWN") + "; needs Stage 2 review" };

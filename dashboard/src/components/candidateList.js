@@ -1,7 +1,8 @@
+import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets } from './completedPlanets.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
-import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale } from '../i18n.js';
+import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
@@ -82,7 +83,7 @@ export function renderVisitorKpis() {
     de: [
       ["Sterne analysiert", data.summary?.total || candidates.length, "Gaia/TIC-Manifest"],
       ["Sterne mit TESS-Daten", tess, "Sektor- oder Transitdaten"],
-      ["Kandidaten gesamt", candidates.length, "Matrix-Eintraege"],
+      ["Kandidaten gesamt", candidates.length, "Matrix-Einträge"],
       ["SPC / starke Planetenkandidaten", spcStrong, "streng priorisiert"],
       ["HZ-Kandidaten", countWhere(candidates, isHabitableZoneCandidate), "violett/HZ-Kontext"],
       ["Recheck / Artefaktverdacht", recheck, "gelb/unsicher"]
@@ -96,12 +97,12 @@ export function renderVisitorKpis() {
       ["Recheck / artifact concern", recheck, "yellow/uncertain"]
     ],
     fr: [
-      ["Etoiles analysees", data.summary?.total || candidates.length, "manifeste Gaia/TIC"],
-      ["Etoiles avec donnees TESS", tess, "donnees secteur ou transit"],
-      ["Candidats au total", candidates.length, "entrees matrice"],
-      ["SPC / candidats planetaires forts", spcStrong, "priorisation stricte"],
+      ["Étoiles analysées", data.summary?.total || candidates.length, "manifeste Gaia/TIC"],
+      ["Étoiles avec données TESS", tess, "données de secteur ou de transit"],
+      ["Candidats au total", candidates.length, "entrées de la matrice"],
+      ["SPC / candidats planétaires forts", spcStrong, "priorisation stricte"],
       ["Candidats HZ", countWhere(candidates, isHabitableZoneCandidate), "contexte violet/HZ"],
-      ["Recheck / suspicion artefact", recheck, "jaune/incertain"]
+      ["Revérification / suspicion d’artefact", recheck, "jaune/incertain"]
     ]
   };
   const cards = kpiCopy[state.lang] || kpiCopy.de;
@@ -185,7 +186,7 @@ export function renderVvtQueue() {
         <strong>TIC ${candidate.tic}</strong>
         <span class="vvt-score">VVT ${formatMaybe(vvtScore, 0)} · E ${formatMaybe(candidate.evidenceScore, 0)}</span>
         <span class="vvt-meta">${formatFloat(candidate.distance, 1)} ly · ${candidateLabel(candidate)} · ${vvtStatus}</span>
-        ${blockers.length ? `<span class="vvt-blockers">${shortText(blockers.join(" · "), 72)}</span>` : `<span class="vvt-ready">${shortText(notes[0] || "Review focus", 72)}</span>`}
+        ${blockers.length ? `<span class="vvt-blockers">${shortText(blockers.map(localizeText).join(" · "), 72)}</span>` : `<span class="vvt-ready">${shortText(localizeText(notes[0]) || tr("Prüfschwerpunkt", "Review focus", "Point d’examen"), 72)}</span>`}
       </button>
     `;
   }).join("") : `<span class="muted">${t("vvt_candidates_empty")}</span>`;
@@ -280,22 +281,22 @@ export function renderTable() {
     const rowClass = candidateVisualClass(candidate);
     const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge">${candidate.hz}</span>` : "";
     const isActive = (state.selectedCandidate || state.selected)?.tic === candidate.tic;
-    const selectedBadge = isActive ? `<span class="selected-candidate-badge">Ausgewaehlt</span>` : "";
+    const selectedBadge = isActive ? `<span class="selected-candidate-badge">${tr("Ausgewählt", "Selected", "Sélectionné")}</span>` : "";
     let prio = "—";
     let prioClass = "";
     const evidence = candidate.evidenceScore || 0;
-    if (evidence >= 80 || (candidate.color === "green" && isHabitableZoneCandidate(candidate))) { prio = "Hoch"; prioClass = "prio-high"; }
-    else if (evidence >= 50 || candidate.color === "green") { prio = "Mittel"; prioClass = "prio-mid"; }
-    else { prio = "Niedrig"; prioClass = "prio-low"; }
+    if (evidence >= 80 || (candidate.color === "green" && isHabitableZoneCandidate(candidate))) { prio = tr("Hoch", "High", "Élevée"); prioClass = "prio-high"; }
+    else if (evidence >= 50 || candidate.color === "green") { prio = tr("Mittel", "Medium", "Moyenne"); prioClass = "prio-mid"; }
+    else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
       <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${selectedBadge}</td>
-      <td data-label="Status"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
-      <td data-label="Gesamt /100">${formatFloat(candidate.evidenceScore, 0)}</td>
-      <td data-label="Distanz">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
-      <td data-label="Prioritaet">
+      <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
+      <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
+      <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
+      <td data-label="${tr("Priorität", "Priority", "Priorité")}">
         <span class="prio-pill ${prioClass}">${prio}</span>
-        <button class="candidate-select-button" type="button" data-select-tic="${candidate.tic}">Details</button>
+        <button class="candidate-select-button" type="button" data-select-tic="${candidate.tic}">${tr("Details", "Details", "Détails")}</button>
       </td>
     </tr>
   `;
@@ -309,9 +310,9 @@ function renderPageNav(totalPages) {
   if (totalPages <= 1) { nav.innerHTML = ""; return; }
   const cur = state.tablePage;
   nav.innerHTML = `
-    <button class="small-button page-btn" type="button" data-page="prev" ${cur === 0 ? "disabled" : ""}>Zurueck</button>
-    <span class="page-info">Seite ${cur + 1} von ${totalPages}</span>
-    <button class="small-button page-btn" type="button" data-page="next" ${cur >= totalPages - 1 ? "disabled" : ""}>Weiter</button>
+    <button class="small-button page-btn" type="button" data-page="prev" ${cur === 0 ? "disabled" : ""}>${tr("Zurück", "Previous", "Précédent")}</button>
+    <span class="page-info">${tr(`Seite ${cur + 1} von ${totalPages}`, `Page ${cur + 1} of ${totalPages}`, `Page ${cur + 1} sur ${totalPages}`)}</span>
+    <button class="small-button page-btn" type="button" data-page="next" ${cur >= totalPages - 1 ? "disabled" : ""}>${tr("Weiter", "Next", "Suivant")}</button>
   `;
 }
 

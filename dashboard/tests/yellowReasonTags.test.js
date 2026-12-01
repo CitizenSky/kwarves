@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../src/i18n.js', () => ({
   t: (key) => key,
+  tr: (de) => de,
   formatMaybe: (v, d) => v ?? d
 }));
 

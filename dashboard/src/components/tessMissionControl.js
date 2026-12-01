@@ -29,12 +29,12 @@ export function localizeTessArrangement(value) {
   if (state.lang === "de") return raw;
   if (state.lang === "en") {
     return raw
-      .replace(/Suedpol/g, "South pole")
-      .replace(/Grad Roll\/Shift/g, "deg roll/shift");
+      .replace(/S(?:ü|ue)dpol/g, "South pole")
+      .replace(/Grad Roll\/Shift/g, "° roll/shift");
   }
   return raw
-    .replace(/Suedpol/g, "Pole sud")
-    .replace(/Grad Roll\/Shift/g, "deg rotation/decalage");
+    .replace(/S(?:ü|ue)dpol/g, "Pôle sud")
+    .replace(/Grad Roll\/Shift/g, "° rotation/décalage");
 }
 
 export function drawTessSector2d(scheduleState) {
