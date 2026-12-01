@@ -12,6 +12,23 @@ from candidate_lifecycle import active_targets
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 DASHBOARD = SCRIPTS / 'dashboard'
+POINT_COLOUR, MEDIAN_COLOUR, WINDOW_COLOUR = '#27788a', '#bd5222', '#e3ad39'
+# Plot colours that must survive the palette reduction exactly (the median points are few
+# pixels, so an adaptive 64-colour palette used to merge them into a dark brown).
+KEY_COLOURS = [(255, 255, 255), (0, 0, 0), (39, 120, 138), (189, 82, 34), (227, 173, 57), (251, 245, 231)]
+
+
+def optimize_png(path, colours=64):
+    """Reduce the PNG to a small palette while keeping the key plot colours exact."""
+    with Image.open(path) as image:
+        rgb = image.convert('RGB')
+    adaptive = rgb.quantize(colors=colours - len(KEY_COLOURS), dither=Image.Dither.NONE)
+    flat = adaptive.getpalette()[:3 * (colours - len(KEY_COLOURS))]
+    for colour in KEY_COLOURS:
+        flat.extend(colour)
+    palette = Image.new('P', (1, 1))
+    palette.putpalette(flat + [0] * (768 - len(flat)))
+    rgb.quantize(palette=palette, dither=Image.Dither.NONE).save(path, optimize=True)
 
 
 def render(record_path):
@@ -32,14 +49,14 @@ def render(record_path):
         ax.grid(alpha=.18); ax.set_ylabel('Normalisierter Fluss')
         ax.ticklabel_format(useOffset=False, style='plain')
     # Every measured point is plotted; no negative-dip clipping or model curve.
-    axes[0].plot(t, flux, '.', color='#27788a', markersize=1, alpha=.55, rasterized=True)
+    axes[0].plot(t, flux, '.', color=POINT_COLOUR, markersize=1, alpha=.55, rasterized=True)
     axes[0].set_xlabel('Zeit [BTJD = BJD − 2457000]')
     axes[0].set_title(f'TIC {tic} · vollständiger Verlauf der neu ausgewerteten Messpunkte')
-    axes[1].plot(hours, flux, '.', color='#27788a', markersize=1, alpha=.35, rasterized=True)
+    axes[1].plot(hours, flux, '.', color=POINT_COLOUR, markersize=1, alpha=.35, rasterized=True)
     axes[1].set_xlabel('Zeit relativ zum erwarteten Transit [Stunden] · gesamte Phase')
     window = min(period * 12, max(duration * 24 * 3, 3))
     mask = np.abs(hours) <= window
-    axes[2].plot(hours[mask], flux[mask], '.', color='#27788a', markersize=1.8, alpha=.4, rasterized=True)
+    axes[2].plot(hours[mask], flux[mask], '.', color=POINT_COLOUR, markersize=1.8, alpha=.4, rasterized=True)
     edges = np.linspace(-window, window, 81)
     bins = np.digitize(hours[mask], edges) - 1
     centers=[]; medians=[]
@@ -47,8 +64,8 @@ def render(record_path):
         samples=flux[mask][bins == i]
         if len(samples) >= 3:
             centers.append((edges[i]+edges[i+1])/2); medians.append(np.median(samples))
-    axes[2].plot(centers, medians, '.', color='#bd5222', markersize=4, label='Median je Zeitintervall (≥ 3 Punkte)')
-    axes[2].axvspan(-duration * 12, duration * 12, color='#e3ad39', alpha=.12, label='Erwartetes Transitfenster')
+    axes[2].plot(centers, medians, '.', color=MEDIAN_COLOUR, markersize=4, label='Median je Zeitintervall (≥ 3 Punkte)')
+    axes[2].axvspan(-duration * 12, duration * 12, color=WINDOW_COLOUR, alpha=.12, label='Erwartetes Transitfenster')
     axes[2].set_xlim(-window, window); axes[2].set_xlabel('Phasengefaltete Transitvergrößerung [Stunden]')
     axes[2].legend(fontsize=8, loc='best')
     fig.suptitle(f'TESS · trendbereinigte PDCSAP-Photometrie · P = {period:.8g} d · {len(t):,} Messpunkte', fontsize=12)
@@ -56,9 +73,7 @@ def render(record_path):
     output=DASHBOARD / relative
     fig.savefig(output, dpi=100, metadata={'Title':f'TIC {tic} native-v3 measured light curve'})
     plt.close(fig)
-    with Image.open(output) as image:
-        optimized = image.convert('RGB').quantize(colors=64, dither=Image.Dither.NONE)
-        optimized.save(output, optimize=True)
+    optimize_png(output)
     return str(tic), {'tic':tic,'image':relative,'image_sha256':hashlib.sha256(output.read_bytes()).hexdigest(),
         'csv_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'points':len(t),
         'period':period,'epoch':epoch,'duration':duration,'core_sha256':record['core_sha256'],
