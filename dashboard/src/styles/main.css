@@ -7399,7 +7399,7 @@
         }
 
         .quad-grid > .quad-cell:nth-child(2) .kpis {
-          grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)) !important;
+          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
           gap: 8px !important;
         }
 
@@ -7465,6 +7465,12 @@
         .quad-cell .map-frame {
           height: clamp(300px, 42vh, 520px) !important;
           min-height: 0 !important;
+        }
+      }
+
+      @media (min-width: 1700px) {
+        .quad-grid > .quad-cell:nth-child(2) .kpis {
+          grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
         }
       }
 
