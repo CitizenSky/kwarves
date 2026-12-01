@@ -1,5 +1,5 @@
 import { state } from '../state.js';
-import { t, formatNumber, formatMaybe } from '../i18n.js';
+import { t, formatNumber, formatMaybe, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, colorName, countWhere, DASHBOARD_UI_VERSION, isHabitableZoneCandidate } from '../dataLoader.js';
 import { matchesCandidate } from './candidateList.js';
 
@@ -87,9 +87,9 @@ export function renderCurves(reset = true, syncScroll = false) {
 export function renderCurveViewer() {
   const candidate = state.selectedCurve;
   if (!candidate) {
-    els.curveTitle.textContent = "Bitte Kandidaten auswaehlen";
+    els.curveTitle.textContent = tr("Bitte Kandidaten auswählen", "Please select a candidate", "Veuillez sélectionner un candidat");
     els.curveMeta.textContent = "";
-    els.curveImageWrap.innerHTML = `<div class="notice">Bitte Kandidaten auswaehlen, um die Lichtkurve zu sehen.</div>`;
+    els.curveImageWrap.innerHTML = `<div class="notice">${tr("Bitte einen Kandidaten auswählen, um die Lichtkurve zu sehen.", "Select a candidate to see its light curve.", "Sélectionnez un candidat pour voir sa courbe de lumière.")}</div>`;
     return;
   }
 
@@ -146,8 +146,8 @@ export function renderCurveViewer() {
     const src = sources[index];
     tried.push(src);
     const img = document.createElement("img");
-    img.alt = `TIC ${candidate.tic}: TESS-Helligkeitsverlauf, Phasenfaltung und Transitvergrößerung`;
-    img.title = "Zum Vergrößern anklicken";
+    img.alt = tr(`TIC ${candidate.tic}: TESS-Helligkeitsverlauf, Phasenfaltung und Transitvergrößerung`, `TIC ${candidate.tic}: TESS brightness curve, phase fold and transit zoom`, `TIC ${candidate.tic} : courbe de luminosité TESS, repliement en phase et zoom sur le transit`);
+    img.title = tr("Zum Vergrößern anklicken", "Click to enlarge", "Cliquer pour agrandir");
     img.style.cursor = "zoom-in";
     img.addEventListener("click", () => window.open(src, "_blank", "noopener,noreferrer"));
     img.loading = "lazy";

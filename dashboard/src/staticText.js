@@ -1,0 +1,90 @@
+import { tr } from './i18n.js';
+
+// Static texts in index.html, addressed by data attributes:
+//   data-i18n="key"        → textContent
+//   data-i18n-title="key"  → title
+//   data-i18n-aria="key"   → aria-label
+// Each entry is [de, en, fr]. The German text also stays in the HTML as the initial content.
+const STATIC_TEXT = {
+  header_title: ["Kwarves Kandidaten-Vetting", "Kwarves Candidate Vetting", "Vetting des candidats Kwarves"],
+  header_subtitle: ["TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten", "TESS/Gaia Exoplanet Candidate Screening Dashboard", "Tableau de bord de tri des candidats exoplanètes TESS/Gaia"],
+
+  completed_title: ["Bestätigte Planeten – abgeschlossen", "Confirmed planets – closed", "Planètes confirmées – clôturées"],
+  completed_note: ["100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.", "100 evidence · dark green · no further candidate checks. They remain visible on the star map.", "100 de preuve · vert foncé · plus aucun contrôle de candidat. Elles restent visibles sur la carte stellaire."],
+  completed_th_planet: ["Planet", "Planet", "Planète"],
+  completed_th_status: ["Status", "Status", "Statut"],
+  completed_th_period: ["Periode", "Period", "Période"],
+
+  map_zoom_reset: ["Zoom zurücksetzen", "Reset zoom", "Réinitialiser le zoom"],
+  map_legend_completed: ["Bestätigte Planeten abgeschlossen", "Confirmed planets, closed", "Planètes confirmées, clôturées"],
+
+  docs_table_label: ["Skriptübersicht", "Script overview", "Vue d’ensemble des scripts"],
+  vvt_queue_label: ["VVT-Prüfliste", "VVT review queue", "File d’examen VVT"],
+  matrix_stats_subtitle: ["Statistik, Visualisierung und Ranking aus den vorhandenen Matrix-Feldern.", "Statistics, visualisation and ranking from the available matrix fields.", "Statistiques, visualisation et classement à partir des champs de la matrice."],
+
+  admin_country_table_label: ["Länderstatistik", "Country statistics", "Statistiques par pays"],
+  admin_local_hint: ["Diese Tabelle ist der lokale Fallback im Browser. Für globale Zahlen bitte das GoatCounter-Dashboard nutzen.", "This table is the local fallback in the browser. Use the GoatCounter dashboard for global figures.", "Ce tableau est la solution de repli locale du navigateur. Pour les chiffres globaux, utilisez le tableau de bord GoatCounter."],
+  admin_exofop_notice_title: ["ExoFOP-Upload-Kandidaten:", "ExoFOP upload candidates:", "Candidats au dépôt ExoFOP :"],
+  admin_exofop_notice_text: ["Eingeschränkte Vorbereitungsliste. Diese Kandidaten sind starke Review-Fälle, aber noch keine bestätigten Planeten und nicht Teil der öffentlichen Bestliste.", "Restricted preparation list. These candidates are strong review cases, but not confirmed planets and not part of the public top list.", "Liste de préparation restreinte. Ces candidats sont des cas d’examen solides, mais pas des planètes confirmées, et ne font pas partie de la liste publique."],
+  admin_why_listed_title: ["Warum gelistet?", "Why listed?", "Pourquoi listé ?"],
+  admin_why_listed_text: ["Aufgenommen werden nur Kandidaten, die nach strengem Vetting grün und ExoFOP-ready sind. Gelbe High-Value-Fälle bleiben intern priorisierte Recheck-Ziele.", "Only candidates that are green and ExoFOP-ready after strict vetting are included. Yellow high-value cases remain internally prioritised recheck targets.", "Seuls les candidats verts et prêts pour ExoFOP après un vetting strict sont inclus. Les cas jaunes à forte valeur restent des cibles de revérification prioritaires en interne."],
+  admin_missing_title: ["Was fehlt noch?", "What is still missing?", "Que manque-t-il encore ?"],
+  admin_missing_text: ["Vor einer externen Meldung müssen SAP/PDCSAP, Odd/Even, Secondary Eclipse, Aktivität/Systematik und Einzeltransits manuell geprüft werden.", "Before any external report, SAP/PDCSAP, odd/even, secondary eclipse, activity/systematics and individual transits must be reviewed manually.", "Avant tout signalement externe, SAP/PDCSAP, pair/impair, éclipse secondaire, activité/systématique et transits individuels doivent être examinés manuellement."],
+  admin_ready_title: ["Wann ExoFOP-ready?", "When ExoFOP-ready?", "Quand prêt pour ExoFOP ?"],
+  admin_ready_text: ["Als ExoFOP-ready markieren wir Kandidaten erst, wenn die Matrix grün ist: genug sichtbare Transits, SAP/PDCSAP konsistent, Odd/Even unauffällig, kein Secondary-Eclipse-Hinweis, keine starke V-Shape/EB-Warnung, stabile Tiefe und saubere Datenfenster.", "We only mark candidates as ExoFOP-ready once the matrix is green: enough visible transits, consistent SAP/PDCSAP, unremarkable odd/even, no secondary-eclipse hint, no strong V-shape/EB warning, stable depth and clean data windows.", "Nous ne marquons un candidat prêt pour ExoFOP que lorsque la matrice est verte : assez de transits visibles, SAP/PDCSAP cohérents, pair/impair sans anomalie, aucun indice d’éclipse secondaire, aucune alerte forte en V/binaire à éclipses, profondeur stable et fenêtres de données propres."],
+  admin_prep_title: ["Wann nur Prep?", "When only prep?", "Quand seulement en préparation ?"],
+  admin_prep_text: ["Gelbe Kandidaten mit starkem Signal bleiben intern priorisierte Recheck-/Follow-up-Ziele. Sie sind keine Upload-Empfehlung und werden erst mit grünem Vetting ExoFOP-ready.", "Yellow candidates with a strong signal remain internally prioritised recheck/follow-up targets. They are not an upload recommendation and only become ExoFOP-ready with green vetting.", "Les candidats jaunes au signal fort restent des cibles de revérification/suivi prioritaires en interne. Ce ne sont pas des recommandations de dépôt ; ils ne deviennent prêts pour ExoFOP qu’avec un vetting vert."],
+  admin_exofop_table_label: ["ExoFOP-Upload-Kandidaten", "ExoFOP upload candidates", "Candidats au dépôt ExoFOP"],
+  admin_exofop_th_criteria: ["ExoFOP-Kriterien erfüllt?", "ExoFOP criteria met?", "Critères ExoFOP remplis ?"],
+
+  yellow_axis_data: ["Datenlage", "Data", "Données"],
+  yellow_axis_shape: ["Signalform", "Signal shape", "Forme du signal"],
+  yellow_axis_activity: ["Aktivität", "Activity", "Activité"],
+  yellow_axis_systematics: ["Systematik", "Systematics", "Systématique"],
+  yellow_axis_followup: ["Follow-up offen", "Follow-up open", "Suivi en attente"],
+  yellow_axis_high: ["hoch", "high", "élevée"],
+  yellow_axis_medium: ["mittel", "medium", "moyenne"],
+  yellow_axis_low: ["niedrig", "low", "faible"],
+  yellow_cell_hz_strong: ["Hoher Wert, aber Datenlage unsicher.", "High value, but uncertain data.", "Valeur élevée, mais données incertaines."],
+  yellow_cell_spc_art_shape: ["Starkes Signal, Form noch nicht final.", "Strong signal, shape not yet final.", "Signal fort, forme pas encore définitive."],
+  yellow_cell_hz_activity: ["Aktivitäts-/BY-Dra-Risiko prüfen.", "Check activity/BY Dra risk.", "Vérifier le risque d’activité/BY Dra."],
+  yellow_cell_spc_art_systematics: ["Systematik oder Pipeline-Artefakt offen.", "Systematics or pipeline artifact unresolved.", "Systématique ou artefact du pipeline non résolu."],
+  yellow_cell_followup_strong: ["Kann trotz Gelb hoch priorisiert sein.", "Can be high priority despite yellow.", "Peut être prioritaire malgré le jaune."],
+  yellow_cell_hz_recheck: ["Wenig Transits oder lange Periode.", "Few transits or long period.", "Peu de transits ou période longue."],
+  yellow_label_manual: ["Manuelle Prüfung", "Manual review", "Examen manuel"],
+  yellow_cell_manual: ["Foldplot und Einzelevents prüfen.", "Check the folded plot and individual events.", "Vérifier la courbe repliée et les événements individuels."],
+  yellow_label_activity: ["Aktivitätsprüfung", "Activity check", "Contrôle d’activité"],
+  yellow_cell_activity: ["Rotation und Sternaktivität testen.", "Test rotation and stellar activity.", "Tester la rotation et l’activité stellaire."],
+  yellow_label_systematics: ["Systematikprüfung", "Systematics check", "Contrôle de systématique"],
+  yellow_cell_systematics: ["SAP/PDCSAP, Apertur und Nachbarn.", "SAP/PDCSAP, aperture and neighbours.", "SAP/PDCSAP, ouverture et voisins."],
+  yellow_label_more_tess: ["Mehr TESS-Daten", "More TESS", "Plus de TESS"],
+  yellow_cell_more_tess: ["Weitere Abdeckung abwarten.", "Wait for more coverage.", "Attendre une couverture supplémentaire."],
+  yellow_cell_low_risks: ["Mehrere Risiken, schwache Datenlage.", "Several risks, weak data.", "Plusieurs risques, données faibles."],
+  yellow_cell_low_shape: ["Signalform nicht planetar genug.", "Signal shape not planet-like enough.", "Forme du signal pas assez planétaire."],
+  yellow_cell_fp_bydra: ["Aktivität dominiert wahrscheinlich.", "Activity probably dominates.", "L’activité domine probablement."],
+  yellow_cell_rejected: ["Artefakt/FP dokumentiert.", "Artifact/FP documented.", "Artefact/FP documenté."],
+  yellow_label_archive: ["Nur Archiv", "Archive only", "Archive uniquement"],
+  yellow_cell_archive: ["Kein direkter Follow-up-Schritt.", "No direct follow-up step.", "Aucune étape de suivi directe."]
+};
+
+export function staticText(key) {
+  const entry = STATIC_TEXT[key];
+  return entry ? tr(entry[0], entry[1], entry[2]) : undefined;
+}
+
+export function applyStaticTexts(root = document) {
+  root.querySelectorAll("[data-i18n]").forEach((node) => {
+    const text = staticText(node.dataset.i18n);
+    if (text !== undefined) node.textContent = text;
+  });
+  root.querySelectorAll("[data-i18n-title]").forEach((node) => {
+    const text = staticText(node.dataset.i18nTitle);
+    if (text !== undefined) node.title = text;
+  });
+  root.querySelectorAll("[data-i18n-aria]").forEach((node) => {
+    const text = staticText(node.dataset.i18nAria);
+    if (text !== undefined) node.setAttribute("aria-label", text);
+  });
+}
+
+export const STATIC_TEXT_KEYS = Object.keys(STATIC_TEXT);

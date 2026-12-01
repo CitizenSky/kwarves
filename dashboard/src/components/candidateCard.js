@@ -1,8 +1,9 @@
 import { state } from '../state.js';
-import { t, formatMaybe, formatFloat } from '../i18n.js';
+import { t, tr, formatMaybe, formatFloat } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, candidateVisualClass, colorClass, publicCandidatePool, publicVisibleCandidates, top20Candidates, reasonTagList, nextCheckList, formatNumber, formatDate, formatSectorList, candidateLabel, isHabitableZoneCandidate } from '../dataLoader.js';
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
+import { checkLabel, localizeText } from '../logic/displayText.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -12,143 +13,29 @@ export function candidateChip(candidate) {
 }
 
 export function candidateGroupLabel(candidate) {
-  if (isSpcPrepCandidate(candidate)) return "SPC Prep (gelb)";
+  if (isSpcPrepCandidate(candidate)) return tr("SPC Prep (gelb)", "SPC Prep (yellow)", "SPC Prep (jaune)");
   return colorName(candidate);
-}
-
-export function renderFinalDecisionPanel(candidate) {
-  var fd = computeFinalDecision(candidate);
-  if (!fd) return "";
-
-  var statusClass = (fd.status || "").toLowerCase().replace(/_/g, "-");
-  var statusLabel = fd.status || "UNKNOWN";
-  var statusGerman = statusLabel;
-  if (statusLabel === "EXOFOP_CANDIDATE") statusGerman = "ExoFOP bereit";
-  else if (statusLabel === "DATA_LIMITED_SECTORS") statusGerman = "Wenige Daten (Sektoren)";
-  else if (statusLabel === "DATA_LIMITED_TRANSITS") statusGerman = "Wenige Daten (Transits)";
-  else if (statusLabel === "NO_PLANET") statusGerman = "Kein Planet";
-  else if (statusLabel === "RECHECK_ACTIVITY") statusGerman = "Aktivit\u00e4t pr\u00fcfen";
-
-  var signalQuality = fd.signal_quality || "unknown";
-  var dataQuality = fd.data_quality || "unknown";
-
-  var signalColor = "#66736f";
-  if (signalQuality === "weak") signalColor = "#bf3e36";
-  else if (signalQuality === "medium") signalColor = "#b88220";
-  else if (signalQuality === "strong") signalColor = "#147a68";
-
-  var dataColor = "#66736f";
-  if (dataQuality === "low") dataColor = "#bf3e36";
-  else if (dataQuality === "sufficient") dataColor = "#b88220";
-  else if (dataQuality === "high") dataColor = "#147a68";
-
-  var passed_checks = fd.passed_checks || [];
-  var warning_checks = fd.warning_checks || [];
-  var failed_checks = fd.failed_checks || [];
-  var not_run_checks = fd.not_run_checks || [];
-
-  var checkTree = fd.check_tree || [];
-  var treeHtml = "";
-  for (var i = 0; i < checkTree.length; i++) {
-    var check = checkTree[i];
-    var statusIcon = "o";
-    var statusColor = "#66736f";
-    if (check.status === "passed") { statusIcon = String.fromCharCode(10003); statusColor = "#147a68"; }
-    else if (check.status === "warning") { statusIcon = String.fromCharCode(9888); statusColor = "#b88220"; }
-    else if (check.status === "failed") { statusIcon = String.fromCharCode(10007); statusColor = "#bf3e36"; }
-
-    treeHtml += '<div class="check-tree-item" style="margin-left:' + (i * 20) + 'px">';
-    treeHtml += '<span style="color:' + statusColor + ';margin-right:8px">' + statusIcon + '</span>';
-    treeHtml += '<span>' + check.name + '</span>';
-    if (check.reason) {
-      treeHtml += '<div class="check-reason">' + check.reason + '</div>';
-    }
-    treeHtml += '</div>';
-  }
-
-  var allChecks = [
-    { name: "TESS Data", status: passed_checks.indexOf("TESS Data") >= 0 ? "passed" : (warning_checks.indexOf("TESS Data") >= 0 ? "warning" : (failed_checks.indexOf("TESS Data") >= 0 ? "failed" : "not_run")) },
-    { name: "Signal Detection", status: passed_checks.indexOf("Signal Detection") >= 0 ? "passed" : (warning_checks.indexOf("Signal Detection") >= 0 ? "warning" : (failed_checks.indexOf("Signal Detection") >= 0 ? "failed" : "not_run")) },
-    { name: "Folded Light Curve", status: passed_checks.indexOf("Folded Light Curve") >= 0 ? "passed" : (warning_checks.indexOf("Folded Light Curve") >= 0 ? "warning" : (failed_checks.indexOf("Folded Light Curve") >= 0 ? "failed" : "not_run")) },
-    { name: "Sector Coverage", status: passed_checks.indexOf("Sector Coverage") >= 0 ? "passed" : (warning_checks.indexOf("Sector Coverage") >= 0 ? "warning" : (failed_checks.indexOf("Sector Coverage") >= 0 ? "failed" : "not_run")) },
-    { name: "Transit Count", status: passed_checks.indexOf("Transit Count") >= 0 ? "passed" : (warning_checks.indexOf("Transit Count") >= 0 ? "warning" : (failed_checks.indexOf("Transit Count") >= 0 ? "failed" : "not_run")) },
-    { name: "SAP/PDCSAP", status: passed_checks.indexOf("SAP/PDCSAP") >= 0 ? "passed" : (warning_checks.indexOf("SAP/PDCSAP") >= 0 ? "warning" : (failed_checks.indexOf("SAP/PDCSAP") >= 0 ? "failed" : "not_run")) },
-    { name: "Odd/Even", status: passed_checks.indexOf("Odd/Even") >= 0 ? "passed" : (warning_checks.indexOf("Odd/Even") >= 0 ? "warning" : (failed_checks.indexOf("Odd/Even") >= 0 ? "failed" : "not_run")) },
-    { name: "Secondary Eclipse", status: passed_checks.indexOf("Secondary Eclipse") >= 0 ? "passed" : (warning_checks.indexOf("Secondary Eclipse") >= 0 ? "warning" : (failed_checks.indexOf("Secondary Eclipse") >= 0 ? "failed" : "not_run")) },
-    { name: "Activity/Rotation", status: passed_checks.indexOf("Activity/Rotation") >= 0 ? "passed" : (warning_checks.indexOf("Activity/Rotation") >= 0 ? "warning" : (failed_checks.indexOf("Activity/Rotation") >= 0 ? "failed" : "not_run")) }
-  ];
-
-  var heatmapColors = {
-    "passed": "#147a68",
-    "warning": "#b88220",
-    "failed": "#bf3e36",
-    "not_run": "#e2e3e5"
-  };
-
-  var heatmapHtml = "";
-  for (var j = 0; j < allChecks.length; j++) {
-    var c = allChecks[j];
-    heatmapHtml += '<div class="heatmap-cell" style="background:' + heatmapColors[c.status] + '">' + c.name + '</div>';
-  }
-
-  var heatmapLegend = '<div class="heatmap-legend"><span style="color:#147a68">ok</span><span style="color:#b88220">warn</span><span style="color:#bf3e36">fail</span><span style="color:#6c757d">-</span></div>';
-
-  var nextActionHtml = "";
-  if (fd.next_action) {
-    nextActionHtml = '<div class="fd-next-action"><div class="fd-next-label">Nachste Aktion</div><div class="fd-next-value">' + fd.next_action + '</div></div>';
-  }
-
-  var blockersHtml = "";
-  var blockers = fd.blockers || [];
-  if (blockers.length > 0) {
-    blockersHtml = '<div class="fd-blockers"><div class="fd-blockers-label">Blocker</div><div class="fd-blockers-list">' + blockers.join(", ") + '</div></div>';
-  }
-
-  var html = '<div class="final-decision-panel">';
-  html += '<div class="fd-header">';
-  html += '<div class="fd-title"><strong>FINAL DECISION</strong><span class="final-decision-badge ' + statusClass + '">' + statusGerman + '</span></div>';
-  html += '<div class="fd-subtitle">' + (fd.reason || "") + '</div>';
-  html += '</div>';
-
-  html += '<div class="fd-matrix">';
-  html += '<div class="matrix-row"><div class="matrix-axis-y">Signalqualitat</div>';
-  html += '<div class="matrix-quadrant" style="border-color:' + signalColor + '">';
-  html += '<div class="quadrant-label">' + signalQuality.toUpperCase() + '</div>';
-  html += '<div class="quadrant-desc">Transit-Signal Qualitat</div></div></div>';
-  html += '<div class="matrix-row"><div class="matrix-axis-y">Datenqualitat</div>';
-  html += '<div class="matrix-quadrant" style="border-color:' + dataColor + '">';
-  html += '<div class="quadrant-label">' + dataQuality.toUpperCase() + '</div>';
-  html += '<div class="quadrant-desc">TESS Daten Umfang</div></div></div>';
-  html += '<div class="matrix-x-axis">Schwach - Stark</div>';
-  html += '</div>';
-
-  html += '<div class="fd-section"><div class="fd-section-title">Prufbaum</div><div class="check-tree">' + treeHtml + '</div></div>';
-  html += '<div class="fd-section"><div class="fd-section-title">Evidence Heatmap</div><div class="heatmap-grid">' + heatmapHtml + '</div>' + heatmapLegend + '</div>';
-  html += nextActionHtml + blockersHtml;
-  html += '</div>';
-
-  return html;
 }
 
 function renderExecutiveSummary(candidate) {
   const items = [];
   const fd = computeFinalDecision(candidate);
 
-  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: `HZ Kandidat (${candidate.hz})` });
-  if (candidate.distance) items.push({ type: "good", text: `${candidate.distance} Lichtjahre` });
+  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${candidate.hz})`, `HZ candidate (${candidate.hz})`, `Candidat HZ (${candidate.hz})`) });
+  if (candidate.distance) items.push({ type: "good", text: tr(`${candidate.distance} Lichtjahre`, `${candidate.distance} light-years`, `${candidate.distance} années-lumière`) });
   if (candidate.snr) items.push({ type: "good", text: `SNR ${formatFloat(candidate.snr, 1)}` });
-  if (candidate.visibleTransits) items.push({ type: "good", text: `${candidate.visibleTransits} sichtbare Transits` });
-  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: "HZ-Fokus Kandidat" });
-  if (candidate.evidenceScore >= 80) items.push({ type: "good", text: `Gesamtbewertung ${formatFloat(candidate.evidenceScore, 0)}/100 — hohe Priorität` });
+  if (candidate.visibleTransits) items.push({ type: "good", text: tr(`${candidate.visibleTransits} sichtbare Transits`, `${candidate.visibleTransits} visible transits`, `${candidate.visibleTransits} transits visibles`) });
+  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr("HZ-Fokus-Kandidat", "HZ focus candidate", "Candidat focus HZ") });
+  if (candidate.evidenceScore >= 80) items.push({ type: "good", text: tr(`Gesamtbewertung ${formatFloat(candidate.evidenceScore, 0)}/100 — hohe Priorität`, `Overall score ${formatFloat(candidate.evidenceScore, 0)}/100 — high priority`, `Évaluation globale ${formatFloat(candidate.evidenceScore, 0)}/100 — priorité élevée`) });
 
   if (fd && fd.check_tree) {
     fd.check_tree.forEach((check) => {
-      if (check.status === "warning") items.push({ type: "warn", text: check.reason || check.name });
-      if (check.status === "failed") items.push({ type: "bad", text: check.reason || check.name });
+      if (check.status === "warning") items.push({ type: "warn", text: localizeText(check.reason) || checkLabel(check.name) });
+      if (check.status === "failed") items.push({ type: "bad", text: localizeText(check.reason) || checkLabel(check.name) });
     });
   }
   if (fd && fd.blockers) {
-    fd.blockers.forEach((b) => items.push({ type: "warn", text: b }));
+    fd.blockers.forEach((b) => items.push({ type: "warn", text: localizeText(b) }));
   }
 
   if (!items.length) return "";
@@ -171,25 +58,25 @@ function renderActionCard(candidate) {
   const evidence = candidate.evidenceScore || 0;
 
   let priorityLevel = "low";
-  let priorityLabel = "Niedrig";
+  let priorityLabel = tr("Niedrig", "Low", "Faible");
   if (evidence >= 80 || (candidate.color === "green" && isHabitableZoneCandidate(candidate))) {
     priorityLevel = "high";
-    priorityLabel = "Hoch";
+    priorityLabel = tr("Hoch", "High", "Élevée");
   } else if (evidence >= 50 || candidate.color === "green") {
     priorityLevel = "medium";
-    priorityLabel = "Mittel";
+    priorityLabel = tr("Mittel", "Medium", "Moyenne");
   }
 
   const tasks = [];
   if (candidate.nextStep) tasks.push(candidate.nextStep);
   if (candidate.decisionReason && !tasks.includes(candidate.decisionReason)) tasks.push(candidate.decisionReason);
   if (fd) {
-    if (fd.next_action) tasks.push(fd.next_action);
-    if (fd.blockers) fd.blockers.forEach((b) => { if (!tasks.includes(b)) tasks.push(b); });
+    if (fd.next_action) tasks.push(localizeText(fd.next_action));
+    if (fd.blockers) fd.blockers.forEach((b) => { const text = localizeText(b); if (!tasks.includes(text)) tasks.push(text); });
     if (fd.check_tree) {
       fd.check_tree.forEach((check) => {
         if (check.status === "warning" || check.status === "failed") {
-          const label = check.reason ? `${check.name}: ${check.reason}` : check.name;
+          const label = check.reason ? `${checkLabel(check.name)}: ${localizeText(check.reason)}` : checkLabel(check.name);
           if (!tasks.includes(label)) tasks.push(label);
         }
       });
@@ -197,17 +84,17 @@ function renderActionCard(candidate) {
   }
 
   const reasonParts = [];
-  if (fd && fd.reason) reasonParts.push(fd.reason);
+  if (fd && fd.reason) reasonParts.push(localizeText(fd.reason));
   if (candidate.reason && !reasonParts.includes(candidate.reason)) reasonParts.push(candidate.reason);
 
-  const signalText = fd ? `Signal: ${fd.signal_quality || "?"}` : "";
-  const dataText = fd ? `Daten: ${fd.data_quality || "?"}` : "";
+  const signalText = fd ? `${tr("Signal", "Signal", "Signal")}: ${qualityLabel(fd.signal_quality)}` : "";
+  const dataText = fd ? `${tr("Daten", "Data", "Données")}: ${qualityLabel(fd.data_quality)}` : "";
   const reasonText = reasonParts.length ? reasonParts.join(" · ") : "";
 
   return `
     <div class="action-card">
       <div class="action-card-header">
-        <strong>N\u00e4chste Aktion</strong>
+        <strong>${tr("Nächste Aktion", "Next action", "Prochaine action")}</strong>
         <span class="action-priority priority-${priorityLevel}">${priorityLabel}</span>
       </div>
       ${tasks.length ? `<div class="action-tasks">${tasks.map((t) => `<div class="action-task">• ${t}</div>`).join("")}</div>` : ""}
@@ -220,13 +107,25 @@ function renderActionCard(candidate) {
   `;
 }
 
+function qualityLabel(value) {
+  const labels = {
+    weak: tr("schwach", "weak", "faible"),
+    medium: tr("mittel", "medium", "moyen"),
+    strong: tr("stark", "strong", "fort"),
+    low: tr("gering", "low", "faible"),
+    sufficient: tr("ausreichend", "sufficient", "suffisant"),
+    high: tr("hoch", "high", "élevé")
+  };
+  return labels[value] || value || "?";
+}
+
 function compactStatus(candidate) {
   return candidateLabel(candidate) || candidate.matrixClass || candidate.matrixStatus || candidate.status || "-";
 }
 
 function nextActionText(candidate) {
   const fd = computeFinalDecision(candidate);
-  return fd?.suggestedAction || candidate.nextStep || candidate.decisionReason || "Review candidate";
+  return localizeText(fd?.suggestedAction) || candidate.nextStep || candidate.decisionReason || tr("Kandidat prüfen", "Review candidate", "Examiner le candidat");
 }
 
 function progressStatus(status) {
@@ -242,17 +141,17 @@ function renderCandidateSummaryHeader(candidate) {
   const visible = candidate.matrixVisibleTransits ?? candidate.visibleTransits ?? "-";
   const total = candidate.matrixTransits ?? candidate.transits ?? "-";
   const summaryItems = [
-    ["Lokale Prüfung", compactStatus(candidate)],
-    ["Distanz", candidate.distance ? `${candidate.distance} ly` : "-"],
+    [tr("Lokale Prüfung", "Local check", "Vérification locale"), compactStatus(candidate)],
+    [tr("Distanz", "Distance", "Distance"), candidate.distance ? `${candidate.distance} ly` : "-"],
     ["SNR", candidate.snr ? formatFloat(candidate.snr, 1) : "-"],
-    ["Gesamtbewertung /100", evidence],
-    ["Visible Transits", `${visible}/${total}`],
-    ["Next Action", nextActionText(candidate)]
+    [tr("Gesamtbewertung /100", "Overall score /100", "Évaluation globale /100"), evidence],
+    [tr("Sichtbare Transits", "Visible transits", "Transits visibles"), `${visible}/${total}`],
+    [tr("Nächste Aktion", "Next action", "Prochaine action"), nextActionText(candidate)]
   ];
   return `
     <section class="candidate-summary-header">
       <div class="candidate-summary-main">
-        <span>Objekt</span>
+        <span>${tr("Objekt", "Object", "Objet")}</span>
         <strong>TIC ${candidate.tic}</strong>
       </div>
       <div class="candidate-summary-grid">
@@ -269,8 +168,8 @@ function renderCandidateSummaryHeader(candidate) {
 
 function checkFromTree(fd, name) {
   const item = (fd?.check_tree || []).find((check) => check.name === name);
-  if (!item) return { status: "locked", reason: "not available" };
-  return { status: item.status === "passed" ? "pass" : (item.status === "failed" ? "fail" : "review"), reason: item.reason || "" };
+  if (!item) return { status: "locked", reason: tr("nicht verfügbar", "not available", "non disponible") };
+  return { status: item.status === "passed" ? "pass" : (item.status === "failed" ? "fail" : "review"), reason: localizeText(item.reason) || "" };
 }
 
 function renderVettingProgressTree(candidate) {
@@ -281,22 +180,22 @@ function renderVettingProgressTree(candidate) {
     ? "pass"
     : (vvt.vvtStatus === "BLOCKED" ? "fail" : "review");
   const steps = [
-    ["Signal Detection", checkFromTree(fd, "Signal Detection")],
-    ["Data Quality", checkFromTree(fd, "TESS Data")],
-    ["Transit Shape", { status: progressStatus(candidate.transitShape || candidate.transit_shape), reason: candidate.transitShape || candidate.transit_shape || "-" }],
-    ["Single Transit Review", { status: progressStatus(candidate.individualTransitStatus || candidate.individual_transit_status || candidate.singleTransitStatus), reason: candidate.individualTransitStatus || candidate.singleTransitStatus || "pending" }],
+    [checkLabel("Signal Detection"), checkFromTree(fd, "Signal Detection")],
+    [tr("Datenqualität", "Data quality", "Qualité des données"), checkFromTree(fd, "TESS Data")],
+    [tr("Transitform", "Transit shape", "Forme du transit"), { status: progressStatus(candidate.transitShape || candidate.transit_shape), reason: candidate.transitShape || candidate.transit_shape || "-" }],
+    [tr("Einzeltransit-Prüfung", "Single transit review", "Examen des transits individuels"), { status: progressStatus(candidate.individualTransitStatus || candidate.individual_transit_status || candidate.singleTransitStatus), reason: candidate.individualTransitStatus || candidate.singleTransitStatus || tr("ausstehend", "pending", "en attente") }],
     ["Odd/Even", { status: progressStatus(candidate.oddEvenResult), reason: candidate.oddEvenResult || "-" }],
     ["SAP vs PDCSAP", { status: progressStatus(candidate.sapPdcsapMatch), reason: candidate.sapPdcsapMatch || "-" }],
-    ["Activity", { status: progressStatus(candidate.variabilityStatus || candidate.variability_status || candidate.rotationRisk), reason: candidate.variabilityStatus || candidate.rotationRisk || "-" }],
-    ["Blend Check", { status: progressStatus(candidate.blendStatus || candidate.blend_status), reason: candidate.blendStatus || candidate.blend_status || "-" }],
-    ["Multi-Method Evidence", { status: (candidate.multiMethodScore ?? candidate.multi_method_score ?? 0) >= 65 ? "pass" : "review", reason: `Score ${candidate.multiMethodScore ?? candidate.multi_method_score ?? "-"}/100` }],
+    [tr("Aktivität", "Activity", "Activité"), { status: progressStatus(candidate.variabilityStatus || candidate.variability_status || candidate.rotationRisk), reason: candidate.variabilityStatus || candidate.rotationRisk || "-" }],
+    [tr("Blend-Prüfung", "Blend check", "Contrôle de blend"), { status: progressStatus(candidate.blendStatus || candidate.blend_status), reason: candidate.blendStatus || candidate.blend_status || "-" }],
+    [tr("Multi-Methoden-Evidenz", "Multi-method evidence", "Preuves multi-méthodes"), { status: (candidate.multiMethodScore ?? candidate.multi_method_score ?? 0) >= 65 ? "pass" : "review", reason: `Score ${candidate.multiMethodScore ?? candidate.multi_method_score ?? "-"}/100` }],
     ["VVT", { status: vvtProgress, reason: `${vvt.vvtStatus || "NEEDS_REVIEW"} · Score ${vvt.vvtScore ?? "-"}/100` }],
-    ["EXOFOP Ready", { status: vvt.vvtStatus === "EXOFOP_READY" ? "pass" : "locked", reason: vvt.vvtStatus === "EXOFOP_READY" ? "VVT cleared" : (vvt.vvtBlockingIssues || []).join(" · ") || (mmClean ? "core checks clean" : "blocked by open checks") }]
+    [tr("ExoFOP-bereit", "ExoFOP ready", "Prêt pour ExoFOP"), { status: vvt.vvtStatus === "EXOFOP_READY" ? "pass" : "locked", reason: vvt.vvtStatus === "EXOFOP_READY" ? tr("VVT bestanden", "VVT cleared", "VVT validé") : (vvt.vvtBlockingIssues || []).map(localizeText).join(" · ") || (mmClean ? tr("Kernprüfungen sauber", "core checks clean", "contrôles principaux sans problème") : tr("durch offene Prüfungen blockiert", "blocked by open checks", "bloqué par des contrôles ouverts")) }]
   ];
   return `
     <section class="vetting-progress-panel">
       <div class="section-title-row">
-        <strong>Vetting Progress Tree</strong>
+        <strong>${tr("Vetting-Fortschritt", "Vetting progress tree", "Progression du vetting")}</strong>
         <span>PASS / REVIEW / FAIL / LOCKED</span>
       </div>
       <div class="vetting-progress-grid">
@@ -315,16 +214,16 @@ function renderVettingProgressTree(candidate) {
 function renderBlockingIssuesPanel(candidate) {
   const fd = computeFinalDecision(candidate);
   const blockers = [];
-  (fd?.blockers || []).forEach((item) => blockers.push(item));
+  (fd?.blockers || []).forEach((item) => blockers.push(localizeText(item)));
   const flagRows = candidate.methodEvidenceFlags || candidate.method_evidence_flags || [];
   flagRows.forEach((flag) => {
-    if (flag.effect === "weaken" || flag.status === "BLOCKED") blockers.push(flag.reason || flag.status);
+    if (flag.effect === "weaken" || flag.status === "BLOCKED") blockers.push(localizeText(flag.reason) || flag.status);
   });
   [
-    ["Activity unclear", candidate.variabilityStatus || candidate.variability_status],
-    ["Blend check pending", candidate.blendStatus || candidate.blend_status],
-    ["Variability unresolved", candidate.variabilityStatus || candidate.variability_status],
-    ["VVT not completed", "LOCKED"]
+    [tr("Aktivität unklar", "Activity unclear", "Activité incertaine"), candidate.variabilityStatus || candidate.variability_status],
+    [tr("Blend-Prüfung ausstehend", "Blend check pending", "Contrôle de blend en attente"), candidate.blendStatus || candidate.blend_status],
+    [tr("Variabilität ungeklärt", "Variability unresolved", "Variabilité non résolue"), candidate.variabilityStatus || candidate.variability_status],
+    [tr("VVT nicht abgeschlossen", "VVT not completed", "VVT non terminé"), "LOCKED"]
   ].forEach(([label, status]) => {
     const value = String(status || "").toUpperCase();
     if (!/CLEAN|SUPPORTS|NO_LOCAL_BLEND_FLAG/.test(value)) blockers.push(label);
@@ -333,10 +232,10 @@ function renderBlockingIssuesPanel(candidate) {
   return `
     <section class="blocking-issues-panel">
       <div class="section-title-row">
-        <strong>Why is this candidate NOT EXOFOP_READY?</strong>
-        <span>${(candidate.multiMethodCleanForExofop ?? candidate.multi_method_clean_for_exofop) ? "Core checks clean" : "Open review items"}</span>
+        <strong>${tr("Warum ist dieser Kandidat NICHT EXOFOP_READY?", "Why is this candidate NOT EXOFOP_READY?", "Pourquoi ce candidat n’est-il PAS EXOFOP_READY ?")}</strong>
+        <span>${(candidate.multiMethodCleanForExofop ?? candidate.multi_method_clean_for_exofop) ? tr("Kernprüfungen sauber", "Core checks clean", "Contrôles principaux sans problème") : tr("Offene Prüfpunkte", "Open review items", "Points d’examen ouverts")}</span>
       </div>
-      ${unique.length ? `<div class="blocking-list">${unique.map((item) => `<div class="blocking-item">${item}</div>`).join("")}</div>` : `<div class="notice">Keine blockierenden Punkte im aktuellen Dashboard-Datensatz.</div>`}
+      ${unique.length ? `<div class="blocking-list">${unique.map((item) => `<div class="blocking-item">${item}</div>`).join("")}</div>` : `<div class="notice">${tr("Keine blockierenden Punkte im aktuellen Dashboard-Datensatz.", "No blocking items in the current dashboard data.", "Aucun point bloquant dans les données actuelles du tableau de bord.")}</div>`}
     </section>
   `;
 }
@@ -344,12 +243,12 @@ function renderBlockingIssuesPanel(candidate) {
 export function renderSelected() {
   const candidate = state.selectedCandidate || state.selected;
   if (!candidate) {
-    if (els.selectedCardTitle) els.selectedCardTitle.textContent = "Bitte Kandidaten auswaehlen";
+    if (els.selectedCardTitle) els.selectedCardTitle.textContent = tr("Bitte Kandidaten auswählen", "Please select a candidate", "Veuillez sélectionner un candidat");
     if (els.selectedCardTic) els.selectedCardTic.textContent = "";
     if (els.selectedCard) {
       els.selectedCard.innerHTML = `
         <div class="notice">
-          Bitte Kandidaten auswaehlen, um Candidate Report, Scientific Evidence, Transit Informationen und Vetting Details zu sehen.
+          ${tr("Bitte einen Kandidaten auswählen, um Bericht, wissenschaftliche Evidenz, Transit-Informationen und Vetting-Details zu sehen.", "Select a candidate to see its report, scientific evidence, transit information and vetting details.", "Sélectionnez un candidat pour voir son rapport, les preuves scientifiques, les informations de transit et les détails du vetting.")}
         </div>
       `;
     }
@@ -359,9 +258,9 @@ export function renderSelected() {
   state.selectedCandidate = candidate;
   state.activeCandidateId = candidate.tic;
   if (candidate.investigationStatus === 'COMPLETED_CONFIRMED') {
-    if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · bestätigt`;
-    if (els.selectedCardTic) els.selectedCardTic.textContent = '100 Evidenz · abgeschlossen';
-    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">Bestätigt · abgeschlossen</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
+    if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · ${tr("bestätigt", "confirmed", "confirmé")}`;
+    if (els.selectedCardTic) els.selectedCardTic.textContent = tr('100 Evidenz · abgeschlossen', '100 evidence · closed', '100 de preuve · clôturé');
+    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">${tr("Bestätigt · abgeschlossen", "Confirmed · closed", "Confirmé · clôturé")}</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
     return;
   }
   const detailLoadError = candidate._detailLoadError;
@@ -388,7 +287,7 @@ export function renderSelected() {
   }
   if (els.selectedCardTic) {
     const meta = [];
-    meta.push(`Gesamt ${evidence}/100`);
+    meta.push(`${tr("Gesamt", "Overall", "Global")} ${evidence}/100`);
     if (isHabitableZoneCandidate(candidate)) meta.push(hzLabel);
     meta.push(distLabel);
     els.selectedCardTic.textContent = meta.join(" · ");
@@ -397,8 +296,8 @@ export function renderSelected() {
   els.selectedCard.innerHTML = `
     ${detailLoadError ? `
       <div class="notice error-notice">
-        <strong>Detaildaten konnten nicht geladen werden.</strong>
-        <span>${detailLoadError.message || "Die Lazy-Detaildatei fehlt oder ist nicht erreichbar."}</span>
+        <strong>${tr("Detaildaten konnten nicht geladen werden.", "Detail data could not be loaded.", "Les données détaillées n’ont pas pu être chargées.")}</strong>
+        <span>${detailLoadError.message || tr("Die Detaildatei fehlt oder ist nicht erreichbar.", "The detail file is missing or unreachable.", "Le fichier de détails est manquant ou inaccessible.")}</span>
         ${detailLoadError.detail ? `<small>${detailLoadError.detail}</small>` : ""}
       </div>
     ` : ""}
@@ -418,7 +317,7 @@ export function renderSelected() {
     <div class="chips">${chips}</div>
     <div class="selected-quick-metrics">
       <span class="pill ${colorClass(candidate)}">${candidateGroupLabel(candidate)}</span>
-      <span class="pill">Gesamt ${evidence}/100</span>
+      <span class="pill">${tr("Gesamt", "Overall", "Global")} ${evidence}/100</span>
       ${isHabitableZoneCandidate(candidate) ? `<span class="pill hz-pill">${candidate.hz}</span>` : ""}
       <span class="pill">${distLabel}</span>
       <span class="pill">SNR ${snrLabel}</span>
@@ -432,10 +331,10 @@ export function renderSelected() {
       <div class="detail"><span>${t("detail_radius")}</span><strong>${candidate.radius || "-"} R_E</strong></div>
       <div class="detail"><span>${t("detail_ra")}</span><strong>${raText}</strong></div>
       <div class="detail"><span>${t("detail_dec")}</span><strong>${decText}</strong></div>
-      <div class="detail"><span>Sektoren</span><strong>${candidate.observedSectorCount || "-"}</strong></div>
+      <div class="detail"><span>${tr("Sektoren", "Sectors", "Secteurs")}</span><strong>${candidate.observedSectorCount || "-"}</strong></div>
     </div>
     <div class="notice">
-      <strong>Ordner:</strong> ${candidate.folder || "-"}
+      <strong>${tr("Ordner", "Folder", "Dossier")}:</strong> ${candidate.folder || "-"}
     </div>
   `;
   initPanelListeners(els.selectedCard);
@@ -444,7 +343,7 @@ export function renderSelected() {
 export function renderYellowReasonPanel() {
   const selected = state.selectedCandidate || state.selected;
   if (!selected) {
-    els.yellowSelectedReason.innerHTML = `<p>Bitte Kandidaten auswaehlen.</p>`;
+    els.yellowSelectedReason.innerHTML = `<p>${tr("Bitte Kandidaten auswählen.", "Please select a candidate.", "Veuillez sélectionner un candidat.")}</p>`;
     return;
   }
   const summary = selected.yellowSummary || (

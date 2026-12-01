@@ -1,6 +1,7 @@
 import { state, mapZoom, analytics, tessMission, ADMIN_USER, ADMIN_PASSWORD, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
 import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
+import { applyStaticTexts } from './staticText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { draw2dMap } from './components/starMap2D.js';
@@ -327,6 +328,7 @@ function renderQualityControlStatus() {
 }
 
 export function applyLanguageToUi() {
+  applyStaticTexts();
   renderQualityControlStatus();
   document.documentElement.lang = state.lang;
   document.title = t("app_title");
@@ -443,19 +445,19 @@ export function applyLanguageToUi() {
         brandSub: "Planethunting",
         navAria: "Sections du dashboard",
         eyebrow: "Exoplanet Candidate Explorer",
-        treeTitle: "Arbre de Decision",
-        treeSub: "De la premiere couleur a l'action suivante.",
+        treeTitle: "Arbre de Décision",
+        treeSub: "De la première couleur à l'action suivante.",
         treeRefresh: "Actualiser l'arbre",
         mapTitle: "Carte Stellaire 2D/3D",
-        mapSub: "Points du projet: couleur = statut, profondeur = distance, grands points 2D = meilleur SNR. Cliquez pour selectionner un candidat.",
-        mapSelected: "Candidat selectionne (anneau/point blanc)",
-        mapObserved: "Secteurs deja observes",
-        mapNext: "Prochaine observation / reverification",
-        mapVisible: "Points visibles apres filtre",
+        mapSub: "Points du projet: couleur = statut, profondeur = distance, grands points 2D = meilleur SNR. Cliquez pour sélectionner un candidat.",
+        mapSelected: "Candidat sélectionné (anneau/point blanc)",
+        mapObserved: "Secteurs déjà observés",
+        mapNext: "Prochaine observation / revérification",
+        mapVisible: "Points visibles après filtre",
         mapLc: "Courbes avec PNG",
-        mapData: "Horodatage des donnees",
+        mapData: "Horodatage des données",
         tessCompareTitle: "Carte 3D des Secteurs TESS",
-        tessMiniSelected: "candidat selectionne",
+        tessMiniSelected: "candidat sélectionné",
         tessMiniHistory: "historique secteurs",
         tessMiniOverlap: "recouvrement Year-8",
         tessMiniCurrent: "secteur mission actuel/prochain",
@@ -465,84 +467,84 @@ export function applyLanguageToUi() {
         tessPanelSub: "Orientation en direct: secteur actuel, planification suivante et organisation des secteurs.",
         tessRefresh: "Actualiser la section TESS",
         tessKpiCurrent: "Secteur actuel",
-        tessKpiWindow: "Fenetre temporelle",
-        tessKpiTotal: "Secteurs numerotes",
+        tessKpiWindow: "Fenêtre temporelle",
+        tessKpiTotal: "Secteurs numérotés",
         tessKpiPrime: "Mission prime",
         tessNoticeStatus: "Statut aujourd'hui:",
         tessNoticeYear8: "Structure Year 8:",
-        tessNoticeGeometry: "Geometrie:",
+        tessNoticeGeometry: "Géométrie:",
         tessTableSector: "Secteur",
-        tessTableStart: "Debut",
+        tessTableStart: "Début",
         tessTableEnd: "Fin",
         tessTableStatus: "Statut",
         tessTableArrangement: "Disposition",
-        tessSource1: "Fenetres secteurs HEASARC",
+        tessSource1: "Fenêtres secteurs HEASARC",
         tessSource2: "Planification MIT Year 8",
-        curvesTitle: "Courbes de Lumiere",
-        curvesSub: "Tous les candidats sont selectionnables a gauche; la courbe combinee apparait a droite.",
+        curvesTitle: "Courbes de Lumière",
+        curvesSub: "Tous les candidats sont sélectionnables à gauche; la courbe combinée apparaît à droite.",
         curveSearch: "Rechercher une courbe",
         curveOpenCandidate: "Marquer le candidat",
-        tableTitle: "Matrice Candidats",
+        tableTitle: "Matrice des candidats",
         tableSub: "La matrice publique liste les candidats par couleur de risque visible. La readiness ExoFOP reste dans la zone restreinte.",
         tableHeaders: ["TIC", "Statut", "E", "Dist", "Prio"],
         docsTitle: "Logique Projet et Scripts",
-        docsSub: "Comment chaque niveau verifie les candidats, quels scripts le soutiennent, et pourquoi l'evidence reste provisoire.",
+        docsSub: "Comment chaque niveau vérifié les candidats, quels scripts le soutiennent, et pourquoi l'evidence reste provisoire.",
         docsRefresh: "Actualiser la doc",
         docsScriptsTitle: "Scripts Python",
         docsScriptsSub: "Vue technique des scripts. Toucher pour ouvrir; retoucher l'en-tete fixe pour refermer.",
         docsScriptsClose: "Refermer les scripts",
         docsHeaders: ["Script", "Que fait-il?", "Pourquoi utile?", "Niveau / Zone"],
-        legalTitle: "Mentions Legales et Notes",
-        legalSub: "Statut du projet, responsabilite et notes de confidentialite.",
+        legalTitle: "Mentions Légales et Notes",
+        legalSub: "Statut du projet, responsabilité et notes de confidentialité.",
         adminTitle: "Review ExoFOP restreint",
-        adminSub: "Liste protegee pour preparer de possibles depots ExoFOP.",
+        adminSub: "Liste protégée pour préparer de possibles dépôts ExoFOP.",
         adminRefresh: "Actualiser admin",
         adminLoginTitle: "Connexion",
-        adminLoginSub: "Acces au review ExoFOP, a la preparation d'upload et aux statistiques internes.",
+        adminLoginSub: "Accès au review ExoFOP, à la préparation d'upload et aux statistiques internes.",
         adminUser: "Nom d'utilisateur",
         adminPass: "Mot de passe",
         adminLoginBtn: "Connexion",
-        adminReset: "Reinitialiser statistiques",
-        adminLogout: "Deconnexion",
+        adminReset: "Réinitialiser statistiques",
+        adminLogout: "Déconnexion",
         adminGlobal: "Analytics global:",
-        adminDetails: "Details:",
+        adminDetails: "Détails:",
         adminDashboard: "Dashboard:",
         adminSelfFilter: "Filtre propre:",
         adminViews: "Vues locales",
         adminSessions: "Sessions locales",
-        adminAvg: "Duree moyenne locale",
-        adminLast: "Derniere visite locale",
+        adminAvg: "Durée moyenne locale",
+        adminLast: "Dernière visite locale",
         adminCountry: "Pays actuel:",
         adminSource: "Source:",
         adminNoteLabel: "Note:",
-        adminHint: "Fallback local uniquement. Ces lignes ne sont pas des donnees GoatCounter; utilisez GoatCounter pour les statistiques publiques globales.",
-        adminCountryHeaders: ["Pays", "Vues locales", "Sessions locales", "Duree locale", "Moyenne/session locale"],
+        adminHint: "Fallback local uniquement. Ces lignes ne sont pas des données GoatCounter; utilisez GoatCounter pour les statistiques publiques globales.",
+        adminCountryHeaders: ["Pays", "Vues locales", "Sessions locales", "Durée locale", "Moyenne/session locale"],
         aboutHtml: `
           <h3>Note Scientifique</h3>
-          <p>Kwarves est un projet citizen-science independant pour l'analyse de donnees TESS et Gaia publiquement disponibles.</p>
-          <p>Les candidats, evaluations et classifications affiches sont generes automatiquement et se trouvent en partie a un stade de recherche precoce.</p>
-          <p>Toutes les observations disponibles, mesures de suivi, donnees d'archives ou publications scientifiques ne sont pas prises en compte de facon exhaustive.</p>
-          <p>De nouvelles donnees peuvent conduire a une reevaluation, une confirmation ou un rejet d'un candidat.</p>
-          <p>Les resultats affiches ne constituent pas une confirmation d'exoplanete et ne pretendent ni a l'exhaustivite ni a une finalite scientifique.</p>
+          <p>Kwarves est un projet citizen-science indépendant pour l'analyse de données TESS et Gaia publiquement disponibles.</p>
+          <p>Les candidats, évaluations et classifications affiches sont générés automatiquement et se trouvent en partie à un stade de recherche précoce.</p>
+          <p>Toutes les observations disponibles, mesures de suivi, données d'archives ou publications scientifiques ne sont pas prises en compte de façon exhaustive.</p>
+          <p>De nouvelles données peuvent conduire à une réévaluation, une confirmation ou un rejet d'un candidat.</p>
+          <p>Les résultats affiches ne constituent pas une confirmation d'exoplanète et ne prétendent ni à l'exhaustivité ni à une finalité scientifique.</p>
         `,
         impressumHtml: `
-          <h3>Mentions Legales</h3>
+          <h3>Mentions Légales</h3>
           <p><strong>Responsable du contenu:</strong><br />Konrad Gottschalk</p>
-          <p>Kwarves est un projet citizen-science independant pour l'analyse de donnees astronomiques publiquement disponibles.</p>
+          <p>Kwarves est un projet citizen-science indépendant pour l'analyse de données astronomiques publiquement disponibles.</p>
           <p><strong>Contact:</strong><br /><a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
-          <p>Pour des ameliorations, idees ou remarques, envoyez volontiers un e-mail ou laissez un commentaire.</p>
+          <p>Pour des améliorations, idées ou remarques, envoyez volontiers un e-mail ou laissez un commentaire.</p>
         `,
         privacyHtml: `
-          <h3>Confidentialite</h3>
+          <h3>Confidentialité</h3>
           <p>Ce site utilise un dashboard avec statistiques locales navigateur et mesure d'audience externe optionnelle.</p>
-        <p>Les donnees d'analyse servent uniquement a ameliorer le projet et ne remplacent pas une publication scientifique.</p>
+        <p>Les données d'analyse servent uniquement à améliorer le projet et ne remplacent pas une publication scientifique.</p>
       `,
       aboutProjectHtml: `
-        <h3>Methodologie</h3>
-        <p>Des parametres stellaires Gaia a la classification provisoire SPC/SPC_ART.</p>
-        <p>Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. Le score global inclut le signal et les validations terminees; ce n'est pas une probabilite planetaire. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.</p>
+        <h3>Méthodologie</h3>
+        <p>Des paramètres stellaires Gaia à la classification provisoire SPC/SPC_ART.</p>
+        <p>Gaia fournit les paramètres stellaires et la distance. TESS fournit les courbes de lumière et les fenêtres de secteurs. BLS/TLS cherche des signaux de transit périodiques. Le score global inclut le signal et les validations terminées; ce n'est pas une probabilité planétaire. SPC signifie candidat planétaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systématique.</p>
         <h3>Avis</h3>
-        <p>Kwarves est un projet citizen-science independant pour l'analyse de donnees TESS et Gaia publiquement disponibles. Les resultats affiches ne constituent pas une confirmation d'exoplanete et ne pretendent ni a l'exhaustivite ni a une finalite scientifique.</p>
+        <p>Kwarves est un projet citizen-science indépendant pour l'analyse de données TESS et Gaia publiquement disponibles. Les résultats affiches ne constituent pas une confirmation d'exoplanète et ne prétendent ni à l'exhaustivité ni à une finalité scientifique.</p>
       `
       }
       : {
@@ -550,25 +552,25 @@ export function applyLanguageToUi() {
         navAria: "Dashboard Bereiche",
         eyebrow: "Exoplanet Candidate Explorer",
         treeTitle: "Baumstruktur der Entscheidung",
-        treeSub: "Von der ersten Farbe bis zur naechsten Aktion.",
+        treeSub: "Von der ersten Farbe bis zur nächsten Aktion.",
         treeRefresh: "Baum aktualisieren",
         mapTitle: "2D/3D Sternkarte",
-        mapSub: "Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, groessere 2D-Kugeln = bessere SNR. Klicken waehlt Kandidaten aus.",
-        mapSelected: "Ausgewaehlter Kandidat (weisser Ring/Punkt)",
+        mapSub: "Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.",
+        mapSelected: "Ausgewählter Kandidat (weisser Ring/Punkt)",
         mapObserved: "Bisher beobachtete Sektoren",
-        mapNext: "Naechste Beobachtung / Recheck",
+        mapNext: "Nächste Beobachtung / Recheck",
         mapVisible: "sichtbare Punkte nach Filter",
         mapLc: "Lichtkurven mit PNG",
         mapData: "Datenstand",
         tessCompareTitle: "3D TESS-Sektorenkarte",
-        tessMiniSelected: "ausgewaehlter Kandidat",
+        tessMiniSelected: "ausgewählter Kandidat",
         tessMiniHistory: "Sektorhistorie",
         tessMiniOverlap: "Year-8-Abgleich",
         tessMiniCurrent: "aktueller/naechster Mission-Sektor",
         tessMiniCoverage: "Kandidaten mit Sektorhistorie",
         selectedCurveTitle: "Lichtkurve zeigen",
         tessPanelTitle: "TESS Mission und Sektoren",
-        tessPanelSub: "Live-Orientierung: aktueller Sektor, naechste Planung und Anordnung der Sektoren.",
+        tessPanelSub: "Live-Orientierung: aktueller Sektor, nächste Planung und Anordnung der Sektoren.",
         tessRefresh: "TESS-Bereich aktualisieren",
         tessKpiCurrent: "Aktueller Sektor",
         tessKpiWindow: "Zeitfenster",
@@ -585,30 +587,30 @@ export function applyLanguageToUi() {
         tessSource1: "HEASARC Sektorzeiten",
         tessSource2: "MIT Year 8 Planung",
         curvesTitle: "Lichtkurven",
-        curvesSub: "Alle Kandidaten sind links auswaehlbar; rechts erscheint die kombinierte Kurve.",
+        curvesSub: "Alle Kandidaten sind links auswählbar; rechts erscheint die kombinierte Kurve.",
         curveSearch: "Lichtkurve suchen",
         curveOpenCandidate: "Kandidat markieren",
-        tableTitle: "Candidate Matrix",
-        tableSub: "Die oeffentliche Matrix zeigt Kandidaten nach sichtbarer Risikofarbe. ExoFOP-Readiness steht nur im eingeschraenkten Review-Bereich.",
+        tableTitle: "Kandidaten-Matrix",
+        tableSub: "Die öffentliche Matrix zeigt Kandidaten nach sichtbarer Risikofarbe. ExoFOP-Readiness steht nur im eingeschränkten Review-Bereich.",
         tableHeaders: ["TIC", "Status", "E", "Dist", "Prio"],
         docsTitle: "Projektlogik und Skripte",
-        docsSub: "Wie jedes Level Kandidaten prueft, welche Skripte es stuetzen und warum die Evidenz vorlaeufig bleibt.",
+        docsSub: "Wie jedes Level Kandidaten prüft, welche Skripte es stützen und warum die Evidenz vorläufig bleibt.",
         docsRefresh: "Dokuseite aktualisieren",
         docsScriptsTitle: "Python-Skripte",
-        docsScriptsSub: "Technische Skriptuebersicht. Antippen zum Oeffnen; den festen Kopf erneut antippen zum Zuklappen.",
+        docsScriptsSub: "Technische Skriptübersicht. Antippen zum Oeffnen; den festen Kopf erneut antippen zum Zuklappen.",
         docsScriptsClose: "Skripte zuklappen",
         docsHeaders: ["Skript", "Was macht es?", "Warum sinnvoll?", "Level / Bereich"],
         legalTitle: "Impressum und Hinweise",
         legalSub: "Projektstatus, Verantwortlichkeit und Datenschutz-Hinweise.",
         adminTitle: "Restricted ExoFOP Review",
-        adminSub: "Login-geschuetzte Kandidatenliste fuer moegliche ExoFOP-Upload-Vorbereitung.",
+        adminSub: "Login-geschuetzte Kandidatenliste für mögliche ExoFOP-Upload-Vorbereitung.",
         adminRefresh: "Admin aktualisieren",
         adminLoginTitle: "Login",
-        adminLoginSub: "Zugang fuer ExoFOP-Review, Upload-Vorbereitung und interne Statistik.",
+        adminLoginSub: "Zugang für ExoFOP-Review, Upload-Vorbereitung und interne Statistik.",
         adminUser: "Benutzername",
         adminPass: "Passwort",
         adminLoginBtn: "Login",
-        adminReset: "Statistik zuruecksetzen",
+        adminReset: "Statistik zurücksetzen",
         adminLogout: "Logout",
         adminGlobal: "Globale Analytics:",
         adminDetails: "Details:",
@@ -621,20 +623,20 @@ export function applyLanguageToUi() {
         adminCountry: "Aktuelles Land:",
         adminSource: "Quelle:",
         adminNoteLabel: "Hinweis:",
-        adminHint: "Nur lokaler Fallback. Diese Zeilen sind keine GoatCounter-Daten; fuer globale oeffentliche Analytics bitte GoatCounter nutzen.",
+        adminHint: "Nur lokaler Fallback. Diese Zeilen sind keine GoatCounter-Daten; für globale öffentliche Analytics bitte GoatCounter nutzen.",
         adminCountryHeaders: ["Land", "Lokale Aufrufe", "Lokale Sitzungen", "Lokale Dauer", "Durchschnitt/lokale Sitzung"],
         aboutHtml: `
           <h3>Wissenschaftlicher Hinweis</h3>
-          <p>Kwarves ist ein unabhaengiges Citizen-Science-Projekt zur Analyse oeffentlich verfuegbarer TESS- und Gaia-Daten.</p>
-          <p>Die dargestellten Kandidaten, Bewertungen und Klassifizierungen werden automatisiert erzeugt und befinden sich teilweise in einem fruehen Forschungsstadium.</p>
-          <p>Nicht alle verfuegbaren Beobachtungen, Follow-up-Messungen, Archivdaten oder wissenschaftlichen Veroeffentlichungen werden vollstaendig beruecksichtigt.</p>
-          <p>Neue Daten koennen zu einer Neubewertung, Bestaetigung oder Ablehnung eines Kandidaten fuehren.</p>
-          <p>Die dargestellten Ergebnisse stellen keine Bestaetigung eines Exoplaneten dar und erheben keinen Anspruch auf Vollstaendigkeit oder wissenschaftliche Endgueltigkeit.</p>
+          <p>Kwarves ist ein unabhängiges Citizen-Science-Projekt zur Analyse öffentlich verfügbarer TESS- und Gaia-Daten.</p>
+          <p>Die dargestellten Kandidaten, Bewertungen und Klassifizierungen werden automatisiert erzeugt und befinden sich teilweise in einem frühen Forschungsstadium.</p>
+          <p>Nicht alle verfügbaren Beobachtungen, Follow-up-Messungen, Archivdaten oder wissenschaftlichen Veröffentlichungen werden vollständig berücksichtigt.</p>
+          <p>Neue Daten können zu einer Neubewertung, Bestätigung oder Ablehnung eines Kandidaten führen.</p>
+          <p>Die dargestellten Ergebnisse stellen keine Bestätigung eines Exoplaneten dar und erheben keinen Anspruch auf Vollständigkeit oder wissenschaftliche Endgültigkeit.</p>
         `,
         impressumHtml: `
           <h3>Impressum</h3>
-          <p><strong>Verantwortlich fuer den Inhalt:</strong><br />Konrad Gottschalk</p>
-          <p>Kwarves ist ein unabhaengiges Citizen-Science-Projekt zur Analyse oeffentlich verfuegbarer astronomischer Daten.</p>
+          <p><strong>Verantwortlich für den Inhalt:</strong><br />Konrad Gottschalk</p>
+          <p>Kwarves ist ein unabhängiges Citizen-Science-Projekt zur Analyse öffentlich verfügbarer astronomischer Daten.</p>
           <p><strong>Kontakt:</strong><br /><a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
           <p>Bei Verbesserungen, Ideen oder Hinweisen gern per E-Mail melden oder einen Kommentar hinterlassen.</p>
         `,
@@ -645,10 +647,10 @@ export function applyLanguageToUi() {
       `,
       aboutProjectHtml: `
         <h3>Methodik</h3>
-        <p>Von Gaia-Sternparametern bis zur vorlaeufigen SPC/SPC_ART-Klassifikation.</p>
+        <p>Von Gaia-Sternparametern bis zur vorläufigen SPC/SPC_ART-Klassifikation.</p>
         <p>Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Die Gesamtbewertung berücksichtigt Signalprüfung und abgeschlossene Validierungen; sie ist keine Planetenwahrscheinlichkeit. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.</p>
         <h3>Hinweis</h3>
-        <p>Kwarves ist ein unabhaengiges Citizen-Science-Projekt zur Analyse oeffentlich verfuegbarer TESS- und Gaia-Daten. Die dargestellten Ergebnisse stellen keine Bestaetigung eines Exoplaneten dar und erheben keinen Anspruch auf Vollstaendigkeit oder wissenschaftliche Endgueltigkeit.</p>
+        <p>Kwarves ist ein unabhängiges Citizen-Science-Projekt zur Analyse öffentlich verfügbarer TESS- und Gaia-Daten. Die dargestellten Ergebnisse stellen keine Bestätigung eines Exoplaneten dar und erheben keinen Anspruch auf Vollständigkeit oder wissenschaftliche Endgültigkeit.</p>
       `
       };
 
@@ -727,102 +729,102 @@ export function applyLanguageToUi() {
     }
     : state.lang === "fr"
       ? {
-        introEyebrow: "Screening exoplanetaire citizen-science",
-        introClaim: "Dashboard citizen-science independant pour la preselection de candidats exoplanetes avec TESS/Gaia.",
-        introText: "Nous analysons des donnees Gaia et TESS publiques, filtrons des naines K proches et evaluons les candidats de transit possibles selon la qualite des donnees, la stabilite du signal et le contexte de zone habitable. La matrice ne collecte pas seulement des creux de courbe de lumiere; elle applique un pre-vetting multi-etapes contre les artefacts, les fenetres d'observation faibles et les risques de binaires a eclipses.",
-        disclaimer: "<strong>Transparence:</strong> CitizenSky/Kwarves est un projet citizen-science independant. Les resultats sont des screenings automatises preliminaires bases sur les donnees publiques Gaia et TESS. Les classifications ne sont pas des planetes confirmees. L'analyse est incomplete et requiert un vetting manuel, des donnees supplementaires et un suivi professionnel.",
+        introEyebrow: "Screening exoplanétaire citizen-science",
+        introClaim: "Dashboard citizen-science indépendant pour la présélection de candidats exoplanètes avec TESS/Gaia.",
+        introText: "Nous analysons des données Gaia et TESS publiques, filtrons des naines K proches et évaluons les candidats de transit possibles selon la qualité des données, la stabilité du signal et le contexte de zone habitable. La matrice ne collecte pas seulement des creux de courbe de lumière; elle applique un pré-vetting multi-étapes contre les artefacts, les fenêtres d'observation faibles et les risques de binaires à éclipses.",
+        disclaimer: "<strong>Transparence:</strong> CitizenSky/Kwarves est un projet citizen-science indépendant. Les résultats sont des screenings automatisés préliminaires bases sur les données publiques Gaia et TESS. Les classifications ne sont pas des planètes confirmées. L'analyse est incomplete et requiert un vetting manuel, des données supplémentaires et un suivi professionnel.",
         statusTitle: "Statut du projet & logique courte",
-        statusSub: "Etat des candidats, code couleur et regles de suivi en bref.",
+        statusSub: "État des candidats, code couleur et règles de suivi en bref.",
         decisionCards: [
-          ["Orange", "Candidats de reverification ordinaires: interessants, mais pas encore prets pour le suivi."],
+          ["Orange", "Candidats de revérification ordinaires: intéressants, mais pas encore prêts pour le suivi."],
           ["Jaune / SPC Prep", "Candidats internes de suivi. A suivre activement, mais pas automatiquement ExoFOP-ready."],
           ["Violet", "Focus HZ comme marqueur additionnel. Violet ne remplace pas la couleur principale."],
-          ["ExoFOP", "Depot seulement apres validation verte stricte; orange et jaune restent internes."]
+          ["ExoFOP", "Dépôt seulement après validation verte stricte; orange et jaune restent internes."]
         ],
-        methodTitle: "Methodologie",
-        methodSub: "Des parametres stellaires Gaia a la classification provisoire SPC/SPC_ART.",
-        methodNotice: "Gaia fournit les parametres stellaires et la distance. TESS fournit les courbes de lumiere et les fenetres de secteurs. BLS/TLS cherche des signaux de transit periodiques. Le score global inclut le signal et les validations terminees; ce n'est pas une probabilite planetaire. SPC signifie candidat planetaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systematique.",
+        methodTitle: "Méthodologie",
+        methodSub: "Des paramètres stellaires Gaia à la classification provisoire SPC/SPC_ART.",
+        methodNotice: "Gaia fournit les paramètres stellaires et la distance. TESS fournit les courbes de lumière et les fenêtres de secteurs. BLS/TLS cherche des signaux de transit périodiques. Le score global inclut le signal et les validations terminées; ce n'est pas une probabilité planétaire. SPC signifie candidat planétaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systématique.",
         methodSteps: [
-          ["Gaia DR3", "Parametres stellaires, distance et astrometrie."],
-          ["Filtre naines K", "Structurer les etoiles K, G et M proches."],
-          ["Secteurs TESS", "Verifier courbes de lumiere et fenetres d'observation."],
-          ["Recherche BLS/TLS", "Chercher des signaux de transit periodiques."],
-          ["Score global", "Evaluer le signal et les validations terminees."],
-          ["SPC / SPC_ART", "Separer candidats forts et risques d'artefacts."],
+          ["Gaia DR3", "Paramètres stellaires, distance et astrométrie."],
+          ["Filtre naines K", "Structurer les étoiles K, G et M proches."],
+          ["Secteurs TESS", "Vérifier courbes de lumière et fenêtres d'observation."],
+          ["Recherche BLS/TLS", "Chercher des signaux de transit périodiques."],
+          ["Score global", "Évaluer le signal et les validations terminées."],
+          ["SPC / SPC_ART", "Séparer candidats forts et risques d'artefacts."],
           ["Revue HZ", "Prioriser zone habitable et suivi."]
         ],
         labelTitle: "Labels des candidats",
         labelSub: "Guide court pour les principaux statuts Kwarves.",
         labelHeaders: ["Label", "Signification"],
         topTitle: "Top candidats",
-        topSub: "Liste compacte pour decider. Les details s'ouvrent dans le profil candidat.",
-        topHeaders: ["Rang", "TIC", "Distance al", "Periode jours", "Classe HZ", "Global /100", "Label", "Prochaine etape"],
+        topSub: "Liste compacte pour décider. Les détails s'ouvrent dans le profil candidat.",
+        topHeaders: ["Rang", "TIC", "Distance al", "Période jours", "Classe HZ", "Global /100", "Label", "Prochaine étape"],
         followupTitle: "Candidats de suivi",
-        followupSub: "Cas internes de suivi, separes de l'orange ordinaire.",
+        followupSub: "Cas internes de suivi, séparés de l'orange ordinaire.",
         statsTitle: "Graphiques statistiques",
         statsSub: "Distributions issues des champs matrice et candidats existants.",
         chartTitles: ["Score global /100", "Nombre de transits", "Distance", "Classes HZ", "Distribution labels", "Secteurs TESS"],
-        signalTitle: "Donnees vs signal",
-        signalSub: "Pourquoi un signal fort peut rester jaune lorsque la base de donnees est incertaine.",
+        signalTitle: "Données vs signal",
+        signalSub: "Pourquoi un signal fort peut rester jaune lorsque la base de données est incertaine.",
         signalCells: [
           ["", "Signal faible", "Signal moyen", "Signal fort"],
-          ["Bonnes donnees", ["Bonnes + faible", "Observer / recheck", "Signal pas encore suffisant pour le suivi."], ["Bonnes + moyen", "SPC_ART / revue", "Le vetting manuel decide."], ["Bonnes + fort", "SPC / suivi", "Meilleure liste publique de candidats."]],
-          ["Donnees moyennes", ["Moyen + faible", "Low recheck", "De nouveaux secteurs peuvent aider."], ["Moyen + moyen", "SPC_ART", "Risque artefact ou systematique ouvert."], ["Moyen + fort", "SPC_ART / plus de donnees", "Pas vert sans donnees stables."]],
-          ["Mauvaises donnees", ["Mauvais + faible", "Ignorer / basse priorite", "Pas d'evidence robuste."], ["Mauvais + moyen", "NEEDS_MORE_TESS_DATA", "Couverture trop faible."], ["Mauvais + fort", "SPC_ART / plus de donnees", "Signal fort, mais pas encore propre."]]
+          ["Bonnes données", ["Bonnes + faible", "Observer / recheck", "Signal pas encore suffisant pour le suivi."], ["Bonnes + moyen", "SPC_ART / revue", "Le vetting manuel décide."], ["Bonnes + fort", "SPC / suivi", "Meilleure liste publique de candidats."]],
+          ["Données moyennes", ["Moyen + faible", "Low recheck", "De nouveaux secteurs peuvent aider."], ["Moyen + moyen", "SPC_ART", "Risque artefact ou systématique ouvert."], ["Moyen + fort", "SPC_ART / plus de données", "Pas vert sans données stables."]],
+          ["Mauvaises données", ["Mauvais + faible", "Ignorer / basse priorité", "Pas d'evidence robuste."], ["Mauvais + moyen", "NEEDS_MORE_TESS_DATA", "Couverture trop faible."], ["Mauvais + fort", "SPC_ART / plus de données", "Signal fort, mais pas encore propre."]]
         ],
         timelineTitle: "Timeline d'observation TESS",
-        timelineSub: "Vue preparee pour historique des secteurs, hits Year-8 et planification recheck.",
-        timelineNotice: "Un hit Year-8 ne signifie pas que la cible n'a pas ete observee pendant huit ans. Cela signifie que la position du candidat recoupe la geometrie de couverture TESS Year-8 attendue ou planifiee et doit etre verifiee avec les produits officiels des secteurs. La geometrie est actuellement une vue mission robuste, pas une projection celeste exacte.",
-        footerMini: "Projet citizen-science independant. Aucune affiliation officielle NASA/ESA. Sources: Gaia DR3, TESS/MAST. Projet non commercial de recherche et d'apprentissage."
+        timelineSub: "Vue préparée pour historique des secteurs, hits Year-8 et planification recheck.",
+        timelineNotice: "Un hit Year-8 ne signifie pas que la cible n'a pas été observée pendant huit ans. Cela signifie que la position du candidat recoupe la géométrie de couverture TESS Year-8 attendue ou planifiée et doit être vérifiée avec les produits officiels des secteurs. La géométrie est actuellement une vue mission robuste, pas une projection céleste exacte.",
+        footerMini: "Projet citizen-science indépendant. Aucune affiliation officielle NASA/ESA. Sources: Gaia DR3, TESS/MAST. Projet non commercial de recherche et d'apprentissage."
       }
       : {
         introEyebrow: "Citizen-Science Exoplaneten-Screening",
-        introClaim: "Unabhaengiges Citizen-Science-Dashboard fuer die TESS/Gaia-basierte Vorpruefung von Exoplaneten-Kandidaten.",
-        introText: "Wir analysieren oeffentlich verfuegbare Gaia- und TESS-Daten, filtern nahe K-Zwerge und bewerten moegliche Transit-Kandidaten nach Datenqualitaet, Signalstabilitaet und Habitable-Zone-Kontext. Die Matrix sammelt nicht nur Lichtkurven-Dips, sondern nutzt eine mehrstufige Vorpruefung gegen Artefakte, schwache Datenfenster und EB-Risiken.",
-        disclaimer: "<strong>Transparenz:</strong> CitizenSky/Kwarves ist ein unabhaengiges Citizen-Science-Projekt. Ergebnisse sind vorlaeufige automatisierte Screenings auf Basis oeffentlicher Gaia- und TESS-Daten. Kandidatenklassifikationen sind keine bestaetigten Planeten. Die Analyse ist unvollstaendig und erfordert manuelles Vetting, weitere Daten und professionelles Follow-up.",
+        introClaim: "Unabhängiges Citizen-Science-Dashboard für die TESS/Gaia-basierte Vorprüfung von Exoplaneten-Kandidaten.",
+        introText: "Wir analysieren öffentlich verfügbare Gaia- und TESS-Daten, filtern nahe K-Zwerge und bewerten mögliche Transit-Kandidaten nach Datenqualität, Signalstabilität und Habitable-Zone-Kontext. Die Matrix sammelt nicht nur Lichtkurven-Dips, sondern nutzt eine mehrstufige Vorprüfung gegen Artefakte, schwache Datenfenster und EB-Risiken.",
+        disclaimer: "<strong>Transparenz:</strong> CitizenSky/Kwarves ist ein unabhängiges Citizen-Science-Projekt. Ergebnisse sind vorläufige automatisierte Screenings auf Basis öffentlicher Gaia- und TESS-Daten. Kandidatenklassifikationen sind keine bestätigten Planeten. Die Analyse ist unvollständig und erfordert manuelles Vetting, weitere Daten und professionelles Follow-up.",
         statusTitle: "Projektstatus & Kurzlogik",
         statusSub: "Kandidatenlage, Farbcode und Follow-up-Regeln auf einen Blick.",
         decisionCards: [
           ["Orange", "Normale Recheck-Kandidaten: interessant, aber noch nicht Follow-up-ready."],
           ["Gelb / SPC Prep", "Interne Follow-up-Kandidaten. Aktiv weiterverfolgen, aber nicht automatisch ExoFOP-ready."],
           ["Violett", "HZ-Fokus als Zusatzmarker. Violett ersetzt keine Ampelfarbe."],
-          ["ExoFOP", "Upload erst bei strenger gruener Freigabe; orange und gelb bleiben intern."]
+          ["ExoFOP", "Upload erst bei strenger grüner Freigabe; orange und gelb bleiben intern."]
         ],
         methodTitle: "Methodik",
-        methodSub: "Von Gaia-Sternparametern bis zur vorlaeufigen SPC/SPC_ART-Klassifikation.",
+        methodSub: "Von Gaia-Sternparametern bis zur vorläufigen SPC/SPC_ART-Klassifikation.",
         methodNotice: "Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Die Gesamtbewertung berücksichtigt Signalprüfung und abgeschlossene Validierungen; sie ist keine Planetenwahrscheinlichkeit. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.",
         methodSteps: [
           ["Gaia DR3", "Sternparameter, Distanz und Astrometrie."],
           ["K-Zwerg Filter", "Nahe K-, G- und M-Sterne strukturieren."],
-          ["TESS-Sektoren", "Lichtkurven und Datenfenster pruefen."],
+          ["TESS-Sektoren", "Lichtkurven und Datenfenster prüfen."],
           ["BLS/TLS-Suche", "Periodische Transit-Signale suchen."],
           ["Gesamtbewertung", "Signal und abgeschlossene Validierungen bewerten."],
           ["SPC / SPC_ART", "Starke Kandidaten von Artefakt-Risiken trennen."],
           ["HZ-Review", "Habitable-Zone-Kontext und Follow-up priorisieren."]
         ],
         labelTitle: "Kandidatenlabels",
-        labelSub: "Kurze Leseregel fuer die wichtigsten Kwarves-Statuswerte.",
+        labelSub: "Kurze Leseregel für die wichtigsten Kwarves-Statuswerte.",
         labelHeaders: ["Label", "Bedeutung"],
         topTitle: "Top Kandidaten",
         topSub: "Kompakte Entscheidungsliste. Details stehen im Kandidatenprofil.",
-        topHeaders: ["Rang", "TIC", "Distanz ly", "Periode Tage", "HZ-Klasse", "Gesamt /100", "Label", "Naechster Schritt"],
+        topHeaders: ["Rang", "TIC", "Distanz ly", "Periode Tage", "HZ-Klasse", "Gesamt /100", "Label", "Nächster Schritt"],
         followupTitle: "Follow-up Kandidaten",
         followupSub: "Alle internen Follow-up-Faelle, getrennt von normalem Orange.",
         statsTitle: "Statistik-Plots",
         statsSub: "Verteilungen aus den vorhandenen Matrix- und Kandidatenfeldern.",
         chartTitles: ["Gesamtbewertung /100", "Transitanzahl", "Distanz", "HZ-Klassen", "Label-Verteilung", "TESS-Sektoren"],
         signalTitle: "Datenlage vs. Signal",
-        signalSub: "Warum starke Signale trotzdem gelb bleiben koennen, wenn die Datenlage unsicher ist.",
+        signalSub: "Warum starke Signale trotzdem gelb bleiben können, wenn die Datenlage unsicher ist.",
         signalCells: [
           ["", "Signal schwach", "Signal mittel", "Signal stark"],
-          ["Daten gut", ["Gute Daten + schwach", "Beobachten / Recheck", "Signal reicht noch nicht fuer Follow-up."], ["Gute Daten + mittel", "SPC_ART / Review", "Manuelle Pruefung entscheidet."], ["Gute Daten + stark", "SPC / Follow-up", "Beste oeffentliche Kandidatenliste."]],
-          ["Daten mittel", ["Mittel + schwach", "Low Recheck", "Neue Sektoren koennen helfen."], ["Mittel + mittel", "SPC_ART", "Artefakt- oder Systematikrisiko offen."], ["Mittel + stark", "SPC_ART / mehr Daten", "Nicht gruen ohne stabile Datenlage."]],
-          ["Daten schlecht", ["Schlecht + schwach", "Ignorieren / niedrige Prioritaet", "Keine belastbare Evidenz."], ["Schlecht + mittel", "NEEDS_MORE_TESS_DATA", "Zu wenig Abdeckung."], ["Schlecht + stark", "SPC_ART / mehr Daten noetig", "Starkes Signal, aber noch nicht sicher."]]
+          ["Daten gut", ["Gute Daten + schwach", "Beobachten / Recheck", "Signal reicht noch nicht für Follow-up."], ["Gute Daten + mittel", "SPC_ART / Review", "Manuelle Prüfung entscheidet."], ["Gute Daten + stark", "SPC / Follow-up", "Beste öffentliche Kandidatenliste."]],
+          ["Daten mittel", ["Mittel + schwach", "Low Recheck", "Neue Sektoren können helfen."], ["Mittel + mittel", "SPC_ART", "Artefakt- oder Systematikrisiko offen."], ["Mittel + stark", "SPC_ART / mehr Daten", "Nicht grün ohne stabile Datenlage."]],
+          ["Daten schlecht", ["Schlecht + schwach", "Ignorieren / niedrige Priorität", "Keine belastbare Evidenz."], ["Schlecht + mittel", "NEEDS_MORE_TESS_DATA", "Zu wenig Abdeckung."], ["Schlecht + stark", "SPC_ART / mehr Daten nötig", "Starkes Signal, aber noch nicht sicher."]]
         ],
         timelineTitle: "TESS-Beobachtungsplan",
-        timelineSub: "Vorbereitung fuer Sektorverlauf, Year-8-Treffer und Recheck-Planung.",
-        timelineNotice: "Ein Year-8-Treffer bedeutet nicht, dass das Ziel acht Jahre lang nicht beobachtet wurde. Er bedeutet, dass die Kandidatenposition mit erwarteter oder geplanter TESS-Year-8-Abdeckungsgeometrie ueberlappt und gegen offizielle Sektorprodukte geprueft werden sollte. Die Geometrie ist aktuell eine robuste Missionsansicht, aber keine exakte Himmelsprojektion.",
-        footerMini: "Unabhaengiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3, TESS/MAST. Keine kommerzielle Nutzung; Forschungs- und Lernprojekt."
+        timelineSub: "Vorbereitung für Sektorverlauf, Year-8-Treffer und Recheck-Planung.",
+        timelineNotice: "Ein Year-8-Treffer bedeutet nicht, dass das Ziel acht Jahre lang nicht beobachtet wurde. Er bedeutet, dass die Kandidatenposition mit erwarteter oder geplanter TESS-Year-8-Abdeckungsgeometrie überlappt und gegen offizielle Sektorprodukte geprüft werden sollte. Die Geometrie ist aktuell eine robuste Missionsansicht, aber keine exakte Himmelsprojektion.",
+        footerMini: "Unabhängiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3, TESS/MAST. Keine kommerzielle Nutzung; Forschungs- und Lernprojekt."
       };
   setText("#introEyebrow", visitorCopy.introEyebrow);
   setText("#introClaim", visitorCopy.introClaim);
@@ -881,8 +883,8 @@ export function applyLanguageToUi() {
   const yellowCopy = {
     de: {
       title: "Warum ist dieser Kandidat gelb?",
-      sub: "Gelb bedeutet nicht schlecht: wissenschaftlich interessant, aber nicht sauber genug fuer automatisches Gruen.",
-      selected: "Ausgewaehlter gelber Kandidat",
+      sub: "Gelb bedeutet nicht schlecht: wissenschaftlich interessant, aber nicht sauber genug für automatisches Grün.",
+      selected: "Ausgewählter gelber Kandidat",
       matrix: "Wert vs. Unsicherheitsgrund"
     },
     en: {
@@ -893,8 +895,8 @@ export function applyLanguageToUi() {
     },
     fr: {
       title: "Pourquoi ce candidat est-il jaune ?",
-      sub: "Jaune ne signifie pas mauvais : scientifiquement interessant, mais pas assez propre pour le vert automatique.",
-      selected: "Candidat jaune selectionne",
+      sub: "Jaune ne signifie pas mauvais : scientifiquement intéressant, mais pas assez propre pour le vert automatique.",
+      selected: "Candidat jaune sélectionné",
       matrix: "Valeur vs raison d'incertitude"
     }
   }[state.lang] || {};
@@ -912,7 +914,7 @@ export function applyLanguageToUi() {
     const langTitles = {
       de: state.lang === "fr" ? "Allemand" : state.lang === "en" ? "German" : "Deutsch",
       en: state.lang === "fr" ? "Anglais" : state.lang === "en" ? "English" : "Englisch",
-      fr: state.lang === "fr" ? "Francais" : state.lang === "en" ? "French" : "Franzoesisch"
+      fr: state.lang === "fr" ? "Francais" : state.lang === "en" ? "French" : "Französisch"
     };
     langSwitch.querySelectorAll("[data-lang]").forEach((button) => {
       button.classList.toggle("active", button.dataset.lang === state.lang);
@@ -961,15 +963,15 @@ export function applyLanguageToUi() {
   setText('[data-map-legend-filter="all"]', t('filter_all'));
   setLegendText('[data-map-legend-filter="violet"]', t('map_legend_hz'));
   setText("#mapPanel .map-side .notice", currentMapNoticeText());
-  setText("#mapPanel .map-status:nth-of-type(1) span", labels.mapSelected);
-  setText("#mapPanel .map-status:nth-of-type(2) span", labels.mapObserved);
-  setText("#mapPanel .map-status:nth-of-type(3) span", labels.mapNext);
+  setText("#mapSelectedTic + span", labels.mapSelected);
+  setText("#mapObservedSectors + span", labels.mapObserved);
+  setText("#mapNextRecheck + span", labels.mapNext);
   if (!state.selected) {
     setText("#mapCoverageStatus", t("map_status_hint"));
   }
-  setText("#mapPanel .map-stat:nth-of-type(1) span", labels.mapVisible);
-  setText("#mapPanel .map-stat:nth-of-type(2) span", labels.mapLc);
-  setText("#mapPanel .map-stat:nth-of-type(3) span", labels.mapData);
+  setText("#visibleCount + span", labels.mapVisible);
+  setText("#lcCount + span", labels.mapLc);
+  setText("#generatedAt + span", labels.mapData);
 
   setText("#tessCompareCard h3", labels.tessCompareTitle);
   setText("#tessCompareCard h3 + p", t("tess_notice_symbolic"));
@@ -977,16 +979,12 @@ export function applyLanguageToUi() {
   setLegendText("#tessPanel .tess-sector-note .legend-item:nth-child(2)", t("tess_label_observed"));
   setLegendText("#tessPanel .tess-sector-note .legend-item:nth-child(3)", t("tess_label_planned"));
   setLegendText("#tessPanel .tess-sector-note .legend-item:nth-child(4)", t("tess_label_background"));
-  setText(".tess-compare-side .tess-mini-stat:nth-child(1) span", labels.tessMiniSelected);
-  setText(".tess-compare-side .tess-mini-stat:nth-child(2) span", labels.tessMiniHistory);
-  setText(".tess-compare-side .tess-mini-stat:nth-child(3) span", labels.tessMiniOverlap);
-  setText(".tess-compare-side .tess-mini-stat:nth-child(4) span", labels.tessMiniCurrent);
-  setText(".tess-compare-side .tess-mini-stat:nth-child(5) span", labels.tessMiniCoverage);
-  setText(".coverage-timeline h4", t("timeline_title"));
-  setText(".coverage-timeline .timeline-row:nth-child(2) .timeline-label", t("timeline_observed"));
-  setText(".coverage-timeline .timeline-row:nth-child(3) .timeline-label", t("timeline_planned"));
-  setText(".coverage-timeline .timeline-row:nth-child(4) .timeline-label", t("timeline_next"));
-  setText(".coverage-timeline .timeline-row:nth-child(5) .timeline-label", t("timeline_status"));
+  setText("#tessMiniOverlapLabel", labels.tessMiniOverlap);
+  setText("#tessMiniCurrentLabel", labels.tessMiniCurrent);
+  setText("#tessMiniCoverageLabel", labels.tessMiniCoverage);
+  setText("#tessTimelineObservedLabel", t("timeline_observed"));
+  setText("#tessTimelinePlannedLabel", t("timeline_planned"));
+  setText("#tessTimelineNextLabel", t("timeline_next"));
   setText(".map-selected-head h3", t("selected_title"));
   setText(".map-selected-head p", t("selected_subtitle"));
   setTitle("#showSelectedCurve", labels.selectedCurveTitle);

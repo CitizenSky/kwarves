@@ -75,7 +75,7 @@ const de = {
       title: "9. Persistenz und Batch-Verarbeitung",
       summary: "Alle Kandidaten können sicher in Batches verarbeitet und nach Unterbrechungen fortgesetzt werden.",
       checks: ["--all-candidates und Batchgröße", "Resume und Offline-Cache", "Lightcurve-/Transit-Skip-Regeln", "gute reale Daten nicht durch schwächere Daten überschreiben"],
-      outputs: ["Resume-Datei", "JSONL-/CSV-Zwischenstände", "Candidate Matrix", "Summary- und Detail-JSON"]
+      outputs: ["Resume-Datei", "JSONL-/CSV-Zwischenstände", "Kandidaten-Matrix", "Summary- und Detail-JSON"]
     },
     {
       id: "dashboard",
@@ -123,7 +123,7 @@ const fr = {
     ["single-transits", "scan-line", "6. Transits individuels Level 5", "Chaque événement attendu est mesuré; les vraies données Level 5 ont priorité sur les fallbacks.", ["Profondeur locale et SNR", "Événements visibles et robustes", "Depth scatter et depth CV", "Cohérence par secteur et événement"], ["Liste des événements", "Métriques de stabilité", "CSV et PNG des transits"]],
     ["ttv", "chart-no-axes-combined", "7. O-C, TTV et revue multi-planètes", "Les temps mesurés sont comparés à l'éphéméride; le TTV seul n'est pas un blocage dur.", ["O-C par transit", "Incertitude temporelle", "Dispersion et peak-to-peak", "TTV POSSIBLE, STRONG ou IRREGULAR"], ["ttvStatus", "CSV et graphique O-C", "Flags MULTI_SIGNAL/MULTI_PLANET"]],
     ["decision", "list-checks", "8. Evidence, SPC et VVT", "Les preuves de signal, de données et de vetting forment une décision de suivi traçable.", ["Evidence Score et Multi-Method Score", "SPC_STRONG, SPC_ART et FOLLOWUP_READY", "Blocages VVT durs et souples", "TTV comme signal de revue/intérêt"], ["vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes"]],
-    ["persistence", "layers-3", "9. Persistance et traitement batch", "Tous les candidats peuvent être traités par lots et repris après interruption.", ["--all-candidates et taille du lot", "Resume et cache offline", "Règles de skip courbe/transits", "Ne pas remplacer de bonnes données réelles"], ["Fichier resume", "États JSONL/CSV", "Candidate Matrix", "JSON summary et détail"]],
+    ["persistence", "layers-3", "9. Persistance et traitement batch", "Tous les candidats peuvent être traités par lots et repris après interruption.", ["--all-candidates et taille du lot", "Resume et cache offline", "Règles de skip courbe/transits", "Ne pas remplacer de bonnes données réelles"], ["Fichier resume", "États JSONL/CSV", "Matrice des candidats", "JSON summary et détail"]],
     ["dashboard", "layout-dashboard", "10. Dashboard et revue", "L'interface réunit matrice, détails, vetting, courbes, cartes et listes de suivi.", ["Filtres HZ, SPC, VVT et TTV", "Sélection synchronisée", "Carte 2D/3D et secteurs TESS", "Allemand, anglais, français et mobile"], ["candidates-summary.json", "candidate-details/TIC_*.json", "VVT Shortlist", "ExoFOP Review"]]
   ].map(([id, icon, title, summary, checks, outputs]) => ({ id, icon, title, summary, checks, outputs }))
 };

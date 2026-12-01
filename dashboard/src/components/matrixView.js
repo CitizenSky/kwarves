@@ -1,5 +1,5 @@
 import { state } from '../state.js';
-import { t, formatNumber, formatMaybe, formatFloat, formatSectorList, formatDate, formatMonthYear, labelLegend, labelLegendLocalized } from '../i18n.js';
+import { t, formatNumber, formatMaybe, formatFloat, formatSectorList, formatDate, formatMonthYear, labelLegend, labelLegendLocalized, tr } from '../i18n.js';
 import { els, data, countWhere, expectedTransits, countBuckets, matrixText, isSpcArt, isSpcPrepCandidate, isSpc, isSpcStrong, isRvNeeded, matrixStatusBucket, visibleMatrixTransits, coveragePercent, isHabitableZoneCandidate } from '../dataLoader.js';
 import { publicCandidatePool, publicVisibleCandidates } from './candidateList.js';
 import { candidateChip } from './candidateCard.js';
@@ -25,9 +25,9 @@ export function renderVisitorTimeline() {
       ["Vorhandene Sektoren", observed, "Kandidaten mit Sektor-/Matrixdaten"],
       ["LIVE_NOW", countWhere(candidates, (c) => c.recheckStatus === "LIVE_NOW"), "aktueller laufender Sektor"],
       ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "kommende Beobachtung geplant"],
-      ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "Datenveroeffentlichung abwarten"],
+      ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "Datenveröffentlichung abwarten"],
       ["Year-8-Treffer", year8, "geometrische Recheck-Hinweise"],
-      ["Neue Sektoren", newSectors, "spaeter fuer Rechecks nutzbar"]
+      ["Neue Sektoren", newSectors, "später für Rechecks nutzbar"]
     ],
     en: [
       ["Existing sectors", observed, "candidates with sector/matrix data"],
@@ -38,12 +38,12 @@ export function renderVisitorTimeline() {
       ["New sectors", newSectors, "usable for later rechecks"]
     ],
     fr: [
-      ["Secteurs existants", observed, "candidats avec donnees secteur/matrice"],
+      ["Secteurs existants", observed, "candidats avec données de secteur/matrice"],
       ["LIVE_NOW", countWhere(candidates, (c) => c.recheckStatus === "LIVE_NOW"), "secteur actuellement en cours"],
-      ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "observation a venir planifiee"],
-      ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "attente publication donnees"],
-      ["Hits Year-8", year8, "indices geometriques de recheck"],
-      ["Nouveaux secteurs", newSectors, "utilisables pour rechecks ulterieurs"]
+      ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "observation à venir planifiée"],
+      ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "attente de la publication des données"],
+      ["Correspondances année 8", year8, "indices géométriques de revérification"],
+      ["Nouveaux secteurs", newSectors, "utilisables pour des revérifications ultérieures"]
     ]
   };
   const cards = timelineCopy[state.lang] || timelineCopy.de;
@@ -70,16 +70,16 @@ export function renderMatrixStats() {
         total_spc_strong: "starke SPC",
         total_spc_prep_yellow: "SPC Prep gelb",
         total_hz: "HZ gesamt",
-        total_rv_needed: "RV benoetigt",
+        total_rv_needed: "RV benötigt",
         total_rejected: "abgelehnt",
-        total_needs_more_data: "mehr Daten noetig"
+        total_needs_more_data: "mehr Daten nötig"
       },
       pipeline: "Pipeline-Funnel",
       status: "Status-Verteilung",
       hz: "HZ-Statistik",
-      falsePositive: "False-Positive-Gruende",
+      falsePositive: "False-Positive-Gründe",
       distance: "Entfernungsklassen",
-      radius: "Planetengroessen",
+      radius: "Planetengrößen",
       top: "Top Kandidaten",
       tess: "TESS-Abdeckung",
       distanceColumn: "Distanz",
@@ -112,27 +112,27 @@ export function renderMatrixStats() {
     },
     fr: {
       kpis: {
-        total_scanned: "total analyse",
+        total_scanned: "total analysé",
         total_candidates: "candidats au total",
         total_spc: "SPC",
         total_spc_strong: "SPC forts",
         total_spc_prep_yellow: "SPC prep jaune",
         total_hz: "total HZ",
         total_rv_needed: "RV requis",
-        total_rejected: "rejetes",
-        total_needs_more_data: "donnees requises"
+        total_rejected: "rejetés",
+        total_needs_more_data: "données supplémentaires requises"
       },
-      pipeline: "Entonnoir pipeline",
+      pipeline: "Entonnoir du pipeline",
       status: "Distribution des statuts",
       hz: "Statistiques HZ",
-      falsePositive: "Raisons false-positive",
+      falsePositive: "Raisons de faux positif",
       distance: "Classes de distance",
-      radius: "Tailles planetaires",
+      radius: "Tailles planétaires",
       top: "Top candidats",
       tess: "Couverture TESS",
       distanceColumn: "Distance",
-      noHits: "Aucun resultat",
-      spcArtHigh: "SPC_ART score eleve"
+      noHits: "Aucun résultat",
+      spcArtHigh: "SPC_ART à score élevé"
     }
   }[state.lang] || {};
   const statusLabels = ["SPC_STRONG", "SPC_FOLLOWUP_READY", "SPC", "SPC_ART", "NEEDS_MORE_DATA", "EB_RISK", "REJECTED", "IGNORE"];
@@ -158,12 +158,12 @@ export function renderMatrixStats() {
   });
   const falsePositiveRows = [
     { label: "Odd-Even", count: countWhere(candidates, (c) => /BAD|MISMATCH|ODD_EVEN/.test(`${c.oddEvenResult} ${matrixText(c)}`.toUpperCase())) },
-    { label: "SAP/PDCSAP Mismatch", count: countWhere(candidates, (c) => /MISMATCH|SAP_PDCSAP/.test(`${c.sapPdcsapMatch} ${matrixText(c)}`.toUpperCase())) },
+    { label: tr("SAP/PDCSAP-Abweichung", "SAP/PDCSAP mismatch", "Écart SAP/PDCSAP"), count: countWhere(candidates, (c) => /MISMATCH|SAP_PDCSAP/.test(`${c.sapPdcsapMatch} ${matrixText(c)}`.toUpperCase())) },
     { label: "Rotation", count: countWhere(candidates, (c) => /ROTATION|ALIAS/.test(`${c.rotationRisk} ${matrixText(c)}`.toUpperCase())) },
     { label: "BY Dra", count: countWhere(candidates, (c) => matrixText(c).includes("BY_DRA")) },
-    { label: "Datenluecken", count: countWhere(candidates, (c) => /HIGH|MEDIUM|GAP|LUECK/.test(`${c.dataGapRisk} ${matrixText(c)}`.toUpperCase())) },
-    { label: "EB Risk", count: countWhere(candidates, (c) => matrixText(c).includes("EB_RISK")) },
-    { label: "Secondary Eclipse", count: countWhere(candidates, (c) => /SECONDARY|ECLIPSE/.test(`${c.secondaryEclipse} ${matrixText(c)}`.toUpperCase()) && String(c.secondaryEclipse || "").toUpperCase() !== "NO") },
+    { label: tr("Datenlücken", "Data gaps", "Lacunes de données"), count: countWhere(candidates, (c) => /HIGH|MEDIUM|GAP|LUECK/.test(`${c.dataGapRisk} ${matrixText(c)}`.toUpperCase())) },
+    { label: tr("EB-Risiko", "EB risk", "Risque EB"), count: countWhere(candidates, (c) => matrixText(c).includes("EB_RISK")) },
+    { label: tr("Sekundäre Bedeckung", "Secondary eclipse", "Éclipse secondaire"), count: countWhere(candidates, (c) => /SECONDARY|ECLIPSE/.test(`${c.secondaryEclipse} ${matrixText(c)}`.toUpperCase()) && String(c.secondaryEclipse || "").toUpperCase() !== "NO") },
     { label: "V-Shape", count: countWhere(candidates, (c) => /V_SHAPE|V-SHAPE/.test(matrixText(c))) }
   ];
   const statusRows = countBuckets(candidates, statusLabels, matrixStatusBucket);
@@ -228,7 +228,7 @@ export function renderMatrixStats() {
         <h3>${copy.top}</h3>
         <div class="table-wrap">
           <table class="docs-table">
-            <thead><tr><th>TIC</th><th>Evidence</th><th>HZ</th><th>${copy.distanceColumn}</th><th>Status</th></tr></thead>
+            <thead><tr><th>TIC</th><th>${tr("Evidenz", "Evidence", "Preuves")}</th><th>HZ</th><th>${copy.distanceColumn}</th><th>${tr("Status", "Status", "Statut")}</th></tr></thead>
             <tbody>${top20.map((c) => `<tr><td><strong>TIC ${c.tic}</strong></td><td>${formatMaybe(c.evidenceScore, 0)}</td><td>${formatMaybe(c.hz)}</td><td>${c.distance} ly</td><td>${formatMaybe(c.matrixClass, c.matrixStatus)}</td></tr>`).join("")}</tbody>
           </table>
         </div>
