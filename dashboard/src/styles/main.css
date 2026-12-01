@@ -7476,7 +7476,56 @@
 
       @media (min-width: 769px) and (max-width: 1200px) {
         .app {
+          display: grid !important;
           grid-template-columns: 86px minmax(0, 1fr) !important;
+        }
+
+        /* Tablet: candidate filter chips wrap instead of running out of the panel. */
+        #tablePanel .filter-row {
+          flex-wrap: wrap !important;
+          overflow: visible !important;
+          gap: 6px !important;
+        }
+
+        #tablePanel .filter-row .small-button {
+          flex: 0 0 auto !important;
+          min-height: 32px !important;
+          white-space: nowrap !important;
+        }
+
+        /* Tablet: compact icon-only sidebar so labels never spill into the content. */
+        .sidebar {
+          position: sticky !important;
+          top: 0 !important;
+          height: 100vh !important;
+          width: 86px !important;
+          min-width: 0 !important;
+          align-items: center !important;
+          padding: 16px 10px !important;
+          overflow-x: hidden;
+        }
+
+        .brand {
+          justify-content: center;
+        }
+
+        .brand > div:last-child,
+        .nav button span,
+        .sidebar-button span,
+        .sidebar-note {
+          display: none !important;
+        }
+
+        .nav,
+        .sidebar-button {
+          width: 100% !important;
+        }
+
+        .nav button,
+        .sidebar-button {
+          justify-content: center !important;
+          padding-left: 0 !important;
+          padding-right: 0 !important;
         }
 
         .quad-grid {
@@ -7566,6 +7615,62 @@
         .quad-cell .map-frame {
           height: clamp(300px, 38vw, 420px) !important;
         }
+      }
+
+      /* Portrait tablets: the four windows stack in one column, all the same size. */
+      @media (min-width: 769px) and (max-width: 900px) {
+        .quad-grid {
+          grid-template-areas:
+            "candidates"
+            "details"
+            "lightcurve"
+            "starmap" !important;
+          grid-template-columns: minmax(0, 1fr) !important;
+          grid-template-rows: repeat(4, var(--quad-row-height)) !important;
+        }
+
+        /* Same width as the other windows (undo the phone edge-to-edge bleed). */
+        #tablePanel {
+          width: 100% !important;
+          max-width: 100% !important;
+          margin-right: 0 !important;
+          margin-left: 0 !important;
+        }
+
+        /* Card-style candidate rows: drop the fixed desktop column widths. */
+        #tablePanel th:nth-child(1),
+        #tablePanel td:nth-child(1),
+        #tablePanel th:nth-child(2),
+        #tablePanel td:nth-child(2),
+        #tablePanel th:nth-child(3),
+        #tablePanel td:nth-child(3),
+        #tablePanel th:nth-child(4),
+        #tablePanel td:nth-child(4),
+        #tablePanel th:nth-child(5),
+        #tablePanel td:nth-child(5),
+        #tablePanel th:nth-child(6),
+        #tablePanel td:nth-child(6) {
+          width: auto !important;
+        }
+      }
+
+      /* Keep the sidebar pinned while scrolling: body must not become a scroll container. */
+      @media (min-width: 769px) {
+        body {
+          overflow-x: clip !important;
+          overflow-y: visible !important;
+        }
+
+        .sidebar {
+          position: sticky !important;
+          top: 0 !important;
+          height: 100vh !important;
+          align-self: start;
+        }
+      }
+
+      .curve-detail-card .curve-img-wrap {
+        place-items: start center;
       }
 
       @media (max-width: 768px) {
