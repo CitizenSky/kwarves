@@ -73,28 +73,45 @@ export const globalAnalytics = {
 };
 
 export const tessMission = {
-  sourceCheckedAt: "2026-05-31",
+  sourceCheckedAt: "2026-12-02",
   sectorDurationDays: 27.4,
-  totalNumberedSectorsPlanned: 107,
+  totalNumberedSectorsPlanned: 134,
   primaryMissionSectors: 26,
   year8Description:
-    "Year 8 umfasst S97-S107; S97/98 sind 4-Orbit-Sektoren, danach folgen 9 gedrehte Ueberlappungssektoren.",
+    "Year 8 umfasst S97-S107, Year 9 S108-S121 (vorläufig); Sondersektor 1751 = 3I/ATLAS-Pointing im Januar 2026.",
   geometryDescription:
     "Sektor-Footprint ca. 24x96 Grad; 4 Kameras in Streifenanordnung, Sektorlänge typischerweise 27 Tage.",
+  // Year 8 and 9 (S97-S121), generated from tess-point sector mid-times (+-1 day); Year 9 pointings are provisional.
   year8Sectors: [
-    { sector: 97, start: "2025-09-15", end: "2025-11-09", arrangement: "Südpol (4 Orbits)" },
-    { sector: 98, start: "2025-11-09", end: "2026-01-05", arrangement: "Südpol (4 Orbits)" },
-    { sector: 99, start: "2026-01-05", end: "2026-02-02", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 100, start: "2026-02-02", end: "2026-03-01", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 101, start: "2026-03-01", end: "2026-03-27", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 102, start: "2026-03-27", end: "2026-04-21", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 103, start: "2026-04-21", end: "2026-05-17", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 104, start: "2026-05-17", end: "2026-06-13", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 105, start: "2026-06-13", end: "2026-07-11", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 106, start: "2026-07-11", end: "2026-08-09", arrangement: "Südpol, 40 Grad Roll/Shift" },
-    { sector: 107, start: "2026-08-09", end: "2026-09-07", arrangement: "Südpol, 40 Grad Roll/Shift" }
+    { sector: 97, start: "2025-09-22", end: "2025-11-09", arrangement: "Südhimmel, Boresight RA 41.7°, Dec -41.8°" },
+    { sector: 98, start: "2025-11-09", end: "2025-12-28", arrangement: "Südhimmel, Boresight RA 80.2°, Dec -31.1°" },
+    { sector: 99, start: "2025-12-28", end: "2026-02-01", arrangement: "Südhimmel, Boresight RA 157.2°, Dec -41.2°" },
+    { sector: 100, start: "2026-02-01", end: "2026-02-28", arrangement: "Südhimmel, Boresight RA 180.5°, Dec -51.9°" },
+    { sector: 101, start: "2026-02-28", end: "2026-03-26", arrangement: "Südhimmel, Boresight RA 209.0°, Dec -62.0°" },
+    { sector: 102, start: "2026-03-26", end: "2026-04-21", arrangement: "Südhimmel, Boresight RA 249.2°, Dec -68.7°" },
+    { sector: 103, start: "2026-04-21", end: "2026-05-17", arrangement: "Südhimmel, Boresight RA 297.5°, Dec -68.1°" },
+    { sector: 104, start: "2026-05-17", end: "2026-06-13", arrangement: "Südhimmel, Boresight RA 335.5°, Dec -60.8°" },
+    { sector: 105, start: "2026-06-13", end: "2026-07-11", arrangement: "Südhimmel, Boresight RA 2.6°, Dec -50.6°" },
+    { sector: 106, start: "2026-07-11", end: "2026-08-09", arrangement: "Südhimmel, Boresight RA 25.0°, Dec -40.1°" },
+    { sector: 107, start: "2026-08-09", end: "2026-09-06", arrangement: "Südhimmel, Boresight RA 45.9°, Dec -31.2°" },
+    { sector: 108, start: "2026-09-06", end: "2026-10-04", arrangement: "Südhimmel, Boresight RA 66.3°, Dec -25.2°" },
+    { sector: 109, start: "2026-10-04", end: "2026-10-31", arrangement: "Südhimmel, Boresight RA 86.4°, Dec -22.7°" },
+    { sector: 110, start: "2026-10-31", end: "2026-11-26", arrangement: "Südhimmel, Boresight RA 106.1°, Dec -23.8°" },
+    { sector: 111, start: "2026-11-26", end: "2026-12-22", arrangement: "Südhimmel, Boresight RA 125.5°, Dec -28.3°" },
+    { sector: 112, start: "2026-12-22", end: "2027-01-17", arrangement: "Südhimmel, Boresight RA 145.2°, Dec -35.7°" },
+    { sector: 113, start: "2027-01-17", end: "2027-02-13", arrangement: "Südhimmel, Boresight RA 166.5°, Dec -45.5°" },
+    { sector: 114, start: "2027-02-13", end: "2027-03-14", arrangement: "Südhimmel, Boresight RA 192.2°, Dec -56.6°" },
+    { sector: 115, start: "2027-03-14", end: "2027-04-11", arrangement: "Südhimmel, Boresight RA 219.6°, Dec -16.1°" },
+    { sector: 116, start: "2027-04-11", end: "2027-05-10", arrangement: "Südhimmel, Boresight RA 288.2°, Dec -23.3°" },
+    { sector: 117, start: "2027-05-10", end: "2027-06-06", arrangement: "Nordhimmel, Boresight RA 251.6°, Dec 32.3°" },
+    { sector: 118, start: "2027-06-06", end: "2027-07-03", arrangement: "Nordhimmel, Boresight RA 269.1°, Dec 30.6°" },
+    { sector: 119, start: "2027-07-03", end: "2027-07-28", arrangement: "Nordhimmel, Boresight RA 274.2°, Dec 61.9°" },
+    { sector: 120, start: "2027-07-28", end: "2027-08-23", arrangement: "Nordhimmel, Boresight RA 278.2°, Dec 63.0°" },
+    { sector: 121, start: "2027-08-23", end: "2027-09-19", arrangement: "Nordhimmel, Boresight RA 281.2°, Dec 64.7°" }
   ]
 };
+
+export const SPECIAL_SECTOR_LABELS = { 1751: "3I/ATLAS" };
 
 export const tessYear8SectorSet = new Set(tessMission.year8Sectors.map((item) => item.sector));
 
