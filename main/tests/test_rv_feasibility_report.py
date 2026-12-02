@@ -38,6 +38,9 @@ class RvFeasibilityReportTest(unittest.TestCase):
         self.assertEqual(report.verdict({'catalogueStatus': 'CATALOGUE_FALSE_POSITIVE'}), 'FP')
         self.assertEqual(report.verdict({'investigationStatus': 'COMPLETED_CONFIRMED'}), 'A')
         self.assertEqual(report.verdict({'transitEvidenceStatus': 'SUPPORTS'}), 'A')
+        self.assertEqual(report.verdict({'transitEvidenceStatus': 'SUPPORTS'}, ['SECONDARY_DIP_REQUIRES_REVIEW']), 'B')
+        self.assertEqual(report.verdict({'transitEvidenceStatus': 'SUPPORTS'}, ['ODD_EVEN_MISMATCH']), 'B')
+        self.assertEqual(report.verdict({'transitEvidenceStatus': 'SUPPORTS'}, ['GAIA_EXCESS_NOISE_REQUIRES_CONTEXT']), 'A')
         self.assertEqual(report.verdict({'matrixStatus': 'NEEDS_MORE_DATA'}), 'B')
 
     def test_report_has_one_table_and_short_text_without_table_numbers(self):

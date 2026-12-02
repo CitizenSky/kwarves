@@ -69,7 +69,7 @@ METHODOLOGY = """## Methodik
 - **Odd-Even-Test:** vergleicht die Tiefe gerader und ungerader Transits. Deutlich verschiedene Tiefen sprechen für einen Bedeckungsveränderlichen mit doppelter Periode.
 - **Lomb-Scargle-Periodogramm:** sucht sinusförmige Variabilität und damit Rotation oder Aktivität des Sterns, die einen Transit vortäuschen oder überdecken kann.
 - **RV-Abschätzung:** Mp_est = 2,69 · Rp^0,93 (Weiss & Marcy 2014); K = 0,0895 m/s · Mp_est · M★^(−2/3) · (P / 365,25 d)^(−1/3) mit e = 0 und sin i = 1. „RV machbar“: ja bei K ≥ 3 m/s, grenzwertig bei 1 ≤ K < 3 m/s, sonst nein. M★ und Vmag stammen aus der Datenbank oder dem TIC-Katalog; fehlende Werte werden nicht geschätzt (–).
-- **Urteil:** A = bestätigter Planet oder Transit durch die Evidenz gestützt; B = Signal noch nicht ausreichend belegt; FP = False Positive laut Prüfung oder Katalog. Bestandene Standardprüfungen werden nicht aufgeführt, nur Auffälligkeiten.
+- **Urteil:** A = bestätigter Planet, oder Transit durch die Evidenz gestützt ohne Hinweis auf sekundäre Verdunkelung oder Odd-Even-Abweichung; B = Signal noch nicht ausreichend belegt oder Hinweis auf einen Bedeckungsveränderlichen; FP = False Positive laut Prüfung oder Katalog. Bestandene Standardprüfungen werden nicht aufgeführt, nur Auffälligkeiten.
 """
 
 
@@ -124,12 +124,18 @@ def fmt(value: float | None) -> str:
     return MISSING if value is None else f"{value:.2f}"
 
 
-def verdict(candidate: dict[str, Any]) -> str:
+# Eclipsing-binary indicators that keep a supported signal out of class A.
+EB_FLAGS = {"SECONDARY_DIP_REQUIRES_REVIEW", "ODD_EVEN_MISMATCH"}
+
+
+def verdict(candidate: dict[str, Any], flags: Iterable[str] = ()) -> str:
+    """A = confirmed, or supported transit without eclipsing-binary indicators; FP = false positive; else B."""
     if (candidate.get("matrixStatus") == "FP" or candidate.get("matrixColor") == "RED"
             or candidate.get("catalogueStatus") == "CATALOGUE_FALSE_POSITIVE"):
         return "FP"
-    if (candidate.get("investigationStatus") == "COMPLETED_CONFIRMED"
-            or candidate.get("transitEvidenceStatus") == "SUPPORTS"):
+    if candidate.get("investigationStatus") == "COMPLETED_CONFIRMED":
+        return "A"
+    if candidate.get("transitEvidenceStatus") == "SUPPORTS" and not EB_FLAGS.intersection(flags):
         return "A"
     return "B"
 
@@ -230,7 +236,8 @@ def build_stars(tics: list[int], dashboard: Path, stellar: dict[int, dict[str, f
         if candidate is None:
             raise SystemExit(f"TIC {tic} ist nicht in {dashboard / 'candidates-summary.json'} enthalten.")
         detail = load_detail(dashboard, candidate)
-        code = verdict(candidate)
+        flags = review_flags(candidate, detail)
+        code = verdict(candidate, flags)
         values = stellar.get(tic, {})
         stars.append(Star(
             tic=tic,
@@ -240,7 +247,7 @@ def build_stars(tics: list[int], dashboard: Path, stellar: dict[int, dict[str, f
             vmag=values.get("vmag"),
             status=str(candidate.get("matrixStatus") or candidate.get("status") or MISSING),
             verdict=code,
-            reason=main_reason(code, review_flags(candidate, detail)),
+            reason=main_reason(code, flags),
             next_step=str(candidate.get("nextStep") or "").strip(),
         ))
     return stars
@@ -310,7 +317,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     if args.verdict:
         candidates = load_dashboard(args.dashboard)
-        tics = sorted(tic for tic, candidate in candidates.items() if verdict(candidate) == args.verdict)
+        tics = sorted(tic for tic, candidate in candidates.items()
+                      if verdict(candidate, review_flags(candidate, load_detail(args.dashboard, candidate))) == args.verdict)
         if not tics:
             raise SystemExit(f"Keine Kandidaten mit Urteil {args.verdict}.")
     else:
