@@ -11,6 +11,7 @@ export function recheckChip(candidate) {
     LIVE_NOW: "live",
     UPCOMING: "upcoming",
     WAITING_DATA: "waiting",
+    FFI_DATA_AVAILABLE: "waiting",
     NO_PLANNED_RECHECK: "none"
   }[status] || "none";
   return `<span class="recheck-chip ${cls}">${status}</span>`;

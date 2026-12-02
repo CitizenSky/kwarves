@@ -1,4 +1,4 @@
-import { state, SUPPORTED_LANGS, LANGUAGE_KEY, LANGUAGE_LOCALES, tessMission } from './state.js';
+import { state, SUPPORTED_LANGS, LANGUAGE_KEY, LANGUAGE_LOCALES, tessMission, SPECIAL_SECTOR_LABELS } from './state.js';
 
 export const I18N = {
   de: {
@@ -189,7 +189,7 @@ export const I18N = {
     tess_status_running: "S{sector} läuft aktuell. Restdauer ca. {days} Tage bis {date}.",
     tess_status_next: "Nächster Sektor ist S{sector} und startet in ca. {days} Tagen ({date}).",
     tess_sector_next: "S{sector} (nächster)",
-    tess_updated_at: "Quellenstand: {date} (HEASARC + MIT TESS Year 8).",
+    tess_updated_at: "Quellenstand: {date} (tess-point, TESS Year 8/9).",
     color_plus_violet: "{base} + HZ",
     color_green_violet: "Grün + HZ",
     not_hz: "nicht HZ",
@@ -242,7 +242,7 @@ export const I18N = {
     toast_hints: "Tipps: Links nav nutzen, Karte klicken, TESS-Panel für Sektorplanung, Impressum für Hinweise, Admin für Statistik. UI {version}",
     admin_country_source_unknown: "nicht aufgelöst",
     admin_country_source_unavailable: "nicht verfügbar",
-    year8_description: "Year 8 umfasst S97-S107; S97/98 sind 4-Orbit-Sektoren, danach folgen 9 gedrehte Ueberlappungssektoren.",
+    year8_description: "Year 8 umfasst S97–S107, Year 9 S108–S121 (vorläufig). Sondersektor 1751 = 3I/ATLAS-Pointing im Januar 2026.",
     geometry_description: "Sektor-Footprint ca. 24x96 Grad; 4 Kameras in Streifenanordnung, Sektorlänge typischerweise 27 Tage."
   },
   en: {
@@ -433,7 +433,7 @@ export const I18N = {
     tess_status_running: "S{sector} is currently running. About {days} days left until {date}.",
     tess_status_next: "Next sector is S{sector} and starts in about {days} days ({date}).",
     tess_sector_next: "S{sector} (next)",
-    tess_updated_at: "Data source check: {date} (HEASARC + MIT TESS Year 8).",
+    tess_updated_at: "Data source check: {date} (tess-point, TESS Year 8/9).",
     color_plus_violet: "{base} + HZ",
     color_green_violet: "Green + HZ",
     not_hz: "not HZ",
@@ -486,7 +486,7 @@ export const I18N = {
     toast_hints: "Tips: use left nav, click map points, use TESS panel for sector planning, Legal panel for notes, Admin for stats. UI {version}",
     admin_country_source_unknown: "not resolved",
     admin_country_source_unavailable: "not available",
-    year8_description: "Year 8 includes S97-S107; S97/98 are 4-orbit sectors, followed by 9 rotated overlap sectors.",
+    year8_description: "Year 8 covers S97–S107, Year 9 S108–S121 (provisional). Special sector 1751 = 3I/ATLAS pointing in January 2026.",
     geometry_description: "Sector footprint about 24x96 deg; 4 cameras in strip layout, typical sector duration about 27 days."
   },
   fr: {
@@ -677,7 +677,7 @@ export const I18N = {
     tess_status_running: "S{sector} est en cours. Environ {days} jours restants jusqu'au {date}.",
     tess_status_next: "Le prochain secteur est S{sector} et commence dans environ {days} jours ({date}).",
     tess_sector_next: "S{sector} (prochain)",
-    tess_updated_at: "Date des sources: {date} (HEASARC + MIT TESS Year 8).",
+    tess_updated_at: "Date des sources: {date} (tess-point, TESS année 8/9).",
     color_plus_violet: "{base} + HZ",
     color_green_violet: "Vert + HZ",
     not_hz: "pas HZ",
@@ -730,7 +730,7 @@ export const I18N = {
     toast_hints: "Astuces: utilisez la navigation à gauche, cliquez la carte, utilisez le panneau TESS pour la planification, Mentions Légales pour les notes, Admin pour les stats. UI {version}",
     admin_country_source_unknown: "non résolu",
     admin_country_source_unavailable: "indisponible",
-    year8_description: "L'année 8 couvre S97-S107; S97/98 sont des secteurs à 4 orbites, suivis de 9 secteurs de recouvrement tournes.",
+    year8_description: "L'année 8 couvre S97–S107, l'année 9 S108–S121 (provisoire). Secteur spécial 1751 = pointage 3I/ATLAS en janvier 2026.",
     geometry_description: "Empreinte secteur env. 24x96 deg; 4 caméras en bande, durée typique d'un secteur env. 27 jours."
   }
 };
@@ -1056,7 +1056,8 @@ export function normalizeSectorList(values) {
     const number = Number(value);
     if (!Number.isFinite(number)) return;
     const sector = Math.round(number);
-    if (sector < 1 || sector > tessMission.totalNumberedSectorsPlanned) return;
+    // numbered sectors, plus special pointings such as 1751 (3I/ATLAS)
+    if (sector < 1 || (sector > tessMission.totalNumberedSectorsPlanned && !SPECIAL_SECTOR_LABELS[sector])) return;
     if (seen.has(sector)) return;
     seen.add(sector);
     normalized.push(sector);
@@ -1084,7 +1085,7 @@ export function buildTessScheduleState() {
 export function formatSectorList(sectors, maxItems = 9) {
   const list = normalizeSectorList(sectors);
   if (!list.length) return "-";
-  const shown = list.slice(0, maxItems).map((sector) => "S" + sector);
+  const shown = list.slice(0, maxItems).map((sector) => (SPECIAL_SECTOR_LABELS[sector] ? `S${sector} (${SPECIAL_SECTOR_LABELS[sector]})` : "S" + sector));
   const suffix = list.length > maxItems ? " +" + (list.length - maxItems) : "";
   return shown.join(", ") + suffix;
 }

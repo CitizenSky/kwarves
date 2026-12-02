@@ -30,7 +30,8 @@ export function renderVisitorTimeline() {
       ["LIVE_NOW", countWhere(candidates, (c) => c.recheckStatus === "LIVE_NOW"), "aktueller laufender Sektor"],
       ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "kommende Beobachtung geplant"],
       ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "Datenveröffentlichung abwarten"],
-      ["Year-8-Treffer", year8, "geometrische Recheck-Hinweise"],
+      ["FFI_DATA_AVAILABLE", countWhere(candidates, (c) => c.recheckStatus === "FFI_DATA_AVAILABLE"), "Stern nur in Vollbild-Daten (FFI), nicht in unserer 2-Minuten-Analyse"],
+      ["Sektoren ab S97 im Blickfeld", year8, "Kamera-Footprint laut tess-point"],
       ["Neue Sektoren", newSectors, "später für Rechecks nutzbar"]
     ],
     en: [
@@ -38,7 +39,8 @@ export function renderVisitorTimeline() {
       ["LIVE_NOW", countWhere(candidates, (c) => c.recheckStatus === "LIVE_NOW"), "current running sector"],
       ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "upcoming observation planned"],
       ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "waiting for data release"],
-      ["Year-8 hits", year8, "geometric recheck hints"],
+      ["FFI_DATA_AVAILABLE", countWhere(candidates, (c) => c.recheckStatus === "FFI_DATA_AVAILABLE"), "star only in full-frame images (FFI), not in our 2-min analysis"],
+      ["Sectors from S97 on silicon", year8, "camera footprint from tess-point"],
       ["New sectors", newSectors, "usable for later rechecks"]
     ],
     fr: [
@@ -46,7 +48,8 @@ export function renderVisitorTimeline() {
       ["LIVE_NOW", countWhere(candidates, (c) => c.recheckStatus === "LIVE_NOW"), "secteur actuellement en cours"],
       ["UPCOMING", countWhere(candidates, (c) => c.recheckStatus === "UPCOMING"), "observation à venir planifiée"],
       ["WAITING_DATA", countWhere(candidates, (c) => c.recheckStatus === "WAITING_DATA"), "attente de la publication des données"],
-      ["Correspondances année 8", year8, "indices géométriques de revérification"],
+      ["FFI_DATA_AVAILABLE", countWhere(candidates, (c) => c.recheckStatus === "FFI_DATA_AVAILABLE"), "étoile seulement dans les images plein champ (FFI), hors de notre analyse 2 min"],
+      ["Secteurs dès S97 sur le capteur", year8, "empreinte des caméras selon tess-point"],
       ["Nouveaux secteurs", newSectors, "utilisables pour des revérifications ultérieures"]
     ]
   };

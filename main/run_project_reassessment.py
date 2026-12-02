@@ -35,6 +35,7 @@ def main():
         ['main/publish_single_transits.py'],
         ['main/publish_gaia_dr4.py'],
         ['main/publish_plato_pic.py'],
+        ['main/publish_tess_recheck.py'],
         ['main/quality_control.py','--native']]
     state={'run':str(args.run_dir),'stages':[],'status':'RUNNING'}
     for number,command in enumerate(stages,1):

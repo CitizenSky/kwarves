@@ -280,6 +280,9 @@ export function buildCandidateCoverageModel(scheduleState) {
     } else if (candidate.recheckStatus === "UPCOMING") {
       statusText = `UPCOMING \u00b7 ${t("status_recheck_possible")}`;
       statusKey = "blue";
+    } else if (candidate.recheckStatus === "FFI_DATA_AVAILABLE") {
+      statusText = `FFI_DATA_AVAILABLE \u00b7 ${tr("Sektor nur als Vollbild-Daten (FFI) verfügbar: ", "Sector only available as full-frame images (FFI): ", "Secteur seulement en images plein champ (FFI) : ")}${formatSectorList(candidate.ffiOnlySectors || [])}`;
+      statusKey = "yellow";
     } else if (candidate.recheckStatus === "WAITING_DATA") {
       statusText = `WAITING_DATA \u00b7 ${t("status_waiting_data")}`;
       statusKey = "yellow";
