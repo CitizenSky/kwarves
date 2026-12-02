@@ -30,6 +30,7 @@ def main():
         ['main/build_candidate_matrix.py','--no-color-index'],
         ['dashboard/build_dashboard_data.py','--no-auto-update','--offline-cache','--require-complete'],
         ['main/publish_rv_feasibility.py','--refresh-tic'],
+        ['main/publish_earth_similarity.py'],
         ['main/quality_control.py','--native']]
     state={'run':str(args.run_dir),'stages':[],'status':'RUNNING'}
     for number,command in enumerate(stages,1):
