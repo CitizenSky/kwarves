@@ -41,7 +41,7 @@ from photometry_v3 import event, prepare  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "special" / "single_transits" / "single_transit_results.json"
-VERSION = "1.0.0"
+VERSION = "1.1.1"
 CONFIG = {
     "durations_days": [0.06, 0.09, 0.13, 0.18, 0.25, 0.35, 0.5, 0.7],
     "center_step_fraction": 0.25,   # box centre step as a fraction of the duration
@@ -60,6 +60,11 @@ CONFIG = {
     "period_grid_points": 6000,
     "duration_period_range": [0.5, 3.0],  # allowed P / P(duration, b=0): impact parameter and stellar errors
     "sap_disagreement_ratio": 0.5,
+    # PDCSAP removes the light of neighbours: depth_pdc should equal depth_sap / CROWDSAP. A PDC depth far
+    # from that means the cotrending (systematics shared with other stars) changed the dip.
+    "depth_consistency_range": [0.5, 2.0],
+    "blended_crowdsap": 0.8,        # less than 80 % of the aperture light from the target
+    "saturated_tmag": 6.0,          # brighter stars saturate; bleed columns and huge apertures
     "max_red_noise_factor": 3.0,    # stronger correlated noise around the event: systematics
     "gap_days": 0.1,
     "mask_min_visible_transits": 3, # only an established periodic signal is masked before the search                # data gaps this long start ramps (momentum dumps, downlinks)
@@ -120,7 +125,29 @@ def load_product(path: str, tic: int) -> dict:
         sigma = _robust_sigma(pdc)
         keep = pdc - np.median(pdc) < 5 * sigma if np.isfinite(sigma) else np.ones(len(pdc), bool)
         return {"time": time[keep], "flux": pdc[keep], "sap": sap[keep], "sector": int(hdul[0].header["SECTOR"]),
-                "product": Path(path).name, "cadence_seconds": float(np.median(np.diff(time)) * 86400)}
+                "product": Path(path).name, "cadence_seconds": float(np.median(np.diff(time)) * 86400),
+                "crowdsap": _header_number(hdul[1].header, "CROWDSAP"),
+                "tessmag": _header_number(hdul[0].header, "TESSMAG")}
+
+
+def _header_number(header, key: str) -> float | None:
+    try:
+        value = float(header.get(key))
+    except (TypeError, ValueError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def star_quality_flags(products: list[dict]) -> list[str]:
+    """Star-level warnings that make single events unreliable (saturation, blended aperture)."""
+    flags = []
+    tmag = [p.get("tessmag") for p in products if p.get("tessmag") is not None]
+    crowd = [p.get("crowdsap") for p in products if p.get("crowdsap") is not None]
+    if tmag and min(tmag) < CONFIG["saturated_tmag"]:
+        flags.append("SATURATED_STAR")
+    if crowd and min(crowd) < CONFIG["blended_crowdsap"]:
+        flags.append("BLENDED_APERTURE")
+    return flags
 
 
 def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict]]:
@@ -277,8 +304,16 @@ def find_events(products: list[dict], mask: list[dict] | None = None) -> list[di
             sap_fit = event(product["time"], product["sap"], center, duration)
             if sap_fit.get("status") == "MEASURED":
                 record["sapSnr"] = sap_fit["snr"]
-                if sap_fit["snr"] < CONFIG["sap_disagreement_ratio"] * fit["snr"]:
+                crowd = product.get("crowdsap")
+                # in a blended aperture the SAP dip is diluted by CROWDSAP, so its SNR is lower by that factor
+                if sap_fit["snr"] < CONFIG["sap_disagreement_ratio"] * fit["snr"] * (crowd if crowd and 0 < crowd < 1 else 1.0):
                     record["flags"].append("SAP_PDCSAP_DISAGREE")
+                if crowd and crowd > 0 and sap_fit["depth"] > 0:
+                    ratio = fit["depth"] / (sap_fit["depth"] / crowd)
+                    record["pdcToExpectedDepth"] = ratio
+                    low, high = CONFIG["depth_consistency_range"]
+                    if not low <= ratio <= high:
+                        record["flags"].append("SAP_PDCSAP_DEPTH_MISMATCH")
         if near_gap(product["time"], center, duration):
             record["flags"].append("NEAR_DATA_GAP")
         red = out_of_transit_red_noise(product["time"], product["flux"], center, duration)
@@ -409,6 +444,7 @@ def search_star(products: list[dict], *, tic: int, teff: float | None = None, rs
     if not products:
         record["status"] = "NO_DATA"
         return record
+    record["flags"] = star_quality_flags(products)
     events = find_events(products, mask)
     for item in events:
         item["planetRadiusEarth"] = planet_radius(item["depth"], rstar)

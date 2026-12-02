@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "version": "1.0.0",
+ "version": "1.1.1",
  "config": {
   "durations_days": [
    0.06,
@@ -31,15 +31,21 @@
    3.0
   ],
   "sap_disagreement_ratio": 0.5,
+  "depth_consistency_range": [
+   0.5,
+   2.0
+  ],
+  "blended_crowdsap": 0.8,
+  "saturated_tmag": 6.0,
   "max_red_noise_factor": 3.0,
   "gap_days": 0.1,
   "mask_min_visible_transits": 3
  },
- "generated": "2026-12-02T09:04:28+00:00",
+ "generated": "2026-12-02T17:09:58+00:00",
  "stars": {
   "25132999": {
    "tic": 25132999,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -97,11 +103,55 @@
     "mstar": 0.59368
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2018206045859-s0001-0000000025132999-0120-s_lc.fits",
+    "tess2018234235059-s0002-0000000025132999-0121-s_lc.fits",
+    "tess2018263035959-s0003-0000000025132999-0123-s_lc.fits",
+    "tess2018292075959-s0004-0000000025132999-0124-s_lc.fits",
+    "tess2018319095959-s0005-0000000025132999-0125-s_lc.fits",
+    "tess2018349182500-s0006-0000000025132999-0126-s_lc.fits",
+    "tess2019006130736-s0007-0000000025132999-0131-s_lc.fits",
+    "tess2019032160000-s0008-0000000025132999-0136-s_lc.fits",
+    "tess2019058134432-s0009-0000000025132999-0139-s_lc.fits",
+    "tess2019085135100-s0010-0000000025132999-0140-s_lc.fits",
+    "tess2019112060037-s0011-0000000025132999-0143-s_lc.fits",
+    "tess2019140104343-s0012-0000000025132999-0144-s_lc.fits",
+    "tess2019169103026-s0013-0000000025132999-0146-s_lc.fits",
+    "tess2020186164531-s0027-0000000025132999-0189-s_lc.fits",
+    "tess2020238165205-s0029-0000000025132999-0193-s_lc.fits",
+    "tess2020266004630-s0030-0000000025132999-0195-s_lc.fits",
+    "tess2020294194027-s0031-0000000025132999-0198-s_lc.fits",
+    "tess2020324010417-s0032-0000000025132999-0200-s_lc.fits",
+    "tess2020351194500-s0033-0000000025132999-0203-s_lc.fits",
+    "tess2021014023720-s0034-0000000025132999-0204-s_lc.fits",
+    "tess2021039152502-s0035-0000000025132999-0205-s_lc.fits",
+    "tess2021065132309-s0036-0000000025132999-0207-s_lc.fits",
+    "tess2021091135823-s0037-0000000025132999-0208-s_lc.fits",
+    "tess2021146024351-s0039-0000000025132999-0210-s_lc.fits",
+    "tess2023018032328-s0061-0000000025132999-0250-s_lc.fits",
+    "tess2023043185947-s0062-0000000025132999-0254-s_lc.fits",
+    "tess2023069172124-s0063-0000000025132999-0255-s_lc.fits",
+    "tess2023096110322-s0064-0000000025132999-0257-s_lc.fits",
+    "tess2023124020739-s0065-0000000025132999-0259-s_lc.fits",
+    "tess2023153011303-s0066-0000000025132999-0260-s_lc.fits",
+    "tess2023181235917-s0067-0000000025132999-0261-s_lc.fits",
+    "tess2023209231226-s0068-0000000025132999-0262-s_lc.fits",
+    "tess2023237165326-s0069-0000000025132999-0264-s_lc.fits",
+    "tess2024353092137-s0087-0000000025132999-0284-s_lc.fits",
+    "tess2025014115807-s0088-0000000025132999-0285-s_lc.fits",
+    "tess2025042113628-s0089-0000000025132999-0286-s_lc.fits",
+    "tess2025071122000-s0090-0000000025132999-0287-s_lc.fits",
+    "tess2025154050500-s0093-0000000025132999-0290-s_lc.fits",
+    "tess2025180145000-s0094-0000000025132999-0291-s_lc.fits",
+    "tess2025232030459-s0096-0000000025132999-0293-s_lc.fits",
+    "tess2025258001959-s0097-0000000025132999-0294-s_lc.fits",
+    "tess2025312202959-s0098-0000000025132999-0298-s_lc.fits"
+   ]
   },
   "26889462": {
    "tic": 26889462,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -118,11 +168,14 @@
     "mstar": 0.63
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019279210107-s0017-0000000026889462-0161-s_lc.fits"
+   ]
   },
   "27986872": {
    "tic": 27986872,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -139,11 +192,14 @@
     "mstar": 0.64
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2018263035959-s0003-0000000027986872-0123-s_lc.fits"
+   ]
   },
   "39023739": {
    "tic": 39023739,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -160,11 +216,14 @@
     "mstar": 0.608489
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019357164649-s0020-0000000039023739-0165-s_lc.fits"
+   ]
   },
   "52075663": {
    "tic": 52075663,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -185,11 +244,18 @@
     "mstar": 0.68
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2018234235059-s0002-0000000052075663-0121-s_lc.fits",
+    "tess2020186164531-s0027-0000000052075663-0189-s_lc.fits",
+    "tess2020212050318-s0028-0000000052075663-0190-s_lc.fits",
+    "tess2023181235917-s0067-0000000052075663-0261-s_lc.fits",
+    "tess2023209231226-s0068-0000000052075663-0262-s_lc.fits"
+   ]
   },
   "68582245": {
    "tic": 68582245,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "SYSTEMATICS_ONLY",
    "events": [
     {
@@ -203,9 +269,11 @@
      "sector": 47,
      "product": "tess2021364111932-s0047-0000000068582245-0218-s_lc.fits",
      "flags": [
-      "SAP_PDCSAP_DISAGREE"
+      "SAP_PDCSAP_DISAGREE",
+      "SAP_PDCSAP_DEPTH_MISMATCH"
      ],
      "sapSnr": 1.281069,
+     "pdcToExpectedDepth": 5.072146,
      "outOfTransitRedNoise": 2.679088,
      "planetRadiusEarth": 4.097537,
      "periodFromDurationDays": 10.083147
@@ -228,11 +296,17 @@
     "mstar": 0.63
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019357164649-s0020-0000000068582245-0165-s_lc.fits",
+    "tess2021310001228-s0045-0000000068582245-0216-s_lc.fits",
+    "tess2021364111932-s0047-0000000068582245-0218-s_lc.fits",
+    "tess2022357055054-s0060-0000000068582245-0249-s_lc.fits"
+   ]
   },
   "73494569": {
    "tic": 73494569,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "SYSTEMATICS_ONLY",
    "events": [
     {
@@ -272,11 +346,17 @@
     "mstar": 0.55409
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2022057073128-s0049-0000000073494569-0221-s_lc.fits",
+    "tess2022085151738-s0050-0000000073494569-0222-s_lc.fits",
+    "tess2024058030222-s0076-0000000073494569-0271-s_lc.fits",
+    "tess2024085201119-s0077-0000000073494569-0272-s_lc.fits"
+   ]
   },
   "75878355": {
    "tic": 75878355,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "DUO_TRANSIT",
    "events": [
     {
@@ -291,6 +371,7 @@
      "product": "tess2022138205153-s0052-0000000075878355-0224-s_lc.fits",
      "flags": [],
      "sapSnr": 46.715295,
+     "pdcToExpectedDepth": 0.998623,
      "outOfTransitRedNoise": 1.777649,
      "planetRadiusEarth": 8.326099,
      "periodFromDurationDays": 7.67336
@@ -307,6 +388,7 @@
      "product": "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits",
      "flags": [],
      "sapSnr": 66.916491,
+     "pdcToExpectedDepth": 0.970374,
      "outOfTransitRedNoise": 2.29759,
      "planetRadiusEarth": 8.050901,
      "periodFromDurationDays": 20.369157
@@ -407,6 +489,7 @@
     "product": "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits",
     "flags": [],
     "sapSnr": 66.916491,
+    "pdcToExpectedDepth": 0.970374,
     "outOfTransitRedNoise": 2.29759,
     "planetRadiusEarth": 8.050901,
     "periodFromDurationDays": 20.369157
@@ -418,12 +501,22 @@
      "duration": 0.12
     }
    ],
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2020160202036-s0026-0000000075878355-0188-s_lc.fits",
+    "tess2021175071901-s0040-0000000075878355-0211-s_lc.fits",
+    "tess2022138205153-s0052-0000000075878355-0224-s_lc.fits",
+    "tess2022164095748-s0053-0000000075878355-0226-s_lc.fits",
+    "tess2022190063128-s0054-0000000075878355-0227-s_lc.fits",
+    "tess2024003055635-s0074-0000000075878355-0269-s_lc.fits",
+    "tess2024142205832-s0079-0000000075878355-0274-s_lc.fits",
+    "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits"
+   ]
   },
   "165602000": {
    "tic": 165602000,
-   "version": "1.0.0",
-   "status": "SINGLE_TRANSIT",
+   "version": "1.1.1",
+   "status": "SYSTEMATICS_ONLY",
    "events": [
     {
      "time": 1714.608479,
@@ -435,8 +528,11 @@
      "redNoiseFactor": 1.260735,
      "sector": 15,
      "product": "tess2019226182529-s0015-0000000165602000-0151-s_lc.fits",
-     "flags": [],
+     "flags": [
+      "SAP_PDCSAP_DEPTH_MISMATCH"
+     ],
      "sapSnr": 13.819951,
+     "pdcToExpectedDepth": 0.311822,
      "outOfTransitRedNoise": 2.501773,
      "planetRadiusEarth": 1.614661,
      "periodFromDurationDays": 9.345205
@@ -473,9 +569,11 @@
      "product": "tess2022244194134-s0056-0000000165602000-0243-s_lc.fits",
      "flags": [
       "SAP_PDCSAP_DISAGREE",
+      "SAP_PDCSAP_DEPTH_MISMATCH",
       "NEAR_DATA_GAP"
      ],
      "sapSnr": 1.88212,
+     "pdcToExpectedDepth": 3.570364,
      "outOfTransitRedNoise": 2.237676,
      "planetRadiusEarth": 1.733117,
      "periodFromDurationDays": 9.345205
@@ -501,75 +599,11 @@
      "periodFromDurationDays": 3.10089
     }
    ],
-   "period": {
-    "minAllowedDays": 39.52,
-    "fromDurationDays": 9.3,
-    "allowedRanges": [
-     [
-      39.52,
-      39.52
-     ],
-     [
-      67.27,
-      67.34
-     ],
-     [
-      76.88,
-      76.88
-     ],
-     [
-      82.28,
-      82.28
-     ],
-     [
-      84.1,
-      84.1
-     ],
-     [
-      85.08,
-      85.18
-     ],
-     [
-      85.37,
-      85.37
-     ],
-     [
-      89.09,
-      90.12
-     ],
-     [
-      94.91,
-      95.57
-     ],
-     [
-      99.27,
-      99.39
-     ],
-     [
-      99.62,
-      99.62
-     ],
-     [
-      100.54,
-      100.65
-     ]
-    ],
-    "lowDays": 39.52,
-    "highDays": 1000.0
-   },
-   "hz": {
-    "optimistic": 0.732,
-    "conservative": 0.46,
-    "zones": {
-     "ZU_HEISS": 0.048,
-     "OPT_HZ_INNEN": 0.244,
-     "KONSERVATIVE_HZ": 0.46,
-     "OPT_HZ_AUSSEN": 0.028,
-     "ZU_KALT": 0.22
-    }
-   },
+   "period": null,
+   "hz": null,
    "flags": [
-    "DURATION_INCONSISTENT_WITH_GAPS"
+    "SATURATED_STAR",
+    "BLENDED_APERTURE"
    ],
    "evidencePoints": 0,
    "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
@@ -587,28 +621,48 @@
     "rstar": 0.714,
     "mstar": 0.67
    },
-   "leadEvent": {
-    "time": 1714.608479,
-    "durationDays": 0.13,
-    "depth": 0.00043,
-    "depthError": 3.5e-05,
-    "snr": 12.272297,
-    "filterSnr": 9.59432,
-    "redNoiseFactor": 1.260735,
-    "sector": 15,
-    "product": "tess2019226182529-s0015-0000000165602000-0151-s_lc.fits",
-    "flags": [],
-    "sapSnr": 13.819951,
-    "outOfTransitRedNoise": 2.501773,
-    "planetRadiusEarth": 1.614661,
-    "periodFromDurationDays": 9.345205
+   "maskedSignal": null,
+   "productErrors": [],
+   "productNames": [
+    "tess2019226182529-s0015-0000000165602000-0151-s_lc.fits",
+    "tess2022217014003-s0055-0000000165602000-0242-s_lc.fits",
+    "tess2022244194134-s0056-0000000165602000-0243-s_lc.fits",
+    "tess2024030031500-s0075-0000000165602000-0270-s_lc.fits",
+    "tess2024058030222-s0076-0000000165602000-0271-s_lc.fits",
+    "tess2024223182411-s0082-0000000165602000-0278-s_lc.fits",
+    "tess2024249191853-s0083-0000000165602000-0280-s_lc.fits"
+   ]
+  },
+  "165602023": {
+   "tic": 165602023,
+   "version": "1.1.1",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [
+    "SATURATED_STAR",
+    "BLENDED_APERTURE"
+   ],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    15
+   ],
+   "stellar": {
+    "teff": 3948.0,
+    "rstar": 0.69,
+    "mstar": 0.61
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019226182529-s0015-0000000165602023-0151-s_lc.fits"
+   ]
   },
   "230073581": {
    "tic": 230073581,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "SINGLE_TRANSIT",
    "events": [
     {
@@ -641,9 +695,11 @@
      "sector": 75,
      "product": "tess2024030031500-s0075-0000000230073581-0270-s_lc.fits",
      "flags": [
+      "SAP_PDCSAP_DEPTH_MISMATCH",
       "NEAR_DATA_GAP"
      ],
      "sapSnr": 7.002393,
+     "pdcToExpectedDepth": 0.406972,
      "outOfTransitRedNoise": 1.936554,
      "planetRadiusEarth": 1.675394,
      "periodFromDurationDays": 82.483504
@@ -659,10 +715,11 @@
      "sector": 75,
      "product": "tess2024030031500-s0075-0000000230073581-0270-s_lc.fits",
      "flags": [
-      "SAP_PDCSAP_DISAGREE",
+      "SAP_PDCSAP_DEPTH_MISMATCH",
       "NEAR_DATA_GAP"
      ],
      "sapSnr": 4.256271,
+     "pdcToExpectedDepth": 0.387818,
      "outOfTransitRedNoise": 1.670532,
      "planetRadiusEarth": 1.581035,
      "periodFromDurationDays": 82.483504
@@ -679,6 +736,7 @@
      "product": "tess2024170053053-s0080-0000000230073581-0275-s_lc.fits",
      "flags": [],
      "sapSnr": 8.099546,
+     "pdcToExpectedDepth": 0.563295,
      "outOfTransitRedNoise": 1.784027,
      "planetRadiusEarth": 2.297335,
      "periodFromDurationDays": 1.140252
@@ -813,16 +871,61 @@
     "product": "tess2024170053053-s0080-0000000230073581-0275-s_lc.fits",
     "flags": [],
     "sapSnr": 8.099546,
+    "pdcToExpectedDepth": 0.563295,
     "outOfTransitRedNoise": 1.784027,
     "planetRadiusEarth": 2.297335,
     "periodFromDurationDays": 1.140252
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019198215352-s0014-0000000230073581-0150-s_lc.fits",
+    "tess2019226182529-s0015-0000000230073581-0151-s_lc.fits",
+    "tess2019253231442-s0016-0000000230073581-0152-s_lc.fits",
+    "tess2019279210107-s0017-0000000230073581-0161-s_lc.fits",
+    "tess2019306063752-s0018-0000000230073581-0162-s_lc.fits",
+    "tess2019331140908-s0019-0000000230073581-0164-s_lc.fits",
+    "tess2019357164649-s0020-0000000230073581-0165-s_lc.fits",
+    "tess2020020091053-s0021-0000000230073581-0167-s_lc.fits",
+    "tess2020078014623-s0023-0000000230073581-0177-s_lc.fits",
+    "tess2020106103520-s0024-0000000230073581-0180-s_lc.fits",
+    "tess2020133194932-s0025-0000000230073581-0182-s_lc.fits",
+    "tess2020160202036-s0026-0000000230073581-0188-s_lc.fits",
+    "tess2021175071901-s0040-0000000230073581-0211-s_lc.fits",
+    "tess2021204101404-s0041-0000000230073581-0212-s_lc.fits",
+    "tess2021364111932-s0047-0000000230073581-0218-s_lc.fits",
+    "tess2022027120115-s0048-0000000230073581-0219-s_lc.fits",
+    "tess2022057073128-s0049-0000000230073581-0221-s_lc.fits",
+    "tess2022085151738-s0050-0000000230073581-0222-s_lc.fits",
+    "tess2022112184951-s0051-0000000230073581-0223-s_lc.fits",
+    "tess2022138205153-s0052-0000000230073581-0224-s_lc.fits",
+    "tess2022164095748-s0053-0000000230073581-0226-s_lc.fits",
+    "tess2022190063128-s0054-0000000230073581-0227-s_lc.fits",
+    "tess2022217014003-s0055-0000000230073581-0242-s_lc.fits",
+    "tess2022244194134-s0056-0000000230073581-0243-s_lc.fits",
+    "tess2022273165103-s0057-0000000230073581-0245-s_lc.fits",
+    "tess2022302161335-s0058-0000000230073581-0247-s_lc.fits",
+    "tess2022330142927-s0059-0000000230073581-0248-s_lc.fits",
+    "tess2022357055054-s0060-0000000230073581-0249-s_lc.fits",
+    "tess2023341045131-s0073-0000000230073581-0268-s_lc.fits",
+    "tess2024003055635-s0074-0000000230073581-0269-s_lc.fits",
+    "tess2024030031500-s0075-0000000230073581-0270-s_lc.fits",
+    "tess2024058030222-s0076-0000000230073581-0271-s_lc.fits",
+    "tess2024085201119-s0077-0000000230073581-0272-s_lc.fits",
+    "tess2024114025118-s0078-0000000230073581-0273-s_lc.fits",
+    "tess2024142205832-s0079-0000000230073581-0274-s_lc.fits",
+    "tess2024170053053-s0080-0000000230073581-0275-s_lc.fits",
+    "tess2024196212429-s0081-0000000230073581-0276-s_lc.fits",
+    "tess2024223182411-s0082-0000000230073581-0278-s_lc.fits",
+    "tess2024249191853-s0083-0000000230073581-0280-s_lc.fits",
+    "tess2024274222008-s0084-0000000230073581-0281-s_lc.fits",
+    "tess2024300212641-s0085-0000000230073581-0282-s_lc.fits",
+    "tess2024326142117-s0086-0000000230073581-0283-s_lc.fits"
+   ]
   },
   "341573000": {
    "tic": 341573000,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "SYSTEMATICS_ONLY",
    "events": [
     {
@@ -848,7 +951,9 @@
    ],
    "period": null,
    "hz": null,
-   "flags": [],
+   "flags": [
+    "BLENDED_APERTURE"
+   ],
    "evidencePoints": 0,
    "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
    "sectors": [
@@ -864,11 +969,18 @@
     "mstar": 0.62
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2021175071901-s0040-0000000341573000-0211-s_lc.fits",
+    "tess2021364111932-s0047-0000000341573000-0218-s_lc.fits",
+    "tess2022164095748-s0053-0000000341573000-0226-s_lc.fits",
+    "tess2022357055054-s0060-0000000341573000-0249-s_lc.fits",
+    "tess2024003055635-s0074-0000000341573000-0269-s_lc.fits"
+   ]
   },
   "352786602": {
    "tic": 352786602,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -885,11 +997,14 @@
     "mstar": 0.62
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019279210107-s0017-0000000352786602-0161-s_lc.fits"
+   ]
   },
   "397367857": {
    "tic": 397367857,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -910,11 +1025,18 @@
     "mstar": 0.568665
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019306063752-s0018-0000000397367857-0162-s_lc.fits",
+    "tess2021232031932-s0042-0000000397367857-0213-s_lc.fits",
+    "tess2021258175143-s0043-0000000397367857-0214-s_lc.fits",
+    "tess2021284114741-s0044-0000000397367857-0215-s_lc.fits",
+    "tess2022302161335-s0058-0000000397367857-0247-s_lc.fits"
+   ]
   },
   "420658458": {
    "tic": 420658458,
-   "version": "1.0.0",
+   "version": "1.1.1",
    "status": "NO_EVENT",
    "events": [],
    "period": null,
@@ -935,7 +1057,14 @@
     "mstar": 0.66
    },
    "maskedSignal": null,
-   "productErrors": []
+   "productErrors": [],
+   "productNames": [
+    "tess2019306063752-s0018-0000000420658458-0162-s_lc.fits",
+    "tess2019331140908-s0019-0000000420658458-0164-s_lc.fits",
+    "tess2020133194932-s0025-0000000420658458-0182-s_lc.fits",
+    "tess2020160202036-s0026-0000000420658458-0188-s_lc.fits",
+    "tess2022164095748-s0053-0000000420658458-0226-s_lc.fits"
+   ]
   }
  }
 }
