@@ -8,8 +8,9 @@ import single_transit_search as sts  # noqa: E402
 
 
 def import_masterscript():
-    """masterscript_v2 imports lightkurve/astroquery at module level; stub them where not installed."""
-    for name, attrs in (("lightkurve", ("LightCurveCollection", "search_lightcurve", "search_tesscut")),
+    """masterscript_v2 imports pandas/lightkurve/astroquery at module level; the period-grid and BLS code
+    under test uses none of them, so they are stubbed where not installed (e.g. the CI quality job)."""
+    for name, attrs in (("pandas", ()), ("lightkurve", ("LightCurveCollection", "search_lightcurve", "search_tesscut")),
                         ("astroquery", ()), ("astroquery.mast", ("Catalogs", "Observations"))):
         try:
             importlib.import_module(name)
