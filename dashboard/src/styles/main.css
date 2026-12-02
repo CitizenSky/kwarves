@@ -5745,3 +5745,31 @@ tr.darkgreen {
   font-size: 12px;
   white-space: normal;
 }
+
+/* PLATO Input Catalogue context: catalogue and forecast, not an observation. */
+.plato-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--bg-secondary);
+}
+
+.plato-badge.plato-good {
+  color: #1d5fa8;
+  background: #e6effa;
+}
+
+.candidate-summary-item .plato-badge {
+  margin-left: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: normal;
+}

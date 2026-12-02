@@ -5,6 +5,7 @@ import { evaluateVvt } from './vvtScoring.js';
 import { isEarthLike } from './earthSimilarity.js';
 import { isSingleTransitDetection } from './singleTransit.js';
 import { hasGaiaReleaseFlag } from './gaiaReleases.js';
+import { isPlatoTarget } from './plato.js';
 
 function numberOrZero(value) {
   const number = Number(value ?? 0);
@@ -167,6 +168,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'gaia':
       // Gaia DR3/DR4 hint: companion solution, astrometric anomaly or Gaia eclipsing binary.
       return hasGaiaReleaseFlag(candidate);
+    case 'plato':
+      // Star observed by PLATO in its first long-pointing field (PIC catalogue, not yet an observation).
+      return isPlatoTarget(candidate);
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':

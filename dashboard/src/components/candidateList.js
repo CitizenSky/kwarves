@@ -9,6 +9,7 @@ import { catalogueBadge } from './catalogueStatus.js';
 import { rvFeasibilityView } from '../logic/rvFeasibility.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
+import { platoView } from '../logic/plato.js';
 import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 
 export function matchesCandidate(candidate, term) {
@@ -291,6 +292,8 @@ export function renderTable() {
     const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? "1T" : "2T"}</span>` : "";
     const gaia = gaiaReleaseView(candidate);
     const gaiaBadge = gaia?.review ? `<span class="gaia-badge ${gaia.className}" title="${gaia.title}">G4</span>` : "";
+    const plato = platoView(candidate);
+    const platoBadge = plato?.observed ? `<span class="plato-badge ${plato.className}" title="${plato.title}">PL</span>` : "";
     const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";
     const rv = rvFeasibilityView(candidate);
     const rvBadge = rv && ["GREEN", "ORANGE", "RED"].includes(rv.status) ? `<span class="rv-badge ${rv.className}" title="${rv.title}">RV</span>` : "";
@@ -304,7 +307,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${rvBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>

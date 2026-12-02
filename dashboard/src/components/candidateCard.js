@@ -8,6 +8,7 @@ import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js
 import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
+import { platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -173,6 +174,11 @@ function renderCandidateSummaryHeader(candidate) {
   if (gaia) {
     summaryItems.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`]);
     summaryItems.push([tr("Gaia-Abgleich", "Gaia comparison", "Comparaison Gaia"), `<span class="gaia-badge ${gaia.className}" title="${gaia.title}">${[gaia.label, ...gaia.flags].join(" · ")}</span>`]);
+  }
+  const plato = platoView(candidate);
+  if (plato) {
+    summaryItems.push(["PLATO", `<span class="plato-badge ${plato.className}" title="${plato.title}">${plato.summary}</span>`]);
+    if (plato.earthText || plato.flags.length) summaryItems.push([tr("PLATO-Prognose", "PLATO forecast", "Prévision PLATO"), [plato.earthText, ...plato.flags].filter(Boolean).join(" · ")]);
   }
   const measured = rvMeasurementLabel(candidate);
   if (measured) summaryItems.push([tr("RV-Messung", "RV measurement", "Mesure VR"), measured]);

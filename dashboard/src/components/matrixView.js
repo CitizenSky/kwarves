@@ -5,6 +5,7 @@ import { publicCandidatePool, publicVisibleCandidates } from './candidateList.js
 import { candidateChip } from './candidateCard.js';
 import { singleTransitView, isSingleTransitDetection } from '../logic/singleTransit.js';
 import { gaiaReleaseView, hasGaiaReleaseFlag } from '../logic/gaiaReleases.js';
+import { isPlatoTarget, platoView } from '../logic/plato.js';
 import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, isEarthLike } from '../logic/earthSimilarity.js';
 
 export function renderStatRows(rows, maxValue) {
@@ -76,6 +77,7 @@ export function renderMatrixStats() {
         total_earth_like: "erdähnlich (falls Planet)",
         total_single_transit: "Einzel-/Doppeltransits",
         total_gaia_flag: "Gaia DR3/DR4-Hinweise",
+        total_plato: "im PLATO-Feld",
         total_rv_needed: "RV benötigt",
         total_rejected: "abgelehnt",
         total_needs_more_data: "mehr Daten nötig"
@@ -90,6 +92,7 @@ export function renderMatrixStats() {
       earth: "Erdähnlichste Kandidaten (ESI, falls Planet)",
       single: "Einzel-/Doppeltransits (lange Perioden, Folgeziele)",
       gaia: "Gaia DR3/DR4-Abgleich (Prüffälle)",
+      plato: "Im PLATO-Feld LOPS2 (Katalog, Start 2027)",
       tess: "TESS-Abdeckung",
       distanceColumn: "Distanz",
       noHits: "Keine Treffer",
@@ -106,6 +109,7 @@ export function renderMatrixStats() {
         total_earth_like: "Earth-like (if planet)",
         total_single_transit: "single/duo transits",
         total_gaia_flag: "Gaia DR3/DR4 hints",
+        total_plato: "in PLATO field",
         total_rv_needed: "RV needed",
         total_rejected: "rejected",
         total_needs_more_data: "needs more data"
@@ -120,6 +124,7 @@ export function renderMatrixStats() {
       earth: "Most Earth-like candidates (ESI, if planet)",
       single: "Single/duo transits (long periods, follow-up targets)",
       gaia: "Gaia DR3/DR4 comparison (review cases)",
+      plato: "In PLATO field LOPS2 (catalogue, launch 2027)",
       tess: "TESS coverage",
       distanceColumn: "Distance",
       noHits: "No matches",
@@ -136,6 +141,7 @@ export function renderMatrixStats() {
         total_earth_like: "analogues terrestres (si planète)",
         total_single_transit: "transits uniques/doubles",
         total_gaia_flag: "indices Gaia DR3/DR4",
+        total_plato: "dans le champ PLATO",
         total_rv_needed: "RV requis",
         total_rejected: "rejetés",
         total_needs_more_data: "données supplémentaires requises"
@@ -150,6 +156,7 @@ export function renderMatrixStats() {
       earth: "Candidats les plus proches de la Terre (ESI, si planète)",
       single: "Transits uniques/doubles (longues périodes, cibles de suivi)",
       gaia: "Comparaison Gaia DR3/DR4 (cas à examiner)",
+      plato: "Dans le champ PLATO LOPS2 (catalogue, lancement 2027)",
       tess: "Couverture TESS",
       distanceColumn: "Distance",
       noHits: "Aucun résultat",
@@ -219,6 +226,11 @@ export function renderMatrixStats() {
       || (Number(b.singleTransitSearch?.snr) || 0) - (Number(a.singleTransitSearch?.snr) || 0))
     .slice(0, 30);
   const gaiaRows = candidates.filter(hasGaiaReleaseFlag).slice(0, 40);
+  // HZ candidates first, then by forecast Earth-size SNR
+  const platoRows = candidates.filter(isPlatoTarget)
+    .sort((a, b) => (Number(isHabitableZoneCandidate(b)) - Number(isHabitableZoneCandidate(a)))
+      || (Number(b.platoPic?.earthTransitSnr) || 0) - (Number(a.platoPic?.earthTransitSnr) || 0))
+    .slice(0, 40);
   const coverageTop = [...candidates]
     .filter((candidate) => expectedTransits(candidate) > 0)
     .sort((a, b) => Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
@@ -240,6 +252,7 @@ export function renderMatrixStats() {
     ["total_earth_like", countWhere(candidates, isEarthLike)],
     ["total_single_transit", countWhere(candidates, isSingleTransitDetection)],
     ["total_gaia_flag", countWhere(candidates, hasGaiaReleaseFlag)],
+    ["total_plato", countWhere(candidates, isPlatoTarget)],
     ["total_rv_needed", countWhere(candidates, isRvNeeded)],
     ["total_rejected", countWhere(candidates, (c) => matrixStatusBucket(c) === "REJECTED" || c.color === "red")],
     ["total_needs_more_data", countWhere(candidates, (c) => matrixStatusBucket(c) === "NEEDS_MORE_DATA")]
@@ -313,6 +326,19 @@ export function renderMatrixStats() {
               const view = gaiaReleaseView(c);
               return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${view.dr3Label}</td><td>${view.dr4Label}</td><td>${[view.label, ...view.flags].join(" · ")}</td></tr>`;
             }).join("") : `<tr><td colspan="4" class="muted">${copy.noHits}</td></tr>`}</tbody>
+          </table>
+        </div>
+      </article>
+      <article class="matrix-stat-box">
+        <h3>${copy.plato}</h3>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>TIC</th><th>HZ</th><th>${tr("Kameras", "Cameras", "Caméras")}</th><th>ppm/√h</th><th>${tr("Erde SNR", "Earth SNR", "SNR Terre")}</th><th>${tr("Hinweise", "Notes", "Remarques")}</th></tr></thead>
+            <tbody>${platoRows.length ? platoRows.map((c) => {
+              const view = platoView(c);
+              const pic = c.platoPic || {};
+              return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${hzDisplayLabel(c)}</td><td>${pic.cameras ?? "-"}</td><td>${pic.nsrPpmSqrtHour ? Math.round(pic.nsrPpmSqrtHour) : "-"}</td><td>${pic.earthTransitSnr ?? "-"}</td><td>${view.flags.join(" · ") || "-"}</td></tr>`;
+            }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
           </table>
         </div>
       </article>
