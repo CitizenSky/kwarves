@@ -5682,3 +5682,33 @@ tr.darkgreen {
   border-style: dashed;
   opacity: 0.8;
 }
+
+/* Single-transit search: lone or paired events, follow-up targets and not evidence. */
+.single-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--bg-secondary);
+}
+
+.single-badge.single-single-transit,
+.single-badge.single-duo-transit,
+.single-badge.single-multi-transit {
+  color: #6b3fa0;
+  background: #f1eafa;
+}
+
+.candidate-summary-item .single-badge {
+  margin-left: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: normal;
+}

@@ -7,6 +7,7 @@ import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
 import { rvFeasibilityView } from '../logic/rvFeasibility.js';
+import { singleTransitView } from '../logic/singleTransit.js';
 import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 
 export function matchesCandidate(candidate, term) {
@@ -285,6 +286,8 @@ export function renderTable() {
     const hzUncertain = isHzPeriodUncertain(candidate);
     const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain ? " hz-uncertain" : ""}"${hzUncertain ? ` title="${hzUncertaintyNote()}"` : ""}>${candidate.hz}${hzUncertain ? " ?" : ""}</span>` : "";
     const earth = isEarthLike(candidate) ? earthSimilarityView(candidate) : null;
+    const single = singleTransitView(candidate);
+    const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? "1T" : "2T"}</span>` : "";
     const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";
     const rv = rvFeasibilityView(candidate);
     const rvBadge = rv && ["GREEN", "ORANGE", "RED"].includes(rv.status) ? `<span class="rv-badge ${rv.className}" title="${rv.title}">RV</span>` : "";
@@ -298,7 +301,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${rvBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${singleBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>

@@ -148,12 +148,19 @@ QUALITY_BITMASK  = "default"
 MIN_PERIOD       = 0.5
 MAX_PERIOD       = float(os.environ.get("MAX_PERIOD", "80.0"))
 HZ_PERIOD_BUFFER = float(os.environ.get("HZ_PERIOD_BUFFER", "1.15"))
-MAX_HZ_PERIOD    = float(os.environ.get("MAX_HZ_PERIOD", "120.0"))
+# Outer edge of the optimistic HZ of a 5300 K dwarf lies near 350 d; 120 d cut off the cooler half
+# of the HZ (no OPT_HZ_AUSSEN / ZU_KALT classes were ever found).
+MAX_HZ_PERIOD    = float(os.environ.get("MAX_HZ_PERIOD", "400.0"))
 COARSE_PERIODS   = int(os.environ.get("COARSE_PERIODS", "1400"))
 FINE_PERIODS     = int(os.environ.get("FINE_PERIODS", "700"))
 FINE_WINDOW_FRAC = float(os.environ.get("FINE_WINDOW_FRAC", "0.015"))
 DURATION_GRID    = np.linspace(0.05, 0.30, 8)
 BLS_DURATIONS    = np.array([d for d in DURATION_GRID if d < MIN_PERIOD])
+# Long-period part of the grid (MAX_PERIOD .. HZ edge): HZ transits of K dwarfs last 4-12 h, and the
+# period step must stay below P * duration / baseline, or two transits years apart are missed.
+LONG_PERIOD_DURATIONS = np.array([0.12, 0.18, 0.25, 0.35, 0.5])
+LONG_PERIOD_OVERSAMPLE = float(os.environ.get("LONG_PERIOD_OVERSAMPLE", "3"))
+LONG_PERIOD_MAX_POINTS = int(os.environ.get("LONG_PERIOD_MAX_POINTS", "20000"))
 MIN_POINTS       = 300
 POWER_THRESHOLD  = float(os.environ.get("POWER_THRESHOLD", "0.0"))
 MIN_TRANSIT_SNR  = float(os.environ.get("MIN_TRANSIT_SNR", "7.0"))
@@ -874,8 +881,7 @@ def evaluate_fp(time_arr, flux_arr, period, t0, duration, depth) -> dict:
     }
 
 
-def build_coarse_period_grid(time_arr: np.ndarray, teff: Optional[float],
-                             stellar_r: Optional[float]) -> np.ndarray:
+def search_max_period(time_arr: np.ndarray, teff: Optional[float], stellar_r: Optional[float]) -> float:
     max_period = MAX_PERIOD
     hz = compute_hz(teff, stellar_r) if (teff and stellar_r) else None
     if hz:
@@ -883,7 +889,29 @@ def build_coarse_period_grid(time_arr: np.ndarray, teff: Optional[float],
     baseline = float(np.nanmax(time_arr) - np.nanmin(time_arr)) if len(time_arr) else MIN_PERIOD
     if np.isfinite(baseline) and baseline > MIN_PERIOD:
         max_period = min(max_period, max(MIN_PERIOD * 1.1, baseline * 0.95))
-    return np.geomspace(MIN_PERIOD, max_period, COARSE_PERIODS)
+    return max_period
+
+
+def build_coarse_period_grid(time_arr: np.ndarray, teff: Optional[float],
+                             stellar_r: Optional[float]) -> np.ndarray:
+    """Short-period grid up to MAX_PERIOD (or the data limit, if that is shorter)."""
+    max_period = search_max_period(time_arr, teff, stellar_r)
+    return np.geomspace(MIN_PERIOD, min(max_period, MAX_PERIOD), COARSE_PERIODS)
+
+
+def build_long_period_grid(time_arr: np.ndarray, teff: Optional[float],
+                           stellar_r: Optional[float]) -> np.ndarray:
+    """Long-period grid from MAX_PERIOD to the HZ edge; empty if the data cannot reach beyond MAX_PERIOD.
+
+    Log spacing with step P * min(duration) / (oversample * baseline) keeps the phase error of the
+    second transit below a fraction of its duration.
+    """
+    max_period = search_max_period(time_arr, teff, stellar_r)
+    if max_period <= MAX_PERIOD * 1.01:
+        return np.array([], dtype=float)
+    baseline = float(np.nanmax(time_arr) - np.nanmin(time_arr))
+    points = int(np.ceil(LONG_PERIOD_OVERSAMPLE * baseline / LONG_PERIOD_DURATIONS.min() * np.log(max_period / MAX_PERIOD)))
+    return np.geomspace(MAX_PERIOD, max_period, int(np.clip(points, 200, LONG_PERIOD_MAX_POINTS)))
 
 
 def build_fine_period_grid(best_period: float) -> np.ndarray:
@@ -905,9 +933,18 @@ def run_bls_search(time_arr: np.ndarray, flux_arr: np.ndarray,
     coarse_power = float(coarse.power[coarse_idx])
     if not np.isfinite(coarse_power):
         return None
+    durations = BLS_DURATIONS
+
+    long_periods = build_long_period_grid(time_arr, teff, stellar_r)
+    if len(long_periods):
+        long = bls.power(long_periods, LONG_PERIOD_DURATIONS)
+        long_idx = int(np.nanargmax(long.power)) if len(long.power) else -1
+        if long_idx >= 0 and np.isfinite(long.power[long_idx]) and float(long.power[long_idx]) > coarse_power:
+            coarse, coarse_idx, coarse_power = long, long_idx, float(long.power[long_idx])
+            durations = LONG_PERIOD_DURATIONS
 
     fine_periods = build_fine_period_grid(float(coarse.period[coarse_idx]))
-    fine = bls.power(fine_periods, BLS_DURATIONS)
+    fine = bls.power(fine_periods, durations)
     if len(fine.power) == 0:
         return coarse, coarse_idx
 
