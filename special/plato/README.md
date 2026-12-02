@@ -27,8 +27,8 @@ Planeten in der habitablen Zone von K-Sternen.
 - `special/plato_pic.py`: Flags entschlüsseln, Erd-SNR, Status (`OBSERVED_IN_LOPS2`, `IN_PIC_CAMERA_GAP`, `NOT_IN_PIC`).
 - `special/run_plato_pic.py`: Abgleich aller Dashboard-Kandidaten in kleinen ADQL-Abfragen (150 IDs je Abfrage).
   `--publish-summary` schreibt `plato_pic_results.json` hierher.
-- `main/publish_plato_pic.py`: trägt `platoPic` ins Dashboard ein. Ist noch **nicht** Teil von
-  `run_project_reassessment.py` und wurde noch nicht auf die Live-Daten angewendet.
+- `main/publish_plato_pic.py`: trägt `platoPic` ins Dashboard ein. Läuft als Schritt von
+  `run_project_reassessment.py` (seit 02.12.2026 veröffentlicht).
 - Dashboard: Filter „PLATO-Feld“, Badge „PL“, PLATO-Zeilen in der Kandidatenkarte und eine Tabelle auf der
   Analyse-Seite. Ohne veröffentlichte PLATO-Daten bleibt alles unsichtbar.
 
@@ -41,7 +41,7 @@ Planeten in der habitablen Zone von K-Sternen.
 
 ## Nächste Integrationsschritte
 
-1. Freigabe vorausgesetzt: `publish_plato_pic.py` in den Pipeline-Lauf aufnehmen und die Ergebnisse veröffentlichen.
+1. Erledigt: `publish_plato_pic.py` läuft im Pipeline-Lauf, die Ergebnisse sind veröffentlicht.
 2. Einleseprogramm für PLATO-Lichtkurven nach dem Muster von `load_product`, sodass Transitsuche und
    Einzeltransit-Suche auf TESS und PLATO gleich laufen. Zuerst mit PSLS-Simulationen testen.
 3. Langperioden-Kandidaten im Feld (80–300 d) vormerken. LOPS2 wird mindestens zwei Jahre beobachtet.

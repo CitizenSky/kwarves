@@ -4,7 +4,7 @@
 Reads special/plato/plato_pic_results.json (special/run_plato_pic.py --publish-summary) and writes
 ``platoPic`` / ``platoStatus`` to candidates-summary.json and the candidate-details files. Catalogue data
 and a noise forecast, not a PLATO observation: evidence scores and matrix fields stay unchanged.
-Without a results file nothing is changed. Not yet part of run_project_reassessment.py.
+Without a results file nothing is changed. Runs as a stage of run_project_reassessment.py.
 """
 
 from __future__ import annotations
