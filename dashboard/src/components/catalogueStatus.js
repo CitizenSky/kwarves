@@ -2,12 +2,24 @@ import { escapeAnalysisText as esc } from './integratedAnalyses.js';
 import { tr } from '../i18n.js';
 import { localizeText } from '../logic/displayText.js';
 
-export function catalogueBadge(candidate) {
+const SHORT_STATUS = {
+  HOST_ONLY: ['Bek. System', 'Known system', 'Syst. connu'],
+  TOI_CANDIDATE: ['TOI', 'TOI', 'TOI'],
+  CATALOGUE_FALSE_POSITIVE: ['Katalog-FP', 'Catalogue FP', 'FP catalogue']
+};
+
+export function catalogueBadge(candidate, compact = false) {
   const status = candidate?.catalogueStatus;
   if (!status || ['NO_MATCH', 'NOT_CHECKED'].includes(status)) return '';
   const names = (candidate.cataloguePlanetNames || []).join(', ');
   const tois = (candidate.catalogueToiIds || []).map((id) => `TOI ${id}`).join(', ');
-  return `<span class="catalogue-badge">${esc(localizeText(candidate.catalogueLabel))}${names || tois ? ` · ${esc(names || tois)}` : ''}</span>`;
+  const full = `${localizeText(candidate.catalogueLabel)}${names || tois ? ` · ${names || tois}` : ''}`;
+  if (compact) {
+    // list view: short badge, full catalogue text in the tooltip
+    const short = names || tois || (SHORT_STATUS[status] ? tr(...SHORT_STATUS[status]) : tr('Katalog', 'Catalogue', 'Catalogue'));
+    return `<span class="catalogue-badge compact" title="${esc(full)}">${esc(short)}</span>`;
+  }
+  return `<span class="catalogue-badge">${esc(full)}</span>`;
 }
 
 export function renderCatalogueStatus(candidate) {
