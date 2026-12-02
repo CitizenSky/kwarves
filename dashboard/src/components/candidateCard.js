@@ -9,6 +9,7 @@ import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncer
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { worklistRank } from '../logic/worklist.js';
+import { ffiCheckView } from '../logic/ffiCheck.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoReviewHints, platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
@@ -30,6 +31,8 @@ function executiveItems(candidate) {
 
   if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${statusText(candidate.hz)})`, `HZ candidate (${statusText(candidate.hz)})`, `Candidat HZ (${statusText(candidate.hz)})`) });
   if (isHzPeriodUncertain(candidate)) items.push({ type: "warn", text: hzUncertaintyNote() });
+  const ffi = ffiCheckView(candidate);
+  if (ffi?.contradicts) items.push({ type: "bad", text: `${ffi.label}: ${ffi.details.join(" · ")}` });
   platoReviewHints(candidate).forEach((text) => items.push({ type: "warn", text }));
   if (candidate.distance) items.push({ type: "good", text: tr(`${candidate.distance} Lichtjahre`, `${candidate.distance} light-years`, `${candidate.distance} années-lumière`) });
   if (candidate.snr) items.push({ type: "good", text: `SNR ${formatFloat(candidate.snr, 1)}` });
@@ -286,6 +289,8 @@ function renderContextStrip(candidate) {
   if (rv) tiles.push(["RV", rv.summary, [rv.title, measured ? `${tr("Messung", "Measurement", "Mesure")}: ${measured}` : ""].filter(Boolean).join(" · "), `rv-badge ${rv.className}`]);
   const single = singleTransitView(candidate);
   if (single) tiles.push([tr("Einzeltransit", "Single transit", "Transit unique"), single.summary, [single.title, single.eventText].filter(Boolean).join(" · "), `single-badge ${single.className}`]);
+  const ffi = ffiCheckView(candidate);
+  if (ffi) tiles.push([tr("FFI-Prüfung", "FFI check", "Contrôle FFI"), [ffi.label, ...ffi.details].join(" · "), ffi.title, `ffi-badge ${ffi.className}`]);
   const gaia = gaiaReleaseView(candidate);
   if (gaia) tiles.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`, gaia.title, `gaia-badge ${gaia.className}`]);
   const plato = platoView(candidate);

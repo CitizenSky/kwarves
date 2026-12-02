@@ -5,4 +5,4 @@
 // Note: the dashboard is a static site, so this check runs in the browser and cannot truly protect
 // anything; the admin views only show data that is public in the repository anyway. The hash keeps the
 // password out of the published code; choose a long password that is not used anywhere else.
-export const ADMIN_CREDENTIAL = { salt: "5fa7d3a6dfeaa4899532bed62fa5712f", iterations: 210000, hash: "cb713f7e9e58751e6b19933332daa2d5cd691b8c30e35c21437b2c705acb0bce" };
+export const ADMIN_CREDENTIAL = { salt: "6102877bfa65fdd5eb9aac329b993c86", iterations: 210000, hash: "6242f8731393d9056c5a340ca1f1dbb68474485030cc9647e23de00ee1a8e5a2" };
