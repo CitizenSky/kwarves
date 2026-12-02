@@ -16,7 +16,9 @@ const FLAG_LABELS = {
   DURATION_INCONSISTENT_WITH_GAPS: ["Dauer passt nicht zu den erlaubten Perioden (streifend oder exzentrisch?)", "Duration does not fit the allowed periods (grazing or eccentric?)", "Durée incompatible avec les périodes permises (rasant ou excentrique ?)"],
   DURATION_INCONSISTENT_WITH_ALIASES: ["Dauer passt zu keinem Alias (streifend oder exzentrisch?)", "Duration fits no alias (grazing or eccentric?)", "Durée incompatible avec les alias (rasant ou excentrique ?)"],
   NO_CONSISTENT_PERIOD: ["Keine Periode passt zu allen Events", "No period fits all events", "Aucune période ne convient à tous les événements"],
-  TOO_LARGE_FOR_PLANET: ["Zu tief für einen Planeten", "Too deep for a planet", "Trop profond pour une planète"]
+  TOO_LARGE_FOR_PLANET: ["Zu tief für einen Planeten", "Too deep for a planet", "Trop profond pour une planète"],
+  SATURATED_STAR: ["Stern übersättigt (TESS-Helligkeit < 6) – Einzelevents unsicher", "Saturated star (TESS mag < 6) – single events unreliable", "Étoile saturée (mag TESS < 6) – événements isolés peu fiables"],
+  BLENDED_APERTURE: ["Messöffnung stark überlagert (CROWDSAP < 0,8)", "Aperture strongly blended (CROWDSAP < 0.8)", "Ouverture fortement contaminée (CROWDSAP < 0,8)"]
 };
 
 const DETECTIONS = new Set(["SINGLE_TRANSIT", "DUO_TRANSIT", "MULTI_TRANSIT"]);

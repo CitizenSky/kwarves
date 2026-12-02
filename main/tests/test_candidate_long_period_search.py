@@ -97,6 +97,24 @@ class SingleTransitSearchTest(unittest.TestCase):
         record = sts.search_star([sts.products_from_arrays(time, flux, 1)], tic=4, **self.STAR)
         self.assertIn(record["status"], {"NO_EVENT", "SYSTEMATICS_ONLY"})
 
+    def blended_product(self, sap_depth):
+        time, flux = light_curve(1000, [1010.3], depth=4e-4)
+        sap = light_curve(1000, [1010.3], depth=sap_depth)[1]
+        product = sts.products_from_arrays(time, flux, 1, sap=sap)
+        product.update(crowdsap=0.63, tessmag=4.1)
+        return product
+
+    def test_pdc_depth_must_match_the_crowding_corrected_sap_depth(self):
+        # 61 Cyg A: PDC kept only about a third of the dilution-corrected SAP dip -> systematics
+        record = sts.search_star([self.blended_product(9.5e-4), self.product(1027, 2)], tic=5, **self.STAR)
+        self.assertEqual(record['status'], 'SYSTEMATICS_ONLY')
+        self.assertIn('SAP_PDCSAP_DEPTH_MISMATCH', record['events'][0]['flags'])
+        self.assertEqual(record['flags'], ['SATURATED_STAR', 'BLENDED_APERTURE'])
+        # consistent dilution (SAP depth = PDC depth x CROWDSAP) keeps the event
+        record = sts.search_star([self.blended_product(4e-4 * 0.63), self.product(1027, 2)], tic=6, **self.STAR)
+        self.assertEqual(record['status'], 'SINGLE_TRANSIT')
+        self.assertAlmostEqual(record['events'][0]['pdcToExpectedDepth'], 1.0, delta=0.3)
+
     def test_period_from_duration_matches_earth(self):
         self.assertAlmostEqual(sts.period_from_duration(0.5406, 1.0, 1.0), 365.25, delta=2.0)
 
