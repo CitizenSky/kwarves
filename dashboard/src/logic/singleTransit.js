@@ -8,7 +8,7 @@ const STATUS_LABELS = {
   DUO_TRANSIT: ["Doppeltransit", "Duo transit", "Double transit"],
   MULTI_TRANSIT: ["Mehrere Einzelevents", "Multiple single events", "Plusieurs événements isolés"],
   SYSTEMATICS_ONLY: ["Nur Systematik-Events", "Systematics only", "Seulement des systématiques"],
-  NO_EVENT: ["Kein Einzelevent", "No single event", "Aucun événement isolé"],
+  NO_EVENT: ["Kein Einzelevent ≥ 7σ", "No single event ≥ 7σ", "Aucun événement isolé ≥ 7σ"],
   NO_DATA: ["Keine Daten", "No data", "Aucune donnée"]
 };
 
@@ -25,8 +25,10 @@ const DETECTIONS = new Set(["SINGLE_TRANSIT", "DUO_TRANSIT", "MULTI_TRANSIT"]);
 const pick = (entry, fallback) => (entry ? tr(entry[0], entry[1], entry[2]) : fallback);
 const finite = (value) => (value !== null && value !== undefined && Number.isFinite(Number(value)) ? Number(value) : null);
 
+// Our long-period search. Not the legacy field singleTransitStatus of the SPC-ART stage
+// (STABLE / NEEDS_REVIEW / NOT_REPRODUCIBLE), which describes the individual-transit check.
 export function singleTransitStatus(candidate) {
-  return candidate?.singleTransitStatus || candidate?.singleTransitSearch?.status || null;
+  return candidate?.singleTransitSearchStatus || candidate?.singleTransitSearch?.status || null;
 }
 
 export function isSingleTransitDetection(candidate) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add the single-transit search results to the published dashboard data.
 
-Writes ``singleTransitSearch`` / ``singleTransitStatus`` to candidates-summary.json (compact) and the
+Writes ``singleTransitSearch`` / ``singleTransitSearchStatus`` to candidates-summary.json (compact) and the
 candidate-details files (full record). Evidence scores, matrix fields and the hz label stay unchanged:
 a lone transit is a follow-up target, not evidence. Without a results file nothing is changed.
 """
@@ -67,13 +67,13 @@ def main(argv: list[str] | None = None) -> int:
         if not record:
             continue
         candidate["singleTransitSearch"] = compact(record)
-        candidate["singleTransitStatus"] = record["status"]
+        candidate["singleTransitSearchStatus"] = record["status"]
         counts[record["status"]] = counts.get(record["status"], 0) + 1
         detail_path = args.dashboard / str(candidate.get("detailsPath") or f"candidate-details/TIC_{candidate['tic']}.json")
         if detail_path.is_file():
             detail = json.loads(detail_path.read_text(encoding="utf-8"))
             detail["singleTransitSearch"] = {**compact(record), "record": record}
-            detail["singleTransitStatus"] = record["status"]
+            detail["singleTransitSearchStatus"] = record["status"]
             detail_path.write_text(json.dumps(detail, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     after = [{field: c.get(field) for field in PROTECTED_FIELDS} for c in candidates]
     if before != after:
