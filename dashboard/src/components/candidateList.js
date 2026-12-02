@@ -7,6 +7,7 @@ import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
+import { topWorklist, worklistRank } from '../logic/worklist.js';
 import { rvFeasibilityView } from '../logic/rvFeasibility.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
@@ -45,7 +46,13 @@ export function publicMatrixCandidates() {
   return publicVisibleCandidates().filter((candidate) => matchesCandidate(candidate, term));
 }
 
+// The worklist ranking is computed on all visible candidates before any filter uses it.
+export function ensureWorklist() {
+  return topWorklist(publicVisibleCandidates());
+}
+
 export function filteredCandidates() {
+  ensureWorklist();
   const term = els.globalSearch.value.trim().toLowerCase();
   return publicVisibleCandidates().filter((candidate) => {
     const matchesColor = candidateMatchesColorFilter(candidate, state.colorFilter);
@@ -233,6 +240,7 @@ function candidateTablePageSize(total) {
 }
 
 export function filteredMapCandidates() {
+  ensureWorklist();
   const term = els.globalSearch.value.trim().toLowerCase();
   return (data.candidates || []).filter((c) => candidateMatchesColorFilter(c, state.colorFilter) && matchesCandidate(c, term));
 }
@@ -242,7 +250,9 @@ export function renderTable() {
   let rows = filteredCandidates();
   const sortBy = state.sortBy || "evidence";
   const sortOrder = state.sortOrder || "desc";
-  rows = [...rows].sort((a, b) => {
+  rows = state.colorFilter === "top"
+    ? [...rows].sort((a, b) => (worklistRank(a)?.rank || 99) - (worklistRank(b)?.rank || 99))
+    : [...rows].sort((a, b) => {
     let va, vb;
     switch (sortBy) {
       case "evidence": va = a.evidenceScore || 0; vb = b.evidenceScore || 0; break;
@@ -302,6 +312,8 @@ export function renderTable() {
     const platoBadge = plato?.observed ? `<span class="plato-badge ${plato.className}" title="${plato.title}">PL</span>` : "";
     const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";
     const rv = rvFeasibilityView(candidate);
+    const ranked = worklistRank(candidate);
+    const rankBadge = ranked ? `<span class="rank-badge" title="${tr(`Top 20, Rang ${ranked.rank} (${ranked.score} Punkte): ${ranked.reasons.slice(0, 3).join(", ")}`, `Top 20, rank ${ranked.rank} (${ranked.score} points): ${ranked.reasons.slice(0, 3).join(", ")}`, `Top 20, rang ${ranked.rank} (${ranked.score} points) : ${ranked.reasons.slice(0, 3).join(", ")}`)}">#${ranked.rank}</span>` : "";
     const rvBadge = rv && ["GREEN", "ORANGE", "RED"].includes(rv.status) ? `<span class="rv-badge ${rv.className}" title="${rv.title}">RV</span>` : "";
     const isActive = (state.selectedCandidate || state.selected)?.tic === candidate.tic;
     const selectedBadge = isActive ? `<span class="selected-candidate-badge">${tr("Ausgewählt", "Selected", "Sélectionné")}</span>` : "";
@@ -313,7 +325,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${rankBadge}${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>

@@ -163,6 +163,6 @@ describe('candidate color filters', () => {
     const matches = [...template.matchAll(/data-color-filter="([^"]+)"/g)].map((match) => match[1]);
 
     // main colour filters first, thematic filters in the "More filters" menu
-    expect(matches).toEqual(['all', 'green', 'yellow', 'red', 'violet', 'vvt', 'ttv', 'spc-prep', 'earth', 'single', 'gaia', 'plato', 'rv']);
+    expect(matches).toEqual(['all', 'top', 'green', 'yellow', 'red', 'violet', 'vvt', 'ttv', 'spc-prep', 'earth', 'single', 'gaia', 'plato', 'rv']);
   });
 });

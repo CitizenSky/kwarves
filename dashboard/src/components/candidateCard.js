@@ -8,6 +8,7 @@ import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js
 import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
+import { worklistRank } from '../logic/worklist.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoReviewHints, platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
@@ -226,7 +227,23 @@ function renderCandidateSummaryHeader(candidate) {
         ${recheckHint(candidate) ? `<small>${tr("TESS", "TESS", "TESS")}: ${recheckHint(candidate)}</small>` : ""}
         ${quality ? `<small>${quality}</small>` : ""}
       </div>
+      ${renderWorklistLine(candidate)}
     </section>
+  `;
+}
+
+function renderWorklistLine(candidate) {
+  const ranked = worklistRank(candidate);
+  if (!ranked) return "";
+  return `
+    <div class="worklist-line">
+      <span class="rank-badge">#${ranked.rank}</span>
+      <strong>${tr("Top 20 als Nächstes", "Top 20 next up", "Top 20 à traiter")}</strong>
+      <span class="muted">${ranked.score} ${tr("Punkte", "points", "points")}</span>
+      <span>${ranked.reasons.slice(0, 4).join(" · ")}</span>
+      ${ranked.warnings.length ? `<span class="worklist-warn">⚠ ${ranked.warnings.join(" · ")}</span>` : ""}
+      <small>${tr("Nächster Schritt", "Next step", "Prochaine étape")}: ${ranked.nextStep} · ${tr("Rangfolge, keine Evidenz", "ranking, not evidence", "classement, pas une preuve")}</small>
+    </div>
   `;
 }
 

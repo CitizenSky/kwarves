@@ -6,6 +6,7 @@ import { isEarthLike } from './earthSimilarity.js';
 import { isSingleTransitDetection } from './singleTransit.js';
 import { hasGaiaReleaseFlag } from './gaiaReleases.js';
 import { isPlatoTarget } from './plato.js';
+import { worklistRank } from './worklist.js';
 
 function numberOrZero(value) {
   const number = Number(value ?? 0);
@@ -171,6 +172,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'plato':
       // Star observed by PLATO in its first long-pointing field (PIC catalogue, not yet an observation).
       return isPlatoTarget(candidate);
+    case 'top':
+      // ranked worklist (the ranking is computed by the candidate list before filtering)
+      return Boolean(worklistRank(candidate));
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':
