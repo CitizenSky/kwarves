@@ -7,6 +7,7 @@ import { checkLabel, localizeText } from '../logic/displayText.js';
 import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
+import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoReviewHints, platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
@@ -26,7 +27,7 @@ function executiveItems(candidate) {
   const items = [];
   const fd = computeFinalDecision(candidate);
 
-  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${candidate.hz})`, `HZ candidate (${candidate.hz})`, `Candidat HZ (${candidate.hz})`) });
+  if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${statusText(candidate.hz)})`, `HZ candidate (${statusText(candidate.hz)})`, `Candidat HZ (${statusText(candidate.hz)})`) });
   if (isHzPeriodUncertain(candidate)) items.push({ type: "warn", text: hzUncertaintyNote() });
   platoReviewHints(candidate).forEach((text) => items.push({ type: "warn", text }));
   if (candidate.distance) items.push({ type: "good", text: tr(`${candidate.distance} Lichtjahre`, `${candidate.distance} light-years`, `${candidate.distance} années-lumière`) });
@@ -138,7 +139,7 @@ function qualityLabel(value) {
 }
 
 function compactStatus(candidate) {
-  return candidateLabel(candidate) || candidate.matrixClass || candidate.matrixStatus || candidate.status || "-";
+  return statusHtml(candidateLabel(candidate) || candidate.matrixClass || candidate.matrixStatus || candidate.status) || "-";
 }
 
 function nextActionText(candidate) {
@@ -258,7 +259,7 @@ function renderContextStrip(candidate) {
   if (earth && earth.status !== "NOT_APPLICABLE") {
     const zone = candidate.earthSimilarity?.hzZone;
     const zoneNote = zone && candidate.hz && zone !== candidate.hz
-      ? ` · ${tr(`HZ neu berechnet: ${zone}`, `HZ recomputed: ${zone}`, `ZH recalculée : ${zone}`)}` : "";
+      ? ` · ${tr(`HZ neu berechnet: ${statusText(zone)}`, `HZ recomputed: ${statusText(zone)}`, `ZH recalculée : ${statusText(zone)}`)}` : "";
     tiles.push([tr("Erdähnlich (falls Planet)", "Earth-like (if planet)", "Analogue terrestre (si planète)"), `${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}${zoneNote}`,
       `${earth.title}${zoneNote ? ` · ${tr("Das HZ-Label stammt aus der älteren Sternmassen-Schätzung, die Neuberechnung nutzt die TIC-Masse.", "The HZ label comes from the older stellar-mass estimate; the recomputation uses the TIC mass.", "L’étiquette ZH provient de l’ancienne estimation de masse ; le recalcul utilise la masse TIC.")}` : ""}`, `earth-badge ${earth.className}`]);
     if (earth.insolation !== null) tiles.push([tr("Einstrahlung · Teq", "Insolation · Teq", "Insolation · Teq"), `${earth.insolationText} · ${earth.teqText}`, earth.title, ""]);
@@ -461,8 +462,8 @@ export function renderSelected() {
     `<span class="chip ${candidate.color}">${localizedBaseColor}</span>`,
     isHabitableZoneCandidate(candidate) ? `<span class="chip violet">${t("chip_violet_hz")}</span>` : "",
     isHabitableZoneCandidate(candidate) ? `<span class="chip">${hzLabel}</span>` : "",
-    ...displayLabels.map((label) => `<span class="chip ${candidateVisualClass(candidate)}">${label}</span>`),
-    candidate.matrixStatus && !displayLabels.includes(candidate.matrixStatus) ? `<span class="chip ${candidateVisualClass(candidate)}">${t("chip_matrix_prefix", { value: candidate.matrixStatus })}</span>` : "",
+    ...displayLabels.map((label) => `<span class="chip ${candidateVisualClass(candidate)}">${statusHtml(label)}</span>`),
+    candidate.matrixStatus && !displayLabels.includes(candidate.matrixStatus) ? `<span class="chip ${candidateVisualClass(candidate)}">${t("chip_matrix_prefix", { value: statusText(candidate.matrixStatus) })}</span>` : "",
     candidate.lightcurveImg ? `<span class="chip">${t("chip_curve_available")}</span>` : ""
   ].filter(Boolean).join("");
 
