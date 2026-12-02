@@ -25,8 +25,6 @@ export const LANGUAGE_LOCALES = {
   fr: "fr-FR"
 };
 
-export const ADMIN_USER = "Koni";
-export const ADMIN_PASSWORD = "starfield";
 export const ADMIN_LOGIN_KEY = "kwarves_admin_logged_in_v1";
 export const ANALYTICS_STORE_KEY = "kwarves_local_analytics_v1";
 export const ANALYTICS_SELF_FILTER_KEY = "kwarves_analytics_filter_self_v1";
