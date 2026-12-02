@@ -1,0 +1,941 @@
+{
+ "schema": 1,
+ "version": "1.0.0",
+ "config": {
+  "durations_days": [
+   0.06,
+   0.09,
+   0.13,
+   0.18,
+   0.25,
+   0.35,
+   0.5,
+   0.7
+  ],
+  "center_step_fraction": 0.25,
+  "filter_snr": 7.0,
+  "event_snr": 7.0,
+  "min_fill": 0.6,
+  "max_events": 6,
+  "max_depth": 0.08,
+  "planet_radius_limit_earth": 22.0,
+  "pair_depth_ratio": 2.0,
+  "pair_duration_ratio": 1.6,
+  "alias_exclusion_sigma": 3.0,
+  "max_alias_n": 60,
+  "min_period_days": 1.0,
+  "max_period_days": 1000.0,
+  "period_grid_points": 6000,
+  "duration_period_range": [
+   0.5,
+   3.0
+  ],
+  "sap_disagreement_ratio": 0.5,
+  "max_red_noise_factor": 3.0,
+  "gap_days": 0.1,
+  "mask_min_visible_transits": 3
+ },
+ "generated": "2026-12-02T09:04:28+00:00",
+ "stars": {
+  "25132999": {
+   "tic": 25132999,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    27,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    39,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    87,
+    88,
+    89,
+    90,
+    93,
+    94,
+    96,
+    97,
+    98
+   ],
+   "stellar": {
+    "teff": 3945.0,
+    "rstar": 0.607,
+    "mstar": 0.59368
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "26889462": {
+   "tic": 26889462,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    17
+   ],
+   "stellar": {
+    "teff": 4019.0,
+    "rstar": 0.618,
+    "mstar": 0.63
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "27986872": {
+   "tic": 27986872,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    3
+   ],
+   "stellar": {
+    "teff": 4112.0,
+    "rstar": 0.669,
+    "mstar": 0.64
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "39023739": {
+   "tic": 39023739,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    20
+   ],
+   "stellar": {
+    "teff": 3980.0,
+    "rstar": 0.626,
+    "mstar": 0.608489
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "52075663": {
+   "tic": 52075663,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    2,
+    27,
+    28,
+    67,
+    68
+   ],
+   "stellar": {
+    "teff": 4346.0,
+    "rstar": 0.722,
+    "mstar": 0.68
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "68582245": {
+   "tic": 68582245,
+   "version": "1.0.0",
+   "status": "SYSTEMATICS_ONLY",
+   "events": [
+    {
+     "time": 2581.642429,
+     "durationDays": 0.13,
+     "depth": 0.003033,
+     "depthError": 0.000422,
+     "snr": 7.17938,
+     "filterSnr": 7.551656,
+     "redNoiseFactor": 2.034749,
+     "sector": 47,
+     "product": "tess2021364111932-s0047-0000000068582245-0218-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE"
+     ],
+     "sapSnr": 1.281069,
+     "outOfTransitRedNoise": 2.679088,
+     "planetRadiusEarth": 4.097537,
+     "periodFromDurationDays": 10.083147
+    }
+   ],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    20,
+    45,
+    47,
+    60
+   ],
+   "stellar": {
+    "teff": 4014.0,
+    "rstar": 0.682,
+    "mstar": 0.63
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "73494569": {
+   "tic": 73494569,
+   "version": "1.0.0",
+   "status": "SYSTEMATICS_ONLY",
+   "events": [
+    {
+     "time": 2672.565861,
+     "durationDays": 0.18,
+     "depth": 0.000491,
+     "depthError": 6.9e-05,
+     "snr": 7.126092,
+     "filterSnr": 9.112802,
+     "redNoiseFactor": 2.170852,
+     "sector": 50,
+     "product": "tess2022085151738-s0050-0000000073494569-0222-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP"
+     ],
+     "sapSnr": -2.29759,
+     "outOfTransitRedNoise": 2.53387,
+     "planetRadiusEarth": 1.353448,
+     "periodFromDurationDays": 42.521872
+    }
+   ],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    49,
+    50,
+    76,
+    77
+   ],
+   "stellar": {
+    "teff": 3959.0,
+    "rstar": 0.56,
+    "mstar": 0.55409
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "75878355": {
+   "tic": 75878355,
+   "version": "1.0.0",
+   "status": "DUO_TRANSIT",
+   "events": [
+    {
+     "time": 2718.962601,
+     "durationDays": 0.13,
+     "depth": 0.009823,
+     "depthError": 0.00023,
+     "snr": 42.795241,
+     "filterSnr": 190.998294,
+     "redNoiseFactor": 4.459066,
+     "sector": 52,
+     "product": "tess2022138205153-s0052-0000000075878355-0224-s_lc.fits",
+     "flags": [],
+     "sapSnr": 46.715295,
+     "outOfTransitRedNoise": 1.777649,
+     "planetRadiusEarth": 8.326099,
+     "periodFromDurationDays": 7.67336
+    },
+    {
+     "time": 3485.786464,
+     "durationDays": 0.18,
+     "depth": 0.009185,
+     "depthError": 0.000102,
+     "snr": 90.320275,
+     "filterSnr": 118.409593,
+     "redNoiseFactor": 2.405337,
+     "sector": 80,
+     "product": "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits",
+     "flags": [],
+     "sapSnr": 66.916491,
+     "outOfTransitRedNoise": 2.29759,
+     "planetRadiusEarth": 8.050901,
+     "periodFromDurationDays": 20.369157
+    }
+   ],
+   "period": {
+    "fromDurationDays": 20.4,
+    "spacingDays": 766.8239,
+    "aliases": [
+     {
+      "n": 1,
+      "periodDays": 766.8239,
+      "insolationEarth": 0.096,
+      "hzZone": "ZU_KALT"
+     },
+     {
+      "n": 2,
+      "periodDays": 383.4119,
+      "insolationEarth": 0.242,
+      "hzZone": "ZU_KALT"
+     },
+     {
+      "n": 3,
+      "periodDays": 255.608,
+      "insolationEarth": 0.415,
+      "hzZone": "KONSERVATIVE_HZ"
+     },
+     {
+      "n": 4,
+      "periodDays": 191.706,
+      "insolationEarth": 0.609,
+      "hzZone": "KONSERVATIVE_HZ"
+     },
+     {
+      "n": 6,
+      "periodDays": 127.804,
+      "insolationEarth": 1.046,
+      "hzZone": "OPT_HZ_INNEN"
+     },
+     {
+      "n": 7,
+      "periodDays": 109.5463,
+      "insolationEarth": 1.284,
+      "hzZone": "OPT_HZ_INNEN"
+     },
+     {
+      "n": 8,
+      "periodDays": 95.853,
+      "insolationEarth": 1.534,
+      "hzZone": "OPT_HZ_INNEN"
+     }
+    ],
+    "eventTimes": [
+     2718.9626,
+     3485.7865
+    ],
+    "lowDays": 95.853,
+    "highDays": 766.8239
+   },
+   "hz": {
+    "optimistic": 0.958,
+    "conservative": 0.167,
+    "zones": {
+     "ZU_KALT": 0.043,
+     "KONSERVATIVE_HZ": 0.167,
+     "OPT_HZ_INNEN": 0.791
+    }
+   },
+   "flags": [
+    "DURATION_INCONSISTENT_WITH_ALIASES"
+   ],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    26,
+    40,
+    52,
+    53,
+    54,
+    74,
+    79,
+    80
+   ],
+   "stellar": {
+    "teff": 4406.0,
+    "rstar": 0.77,
+    "mstar": 0.69
+   },
+   "leadEvent": {
+    "time": 3485.786464,
+    "durationDays": 0.18,
+    "depth": 0.009185,
+    "depthError": 0.000102,
+    "snr": 90.320275,
+    "filterSnr": 118.409593,
+    "redNoiseFactor": 2.405337,
+    "sector": 80,
+    "product": "tess2024170053053-s0080-0000000075878355-0275-s_lc.fits",
+    "flags": [],
+    "sapSnr": 66.916491,
+    "outOfTransitRedNoise": 2.29759,
+    "planetRadiusEarth": 8.050901,
+    "periodFromDurationDays": 20.369157
+   },
+   "maskedSignal": [
+    {
+     "period": 9.229291337086476,
+     "epoch": 2010.685272263105,
+     "duration": 0.12
+    }
+   ],
+   "productErrors": []
+  },
+  "165602000": {
+   "tic": 165602000,
+   "version": "1.0.0",
+   "status": "SINGLE_TRANSIT",
+   "events": [
+    {
+     "time": 1714.608479,
+     "durationDays": 0.13,
+     "depth": 0.00043,
+     "depthError": 3.5e-05,
+     "snr": 12.272297,
+     "filterSnr": 9.59432,
+     "redNoiseFactor": 1.260735,
+     "sector": 15,
+     "product": "tess2019226182529-s0015-0000000165602000-0151-s_lc.fits",
+     "flags": [],
+     "sapSnr": 13.819951,
+     "outOfTransitRedNoise": 2.501773,
+     "planetRadiusEarth": 1.614661,
+     "periodFromDurationDays": 9.345205
+    },
+    {
+     "time": 2831.98864,
+     "durationDays": 0.18,
+     "depth": 0.000524,
+     "depthError": 5.5e-05,
+     "snr": 9.56984,
+     "filterSnr": 16.915597,
+     "redNoiseFactor": 3.472817,
+     "sector": 56,
+     "product": "tess2022244194134-s0056-0000000165602000-0243-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP",
+      "CORRELATED_NOISE"
+     ],
+     "sapSnr": -6.060606,
+     "outOfTransitRedNoise": 5.363349,
+     "planetRadiusEarth": 1.782755,
+     "periodFromDurationDays": 24.807118
+    },
+    {
+     "time": 2838.74864,
+     "durationDays": 0.13,
+     "depth": 0.000495,
+     "depthError": 6.6e-05,
+     "snr": 7.526073,
+     "filterSnr": 16.073631,
+     "redNoiseFactor": 2.811754,
+     "sector": 56,
+     "product": "tess2022244194134-s0056-0000000165602000-0243-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP"
+     ],
+     "sapSnr": 1.88212,
+     "outOfTransitRedNoise": 2.237676,
+     "planetRadiusEarth": 1.733117,
+     "periodFromDurationDays": 9.345205
+    },
+    {
+     "time": 3381.637944,
+     "durationDays": 0.09,
+     "depth": 0.000516,
+     "depthError": 6.7e-05,
+     "snr": 7.723556,
+     "filterSnr": 12.014445,
+     "redNoiseFactor": 2.239242,
+     "sector": 76,
+     "product": "tess2024058030222-s0076-0000000165602000-0271-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP",
+      "CORRELATED_NOISE"
+     ],
+     "sapSnr": -2.172326,
+     "outOfTransitRedNoise": 4.442176,
+     "planetRadiusEarth": 1.769292,
+     "periodFromDurationDays": 3.10089
+    }
+   ],
+   "period": {
+    "minAllowedDays": 39.52,
+    "fromDurationDays": 9.3,
+    "allowedRanges": [
+     [
+      39.52,
+      39.52
+     ],
+     [
+      67.27,
+      67.34
+     ],
+     [
+      76.88,
+      76.88
+     ],
+     [
+      82.28,
+      82.28
+     ],
+     [
+      84.1,
+      84.1
+     ],
+     [
+      85.08,
+      85.18
+     ],
+     [
+      85.37,
+      85.37
+     ],
+     [
+      89.09,
+      90.12
+     ],
+     [
+      94.91,
+      95.57
+     ],
+     [
+      99.27,
+      99.39
+     ],
+     [
+      99.62,
+      99.62
+     ],
+     [
+      100.54,
+      100.65
+     ]
+    ],
+    "lowDays": 39.52,
+    "highDays": 1000.0
+   },
+   "hz": {
+    "optimistic": 0.732,
+    "conservative": 0.46,
+    "zones": {
+     "ZU_HEISS": 0.048,
+     "OPT_HZ_INNEN": 0.244,
+     "KONSERVATIVE_HZ": 0.46,
+     "OPT_HZ_AUSSEN": 0.028,
+     "ZU_KALT": 0.22
+    }
+   },
+   "flags": [
+    "DURATION_INCONSISTENT_WITH_GAPS"
+   ],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    15,
+    55,
+    56,
+    75,
+    76,
+    82,
+    83
+   ],
+   "stellar": {
+    "teff": 4305.0,
+    "rstar": 0.714,
+    "mstar": 0.67
+   },
+   "leadEvent": {
+    "time": 1714.608479,
+    "durationDays": 0.13,
+    "depth": 0.00043,
+    "depthError": 3.5e-05,
+    "snr": 12.272297,
+    "filterSnr": 9.59432,
+    "redNoiseFactor": 1.260735,
+    "sector": 15,
+    "product": "tess2019226182529-s0015-0000000165602000-0151-s_lc.fits",
+    "flags": [],
+    "sapSnr": 13.819951,
+    "outOfTransitRedNoise": 2.501773,
+    "planetRadiusEarth": 1.614661,
+    "periodFromDurationDays": 9.345205
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "230073581": {
+   "tic": 230073581,
+   "version": "1.0.0",
+   "status": "SINGLE_TRANSIT",
+   "events": [
+    {
+     "time": 2610.754336,
+     "durationDays": 0.35,
+     "depth": 0.000786,
+     "depthError": 0.000107,
+     "snr": 7.371559,
+     "filterSnr": 9.136384,
+     "redNoiseFactor": 3.272695,
+     "sector": 48,
+     "product": "tess2022027120115-s0048-0000000230073581-0219-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP"
+     ],
+     "sapSnr": -0.744835,
+     "outOfTransitRedNoise": 1.31648,
+     "planetRadiusEarth": 1.988556,
+     "periodFromDurationDays": 226.334735
+    },
+    {
+     "time": 3353.870949,
+     "durationDays": 0.25,
+     "depth": 0.000558,
+     "depthError": 4.2e-05,
+     "snr": 13.260359,
+     "filterSnr": 8.501857,
+     "redNoiseFactor": 1.427865,
+     "sector": 75,
+     "product": "tess2024030031500-s0075-0000000230073581-0270-s_lc.fits",
+     "flags": [
+      "NEAR_DATA_GAP"
+     ],
+     "sapSnr": 7.002393,
+     "outOfTransitRedNoise": 1.936554,
+     "planetRadiusEarth": 1.675394,
+     "periodFromDurationDays": 82.483504
+    },
+    {
+     "time": 3360.440949,
+     "durationDays": 0.25,
+     "depth": 0.000497,
+     "depthError": 5.7e-05,
+     "snr": 8.709984,
+     "filterSnr": 7.643392,
+     "redNoiseFactor": 1.816956,
+     "sector": 75,
+     "product": "tess2024030031500-s0075-0000000230073581-0270-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP"
+     ],
+     "sapSnr": 4.256271,
+     "outOfTransitRedNoise": 1.670532,
+     "planetRadiusEarth": 1.581035,
+     "periodFromDurationDays": 82.483504
+    },
+    {
+     "time": 3485.94993,
+     "durationDays": 0.06,
+     "depth": 0.001049,
+     "depthError": 9.8e-05,
+     "snr": 10.673682,
+     "filterSnr": 12.670788,
+     "redNoiseFactor": 1.616851,
+     "sector": 80,
+     "product": "tess2024170053053-s0080-0000000230073581-0275-s_lc.fits",
+     "flags": [],
+     "sapSnr": 8.099546,
+     "outOfTransitRedNoise": 1.784027,
+     "planetRadiusEarth": 2.297335,
+     "periodFromDurationDays": 1.140252
+    }
+   ],
+   "period": {
+    "minAllowedDays": 234.91,
+    "fromDurationDays": 1.1,
+    "allowedRanges": [
+     [
+      234.91,
+      234.91
+     ],
+     [
+      238.72,
+      238.72
+     ],
+     [
+      259.66,
+      259.66
+     ],
+     [
+      287.02,
+      287.02
+     ],
+     [
+      310.04,
+      310.04
+     ],
+     [
+      317.26,
+      317.63
+     ],
+     [
+      331.45,
+      331.45
+     ],
+     [
+      344.69,
+      344.69
+     ],
+     [
+      389.43,
+      389.43
+     ],
+     [
+      390.33,
+      390.33
+     ],
+     [
+      396.67,
+      396.67
+     ],
+     [
+      424.07,
+      424.56
+     ]
+    ],
+    "lowDays": 234.91,
+    "highDays": 1000.0
+   },
+   "hz": {
+    "optimistic": 0,
+    "conservative": 0.0,
+    "zones": {
+     "ZU_KALT": 1.0
+    }
+   },
+   "flags": [
+    "DURATION_INCONSISTENT_WITH_GAPS"
+   ],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    40,
+    41,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+   ],
+   "stellar": {
+    "teff": 3923.0,
+    "rstar": 0.65,
+    "mstar": 0.627348
+   },
+   "leadEvent": {
+    "time": 3485.94993,
+    "durationDays": 0.06,
+    "depth": 0.001049,
+    "depthError": 9.8e-05,
+    "snr": 10.673682,
+    "filterSnr": 12.670788,
+    "redNoiseFactor": 1.616851,
+    "sector": 80,
+    "product": "tess2024170053053-s0080-0000000230073581-0275-s_lc.fits",
+    "flags": [],
+    "sapSnr": 8.099546,
+    "outOfTransitRedNoise": 1.784027,
+    "planetRadiusEarth": 2.297335,
+    "periodFromDurationDays": 1.140252
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "341573000": {
+   "tic": 341573000,
+   "version": "1.0.0",
+   "status": "SYSTEMATICS_ONLY",
+   "events": [
+    {
+     "time": 2757.293251,
+     "durationDays": 0.5,
+     "depth": 0.001564,
+     "depthError": 0.00018,
+     "snr": 8.691033,
+     "filterSnr": 9.958922,
+     "redNoiseFactor": 5.712546,
+     "sector": 53,
+     "product": "tess2022164095748-s0053-0000000341573000-0226-s_lc.fits",
+     "flags": [
+      "SAP_PDCSAP_DISAGREE",
+      "NEAR_DATA_GAP",
+      "CORRELATED_NOISE"
+     ],
+     "sapSnr": -2.640884,
+     "outOfTransitRedNoise": 6.183517,
+     "planetRadiusEarth": 2.614801,
+     "periodFromDurationDays": 804.752728
+    }
+   ],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    40,
+    47,
+    53,
+    60,
+    74
+   ],
+   "stellar": {
+    "teff": 3982.0,
+    "rstar": 0.606,
+    "mstar": 0.62
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "352786602": {
+   "tic": 352786602,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    17
+   ],
+   "stellar": {
+    "teff": 3954.0,
+    "rstar": 0.66,
+    "mstar": 0.62
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "397367857": {
+   "tic": 397367857,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    18,
+    42,
+    43,
+    44,
+    58
+   ],
+   "stellar": {
+    "teff": 3914.0,
+    "rstar": 0.577,
+    "mstar": 0.568665
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  },
+  "420658458": {
+   "tic": 420658458,
+   "version": "1.0.0",
+   "status": "NO_EVENT",
+   "events": [],
+   "period": null,
+   "hz": null,
+   "flags": [],
+   "evidencePoints": 0,
+   "method": "Matched box filter over time with sector-calibrated noise, confirmation by a local fit with red-noise inflation; period constraints from data coverage and the transit duration; HZ weights P^-5/3 per log P. Detection list for follow-up, no evidence.",
+   "sectors": [
+    18,
+    19,
+    25,
+    26,
+    53
+   ],
+   "stellar": {
+    "teff": 4218.0,
+    "rstar": 0.703,
+    "mstar": 0.66
+   },
+   "maskedSignal": null,
+   "productErrors": []
+  }
+ }
+}
