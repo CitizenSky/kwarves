@@ -6018,3 +6018,8 @@ tr.darkgreen {
   color: var(--green);
   font-weight: 800;
 }
+
+/* FFI transit check */
+.context-tile strong.ffi-confirms { color: #0f6b5b; }
+.context-tile strong.ffi-contradicts { color: #a3342d; }
+.context-tile strong.ffi-neutral { color: var(--muted); }

@@ -4,9 +4,17 @@ const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).pa
 const bytes = (text) => new TextEncoder().encode(text);
 const fromHex = (value) => new Uint8Array(value.match(/../g).map((h) => parseInt(h, 16)));
 
+// Typing on phones and copying from chats changes characters: en/em dashes instead of "-", extra spaces,
+// a capitalised or lower-case user name. Both sides are normalised the same way before hashing.
+export function normalizeAdminInput(user, password) {
+  const dashes = (value) => String(value ?? "").replace(/[\u2010-\u2015\u2212]/g, "-").normalize("NFC").trim();
+  return [dashes(user).toLowerCase(), dashes(password)];
+}
+
 export async function hashAdminCredential(user, password, saltHex, iterations = ADMIN_HASH_ITERATIONS, subtle = globalThis.crypto?.subtle) {
   if (!subtle) throw new Error("WebCrypto not available");
-  const key = await subtle.importKey("raw", bytes(`${user}:${password}`), "PBKDF2", false, ["deriveBits"]);
+  const [normalizedUser, normalizedPassword] = normalizeAdminInput(user, password);
+  const key = await subtle.importKey("raw", bytes(`${normalizedUser}:${normalizedPassword}`), "PBKDF2", false, ["deriveBits"]);
   const bits = await subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: fromHex(saltHex), iterations }, key, 256);
   return hex(bits);
 }

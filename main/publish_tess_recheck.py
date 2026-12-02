@@ -61,7 +61,9 @@ def main(argv: list[str] | None = None) -> int:
         if candidate.get('investigationStatus') == 'COMPLETED_CONFIRMED':
             counts[candidate.get('recheckStatus')] += 1
             continue  # closed investigations keep their COMPLETED status
-        model = recheck_model(candidate.get('observedSectors') or [], covering.get(candidate['tic'], []), schedule, args.today)
+        # sectors already analysed from FFI light curves (publish_ffi_check.py) count as observed
+        analysed = list(candidate.get('observedSectors') or []) + list((candidate.get('ffiCheck') or {}).get('analysedSectors') or [])
+        model = recheck_model(analysed, covering.get(candidate['tic'], []), schedule, args.today)
         special = special_sectors(candidate.get('observedSectors') or [], schedule)
         path, detail = details[candidate['tic']]
         for target in (candidate, detail):

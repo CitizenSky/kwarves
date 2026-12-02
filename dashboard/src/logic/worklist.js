@@ -65,6 +65,10 @@ export function worklistEntry(candidate, today = new Date()) {
   const distance = num(candidate.distance);
   if (distance !== null) add(5 * Math.max(0, 1 - distance / MAX_DISTANCE_LY), distance < 100 ? tr(`nah (${Math.round(distance)} Lj)`, `nearby (${Math.round(distance)} ly)`, `proche (${Math.round(distance)} al)`) : null);
 
+  const ffi = candidate.ffiCheckVerdict || candidate.ffiCheck?.verdict;
+  if (ffi === "CONFIRMS" || ffi === "CONFIRMS_SHIFTED") add(6, tr("Transit in FFI-Daten bestätigt", "transit confirmed in FFI data", "transit confirmé dans les FFI"));
+  if (ffi === "CONTRADICTS") subtract(8, tr("FFI-Daten widersprechen dem Transit", "FFI data contradict the transit", "les FFI contredisent le transit"));
+
   const gaia = candidate.gaiaReleaseComparison;
   if (gaia?.companionIndicated) subtract(10, tr("Gaia: Begleiter-Hinweis", "Gaia: companion hint", "Gaia : indice de compagnon"));
   if (gaia?.gaiaEclipsingBinary) subtract(10, tr("Gaia: bedeckender Doppelstern", "Gaia: eclipsing binary", "Gaia : binaire à éclipses"));
