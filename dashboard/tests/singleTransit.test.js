@@ -35,3 +35,12 @@ describe('single-transit search', () => {
     expect(singleTransitView({})).toBeNull();
   });
 });
+
+describe('single-transit star warnings', () => {
+  it('labels saturated and blended stars', () => {
+    const view = singleTransitView({ singleTransitStatus: 'SYSTEMATICS_ONLY', singleTransitSearch: { status: 'SYSTEMATICS_ONLY', flags: ['SATURATED_STAR', 'BLENDED_APERTURE'] } });
+    expect(view.detection).toBe(false);
+    expect(view.title).toMatch(/übersättigt/);
+    expect(view.title).toMatch(/überlagert/);
+  });
+});

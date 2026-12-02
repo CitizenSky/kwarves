@@ -390,7 +390,9 @@ describe('pipeline end-to-end consistency', () => {
     expect(stylesheetMatch?.[1]).toBeTruthy();
     expect(fs.existsSync(path.join(dashboardRoot, scriptMatch[1]))).toBe(true);
     expect(fs.existsSync(path.join(dashboardRoot, stylesheetMatch[1]))).toBe(true);
-    expect(indexHtml.match(/data-color-filter="/g)).toHaveLength(8);
+    // the built page carries the same filter buttons as the source page
+    const sourceHtml = fs.readFileSync(path.join(dashboardRoot, 'index.src.html'), 'utf8');
+    expect(indexHtml.match(/data-color-filter="/g)).toHaveLength(sourceHtml.match(/data-color-filter="/g).length);
     expect(indexHtml).toContain('data-color-filter="spc-prep"');
     expect(indexHtml).toContain('data-color-filter="vvt"');
     expect(indexHtml).toContain('data-color-filter="ttv"');

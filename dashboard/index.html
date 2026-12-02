@@ -17,8 +17,8 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/index-_5ehsgGJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C-XTcny7.css">
+    <script type="module" crossorigin src="./assets/index-B7Pi4WTi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfirlfKk.css">
   </head>
   <body>
     <div id="dataStatus" style="position:fixed;bottom:8px;right:8px;padding:4px 10px;border-radius:4px;font-size:12px;z-index:9999;background:#ffeaa7;color:#2d3436;">Lade Daten…</div>
@@ -94,8 +94,8 @@
           <!-- A) Compact Dashboard Header -->
           <div class="dashboard-header">
             <div>
-              <h1>Kwarves Candidate Vetting</h1>
-              <p class="dashboard-subtitle">TESS/Gaia Exoplanet Candidate Screening Dashboard</p>
+              <h1 data-i18n="header_title">Kwarves Kandidaten-Vetting</h1>
+              <p class="dashboard-subtitle" data-i18n="header_subtitle">TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten</p>
               <p class="dashboard-subtitle"><a href="quality-control-latest.json" id="qualityControlStatus">Qualitätsprüfung: Bericht laden</a> · <a href="https://github.com/CitizenSky/kwarves/actions/workflows/monthly-quality.yml" target="_blank" rel="noopener noreferrer" id="monthlyQualityLink">Monatliche Kontrolle</a></p>
             </div>
             <span class="date" id="dashboardDateLabel">Heute</span>
@@ -115,6 +115,7 @@
                       <button class="small-button" type="button" data-sort="distance">Dist</button>
                       <button class="small-button" type="button" data-sort="snr">SNR</button>
                       <button class="small-button" type="button" data-sort="hz">HZ</button>
+                      <button class="small-button" type="button" data-sort="esi" data-i18n-title="sort_esi_title" title="Erdähnlichkeitsindex aus Radius und Einstrahlung (Erde = 1). Rangfolge, keine Evidenz.">ESI</button>
                     </div>
                   </div>
                   <div class="toolbar-center">
@@ -124,12 +125,17 @@
                     <div class="filter-row">
                       <button class="small-button active" type="button" data-color-filter="all">Alle</button>
                       <button class="small-button" type="button" data-color-filter="vvt">VVT Shortlist</button>
-                      <button class="small-button" type="button" data-color-filter="ttv">TTV / Multi-Planet Review</button>
+                      <button class="small-button" type="button" data-color-filter="ttv">TTV / Mehrplaneten-Prüfung</button>
                       <button class="small-button" type="button" data-color-filter="green">Grün</button>
                       <button class="small-button" type="button" data-color-filter="yellow">Orange</button>
                       <button class="small-button" type="button" data-color-filter="spc-prep">SPC Prep</button>
                       <button class="small-button" type="button" data-color-filter="red">Rot</button>
                       <button class="small-button" type="button" data-color-filter="violet">HZ</button>
+                      <button class="small-button" type="button" data-color-filter="earth" data-i18n="filter_earth" data-i18n-title="filter_earth_title" title="Gesteinsgröße (0,8–1,6 R⊕) in der habitablen Zone, berechnet aus Einstrahlung. Annahme: das Signal ist ein Planet; keine Evidenz.">Erdähnlich</button>
+                      <button class="small-button" type="button" data-color-filter="single" data-i18n="filter_single" data-i18n-title="filter_single_title" title="Einzel- oder Doppeltransits aus der Suche nach langen Perioden. Folgeziel, keine Evidenz.">Einzeltransits</button>
+                      <button class="small-button" type="button" data-color-filter="gaia" data-i18n="filter_gaia" data-i18n-title="filter_gaia_title" title="Gaia DR3 und DR4 im Vergleich: Begleiter-Lösung, astrometrische Auffälligkeit oder Gaia-Klassifikation als bedeckender Doppelstern. Keine Evidenzpunkte.">Gaia DR3/DR4</button>
+                      <button class="small-button" type="button" data-color-filter="plato" data-i18n="filter_plato" data-i18n-title="filter_plato_title" title="Sterne im ersten PLATO-Beobachtungsfeld LOPS2 laut PLATO Input Catalogue. Katalogdaten, noch keine PLATO-Messung (Start 2027).">PLATO-Feld</button>
+                      <button class="small-button" type="button" data-color-filter="rv" data-i18n="filter_rv" data-i18n-title="filter_rv_title" title="Vorhergesagtes Sternwackeln ≥ 3 m/s und Stern hell genug (Vmag ≤ 12). Hilfe für die Nachbeobachtung, keine Evidenz.">RV machbar</button>
                     </div>
                     <div class="panel-actions"></div>
                   </div>
@@ -254,13 +260,13 @@
                           <button type="button" title="Hineinzoomen" data-map-zoom="in">
                             <i data-lucide="plus"></i>
                           </button>
-                          <button type="button" title="Zoom zurücksetzen" data-map-zoom="reset">
+                          <button type="button" title="Zoom zurücksetzen" data-i18n-title="map_zoom_reset" data-map-zoom="reset">
                             <i data-lucide="rotate-ccw"></i>
                           </button>
                         </div>
                       </div>
                       <div class="map-note">
-                        <button type="button" class="legend-item" data-map-legend-filter="darkgreen" aria-pressed="false" aria-label="Bestätigte Planeten abgeschlossen"><span class="dot darkgreen"></span> Dunkelgrün = bestätigt / abgeschlossen</button>
+                        <button type="button" class="legend-item" data-map-legend-filter="darkgreen" aria-pressed="false" aria-label="Bestätigte Planeten abgeschlossen" data-i18n-aria="map_legend_completed"><span class="dot darkgreen"></span> Dunkelgrün = bestätigt / abgeschlossen</button>
                         <button type="button" class="legend-item" data-map-legend-filter="green" aria-pressed="false"><span class="dot"></span> Grün = Kandidat</button>
                         <button type="button" class="legend-item" data-map-legend-filter="yellow" aria-pressed="false"><span class="dot yellow"></span> Orange = in Prüfung</button>
                         <button type="button" class="legend-item" data-map-legend-filter="spc-prep" aria-pressed="false"><span class="dot spc-prep"></span> Gelb = SPC Prep</button>
@@ -310,9 +316,9 @@
             </div>
           </div>
                 <details class="panel completed-archive" id="completedPlanetsArchive" open>
-                  <summary>Bestätigte Planeten – abgeschlossen (<span id="completedPlanetCount">0</span>)</summary>
-                  <p class="mini">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
-                  <div class="completed-archive-scroll"><table><thead><tr><th>Planet</th><th>Status</th><th>Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                  <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
+                  <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
+                  <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
                 </details>
           <!-- C-H) Detail Sections -->
 
@@ -435,7 +441,7 @@
                         <div class="sector-chip-row" id="tessTimelinePlanned">-</div>
                       </div>
                       <div class="timeline-row">
-                        <div class="timeline-label" id="tessTimelineNextLabel">Naechste Beobachtung</div>
+                        <div class="timeline-label" id="tessTimelineNextLabel">Nächste Beobachtung</div>
                         <strong id="tessTimelineNext">-</strong>
                       </div>
                       <div class="mini" id="tessTimelineStatus">-</div>
@@ -480,7 +486,7 @@
                   </span>
                 </summary>
                 <div class="table-wrap docs-table-wrap">
-                  <table class="docs-table" aria-label="Skriptübersicht">
+                  <table class="docs-table" aria-label="Skriptübersicht" data-i18n-aria="docs_table_label">
                     <thead>
                       <tr>
                         <th>Skript</th>
@@ -589,10 +595,10 @@
                 <div class="notice" style="margin-top: 10px;">
                   <strong>Aktuelles Land:</strong> <span id="adminCurrentCountry">-</span><br />
                   <strong>Quelle:</strong> <span id="adminCountrySource">-</span><br />
-                  <strong>Hinweis:</strong> Diese Tabelle ist der lokale Fallback im Browser. Für globale Zahlen bitte GoatCounter-Dashboard nutzen.
+                  <strong>Hinweis:</strong> <span data-i18n="admin_local_hint">Diese Tabelle ist der lokale Fallback im Browser. Für globale Zahlen bitte das GoatCounter-Dashboard nutzen.</span>
                 </div>
                 <div class="table-wrap" style="margin-top: 10px;">
-                  <table class="admin-table" id="adminCountryTable" aria-label="Länderstatistik">
+                  <table class="admin-table" id="adminCountryTable" aria-label="Länderstatistik" data-i18n-aria="admin_country_table_label">
                     <thead>
                       <tr>
                         <th>Land</th>
@@ -606,33 +612,33 @@
                   </table>
                 </div>
                 <div class="notice" style="margin-top: 14px;">
-                  <strong>ExoFOP Upload Candidates:</strong>
-                  <span>Eingeschränkte Vorbereitungsliste. Diese Kandidaten sind starke Review-Fälle, aber noch keine bestätigten Planeten und nicht Teil der öffentlichen Bestliste.</span>
+                  <strong data-i18n="admin_exofop_notice_title">ExoFOP-Upload-Kandidaten:</strong>
+                  <span data-i18n="admin_exofop_notice_text">Eingeschränkte Vorbereitungsliste. Diese Kandidaten sind starke Review-Fälle, aber noch keine bestätigten Planeten und nicht Teil der öffentlichen Bestliste.</span>
                 </div>
                 <div class="admin-source-grid">
                   <article class="admin-source-card">
-                    <h3>Warum gelistet?</h3>
-                    <p>Aufgenommen werden nur Kandidaten, die nach strengem Vetting grün und ExoFOP-ready sind. Gelbe High-Value-Fälle bleiben intern priorisierte Recheck-Ziele.</p>
+                    <h3 data-i18n="admin_why_listed_title">Warum gelistet?</h3>
+                    <p data-i18n="admin_why_listed_text">Aufgenommen werden nur Kandidaten, die nach strengem Vetting grün und ExoFOP-ready sind. Gelbe High-Value-Fälle bleiben intern priorisierte Recheck-Ziele.</p>
                   </article>
                   <article class="admin-source-card">
-                    <h3>Was fehlt noch?</h3>
-                    <p>Vor einer externen Meldung müssen SAP/PDCSAP, Odd/Even, Secondary Eclipse, Aktivität/Systematik und Einzeltransite manuell geprüft werden.</p>
+                    <h3 data-i18n="admin_missing_title">Was fehlt noch?</h3>
+                    <p data-i18n="admin_missing_text">Vor einer externen Meldung müssen SAP/PDCSAP, Odd/Even, Secondary Eclipse, Aktivität/Systematik und Einzeltransits manuell geprüft werden.</p>
                   </article>
                   <article class="admin-source-card">
-                    <h3>Wann ExoFOP-ready?</h3>
-                    <p>Als ExoFOP-ready markieren wir Kandidaten erst, wenn die Matrix grün ist: genug sichtbare Transits, SAP/PDCSAP konsistent, Odd/Even unauffällig, kein Secondary-Eclipse-Hinweis, keine starke V-Shape/EB-Warnung, stabile Tiefe und saubere Datenfenster.</p>
+                    <h3 data-i18n="admin_ready_title">Wann ExoFOP-ready?</h3>
+                    <p data-i18n="admin_ready_text">Als ExoFOP-ready markieren wir Kandidaten erst, wenn die Matrix grün ist: genug sichtbare Transits, SAP/PDCSAP konsistent, Odd/Even unauffällig, kein Secondary-Eclipse-Hinweis, keine starke V-Shape/EB-Warnung, stabile Tiefe und saubere Datenfenster.</p>
                   </article>
                   <article class="admin-source-card">
-                    <h3>Wann nur Prep?</h3>
-                    <p>Gelbe Kandidaten mit starkem Signal bleiben intern priorisierte Recheck-/Follow-up-Ziele. Sie sind keine Upload-Empfehlung und werden erst mit grünem Vetting ExoFOP-ready.</p>
+                    <h3 data-i18n="admin_prep_title">Wann nur Prep?</h3>
+                    <p data-i18n="admin_prep_text">Gelbe Kandidaten mit starkem Signal bleiben intern priorisierte Recheck-/Follow-up-Ziele. Sie sind keine Upload-Empfehlung und werden erst mit grünem Vetting ExoFOP-ready.</p>
                   </article>
                 </div>
                 <div class="table-wrap" style="margin-top: 10px;">
-                  <table class="admin-table" id="adminExofopTable" aria-label="ExoFOP Upload Candidates">
+                  <table class="admin-table" id="adminExofopTable" aria-label="ExoFOP-Upload-Kandidaten" data-i18n-aria="admin_exofop_table_label">
                     <thead>
                       <tr>
                         <th>TIC</th>
-                        <th>ExoFOP-Kriterien erfüllt?</th>
+                        <th data-i18n="admin_exofop_th_criteria">ExoFOP-Kriterien erfüllt?</th>
                       </tr>
                     </thead>
                     <tbody id="adminExofopRows"></tbody>
@@ -714,7 +720,7 @@
                 </div>
                 <div class="followup-list" id="followupCandidateRows"></div>
               </article>
-              <article class="followup-subpanel vvt-subpanel" aria-label="VVT Review Queue">
+              <article class="followup-subpanel vvt-subpanel" aria-label="VVT-Prüfliste" data-i18n-aria="vvt_queue_label">
                 <div class="followup-subpanel-header">
                   <div>
                     <h3 id="vvtQueueTitle">VVT Shortlist</h3>
@@ -745,29 +751,29 @@
                 <h3 id="yellowMatrixTitle">Wert vs. Unsicherheitsgrund</h3>
                 <div class="signal-matrix">
                   <div class="matrix-axis"></div>
-                  <div class="matrix-axis">Datenlage</div>
-                  <div class="matrix-axis">Signalform</div>
-                  <div class="matrix-axis">Aktivität</div>
-                  <div class="matrix-axis">Systematik</div>
-                  <div class="matrix-axis">Follow-up offen</div>
-                  <div class="matrix-axis">hoch</div>
-                  <article class="matrix-cell yellow"><strong>HZ_STRONG_FOLLOWUP</strong><p class="mini">Hoher Wert, aber Datenlage unsicher.</p></article>
-                  <article class="matrix-cell yellow"><strong>SPC_ART</strong><p class="mini">Starkes Signal, Form noch nicht final.</p></article>
-                  <article class="matrix-cell yellow"><strong>HZ_ACTIVITY_RECHECK</strong><p class="mini">Aktivitäts-/BY-Dra-Risiko prüfen.</p></article>
-                  <article class="matrix-cell yellow"><strong>SPC_ART</strong><p class="mini">Systematik oder Pipeline-Artefakt offen.</p></article>
-                  <article class="matrix-cell green"><strong>FOLLOWUP_STRONG</strong><p class="mini">Kann trotz Gelb hoch priorisiert sein.</p></article>
-                  <div class="matrix-axis">mittel</div>
-                  <article class="matrix-cell yellow"><strong>HZ_RECHECK</strong><p class="mini">Wenig Transits oder lange Periode.</p></article>
-                  <article class="matrix-cell yellow"><strong>Manual Review</strong><p class="mini">Foldplot und Einzelevents prüfen.</p></article>
-                  <article class="matrix-cell yellow"><strong>Activity Check</strong><p class="mini">Rotation und Sternaktivität testen.</p></article>
-                  <article class="matrix-cell yellow"><strong>Systematics Check</strong><p class="mini">SAP/PDCSAP, Apertur und Nachbarn.</p></article>
-                  <article class="matrix-cell yellow"><strong>More TESS</strong><p class="mini">Weitere Abdeckung abwarten.</p></article>
-                  <div class="matrix-axis">niedrig</div>
-                  <article class="matrix-cell red"><strong>LOW_PRIORITY</strong><p class="mini">Mehrere Risiken, schwache Datenlage.</p></article>
-                  <article class="matrix-cell red"><strong>LOW_PRIORITY</strong><p class="mini">Signalform nicht planetar genug.</p></article>
-                  <article class="matrix-cell red"><strong>FP_BYDRA</strong><p class="mini">Aktivität dominiert wahrscheinlich.</p></article>
-                  <article class="matrix-cell red"><strong>REJECTED</strong><p class="mini">Artefakt/FP dokumentiert.</p></article>
-                  <article class="matrix-cell yellow"><strong>Archive only</strong><p class="mini">Kein direkter Follow-up-Schritt.</p></article>
+                  <div class="matrix-axis" data-i18n="yellow_axis_data">Datenlage</div>
+                  <div class="matrix-axis" data-i18n="yellow_axis_shape">Signalform</div>
+                  <div class="matrix-axis" data-i18n="yellow_axis_activity">Aktivität</div>
+                  <div class="matrix-axis" data-i18n="yellow_axis_systematics">Systematik</div>
+                  <div class="matrix-axis" data-i18n="yellow_axis_followup">Follow-up offen</div>
+                  <div class="matrix-axis" data-i18n="yellow_axis_high">hoch</div>
+                  <article class="matrix-cell yellow"><strong>HZ_STRONG_FOLLOWUP</strong><p class="mini" data-i18n="yellow_cell_hz_strong">Hoher Wert, aber Datenlage unsicher.</p></article>
+                  <article class="matrix-cell yellow"><strong>SPC_ART</strong><p class="mini" data-i18n="yellow_cell_spc_art_shape">Starkes Signal, Form noch nicht final.</p></article>
+                  <article class="matrix-cell yellow"><strong>HZ_ACTIVITY_RECHECK</strong><p class="mini" data-i18n="yellow_cell_hz_activity">Aktivitäts-/BY-Dra-Risiko prüfen.</p></article>
+                  <article class="matrix-cell yellow"><strong>SPC_ART</strong><p class="mini" data-i18n="yellow_cell_spc_art_systematics">Systematik oder Pipeline-Artefakt offen.</p></article>
+                  <article class="matrix-cell green"><strong>FOLLOWUP_STRONG</strong><p class="mini" data-i18n="yellow_cell_followup_strong">Kann trotz Gelb hoch priorisiert sein.</p></article>
+                  <div class="matrix-axis" data-i18n="yellow_axis_medium">mittel</div>
+                  <article class="matrix-cell yellow"><strong>HZ_RECHECK</strong><p class="mini" data-i18n="yellow_cell_hz_recheck">Wenig Transits oder lange Periode.</p></article>
+                  <article class="matrix-cell yellow"><strong data-i18n="yellow_label_manual">Manuelle Prüfung</strong><p class="mini" data-i18n="yellow_cell_manual">Foldplot und Einzelevents prüfen.</p></article>
+                  <article class="matrix-cell yellow"><strong data-i18n="yellow_label_activity">Aktivitätsprüfung</strong><p class="mini" data-i18n="yellow_cell_activity">Rotation und Sternaktivität testen.</p></article>
+                  <article class="matrix-cell yellow"><strong data-i18n="yellow_label_systematics">Systematikprüfung</strong><p class="mini" data-i18n="yellow_cell_systematics">SAP/PDCSAP, Apertur und Nachbarn.</p></article>
+                  <article class="matrix-cell yellow"><strong data-i18n="yellow_label_more_tess">Mehr TESS-Daten</strong><p class="mini" data-i18n="yellow_cell_more_tess">Weitere Abdeckung abwarten.</p></article>
+                  <div class="matrix-axis" data-i18n="yellow_axis_low">niedrig</div>
+                  <article class="matrix-cell red"><strong>LOW_PRIORITY</strong><p class="mini" data-i18n="yellow_cell_low_risks">Mehrere Risiken, schwache Datenlage.</p></article>
+                  <article class="matrix-cell red"><strong>LOW_PRIORITY</strong><p class="mini" data-i18n="yellow_cell_low_shape">Signalform nicht planetar genug.</p></article>
+                  <article class="matrix-cell red"><strong>FP_BYDRA</strong><p class="mini" data-i18n="yellow_cell_fp_bydra">Aktivität dominiert wahrscheinlich.</p></article>
+                  <article class="matrix-cell red"><strong>REJECTED</strong><p class="mini" data-i18n="yellow_cell_rejected">Artefakt/FP dokumentiert.</p></article>
+                  <article class="matrix-cell yellow"><strong data-i18n="yellow_label_archive">Nur Archiv</strong><p class="mini" data-i18n="yellow_cell_archive">Kein direkter Follow-up-Schritt.</p></article>
                 </div>
               </article>
             </div>
@@ -893,7 +899,7 @@
             <div class="panel-header">
               <div>
                 <h2>Matrix-Statistiken</h2>
-                <p class="panel-subtitle">Statistik, Visualisierung und Ranking aus den vorhandenen Matrix-Feldern.</p>
+                <p class="panel-subtitle" data-i18n="matrix_stats_subtitle">Statistik, Visualisierung und Ranking aus den vorhandenen Matrix-Feldern.</p>
               </div>
             </div>
             <div class="panel-body matrix-stats" id="matrixStats"></div>
@@ -901,7 +907,7 @@
         </section>
         <footer class="site-footer">
           <p class="site-footer-alert">⚠️ Vorläufige Forschungsergebnisse. Kandidatenbewertungen können sich durch neue TESS-Daten, Follow-up-Beobachtungen oder externe Analysen ändern.</p>
-          <p class="mini" id="footerMini">Unabhaengiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3, TESS/MAST. Keine kommerzielle Nutzung; Forschungs- und Lernprojekt.</p>
+          <p class="mini" id="footerMini">Unabhängiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3, TESS/MAST. Keine kommerzielle Nutzung; Forschungs- und Lernprojekt.</p>
           <div class="site-footer-links">
             <a href="#aboutSection" data-doc-anchor="aboutSection" data-panel-target="impressumPanel">About</a>
             <a href="#impressumSection" data-doc-anchor="impressumSection" data-panel-target="impressumPanel">Impressum</a>

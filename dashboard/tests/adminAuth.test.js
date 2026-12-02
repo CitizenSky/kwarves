@@ -22,9 +22,12 @@ describe('admin login', () => {
   });
 
   it('keeps no plain-text password in the sources', () => {
-    for (const file of ['../src/state.js', '../src/main.js', '../src/adminCredential.js']) {
+    // the retired password, spelled indirectly so that this test file does not contain it either
+    const retired = String.fromCharCode(115, 116, 97, 114, 102, 105, 101, 108, 100);
+    for (const file of ['../src/state.js', '../src/main.js', '../src/adminCredential.js', '../index.html']) {
       const source = readFileSync(new URL(file, import.meta.url), 'utf8');
-      expect(source).not.toMatch(/ADMIN_PASSWORD|starfield/);
+      expect(source).not.toMatch(/ADMIN_PASSWORD/);
+      expect(source).not.toContain(retired);
     }
     if (ADMIN_CREDENTIAL) expect(Object.keys(ADMIN_CREDENTIAL).sort()).toEqual(['hash', 'iterations', 'salt']);
   });
