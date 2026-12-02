@@ -885,21 +885,21 @@ export function applyLanguageToUi() {
   setText("#footerMini", visitorCopy.footerMini);
   const yellowCopy = {
     de: {
-      title: "Warum ist dieser Kandidat gelb?",
-      sub: "Gelb bedeutet nicht schlecht: wissenschaftlich interessant, aber nicht sauber genug für automatisches Grün.",
-      selected: "Ausgewählter gelber Kandidat",
+      title: "Warum ist dieser Kandidat orange?",
+      sub: "Orange bedeutet nicht schlecht: wissenschaftlich interessant, aber nicht sauber genug für automatisches Grün.",
+      selected: "Ausgewählter oranger Kandidat",
       matrix: "Wert vs. Unsicherheitsgrund"
     },
     en: {
-      title: "Why is this candidate yellow?",
-      sub: "Yellow does not mean bad: scientifically interesting, but not clean enough for automatic green.",
-      selected: "Selected yellow candidate",
+      title: "Why is this candidate orange?",
+      sub: "Orange does not mean bad: scientifically interesting, but not clean enough for automatic green.",
+      selected: "Selected orange candidate",
       matrix: "Value vs. uncertainty reason"
     },
     fr: {
-      title: "Pourquoi ce candidat est-il jaune ?",
-      sub: "Jaune ne signifie pas mauvais : scientifiquement intéressant, mais pas assez propre pour le vert automatique.",
-      selected: "Candidat jaune sélectionné",
+      title: "Pourquoi ce candidat est-il orange ?",
+      sub: "Orange ne signifie pas mauvais : scientifiquement intéressant, mais pas assez propre pour le vert automatique.",
+      selected: "Candidat orange sélectionné",
       matrix: "Valeur vs raison d'incertitude"
     }
   }[state.lang] || {};

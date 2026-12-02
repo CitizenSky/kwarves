@@ -6,6 +6,7 @@ import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
+import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { rvFeasibilityView } from '../logic/rvFeasibility.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
@@ -26,6 +27,9 @@ export function matchesCandidate(candidate, term) {
     candidate.nextStep,
     candidate.reason,
     candidate.hz,
+    statusText(candidate.hz),
+    statusText(candidate.matrixClass),
+    statusText(candidate.matrixStatus),
     candidate.baseColorLabel,
     localizedBaseColorLabel(candidate),
     candidate.isViolet ? `${t("filter_violet")} violet violett` : ""
@@ -138,7 +142,7 @@ export function renderTopCandidates() {
         <td>${formatFloat(candidate.period, 4)}</td>
         <td>${hzDisplayLabel(candidate)}</td>
         <td>${formatFloat(candidate.evidenceScore, 0)}</td>
-        <td><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
+        <td><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
         <td class="wrap-cell">${shortText(`${candidate.followupStrength === "STRONG" ? "FOLLOWUP_STRONG · " : ""}${candidateNotes(candidate)}`)}</td>
       </tr>
     `;
@@ -149,7 +153,7 @@ export function renderTopCandidates() {
       return `
         <button class="top-candidate-chip" type="button" data-tic="${candidate.tic}">
           <strong>TIC ${candidate.tic}</strong>
-          <span class="pill ${rowClass}">${candidateLabel(candidate)}</span>
+          <span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span>
           <span class="top-chip-meta">E ${formatFloat(candidate.evidenceScore, 0)} · ${candidate.distance} ly</span>
         </button>
       `;
@@ -190,7 +194,7 @@ export function renderVvtQueue() {
       <button class="vvt-item" type="button" data-vvt-tic="${candidate.tic}">
         <strong>TIC ${candidate.tic}</strong>
         <span class="vvt-score">VVT ${formatMaybe(vvtScore, 0)} · E ${formatMaybe(candidate.evidenceScore, 0)}</span>
-        <span class="vvt-meta">${formatFloat(candidate.distance, 1)} ly · ${candidateLabel(candidate)} · ${vvtStatus}</span>
+        <span class="vvt-meta">${formatFloat(candidate.distance, 1)} ly · ${statusText(candidateLabel(candidate))} · ${vvtStatus}</span>
         ${blockers.length ? `<span class="vvt-blockers">${shortText(blockers.map(localizeText).join(" · "), 72)}</span>` : `<span class="vvt-ready">${shortText(localizeText(notes[0]) || tr("Prüfschwerpunkt", "Review focus", "Point d’examen"), 72)}</span>`}
       </button>
     `;
@@ -286,7 +290,9 @@ export function renderTable() {
   els.rows.innerHTML = pageRows.map((candidate) => {
     const rowClass = candidateVisualClass(candidate);
     const hzUncertain = isHzPeriodUncertain(candidate);
-    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain ? " hz-uncertain" : ""}"${hzUncertain ? ` title="${hzUncertaintyNote()}"` : ""}>${candidate.hz}${hzUncertain ? " ?" : ""}</span>` : "";
+    const hzUncertainTitle = hzUncertain ? ` · ${hzUncertaintyNote()}` : "";
+    const hzShort = candidate.hz === "KONSERVATIVE_HZ" ? "HZ" : tr("HZ opt.", "HZ opt.", "ZH opt.");
+    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain ? " hz-uncertain" : ""}" title="${statusText(candidate.hz)}${hzUncertainTitle}">${hzShort}${hzUncertain ? " ?" : ""}</span>` : "";
     const earth = isEarthLike(candidate) ? earthSimilarityView(candidate) : null;
     const single = singleTransitView(candidate);
     const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? "1T" : "2T"}</span>` : "";
@@ -308,7 +314,7 @@ export function renderTable() {
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
       <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
-      <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
+      <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
       <td data-label="${tr("Priorität", "Priority", "Priorité")}">
