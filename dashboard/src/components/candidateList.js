@@ -307,7 +307,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${gaiaBadge}${platoBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>

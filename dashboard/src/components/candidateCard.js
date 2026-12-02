@@ -22,7 +22,7 @@ export function candidateGroupLabel(candidate) {
   return colorName(candidate);
 }
 
-function renderExecutiveSummary(candidate) {
+function executiveItems(candidate) {
   const items = [];
   const fd = computeFinalDecision(candidate);
 
@@ -44,7 +44,11 @@ function renderExecutiveSummary(candidate) {
   if (fd && fd.blockers) {
     fd.blockers.forEach((b) => items.push({ type: "warn", text: localizeText(b) }));
   }
+  return items;
+}
 
+export function renderExecutiveSummary(candidate) {
+  const items = executiveItems(candidate);
   if (!items.length) return "";
 
   const icons = { good: "✓", warn: "⚠", bad: "✗" };
@@ -60,7 +64,7 @@ function renderExecutiveSummary(candidate) {
   `;
 }
 
-function renderActionCard(candidate) {
+function actionModel(candidate) {
   const fd = computeFinalDecision(candidate);
   const evidence = candidate.evidenceScore || 0;
 
@@ -100,7 +104,11 @@ function renderActionCard(candidate) {
   const signalText = fd ? `${tr("Signal", "Signal", "Signal")}: ${qualityLabel(fd.signal_quality)}` : "";
   const dataText = fd ? `${tr("Daten", "Data", "Données")}: ${qualityLabel(fd.data_quality)}` : "";
   const reasonText = reasonParts.length ? reasonParts.join(" · ") : "";
+  return { priorityLevel, priorityLabel, tasks, signalText, dataText, reasonText };
+}
 
+export function renderActionCard(candidate) {
+  const { priorityLevel, priorityLabel, tasks, signalText, dataText, reasonText } = actionModel(candidate);
   return `
     <div class="action-card">
       <div class="action-card-header">
@@ -146,49 +154,60 @@ function progressStatus(status) {
   return "review";
 }
 
+const SECTION_STATE_KEY = "kwarves_card_sections_v1";
+
+function sectionState() {
+  try {
+    return JSON.parse(sessionStorage.getItem(SECTION_STATE_KEY) || "{}");
+  } catch (_) {
+    return {};
+  }
+}
+
+// Remember which card sections are open while switching between candidates.
+if (typeof document !== "undefined") {
+  document.addEventListener("toggle", (event) => {
+    const node = event.target;
+    if (!node?.matches?.("details.card-section[data-section]")) return;
+    try {
+      const state = sectionState();
+      state[node.dataset.section] = node.open;
+      sessionStorage.setItem(SECTION_STATE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }, true);
+}
+
+export function cardSection(key, title, summary, html, openByDefault = false) {
+  if (!html || !String(html).trim()) return "";
+  const remembered = sectionState()[key];
+  const open = remembered === undefined ? openByDefault : remembered;
+  return `
+    <details class="card-section" data-section="${key}" ${open ? "open" : ""}>
+      <summary><strong>${title}</strong>${summary ? `<span class="card-section-hint">${summary}</span>` : ""}</summary>
+      <div class="card-section-body">${html}</div>
+    </details>
+  `;
+}
+
 function renderCandidateSummaryHeader(candidate) {
   const evidence = candidate.evidenceScore !== null && candidate.evidenceScore !== undefined ? formatFloat(candidate.evidenceScore, 0) : "-";
   const visible = candidate.matrixVisibleTransits ?? candidate.visibleTransits ?? "-";
   const total = candidate.matrixTransits ?? candidate.transits ?? "-";
+  const action = actionModel(candidate);
   const summaryItems = [
     [tr("Lokale Prüfung", "Local check", "Vérification locale"), compactStatus(candidate)],
+    [tr("Gesamt /100", "Overall /100", "Global /100"), evidence],
+    ["HZ", hzDisplayLabel(candidate)],
     [tr("Distanz", "Distance", "Distance"), candidate.distance ? `${candidate.distance} ly` : "-"],
+    [tr("Periode", "Period", "Période"), candidate.period ? `${formatFloat(candidate.period, 4)} d` : "-"],
+    [tr("Radius", "Radius", "Rayon"), candidate.radius ? `${candidate.radius} R⊕` : "-"],
     ["SNR", candidate.snr ? formatFloat(candidate.snr, 1) : "-"],
-    [tr("Gesamtbewertung /100", "Overall score /100", "Évaluation globale /100"), evidence],
     [tr("Sichtbare Transits", "Visible transits", "Transits visibles"), `${visible}/${total}`],
-    [tr("Nächste Aktion", "Next action", "Prochaine action"), nextActionText(candidate)]
+    [tr("Sektoren", "Sectors", "Secteurs"), candidate.observedSectorCount || "-"]
   ];
-  const rv = rvFeasibilityView(candidate);
-  if (rv) summaryItems.push([tr("RV-Machbarkeit (Vorhersage)", "RV feasibility (predicted)", "Faisabilité VR (prédiction)"), `<span class="rv-badge ${rv.className}" title="${rv.title}">${rv.summary}</span>`]);
-  const earth = earthSimilarityView(candidate);
-  if (earth && earth.status !== "NOT_APPLICABLE") {
-    summaryItems.push([tr("Erdähnlichkeit (falls Planet)", "Earth similarity (if planet)", "Similarité terrestre (si planète)"), `<span class="earth-badge ${earth.className}" title="${earth.title}">${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}</span>`]);
-    summaryItems.push([tr("Einstrahlung", "Insolation", "Insolation"), earth.insolationText]);
-    summaryItems.push([tr("Gleichgewichtstemperatur", "Equilibrium temperature", "Température d’équilibre"), earth.teqText]);
-  }
-  const single = singleTransitView(candidate);
-  if (single) {
-    summaryItems.push([tr("Einzeltransit-Suche", "Single-transit search", "Recherche de transits uniques"), `<span class="single-badge ${single.className}" title="${single.title}">${single.summary}</span>`]);
-    if (single.eventText) summaryItems.push([tr("Stärkstes Event", "Strongest event", "Événement le plus fort"), single.eventText]);
-  }
-  const gaia = gaiaReleaseView(candidate);
-  if (gaia) {
-    summaryItems.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`]);
-    summaryItems.push([tr("Gaia-Abgleich", "Gaia comparison", "Comparaison Gaia"), `<span class="gaia-badge ${gaia.className}" title="${gaia.title}">${[gaia.label, ...gaia.flags].join(" · ")}</span>`]);
-  }
-  const plato = platoView(candidate);
-  if (plato) {
-    summaryItems.push(["PLATO", `<span class="plato-badge ${plato.className}" title="${plato.title}">${plato.summary}</span>`]);
-    if (plato.earthText || plato.flags.length) summaryItems.push([tr("PLATO-Prognose", "PLATO forecast", "Prévision PLATO"), [plato.earthText, ...plato.flags].filter(Boolean).join(" · ")]);
-  }
-  const measured = rvMeasurementLabel(candidate);
-  if (measured) summaryItems.push([tr("RV-Messung", "RV measurement", "Mesure VR"), measured]);
+  const quality = [action.signalText, action.dataText].filter(Boolean).join(" · ");
   return `
     <section class="candidate-summary-header">
-      <div class="candidate-summary-main">
-        <span>${tr("Objekt", "Object", "Objet")}</span>
-        <strong>TIC ${candidate.tic}</strong>
-      </div>
       <div class="candidate-summary-grid">
         ${summaryItems.map(([label, value]) => `
           <div class="candidate-summary-item">
@@ -197,8 +216,89 @@ function renderCandidateSummaryHeader(candidate) {
           </div>
         `).join("")}
       </div>
+      <div class="next-action-line">
+        <span class="action-priority priority-${action.priorityLevel}">${action.priorityLabel}</span>
+        <strong>${tr("Nächste Aktion", "Next action", "Prochaine action")}:</strong>
+        <span>${nextActionText(candidate)}</span>
+        ${quality ? `<small>${quality}</small>` : ""}
+      </div>
     </section>
   `;
+}
+
+// Compact context tiles; full explanations stay in the tooltips.
+function renderContextStrip(candidate) {
+  const tiles = [];
+  const earth = earthSimilarityView(candidate);
+  if (earth && earth.status !== "NOT_APPLICABLE") {
+    tiles.push([tr("Erdähnlich (falls Planet)", "Earth-like (if planet)", "Analogue terrestre (si planète)"), `${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}`, earth.title, `earth-badge ${earth.className}`]);
+    if (earth.insolation !== null) tiles.push([tr("Einstrahlung · Teq", "Insolation · Teq", "Insolation · Teq"), `${earth.insolationText} · ${earth.teqText}`, earth.title, ""]);
+  }
+  const rv = rvFeasibilityView(candidate);
+  const measured = rvMeasurementLabel(candidate);
+  if (rv) tiles.push(["RV", rv.summary, [rv.title, measured ? `${tr("Messung", "Measurement", "Mesure")}: ${measured}` : ""].filter(Boolean).join(" · "), `rv-badge ${rv.className}`]);
+  const single = singleTransitView(candidate);
+  if (single) tiles.push([tr("Einzeltransit", "Single transit", "Transit unique"), single.summary, [single.title, single.eventText].filter(Boolean).join(" · "), `single-badge ${single.className}`]);
+  const gaia = gaiaReleaseView(candidate);
+  if (gaia) tiles.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`, gaia.title, `gaia-badge ${gaia.className}`]);
+  const plato = platoView(candidate);
+  if (plato) tiles.push(["PLATO", plato.observed ? [plato.summary.split(" · ").slice(1).join(" · "), plato.earthText].filter(Boolean).join(" · ") || plato.label : plato.label, plato.title, `plato-badge ${plato.className}`]);
+  if (!tiles.length) return "";
+  return `
+    <section class="context-strip">
+      ${tiles.map(([label, value, title, cls]) => `
+        <div class="context-tile" title="${String(title || "").replace(/"/g, "&quot;")}">
+          <span>${label}</span>
+          <strong class="${cls}">${value}</strong>
+        </div>
+      `).join("")}
+    </section>
+  `;
+}
+
+const VISIBLE_OPEN_POINTS = 5;
+
+// One deduplicated list of open review points (warnings, blockers and follow-up tasks).
+function openPoints(candidate) {
+  const action = actionModel(candidate);
+  const next = nextActionText(candidate);
+  const raw = [
+    ...executiveItems(candidate).filter((item) => item.type !== "good").map((item) => item.text),
+    ...blockingItems(candidate),
+    ...action.tasks
+  ];
+  const seen = new Set([String(next).trim().toLowerCase()]);
+  const result = [];
+  raw.forEach((text) => {
+    const key = String(text || "").trim().toLowerCase();
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    result.push(text);
+  });
+  return result;
+}
+
+function renderOpenPoints(candidate) {
+  const points = openPoints(candidate);
+  if (!points.length) return "";
+  const shown = points.slice(0, VISIBLE_OPEN_POINTS);
+  const rest = points.slice(VISIBLE_OPEN_POINTS);
+  return `
+    <section class="open-points">
+      <div class="section-title-row">
+        <strong>${tr("Offene Prüfpunkte", "Open review items", "Points d’examen ouverts")}</strong>
+        <span>${points.length}</span>
+      </div>
+      <ul>${shown.map((text) => `<li>${text}</li>`).join("")}</ul>
+      ${rest.length ? `<details class="open-points-more"><summary>${tr(`${rest.length} weitere`, `${rest.length} more`, `${rest.length} de plus`)}</summary><ul>${rest.map((text) => `<li>${text}</li>`).join("")}</ul></details>` : ""}
+    </section>
+  `;
+}
+
+function progressSummary(candidate) {
+  const counts = {};
+  vettingSteps(candidate).forEach(([, item]) => { counts[item.status] = (counts[item.status] || 0) + 1; });
+  return ["pass", "review", "fail", "locked"].filter((key) => counts[key]).map((key) => `${counts[key]} ${key.toUpperCase()}`).join(" · ");
 }
 
 function checkFromTree(fd, name) {
@@ -207,7 +307,7 @@ function checkFromTree(fd, name) {
   return { status: item.status === "passed" ? "pass" : (item.status === "failed" ? "fail" : "review"), reason: localizeText(item.reason) || "" };
 }
 
-function renderVettingProgressTree(candidate) {
+function vettingSteps(candidate) {
   const fd = computeFinalDecision(candidate);
   const mmClean = candidate.multiMethodCleanForExofop ?? candidate.multi_method_clean_for_exofop;
   const vvt = candidate.vvtStatus ? candidate : evaluateVvt(candidate);
@@ -227,6 +327,11 @@ function renderVettingProgressTree(candidate) {
     ["VVT", { status: vvtProgress, reason: `${vvt.vvtStatus || "NEEDS_REVIEW"} · Score ${vvt.vvtScore ?? "-"}/100` }],
     [tr("ExoFOP-bereit", "ExoFOP ready", "Prêt pour ExoFOP"), { status: vvt.vvtStatus === "EXOFOP_READY" ? "pass" : "locked", reason: vvt.vvtStatus === "EXOFOP_READY" ? tr("VVT bestanden", "VVT cleared", "VVT validé") : (vvt.vvtBlockingIssues || []).map(localizeText).join(" · ") || (mmClean ? tr("Kernprüfungen sauber", "core checks clean", "contrôles principaux sans problème") : tr("durch offene Prüfungen blockiert", "blocked by open checks", "bloqué par des contrôles ouverts")) }]
   ];
+  return steps;
+}
+
+function renderVettingProgressTree(candidate) {
+  const steps = vettingSteps(candidate);
   return `
     <section class="vetting-progress-panel">
       <div class="section-title-row">
@@ -246,7 +351,7 @@ function renderVettingProgressTree(candidate) {
   `;
 }
 
-function renderBlockingIssuesPanel(candidate) {
+function blockingItems(candidate) {
   const fd = computeFinalDecision(candidate);
   const blockers = [];
   (fd?.blockers || []).forEach((item) => blockers.push(localizeText(item)));
@@ -263,7 +368,11 @@ function renderBlockingIssuesPanel(candidate) {
     const value = String(status || "").toUpperCase();
     if (!/CLEAN|SUPPORTS|NO_LOCAL_BLEND_FLAG/.test(value)) blockers.push(label);
   });
-  const unique = [...new Set(blockers.filter(Boolean))].slice(0, 8);
+  return [...new Set(blockers.filter(Boolean))];
+}
+
+export function renderBlockingIssuesPanel(candidate) {
+  const unique = blockingItems(candidate).slice(0, 8);
   return `
     <section class="blocking-issues-panel">
       <div class="section-title-row">
@@ -328,6 +437,9 @@ export function renderSelected() {
     els.selectedCardTic.textContent = meta.join(" · ");
   }
 
+  const assessmentReason = actionModel(candidate).reasonText;
+  const gaiaView = gaiaReleaseView(candidate);
+  const gaiaHint = gaiaView ? gaiaView.label : "";
   els.selectedCard.innerHTML = `
     ${detailLoadError ? `
       <div class="notice error-notice">
@@ -337,40 +449,23 @@ export function renderSelected() {
       </div>
     ` : ""}
     ${renderCandidateSummaryHeader(candidate)}
-    ${renderCatalogueStatus(candidate)}
-    ${renderFocusedFollowup(candidate)}
-    ${renderGaiaDr3Review(candidate)}
-    ${renderNativeReview(candidate)}
-    ${renderGaiaCompanionReview(candidate)}
-    ${renderHzFollowup(candidate)}
-    ${renderHzDeep(candidate)}
-    ${renderIntegratedAnalyses(candidate)}
-    ${renderVettingProgressTree(candidate)}
-    ${renderBlockingIssuesPanel(candidate)}
-    ${renderNewFdPanel(candidate)}
-    ${renderExecutiveSummary(candidate)}
     <div class="chips">${chips}</div>
-    <div class="selected-quick-metrics">
-      <span class="pill ${colorClass(candidate)}">${candidateGroupLabel(candidate)}</span>
-      <span class="pill">${tr("Gesamt", "Overall", "Global")} ${evidence}/100</span>
-      ${isHabitableZoneCandidate(candidate) ? `<span class="pill hz-pill">${hzLabel}</span>` : ""}
-      <span class="pill">${distLabel}</span>
-      <span class="pill">SNR ${snrLabel}</span>
-    </div>
-    ${renderActionCard(candidate)}
-    <div class="details-grid compact">
-      <div class="detail"><span>${t("detail_distance")}</span><strong>${distLabel}</strong></div>
-      <div class="detail"><span>${t("detail_period")}</span><strong>${periodLabel}</strong></div>
-      <div class="detail"><span>${t("detail_snr")}</span><strong>${snrLabel}</strong></div>
-      <div class="detail"><span>${t("detail_transits_visible")}</span><strong>${candidate.visibleTransits}/${candidate.transits}</strong></div>
-      <div class="detail"><span>${t("detail_radius")}</span><strong>${candidate.radius || "-"} R_E</strong></div>
-      <div class="detail"><span>${t("detail_ra")}</span><strong>${raText}</strong></div>
-      <div class="detail"><span>${t("detail_dec")}</span><strong>${decText}</strong></div>
-      <div class="detail"><span>${tr("Sektoren", "Sectors", "Secteurs")}</span><strong>${candidate.observedSectorCount || "-"}</strong></div>
-    </div>
-    <div class="notice">
-      <strong>${tr("Ordner", "Folder", "Dossier")}:</strong> ${candidate.folder || "-"}
-    </div>
+    ${renderContextStrip(candidate)}
+    ${renderOpenPoints(candidate)}
+    ${cardSection("progress", tr("Vetting-Fortschritt", "Vetting progress", "Progression du vetting"), progressSummary(candidate), renderVettingProgressTree(candidate))}
+    ${cardSection("assessment", tr("Bewertung und Begründung", "Assessment and reasoning", "Évaluation et justification"), "", `${renderNewFdPanel(candidate)}${assessmentReason ? `<div class="action-reason">${assessmentReason}</div>` : ""}`)}
+    ${cardSection("catalogue", tr("Katalog", "Catalogue", "Catalogue"), localizeText(candidate.catalogueLabel) || "", renderCatalogueStatus(candidate))}
+    ${cardSection("focus", tr("Fokus-Nachbeobachtung", "Focused follow-up", "Suivi ciblé"), "", renderFocusedFollowup(candidate))}
+    ${cardSection("gaia", "Gaia", gaiaHint, `${renderGaiaDr3Review(candidate)}${renderGaiaCompanionReview(candidate)}`)}
+    ${cardSection("native", tr("TESS-Originalauswertung", "Native TESS analysis", "Analyse TESS native"), "", renderNativeReview(candidate))}
+    ${cardSection("hz", tr("HZ-Nachbeobachtung", "HZ follow-up", "Suivi ZH"), "", `${renderHzFollowup(candidate)}${renderHzDeep(candidate)}`)}
+    ${cardSection("integrated", tr("Zusammengeführte Analysen", "Integrated analyses", "Analyses intégrées"), "", renderIntegratedAnalyses(candidate))}
+    ${cardSection("position", tr("Position und Ablage", "Position and storage", "Position et stockage"), "", `
+      <div class="details-grid compact">
+        <div class="detail"><span>${t("detail_ra")}</span><strong>${raText}</strong></div>
+        <div class="detail"><span>${t("detail_dec")}</span><strong>${decText}</strong></div>
+      </div>
+      <div class="notice"><strong>${tr("Ordner", "Folder", "Dossier")}:</strong> ${candidate.folder || "-"}</div>`)}
   `;
   initPanelListeners(els.selectedCard);
 }
