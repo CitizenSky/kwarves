@@ -8,7 +8,7 @@ import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js
 import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
-import { platoView } from '../logic/plato.js';
+import { platoReviewHints, platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -28,6 +28,7 @@ function renderExecutiveSummary(candidate) {
 
   if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${candidate.hz})`, `HZ candidate (${candidate.hz})`, `Candidat HZ (${candidate.hz})`) });
   if (isHzPeriodUncertain(candidate)) items.push({ type: "warn", text: hzUncertaintyNote() });
+  platoReviewHints(candidate).forEach((text) => items.push({ type: "warn", text }));
   if (candidate.distance) items.push({ type: "good", text: tr(`${candidate.distance} Lichtjahre`, `${candidate.distance} light-years`, `${candidate.distance} années-lumière`) });
   if (candidate.snr) items.push({ type: "good", text: `SNR ${formatFloat(candidate.snr, 1)}` });
   if (candidate.visibleTransits) items.push({ type: "good", text: tr(`${candidate.visibleTransits} sichtbare Transits`, `${candidate.visibleTransits} visible transits`, `${candidate.visibleTransits} transits visibles`) });
