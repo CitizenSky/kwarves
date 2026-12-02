@@ -3,6 +3,7 @@ import { t, formatNumber, formatMaybe, formatFloat, formatSectorList, formatDate
 import { els, data, countWhere, expectedTransits, countBuckets, matrixText, isSpcArt, isSpcPrepCandidate, isSpc, isSpcStrong, isRvNeeded, matrixStatusBucket, visibleMatrixTransits, coveragePercent, isHabitableZoneCandidate } from '../dataLoader.js';
 import { publicCandidatePool, publicVisibleCandidates } from './candidateList.js';
 import { candidateChip } from './candidateCard.js';
+import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, isEarthLike } from '../logic/earthSimilarity.js';
 
 export function renderStatRows(rows, maxValue) {
   const max = Math.max(1, maxValue ?? Math.max(...rows.map((row) => row.count), 1));
@@ -70,6 +71,7 @@ export function renderMatrixStats() {
         total_spc_strong: "starke SPC",
         total_spc_prep_yellow: "SPC Prep gelb",
         total_hz: "HZ gesamt",
+        total_earth_like: "erdähnlich (falls Planet)",
         total_rv_needed: "RV benötigt",
         total_rejected: "abgelehnt",
         total_needs_more_data: "mehr Daten nötig"
@@ -81,6 +83,7 @@ export function renderMatrixStats() {
       distance: "Entfernungsklassen",
       radius: "Planetengrößen",
       top: "Top Kandidaten",
+      earth: "Erdähnlichste Kandidaten (ESI, falls Planet)",
       tess: "TESS-Abdeckung",
       distanceColumn: "Distanz",
       noHits: "Keine Treffer",
@@ -94,6 +97,7 @@ export function renderMatrixStats() {
         total_spc_strong: "strong SPC",
         total_spc_prep_yellow: "yellow SPC prep",
         total_hz: "HZ total",
+        total_earth_like: "Earth-like (if planet)",
         total_rv_needed: "RV needed",
         total_rejected: "rejected",
         total_needs_more_data: "needs more data"
@@ -105,6 +109,7 @@ export function renderMatrixStats() {
       distance: "Distance classes",
       radius: "Planet sizes",
       top: "Top candidates",
+      earth: "Most Earth-like candidates (ESI, if planet)",
       tess: "TESS coverage",
       distanceColumn: "Distance",
       noHits: "No matches",
@@ -118,6 +123,7 @@ export function renderMatrixStats() {
         total_spc_strong: "SPC forts",
         total_spc_prep_yellow: "SPC prep jaune",
         total_hz: "total HZ",
+        total_earth_like: "analogues terrestres (si planète)",
         total_rv_needed: "RV requis",
         total_rejected: "rejetés",
         total_needs_more_data: "données supplémentaires requises"
@@ -129,6 +135,7 @@ export function renderMatrixStats() {
       distance: "Classes de distance",
       radius: "Tailles planétaires",
       top: "Top candidats",
+      earth: "Candidats les plus proches de la Terre (ESI, si planète)",
       tess: "Couverture TESS",
       distanceColumn: "Distance",
       noHits: "Aucun résultat",
@@ -188,6 +195,10 @@ export function renderMatrixStats() {
         || (Number(a.distance || 0) - Number(b.distance || 0));
     })
     .slice(0, 20);
+  const earthTop = candidates
+    .filter(isEarthLike)
+    .sort((a, b) => (earthSimilarityIndex(b) ?? -1) - (earthSimilarityIndex(a) ?? -1))
+    .slice(0, 20);
   const coverageTop = [...candidates]
     .filter((candidate) => expectedTransits(candidate) > 0)
     .sort((a, b) => Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
@@ -206,6 +217,7 @@ export function renderMatrixStats() {
     ["total_spc_strong", countWhere(candidates, isSpcStrong)],
     ["total_spc_prep_yellow", countWhere(candidates, isSpcPrepCandidate)],
     ["total_hz", countWhere(candidates, isHabitableZoneCandidate)],
+    ["total_earth_like", countWhere(candidates, isEarthLike)],
     ["total_rv_needed", countWhere(candidates, isRvNeeded)],
     ["total_rejected", countWhere(candidates, (c) => matrixStatusBucket(c) === "REJECTED" || c.color === "red")],
     ["total_needs_more_data", countWhere(candidates, (c) => matrixStatusBucket(c) === "NEEDS_MORE_DATA")]
@@ -229,7 +241,7 @@ export function renderMatrixStats() {
         <div class="table-wrap">
           <table class="docs-table">
             <thead><tr><th>TIC</th><th>${tr("Evidenz", "Evidence", "Preuves")}</th><th>HZ</th><th>${copy.distanceColumn}</th><th>${tr("Status", "Status", "Statut")}</th></tr></thead>
-            <tbody>${top20.map((c) => `<tr><td><strong>TIC ${c.tic}</strong></td><td>${formatMaybe(c.evidenceScore, 0)}</td><td>${formatMaybe(c.hz)}</td><td>${c.distance} ly</td><td>${formatMaybe(c.matrixClass, c.matrixStatus)}</td></tr>`).join("")}</tbody>
+            <tbody>${top20.map((c) => `<tr><td><strong>TIC ${c.tic}</strong></td><td>${formatMaybe(c.evidenceScore, 0)}</td><td>${hzDisplayLabel(c)}</td><td>${c.distance} ly</td><td>${formatMaybe(c.matrixClass, c.matrixStatus)}</td></tr>`).join("")}</tbody>
           </table>
         </div>
       </article>
@@ -239,6 +251,20 @@ export function renderMatrixStats() {
           <table class="docs-table">
             <thead><tr><th>TIC</th><th>expected_transits</th><th>visible_transits</th><th>coverage_percent</th></tr></thead>
             <tbody>${coverageTop.map((c) => `<tr><td><strong>TIC ${c.tic}</strong></td><td>${expectedTransits(c)}</td><td>${visibleMatrixTransits(c)}</td><td>${coveragePercent(c)}%</td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+    <div class="matrix-followup-grid">
+      <article class="matrix-stat-box">
+        <h3>${copy.earth}</h3>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>TIC</th><th>ESI</th><th>R⊕</th><th>${tr("Einstrahlung", "Insolation", "Insolation")}</th><th>HZ</th><th>${copy.distanceColumn}</th></tr></thead>
+            <tbody>${earthTop.length ? earthTop.map((c) => {
+              const view = earthSimilarityView(c);
+              return `<tr><td><strong>TIC ${c.tic}</strong></td><td>${view.esiText}</td><td>${formatMaybe(c.earthSimilarity?.planetRadiusEarth)}</td><td>${view.insolationText}</td><td>${hzDisplayLabel(c)}</td><td>${c.distance} ly</td></tr>`;
+            }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
           </table>
         </div>
       </article>

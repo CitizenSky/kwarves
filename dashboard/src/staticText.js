@@ -8,6 +8,9 @@ import { tr } from './i18n.js';
 const STATIC_TEXT = {
   filter_rv: ["RV machbar", "RV feasible", "VR faisable"],
   filter_rv_title: ["Vorhergesagtes Sternwackeln ≥ 3 m/s und Stern hell genug (Vmag ≤ 12). Hilfe für die Nachbeobachtung, keine Evidenz.", "Predicted stellar wobble ≥ 3 m/s and star bright enough (Vmag ≤ 12). Follow-up aid, not evidence.", "Oscillation stellaire prédite ≥ 3 m/s et étoile assez brillante (Vmag ≤ 12). Aide au suivi, pas une preuve."],
+  filter_earth: ["Erdähnlich", "Earth-like", "Analogues terrestres"],
+  filter_earth_title: ["Gesteinsgröße (0,8–1,6 R⊕) in der habitablen Zone, berechnet aus Einstrahlung. Annahme: das Signal ist ein Planet; keine Evidenz.", "Rocky size (0.8–1.6 R⊕) in the habitable zone, computed from insolation. Assumes the signal is a planet; not evidence.", "Taille rocheuse (0,8–1,6 R⊕) dans la zone habitable, calculée à partir de l’insolation. Suppose que le signal est une planète ; pas une preuve."],
+  sort_esi_title: ["Erdähnlichkeitsindex aus Radius und Einstrahlung (Erde = 1). Rangfolge, keine Evidenz.", "Earth Similarity Index from radius and insolation (Earth = 1). Ranking, not evidence.", "Indice de similarité terrestre à partir du rayon et de l’insolation (Terre = 1). Classement, pas une preuve."],
   header_title: ["Kwarves Kandidaten-Vetting", "Kwarves Candidate Vetting", "Vetting des candidats Kwarves"],
   header_subtitle: ["TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten", "TESS/Gaia Exoplanet Candidate Screening Dashboard", "Tableau de bord de tri des candidats exoplanètes TESS/Gaia"],
 

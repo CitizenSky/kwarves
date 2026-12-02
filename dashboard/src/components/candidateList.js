@@ -7,6 +7,7 @@ import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
 import { rvFeasibilityView } from '../logic/rvFeasibility.js';
+import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 
 export function matchesCandidate(candidate, term) {
   if (!term) return true;
@@ -132,7 +133,7 @@ export function renderTopCandidates() {
         <td><strong>TIC ${candidate.tic}</strong></td>
         <td>${formatFloat(candidate.distance, 2)}</td>
         <td>${formatFloat(candidate.period, 4)}</td>
-        <td>${formatMaybe(candidate.hz)}</td>
+        <td>${hzDisplayLabel(candidate)}</td>
         <td>${formatFloat(candidate.evidenceScore, 0)}</td>
         <td><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
         <td class="wrap-cell">${shortText(`${candidate.followupStrength === "STRONG" ? "FOLLOWUP_STRONG · " : ""}${candidateNotes(candidate)}`)}</td>
@@ -242,6 +243,7 @@ export function renderTable() {
       case "snr": va = a.snr || 0; vb = b.snr || 0; break;
       case "transits": va = expectedTransits(a) || 0; vb = expectedTransits(b) || 0; break;
       case "hz": va = a.hz || ""; vb = b.hz || ""; break;
+      case "esi": va = earthSimilarityIndex(a) ?? -1; vb = earthSimilarityIndex(b) ?? -1; break;
       default: va = a.evidenceScore || 0; vb = b.evidenceScore || 0;
     }
     if (sortBy === "hz") {
@@ -280,7 +282,10 @@ export function renderTable() {
   }
   els.rows.innerHTML = pageRows.map((candidate) => {
     const rowClass = candidateVisualClass(candidate);
-    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge">${candidate.hz}</span>` : "";
+    const hzUncertain = isHzPeriodUncertain(candidate);
+    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain ? " hz-uncertain" : ""}"${hzUncertain ? ` title="${hzUncertaintyNote()}"` : ""}>${candidate.hz}${hzUncertain ? " ?" : ""}</span>` : "";
+    const earth = isEarthLike(candidate) ? earthSimilarityView(candidate) : null;
+    const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";
     const rv = rvFeasibilityView(candidate);
     const rvBadge = rv && ["GREEN", "ORANGE", "RED"].includes(rv.status) ? `<span class="rv-badge ${rv.className}" title="${rv.title}">RV</span>` : "";
     const isActive = (state.selectedCandidate || state.selected)?.tic === candidate.tic;
@@ -293,7 +298,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${rvBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${earthBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
