@@ -133,6 +133,9 @@ def fmt(value: float | None) -> str:
     return MISSING if value is None else f"{value:.2f}"
 
 
+# The pipeline's next step aims at validating a planet; for a false positive there is none.
+FP_NEXT_STEP = "Keine RV-Beobachtung; Katalogeinstufung als False Positive übernehmen"
+
 # Eclipsing-binary indicators that keep a supported signal out of class A.
 EB_FLAGS = {"SECONDARY_DIP_REQUIRES_REVIEW", "ODD_EVEN_MISMATCH"}
 
@@ -257,7 +260,7 @@ def build_stars(tics: list[int], dashboard: Path, stellar: dict[int, dict[str, f
             status=str(candidate.get("matrixStatus") or candidate.get("status") or MISSING),
             verdict=code,
             reason=main_reason(code, flags),
-            next_step=str(candidate.get("nextStep") or "").strip(),
+            next_step=FP_NEXT_STEP if code == "FP" else str(candidate.get("nextStep") or "").strip(),
         ))
     return stars
 

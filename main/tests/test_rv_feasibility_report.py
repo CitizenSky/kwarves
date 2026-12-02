@@ -49,6 +49,18 @@ class RvFeasibilityReportTest(unittest.TestCase):
         self.assertEqual(row['RV machbar'], '–')
         self.assertNotEqual(row['Mp_est [M⊕]'], '–')
 
+    def test_false_positive_next_step(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dashboard = Path(tmp)
+            (dashboard / 'candidate-details').mkdir()
+            candidate = {'tic': 7, 'period': 3.8, 'matrixStatus': 'FP', 'catalogueStatus': 'CATALOGUE_FALSE_POSITIVE',
+                         'nextStep': 'Quellenzuordnung validieren.', 'detailsPath': 'candidate-details/TIC_7.json'}
+            (dashboard / 'candidates-summary.json').write_text(json.dumps({'candidates': [candidate]}))
+            (dashboard / 'candidate-details/TIC_7.json').write_text(json.dumps({'radius': 2.0}))
+            star = report.build_stars([7], dashboard, {})[0]
+        self.assertEqual(star.next_step, report.FP_NEXT_STEP)
+        self.assertIn('Nächster Schritt: Keine RV-Beobachtung', report.summary_text(star))
+
     def test_verdict_mapping(self):
         self.assertEqual(report.verdict({'matrixStatus': 'FP'}), 'FP')
         self.assertEqual(report.verdict({'catalogueStatus': 'CATALOGUE_FALSE_POSITIVE'}), 'FP')
