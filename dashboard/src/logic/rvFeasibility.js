@@ -38,7 +38,10 @@ export function rvFeasibilityView(candidate) {
   const status = candidate?.rvFeasibilityStatus || record?.status || null;
   if (!status) return null;
   const k = Number.isFinite(Number(record?.kMs)) && record?.kMs !== null ? Number(record.kMs) : null;
-  const label = pick(FEASIBILITY_LABELS[status], status);
+  // a known radius outside 1.5-4 R_earth is not "unknown": the mass relation just does not apply
+  const label = status === "UNKNOWN" && record?.reason === "OUTSIDE_MASS_RELATION"
+    ? tr("RV nicht abschätzbar", "RV not estimable", "VR non estimable")
+    : pick(FEASIBILITY_LABELS[status], status);
   const reason = pick(FEASIBILITY_REASONS[record?.reason], record?.reason || "");
   return {
     status,

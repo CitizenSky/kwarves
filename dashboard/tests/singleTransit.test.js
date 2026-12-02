@@ -5,7 +5,7 @@ import { candidateMatchesColorFilter } from '../src/logic/candidateFilters.js';
 
 const single = {
   tic: 1,
-  singleTransitStatus: 'SINGLE_TRANSIT',
+  singleTransitSearchStatus: 'SINGLE_TRANSIT',
   singleTransitSearch: { status: 'SINGLE_TRANSIT', periodLowDays: 39.52, periodHighDays: 1000, hzProbabilityOptimistic: 0.73, depthPpm: 430, durationHours: 3.1, snr: 12.3, flags: ['DURATION_INCONSISTENT_WITH_GAPS'], evidencePoints: 0 }
 };
 
@@ -15,7 +15,7 @@ describe('single-transit search', () => {
   it('feeds the single filter only for detections', () => {
     expect(isSingleTransitDetection(single)).toBe(true);
     expect(candidateMatchesColorFilter(single, 'single')).toBe(true);
-    expect(candidateMatchesColorFilter({ singleTransitStatus: 'SYSTEMATICS_ONLY' }, 'single')).toBe(false);
+    expect(candidateMatchesColorFilter({ singleTransitSearchStatus: 'SYSTEMATICS_ONLY' }, 'single')).toBe(false);
   });
 
   it('formats period ranges', () => {
@@ -38,9 +38,16 @@ describe('single-transit search', () => {
 
 describe('single-transit star warnings', () => {
   it('labels saturated and blended stars', () => {
-    const view = singleTransitView({ singleTransitStatus: 'SYSTEMATICS_ONLY', singleTransitSearch: { status: 'SYSTEMATICS_ONLY', flags: ['SATURATED_STAR', 'BLENDED_APERTURE'] } });
+    const view = singleTransitView({ singleTransitSearchStatus: 'SYSTEMATICS_ONLY', singleTransitSearch: { status: 'SYSTEMATICS_ONLY', flags: ['SATURATED_STAR', 'BLENDED_APERTURE'] } });
     expect(view.detection).toBe(false);
     expect(view.title).toMatch(/übersättigt/);
     expect(view.title).toMatch(/überlagert/);
+  });
+});
+
+describe('legacy individual-transit field', () => {
+  it('is not mistaken for the long-period search', () => {
+    expect(singleTransitView({ singleTransitStatus: 'NOT_REPRODUCIBLE' })).toBeNull();
+    expect(candidateMatchesColorFilter({ singleTransitStatus: 'STABLE' }, 'single')).toBe(false);
   });
 });
