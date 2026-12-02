@@ -196,7 +196,9 @@ function renderCandidateSummaryHeader(candidate) {
   const action = actionModel(candidate);
   const summaryItems = [
     [tr("Lokale Prüfung", "Local check", "Vérification locale"), compactStatus(candidate)],
-    [tr("Gesamt /100", "Overall /100", "Global /100"), evidence],
+    [tr("Gesamt /100", "Overall /100", "Global /100"), Number.isFinite(Number(candidate.localSignalScore)) && candidate.localSignalScore !== null && Number(candidate.localSignalScore) !== Number(candidate.evidenceScore)
+      ? `${evidence} <small title="${tr("Reiner lokaler Signal-Score; die Gesamtbewertung zieht offene Validierungen ab", "Pure local signal score; the overall score deducts open validations", "Score de signal local pur ; l’évaluation globale déduit les validations ouvertes")}">· Signal ${formatFloat(candidate.localSignalScore, 0)}</small>`
+      : evidence],
     ["HZ", hzDisplayLabel(candidate)],
     [tr("Distanz", "Distance", "Distance"), candidate.distance ? `${candidate.distance} ly` : "-"],
     [tr("Periode", "Period", "Période"), candidate.period ? `${formatFloat(candidate.period, 4)} d` : "-"],
@@ -220,10 +222,33 @@ function renderCandidateSummaryHeader(candidate) {
         <span class="action-priority priority-${action.priorityLevel}">${action.priorityLabel}</span>
         <strong>${tr("Nächste Aktion", "Next action", "Prochaine action")}:</strong>
         <span>${nextActionText(candidate)}</span>
+        ${recheckHint(candidate) ? `<small>${tr("TESS", "TESS", "TESS")}: ${recheckHint(candidate)}</small>` : ""}
         ${quality ? `<small>${quality}</small>` : ""}
       </div>
     </section>
   `;
+}
+
+// What the TESS schedule means for this candidate right now.
+function recheckHint(candidate) {
+  const details = candidate.plannedSectorDetails || [];
+  const bySector = (sector) => details.find((row) => Number(row.sector) === Number(sector));
+  switch (candidate.recheckStatus) {
+    case "LIVE_NOW":
+      return tr(`S${candidate.currentSector} läuft gerade, Daten etwa ab ${formatDate(candidate.estimatedDataAvailable)}`, `S${candidate.currentSector} is running, data from about ${formatDate(candidate.estimatedDataAvailable)}`, `S${candidate.currentSector} en cours, données vers le ${formatDate(candidate.estimatedDataAvailable)}`);
+    case "WAITING_DATA":
+      return tr(`neue Daten etwa ab ${formatDate(candidate.estimatedDataAvailable)}`, `new data from about ${formatDate(candidate.estimatedDataAvailable)}`, `nouvelles données vers le ${formatDate(candidate.estimatedDataAvailable)}`);
+    case "FFI_DATA_AVAILABLE":
+      return tr(`nur Vollbild-Daten (FFI) aus ${formatSectorList(candidate.ffiOnlySectors || [])}, noch nicht ausgewertet`, `full-frame data only (FFI) from ${formatSectorList(candidate.ffiOnlySectors || [])}, not analysed yet`, `seulement des images plein champ (FFI) de ${formatSectorList(candidate.ffiOnlySectors || [])}, pas encore analysées`);
+    case "UPCOMING": {
+      const next = bySector(candidate.nextPlannedSector);
+      return tr(`nächster Sektor S${candidate.nextPlannedSector}${next ? ` ab ${formatDate(next.start)}` : ""}`, `next sector S${candidate.nextPlannedSector}${next ? ` from ${formatDate(next.start)}` : ""}`, `prochain secteur S${candidate.nextPlannedSector}${next ? ` dès le ${formatDate(next.start)}` : ""}`);
+    }
+    case "NO_PLANNED_RECHECK":
+      return tr("kein weiterer TESS-Sektor bekannt", "no further TESS sector known", "aucun autre secteur TESS connu");
+    default:
+      return "";
+  }
 }
 
 // Compact context tiles; full explanations stay in the tooltips.
@@ -231,7 +256,11 @@ function renderContextStrip(candidate) {
   const tiles = [];
   const earth = earthSimilarityView(candidate);
   if (earth && earth.status !== "NOT_APPLICABLE") {
-    tiles.push([tr("Erdähnlich (falls Planet)", "Earth-like (if planet)", "Analogue terrestre (si planète)"), `${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}`, earth.title, `earth-badge ${earth.className}`]);
+    const zone = candidate.earthSimilarity?.hzZone;
+    const zoneNote = zone && candidate.hz && zone !== candidate.hz
+      ? ` · ${tr(`HZ neu berechnet: ${zone}`, `HZ recomputed: ${zone}`, `ZH recalculée : ${zone}`)}` : "";
+    tiles.push([tr("Erdähnlich (falls Planet)", "Earth-like (if planet)", "Analogue terrestre (si planète)"), `${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}${zoneNote}`,
+      `${earth.title}${zoneNote ? ` · ${tr("Das HZ-Label stammt aus der älteren Sternmassen-Schätzung, die Neuberechnung nutzt die TIC-Masse.", "The HZ label comes from the older stellar-mass estimate; the recomputation uses the TIC mass.", "L’étiquette ZH provient de l’ancienne estimation de masse ; le recalcul utilise la masse TIC.")}` : ""}`, `earth-badge ${earth.className}`]);
     if (earth.insolation !== null) tiles.push([tr("Einstrahlung · Teq", "Insolation · Teq", "Insolation · Teq"), `${earth.insolationText} · ${earth.teqText}`, earth.title, ""]);
   }
   const rv = rvFeasibilityView(candidate);
@@ -267,20 +296,31 @@ function openPoints(candidate) {
     ...blockingItems(candidate),
     ...action.tasks
   ];
-  const seen = new Set([String(next).trim().toLowerCase()]);
+  // "Zusammengeführte Analysen: X" and "X" are the same point
+  const core = (text) => String(text || "").trim().toLowerCase().replace(/^[^:]{2,40}:\s+/, "").replace(/[.\s]+$/, "");
+  const seen = new Set([core(next)]);
   const result = [];
+  const technical = [];
   raw.forEach((text) => {
-    const key = String(text || "").trim().toLowerCase();
+    const key = core(text);
     if (!key || seen.has(key)) return;
     seen.add(key);
-    result.push(text);
+    (isTechnicalText(text) ? technical : result).push(text);
   });
+  result.technical = technical;
   return result;
+}
+
+// Raw pipeline values (key=value pairs, code lists) are kept, but not as review items.
+function isTechnicalText(text) {
+  const value = String(text || "");
+  return /\b[a-z_]+=\S/i.test(value) || /^[A-Z0-9_;,.:\s/-]+$/.test(value.replace(/^[^:]{2,40}:\s+/, ""));
 }
 
 function renderOpenPoints(candidate) {
   const points = openPoints(candidate);
-  if (!points.length) return "";
+  const technical = points.technical || [];
+  if (!points.length && !technical.length) return "";
   const shown = points.slice(0, VISIBLE_OPEN_POINTS);
   const rest = points.slice(VISIBLE_OPEN_POINTS);
   return `
@@ -291,6 +331,7 @@ function renderOpenPoints(candidate) {
       </div>
       <ul>${shown.map((text) => `<li>${text}</li>`).join("")}</ul>
       ${rest.length ? `<details class="open-points-more"><summary>${tr(`${rest.length} weitere`, `${rest.length} more`, `${rest.length} de plus`)}</summary><ul>${rest.map((text) => `<li>${text}</li>`).join("")}</ul></details>` : ""}
+      ${technical.length ? `<details class="open-points-more"><summary>${tr(`Technische Rohwerte (${technical.length})`, `Technical raw values (${technical.length})`, `Valeurs techniques brutes (${technical.length})`)}</summary><ul>${technical.map((text) => `<li><code>${text}</code></li>`).join("")}</ul></details>` : ""}
     </section>
   `;
 }
@@ -323,7 +364,6 @@ function vettingSteps(candidate) {
     ["SAP vs PDCSAP", { status: progressStatus(candidate.sapPdcsapMatch), reason: candidate.sapPdcsapMatch || "-" }],
     [tr("Aktivität", "Activity", "Activité"), { status: progressStatus(candidate.variabilityStatus || candidate.variability_status || candidate.rotationRisk), reason: candidate.variabilityStatus || candidate.rotationRisk || "-" }],
     [tr("Blend-Prüfung", "Blend check", "Contrôle de blend"), { status: progressStatus(candidate.blendStatus || candidate.blend_status), reason: candidate.blendStatus || candidate.blend_status || "-" }],
-    [tr("Multi-Methoden-Evidenz", "Multi-method evidence", "Preuves multi-méthodes"), { status: (candidate.multiMethodScore ?? candidate.multi_method_score ?? 0) >= 65 ? "pass" : "review", reason: `Score ${candidate.multiMethodScore ?? candidate.multi_method_score ?? "-"}/100` }],
     ["VVT", { status: vvtProgress, reason: `${vvt.vvtStatus || "NEEDS_REVIEW"} · Score ${vvt.vvtScore ?? "-"}/100` }],
     [tr("ExoFOP-bereit", "ExoFOP ready", "Prêt pour ExoFOP"), { status: vvt.vvtStatus === "EXOFOP_READY" ? "pass" : "locked", reason: vvt.vvtStatus === "EXOFOP_READY" ? tr("VVT bestanden", "VVT cleared", "VVT validé") : (vvt.vvtBlockingIssues || []).map(localizeText).join(" · ") || (mmClean ? tr("Kernprüfungen sauber", "core checks clean", "contrôles principaux sans problème") : tr("durch offene Prüfungen blockiert", "blocked by open checks", "bloqué par des contrôles ouverts")) }]
   ];

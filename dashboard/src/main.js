@@ -927,18 +927,13 @@ export function applyLanguageToUi() {
     });
   }
 
-  setText(".kpis article:nth-child(1) .card-top span", t("kpi_total"));
-  setText(".kpis article:nth-child(2) .card-top span", t("kpi_green"));
-  setText(".kpis article:nth-child(3) .card-top span", t("kpi_yellow"));
-  setText(".kpis article:nth-child(4) .card-top span", t("kpi_spc_prep"));
-  setText(".kpis article:nth-child(5) .card-top span", t("kpi_red"));
-  setText(".kpis article:nth-child(6) .card-top span", t("kpi_violet"));
-  document.querySelector(".kpis article:nth-child(1) .metric-line").innerHTML = `<i data-lucide="folder-tree"></i> ${t("kpi_total_sub")}`;
-  document.querySelector(".kpis article:nth-child(2) .metric-line").innerHTML = `<i data-lucide="arrow-up-right"></i> ${t("kpi_green_sub")}`;
-  document.querySelector(".kpis article:nth-child(3) .metric-line").innerHTML = `<i data-lucide="hourglass"></i> ${t("kpi_yellow_sub")}`;
-  document.querySelector(".kpis article:nth-child(4) .metric-line").innerHTML = `<i data-lucide="list-checks"></i> ${t("kpi_spc_prep_sub")}`;
-  document.querySelector(".kpis article:nth-child(5) .metric-line").innerHTML = `<i data-lucide="ban"></i> ${t("kpi_red_sub")}`;
-  document.querySelector(".kpis article:nth-child(6) .metric-line").innerHTML = `<i data-lucide="sun-medium"></i> ${t("kpi_violet_sub")}`;
+  // labels follow the value element (#kpiRed, #kpiSpcPrep, ...), not the tile position
+  [["kpiTotal", "kpi_total_sub", "folder-tree"], ["kpiGreen", "kpi_green_sub", "arrow-up-right"], ["kpiYellow", "kpi_yellow_sub", "hourglass"],
+   ["kpiRed", "kpi_red_sub", "ban"], ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"]]
+    .forEach(([id, key, icon]) => {
+      const line = document.getElementById(id)?.closest("article")?.querySelector(".metric-line");
+      if (line) line.innerHTML = `<i data-lucide="${icon}"></i> ${t(key)}`;
+    });
 
   setText("#treePanel h2", labels.treeTitle);
   setText("#treePanel .panel-subtitle", labels.treeSub);

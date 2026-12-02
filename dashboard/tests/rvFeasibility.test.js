@@ -23,8 +23,9 @@ describe('RV feasibility view', () => {
   it('omits K when the mass relation does not apply', () => {
     const view = rvFeasibilityView({ rvFeasibility: { status: 'UNKNOWN', reason: 'OUTSIDE_MASS_RELATION', kMs: null } });
     expect(view.k).toBeNull();
-    expect(view.summary).toBe('RV unbekannt');
+    expect(view.summary).toBe('RV nicht abschätzbar');
     expect(view.reason).toContain('1,5–4');
+    expect(rvFeasibilityView({ rvFeasibility: { status: 'UNKNOWN', reason: 'NO_PLANET_RADIUS', kMs: null } }).summary).toBe('RV unbekannt');
   });
 
   it('is absent for data without RV fields', () => {
