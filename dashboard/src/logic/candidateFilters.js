@@ -152,6 +152,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
       return isVvtShortlistCandidate(candidate);
     case 'ttv':
       return isTtvMultiPlanetReviewCandidate(candidate);
+    case 'rv':
+      // Follow-up aid only: predicted RV wobble is large enough and the star bright enough.
+      return (candidate?.rvFeasibilityStatus || candidate?.rvFeasibility?.status) === 'GREEN';
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':

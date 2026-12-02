@@ -2,6 +2,7 @@ import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { tr } from '../i18n.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
+import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 
 function statusLabels() {
   return {
@@ -185,6 +186,10 @@ function renderMultiMethodEvidence(candidate) {
     [tr("RV-Priorität", "RV priority", "Priorité VR"), candidate.rvPriorityStatus || candidate.rv_priority_status],
     [tr("Wissenschaftliche Priorität", "Science priority", "Priorité scientifique"), candidate.sciencePriorityStatus || candidate.science_priority_status]
   ];
+  var rv = rvFeasibilityView(candidate);
+  if (rv) statusRows.push([tr("RV-Machbarkeit (keine Evidenz)", "RV feasibility (not evidence)", "Faisabilité VR (pas une preuve)"), rv.summary + (rv.reason ? ' · ' + rv.reason : '')]);
+  var measured = rvMeasurementLabel(candidate);
+  if (measured) statusRows.push([tr("RV-Messung (Evidenz nur mit Bahnfit)", "RV measurement (evidence only with orbit fit)", "Mesure VR (preuve seulement avec ajustement orbital)"), measured]);
   var flagsHtml = flags.map(function (flag) {
     return '<div class="mme-flag mme-' + (flag.effect || "neutral") + '">' +
       '<div><strong>' + flag.method + '</strong><span>' + methodEffectLabel(flag.effect) + '</span></div>' +
