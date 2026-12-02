@@ -2,6 +2,7 @@ import { state, mapZoom, analytics, tessMission, ADMIN_USER, ADMIN_PASSWORD, emp
 import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
 import { applyStaticTexts } from './staticText.js';
+import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { draw2dMap } from './components/starMap2D.js';
@@ -238,15 +239,15 @@ export function renderTree() {
       <div class="tree-node-main">
         <div class="tree-icon"><i data-lucide="git-branch"></i></div>
         <div>
-          <h3>${node.title}</h3>
-          <p class="muted">${node.description}</p>
+          <h3>${localizeText(node.title)}</h3>
+          <p class="muted">${localizeText(node.description)}</p>
         </div>
       </div>
       <div class="tree-children">
         ${node.children.map((child) => `
           <div class="tree-child">
-            <strong>${child.label}<span>${formatNumber(child.count)}</span></strong>
-            <span>${child.meaning}</span>
+            <strong>${localizeText(child.label)}<span>${formatNumber(child.count)}</span></strong>
+            <span>${localizeText(child.meaning)}</span>
           </div>
         `).join("")}
       </div>

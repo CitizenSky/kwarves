@@ -1,4 +1,5 @@
 import { state } from '../state.js';
+import { PIPELINE_PHRASES, PIPELINE_TEMPLATES } from './pipelineText.js';
 
 // The decision logic (finalDecision.js, vvtScoring.js) produces English check names and
 // sentences that also act as identifiers. They are translated here, at display time only.
@@ -125,6 +126,23 @@ const TEMPLATES = [
   [/^(.+): manual timing review; not a hard blocker by itself$/, ["$1: manuelle Timing-Prüfung; für sich allein kein hartes Ausschlusskriterium", "$1: manual timing review; not a hard blocker by itself", "$1 : examen manuel du timing ; pas un blocage strict à lui seul"]]
 ];
 
+// Pipeline sentences: exact ones by text, the ones with numbers ("#") as regular expressions.
+const PIPELINE_EXACT = new Map();
+const PIPELINE_NUMBERED = [];
+for (const [source, ...variants] of PIPELINE_PHRASES) {
+  if (source.includes("#")) {
+    const pattern = new RegExp("^" + source.split("#").map((part) => part.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&")).join("(-?\\d+(?:[.,]\\d+)?)") + "$");
+    PIPELINE_NUMBERED.push([pattern, variants]);
+  } else {
+    PIPELINE_EXACT.set(source, variants);
+  }
+}
+
+function fillNumbers(text, values) {
+  let index = 0;
+  return text.replace(/#/g, () => values[index++] ?? "#");
+}
+
 function langIndex() {
   return state.lang === "en" ? 1 : state.lang === "fr" ? 2 : 0;
 }
@@ -136,10 +154,29 @@ export function checkLabel(name) {
 
 export function localizeText(text) {
   if (text === null || text === undefined) return text;
-  const value = String(text);
+  const value = String(text).trim();
+  const translated = localizeSentence(value);
+  if (translated !== null) return translated;
+  // Long pipeline texts: translate sentence by sentence; unknown sentences stay as they are.
+  const sentences = value.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ])/);
+  if (sentences.length > 1) return sentences.map((sentence) => localizeSentence(sentence) ?? sentence).join(" ");
+  return value;
+}
+
+function localizeSentence(value) {
   const index = langIndex();
   const exact = PHRASES[value];
   if (exact) return exact[index];
+  const pipeline = PIPELINE_EXACT.get(value);
+  if (pipeline) return pipeline[index];
+  for (const [pattern, variants] of PIPELINE_NUMBERED) {
+    const match = value.match(pattern);
+    if (match) return fillNumbers(variants[index], match.slice(1));
+  }
+  for (const [pattern, variants] of PIPELINE_TEMPLATES) {
+    const match = value.match(pattern);
+    if (match) return variants[index].replace(/\$(\d)/g, (_, n) => match[Number(n)]);
+  }
   for (const [pattern, variants] of TEMPLATES) {
     if (pattern.test(value)) {
       const match = value.match(pattern);
@@ -152,7 +189,7 @@ export function localizeText(text) {
     return value.split(", ").map((part) => (CHECK_LABELS[part] ? checkLabel(part) : localizeText(part))).join(", ");
   }
   if (CHECK_LABELS[value]) return checkLabel(value);
-  return value;
+  return null;
 }
 
 export function localizeList(items) {
