@@ -68,7 +68,7 @@ METHODOLOGY = """## Methodik
 - **BLS (Box Least Squares):** sucht periodische, kastenförmige Helligkeitseinbrüche in der TESS-Lichtkurve und liefert Periode, Epoche und Dauer des Transitkandidaten.
 - **Odd-Even-Test:** vergleicht die Tiefe gerader und ungerader Transits. Deutlich verschiedene Tiefen sprechen für einen Bedeckungsveränderlichen mit doppelter Periode.
 - **Lomb-Scargle-Periodogramm:** sucht sinusförmige Variabilität und damit Rotation oder Aktivität des Sterns, die einen Transit vortäuschen oder überdecken kann.
-- **RV-Abschätzung:** Mp_est = 2,69 · Rp^0,93 (Weiss & Marcy 2014); K = 0,0895 m/s · Mp_est · M★^(−2/3) · (P / 365,25 d)^(−1/3) mit e = 0 und sin i = 1. „RV machbar“: ja bei K ≥ 3 m/s, grenzwertig bei 1 ≤ K < 3 m/s, sonst nein. M★ und Vmag stammen aus der Datenbank oder dem TIC-Katalog; fehlende Werte werden nicht geschätzt (–).
+- **RV-Abschätzung:** Mp_est = 2,69 · Rp^0,93 (Weiss & Marcy 2014); K = 0,0895 m/s · Mp_est · M★^(−2/3) · (P / 365,25 d)^(−1/3) mit e = 0 und sin i = 1. „RV machbar“: ja bei K ≥ 3 m/s, grenzwertig bei 1 ≤ K < 3 m/s, sonst nein. M★ und Vmag stammen aus der Datenbank oder dem TIC-Katalog; fehlende Werte werden nicht geschätzt (–). Bei FP-Kandidaten wird kein K angegeben, weil kein Planet das Signal verursacht.
 - **Urteil:** A = bestätigter Planet, oder Transit durch die Evidenz gestützt ohne Hinweis auf sekundäre Verdunkelung oder Odd-Even-Abweichung; B = Signal noch nicht ausreichend belegt oder Hinweis auf einen Bedeckungsveränderlichen; FP = False Positive laut Prüfung oder Katalog. Bestandene Standardprüfungen werden nicht aufgeführt, nur Auffälligkeiten.
 """
 
@@ -266,7 +266,8 @@ def rv_table(stars: list[Star], strict_mass_relation: bool = False) -> pd.DataFr
     rows = []
     for star in stars:
         mp = planet_mass(star.rp, strict_mass_relation)
-        k = semi_amplitude(mp, star.mstar, star.period)
+        # A false positive has no planet, so a planetary RV amplitude would be meaningless.
+        k = None if star.verdict == "FP" else semi_amplitude(mp, star.mstar, star.period)
         rows.append({
             "TIC": str(star.tic),
             "P [d]": fmt(star.period),

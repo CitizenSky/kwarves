@@ -42,6 +42,13 @@ class RvFeasibilityReportTest(unittest.TestCase):
         self.assertTrue(table.iloc[1]['Mp_est [M⊕]'].endswith('*'))
         self.assertIn('1 von 2 Sternen', report.render_report([unknown, large]))
 
+    def test_false_positive_has_no_rv_amplitude(self):
+        star = report.Star(3, 3.8, 3.47, 0.75, 12.7, 'FP', 'FP', 'Grund', '')
+        row = report.rv_table([star]).iloc[0]
+        self.assertEqual(row['K [m/s]'], '–')
+        self.assertEqual(row['RV machbar'], '–')
+        self.assertNotEqual(row['Mp_est [M⊕]'], '–')
+
     def test_verdict_mapping(self):
         self.assertEqual(report.verdict({'matrixStatus': 'FP'}), 'FP')
         self.assertEqual(report.verdict({'catalogueStatus': 'CATALOGUE_FALSE_POSITIVE'}), 'FP')
