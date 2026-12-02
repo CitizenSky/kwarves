@@ -67,7 +67,7 @@ describe('decision texts', () => {
 
   it('leaves unknown text unchanged', () => {
     setLanguage('fr', false);
-    expect(localizeText('Quellenzuordnung und Aktivität noch unabhängig validieren')).toBe('Quellenzuordnung und Aktivität noch unabhängig validieren');
+    expect(localizeText('Ein völlig unbekannter Satz.')).toBe('Ein völlig unbekannter Satz.');
     expect(localizeText(undefined)).toBeUndefined();
   });
 });

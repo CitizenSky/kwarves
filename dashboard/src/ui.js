@@ -3,6 +3,7 @@ import { collapseButtonState, loadCollapsedPanelState, saveCollapsedPanelState }
 import { t, formatNumber, formatDate, formatDateTime, buildTessScheduleState } from './i18n.js';
 import { notificationSeverityClass, formatNotificationValue } from './logic/renderHelpers.js';
 import { colorClass } from './logic/colorFor.js';
+import { localizeText } from './logic/displayText.js';
 import { draw2dMap } from './components/starMap2D.js';
 import { resize3d } from './components/starMap3D.js';
 import { drawTessSector2d, updateTessSector3dData, resizeTessSector3d } from './components/tessMissionControl.js';
@@ -121,7 +122,7 @@ export function renderNotifications() {
       <button class="notification-item" type="button" data-notification-tic="${item.tic}">
         <strong>TIC ${item.tic} <span class="pill ${notificationSeverityClass(item)}">${item.recheckStatus || item.type}</span></strong>
         ${types ? `<p>${types}</p>` : ""}
-        <p>${item.summary || recheckLine}</p>
+        <p>${localizeText(item.summary) || recheckLine}</p>
         <p>${recheckLine}</p>
         <p>${changed ? t("notification_change_count", { count: changed }) : ""}${sectors ? ` \u00b7 ${t("notification_new_sectors", { sectors })}` : ""}</p>
       </button>

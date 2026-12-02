@@ -1,12 +1,13 @@
 import { escapeAnalysisText as esc } from './integratedAnalyses.js';
 import { tr } from '../i18n.js';
+import { localizeText } from '../logic/displayText.js';
 
 export function catalogueBadge(candidate) {
   const status = candidate?.catalogueStatus;
   if (!status || ['NO_MATCH', 'NOT_CHECKED'].includes(status)) return '';
   const names = (candidate.cataloguePlanetNames || []).join(', ');
   const tois = (candidate.catalogueToiIds || []).map((id) => `TOI ${id}`).join(', ');
-  return `<span class="catalogue-badge">${esc(candidate.catalogueLabel)}${names || tois ? ` · ${esc(names || tois)}` : ''}</span>`;
+  return `<span class="catalogue-badge">${esc(localizeText(candidate.catalogueLabel))}${names || tois ? ` · ${esc(names || tois)}` : ''}</span>`;
 }
 
 export function renderCatalogueStatus(candidate) {

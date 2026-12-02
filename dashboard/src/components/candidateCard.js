@@ -69,8 +69,10 @@ function renderActionCard(candidate) {
   }
 
   const tasks = [];
-  if (candidate.nextStep) tasks.push(candidate.nextStep);
-  if (candidate.decisionReason && !tasks.includes(candidate.decisionReason)) tasks.push(candidate.decisionReason);
+  const nextStep = localizeText(candidate.nextStep);
+  const decisionReason = localizeText(candidate.decisionReason);
+  if (nextStep) tasks.push(nextStep);
+  if (decisionReason && !tasks.includes(decisionReason)) tasks.push(decisionReason);
   if (fd) {
     if (fd.next_action) tasks.push(localizeText(fd.next_action));
     if (fd.blockers) fd.blockers.forEach((b) => { const text = localizeText(b); if (!tasks.includes(text)) tasks.push(text); });
@@ -86,7 +88,8 @@ function renderActionCard(candidate) {
 
   const reasonParts = [];
   if (fd && fd.reason) reasonParts.push(localizeText(fd.reason));
-  if (candidate.reason && !reasonParts.includes(candidate.reason)) reasonParts.push(candidate.reason);
+  const candidateReason = localizeText(candidate.reason);
+  if (candidateReason && !reasonParts.includes(candidateReason)) reasonParts.push(candidateReason);
 
   const signalText = fd ? `${tr("Signal", "Signal", "Signal")}: ${qualityLabel(fd.signal_quality)}` : "";
   const dataText = fd ? `${tr("Daten", "Data", "Données")}: ${qualityLabel(fd.data_quality)}` : "";
@@ -126,7 +129,7 @@ function compactStatus(candidate) {
 
 function nextActionText(candidate) {
   const fd = computeFinalDecision(candidate);
-  return localizeText(fd?.suggestedAction) || candidate.nextStep || candidate.decisionReason || tr("Kandidat prüfen", "Review candidate", "Examiner le candidat");
+  return localizeText(fd?.suggestedAction) || localizeText(candidate.nextStep) || localizeText(candidate.decisionReason) || tr("Kandidat prüfen", "Review candidate", "Examiner le candidat");
 }
 
 function progressStatus(status) {
@@ -351,7 +354,7 @@ export function renderYellowReasonPanel() {
     els.yellowSelectedReason.innerHTML = `<p>${tr("Bitte Kandidaten auswählen.", "Please select a candidate.", "Veuillez sélectionner un candidat.")}</p>`;
     return;
   }
-  const summary = selected.yellowSummary || (
+  const summary = localizeText(selected.yellowSummary) || (
     selected.color === "yellow" || (selected.reasonTags || []).some((tag) => tag.startsWith("Y_"))
       ? t("yellow_summary_default")
       : t("yellow_summary_not_yellow")
@@ -361,6 +364,6 @@ export function renderYellowReasonPanel() {
     <div><strong>${t("followup_label")}:</strong> ${formatMaybe(selected.followupStrength)}</div>
     <div><strong>${t("reason_tags_label")}:</strong>${reasonTagList(selected.reasonTags || [])}</div>
     <div><strong>${t("next_check_label")}:</strong>${nextCheckList(selected.nextChecks || [])}</div>
-    <div class="notice matrix-note"><strong>${t("why_label")}</strong><span>${formatMaybe(selected.decisionReason, selected.reason)}</span></div>
+    <div class="notice matrix-note"><strong>${t("why_label")}</strong><span>${formatMaybe(localizeText(selected.decisionReason), localizeText(selected.reason))}</span></div>
   `;
 }
