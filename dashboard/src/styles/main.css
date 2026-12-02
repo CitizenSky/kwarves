@@ -5602,3 +5602,45 @@ tr.darkgreen {
 .curve-detail-card .curve-coverage-notice {
   margin: 10px 12px 12px;
 }
+
+/* RV feasibility: predicted stellar wobble, a follow-up aid and not evidence. */
+.rv-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rv-badge.rv-green {
+  color: #0f6b5b;
+  background: #e5f4ef;
+}
+
+.rv-badge.rv-orange {
+  color: #9a5a12;
+  background: #fdf1e2;
+}
+
+.rv-badge.rv-red {
+  color: #a3342d;
+  background: #fbe9e8;
+}
+
+.rv-badge.rv-unknown,
+.rv-badge.rv-not-applicable {
+  color: var(--muted);
+  background: var(--bg-secondary);
+}
+
+.candidate-summary-item .rv-badge {
+  margin-left: 0;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+}

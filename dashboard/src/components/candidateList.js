@@ -6,6 +6,7 @@ import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
 import { catalogueBadge } from './catalogueStatus.js';
+import { rvFeasibilityView } from '../logic/rvFeasibility.js';
 
 export function matchesCandidate(candidate, term) {
   if (!term) return true;
@@ -280,6 +281,8 @@ export function renderTable() {
   els.rows.innerHTML = pageRows.map((candidate) => {
     const rowClass = candidateVisualClass(candidate);
     const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge">${candidate.hz}</span>` : "";
+    const rv = rvFeasibilityView(candidate);
+    const rvBadge = rv && ["GREEN", "ORANGE", "RED"].includes(rv.status) ? `<span class="rv-badge ${rv.className}" title="${rv.title}">RV</span>` : "";
     const isActive = (state.selectedCandidate || state.selected)?.tic === candidate.tic;
     const selectedBadge = isActive ? `<span class="selected-candidate-badge">${tr("Ausgewählt", "Selected", "Sélectionné")}</span>` : "";
     let prio = "—";
@@ -290,7 +293,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${catalogueBadge(candidate)}${hzBadge}${rvBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${candidateLabel(candidate)}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
