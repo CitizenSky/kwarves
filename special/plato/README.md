@@ -46,3 +46,5 @@ Planeten in der habitablen Zone von K-Sternen.
    Einzeltransit-Suche auf TESS und PLATO gleich laufen. Zuerst mit PSLS-Simulationen testen.
 3. Langperioden-Kandidaten im Feld (80–300 d) vormerken. LOPS2 wird mindestens zwei Jahre beobachtet.
 4. Gaia-DR4-Begleiterlösungen und die PIC-Doppelstern-Flags gemeinsam als Filter gegen False Positives nutzen.
+5. Erledigt: PIC-Prüfhinweise (Doppelstern, Blend/Qualität, Variabilität, bekannte Planeten, abweichender Sternradius)
+   erscheinen als Warnungen in der Kandidatenkarte, ohne Evidenzpunkte (`reviewHints` in `publish_plato_pic.py`).

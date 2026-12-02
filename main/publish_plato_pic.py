@@ -17,6 +17,38 @@ from publish_earth_similarity import PROTECTED_FIELDS
 from publish_rv_feasibility import DASHBOARD
 
 RESULTS = Path(__file__).resolve().parents[1] / 'special' / 'plato' / 'plato_pic_results.json'
+BLEND_QUALITY = {'RUWE_GT_3_6', 'EXCESS_NOISE', 'IPD_MULTI_PEAK', 'IPD_GOF_HARMONIC', 'IPD_ODD_WINDOW', 'BLEND_BETA',
+                 'BP_RP_EXCESS'}
+ORBIT_BINARY = {'ECLIPSING_BINARY', 'ASTROMETRIC_BINARY', 'SPECTROSCOPIC_BINARY'}
+RADIUS_TOLERANCE = 0.10
+
+
+def review_hints(record: dict, candidate: dict, detail: dict) -> list[dict]:
+    """Review hints from the PIC for our transit hypothesis. They never add evidence points."""
+    hints: list[dict] = []
+    if record.get('status') == 'NOT_IN_PIC':
+        return hints
+    nss = set(record.get('nss') or [])
+    if 'WIDE_BINARY' in nss:
+        hints.append({'code': 'PIC_WIDE_BINARY_DILUTION'})
+    if nss & ORBIT_BINARY:
+        hints.append({'code': 'PIC_ORBIT_BINARY', 'types': sorted(nss & ORBIT_BINARY)})
+    blend = sorted(set(record.get('gaiaQuality') or []) & BLEND_QUALITY)
+    if blend:
+        hints.append({'code': 'PIC_GAIA_BLEND_OR_QUALITY', 'types': blend})
+    if record.get('variable'):
+        hints.append({'code': 'PIC_VARIABLE'})
+    planets = record.get('knownPlanets') or []
+    if planets:
+        code = 'PIC_KNOWN_PLANET_NOT_IN_OUR_CATALOGUE' if candidate.get('catalogueStatus') in (None, 'NO_MATCH') \
+            else 'PIC_KNOWN_PLANET_HOST'
+        hints.append({'code': code, 'types': planets})
+    ours, pic = detail.get('starRadius'), record.get('radiusSun')
+    if ours and pic and abs(pic - ours) / ours > RADIUS_TOLERANCE:
+        rp = detail.get('radius')
+        hints.append({'code': 'PIC_STELLAR_RADIUS_DIFFERS', 'oursSun': round(ours, 3), 'picSun': round(pic, 3),
+                      'planetRadiusWithPicEarth': round(rp * pic / ours, 2) if rp else None})
+    return hints
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,17 +66,20 @@ def main(argv: list[str] | None = None) -> int:
     candidates = payload['candidates']
     before = [{field: c.get(field) for field in PROTECTED_FIELDS} for c in candidates]
     counts: dict[str, int] = {}
+    hint_count = 0
     for candidate in candidates:
         record = stars.get(str(candidate['tic']))
         if not record:
             continue
+        path = args.dashboard / str(candidate.get('detailsPath') or f"candidate-details/TIC_{candidate['tic']}.json")
+        detail = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
         compact = {k: v for k, v in record.items() if k != 'dr3_source_id'}
+        compact['reviewHints'] = review_hints(record, candidate, detail)
         candidate['platoPic'] = compact
         candidate['platoStatus'] = record['status']
         counts[record['status']] = counts.get(record['status'], 0) + 1
-        path = args.dashboard / str(candidate.get('detailsPath') or f"candidate-details/TIC_{candidate['tic']}.json")
+        hint_count += bool(compact['reviewHints'])
         if path.is_file():
-            detail = json.loads(path.read_text(encoding='utf-8'))
             detail['platoPic'] = compact
             detail['platoStatus'] = record['status']
             path.write_text(json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
@@ -52,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     if before != after:
         raise SystemExit('PLATO catalogue context must not change evidence scores or matrix fields.')
     payload.setdefault('summary', {})['platoPic'] = {
-        'release': results.get('release'), 'counts': counts,
+        'release': results.get('release'), 'counts': counts, 'withReviewHints': hint_count,
         'earthDetectable': sum(1 for c in candidates if (c.get('platoPic') or {}).get('earthDetectable'))}
     summary_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     print('PLATO PIC published:', ', '.join(f'{k} {v}' for k, v in sorted(counts.items())))
