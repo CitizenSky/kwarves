@@ -2,6 +2,7 @@ import { isCompletedPlanet } from './candidateLifecycle.js';
 import { isSpcPrepCandidate, matrixText } from './colorFor.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
 import { evaluateVvt } from './vvtScoring.js';
+import { isEarthLike } from './earthSimilarity.js';
 
 function numberOrZero(value) {
   const number = Number(value ?? 0);
@@ -155,6 +156,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'rv':
       // Follow-up aid only: predicted RV wobble is large enough and the star bright enough.
       return (candidate?.rvFeasibilityStatus || candidate?.rvFeasibility?.status) === 'GREEN';
+    case 'earth':
+      // Rocky size (0.8–1.6 R⊕) inside the habitable zone; ranking aid, not evidence.
+      return isEarthLike(candidate);
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':

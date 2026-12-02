@@ -5,6 +5,7 @@ import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
 import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
+import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -23,6 +24,7 @@ function renderExecutiveSummary(candidate) {
   const fd = computeFinalDecision(candidate);
 
   if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${candidate.hz})`, `HZ candidate (${candidate.hz})`, `Candidat HZ (${candidate.hz})`) });
+  if (isHzPeriodUncertain(candidate)) items.push({ type: "warn", text: hzUncertaintyNote() });
   if (candidate.distance) items.push({ type: "good", text: tr(`${candidate.distance} Lichtjahre`, `${candidate.distance} light-years`, `${candidate.distance} années-lumière`) });
   if (candidate.snr) items.push({ type: "good", text: `SNR ${formatFloat(candidate.snr, 1)}` });
   if (candidate.visibleTransits) items.push({ type: "good", text: tr(`${candidate.visibleTransits} sichtbare Transits`, `${candidate.visibleTransits} visible transits`, `${candidate.visibleTransits} transits visibles`) });
@@ -154,6 +156,12 @@ function renderCandidateSummaryHeader(candidate) {
   ];
   const rv = rvFeasibilityView(candidate);
   if (rv) summaryItems.push([tr("RV-Machbarkeit (Vorhersage)", "RV feasibility (predicted)", "Faisabilité VR (prédiction)"), `<span class="rv-badge ${rv.className}" title="${rv.title}">${rv.summary}</span>`]);
+  const earth = earthSimilarityView(candidate);
+  if (earth && earth.status !== "NOT_APPLICABLE") {
+    summaryItems.push([tr("Erdähnlichkeit (falls Planet)", "Earth similarity (if planet)", "Similarité terrestre (si planète)"), `<span class="earth-badge ${earth.className}" title="${earth.title}">${earth.label}${earth.esi !== null ? ` · ESI ${earth.esiText}` : ""}</span>`]);
+    summaryItems.push([tr("Einstrahlung", "Insolation", "Insolation"), earth.insolationText]);
+    summaryItems.push([tr("Gleichgewichtstemperatur", "Equilibrium temperature", "Température d’équilibre"), earth.teqText]);
+  }
   const measured = rvMeasurementLabel(candidate);
   if (measured) summaryItems.push([tr("RV-Messung", "RV measurement", "Mesure VR"), measured]);
   return `
@@ -273,7 +281,7 @@ export function renderSelected() {
   }
   const detailLoadError = candidate._detailLoadError;
   const evidence = candidate.evidenceScore !== null && candidate.evidenceScore !== undefined ? formatFloat(candidate.evidenceScore, 0) : "-";
-  const hzLabel = candidate.hz || "-";
+  const hzLabel = hzDisplayLabel(candidate);
   const distLabel = candidate.distance ? `${candidate.distance} ly` : "-";
   const snrLabel = candidate.snr ? formatFloat(candidate.snr, 1) : "-";
   const periodLabel = candidate.period ? `${formatFloat(candidate.period, 4)} d` : "-";
@@ -284,7 +292,7 @@ export function renderSelected() {
   const chips = [
     `<span class="chip ${candidate.color}">${localizedBaseColor}</span>`,
     isHabitableZoneCandidate(candidate) ? `<span class="chip violet">${t("chip_violet_hz")}</span>` : "",
-    isHabitableZoneCandidate(candidate) ? `<span class="chip">${candidate.hz}</span>` : "",
+    isHabitableZoneCandidate(candidate) ? `<span class="chip">${hzLabel}</span>` : "",
     ...displayLabels.map((label) => `<span class="chip ${candidateVisualClass(candidate)}">${label}</span>`),
     candidate.matrixStatus && !displayLabels.includes(candidate.matrixStatus) ? `<span class="chip ${candidateVisualClass(candidate)}">${t("chip_matrix_prefix", { value: candidate.matrixStatus })}</span>` : "",
     candidate.lightcurveImg ? `<span class="chip">${t("chip_curve_available")}</span>` : ""
@@ -326,7 +334,7 @@ export function renderSelected() {
     <div class="selected-quick-metrics">
       <span class="pill ${colorClass(candidate)}">${candidateGroupLabel(candidate)}</span>
       <span class="pill">${tr("Gesamt", "Overall", "Global")} ${evidence}/100</span>
-      ${isHabitableZoneCandidate(candidate) ? `<span class="pill hz-pill">${candidate.hz}</span>` : ""}
+      ${isHabitableZoneCandidate(candidate) ? `<span class="pill hz-pill">${hzLabel}</span>` : ""}
       <span class="pill">${distLabel}</span>
       <span class="pill">SNR ${snrLabel}</span>
     </div>

@@ -5644,3 +5644,41 @@ tr.darkgreen {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* Earth similarity: how Earth-like the planet would be; a ranking aid and not evidence. */
+.earth-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--bg-secondary);
+}
+
+.earth-badge.earth-earth-like-conservative {
+  color: #1d5fa8;
+  background: #e6effa;
+}
+
+.earth-badge.earth-earth-like-optimistic {
+  color: #2f7d8c;
+  background: #e5f3f5;
+}
+
+.candidate-summary-item .earth-badge {
+  margin-left: 0;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: normal;
+}
+
+.table-hz-badge.hz-uncertain {
+  border-style: dashed;
+  opacity: 0.8;
+}
