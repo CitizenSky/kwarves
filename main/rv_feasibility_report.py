@@ -94,6 +94,15 @@ def number(value: Any) -> float | None:
     return result if math.isfinite(result) else None
 
 
+def positive(value: float | None) -> float | None:
+    """The published data store unknown radii as 0; treat non-positive values as missing."""
+    return value if value is not None and value > 0 else None
+
+
+def outside_mass_relation(rp: float | None) -> bool:
+    return rp is not None and not (WM14_RANGE[0] <= rp < WM14_RANGE[1])
+
+
 def planet_mass(rp: float | None, strict: bool = False) -> float | None:
     """Mp_est [Earth masses] = 2.69 * Rp**0.93 (Weiss & Marcy 2014)."""
     if rp is None or rp <= 0:
@@ -242,7 +251,7 @@ def build_stars(tics: list[int], dashboard: Path, stellar: dict[int, dict[str, f
         stars.append(Star(
             tic=tic,
             period=number(candidate.get("period")),
-            rp=number(detail.get("radius", candidate.get("radius"))),
+            rp=positive(number(detail.get("radius", candidate.get("radius")))),
             mstar=values.get("mstar"),
             vmag=values.get("vmag"),
             status=str(candidate.get("matrixStatus") or candidate.get("status") or MISSING),
@@ -262,7 +271,7 @@ def rv_table(stars: list[Star], strict_mass_relation: bool = False) -> pd.DataFr
             "TIC": str(star.tic),
             "P [d]": fmt(star.period),
             "Rp [R⊕]": fmt(star.rp),
-            "Mp_est [M⊕]": fmt(mp),
+            "Mp_est [M⊕]": fmt(mp) + ("*" if mp is not None and outside_mass_relation(star.rp) else ""),
             "M★ [M☉]": fmt(star.mstar),
             "K [m/s]": fmt(k),
             "Vmag": fmt(star.vmag),
@@ -274,13 +283,13 @@ def rv_table(stars: list[Star], strict_mass_relation: bool = False) -> pd.DataFr
 
 def render_report(stars: list[Star], strict_mass_relation: bool = False) -> str:
     table = rv_table(stars, strict_mass_relation)
-    outside = [s for s in stars if s.rp is not None and not (WM14_RANGE[0] <= s.rp < WM14_RANGE[1])]
+    outside = [s for s in stars if outside_mass_relation(s.rp)]
     note = ""
     if outside:
-        handling = ("Mp_est und K sind dort nicht angegeben." if strict_mass_relation
-                    else "Mp_est ist dort eine Extrapolation der Beziehung.")
-        note = (f"\nHinweis: Weiss & Marcy (2014) ist für 1,5–4 R⊕ kalibriert. Außerhalb liegen: "
-                f"{', '.join(f'TIC {s.tic}' for s in outside)}. {handling}\n")
+        handling = ("Mp_est und K sind dort nicht angegeben (–)." if strict_mass_relation
+                    else "Mp_est ist dort extrapoliert und mit * markiert.")
+        note = (f"\nHinweis: Weiss & Marcy (2014) ist für 1,5–4 R⊕ kalibriert; {len(outside)} von {len(stars)} "
+                f"Sternen liegen außerhalb. {handling}\n")
     parts = [
         "# Kandidatenbericht mit RV-Machbarkeit",
         "",

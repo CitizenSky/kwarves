@@ -33,6 +33,15 @@ class RvFeasibilityReportTest(unittest.TestCase):
         self.assertEqual(row['RV machbar'], '–')
         self.assertEqual(row['Mp_est [M⊕]'], f'{2.69 * 2.0 ** 0.93:.2f}')
 
+    def test_unknown_radius_and_extrapolation_marker(self):
+        unknown = report.Star(1, 10.0, report.positive(0.0), 0.8, 10.0, 'NEEDS_MORE_DATA', 'B', 'Grund', '')
+        large = report.Star(2, 10.0, 6.0, 0.8, 10.0, 'NEEDS_MORE_DATA', 'B', 'Grund', '')
+        table = report.rv_table([unknown, large])
+        self.assertEqual(table.iloc[0]['Rp [R⊕]'], '–')
+        self.assertEqual(table.iloc[0]['K [m/s]'], '–')
+        self.assertTrue(table.iloc[1]['Mp_est [M⊕]'].endswith('*'))
+        self.assertIn('1 von 2 Sternen', report.render_report([unknown, large]))
+
     def test_verdict_mapping(self):
         self.assertEqual(report.verdict({'matrixStatus': 'FP'}), 'FP')
         self.assertEqual(report.verdict({'catalogueStatus': 'CATALOGUE_FALSE_POSITIVE'}), 'FP')
