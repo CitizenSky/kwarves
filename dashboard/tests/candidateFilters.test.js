@@ -151,10 +151,17 @@ describe('candidate color filters', () => {
     }
   });
 
+  it('shows only candidates with feasible RV follow-up in the rv filter', () => {
+    expect(candidateMatchesColorFilter({ rvFeasibilityStatus: 'GREEN' }, 'rv')).toBe(true);
+    expect(candidateMatchesColorFilter({ rvFeasibility: { status: 'GREEN' } }, 'rv')).toBe(true);
+    expect(candidateMatchesColorFilter({ rvFeasibilityStatus: 'ORANGE' }, 'rv')).toBe(false);
+    expect(candidateMatchesColorFilter({}, 'rv')).toBe(false);
+  });
+
   it('keeps one canonical dashboard color filter control per filter value', () => {
     const template = fs.readFileSync(path.join(dashboardRoot, 'index.src.html'), 'utf8');
     const matches = [...template.matchAll(/data-color-filter="([^"]+)"/g)].map((match) => match[1]);
 
-    expect(matches).toEqual(['all', 'vvt', 'ttv', 'green', 'yellow', 'spc-prep', 'red', 'violet']);
+    expect(matches).toEqual(['all', 'vvt', 'ttv', 'green', 'yellow', 'spc-prep', 'red', 'violet', 'rv']);
   });
 });

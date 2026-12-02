@@ -34,15 +34,13 @@ from typing import Any, Iterable
 
 import pandas as pd
 
+from rv_feasibility import (WM14_RANGE, is_false_positive, load_stellar_catalogue, number, outside_mass_relation,
+                            planet_mass, positive, rv_feasible, semi_amplitude)
+
 ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = ROOT / "dashboard"
 MAST_URL = "https://mast.stsci.edu/api/v0/invoke"
 MISSING = "–"
-
-# Weiss & Marcy (2014): M = 2.69 R^0.93 is calibrated for 1.5 <= R < 4 Earth radii.
-WM14_RANGE = (1.5, 4.0)
-# Earth around the Sun: K = 0.0895 m/s (e = 0, sin i = 1).
-K_EARTH_MS = 0.0895
 
 DB_MASS_COLUMNS = ("mstar", "m_star", "star_mass", "stellar_mass", "st_mass", "mass")
 DB_VMAG_COLUMNS = ("vmag", "v_mag", "vmag_tic")
@@ -86,49 +84,6 @@ class Star:
     next_step: str
 
 
-def number(value: Any) -> float | None:
-    try:
-        result = float(value)
-    except (TypeError, ValueError):
-        return None
-    return result if math.isfinite(result) else None
-
-
-def positive(value: float | None) -> float | None:
-    """The published data store unknown radii as 0; treat non-positive values as missing."""
-    return value if value is not None and value > 0 else None
-
-
-def outside_mass_relation(rp: float | None) -> bool:
-    return rp is not None and not (WM14_RANGE[0] <= rp < WM14_RANGE[1])
-
-
-def planet_mass(rp: float | None, strict: bool = False) -> float | None:
-    """Mp_est [Earth masses] = 2.69 * Rp**0.93 (Weiss & Marcy 2014)."""
-    if rp is None or rp <= 0:
-        return None
-    if strict and not (WM14_RANGE[0] <= rp < WM14_RANGE[1]):
-        return None
-    return 2.69 * rp ** 0.93
-
-
-def semi_amplitude(mp: float | None, mstar: float | None, period: float | None) -> float | None:
-    """K [m/s] for e = 0 and sin i = 1."""
-    if mp is None or mstar is None or period is None or mstar <= 0 or period <= 0:
-        return None
-    return K_EARTH_MS * mp * mstar ** (-2 / 3) * (period / 365.25) ** (-1 / 3)
-
-
-def rv_feasible(k: float | None) -> str:
-    if k is None:
-        return MISSING
-    if k >= 3:
-        return "ja"
-    if k >= 1:
-        return "grenzwertig"
-    return "nein"
-
-
 def fmt(value: float | None) -> str:
     return MISSING if value is None else f"{value:.2f}"
 
@@ -142,8 +97,7 @@ EB_FLAGS = {"SECONDARY_DIP_REQUIRES_REVIEW", "ODD_EVEN_MISMATCH"}
 
 def verdict(candidate: dict[str, Any], flags: Iterable[str] = ()) -> str:
     """A = confirmed, or supported transit without eclipsing-binary indicators; FP = false positive; else B."""
-    if (candidate.get("matrixStatus") == "FP" or candidate.get("matrixColor") == "RED"
-            or candidate.get("catalogueStatus") == "CATALOGUE_FALSE_POSITIVE"):
+    if is_false_positive(candidate):
         return "FP"
     if candidate.get("investigationStatus") == "COMPLETED_CONFIRMED":
         return "A"
@@ -336,9 +290,12 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"Keine Kandidaten mit Urteil {args.verdict}.")
     else:
         tics = list(dict.fromkeys(args.tic))
-    stellar: dict[int, dict[str, float | None]] = {}
-    if not args.no_tic_query:
-        stellar.update(tic_stellar_values(tics, args.cache))
+    # Stored TIC values first; query MAST only for stars that are not in the catalogue file yet.
+    wanted = set(tics)
+    stellar: dict[int, dict[str, float | None]] = {t: v for t, v in load_stellar_catalogue().items() if t in wanted}
+    missing = [tic for tic in tics if tic not in stellar]
+    if missing and not args.no_tic_query:
+        stellar.update(tic_stellar_values(missing, args.cache))
     for tic, values in db_stellar_values(args.db, tics).items():
         merged = dict(stellar.get(tic, {}))
         merged.update({key: value for key, value in values.items() if value is not None})

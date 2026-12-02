@@ -4,6 +4,7 @@ import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, cand
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
+import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -148,6 +149,10 @@ function renderCandidateSummaryHeader(candidate) {
     [tr("Sichtbare Transits", "Visible transits", "Transits visibles"), `${visible}/${total}`],
     [tr("Nächste Aktion", "Next action", "Prochaine action"), nextActionText(candidate)]
   ];
+  const rv = rvFeasibilityView(candidate);
+  if (rv) summaryItems.push([tr("RV-Machbarkeit (Vorhersage)", "RV feasibility (predicted)", "Faisabilité VR (prédiction)"), `<span class="rv-badge ${rv.className}" title="${rv.title}">${rv.summary}</span>`]);
+  const measured = rvMeasurementLabel(candidate);
+  if (measured) summaryItems.push([tr("RV-Messung", "RV measurement", "Mesure VR"), measured]);
   return `
     <section class="candidate-summary-header">
       <div class="candidate-summary-main">

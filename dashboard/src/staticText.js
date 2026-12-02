@@ -6,6 +6,8 @@ import { tr } from './i18n.js';
 //   data-i18n-aria="key"   → aria-label
 // Each entry is [de, en, fr]. The German text also stays in the HTML as the initial content.
 const STATIC_TEXT = {
+  filter_rv: ["RV machbar", "RV feasible", "VR faisable"],
+  filter_rv_title: ["Vorhergesagtes Sternwackeln ≥ 3 m/s und Stern hell genug (Vmag ≤ 12). Hilfe für die Nachbeobachtung, keine Evidenz.", "Predicted stellar wobble ≥ 3 m/s and star bright enough (Vmag ≤ 12). Follow-up aid, not evidence.", "Oscillation stellaire prédite ≥ 3 m/s et étoile assez brillante (Vmag ≤ 12). Aide au suivi, pas une preuve."],
   header_title: ["Kwarves Kandidaten-Vetting", "Kwarves Candidate Vetting", "Vetting des candidats Kwarves"],
   header_subtitle: ["TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten", "TESS/Gaia Exoplanet Candidate Screening Dashboard", "Tableau de bord de tri des candidats exoplanètes TESS/Gaia"],
 
