@@ -337,7 +337,7 @@ export function renderMatrixStats() {
             <tbody>${platoRows.length ? platoRows.map((c) => {
               const view = platoView(c);
               const pic = c.platoPic || {};
-              return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${hzDisplayLabel(c)}</td><td>${pic.cameras ?? "-"}</td><td>${pic.nsrPpmSqrtHour ? Math.round(pic.nsrPpmSqrtHour) : "-"}</td><td>${pic.earthTransitSnr ?? "-"}</td><td>${view.flags.join(" · ") || "-"}</td></tr>`;
+              return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${hzDisplayLabel(c)}</td><td>${pic.cameras ?? "-"}</td><td>${pic.nsrPpmSqrtHour ? Math.round(pic.nsrPpmSqrtHour) : "-"}</td><td>${pic.earthTransitSnr ?? "-"}</td><td>${[...view.flags, ...view.hints].join(" · ") || "-"}</td></tr>`;
             }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
           </table>
         </div>

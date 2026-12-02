@@ -10,7 +10,8 @@
     "deploy": "npm run build && cp -r dist/* . && rm -rf dist/",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "admin-hash": "node scripts/admin-hash.mjs"
   },
   "devDependencies": {
     "vite": "^6.0.0",

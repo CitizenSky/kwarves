@@ -33,3 +33,20 @@ describe('PLATO catalogue context', () => {
     expect(platoView(observed).label).toBe('in PLATO field LOPS2');
   });
 });
+
+describe('PLATO review hints', () => {
+  it('translates PIC review hints and adds them to the view', async () => {
+    const { platoReviewHints } = await import('../src/logic/plato.js');
+    const candidate = { ...observed, platoPic: { ...observed.platoPic, reviewHints: [
+      { code: 'PIC_WIDE_BINARY_DILUTION' },
+      { code: 'PIC_KNOWN_PLANET_NOT_IN_OUR_CATALOGUE', types: ['CANDIDATE_ASTROMETRY'] },
+      { code: 'PIC_STELLAR_RADIUS_DIFFERS', oursSun: 0.624, picSun: 0.697, planetRadiusWithPicEarth: 2.16 }
+    ] } };
+    const hints = platoReviewHints(candidate);
+    expect(hints[0]).toMatch(/weiter Doppelstern/);
+    expect(hints[1]).toMatch(/fehlt in unserem Katalogabgleich/);
+    expect(hints[2]).toBe('PIC-Sternradius 0.697 statt 0.624 R☉ – Planetenradius ≈ 2.16 R⊕');
+    expect(platoView(candidate).hints).toHaveLength(3);
+    expect(platoReviewHints({})).toEqual([]);
+  });
+});

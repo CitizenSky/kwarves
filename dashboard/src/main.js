@@ -1,5 +1,7 @@
-import { state, mapZoom, analytics, tessMission, ADMIN_USER, ADMIN_PASSWORD, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
-import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
+import { ADMIN_CREDENTIAL } from './adminCredential.js';
+import { adminLoginConfigured, verifyAdminLogin } from './logic/adminAuth.js';
+import { state, mapZoom, analytics, tessMission, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
+import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel, tr } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
 import { applyStaticTexts } from './staticText.js';
 import { localizeText } from './logic/displayText.js';
@@ -1441,11 +1443,21 @@ document.getElementById("refreshTess").addEventListener("click", () => {
   showToast(t("toast_tess_updated"));
 });
 
-els.adminLoginForm.addEventListener("submit", (event) => {
+els.adminLoginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const user = String(els.adminUserInput.value || "").trim();
   const pass = String(els.adminPassInput.value || "");
-  if (user === ADMIN_USER && pass === ADMIN_PASSWORD) {
+  if (!adminLoginConfigured(ADMIN_CREDENTIAL)) {
+    els.adminLoginHint.textContent = tr("Admin-Login ist nicht eingerichtet (npm run admin-hash).", "Admin login is not set up (npm run admin-hash).", "La connexion admin n’est pas configurée (npm run admin-hash).");
+    return;
+  }
+  let valid = false;
+  try {
+    valid = await verifyAdminLogin(user, pass, ADMIN_CREDENTIAL);
+  } catch (_) {
+    valid = false;
+  }
+  if (valid) {
     setAdminLoggedIn(true);
     els.adminPassInput.value = "";
     els.adminLoginHint.textContent = "";
