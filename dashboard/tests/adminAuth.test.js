@@ -32,3 +32,14 @@ describe('admin login', () => {
     if (ADMIN_CREDENTIAL) expect(Object.keys(ADMIN_CREDENTIAL).sort()).toEqual(['hash', 'iterations', 'salt']);
   });
 });
+
+describe('admin input normalisation', () => {
+  it('accepts dashes, spaces and user-name case that phones and chats change', async () => {
+    const hash = await hashAdminCredential('Koni', 'Zenit-Nova-1', salt, 1000, subtle);
+    const credential = { salt, iterations: 1000, hash };
+    for (const [user, password] of [['koni', 'Zenit–Nova—1'], [' KONI ', ' Zenit-Nova-1 '], ['Koni', 'Zenit−Nova-1']]) {
+      expect(await verifyAdminLogin(user, password, credential, subtle)).toBe(true);
+    }
+    expect(await verifyAdminLogin('Koni', 'zenit-nova-1', credential, subtle)).toBe(false);
+  });
+});
