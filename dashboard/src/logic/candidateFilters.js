@@ -4,6 +4,7 @@ import { isHabitableZoneCandidate } from './habitableZone.js';
 import { evaluateVvt } from './vvtScoring.js';
 import { isEarthLike } from './earthSimilarity.js';
 import { isSingleTransitDetection } from './singleTransit.js';
+import { hasGaiaReleaseFlag } from './gaiaReleases.js';
 
 function numberOrZero(value) {
   const number = Number(value ?? 0);
@@ -163,6 +164,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'single':
       // Lone or paired transit-like events from the single-transit search; follow-up targets.
       return isSingleTransitDetection(candidate);
+    case 'gaia':
+      // Gaia DR3/DR4 hint: companion solution, astrometric anomaly or Gaia eclipsing binary.
+      return hasGaiaReleaseFlag(candidate);
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':

@@ -1,0 +1,75 @@
+import { tr } from '../i18n.js';
+
+// Gaia DR3 and DR4 side by side. DR3 stays the published reference; DR4 is a second layer.
+// Neither release adds evidence points: Gaia constrains stellar, brown-dwarf and giant companions.
+
+const RELEASE_STATUS = {
+  NO_STRONG_CATALOGUE_INDICATOR: ["unauffällig", "unremarkable", "sans anomalie"],
+  NSS_SOLUTION_REPORTED: ["Begleiter-Lösung", "companion solution", "solution de compagnon"],
+  EXOPLANET_CANDIDATE_REPORTED: ["Gaia-Exoplanetenkandidat", "Gaia exoplanet candidate", "candidat exoplanète Gaia"],
+  ASTROMETRY_NEEDS_REVIEW: ["RUWE erhöht", "RUWE elevated", "RUWE élevé"],
+  EXCESS_NOISE_WITHOUT_NSS_SOLUTION: ["Zusatzstreuung ohne Lösung", "excess noise without solution", "bruit excédentaire sans solution"],
+  INCOMPLETE_NSS_CHECK: ["Prüfung unvollständig", "check incomplete", "contrôle incomplet"],
+  GAIA_SOURCE_UNRESOLVED: ["Quelle nicht zugeordnet", "source not matched", "source non appariée"]
+};
+
+const COMPARISON = {
+  CONSISTENT_NO_COMPANION_INDICATOR: ["DR3 und DR4 unauffällig", "DR3 and DR4 unremarkable", "DR3 et DR4 sans anomalie"],
+  COMPANION_CONFIRMED_BY_BOTH: ["Begleiter in DR3 und DR4", "companion in DR3 and DR4", "compagnon dans DR3 et DR4"],
+  SOLUTIONS_DISAGREE: ["DR3- und DR4-Lösung widersprechen sich", "DR3 and DR4 solutions disagree", "solutions DR3 et DR4 contradictoires"],
+  NEW_DR4_COMPANION_SOLUTION: ["Neue Begleiter-Lösung in DR4", "new companion solution in DR4", "nouvelle solution de compagnon dans DR4"],
+  DR3_SOLUTION_NOT_IN_DR4: ["DR3-Lösung fehlt in DR4", "DR3 solution missing in DR4", "solution DR3 absente de DR4"],
+  NEW_DR4_ASTROMETRIC_ANOMALY: ["Neue astrometrische Auffälligkeit in DR4", "new astrometric anomaly in DR4", "nouvelle anomalie astrométrique dans DR4"],
+  DR3_ANOMALY_NOT_CONFIRMED: ["DR3-Auffälligkeit in DR4 nicht bestätigt", "DR3 anomaly not confirmed in DR4", "anomalie DR3 non confirmée dans DR4"],
+  PERSISTENT_ASTROMETRIC_ANOMALY: ["Auffälligkeit in DR3 und DR4", "anomaly in DR3 and DR4", "anomalie dans DR3 et DR4"],
+  DR4_NOT_AVAILABLE: ["DR4 nicht verfügbar", "DR4 not available", "DR4 non disponible"],
+  INCOMPLETE: ["Abgleich unvollständig", "comparison incomplete", "comparaison incomplète"]
+};
+
+const pick = (entry, fallback) => (entry ? tr(entry[0], entry[1], entry[2]) : fallback || "-");
+
+export function gaiaReleaseComparison(candidate) {
+  return candidate?.gaiaReleaseComparison || null;
+}
+
+// Filter: everything a reviewer should look at (companion indication, anomaly, Gaia eclipsing binary).
+export function hasGaiaReleaseFlag(candidate) {
+  const comparison = gaiaReleaseComparison(candidate);
+  return Boolean(comparison && (comparison.reviewRequired || comparison.companionIndicated || comparison.dr4PlanetCandidate || comparison.gaiaEclipsingBinary));
+}
+
+export function gaiaReleaseView(candidate) {
+  const comparison = gaiaReleaseComparison(candidate);
+  if (!comparison) return null;
+  const dr4 = candidate?.gaiaDr4 || {};
+  const flags = [];
+  if (comparison.gaiaEclipsingBinary) {
+    const match = comparison.eclipsingBinaryPeriodMatch;
+    flags.push(match
+      ? tr(`Gaia: bedeckender Doppelstern (P ${match.period_days.toFixed(3)} d passt zum Transit)`, `Gaia: eclipsing binary (P ${match.period_days.toFixed(3)} d matches the transit)`, `Gaia : binaire à éclipses (P ${match.period_days.toFixed(3)} j correspond au transit)`)
+      : tr("Gaia: bedeckender Doppelstern", "Gaia: eclipsing binary", "Gaia : binaire à éclipses"));
+  }
+  if (comparison.gaiaTransitPeriodMatch) {
+    const p = comparison.gaiaTransitPeriodMatch.period_days.toFixed(3);
+    flags.push(tr(`Gaia sieht den Transit (P ${p} d)`, `Gaia sees the transit (P ${p} d)`, `Gaia voit le transit (P ${p} j)`));
+  } else if (comparison.gaiaTransitDetected) {
+    flags.push(tr("Gaia-Transit mit anderer Periode", "Gaia transit with another period", "transit Gaia d’une autre période"));
+  }
+  if (comparison.dr4PlanetCandidate) flags.push(tr("Gaia-DR4-Exoplanetenkandidat", "Gaia DR4 exoplanet candidate", "candidat exoplanète Gaia DR4"));
+  if (dr4.epoch?.status === "ORBIT_SIGNAL_REVIEW") {
+    flags.push(tr(`Epochen-Astrometrie: Bahnsignal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Epoch astrometry: orbit signal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Astrométrie par époque : signal orbital P ≈ ${Math.round(dr4.epoch.best_period_days)} j`));
+  }
+  const ruwe = Number.isFinite(Number(dr4.ruwe)) && dr4.ruwe !== null ? ` · RUWE ${Number(dr4.ruwe).toFixed(2)}` : "";
+  const label = pick(COMPARISON[comparison.status], comparison.status);
+  const review = comparison.reviewRequired || comparison.gaiaEclipsingBinary;
+  return {
+    status: comparison.status,
+    label,
+    dr3Label: pick(RELEASE_STATUS[comparison.dr3Status], comparison.dr3Status),
+    dr4Label: pick(RELEASE_STATUS[comparison.dr4Status], comparison.dr4Status) + ruwe,
+    flags,
+    review,
+    className: review ? "gaia-review" : comparison.status === "CONSISTENT_NO_COMPANION_INDICATOR" ? "gaia-clean" : "gaia-info",
+    title: [label, ...flags, tr("Keine Evidenzpunkte", "No evidence points", "Aucun point de preuve")].join(" · ")
+  };
+}

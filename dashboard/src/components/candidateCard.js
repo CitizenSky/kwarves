@@ -7,6 +7,7 @@ import { checkLabel, localizeText } from '../logic/displayText.js';
 import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
+import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
@@ -167,6 +168,11 @@ function renderCandidateSummaryHeader(candidate) {
   if (single) {
     summaryItems.push([tr("Einzeltransit-Suche", "Single-transit search", "Recherche de transits uniques"), `<span class="single-badge ${single.className}" title="${single.title}">${single.summary}</span>`]);
     if (single.eventText) summaryItems.push([tr("Stärkstes Event", "Strongest event", "Événement le plus fort"), single.eventText]);
+  }
+  const gaia = gaiaReleaseView(candidate);
+  if (gaia) {
+    summaryItems.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`]);
+    summaryItems.push([tr("Gaia-Abgleich", "Gaia comparison", "Comparaison Gaia"), `<span class="gaia-badge ${gaia.className}" title="${gaia.title}">${[gaia.label, ...gaia.flags].join(" · ")}</span>`]);
   }
   const measured = rvMeasurementLabel(candidate);
   if (measured) summaryItems.push([tr("RV-Messung", "RV measurement", "Mesure VR"), measured]);

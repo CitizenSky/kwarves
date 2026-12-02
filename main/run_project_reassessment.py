@@ -33,6 +33,7 @@ def main():
         ['main/publish_earth_similarity.py'],
         ['main/single_transit_search.py','--inventory',str(inventory)],
         ['main/publish_single_transits.py'],
+        ['main/publish_gaia_dr4.py'],
         ['main/quality_control.py','--native']]
     state={'run':str(args.run_dir),'stages':[],'status':'RUNNING'}
     for number,command in enumerate(stages,1):

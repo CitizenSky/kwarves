@@ -4,6 +4,7 @@ import { els, data, countWhere, expectedTransits, countBuckets, matrixText, isSp
 import { publicCandidatePool, publicVisibleCandidates } from './candidateList.js';
 import { candidateChip } from './candidateCard.js';
 import { singleTransitView, isSingleTransitDetection } from '../logic/singleTransit.js';
+import { gaiaReleaseView, hasGaiaReleaseFlag } from '../logic/gaiaReleases.js';
 import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, isEarthLike } from '../logic/earthSimilarity.js';
 
 export function renderStatRows(rows, maxValue) {
@@ -74,6 +75,7 @@ export function renderMatrixStats() {
         total_hz: "HZ gesamt",
         total_earth_like: "erdähnlich (falls Planet)",
         total_single_transit: "Einzel-/Doppeltransits",
+        total_gaia_flag: "Gaia DR3/DR4-Hinweise",
         total_rv_needed: "RV benötigt",
         total_rejected: "abgelehnt",
         total_needs_more_data: "mehr Daten nötig"
@@ -87,6 +89,7 @@ export function renderMatrixStats() {
       top: "Top Kandidaten",
       earth: "Erdähnlichste Kandidaten (ESI, falls Planet)",
       single: "Einzel-/Doppeltransits (lange Perioden, Folgeziele)",
+      gaia: "Gaia DR3/DR4-Abgleich (Prüffälle)",
       tess: "TESS-Abdeckung",
       distanceColumn: "Distanz",
       noHits: "Keine Treffer",
@@ -102,6 +105,7 @@ export function renderMatrixStats() {
         total_hz: "HZ total",
         total_earth_like: "Earth-like (if planet)",
         total_single_transit: "single/duo transits",
+        total_gaia_flag: "Gaia DR3/DR4 hints",
         total_rv_needed: "RV needed",
         total_rejected: "rejected",
         total_needs_more_data: "needs more data"
@@ -115,6 +119,7 @@ export function renderMatrixStats() {
       top: "Top candidates",
       earth: "Most Earth-like candidates (ESI, if planet)",
       single: "Single/duo transits (long periods, follow-up targets)",
+      gaia: "Gaia DR3/DR4 comparison (review cases)",
       tess: "TESS coverage",
       distanceColumn: "Distance",
       noHits: "No matches",
@@ -130,6 +135,7 @@ export function renderMatrixStats() {
         total_hz: "total HZ",
         total_earth_like: "analogues terrestres (si planète)",
         total_single_transit: "transits uniques/doubles",
+        total_gaia_flag: "indices Gaia DR3/DR4",
         total_rv_needed: "RV requis",
         total_rejected: "rejetés",
         total_needs_more_data: "données supplémentaires requises"
@@ -143,6 +149,7 @@ export function renderMatrixStats() {
       top: "Top candidats",
       earth: "Candidats les plus proches de la Terre (ESI, si planète)",
       single: "Transits uniques/doubles (longues périodes, cibles de suivi)",
+      gaia: "Comparaison Gaia DR3/DR4 (cas à examiner)",
       tess: "Couverture TESS",
       distanceColumn: "Distance",
       noHits: "Aucun résultat",
@@ -211,6 +218,7 @@ export function renderMatrixStats() {
     .sort((a, b) => (Number(b.singleTransitSearch?.hzProbabilityOptimistic) || 0) - (Number(a.singleTransitSearch?.hzProbabilityOptimistic) || 0)
       || (Number(b.singleTransitSearch?.snr) || 0) - (Number(a.singleTransitSearch?.snr) || 0))
     .slice(0, 30);
+  const gaiaRows = candidates.filter(hasGaiaReleaseFlag).slice(0, 40);
   const coverageTop = [...candidates]
     .filter((candidate) => expectedTransits(candidate) > 0)
     .sort((a, b) => Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
@@ -231,6 +239,7 @@ export function renderMatrixStats() {
     ["total_hz", countWhere(candidates, isHabitableZoneCandidate)],
     ["total_earth_like", countWhere(candidates, isEarthLike)],
     ["total_single_transit", countWhere(candidates, isSingleTransitDetection)],
+    ["total_gaia_flag", countWhere(candidates, hasGaiaReleaseFlag)],
     ["total_rv_needed", countWhere(candidates, isRvNeeded)],
     ["total_rejected", countWhere(candidates, (c) => matrixStatusBucket(c) === "REJECTED" || c.color === "red")],
     ["total_needs_more_data", countWhere(candidates, (c) => matrixStatusBucket(c) === "NEEDS_MORE_DATA")]
@@ -292,6 +301,18 @@ export function renderMatrixStats() {
               const hz = view.hz !== null ? `${Math.round(view.hz * 100)} %` : "-";
               return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${view.label}</td><td>${view.periodText}</td><td>${hz}</td><td>${search.depthPpm ?? "-"} ppm</td><td>${formatMaybe(search.planetRadiusEarth)}</td></tr>`;
             }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
+          </table>
+        </div>
+      </article>
+      <article class="matrix-stat-box">
+        <h3>${copy.gaia}</h3>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>TIC</th><th>DR3</th><th>DR4</th><th>${tr("Abgleich", "Comparison", "Comparaison")}</th></tr></thead>
+            <tbody>${gaiaRows.length ? gaiaRows.map((c) => {
+              const view = gaiaReleaseView(c);
+              return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${view.dr3Label}</td><td>${view.dr4Label}</td><td>${[view.label, ...view.flags].join(" · ")}</td></tr>`;
+            }).join("") : `<tr><td colspan="4" class="muted">${copy.noHits}</td></tr>`}</tbody>
           </table>
         </div>
       </article>
