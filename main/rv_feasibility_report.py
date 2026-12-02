@@ -13,8 +13,9 @@ Markdown report:
 Nothing is refitted or rescored; vetting functions and database columns are
 only read. Missing stellar values are shown as "–" and never estimated.
 
-Example:
+Examples:
     python main/rv_feasibility_report.py --tic 13096842 --output vetting_reports/rv_report.md
+    python main/rv_feasibility_report.py --verdict A --output vetting_reports/rv_report_A.md
 
 Requires pandas and tabulate (for DataFrame.to_markdown).
 """
@@ -290,7 +291,9 @@ def render_report(stars: list[Star], strict_mass_relation: bool = False) -> str:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--tic", type=int, action="append", required=True, help="TIC ID; mehrfach angeben für mehrere Sterne.")
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--tic", type=int, action="append", help="TIC ID; mehrfach angeben für mehrere Sterne.")
+    selection.add_argument("--verdict", choices=["A", "B", "FP"], help="Alle Kandidaten mit diesem Urteil.")
     parser.add_argument("--dashboard", type=Path, default=DASHBOARD, help="Ordner mit candidates-summary.json.")
     parser.add_argument("--db", type=Path, default=ROOT.parent / "database" / "planet_hunter.db",
                         help="planet_hunter.db (nur lesend). Wird übersprungen, wenn nicht vorhanden.")
@@ -305,7 +308,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    tics = list(dict.fromkeys(args.tic))
+    if args.verdict:
+        candidates = load_dashboard(args.dashboard)
+        tics = sorted(tic for tic, candidate in candidates.items() if verdict(candidate) == args.verdict)
+        if not tics:
+            raise SystemExit(f"Keine Kandidaten mit Urteil {args.verdict}.")
+    else:
+        tics = list(dict.fromkeys(args.tic))
     stellar: dict[int, dict[str, float | None]] = {}
     if not args.no_tic_query:
         stellar.update(tic_stellar_values(tics, args.cache))
