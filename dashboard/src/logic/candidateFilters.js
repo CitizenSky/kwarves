@@ -3,6 +3,7 @@ import { isSpcPrepCandidate, matrixText } from './colorFor.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
 import { evaluateVvt } from './vvtScoring.js';
 import { isEarthLike } from './earthSimilarity.js';
+import { isSingleTransitDetection } from './singleTransit.js';
 
 function numberOrZero(value) {
   const number = Number(value ?? 0);
@@ -159,6 +160,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'earth':
       // Rocky size (0.8–1.6 R⊕) inside the habitable zone; ranking aid, not evidence.
       return isEarthLike(candidate);
+    case 'single':
+      // Lone or paired transit-like events from the single-transit search; follow-up targets.
+      return isSingleTransitDetection(candidate);
     case 'yellow':
       return candidate?.color === 'yellow' && !isSpcPrepCandidate(candidate);
     case 'darkgreen':

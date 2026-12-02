@@ -3,6 +3,7 @@ import { t, formatNumber, formatMaybe, formatFloat, formatSectorList, formatDate
 import { els, data, countWhere, expectedTransits, countBuckets, matrixText, isSpcArt, isSpcPrepCandidate, isSpc, isSpcStrong, isRvNeeded, matrixStatusBucket, visibleMatrixTransits, coveragePercent, isHabitableZoneCandidate } from '../dataLoader.js';
 import { publicCandidatePool, publicVisibleCandidates } from './candidateList.js';
 import { candidateChip } from './candidateCard.js';
+import { singleTransitView, isSingleTransitDetection } from '../logic/singleTransit.js';
 import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, isEarthLike } from '../logic/earthSimilarity.js';
 
 export function renderStatRows(rows, maxValue) {
@@ -72,6 +73,7 @@ export function renderMatrixStats() {
         total_spc_prep_yellow: "SPC Prep gelb",
         total_hz: "HZ gesamt",
         total_earth_like: "erdähnlich (falls Planet)",
+        total_single_transit: "Einzel-/Doppeltransits",
         total_rv_needed: "RV benötigt",
         total_rejected: "abgelehnt",
         total_needs_more_data: "mehr Daten nötig"
@@ -84,6 +86,7 @@ export function renderMatrixStats() {
       radius: "Planetengrößen",
       top: "Top Kandidaten",
       earth: "Erdähnlichste Kandidaten (ESI, falls Planet)",
+      single: "Einzel-/Doppeltransits (lange Perioden, Folgeziele)",
       tess: "TESS-Abdeckung",
       distanceColumn: "Distanz",
       noHits: "Keine Treffer",
@@ -98,6 +101,7 @@ export function renderMatrixStats() {
         total_spc_prep_yellow: "yellow SPC prep",
         total_hz: "HZ total",
         total_earth_like: "Earth-like (if planet)",
+        total_single_transit: "single/duo transits",
         total_rv_needed: "RV needed",
         total_rejected: "rejected",
         total_needs_more_data: "needs more data"
@@ -110,6 +114,7 @@ export function renderMatrixStats() {
       radius: "Planet sizes",
       top: "Top candidates",
       earth: "Most Earth-like candidates (ESI, if planet)",
+      single: "Single/duo transits (long periods, follow-up targets)",
       tess: "TESS coverage",
       distanceColumn: "Distance",
       noHits: "No matches",
@@ -124,6 +129,7 @@ export function renderMatrixStats() {
         total_spc_prep_yellow: "SPC prep jaune",
         total_hz: "total HZ",
         total_earth_like: "analogues terrestres (si planète)",
+        total_single_transit: "transits uniques/doubles",
         total_rv_needed: "RV requis",
         total_rejected: "rejetés",
         total_needs_more_data: "données supplémentaires requises"
@@ -136,6 +142,7 @@ export function renderMatrixStats() {
       radius: "Tailles planétaires",
       top: "Top candidats",
       earth: "Candidats les plus proches de la Terre (ESI, si planète)",
+      single: "Transits uniques/doubles (longues périodes, cibles de suivi)",
       tess: "Couverture TESS",
       distanceColumn: "Distance",
       noHits: "Aucun résultat",
@@ -199,6 +206,11 @@ export function renderMatrixStats() {
     .filter(isEarthLike)
     .sort((a, b) => (earthSimilarityIndex(b) ?? -1) - (earthSimilarityIndex(a) ?? -1))
     .slice(0, 20);
+  const singleRows = candidates
+    .filter(isSingleTransitDetection)
+    .sort((a, b) => (Number(b.singleTransitSearch?.hzProbabilityOptimistic) || 0) - (Number(a.singleTransitSearch?.hzProbabilityOptimistic) || 0)
+      || (Number(b.singleTransitSearch?.snr) || 0) - (Number(a.singleTransitSearch?.snr) || 0))
+    .slice(0, 30);
   const coverageTop = [...candidates]
     .filter((candidate) => expectedTransits(candidate) > 0)
     .sort((a, b) => Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
@@ -218,6 +230,7 @@ export function renderMatrixStats() {
     ["total_spc_prep_yellow", countWhere(candidates, isSpcPrepCandidate)],
     ["total_hz", countWhere(candidates, isHabitableZoneCandidate)],
     ["total_earth_like", countWhere(candidates, isEarthLike)],
+    ["total_single_transit", countWhere(candidates, isSingleTransitDetection)],
     ["total_rv_needed", countWhere(candidates, isRvNeeded)],
     ["total_rejected", countWhere(candidates, (c) => matrixStatusBucket(c) === "REJECTED" || c.color === "red")],
     ["total_needs_more_data", countWhere(candidates, (c) => matrixStatusBucket(c) === "NEEDS_MORE_DATA")]
@@ -264,6 +277,20 @@ export function renderMatrixStats() {
             <tbody>${earthTop.length ? earthTop.map((c) => {
               const view = earthSimilarityView(c);
               return `<tr><td><strong>TIC ${c.tic}</strong></td><td>${view.esiText}</td><td>${formatMaybe(c.earthSimilarity?.planetRadiusEarth)}</td><td>${view.insolationText}</td><td>${hzDisplayLabel(c)}</td><td>${c.distance} ly</td></tr>`;
+            }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
+          </table>
+        </div>
+      </article>
+      <article class="matrix-stat-box">
+        <h3>${copy.single}</h3>
+        <div class="table-wrap">
+          <table class="docs-table">
+            <thead><tr><th>TIC</th><th>${tr("Typ", "Type", "Type")}</th><th>${tr("Periode", "Period", "Période")}</th><th>HZ</th><th>${tr("Tiefe", "Depth", "Profondeur")}</th><th>R⊕</th></tr></thead>
+            <tbody>${singleRows.length ? singleRows.map((c) => {
+              const view = singleTransitView(c);
+              const search = c.singleTransitSearch || {};
+              const hz = view.hz !== null ? `${Math.round(view.hz * 100)} %` : "-";
+              return `<tr title="${view.title}"><td><strong>TIC ${c.tic}</strong></td><td>${view.label}</td><td>${view.periodText}</td><td>${hz}</td><td>${search.depthPpm ?? "-"} ppm</td><td>${formatMaybe(search.planetRadiusEarth)}</td></tr>`;
             }).join("") : `<tr><td colspan="6" class="muted">${copy.noHits}</td></tr>`}</tbody>
           </table>
         </div>
