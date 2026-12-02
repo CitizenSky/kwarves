@@ -1,5 +1,6 @@
 import { tr } from '../i18n.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
+import { statusText } from './statusLabels.js';
 
 // Earth similarity = how Earth-like the planet would be if the transit is real.
 // Display and ranking aid only; it never adds evidence for the planet.
@@ -47,9 +48,10 @@ export function isHzPeriodUncertain(candidate) {
 
 export function hzDisplayLabel(candidate) {
   if (!candidate?.hz) return "-";
+  const label = statusText(candidate.hz);
   return isHzPeriodUncertain(candidate)
-    ? `${candidate.hz} · ${tr("Periode unsicher", "period uncertain", "période incertaine")}`
-    : candidate.hz;
+    ? `${label} · ${tr("Periode unsicher", "period uncertain", "période incertaine")}`
+    : label;
 }
 
 export function hzUncertaintyNote() {

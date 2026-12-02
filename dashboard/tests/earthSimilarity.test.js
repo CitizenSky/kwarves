@@ -32,16 +32,16 @@ describe('earth similarity', () => {
 
   it('marks the HZ class as uncertain with fewer than two transits', () => {
     expect(isHzPeriodUncertain(earthLike)).toBe(true);
-    expect(hzDisplayLabel(earthLike)).toBe('KONSERVATIVE_HZ · Periode unsicher');
+    expect(hzDisplayLabel(earthLike)).toBe('Konservative HZ · Periode unsicher');
     const twoTransits = { ...earthLike, earthSimilarity: { ...earthLike.earthSimilarity, periodConstrained: true } };
-    expect(hzDisplayLabel(twoTransits)).toBe('KONSERVATIVE_HZ');
+    expect(hzDisplayLabel(twoTransits)).toBe('Konservative HZ');
     expect(isHzPeriodUncertain({ hz: 'ZU_HEISS', visibleTransits: 0 })).toBe(false);
     expect(isHzPeriodUncertain({ hz: 'OPT_HZ_INNEN', visibleTransits: 3 })).toBe(false);
   });
 
   it('translates labels', () => {
     setLanguage('en', false);
-    expect(hzDisplayLabel(earthLike)).toBe('KONSERVATIVE_HZ · period uncertain');
+    expect(hzDisplayLabel(earthLike)).toBe('Conservative HZ · period uncertain');
     expect(earthSimilarityView(earthLike).label).toBe('Earth-like (conservative HZ)');
   });
 });
