@@ -15,6 +15,7 @@ Output: a compact JSON-ready record. Detections are candidates for follow-up, ne
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
 import sys
 import warnings
 from pathlib import Path
@@ -76,12 +77,32 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
 
 # ------------------------------------------------------------------------------------ periodic BLS
 
+@contextmanager
+def _trend_window(trend_days: float | None):
+    """Run photometry_v3.prepare with another trend window.
+
+    photometry_v3.py is the frozen core of the published reassessment: the release QC compares its
+    SHA-256 with the one the candidates were evaluated with, so the file itself must stay unchanged.
+    prepare() reads CONFIG['trend_days'] at call time; the survey sets it per call and restores it.
+    Each survey worker is a single-threaded process, so no other call sees the temporary value."""
+    if trend_days is None:
+        yield
+        return
+    previous = P.CONFIG['trend_days']
+    P.CONFIG['trend_days'] = float(trend_days)
+    try:
+        yield
+    finally:
+        P.CONFIG['trend_days'] = previous
+
+
 def flatten(products: list[dict], trend_days: float | None = None) -> list[dict]:
     """Per-sector trend removal. The 2-d default window keeps transits up to ~4 h; long (HZ) transits of
     6-11 h lose 20-45 % of their depth in it, so long-period searches use C.LONG_TREND_DAYS (4 d)."""
     out = []
     for product in products:
-        t, f = P.prepare(product['time'], product['flux'], trend_days)
+        with _trend_window(trend_days):
+            t, f = P.prepare(product['time'], product['flux'])
         out.append({**product, 'time': t, 'flux': f, 'sap': np.interp(t, product['time'], product['sap'])})
     return out
 
