@@ -209,3 +209,21 @@ class PeriodicSearch(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FrozenPhotometryCore(unittest.TestCase):
+    """The release QC blocks every deploy if photometry_v3.py differs from the evaluated core."""
+
+    def test_core_file_matches_the_published_reassessment(self):
+        import hashlib
+        root = Path(__file__).resolve().parents[2]
+        run = json.loads((root / 'dashboard/reassessment-v3-run.json').read_text())
+        self.assertEqual(hashlib.sha256((root / 'main/photometry_v3.py').read_bytes()).hexdigest(), run['core_sha256'],
+                         'photometry_v3.py changed; the published candidates must be reassessed before release')
+
+    def test_survey_trend_window_is_temporary(self):
+        before = dict(S.P.CONFIG)
+        t = np.arange(0, 10, 2 / 1440)
+        product = {'time': t, 'flux': 1 + 1e-4 * np.sin(t), 'sap': np.ones_like(t)}
+        S.flatten([product], 4.0)
+        self.assertEqual(S.P.CONFIG, before)

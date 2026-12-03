@@ -25,13 +25,8 @@ def scatter(y):
 def phase(t,p,t0):return (t-t0+p/2)%p-p/2
 
 
-def prepare(t,f,trend_days=None):
-    """Keep negative excursions; iterative clipping masks the trend fit only.
-
-    trend_days: length of the trend window (default CONFIG['trend_days'] = 2 d). Transits longer than
-    about 6 h lose a large part of their depth in a 2-d window; long-period searches pass 4 d.
-    """
-    trend_days=CONFIG['trend_days'] if trend_days is None else float(trend_days)
+def prepare(t,f):
+    """Keep negative excursions; iterative clipping masks the trend fit only."""
     t,f=np.asarray(t,dtype=float),np.asarray(f,dtype=float)
     valid=np.isfinite(t)&np.isfinite(f)&(f>0);t,f=t[valid],f[valid]
     order=np.argsort(t);t,f=t[order],f[order]
@@ -42,7 +37,7 @@ def prepare(t,f,trend_days=None):
     for a,b in zip(cuts[:-1],cuts[1:]):
         x,y=t[a:b],f[a:b]
         if len(x)<7:flat[a:b]=y/np.median(y);continue
-        cadence=np.median(np.diff(x));window=max(7,int(trend_days/cadence)|1)
+        cadence=np.median(np.diff(x));window=max(7,int(CONFIG['trend_days']/cadence)|1)
         window=min(window,(len(x)-1)|1)
         if window>len(x):window-=2
         work=y.copy();trend=np.full_like(y,np.median(y))
