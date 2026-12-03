@@ -171,7 +171,10 @@ MAX_CANDIDATE_RADIUS_EARTH = 4.0
 MAX_TRANSIT_DEPTH = 0.08
 
 # --- HZ-Revisit / SPC ---
-REVISIT_HZ_CLASSES = {"OPT_HZ_INNEN", "KONSERVATIVE_HZ"}
+# One HZ definition project-wide: conservative HZ plus both optimistic edges (Kopparapu 2014:
+# Recent Venus .. Early Mars). Same set in dashboard/src/logic/habitableZone.js.
+HZ_CLASSES = ("KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN")
+REVISIT_HZ_CLASSES = set(HZ_CLASSES)
 REVISIT_MAX_DISTANCE_LY = float(os.environ.get("REVISIT_MAX_DISTANCE_LY", "150"))
 REVISIT_MIN_SNR = float(os.environ.get("REVISIT_MIN_SNR", str(MIN_TRANSIT_SNR)))
 REVISIT_MIN_CLEAN_SECTORS = int(os.environ.get("REVISIT_MIN_CLEAN_SECTORS", "1"))
@@ -277,6 +280,7 @@ class HZPeriods:
         if period_days < self.opt_inner_d:   return "ZU_HEISS"
         if period_days < self.cons_inner_d:  return "OPT_HZ_INNEN"
         if period_days <= self.cons_outer_d: return "KONSERVATIVE_HZ"
+        if period_days <= self.opt_outer_d:  return "OPT_HZ_AUSSEN"
         return "ZU_KALT"
 
 
@@ -297,10 +301,8 @@ def compute_hz(teff: float, radius: float) -> Optional[HZPeriods]:
 
 def normalize_hz_class(value: object) -> str:
     text = str(value or "").strip().upper()
-    if text in {"ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "ZU_KALT"}:
+    if text in {"ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "OPT_HZ_AUSSEN", "ZU_KALT"}:
         return text
-    if text == "OPT_HZ_AUSSEN":
-        return "ZU_KALT"
     return "UNKNOWN"
 
 
@@ -2516,6 +2518,7 @@ def export_candidates_csv(conn):
             CASE COALESCE(hz_class, hz_status)
                 WHEN 'KONSERVATIVE_HZ' THEN 1
                 WHEN 'OPT_HZ_INNEN'   THEN 2
+                WHEN 'OPT_HZ_AUSSEN'  THEN 3
                 ELSE 4
             END,
             revisit_priority DESC,
@@ -2547,7 +2550,7 @@ def export_hz_revisit_priority_csv(conn):
                 COALESCE(next_recheck, '') AS next_recheck,
                 COALESCE(notes, '') AS notes
             FROM {TABLE_CANDIDATES}
-            WHERE COALESCE(hz_class, hz_status, 'UNKNOWN') IN ('OPT_HZ_INNEN', 'KONSERVATIVE_HZ')
+            WHERE COALESCE(hz_class, hz_status, 'UNKNOWN') IN ('OPT_HZ_INNEN', 'KONSERVATIVE_HZ', 'OPT_HZ_AUSSEN')
               AND COALESCE(spc_class, status, '') != 'FP'
               AND COALESCE(revisit_priority, 0) > 0
               AND (
