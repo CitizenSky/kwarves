@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -q dace-query
-      - run: python3 special/harpsn/probe.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python3 -u special/harpsn/probe.py | tee -a "$GITHUB_STEP_SUMMARY"
