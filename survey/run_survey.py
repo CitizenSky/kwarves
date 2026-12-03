@@ -3,7 +3,9 @@
 
 Steps (each can be interrupted and restarted at any time):
   init       load survey/data/targets.csv.gz into the state database (new targets are added,
-             finished ones are kept)
+             finished ones are kept). Stars that already carry a candidate in the matrix
+             (dashboard/candidates-summary.json) get the state KNOWN and are skipped; --include-known
+             searches them too.
   inventory  find the TESS light curves of every pending star (batched MAST queries). A failed
              batch stays pending and is retried on the next run; it is never marked "no data".
   search     download the light curves of each star into a temporary folder, run the transit search
@@ -36,7 +38,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config as C  # noqa: E402
 
-STATES = ('PENDING', 'INVENTORIED', 'NO_DATA', 'DONE', 'ERROR')
+STATES = ('PENDING', 'INVENTORIED', 'NO_DATA', 'DONE', 'ERROR', 'KNOWN')
+KNOWN_CANDIDATES_FILE = Path(__file__).resolve().parents[1] / 'dashboard' / 'candidates-summary.json'
 MAX_ATTEMPTS = 3
 MAX_CONSECUTIVE_NETWORK_ERRORS = 25   # MAST down: stop instead of cycling through every star
 DETECTIONS_FILE = C.DATA / 'detections.json'
@@ -62,6 +65,30 @@ def connect(path: Path) -> sqlite3.Connection:
 
 # ------------------------------------------------------------------------------------------- init
 
+def known_candidate_tics(path: Path = KNOWN_CANDIDATES_FILE) -> set[int]:
+    """TIC ids that already have a candidate in the matrix (all colours, false positives included)."""
+    if not path.is_file():
+        return set()
+    return {int(c['tic']) for c in json.loads(path.read_text(encoding='utf-8')).get('candidates', [])}
+
+
+def mark_known(conn: sqlite3.Connection, include_known: bool = False, path: Path = KNOWN_CANDIDATES_FILE) -> int:
+    """Stars with an existing candidate are skipped (state KNOWN). Finished stars keep their result.
+    With include_known, KNOWN stars go back into the queue."""
+    if include_known:
+        n = conn.execute("UPDATE targets SET state='PENDING', updated_at=? WHERE state='KNOWN'", (now(),)).rowcount
+        conn.commit()
+        return -n
+    known = known_candidate_tics(path)
+    conn.execute('CREATE TEMP TABLE IF NOT EXISTS known_tics (tic INTEGER PRIMARY KEY)')
+    conn.execute('DELETE FROM known_tics')
+    conn.executemany('INSERT INTO known_tics VALUES (?)', [(tic,) for tic in known])
+    n = conn.execute("""UPDATE targets SET state='KNOWN', updated_at=? WHERE tic IN (SELECT tic FROM known_tics)
+                        AND state IN ('PENDING','INVENTORIED','NO_DATA','ERROR')""", (now(),)).rowcount
+    conn.commit()
+    return n
+
+
 def cmd_init(conn: sqlite3.Connection, args) -> None:
     import targets as T
     rows = T.read(args.targets)
@@ -74,6 +101,11 @@ def cmd_init(conn: sqlite3.Connection, args) -> None:
     conn.commit()
     after = conn.execute('SELECT COUNT(*) FROM targets').fetchone()[0]
     print(f'{len(rows)} targets in the catalogue, {after - before} new, {after} in the state database')
+    conn.execute("INSERT OR REPLACE INTO meta VALUES ('include_known', ?)", ('1' if args.include_known else '0',))
+    changed = mark_known(conn, args.include_known)
+    skipped = conn.execute("SELECT COUNT(*) FROM targets WHERE state='KNOWN'").fetchone()[0]
+    print(f'{skipped} stars with an existing matrix candidate are skipped (state KNOWN)'
+          + (f'; {-changed} put back into the queue' if changed < 0 else ''))
 
 
 # -------------------------------------------------------------------------------------- inventory
@@ -150,6 +182,9 @@ def _clean(value: Any) -> Any:
 
 
 def cmd_search(conn: sqlite3.Connection, args) -> None:
+    include = conn.execute("SELECT value FROM meta WHERE key='include_known'").fetchone()
+    if not (include and include[0] == '1'):
+        mark_known(conn)  # the matrix may have grown since init
     where = "(state = 'INVENTORIED' OR (state = 'ERROR' AND attempts < ?)"
     params: list[Any] = [MAX_ATTEMPTS]
     if args.redo:
@@ -218,9 +253,9 @@ def cmd_status(conn: sqlite3.Connection, args) -> None:
         print(f'  {status:26s} {n}')
     print('done by distance:')
     for low in (0, 100, 200, 300, 400):
-        row = conn.execute("SELECT COUNT(*), SUM(state IN ('DONE','NO_DATA')) FROM targets WHERE distance_ly > ? AND distance_ly <= ?",
-                           (low, low + 100)).fetchone()
-        print(f'  {low:3d}-{low + 100:3d} ly: {row[1] or 0}/{row[0]}')
+        row = conn.execute("SELECT COUNT(*), SUM(state IN ('DONE','NO_DATA')), SUM(state = 'KNOWN') FROM targets "
+                           "WHERE distance_ly > ? AND distance_ly <= ?", (low, low + 100)).fetchone()
+        print(f'  {low:3d}-{low + 100:3d} ly: {row[1] or 0} done, {row[2] or 0} skipped (known) of {row[0]}')
 
 
 DETECTION_STATUSES = ('CANDIDATE', 'SINGLE_TRANSIT_CANDIDATE', 'REVIEW')
@@ -242,6 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--state', type=Path, default=C.DEFAULT_STATE, help='SQLite state database')
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('init'); p.add_argument('--targets', type=Path, default=C.TARGETS_FILE)
+    p.add_argument('--include-known', action='store_true', help='also search stars that already have a matrix candidate')
     p = sub.add_parser('inventory'); p.add_argument('--max-distance', type=float); p.add_argument('--limit', type=int)
     p.add_argument('--refresh', action='store_true', help='new TESS sectors: re-check all stars, re-queue those with new data')
     p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
