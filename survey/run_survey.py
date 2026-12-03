@@ -30,7 +30,7 @@ import sqlite3
 import sys
 import time
 import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -200,12 +200,15 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
     import inventory as I
     started, done, network_errors, consecutive = time.time(), 0, 0, 0
     deadline = started + args.minutes * 60 if getattr(args, 'minutes', None) else None
-    out_of_time = False
-    with ProcessPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futures = {pool.submit(process_star, tic, json.loads(star), json.loads(obs), str(args.cache)): tic
-                   for tic, star, obs in rows}
-        try:
-            for future in as_completed(futures):
+    out_of_time, give_up = False, None
+    pool = ProcessPoolExecutor(max_workers=max(1, args.workers))
+    futures = {pool.submit(process_star, tic, json.loads(star), json.loads(obs), str(args.cache)): tic
+               for tic, star, obs in rows}
+    pending = set(futures)
+    try:
+        while pending:
+            finished, pending = wait(pending, timeout=30, return_when=FIRST_COMPLETED)
+            for future in finished:
                 if future.cancelled():  # left queued by the time budget
                     continue
                 tic = futures[future]
@@ -230,25 +233,35 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
                 conn.commit()
                 rate = done / max(time.time() - started, 1) * 3600
                 print(f'{done}/{len(rows)} TIC {tic}: {label}  ({rate:.0f} stars/h)', flush=True)
-                if deadline and not out_of_time and time.time() >= deadline:
-                    # time budget used: queued stars stay queued, running ones are finished and saved
-                    out_of_time = True
-                    cancelled = sum(pending.cancel() for pending in futures)
-                    print(f'time budget of {args.minutes} min used - {cancelled} stars stay queued for the next run',
-                          flush=True)
-                if consecutive >= MAX_CONSECUTIVE_NETWORK_ERRORS:
-                    print(f'MAST unreachable ({consecutive} network errors in a row) - stopping; run search again later',
-                          flush=True)
-                    for pending in futures:
-                        pending.cancel()
-                    break
-            if network_errors:
-                print(f'{network_errors} stars hit MAST network errors and stay queued - run search again', flush=True)
-        except KeyboardInterrupt:
-            print('interrupted - finished stars are saved, restart to continue', flush=True)
-            for future in futures:
-                future.cancel()
-            raise
+            if deadline and not out_of_time and time.time() >= deadline:
+                # time budget used: queued stars stay queued, running ones get STRAGGLER_MINUTES to finish
+                out_of_time = True
+                give_up = time.time() + C.STRAGGLER_MINUTES * 60
+                cancelled = sum(future.cancel() for future in pending)
+                pending = {future for future in pending if not future.cancelled()}
+                print(f'time budget of {args.minutes} min used - {cancelled} stars stay queued for the next run',
+                      flush=True)
+            if give_up and pending and time.time() >= give_up:
+                print(f'{len(pending)} running stars did not finish within {C.STRAGGLER_MINUTES} min after the budget - '
+                      'they stay queued for the next run', flush=True)
+                break
+            if consecutive >= MAX_CONSECUTIVE_NETWORK_ERRORS:
+                print(f'MAST unreachable ({consecutive} network errors in a row) - stopping; run search again later',
+                      flush=True)
+                break
+        if network_errors:
+            print(f'{network_errors} stars hit MAST network errors and stay queued - run search again', flush=True)
+    except KeyboardInterrupt:
+        print('interrupted - finished stars are saved, restart to continue', flush=True)
+        raise
+    finally:
+        # never wait for a stuck worker: unfinished stars were never written and stay INVENTORIED
+        workers = list((getattr(pool, '_processes', None) or {}).values())
+        stuck = bool(pending)
+        pool.shutdown(wait=False, cancel_futures=True)
+        if stuck:
+            for process in workers:
+                process.terminate()
 
 
 # ------------------------------------------------------------------------------- status / export

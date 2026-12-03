@@ -81,7 +81,12 @@ class SurveyNativeAssessment(unittest.TestCase):
         self.assertEqual(record['availableSectors'], [10, 11])                # QLP is not a native product
         self.assertEqual(sorted(p['sector'] for p in record['products']), [10, 11])
         self.assertGreaterEqual(record['detectedEvents'], 10)
-        self.assertGreater(record['evidenceScore'], 60)
+        self.assertGreater(record['localSignalScore'], 80)                  # raw photometry_v3 score
+        from candidate_assessment import assess_candidate, policy_hash
+        self.assertEqual(record['policySha256'], policy_hash())
+        self.assertEqual(record['assessment']['signalPoints'] + record['assessment']['validationPoints'], record['evidenceScore'])
+        self.assertLessEqual(record['evidenceScore'], 70)                  # morphology/source/activity not validated
+        self.assertEqual(record['assessment']['validations']['sector_repeatability'], 'PASS')
         self.assertEqual(record['coreSha256'], N.core_sha())
         self.assertAlmostEqual(record['period'], PERIOD, places=2)
 
