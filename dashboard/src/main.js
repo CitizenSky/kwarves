@@ -728,7 +728,7 @@ export function applyLanguageToUi() {
       timelineTitle: "TESS Observation Timeline",
       timelineSub: "Prepared view for sector history, Year-8 hits, and recheck planning.",
       timelineNotice: "Year-8 hit does not mean the target was not observed for eight years. It means the candidate position overlaps with expected or planned Year-8 TESS coverage geometry and should be checked against official sector products. The geometry is currently a robust mission overview, not an exact sky projection.",
-      footerMini: "Independent citizen-science project. No official NASA/ESA affiliation. Data sources: Gaia DR3, TESS/MAST. Non-commercial research and learning project."
+      footerMini: "Independent citizen-science project. No official NASA/ESA affiliation. Data sources: Gaia DR3/DR4, TESS/MAST, PLATO (input catalogue). Non-commercial research and learning project."
     }
     : state.lang === "fr"
       ? {
@@ -778,7 +778,7 @@ export function applyLanguageToUi() {
         timelineTitle: "Timeline d'observation TESS",
         timelineSub: "Vue préparée pour historique des secteurs, hits Year-8 et planification recheck.",
         timelineNotice: "Un hit Year-8 ne signifie pas que la cible n'a pas été observée pendant huit ans. Cela signifie que la position du candidat recoupe la géométrie de couverture TESS Year-8 attendue ou planifiée et doit être vérifiée avec les produits officiels des secteurs. La géométrie est actuellement une vue mission robuste, pas une projection céleste exacte.",
-        footerMini: "Projet citizen-science indépendant. Aucune affiliation officielle NASA/ESA. Sources: Gaia DR3, TESS/MAST. Projet non commercial de recherche et d'apprentissage."
+        footerMini: "Projet citizen-science indépendant. Aucune affiliation officielle NASA/ESA. Sources : Gaia DR3/DR4, TESS/MAST, PLATO (catalogue d’entrée). Projet non commercial de recherche et d'apprentissage."
       }
       : {
         introEyebrow: "Citizen-Science Exoplaneten-Screening",
@@ -827,7 +827,7 @@ export function applyLanguageToUi() {
         timelineTitle: "TESS-Beobachtungsplan",
         timelineSub: "Vorbereitung für Sektorverlauf, Year-8-Treffer und Recheck-Planung.",
         timelineNotice: "Ein Year-8-Treffer bedeutet nicht, dass das Ziel acht Jahre lang nicht beobachtet wurde. Er bedeutet, dass die Kandidatenposition mit erwarteter oder geplanter TESS-Year-8-Abdeckungsgeometrie überlappt und gegen offizielle Sektorprodukte geprüft werden sollte. Die Geometrie ist aktuell eine robuste Missionsansicht, aber keine exakte Himmelsprojektion.",
-        footerMini: "Unabhängiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3, TESS/MAST. Keine kommerzielle Nutzung; Forschungs- und Lernprojekt."
+        footerMini: "Unabhängiges Citizen-Science-Projekt. Keine offizielle NASA/ESA-Verbindung. Datenquellen: Gaia DR3/DR4, TESS/MAST, PLATO (Eingangskatalog). Keine kommerzielle Nutzung; Forschungs- und Lernprojekt."
       };
   setText("#introEyebrow", visitorCopy.introEyebrow);
   setText("#introClaim", visitorCopy.introClaim);

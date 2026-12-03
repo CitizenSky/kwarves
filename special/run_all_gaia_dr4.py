@@ -31,6 +31,7 @@ from pathlib import Path
 from gaia_dr4_astrometry import RELEASE_SCHEMAS, classify_tables, compare_releases, epoch_analysis, summarize_release
 import time
 from urllib.error import HTTPError, URLError
+from xml.etree import ElementTree
 
 from hz_catalogue_followup import save, tap as _tap
 
@@ -52,7 +53,8 @@ def tap(endpoint: str, query: str, path: Path, refresh: bool = False, attempts: 
     for attempt in range(attempts):
         try:
             return _tap(endpoint, query, path, refresh)
-        except (HTTPError, URLError, TimeoutError, OSError) as error:
+        except (HTTPError, URLError, TimeoutError, OSError, ElementTree.ParseError) as error:
+            # busy archives answer 429/5xx, or 200 with an HTML error page that is not a VOTable
             busy = isinstance(error, HTTPError) and error.code in {429, 502, 503, 504} or not isinstance(error, HTTPError)
             if not busy or attempt == attempts - 1:
                 raise
