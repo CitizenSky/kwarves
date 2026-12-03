@@ -26,7 +26,7 @@ Systeme waren aus anderen Gründen schon `BLOCKED` oder `WAIT_FOR_DATA`. Sichtba
 Korrektur im Feld „Bekanntes Objekt“. Ohne sie hätte ein künftiger Fund an einem bekannten
 Wirtsstern als ExoFOP-bereit gelten können.
 
-## Offene Punkte (Entscheidung nötig)
+## Entscheidungen aus der Prüfung (umgesetzt)
 
 1. **Optimistische HZ außen (erledigt).** Die HZ ist jetzt überall gleich definiert: konservative HZ
    plus beide optimistischen Ränder (`KONSERVATIVE_HZ`, `OPT_HZ_INNEN`, `OPT_HZ_AUSSEN`, Kopparapu
@@ -41,8 +41,10 @@ Wirtsstern als ExoFOP-bereit gelten können.
    Schritt läuft in `run_project_reassessment.py` vor dem Matrix-Neuaufbau. Für die aktuellen
    Daten ändern sich 7 Klassen; danach stimmen Matrix-HZ und Erdähnlichkeit bei allen 2049
    Kandidaten überein.
-3. **Periodentoleranz 0,1 %** im Katalogabgleich. Bei langen Perioden aus wenigen Sektoren ist
-   die BLS-Periode oft ungenauer. Eine echte Übereinstimmung kann dann als `HOST_ONLY` enden.
+3. **Periodentoleranz (erledigt).** Signal und Katalog werden jetzt bis 1 % Periodenabweichung
+   zugeordnet, vorher 0,1 %. Zwei Planeten eines Sterns liegen nie innerhalb von 1 % (instabil),
+   eine Verwechslung ist also ausgeschlossen. Alias-Hinweise gelten bis 0,5 %. Die Verknüpfung
+   einer veröffentlichten Validierung mit ihrem TOI-Eintrag bleibt bei 0,1 %.
 
 ## Testumgebung
 

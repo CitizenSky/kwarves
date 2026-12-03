@@ -8,7 +8,16 @@ import re
 
 PUBLISHED_VALIDATIONS = Path(__file__).resolve().parents[1] / 'special/catalogue/published_validations.json'
 
-PERIOD_TOLERANCE = .001  # TIC must match exactly; period agreement within 0.1%.
+# TIC must match exactly. Local signal vs catalogue: periods within 1 %. A BLS period from one or two
+# sectors is often off by a few 0.1 % at long periods, so 0.1 % turned real matches into HOST_ONLY.
+# Two planets of one star never orbit within 1 % of each other (unstable), so 1 % cannot mix them up.
+PERIOD_TOLERANCE = .01
+# Catalogue vs catalogue (a paper's validated planet linked to its TOI entry): both periods are
+# precise, so this link stays strict.
+CATALOGUE_LINK_TOLERANCE = .001
+# Alias hints (2x, 3x, 1/2, 1/3): near-resonant real planets often lie 1-2 % from an exact ratio,
+# so the hint stays tighter than the direct match.
+ALIAS_TOLERANCE = .005
 ALIAS_RATIOS = (2.0, 3.0, 0.5, 1 / 3)  # local period / catalogue period; BLS often locks onto these
 
 
@@ -21,7 +30,7 @@ def _alias_hints(period: float, entries: list[dict]) -> list[dict]:
         if period <= 0 or not known:
             continue
         for ratio in ALIAS_RATIOS:
-            if abs(period / known - ratio) / ratio <= PERIOD_TOLERANCE * 2:
+            if abs(period / known - ratio) / ratio <= ALIAS_TOLERANCE:
                 hints.append({"name": entry.get("name") or entry.get("toi") or "", "toi": entry.get("toi") or "",
                               "cataloguePeriodDays": known, "periodRatio": round(ratio, 4)})
     return hints
@@ -58,7 +67,7 @@ def load_catalogue_sources(root: Path, tics: list[int]) -> dict:
             if tic not in targets or row.get('status') != 'VALIDATED_PLANET' or not math.isfinite(period) or period <= 0:
                 continue
             # A paper's TOI name must be linked to this exact TIC and signal.
-            identities = [e for e in entries.get(tic, []) if e.get('toi') == row['toi'] and e.get('period') and abs(e['period']-period)/period <= PERIOD_TOLERANCE]
+            identities = [e for e in entries.get(tic, []) if e.get('toi') == row['toi'] and e.get('period') and abs(e['period']-period)/period <= CATALOGUE_LINK_TOLERANCE]
             if not identities:
                 continue
             reference = {**row['reference'], 'method':row['method'], 'verifiedAt':row['verified_at_utc']}

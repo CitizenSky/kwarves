@@ -13,6 +13,11 @@ import math
 from stellar_mass import L_SUN_TEFF, hz_mass
 
 HZ_CLASSES = ("KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN")
+ZONE_ORDER = ("ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "OPT_HZ_AUSSEN", "ZU_KALT")
+# Teff (about +-100 K) and stellar radius (about +-5 %) fix the insolation only to about +-15 %.
+# A candidate within that margin of an HZ edge is an HZ borderline case: its class depends on the
+# uncertain stellar parameters, so it stays in the HZ selection and is labelled as borderline.
+HZ_BORDER_TOLERANCE = 0.15
 
 KOPPARAPU = {  # S_eff(T) = S0 + a T + b T^2 + c T^3 + d T^4, T = Teff - 5780 K
     "RECENT_VENUS": (1.7763, 1.4335e-4, 3.3954e-9, -7.6364e-12, -1.1950e-15),
@@ -50,6 +55,42 @@ def hz_periods(teff: object, radius: object, tic: object = None, mass: object = 
     return {"opt_inner_d": period("RECENT_VENUS"), "cons_inner_d": period("RUNAWAY_GREENHOUSE"),
             "cons_outer_d": period("MAXIMUM_GREENHOUSE"), "opt_outer_d": period("EARLY_MARS"),
             "mass": m, "mass_source": source}
+
+
+def zone_for_insolation(teff: float, s: float) -> str:
+    if s > hz_edge(teff, "RECENT_VENUS"):
+        return "ZU_HEISS"
+    if s > hz_edge(teff, "RUNAWAY_GREENHOUSE"):
+        return "OPT_HZ_INNEN"
+    if s >= hz_edge(teff, "MAXIMUM_GREENHOUSE"):
+        return "KONSERVATIVE_HZ"
+    if s >= hz_edge(teff, "EARLY_MARS"):
+        return "OPT_HZ_AUSSEN"
+    return "ZU_KALT"
+
+
+def hz_borderline(teff: float | None, s: float | None, tolerance: float = HZ_BORDER_TOLERANCE) -> dict:
+    """Zones reachable within +-tolerance of the insolation S (S_earth).
+
+    ``borderline``: the range touches more than one zone; ``hzPossible``: at least one of them is an
+    HZ class (so a ZU_HEISS or ZU_KALT candidate close to the HZ stays selectable)."""
+    if not teff or not s or s <= 0:
+        return {"hzBorderline": False, "hzZoneRange": None, "hzPossible": False, "hzBorderlineTolerance": tolerance}
+    warm, cold = zone_for_insolation(teff, s * (1 + tolerance)), zone_for_insolation(teff, s * (1 - tolerance))
+    zones = ZONE_ORDER[ZONE_ORDER.index(warm):ZONE_ORDER.index(cold) + 1]
+    return {"hzBorderline": len(zones) > 1, "hzZoneRange": [warm, cold],
+            "hzPossible": any(zone in HZ_CLASSES for zone in zones), "hzBorderlineTolerance": tolerance}
+
+
+def insolation_for_period(teff: object, radius: object, period_days: object, tic: object = None, mass: object = None) -> float | None:
+    try:
+        teff, radius, period = float(teff), float(radius), float(period_days)
+    except (TypeError, ValueError):
+        return None
+    if not all(math.isfinite(v) and v > 0 for v in (teff, radius, period)):
+        return None
+    m, _source = hz_mass(teff, radius, tic=tic, mass=mass)
+    return luminosity(teff, radius) / (m * (period / 365.25) ** 2) ** (2 / 3)
 
 
 def classify_period(edges: dict, period_days: float) -> str:

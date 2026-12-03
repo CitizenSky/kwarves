@@ -29,7 +29,7 @@ describe('map legend filters', () => {
     expect(shown.map((c) => c.tic)).toEqual(candidates.filter((c) => c.matrixColor === 'PURPLE').map((c) => c.tic));
     expect(shown.some((c) => c.hz === 'ZU_HEISS')).toBe(true);
     controls.find(c=>c.dataset.mapLegendFilter==='violet').click();
-    expect(shown.map((c) => c.tic)).toEqual(candidates.filter((c) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(c.hz)).map((c) => c.tic));
+    expect(shown.map((c) => c.tic)).toEqual(candidates.filter((c) => (['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(c.hz) || c.earthSimilarity?.hzPossible === true)).map((c) => c.tic));
     controls.find(c=>c.dataset.mapLegendFilter==='violet').click();
     expect(state.colorFilter).toBe('all');expect(shown.length).toBe(candidates.length);
     expect(controls.find(c=>c.dataset.mapLegendFilter==='all').attributes['aria-pressed']).toBe('true');
