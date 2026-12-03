@@ -12,7 +12,7 @@ import { rvFeasibilityView } from '../logic/rvFeasibility.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoView } from '../logic/plato.js';
-import { earthSimilarityView, earthSimilarityIndex, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
+import { earthSimilarityView, earthSimilarityIndex, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 
 export function matchesCandidate(candidate, term) {
   if (!term) return true;
@@ -302,7 +302,8 @@ export function renderTable() {
     const hzUncertain = isHzPeriodUncertain(candidate);
     const hzUncertainTitle = hzUncertain ? ` · ${hzUncertaintyNote()}` : "";
     const hzShort = candidate.hz === "KONSERVATIVE_HZ" ? "HZ" : tr("HZ opt.", "HZ opt.", "ZH opt.");
-    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain ? " hz-uncertain" : ""}" title="${statusText(candidate.hz)}${hzUncertainTitle}">${hzShort}${hzUncertain ? " ?" : ""}</span>` : "";
+    const hzBorder = hzBorderlineNote(candidate);
+    const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain || hzBorder ? " hz-uncertain" : ""}" title="${statusText(candidate.hz)}${hzUncertainTitle}${hzBorder ? ` · ${hzBorder}` : ""}">${hzShort}${hzBorder ? "~" : ""}${hzUncertain ? " ?" : ""}</span>` : "";
     const earth = isEarthLike(candidate) ? earthSimilarityView(candidate) : null;
     const single = singleTransitView(candidate);
     const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? "1T" : "2T"}</span>` : "";

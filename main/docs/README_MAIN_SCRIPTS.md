@@ -18,6 +18,10 @@ Habitable Zone (seit 2026-12): eine Definition für alle Skripte in habitable_zo
 (KONSERVATIVE_HZ, OPT_HZ_INNEN, OPT_HZ_AUSSEN; Kopparapu 2014). Die HZ-Perioden rechnen mit
 der TIC-Sternmasse (stellar_mass.py). refresh_hz_classes.py setzt die HZ-Klassen in der
 Datenbank neu (mit --dry-run nur anzeigen).
+HZ-Grenzfall: Liegt die Einstrahlung innerhalb von ±15 % einer HZ-Grenze (Unsicherheit aus Teff
+und Sternradius), hängt die Klasse an den Sternparametern. Solche Kandidaten tragen
+earthSimilarity.hzBorderline; liegt eine HZ-Klasse im Bereich (hzPossible), bleiben sie im
+HZ-Filter und violett, auch wenn die Klasse ZU_HEISS oder ZU_KALT lautet.
 
 Empfohlene Haupt-Pipeline (Erstaufbau, historisch):
 

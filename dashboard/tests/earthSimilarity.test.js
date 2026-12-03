@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../src/i18n.js';
-import { earthSimilarityView, hzDisplayLabel, isEarthLike, isHzPeriodUncertain } from '../src/logic/earthSimilarity.js';
+import { earthSimilarityView, hzBorderlineNote, hzDisplayLabel, isEarthLike, isHzPeriodUncertain } from '../src/logic/earthSimilarity.js';
 import { candidateMatchesColorFilter } from '../src/logic/candidateFilters.js';
 
 const earthLike = {
@@ -43,5 +43,12 @@ describe('earth similarity', () => {
     setLanguage('en', false);
     expect(hzDisplayLabel(earthLike)).toBe('Conservative HZ · period uncertain');
     expect(earthSimilarityView(earthLike).label).toBe('Earth-like (conservative HZ)');
+  });
+
+  it('labels HZ borderline cases and explains the possible zones', () => {
+    const border = { hz: 'ZU_HEISS', visibleTransits: 4, earthSimilarity: { periodConstrained: true, hzBorderline: true, hzPossible: true, hzZoneRange: ['ZU_HEISS', 'OPT_HZ_INNEN'], hzBorderlineTolerance: 0.15 } };
+    expect(hzDisplayLabel(border)).toContain('HZ-Grenzfall');
+    expect(hzBorderlineNote(border)).toContain('±15 %');
+    expect(hzBorderlineNote({ hz: 'ZU_HEISS' })).toBe('');
   });
 });
