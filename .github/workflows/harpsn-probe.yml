@@ -1,0 +1,52 @@
+name: HARPS-N archive probe
+# Checks once whether GitHub runners reach the public HARPS-N archives (TNG archive at IA2 and
+# DACE in Geneva). The cloud development environment cannot reach either. Manual start only;
+# reads public data, writes nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: HTTP reachability
+        run: |
+          for url in \
+            https://archives.ia2.inaf.it/ \
+            https://archives.ia2.inaf.it/tng/ \
+            https://archives.ia2.inaf.it/vo/tap/projects/tables \
+            https://dace-api.unige.ch/ \
+            https://dace.unige.ch/ ; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "$url" || true)
+            echo "| $url | $code |" | tee -a reach.md
+          done
+          { echo '### Erreichbarkeit'; echo '| URL | HTTP |'; echo '|---|---|'; cat reach.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: IA2 TAP tables (TNG / HARPS-N)
+        continue-on-error: true
+        run: |
+          curl -s --max-time 120 https://archives.ia2.inaf.it/vo/tap/projects/tables > tables.xml
+          echo "### IA2 TAP" >> "$GITHUB_STEP_SUMMARY"
+          grep -oE '<name>[^<]+</name>' tables.xml | sed 's/<[^>]*>//g' | grep -iE 'tng|harps' | head -40 | sed 's/^/- /' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: DACE public HARPS-N RVs (dace-query)
+        continue-on-error: true
+        run: |
+          pip install -q dace-query
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          from dace_query.spectroscopy import Spectroscopy
+          print('### DACE')
+          for star in ('HD 219134', 'TOI-1235'):
+              try:
+                  data = Spectroscopy.get_timeseries(star, sorted_by_instrument=True)
+                  print(f'- {star}: ' + ', '.join(sorted(data)[:12]))
+                  for name, versions in data.items():
+                      if 'HARPN' in name.upper() or 'HARPS-N' in name.upper():
+                          count = sum(len(mode.get('rjd', [])) for v in versions.values() for mode in v.values())
+                          print(f'  - {name}: {count} RV points')
+              except Exception as exc:
+                  print(f'- {star}: FEHLER {type(exc).__name__}: {str(exc)[:200]}')
+          PY

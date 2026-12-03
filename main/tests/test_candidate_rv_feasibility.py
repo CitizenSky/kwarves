@@ -2,6 +2,7 @@
 from pathlib import Path
 import json, sys, unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rv_feasibility as R  # noqa: E402
 from rv_feasibility import (RV_FEASIBILITY_STATUSES, RV_MEASUREMENT_STATUSES, rv_feasibility_record,
                             rv_measurement_record, semi_amplitude)
 
@@ -34,6 +35,20 @@ class RvFeasibilityTest(unittest.TestCase):
         record = self.record(false_positive=True)
         self.assertEqual(record['status'], 'NOT_APPLICABLE')
         self.assertIsNone(record['kMs'])
+
+    def test_spectrograph_visibility_from_declination(self):
+        north = R.instrument_visibility(60.0)        # Cassiopeia: only from La Palma
+        self.assertEqual(north["HARPS-N"]["visibility"], "GOOD")
+        self.assertEqual(north["HARPS"]["visibility"], "NOT_OBSERVABLE")
+        south = R.instrument_visibility(-60.0)
+        self.assertEqual((south["HARPS-N"]["visibility"], south["HARPS"]["visibility"]), ("NOT_OBSERVABLE", "GOOD"))
+        equator = R.instrument_visibility(0.0)
+        self.assertEqual({v["visibility"] for v in equator.values()}, {"GOOD"})
+        self.assertEqual(R.instrument_visibility(-31.0)["HARPS-N"]["visibility"], "POSSIBLE")   # altitude 30.2 deg
+        self.assertIsNone(R.instrument_visibility(None))
+        record = R.rv_feasibility_record(period=10, rp=2, mstar=0.7, vmag=10, dec=60.0)
+        self.assertEqual(record["observableWith"], ["HARPS-N"])
+        self.assertEqual(record["status"], R.rv_feasibility_record(period=10, rp=2, mstar=0.7, vmag=10)["status"])
 
     def test_never_awards_evidence_points(self):
         for record in (self.record(), self.record(vmag=13.5), self.record(rp=6.0), self.record(false_positive=True)):

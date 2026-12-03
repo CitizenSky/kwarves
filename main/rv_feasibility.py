@@ -32,6 +32,16 @@ K_MARGINAL_MS = 1.0
 # Brightness limit for routine high-precision RV follow-up (HARPS-class spectrographs).
 VMAG_LIMIT = 12.0
 
+# High-precision RV spectrographs and their sites. A star is observable when it culminates at
+# airmass <= 2 (altitude >= 30 deg), and well placed at airmass <= 1.5 (altitude >= 41.8 deg).
+# Visibility is a follow-up aid like the amplitude: it never changes the status or evidence.
+RV_INSTRUMENTS = (
+    ("HARPS-N", "TNG, La Palma", 28.754),
+    ("HARPS", "ESO 3.6 m, La Silla", -29.257),
+)
+MIN_ALTITUDE_DEG = 30.0
+GOOD_ALTITUDE_DEG = 41.8
+
 RV_FEASIBILITY_STATUSES = ("GREEN", "ORANGE", "RED", "UNKNOWN", "NOT_APPLICABLE")
 RV_MEASUREMENT_STATUSES = ("NOT_MEASURED", "MEASUREMENTS_WITHOUT_ORBIT_FIT", "RV_SIGNAL_MATCHES_TRANSIT", "RV_SIGNAL_INCONSISTENT")
 
@@ -91,8 +101,24 @@ def load_stellar_catalogue(path: Path = STELLAR_CATALOGUE) -> dict[int, dict[str
     return {int(tic): {"mstar": number(v.get("mstar")), "vmag": number(v.get("vmag"))} for tic, v in stars.items()}
 
 
+def instrument_visibility(dec: float | None) -> dict[str, dict[str, Any]] | None:
+    """Best altitude, airmass and visibility class per spectrograph from the declination."""
+    if dec is None or not -90 <= dec <= 90:
+        return None
+    result = {}
+    for name, site, latitude in RV_INSTRUMENTS:
+        altitude = 90.0 - abs(dec - latitude)
+        airmass = 1 / math.sin(math.radians(altitude)) if altitude > 0 else None
+        visibility = ("GOOD" if altitude >= GOOD_ALTITUDE_DEG else "POSSIBLE" if altitude >= MIN_ALTITUDE_DEG
+                      else "NOT_OBSERVABLE")
+        result[name] = {"site": site, "maxAltitudeDeg": round(altitude, 1),
+                        "minAirmass": round(airmass, 2) if airmass else None, "visibility": visibility}
+    return result
+
+
 def rv_feasibility_record(*, period: float | None, rp: float | None, mstar: float | None,
-                          vmag: float | None, false_positive: bool = False) -> dict[str, Any]:
+                          vmag: float | None, false_positive: bool = False,
+                          dec: float | None = None) -> dict[str, Any]:
     """Predicted RV wobble and the resulting follow-up colour. Never an evidence input."""
     rp = positive(rp)
     mp = planet_mass(rp, strict=True)
@@ -114,6 +140,7 @@ def rv_feasibility_record(*, period: float | None, rp: float | None, mstar: floa
     else:
         status, reason = "RED", "AMPLITUDE_TOO_SMALL"
     round2 = lambda value: None if value is None else round(value, 2)
+    instruments = instrument_visibility(dec)
     return {
         "status": status,
         "reason": reason,
@@ -123,6 +150,8 @@ def rv_feasibility_record(*, period: float | None, rp: float | None, mstar: floa
         "stellarMassSun": round2(mstar),
         "vmag": round2(vmag),
         "periodDays": round2(period),
+        "instruments": instruments,
+        "observableWith": [name for name, v in (instruments or {}).items() if v["visibility"] != "NOT_OBSERVABLE"],
         "evidencePoints": 0,
         "method": "Weiss & Marcy 2014 mass (1.5-4 Earth radii), K for e=0 and sin i=1; predicted, not measured",
     }

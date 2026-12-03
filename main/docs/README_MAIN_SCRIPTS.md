@@ -12,6 +12,7 @@ Archivierte oder kandidatenspezifische Einmalskripte liegen unter:
 
 Suche nach neuen Kandidaten (seit 2026-12): survey/run_survey.py, siehe survey/README.md.
 Survey-Funde ins Dashboard übernehmen: main/publish_survey_detections.py → dashboard/survey-detections.json (Ansicht „Survey“, ohne Evidenzpunkte, nicht in candidates-summary.json bis zur nativen Nachprüfung).
+RV-Machbarkeit (main/rv_feasibility.py): vorhergesagte Amplitude K plus Sichtbarkeit für HARPS-N (TNG, La Palma, +28,8°) und HARPS (La Silla, −29,3°) aus der Deklination: beobachtbar bei Luftmasse ≤ 2 im Meridian, gut bei ≤ 1,5. Reine Planungshilfe, keine Evidenz.
 Der Survey durchsucht alle K-Zwerge bis 500 Lj, die nächsten zuerst. masterscript_v2.py war nur
 für den Erstaufbau gedacht und kam bei der Abarbeitung nach TIC-Nummer bis etwa TIC 100 Mio.
 
