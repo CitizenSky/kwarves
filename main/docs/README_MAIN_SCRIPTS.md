@@ -14,6 +14,11 @@ Suche nach neuen Kandidaten (seit 2026-12): survey/run_survey.py, siehe survey/R
 Der Survey durchsucht alle K-Zwerge bis 500 Lj, die nächsten zuerst. masterscript_v2.py war nur
 für den Erstaufbau gedacht und kam bei der Abarbeitung nach TIC-Nummer bis etwa TIC 100 Mio.
 
+Habitable Zone (seit 2026-12): eine Definition für alle Skripte in habitable_zone.py
+(KONSERVATIVE_HZ, OPT_HZ_INNEN, OPT_HZ_AUSSEN; Kopparapu 2014). Die HZ-Perioden rechnen mit
+der TIC-Sternmasse (stellar_mass.py). refresh_hz_classes.py setzt die HZ-Klassen in der
+Datenbank neu (mit --dry-run nur anzeigen).
+
 Empfohlene Haupt-Pipeline (Erstaufbau, historisch):
 
   1. masterscript_v2.py
