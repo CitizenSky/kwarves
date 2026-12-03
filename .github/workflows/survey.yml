@@ -1,0 +1,91 @@
+name: K-dwarf survey
+# Runs the survey in batches on GitHub, no Mac needed. Each run continues where the last stopped:
+# the state database lives on the branch survey-state (one commit, replaced every run). Found signals
+# are published to dashboard/survey-detections.json on main and the dashboard is redeployed.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      max_distance:
+        description: 'Only stars up to this distance in light years (empty = all, nearest first anyway)'
+        required: false
+        default: ''
+      minutes:
+        description: 'Search time budget in minutes'
+        required: false
+        default: '300'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kdwarf-survey
+  cancel-in-progress: false
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SURVEY_STATE: survey_state/survey.db
+      SURVEY_CACHE: survey_state/lightcurves
+      SURVEY_WORKERS: '4'
+      SURVEY_MINUTES: ${{ inputs.minutes || '300' }}
+      SURVEY_MAX_DISTANCE: ${{ inputs.max_distance || '' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements-quality.txt
+      - name: Restore survey state
+        run: |
+          mkdir -p survey_state
+          if git fetch -q --depth 1 origin survey-state; then
+            git show FETCH_HEAD:survey.db.gz | gunzip > "$SURVEY_STATE"
+            echo "state restored ($(du -h "$SURVEY_STATE" | cut -f1))"
+          else
+            echo "no saved state - starting a new survey"
+          fi
+      - name: Survey batch
+        run: ./survey/ci_run.sh
+      - name: Save survey state
+        if: always() && hashFiles('survey_state/survey.db') != ''
+        run: |
+          dir=$(mktemp -d)
+          gzip -c "$SURVEY_STATE" > "$dir/survey.db.gz"
+          python3 survey/run_survey.py --state "$SURVEY_STATE" status > "$dir/STATUS.txt"
+          cd "$dir"
+          git init -q -b survey-state
+          git add survey.db.gz STATUS.txt
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "Survey state $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" survey-state
+      - name: Publish detections
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # publish when the list of detections changed, and once a day for the progress figures
+          changed=$(python3 - <<'PY'
+          import json, subprocess
+          def rows(text):
+              return [(d['tic'], d['status'], (d.get('signal') or {}).get('period')) for d in json.loads(text or '{}').get('detections', [])]
+          old = subprocess.run(['git', 'show', 'HEAD:dashboard/survey-detections.json'], capture_output=True, text=True).stdout
+          new = open('dashboard/survey-detections.json', encoding='utf-8').read()
+          print('yes' if rows(old) != rows(new) else 'no')
+          PY
+          )
+          if [ "$changed" = no ] && [ "$(date -u +%H)" -ge 6 ]; then
+            echo "no new detections"; exit 0
+          fi
+          git add survey/data/detections.json dashboard/survey-detections.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Publish K-dwarf survey detections'
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 15
+          done
+          gh workflow run deploy.yml --ref main
