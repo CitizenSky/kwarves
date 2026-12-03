@@ -51,6 +51,28 @@ class PublishSurveyDetections(unittest.TestCase):
         self.assertEqual(single["singleTransit"]["leadEvent"]["planetRadiusEarth"], 1.9)
         self.assertEqual(result["counts"], {"CANDIDATE": 1, "SINGLE_TRANSIT_CANDIDATE": 1})
 
+    def native(self, **changes):
+        record = {"status": "COMPLETE", "coreSha256": "core", "evidenceScore": 85, "reviewFlags": [],
+                  "hypothesis": {"period": 41.0, "epoch": 1500.0, "duration": 0.12}, "availableSectors": [10, 37]}
+        return {**record, **changes}
+
+    def test_native_reassessment_gives_evidence_points_and_matrix_rank(self):
+        result = pub.build(self.payload(), {25}, {900000001: self.native()}, "core", [99.0, 90.0, 85.0, 40.0])
+        periodic = result["detections"][0]
+        self.assertEqual(periodic["evidencePoints"], 85)
+        self.assertEqual(periodic["nativeAssessment"]["publishStatus"], "CURRENT")
+        self.assertEqual((periodic["nativeAssessment"]["matrixRank"], periodic["nativeAssessment"]["matrixCandidates"]), (3, 4))
+        self.assertEqual(result["nativeAssessed"], 1)
+        self.assertEqual(result["detections"][1]["nativeAssessment"], None)   # single transit: nothing to assess
+
+    def test_no_points_for_an_outdated_core_a_changed_signal_or_missing_products(self):
+        cases = {"OUTDATED_CORE": (self.native(coreSha256="old"), "core"),
+                 "OUTDATED_SIGNAL": (self.native(hypothesis={"period": 41.5, "epoch": 1500.0, "duration": 0.12}), "core"),
+                 "NO_NATIVE_PRODUCTS": (self.native(status="NO_NATIVE_PRODUCTS", evidenceScore=None), "core")}
+        for expected, (record, core) in cases.items():
+            periodic = pub.build(self.payload(), {25}, {900000001: record}, core, [50.0])["detections"][0]
+            self.assertEqual((periodic["evidencePoints"], periodic["nativeAssessment"]["publishStatus"]), (0, expected))
+
     def test_missing_export_publishes_an_empty_list(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "survey-detections.json"

@@ -52,17 +52,29 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      - Zwei-Transit-Signale prüft deshalb die Duo-Transit-Suche mit strengeren Regeln: SNR ≥ 7 je
        Ereignis, gleiche Tiefe und Dauer, Abgleich mit den Datenlücken.
 5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`.
-6. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
+6. **`survey/native_assessment.py`**: vergibt Evidenzpunkte mit derselben nativen Nachprüfung wie
+   bei den Matrix-Kandidaten (`main/reassess_v3.py`, Kern `photometry_v3.py`).
+   - Bewertet wird das stärkste periodische Signal (Kandidat vor Prüffall) jedes neuen Sterns.
+     Einzel- und Duo-Transite haben keine feste Periode und bleiben ohne Punkte.
+   - Grundlage sind die Original-Lichtkurven von MAST: SPOC 2-min, sonst TESS-SPOC-FFI (Hinweis
+     `FFI_PRODUCTS`). QLP hat kein PDCSAP/SAP-Paar und zählt nicht; ein Stern nur mit QLP bekommt
+     `NO_NATIVE_PRODUCTS`.
+   - Ergebnis: `survey/data/native_assessments.json`. Ein Eintrag wird wiederverwendet, solange
+     Signal, Sektoren und Photometrie-Kern gleich bleiben.
+7. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
    (`dashboard/survey-detections.json`, Ansicht „Survey“ unterhalb der Kandidatenliste).
    - Pro Fund: Stern, stärkstes Signal (Kandidat vor Prüffall, dann nach SNR), alle Signale,
      Einzeltransit-Ergebnis mit Periodenbereich und HZ-Anteil.
    - Die HZ-Klasse nutzt die gemeinsame Definition (`main/habitable_zone.py`) mit der TIC-Masse
      des Sterns, inklusive HZ-Grenzfall. Dazu kommt die Erdähnlichkeit.
    - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
-   - Die Funde stehen bewusst nicht in `candidates-summary.json`. Die Release-Prüfung verlangt dort
-     für jeden Kandidaten eine native v3-Nachprüfung und ein Lichtkurvenbild. Ein Survey-Fund kommt
-     erst nach dieser Nachprüfung in die Matrix (Datenbank `candidates_v2`, Manifest, native
-     SPOC-FITS). Bis dahin trägt er keine Evidenzpunkte.
+   - Evidenzpunkte zählen nur, wenn die Nachprüfung zum aktuellen Photometrie-Kern und zum
+     veröffentlichten Signal passt (sonst `OUTDATED_CORE` bzw. `OUTDATED_SIGNAL`, 0 Punkte). Dazu
+     kommt der Rang, den die Punktzahl unter den Matrix-Kandidaten hätte. Die Liste ist nach Status
+     und dann nach Punkten sortiert.
+   - Die Funde stehen weiter nicht in `candidates-summary.json`: Dort entsteht jeder Eintrag aus der
+     Matrix-Datenbank `candidates_v2` auf dem Mac. Die Übernahme in die Matrix ist der nächste
+     Schritt.
    - Der Schritt läuft auch in `run_project_reassessment.py`; ohne Export entsteht eine leere Liste.
 
 ## Korrekturen aus der Code-Prüfung (Version 1.1.0)
@@ -87,8 +99,8 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
 | `NO_SIGNAL` | nichts über der Schwelle |
 | `NO_DATA` | keine TESS-Lichtkurve vorhanden |
 
-Ein Fund ist ein Kandidat für die Nachbeobachtung, keine Bestätigung. Er vergibt keine
-Evidenzpunkte.
+Ein Fund ist ein Kandidat für die Nachbeobachtung, keine Bestätigung. Evidenzpunkte ordnen ihn
+ein, sie bestätigen nichts.
 
 ## Benutzung auf dem Mac
 
@@ -120,8 +132,10 @@ dafür nicht nötig. Er nutzt nur numpy, scipy und astropy.
 
 - Er startet alle 6 Stunden von selbst und lässt sich unter **Actions → K-dwarf survey → Run workflow**
   auch von Hand starten, wahlweise mit Entfernungsgrenze und Zeitbudget.
-- Jede Etappe sucht etwa 5 Stunden (`search --minutes 300`) und macht dann dort weiter, wo die
-  letzte aufgehört hat. Laufende Sterne werden noch fertig gerechnet und gespeichert.
+- Jede Etappe hat 300 Minuten (`SURVEY_MINUTES`) für Inventur, Suche und Nachprüfung zusammen. Die
+  Suche bekommt, was die Inventur übrig lässt, abzüglich 25 Minuten für die native Nachprüfung
+  (`SURVEY_NATIVE_MINUTES`). Danach macht die nächste Etappe dort weiter. Laufende Sterne werden
+  noch fertig gerechnet und gespeichert.
 - Der Stand (`survey.db`) liegt komprimiert auf dem Branch `survey-state`, zusammen mit einer
   `STATUS.txt`. Der Branch hat immer nur einen Commit, der bei jedem Lauf ersetzt wird.
 - Funde gehen nach `survey/data/detections.json` und `dashboard/survey-detections.json` auf `main`,
