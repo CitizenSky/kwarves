@@ -7,12 +7,18 @@ definition in habitable_zone.py), Earth similarity and the single-transit result
 
 Survey detections are new and not yet vetted by the native reassessment chain, so they are kept
 out of candidates-summary.json: the release QC requires a native v3 reassessment and light-curve
-image for every entry there. Stars that already have a matrix candidate are left out here. A
-detection carries no evidence points; it is a target for follow-up.
+image for every entry there. Stars that already have a matrix candidate are left out here.
+
+Evidence points come from survey/native_assessment.py (survey/data/native_assessments.json): the same
+native reassessment and score (main/reassess_v3.py, photometry_v3) as the matrix candidates. They
+count only while the record matches the current photometry core and the published signal; the entry
+also carries the rank the score would have among the matrix candidates. Points are a ranking, never a
+confirmation.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from collections import Counter
@@ -27,6 +33,11 @@ SCRIPTS = Path(__file__).resolve().parents[1]
 DEFAULT_INPUT = SCRIPTS / "survey" / "data" / "detections.json"
 DEFAULT_OUTPUT = SCRIPTS / "dashboard" / "survey-detections.json"
 SUMMARY = SCRIPTS / "dashboard" / "candidates-summary.json"
+NATIVE = SCRIPTS / "survey" / "data" / "native_assessments.json"
+CORE = SCRIPTS / "main" / "photometry_v3.py"
+NATIVE_FIELDS = ("status", "assessedAtUtc", "version", "evidenceScore", "scoreComponents", "reviewFlags", "period",
+                 "epoch", "duration", "depth", "diagnosticSnr", "coveredEvents", "detectedEvents", "oddEven",
+                 "secondary", "depthStability", "sapPdc", "availableSectors")
 STATUS_ORDER = {"CANDIDATE": 0, "SINGLE_TRANSIT_CANDIDATE": 1, "REVIEW": 2}
 SIGNAL_FIELDS = ("status", "period", "epoch", "duration", "depth", "depthError", "snr", "sde", "coveredEvents",
                  "detectedEvents", "planetRadiusEarth", "insolationEarth", "oddEven", "secondary", "depthStability",
@@ -48,7 +59,30 @@ def primary_signal(signals: list[dict]) -> dict | None:
     return ranked[0] if ranked else None
 
 
-def entry_for(detection: dict) -> dict:
+def native_view(record: dict | None, signal: dict | None, core_sha: str, scores: list[float]) -> tuple[dict | None, int]:
+    """Published native reassessment and the evidence points it earns (0 unless current)."""
+    if not record:
+        return None, 0
+    view = {k: record.get(k) for k in NATIVE_FIELDS}
+    current = record.get("coreSha256") == core_sha
+    matches = bool(signal) and all(
+        _number(signal.get(k)) is not None and math.isclose(float(signal[k]), float((record.get("hypothesis") or {}).get(k, math.nan)),
+                                                            rel_tol=0, abs_tol=1e-5)
+        for k in ("period", "epoch", "duration"))
+    score = record.get("evidenceScore")
+    if record.get("status") != "COMPLETE" or score is None:
+        view["publishStatus"] = record.get("status")
+        return view, 0
+    if not current or not matches:
+        view["publishStatus"] = "OUTDATED_CORE" if not current else "OUTDATED_SIGNAL"
+        return view, 0
+    view["publishStatus"] = "CURRENT"
+    view["matrixRank"] = 1 + sum(1 for other in scores if other > score)
+    view["matrixCandidates"] = len(scores)
+    return view, int(score)
+
+
+def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", scores: list[float] | None = None) -> dict:
     star = detection.get("star") or {}
     tic = int(star.get("tic") or detection["tic"])
     teff, rstar, mstar = (_number(star.get(k)) for k in ("teff", "rstar", "mstar"))
@@ -64,6 +98,10 @@ def entry_for(detection: dict) -> dict:
     s = insolation_for_period(teff, rstar, period, tic=tic, mass=mstar) if period else None
     earth = earth_similarity_record(period=period, rp=radius, teff=teff, rstar=rstar, mstar=mstar,
                                     visible_transits=transits)
+    assessed = next((s for s in sorted(detection.get("signals") or [],
+                                       key=lambda s: ({"CANDIDATE": 0, "REVIEW": 1}.get(s.get("status"), 2), -(s.get("snr") or 0)))
+                     if s.get("status") in ("CANDIDATE", "REVIEW")), None)
+    native_record, points = native_view(native, assessed, core_sha, scores or [])
     return {
         "tic": tic,
         "status": detection.get("status"),
@@ -85,20 +123,24 @@ def entry_for(detection: dict) -> dict:
         "productErrors": len(detection.get("productErrors") or []),
         "missingSectors": detection.get("missingSectors") or [],
         "exofopUrl": f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}",
-        "evidencePoints": 0,
+        "nativeAssessment": native_record,
+        "evidencePoints": points,
     }
 
 
-def build(payload: dict, known: set[int]) -> dict:
+def build(payload: dict, known: set[int], native: dict | None = None, core_sha: str = "",
+          scores: list[float] | None = None) -> dict:
     detections = payload.get("detections") or []
+    native = native or {}
     entries, skipped = [], 0
     for detection in detections:
         tic = int((detection.get("star") or {}).get("tic") or detection.get("tic"))
         if tic in known:
             skipped += 1
             continue
-        entries.append(entry_for(detection))
-    entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), _number(e["star"].get("distanceLy")) or 1e9))
+        entries.append(entry_for(detection, native.get(tic), core_sha, scores))
+    entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), -e["evidencePoints"],
+                                _number(e["star"].get("distanceLy")) or 1e9))
     return {
         "schema": 1,
         "publishedAtUtc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -106,8 +148,9 @@ def build(payload: dict, known: set[int]) -> dict:
         "surveyGenerated": payload.get("generated"),
         "progress": payload.get("progress") or {},
         "counts": dict(Counter(e["status"] for e in entries)),
+        "nativeAssessed": sum(1 for e in entries if e["evidencePoints"] > 0),
         "skippedKnownCandidates": skipped,
-        "note": "Survey detections: new, not yet vetted by the native reassessment; no evidence points, not a confirmation.",
+        "note": "Survey detections: new; evidence points from the same native reassessment as the matrix candidates where available. Not a confirmation.",
         "detections": entries,
     }
 
@@ -117,15 +160,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--summary", type=Path, default=SUMMARY)
+    parser.add_argument("--native", type=Path, default=NATIVE)
     args = parser.parse_args(argv)
     payload = json.loads(args.input.read_text(encoding="utf-8")) if args.input.is_file() else {}
-    known = {int(c["tic"]) for c in json.loads(args.summary.read_text(encoding="utf-8"))["candidates"]} \
-        if args.summary.is_file() else set()
-    result = build(payload, known)
+    candidates = json.loads(args.summary.read_text(encoding="utf-8"))["candidates"] if args.summary.is_file() else []
+    known = {int(c["tic"]) for c in candidates}
+    scores = [float(c["evidenceScore"]) for c in candidates if _number(c.get("evidenceScore")) is not None]
+    native = {int(k): v for k, v in (json.loads(args.native.read_text(encoding="utf-8")).get("assessments") or {}).items()} \
+        if args.native.is_file() else {}
+    result = build(payload, known, native, hashlib.sha256(CORE.read_bytes()).hexdigest(), scores)
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n",
                            encoding="utf-8")
     print(f"survey detections: {len(result['detections'])} published {result['counts']}, "
-          f"{result['skippedKnownCandidates']} skipped (already matrix candidates) -> {args.output}")
+          f"{result['nativeAssessed']} with native evidence points, {result['skippedKnownCandidates']} skipped (already matrix candidates) -> {args.output}")
     return 0
 
 

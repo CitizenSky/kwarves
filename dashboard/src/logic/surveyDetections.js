@@ -2,7 +2,8 @@ import { tr } from '../i18n.js';
 import { statusText } from './statusLabels.js';
 
 // K-dwarf survey detections (dashboard/survey-detections.json, written by main/publish_survey_detections.py).
-// New and not yet vetted by the native reassessment: no evidence points, not part of the candidate list.
+// Evidence points come from the same native reassessment as the matrix candidates (survey/native_assessment.py);
+// detections stay out of the candidate list until the Mac pipeline takes them over.
 
 const STATUS = {
   CANDIDATE: ["Kandidat (neu)", "Candidate (new)", "Candidat (nouveau)", "green"],
@@ -43,6 +44,31 @@ export function surveyDetections(payload, query = "") {
     .some((value) => String(value ?? "").toLowerCase().includes(text)));
 }
 
+const NATIVE_STATUS = {
+  NO_NATIVE_PRODUCTS: ["keine SPOC-Daten", "no SPOC data", "pas de données SPOC"],
+  OUTDATED_CORE: ["Nachprüfung veraltet", "reassessment outdated", "revérification obsolète"],
+  OUTDATED_SIGNAL: ["Signal geändert", "signal changed", "signal modifié"],
+  COMPLETED_CONFIRMED: ["bestätigter Planet", "confirmed planet", "planète confirmée"]
+};
+
+export function surveyEvidenceView(row) {
+  const native = row?.nativeAssessment || null;
+  const points = finite(row?.evidencePoints);
+  if (native?.publishStatus === "CURRENT" && points !== null) {
+    const rank = finite(native.matrixRank);
+    const total = finite(native.matrixCandidates);
+    return {
+      evidenceText: tr(`${points} Punkte`, `${points} points`, `${points} points`),
+      rankText: rank !== null && total ? tr(`Rang ${rank} von ${total}`, `rank ${rank} of ${total}`, `rang ${rank} sur ${total}`) : ""
+    };
+  }
+  const entry = NATIVE_STATUS[native?.publishStatus];
+  if (entry) return { evidenceText: tr(entry[0], entry[1], entry[2]), rankText: "" };
+  // Single and duo transits have no period hypothesis for the native reassessment.
+  if (!["CANDIDATE", "REVIEW"].includes(row?.signal?.status)) return { evidenceText: "-", rankText: "" };
+  return { evidenceText: tr("ausstehend", "pending", "en attente"), rankText: "" };
+}
+
 export function surveyRowView(row) {
   const signal = row?.signal || null;
   const single = row?.singleTransit || null;
@@ -67,6 +93,7 @@ export function surveyRowView(row) {
     tic: Number(row?.tic),
     status: surveyStatusLabel(row?.status),
     statusClass: surveyStatusClass(row?.status),
+    ...surveyEvidenceView(row),
     distanceText: distance !== null ? `${distance.toFixed(1)} ly` : "-",
     periodText,
     radiusText: radius !== null ? `${radius.toFixed(2)} R⊕` : "-",
