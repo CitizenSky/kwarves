@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { surveyDetections, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
+import { surveyDetections, surveyEvidenceView, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
 import { surveyTableHtml } from '../src/components/surveyPanel.js';
 
 const periodic = {
@@ -51,5 +51,17 @@ describe('survey detections', () => {
   it('renders the table and an empty message', () => {
     expect(surveyTableHtml(payload)).toContain('TIC 101');
     expect(surveyTableHtml({ detections: [] })).toMatch(/Keine Survey-Funde|No survey detections/);
+  });
+
+  it('shows native evidence points with the matrix rank, or why there are none', () => {
+    const scored = { ...periodic, signal: { ...periodic.signal, status: 'CANDIDATE' }, evidencePoints: 83,
+      nativeAssessment: { publishStatus: 'CURRENT', matrixRank: 12, matrixCandidates: 2049 } };
+    expect(surveyEvidenceView(scored).evidenceText).toMatch(/83/);
+    expect(surveyEvidenceView(scored).rankText).toMatch(/12 .*2049/);
+    expect(surveyTableHtml({ detections: [scored] })).toMatch(/83 (Punkte|points)/);
+    const outdated = { ...scored, evidencePoints: 0, nativeAssessment: { publishStatus: 'OUTDATED_CORE' } };
+    expect(surveyEvidenceView(outdated).evidenceText).toMatch(/veraltet|outdated/);
+    expect(surveyEvidenceView({ ...scored, nativeAssessment: null }).evidenceText).toMatch(/ausstehend|pending/);
+    expect(surveyEvidenceView(single).evidenceText).toBe('-');
   });
 });

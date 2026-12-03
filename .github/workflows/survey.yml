@@ -72,7 +72,8 @@ jobs:
           changed=$(python3 - <<'PY'
           import json, subprocess
           def rows(text):
-              return [(d['tic'], d['status'], (d.get('signal') or {}).get('period')) for d in json.loads(text or '{}').get('detections', [])]
+              return [(d['tic'], d['status'], (d.get('signal') or {}).get('period'), d.get('evidencePoints'))
+                      for d in json.loads(text or '{}').get('detections', [])]
           old = subprocess.run(['git', 'show', 'HEAD:dashboard/survey-detections.json'], capture_output=True, text=True).stdout
           new = open('dashboard/survey-detections.json', encoding='utf-8').read()
           print('yes' if rows(old) != rows(new) else 'no')
@@ -81,7 +82,7 @@ jobs:
           if [ "$changed" = no ] && [ "$(date -u +%H)" -ge 6 ]; then
             echo "no new detections"; exit 0
           fi
-          git add survey/data/detections.json dashboard/survey-detections.json
+          git add survey/data/detections.json survey/data/native_assessments.json dashboard/survey-detections.json
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'Publish K-dwarf survey detections'
