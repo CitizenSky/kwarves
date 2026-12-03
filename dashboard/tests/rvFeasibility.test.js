@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../src/i18n.js';
-import { isRvFeasible, rvFeasibilityView, rvMeasurementLabel } from '../src/logic/rvFeasibility.js';
+import { isRvFeasible, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../src/logic/rvFeasibility.js';
 
 afterEach(() => setLanguage('de', false));
 
@@ -40,5 +40,24 @@ describe('RV feasibility view', () => {
     setLanguage('en', false);
     expect(rvFeasibilityView(candidate).summary).toBe('RV feasible · K ≈ 7.77 m/s');
     expect(rvMeasurementLabel(candidate)).toBe('not measured');
+  });
+});
+
+describe('RV spectrograph visibility', () => {
+  it('lists HARPS-N and HARPS with airmass and flags northern-only stars', () => {
+    const view = rvInstrumentsView({ rvFeasibility: { instruments: {
+      'HARPS-N': { site: 'TNG, La Palma', maxAltitudeDeg: 80.0, minAirmass: 1.02, visibility: 'GOOD' },
+      HARPS: { site: 'ESO 3.6 m, La Silla', maxAltitudeDeg: 20.0, minAirmass: 2.92, visibility: 'NOT_OBSERVABLE' }
+    } } });
+    expect(view.summary).toBe('HARPS-N ✓ · HARPS –');
+    expect(view.observable).toEqual(['HARPS-N']);
+    expect(view.onlyNorth).toBe(true);
+    expect(view.title).toContain('Luftmasse 1.02');
+    expect(view.title).toContain('HARPS (ESO 3.6 m, La Silla): nicht beobachtbar');
+  });
+
+  it('returns null without visibility data', () => {
+    expect(rvInstrumentsView({ rvFeasibility: { status: 'GREEN' } })).toBeNull();
+    expect(rvInstrumentsView(null)).toBeNull();
   });
 });

@@ -31,6 +31,12 @@ const MEASUREMENT_LABELS = {
   RV_SIGNAL_INCONSISTENT: ["RV-Signal widerspricht dem Transit", "RV signal contradicts the transit", "signal VR en contradiction avec le transit"]
 };
 
+const VISIBILITY = {
+  GOOD: ["gut beobachtbar", "well placed", "bien placée"],
+  POSSIBLE: ["beobachtbar (tief)", "observable (low)", "observable (basse)"],
+  NOT_OBSERVABLE: ["nicht beobachtbar", "not observable", "non observable"]
+};
+
 const pick = (entry, fallback) => (entry ? tr(entry[0], entry[1], entry[2]) : fallback);
 
 export function rvFeasibilityView(candidate) {
@@ -53,6 +59,32 @@ export function rvFeasibilityView(candidate) {
     title: [label, k !== null ? `K ≈ ${k.toFixed(2)} m/s` : "", reason,
       tr("Vorhersage aus dem Transitradius, keine Messung", "Predicted from the transit radius, not measured", "Prédiction à partir du rayon de transit, pas une mesure")]
       .filter(Boolean).join(" · ")
+  };
+}
+
+// Spectrograph visibility from the declination (best altitude at culmination); follow-up aid only.
+export function rvInstrumentsView(candidate) {
+  const instruments = candidate?.rvFeasibility?.instruments;
+  if (!instruments || typeof instruments !== "object") return null;
+  const rows = Object.entries(instruments).map(([name, value]) => {
+    const visibility = value?.visibility || "NOT_OBSERVABLE";
+    const airmass = Number(value?.minAirmass);
+    return {
+      name,
+      visibility,
+      observable: visibility !== "NOT_OBSERVABLE",
+      text: `${name} ${visibility === "NOT_OBSERVABLE" ? "–" : "✓"}`,
+      title: `${name} (${value?.site || "-"}): ${pick(VISIBILITY[visibility], visibility)}`
+        + (Number.isFinite(airmass) && visibility !== "NOT_OBSERVABLE" ? `, ${tr("Luftmasse", "airmass", "masse d’air")} ${airmass.toFixed(2)}` : "")
+    };
+  });
+  const observable = rows.filter((row) => row.observable).map((row) => row.name);
+  return {
+    rows,
+    observable,
+    onlyNorth: observable.length === 1 && observable[0] === "HARPS-N",
+    summary: rows.map((row) => row.text).join(" · "),
+    title: rows.map((row) => row.title).join(" · ")
   };
 }
 
