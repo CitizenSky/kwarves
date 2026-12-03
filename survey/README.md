@@ -17,6 +17,10 @@ bei Dec 0° bis +10°.
 
 Das sind rund 108 700 Sterne. Die Reihenfolge geht nach Entfernung, die nächsten Sterne zuerst.
 
+Sterne, die schon einen Kandidaten in der Matrix haben (`dashboard/candidates-summary.json`,
+derzeit 2049), werden übersprungen (Status `KNOWN`). `search` gleicht die Liste vor jedem Lauf
+neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach `inventory`.
+
 ## Ablauf
 
 1. **`targets.py`**: erzeugt den Zielkatalog `survey/data/targets.csv.gz`.
@@ -47,8 +51,9 @@ Das sind rund 108 700 Sterne. Die Reihenfolge geht nach Entfernung, die nächste
        passen bei Hunderttausenden getesteten Perioden fast immer zufällig zu irgendeiner Periode.
      - Zwei-Transit-Signale prüft deshalb die Duo-Transit-Suche mit strengeren Regeln: SNR ≥ 7 je
        Ereignis, gleiche Tiefe und Dauer, Abgleich mit den Datenlücken.
-5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`. Von dort
-   werden sie in das Dashboard übernommen.
+5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`.
+   Die Übernahme in Kandidatenmatrix und Dashboard ist noch nicht automatisiert; bis dahin ist
+   diese Datei die Fundliste.
 
 ## Korrekturen aus der Code-Prüfung (Version 1.1.0)
 
@@ -65,6 +70,7 @@ Das sind rund 108 700 Sterne. Die Reihenfolge geht nach Entfernung, die nächste
 
 | Status | Bedeutung |
 |---|---|
+| `KNOWN` | übersprungen, der Stern hat schon einen Kandidaten in der Matrix |
 | `CANDIDATE` | periodisches Signal mit SNR ≥ 7, ≥ 3 Einzeltransiten und ohne harte Warnung |
 | `SINGLE_TRANSIT_CANDIDATE` | ein bis zwei glaubwürdige Einzeltransite |
 | `REVIEW` | Signal ist etabliert, hat aber eine Warnung: Odd/Even, Sekundärtransit, zu groß für einen Planeten oder gesättigter Stern (Tmag < 6) |
