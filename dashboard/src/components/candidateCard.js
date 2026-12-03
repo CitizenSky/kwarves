@@ -5,7 +5,7 @@ import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
 import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
-import { earthSimilarityView, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
+import { earthSimilarityView, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { worklistRank } from '../logic/worklist.js';
@@ -31,6 +31,7 @@ function executiveItems(candidate) {
 
   if (isHabitableZoneCandidate(candidate)) items.push({ type: "good", text: tr(`HZ-Kandidat (${statusText(candidate.hz)})`, `HZ candidate (${statusText(candidate.hz)})`, `Candidat HZ (${statusText(candidate.hz)})`) });
   if (isHzPeriodUncertain(candidate)) items.push({ type: "warn", text: hzUncertaintyNote() });
+  if (hzBorderlineNote(candidate)) items.push({ type: "warn", text: hzBorderlineNote(candidate) });
   const ffi = ffiCheckView(candidate);
   if (ffi?.contradicts) items.push({ type: "bad", text: `${ffi.label}: ${ffi.details.join(" · ")}` });
   platoReviewHints(candidate).forEach((text) => items.push({ type: "warn", text }));

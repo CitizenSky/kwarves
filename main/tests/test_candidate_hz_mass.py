@@ -37,6 +37,25 @@ class TicMassTest(unittest.TestCase):
         self.assertEqual(hzmod.hz_class(4500.0, 0.7, 0), "UNKNOWN")
 
 
+class HzBorderlineTest(unittest.TestCase):
+    def test_insolation_within_15_percent_of_an_edge_is_a_borderline_case(self):
+        teff = 4400.0
+        inner = hzmod.hz_edge(teff, "RECENT_VENUS")
+        near_hot = hzmod.hz_borderline(teff, inner * 1.10)
+        self.assertEqual(near_hot["hzZoneRange"], ["ZU_HEISS", "OPT_HZ_INNEN"])
+        self.assertTrue(near_hot["hzBorderline"] and near_hot["hzPossible"])
+        far_hot = hzmod.hz_borderline(teff, inner * 1.30)
+        self.assertFalse(far_hot["hzBorderline"] or far_hot["hzPossible"])
+        middle = hzmod.hz_borderline(teff, (hzmod.hz_edge(teff, "RUNAWAY_GREENHOUSE") + hzmod.hz_edge(teff, "MAXIMUM_GREENHOUSE")) / 2)
+        self.assertFalse(middle["hzBorderline"])
+        self.assertTrue(middle["hzPossible"])
+        self.assertFalse(hzmod.hz_borderline(teff, None)["hzPossible"])
+
+    def test_insolation_for_period_matches_earth_similarity(self):
+        s = hzmod.insolation_for_period(4600.0, 0.72, 80.0, mass=0.7)
+        self.assertAlmostEqual(s, insolation(4600.0, 0.72, 0.7, 80.0), places=10)
+
+
 class RefreshHzClassesTest(unittest.TestCase):
     def test_refresh_writes_only_hz_columns_with_tic_mass(self):
         edges = hzmod.hz_periods(4600.0, 0.72, tic=TIC)
