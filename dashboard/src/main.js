@@ -16,6 +16,7 @@ import { renderMatrixStats, renderVisitorTimeline, renderLabelLegend } from './c
 import { renderCurves } from './components/lightcurveView.js';
 import { renderTess, drawTessSector2d, updateTessSector3dData, initTessSector3d, resizeTessSector3d, setTessCompareCollapsed } from './components/tessMissionControl.js';
 import { renderAdmin } from './components/followupPanel.js';
+import { loadSurveyDetections, renderSurveyPanel } from './components/surveyPanel.js';
 import { showToast, openNotifications, closeNotifications, initPanelCollapseControls, renderNotifications, renderNotificationBadge, setPanelCollapsed } from './ui.js';
 import { renderStatRows } from './logic/renderHelpers.js';
 import { currentMapNoticeText } from './logic/colorFor.js';
@@ -666,6 +667,7 @@ export function applyLanguageToUi() {
   document.querySelector(".nav").setAttribute("aria-label", labels.navAria);
   setNav("tablePanel", t("nav_kandidaten"));
   setNav("treePanel", t("nav_analyse"));
+  setNav("surveyPanel", tr("Survey", "Survey", "Relevé"));
   setNav("tessPanel", t("nav_tess"));
   setNav("docsPanel", t("nav_projekt"));
 
@@ -1573,6 +1575,7 @@ loadData().then(async (ok) => {
     if (!response.ok) throw new Error('Quality report unavailable');
     return response.json();
   }).then((report) => { qualityControlReport = report; renderQualityControlStatus(); }).catch(() => renderQualityControlStatus());
+  loadSurveyDetections().then(() => renderSurveyPanel());
   if (!ok) {
     console.error('[kwarves] Data load failed - showing error');
     const errorDiv = document.createElement('div');
