@@ -91,10 +91,33 @@ def instrument_group(name: str) -> str:
     return "OTHER"
 
 
+def series_key(series: dict[str, list], i: int) -> str:
+    """One RV series with a common zero point: instrument (incl. upgrade suffix) and data source.
+
+    DRS RVs are absolute, published RVs (program PUB) are often relative to their own mean, and
+    HARPS before and after the 2015 fibre upgrade (HARPS03 / HARPS15) carry an offset; mixing them
+    would fake scatter.
+    """
+    name = str(series["instrument_name"][i])
+    program = str((series.get("program_code") or [""] * (i + 1))[i])
+    if program == "PUB":
+        reference = str((series.get("pub_bibcode") or [""] * (i + 1))[i]) or "PUB"
+        return f"{name}|{reference}"
+    return f"{name}|DRS"
+
+
+def _scatter(values: list[float]) -> float | None:
+    if len(values) < 2:
+        return None
+    mean = sum(values) / len(values)
+    return math.sqrt(sum((v - mean) ** 2 for v in values) / (len(values) - 1))
+
+
 def rv_statistics(series: dict[str, list]) -> dict[str, dict]:
-    """Per instrument group: RV count, time span, scatter and peak-to-peak (m/s), quality-checked RVs only."""
+    """Per instrument group: RV count, time span, and scatter / peak-to-peak (m/s) of the largest
+    zero-point-consistent series. Only RVs that passed the DRS quality check."""
     groups: dict[str, list[tuple[float, float, float | None]]] = {}
-    per_name: dict[str, list[float]] = {}
+    per_series: dict[str, dict[str, list[float]]] = {}
     instruments: dict[str, set] = {}
     count = len(series.get("rv") or [])
     for i in range(count):
@@ -107,24 +130,25 @@ def rv_statistics(series: dict[str, list]) -> dict[str, dict]:
         group = instrument_group(name)
         groups.setdefault(group, []).append((rjd, rv, _finite((series.get("rv_err") or [None] * count)[i])))
         instruments.setdefault(group, set()).add(name)
-        per_name.setdefault(name, []).append(rv)
+        per_series.setdefault(group, {}).setdefault(series_key(series, i), []).append(rv)
     stats = {}
     for group, points in groups.items():
-        rvs = [p[1] for p in points]
         times = [p[0] for p in points]
         errors = sorted(p[2] for p in points if p[2] is not None)
-        mean = sum(rvs) / len(rvs)
-        scatter = math.sqrt(sum((v - mean) ** 2 for v in rvs) / (len(rvs) - 1)) if len(rvs) > 1 else None
-        # different DRS versions or instrument upgrades carry offsets: peak-to-peak per instrument name
-        spans = [max(per_name[name]) - min(per_name[name]) for name in instruments[group] if len(per_name[name]) > 1]
+        # the longest consistent series decides scatter and peak-to-peak
+        main_key, main = max(per_series[group].items(), key=lambda item: len(item[1]))
+        scatter = _scatter(main)
         stats[group] = {
-            "rvCount": len(rvs),
+            "rvCount": len(points),
             "instruments": sorted(instruments[group]),
+            "series": len(per_series[group]),
+            "mainSeries": main_key,
+            "mainSeriesCount": len(main),
             "baselineDays": round(max(times) - min(times), 1),
             "firstRjd": round(min(times), 3),
             "lastRjd": round(max(times), 3),
             "rvScatterMs": round(scatter, 2) if scatter is not None else None,
-            "rvPeakToPeakMs": round(max(spans), 1) if spans else None,
+            "rvPeakToPeakMs": round(max(main) - min(main), 1) if len(main) > 1 else None,
             "medianRvErrorMs": round(errors[len(errors) // 2], 2) if errors else None,
         }
     return stats
@@ -138,7 +162,7 @@ def flags_for(identity: str, stats: dict[str, dict]) -> list[str]:
         entry = stats.get(group) or {}
         if (entry.get("rvPeakToPeakMs") or 0) > LARGE_VARIATION_MS:
             flags.append("LARGE_RV_VARIATION")
-        elif (entry.get("rvScatterMs") or 0) > ELEVATED_SCATTER_MS and entry.get("rvCount", 0) >= 3:
+        elif (entry.get("rvScatterMs") or 0) > ELEVATED_SCATTER_MS and entry.get("mainSeriesCount", 0) >= 3:
             flags.append("ELEVATED_RV_SCATTER")
     return sorted(set(flags))
 
@@ -212,6 +236,12 @@ def main(argv: list[str] | None = None) -> int:
             stars[str(tic)] = record
             print(f"{number}/{len(positions)} TIC {tic}: {record['daceTarget']} ({record['identity']}, "
                   f"{record['separationArcsec']}\") HARPS-N RVs {record['harpsnRvCount']} {record['flags']}", flush=True)
+            for group, v in record["rv"].items():
+                print(f"    {group}: n={v['rvCount']} series={v['series']} main={v['mainSeries']}({v['mainSeriesCount']}) "
+                      f"span={v['baselineDays']}d sigma={v['rvScatterMs']} p2p={v['rvPeakToPeakMs']} err={v['medianRvErrorMs']}",
+                      flush=True)
+            if record["timeseriesError"]:
+                print(f"    timeseries: {record['timeseriesError']}", flush=True)
         elif number % 100 == 0:
             print(f"{number}/{len(positions)} checked, {len(stars)} with DACE data ({time.time() - started:.0f}s)", flush=True)
     if len(failures) > max(20, len(positions) // 10):
