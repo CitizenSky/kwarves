@@ -1,0 +1,142 @@
+"""K-dwarf survey: target selection, light-curve inventory, periodic search and resumable state."""
+from pathlib import Path
+import json, sys, tempfile, unittest
+from unittest import mock
+
+import numpy as np
+
+SURVEY = Path(__file__).resolve().parents[2] / 'survey'
+sys.path.insert(0, str(SURVEY))
+import config as C  # noqa: E402
+import inventory as I  # noqa: E402
+import run_survey as R  # noqa: E402
+import search as S  # noqa: E402
+import targets as T  # noqa: E402
+
+RNG = np.random.default_rng(11)
+
+
+def sector(start, sector_no, noise=4e-4, transits=()):
+    time = np.arange(start, start + 26.0, 120 / 86400)
+    time = time[(time < start + 12.5) | (time > start + 13.5)]          # orbit gap
+    flux = 1 + RNG.normal(0, noise, len(time))
+    for period, epoch, duration, depth in transits:
+        phase = (time - epoch + period / 2) % period - period / 2
+        flux[np.abs(phase) < duration / 2] -= depth
+    return {'time': time, 'flux': flux, 'sap': flux.copy(), 'sector': sector_no, 'product': f's{sector_no}',
+            'provider': 'SPOC', 'cadence_seconds': 120.0, 'crowdsap': 0.99, 'tessmag': 10.0}
+
+
+class TargetSelection(unittest.TestCase):
+    ROW = {'ID': '123', 'ra': 10.0, 'dec': -20.0, 'plx': 10.0, 'Tmag': 10.0, 'Teff': 4500, 'logg': 4.6,
+           'rad': 0.7, 'mass': 0.75, 'rho': 2.1, 'contratio': 0.01, 'GAIA': '42', 'disposition': None}
+
+    def test_k_dwarf_within_500_ly_is_kept(self):
+        target = T.to_target(self.ROW)
+        self.assertEqual(target['tic'], 123)
+        self.assertAlmostEqual(target['distanceLy'], 326.16, places=1)
+
+    def test_out_of_selection_rows_are_rejected(self):
+        for change in ({'Teff': 5400}, {'Teff': 3800}, {'logg': 3.9}, {'plx': 6.0}, {'Tmag': 13.8},
+                       {'disposition': 'DUPLICATE'}, {'plx': None}):
+            self.assertIsNone(T.to_target({**self.ROW, **change}), change)
+
+    def test_parallax_limit_is_500_ly(self):
+        self.assertAlmostEqual(1000 / C.MIN_PARALLAX_MAS * C.LY_PER_PC, 500.0, places=6)
+
+
+class Inventory(unittest.TestCase):
+    def test_best_product_per_sector(self):
+        rows = [{'provenance_name': 'QLP', 'sequence_number': 5, 'obsid': 1, 't_exptime': 1800, 'obs_id': 'a'},
+                {'provenance_name': 'SPOC', 'sequence_number': 5, 'obsid': 2, 't_exptime': 20, 'obs_id': 'b'},
+                {'provenance_name': 'SPOC', 'sequence_number': 5, 'obsid': 3, 't_exptime': 120, 'obs_id': 'c'},
+                {'provenance_name': 'TESS-SPOC', 'sequence_number': 6, 'obsid': 4, 't_exptime': 600, 'obs_id': 'd'},
+                {'provenance_name': 'QLP', 'sequence_number': 6, 'obsid': 5, 't_exptime': 600, 'obs_id': 'e'}]
+        best = I.best_per_sector(rows)
+        self.assertEqual([(b['sector'], b['obsid']) for b in best], [(5, '3'), (6, '4')])
+
+    def test_multi_sector_reports_are_not_light_curves(self):
+        rows = [{'provenance_name': 'SPOC', 'sequence_number': 16, 'obsid': 9, 't_exptime': 120,
+                 'obs_id': 'tess2019199201929-s0014-s0016-0000000028230919'}]
+        self.assertEqual(I.best_per_sector(rows), [])
+
+    def test_failed_batch_stays_pending(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            conn.executemany('INSERT INTO targets (tic, priority, distance_ly, star) VALUES (?,?,?,?)',
+                             [(1, 1, 10.0, '{}'), (2, 2, 20.0, '{}')])
+            args = mock.Mock(max_distance=None, limit=None, refresh=False)
+            with mock.patch.object(I, 'inventory_batch', side_effect=RuntimeError('MAST down')):
+                R.cmd_inventory(conn, args)
+            self.assertEqual({r[0] for r in conn.execute('SELECT state FROM targets')}, {'PENDING'})
+            with mock.patch.object(I, 'inventory_batch', return_value={1: [{'sector': 3}], 2: []}):
+                R.cmd_inventory(conn, args)
+            states = dict(conn.execute('SELECT tic, state FROM targets'))
+            self.assertEqual(states, {1: 'INVENTORIED', 2: 'NO_DATA'})
+
+
+class PeriodicSearch(unittest.TestCase):
+    STAR = {'tic': 1, 'teff': 4600, 'rstar': 0.72, 'mstar': 0.75}
+
+    def test_period_grid_keeps_phase_resolution(self):
+        t = np.array([0.0, 730.0])
+        grid = S.period_grid(t, np.array(C.DURATIONS))
+        step = np.diff(grid) / grid[:-1]
+        width = np.maximum(0.5 * S.expected_duration(grid[:-1]), C.DURATIONS[0] * 0.75)
+        # accumulated phase error over the baseline stays below duration / oversample
+        self.assertTrue(np.all(step * 730.0 <= width / C.OVERSAMPLE * 1.0001))
+        self.assertLess(len(grid), C.MAX_FREQUENCIES)
+
+    def test_injected_planet_is_found(self):
+        planet = (3.4567, 1003.2, 0.09, 1.5e-3)
+        products = [sector(1000.0, 1, transits=[planet]), sector(1027.0, 2, transits=[planet])]
+        signals, _ = S.bls_signals(S.flatten(products))
+        self.assertTrue(signals)
+        self.assertAlmostEqual(signals[0]['period'], planet[0], delta=0.005)
+
+    def test_single_deep_event_does_not_mask_a_periodic_planet(self):
+        planet = (5.1, 1002.0, 0.1, 1.2e-3)
+        eclipse = (1e6, 1019.0, 0.2, 1.2e-2)          # one deep isolated event
+        products = [sector(1000.0, 1, transits=[planet, eclipse]), sector(1027.0, 2, transits=[planet])]
+        signals, info = S.bls_signals(S.flatten(products))
+        self.assertTrue(info['maskedSingleEvents'])
+        self.assertAlmostEqual(info['maskedSingleEvents'][0]['time'], 1019.0, delta=0.2)
+        self.assertTrue(signals)
+        self.assertAlmostEqual(signals[0]['period'], planet[0], delta=0.01)
+
+    def test_pure_noise_gives_no_candidate(self):
+        products = [sector(1000.0, 1), sector(1027.0, 2)]
+        record = S.search_products(products, self.STAR)
+        self.assertNotIn(record['status'], ('CANDIDATE',))
+        self.assertEqual(record['signals'], [])
+
+    def test_two_isolated_dips_are_not_a_periodic_candidate(self):
+        dips = [(1e6, 1010.0, 0.2, 2.5e-3), (1e6, 1110.0, 0.2, 2.5e-3)]
+        products = [sector(1000.0, 1, transits=dips[:1]), sector(1100.0, 2, transits=dips[1:])]
+        record = S.search_products(products, self.STAR)
+        self.assertFalse([s for s in record['signals'] if s['status'] == 'CANDIDATE'])
+
+    def test_vetting_needs_three_transits(self):
+        dips = [(100.0, 1010.0, 0.2, 2.5e-3)]
+        flat = S.flatten([sector(1000.0, 1, transits=dips), sector(1100.0, 2, transits=dips)])
+        signal = {'period': 100.0, 'epoch': 1010.0, 'duration': 0.2, 'snr': 30.0, 'sde': 10.0}
+        vetted = S.vet(flat, signal, self.STAR)
+        self.assertEqual(vetted['detectedEvents'], 2)
+        self.assertIn('ONLY_TWO_TRANSITS', vetted['flags'])
+        self.assertEqual(vetted['status'], 'WEAK')
+
+    def test_saturated_star_is_never_a_candidate(self):
+        planet = (3.4567, 1003.2, 0.09, 1.5e-3)
+        products = [{**sector(1000.0, 1, transits=[planet]), 'tessmag': 4.0},
+                    {**sector(1027.0, 2, transits=[planet]), 'tessmag': 4.0}]
+        record = S.search_products(products, self.STAR)
+        self.assertTrue(record['signals'])
+        self.assertEqual(record['signals'][0]['status'], 'REVIEW')
+        self.assertNotEqual(record['status'], 'CANDIDATE')
+
+    def test_no_products_is_no_data(self):
+        self.assertEqual(S.search_products([], self.STAR)['status'], 'NO_DATA')
+
+
+if __name__ == '__main__':
+    unittest.main()
