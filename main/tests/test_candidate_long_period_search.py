@@ -50,6 +50,14 @@ class LongPeriodGridTest(unittest.TestCase):
         self.assertLess(step.max(), self.ms.LONG_PERIOD_DURATIONS.min() / 1500.0 * 1.05)
         self.assertLessEqual(self.ms.build_coarse_period_grid(time, 5200.0, 0.85).max(), self.ms.MAX_PERIOD)
 
+    def test_hz_class_keeps_the_outer_optimistic_zone(self):
+        hz = self.ms.compute_hz(5000.0, 0.8)
+        outer = (hz.cons_outer_d + hz.opt_outer_d) / 2
+        self.assertEqual(self.ms.compute_hz_class(5000.0, 0.8, outer), "OPT_HZ_AUSSEN")
+        self.assertEqual(self.ms.compute_hz_class(5000.0, 0.8, hz.opt_outer_d * 1.1), "ZU_KALT")
+        self.assertEqual(self.ms.normalize_hz_class("opt_hz_aussen"), "OPT_HZ_AUSSEN")
+        self.assertIn("OPT_HZ_AUSSEN", self.ms.REVISIT_HZ_CLASSES)
+
     def test_short_baseline_has_no_long_grid(self):
         self.assertEqual(len(self.ms.build_long_period_grid(np.array([0.0, 54.0]), 4500.0, 0.7)), 0)
 

@@ -28,11 +28,12 @@ Wirtsstern als ExoFOP-bereit gelten können.
 
 ## Offene Punkte (Entscheidung nötig)
 
-1. **Optimistische HZ außen.** `masterscript_v2.compute_hz_class` (genutzt von
-   `publish_reassessment_v3.py`) und `dashboard/src/logic/habitableZone.js` zählen die äußere
-   optimistische HZ (Maximum Greenhouse bis Early Mars) als `ZU_KALT`. `earth_similarity.py`,
-   `single_transit_search.py`, `evidence_vetting.py` und andere zählen sie zur HZ. Derzeit liegt
-   kein Kandidat dort. Für lange Perioden aus dem Survey sollte die Definition einheitlich sein.
+1. **Optimistische HZ außen (erledigt).** Die HZ ist jetzt überall gleich definiert: konservative HZ
+   plus beide optimistischen Ränder (`KONSERVATIVE_HZ`, `OPT_HZ_INNEN`, `OPT_HZ_AUSSEN`, Kopparapu
+   2014 von Recent Venus bis Early Mars). Geändert wurden `masterscript_v2.compute_hz_class` und
+   `normalize_hz_class` (vorher `OPT_HZ_AUSSEN` → `ZU_KALT`), die HZ-Revisit-Liste, die
+   Sortierungen, die HZ-Follow-ups in `special/`, die violette Markierung in
+   `build_dashboard_data.py` und `dashboard/src/logic/habitableZone.js`.
 2. **Sternmasse für die HZ-Perioden.** Die Matrix nutzt die Schätzung M ≈ 0,95·R^0,8, die
    Erdähnlichkeit die TIC-Masse. Bei 7 Kandidaten weichen die HZ-Zonen deshalb voneinander ab
    (z. B. `KONSERVATIVE_HZ` gegen `OPT_HZ_INNEN`).
