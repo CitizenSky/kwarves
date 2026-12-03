@@ -50,6 +50,17 @@ Das sind rund 108 700 Sterne. Die Reihenfolge geht nach Entfernung, die nächste
 5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`. Von dort
    werden sie in das Dashboard übernommen.
 
+## Korrekturen aus der Code-Prüfung (Version 1.1.0)
+
+| Fehler | Folge | Korrektur |
+|---|---|---|
+| Ein 2-Tage-Trendfenster für alle Perioden | Transite von 6–11 h, also HZ-Transite, verloren 20–45 % ihrer Tiefe | Lange Transitdauern werden in einer 4-Tage-Trendbereinigung gesucht und geprüft (Tiefe bleibt zu 93–100 % erhalten) |
+| QLP-Lichtkurven nicht um Nachbarlicht korrigiert | Tiefen und Radien zu klein, QLP- und SPOC-Sektoren widersprachen sich | Korrektur mit dem TIC-Kontaminationsverhältnis |
+| Netzwerkfehler zählten als Fehlversuch | Bei einem MAST-Ausfall konnten Sterne nach 3 Versuchen dauerhaft herausfallen oder einzelne Sektoren still fehlen | Netzwerkfehler lassen den Stern in der Warteschlange; nach 25 in Folge hält der Lauf an |
+| BLS-Treffer ohne Datenpunkte im Transit | Absturz, der Stern wurde als `ERROR` markiert | Abgefangen |
+| `search --redo` ignorierte `--max-distance` | Neu-Rechnung aller Entfernungen | Behoben |
+| `inventory --refresh` übersprang fertige Sterne | Neue TESS-Sektoren erreichten durchsuchte Sterne nie | Fertige Sterne mit neuen Sektoren kommen zurück in die Warteschlange |
+
 ## Ergebnisstatus pro Stern
 
 | Status | Bedeutung |
@@ -82,6 +93,8 @@ python3 survey/run_survey.py export
   `--state`.
 - Neue TESS-Sektoren holt `inventory --refresh`. Danach `search` erneut starten.
 - `search --redo` durchsucht Sterne neu, die mit einer älteren Pipeline-Version gelaufen sind.
+- `inventory --refresh` prüft alle Sterne auf neue TESS-Sektoren. Fertige Sterne mit neuen Daten
+  kommen zurück in die Warteschlange.
 
 ## Laufzeit
 

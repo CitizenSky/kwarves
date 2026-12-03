@@ -38,6 +38,7 @@ import config as C  # noqa: E402
 
 STATES = ('PENDING', 'INVENTORIED', 'NO_DATA', 'DONE', 'ERROR')
 MAX_ATTEMPTS = 3
+MAX_CONSECUTIVE_NETWORK_ERRORS = 25   # MAST down: stop instead of cycling through every star
 DETECTIONS_FILE = C.DATA / 'detections.json'
 
 
@@ -81,9 +82,11 @@ def cmd_inventory(conn: sqlite3.Connection, args) -> None:
     import inventory as I
     where = 'state = ?' + (' AND distance_ly <= ?' if args.max_distance else '')
     params: list[Any] = ['PENDING'] + ([args.max_distance] if args.max_distance else [])
-    if args.refresh:  # new TESS sectors: re-inventory stars without data as well
-        where = "state IN ('PENDING','NO_DATA')" + (' AND distance_ly <= ?' if args.max_distance else '')
+    if args.refresh:  # new TESS sectors: re-inventory every star that is not waiting for its search
+        where = "state IN ('PENDING','NO_DATA','DONE')" + (' AND distance_ly <= ?' if args.max_distance else '')
         params = params[1:]
+    previous = {tic: (state, json.loads(obs) if obs else []) for tic, state, obs in
+                conn.execute(f'SELECT tic, state, observations FROM targets WHERE {where}', params)}
     tics = [r[0] for r in conn.execute(f'SELECT tic FROM targets WHERE {where} ORDER BY priority', params)]
     if args.limit:
         tics = tics[:args.limit]
@@ -97,9 +100,13 @@ def cmd_inventory(conn: sqlite3.Connection, args) -> None:
             failed += len(batch)
             print(f'  batch {start}: {exc} -> stays pending', flush=True)
             continue
+        def new_state(tic: int, obs: list[dict]) -> str:
+            state, before = previous.get(tic, ('PENDING', []))
+            if state == 'DONE' and {o['sector'] for o in obs} <= {o['sector'] for o in before}:
+                return 'DONE'                      # nothing new: keep the result
+            return 'INVENTORIED' if obs else 'NO_DATA'
         conn.executemany('UPDATE targets SET state=?, observations=?, sectors=?, updated_at=? WHERE tic=?',
-                         [('INVENTORIED' if obs else 'NO_DATA', json.dumps(obs), len(obs), now(), tic)
-                          for tic, obs in found.items()])
+                         [(new_state(tic, obs), json.dumps(obs), len(obs), now(), tic) for tic, obs in found.items()])
         conn.commit()
         print(f'  {min(start + len(batch), len(tics))}/{len(tics)}', flush=True)
     print(f'inventory done, {failed} stars stay pending after MAST errors')
@@ -117,7 +124,9 @@ def process_star(tic: int, star: dict, observations: list[dict], cache: str) -> 
         products, errors = [], []
         for item in files:
             try:
-                products.append(S.load_product(I.download(item, folder), tic))
+                products.append(S.load_product(I.download(item, folder), tic, star.get('contratio')))
+            except I.NetworkError:
+                raise                 # retry the whole star later instead of silently losing a sector
             except Exception as exc:  # one unreadable sector does not stop the star
                 errors.append({'sector': item['sector'], 'error': str(exc)[:200]})
         record = S.search_products(products, star)
@@ -141,18 +150,20 @@ def _clean(value: Any) -> Any:
 
 
 def cmd_search(conn: sqlite3.Connection, args) -> None:
-    where = "(state = 'INVENTORIED' OR (state = 'ERROR' AND attempts < ?))"
+    where = "(state = 'INVENTORIED' OR (state = 'ERROR' AND attempts < ?)"
     params: list[Any] = [MAX_ATTEMPTS]
+    if args.redo:
+        where += " OR (state = 'DONE' AND (version IS NULL OR version != ?))"
+        params.append(C.VERSION)
+    where += ')'
     if args.max_distance:
         where += ' AND distance_ly <= ?'
         params.append(args.max_distance)
-    if args.redo:
-        where = f"({where} OR (state = 'DONE' AND (version IS NULL OR version != ?)))"
-        params.append(C.VERSION)
     rows = conn.execute(f'SELECT tic, star, observations FROM targets WHERE {where} ORDER BY priority'
                         + (f' LIMIT {int(args.limit)}' if args.limit else ''), params).fetchall()
     print(f'search of {len(rows)} stars with {args.workers} workers', flush=True)
-    started, done = time.time(), 0
+    import inventory as I
+    started, done, network_errors, consecutive = time.time(), 0, 0, 0
     with ProcessPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futures = {pool.submit(process_star, tic, json.loads(star), json.loads(obs), str(args.cache)): tic
                    for tic, star, obs in rows}
@@ -166,6 +177,13 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
                                     last_error=NULL, updated_at=? WHERE tic=?''',
                                  (record['status'], json.dumps(record, separators=(',', ':')), C.VERSION, now(), tic))
                     label = record['status']
+                    consecutive = 0
+                except I.NetworkError as exc:  # MAST unreachable: stays queued, no attempt used
+                    network_errors += 1
+                    consecutive += 1
+                    conn.execute("UPDATE targets SET state='INVENTORIED', last_error=?, updated_at=? WHERE tic=?",
+                                 (str(exc)[-500:], now(), tic))
+                    label = f'NETWORK {exc}'[:120]
                 except Exception as exc:
                     conn.execute('''UPDATE targets SET state='ERROR', attempts=attempts+1, last_error=?, updated_at=?
                                     WHERE tic=?''', (''.join(traceback.format_exception_only(exc))[-500:], now(), tic))
@@ -173,6 +191,14 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
                 conn.commit()
                 rate = done / max(time.time() - started, 1) * 3600
                 print(f'{done}/{len(rows)} TIC {tic}: {label}  ({rate:.0f} stars/h)', flush=True)
+                if consecutive >= MAX_CONSECUTIVE_NETWORK_ERRORS:
+                    print(f'MAST unreachable ({consecutive} network errors in a row) - stopping; run search again later',
+                          flush=True)
+                    for pending in futures:
+                        pending.cancel()
+                    break
+            if network_errors:
+                print(f'{network_errors} stars hit MAST network errors and stay queued - run search again', flush=True)
         except KeyboardInterrupt:
             print('interrupted - finished stars are saved, restart to continue', flush=True)
             for future in futures:
@@ -217,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('init'); p.add_argument('--targets', type=Path, default=C.TARGETS_FILE)
     p = sub.add_parser('inventory'); p.add_argument('--max-distance', type=float); p.add_argument('--limit', type=int)
-    p.add_argument('--refresh', action='store_true', help='also re-check stars without data (new sectors)')
+    p.add_argument('--refresh', action='store_true', help='new TESS sectors: re-check all stars, re-queue those with new data')
     p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
     p.add_argument('--limit', type=int); p.add_argument('--cache', type=Path, default=C.DEFAULT_CACHE)
     p.add_argument('--redo', action='store_true', help='also re-run stars searched with an older version')
