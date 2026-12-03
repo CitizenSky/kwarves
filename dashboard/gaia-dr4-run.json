@@ -1,0 +1,27 @@
+{
+  "targets": 2041,
+  "completed_at_utc": "2026-12-03T21:36:38.530260+00:00",
+  "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "schema": "gaiadr4",
+  "missing_tables": [],
+  "dr4_outcomes": {
+    "NO_STRONG_CATALOGUE_INDICATOR": 1494,
+    "EXOPLANET_CANDIDATE_REPORTED": 33,
+    "NSS_SOLUTION_REPORTED": 421,
+    "ASTROMETRY_NEEDS_REVIEW": 84,
+    "GAIA_SOURCE_UNRESOLVED": 9
+  },
+  "comparison_outcomes": {
+    "DR3_ANOMALY_NOT_CONFIRMED": 1448,
+    "CONSISTENT_NO_COMPANION_INDICATOR": 46,
+    "NEW_DR4_COMPANION_SOLUTION": 305,
+    "COMPANION_CONFIRMED_BY_BOTH": 149,
+    "PERSISTENT_ASTROMETRIC_ANOMALY": 76,
+    "DR4_NOT_AVAILABLE": 9,
+    "DR3_SOLUTION_NOT_IN_DR4": 8
+  },
+  "epoch_outcomes": {},
+  "epoch_errors": [],
+  "limitations_de": "Gaia-DR4-Katalogprüfung neben DR3. Auffällige Astrometrie kann durch stellare Begleiter, Überlagerung oder Messprobleme entstehen. Ein erdgroßer Planet ist astrometrisch nicht messbar; unauffällige Werte schließen kleine Planeten nicht aus. Keine Evidenzpunkte.",
+  "manifest_sha256": "9403697e726dedb7c49fadc4606bc250e5c85ce0fe53f72ab74091252b0214e3"
+}
