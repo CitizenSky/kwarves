@@ -1258,8 +1258,6 @@ def compute_final_decision(
     # === Step 4: Folded Light Curve Assessment ===
     transit_shape = clean_text((matrix or {}).get("transit_shape")).upper()
     depth_stability = clean_text((matrix or {}).get("depth_stability")).upper()
-    valid_shapes = {"U_SHAPED", "BOX", "BOX_SHAPED", "TRAPEZOID", "PLAUIBLE"}
-    has_valid_shape = transit_shape in valid_shapes or not transit_shape
     has_bad_shape = transit_shape in {"INVERTED", "NOISE", "SPURIOUS", "IRREGULAR", "INVALID"}
     is_unknown_shape = transit_shape in {"UNKNOWN", ""}
     is_unstable_depth = depth_stability in {"UNSTABLE", "HIGH_VARIABILITY"}
@@ -1926,18 +1924,13 @@ def build_multi_method_evidence(
     evidence_score: float | None,
     hz: str,
     is_violet: bool,
+    catalogue_status: str = "NOT_CHECKED",
 ) -> dict[str, Any]:
     flags: list[dict[str, Any]] = []
 
     visible_transits = safe_int_or_none(matrix.get("visible_transits")) or safe_int(merged.get("visible_transits"))
-    total_transits = safe_int_or_none(matrix.get("n_transits")) or safe_int(merged.get("transit_count"))
     products_available = bool(monitor_result.get("productsAvailable"))
     sectors_available = bool(observed_sectors)
-    transit_shape = clean_text(matrix.get("transit_shape")).upper()
-    depth_stability = clean_text(matrix.get("depth_stability")).upper()
-    sap_pdcsap = clean_text(matrix.get("sap_pdcsap_match")).upper()
-    odd_even = clean_text(matrix.get("odd_even_result")).upper()
-    secondary = clean_text(matrix.get("secondary_eclipse")).upper()
     rotation_risk = clean_text(matrix.get("rotation_risk")).upper()
     text = " ".join(clean_text(value).upper() for value in (
         merged.get("status"),
@@ -2023,9 +2016,19 @@ def build_multi_method_evidence(
         or "ECLIPSING_BINARY" in text
         or " EB" in f" {text}"
     )
-    if "FALSE_POSITIVE" in text or "EB_RISK" in text or "ECLIPSING_BINARY" in text:
+    # The catalogue cross-match (catalogue_identity: TOI/NASA by TIC and ephemeris) is authoritative; the
+    # free-text search below only adds hints. Before, known hosts and confirmed planets were reported as
+    # NO_KNOWN_MATCH, which also made them eligible for "clean for ExoFOP".
+    catalogue_status = clean_text(catalogue_status).upper()
+    if catalogue_status == "CATALOGUE_FALSE_POSITIVE" or "FALSE_POSITIVE" in text or "EB_RISK" in text or "ECLIPSING_BINARY" in text:
         known_object_status = "KNOWN_FP_OR_EB"
-        flags.append(_method_flag("known_object", known_object_status, "weaken", "Known-object text indicates FP/EB risk.", 10))
+        flags.append(_method_flag("known_object", known_object_status, "weaken", "Catalogue or known-object text indicates FP/EB risk.", 10))
+    elif catalogue_status == "CONFIRMED_PLANET":
+        known_object_status = "KNOWN_PLANET"
+        flags.append(_method_flag("known_object", known_object_status, "neutral", "Signal matches a catalogued confirmed/validated planet.", 55))
+    elif catalogue_status == "HOST_ONLY":
+        known_object_status = "KNOWN_MATCH_REVIEW"
+        flags.append(_method_flag("known_object", known_object_status, "neutral", "Known planet host; the signal is not matched to the catalogued planet and needs review.", 55))
     elif known_match:
         known_object_status = "KNOWN_MATCH_REVIEW"
         flags.append(_method_flag("known_object", known_object_status, "neutral", "Known-object catalog match exists and needs explicit review.", 55))
@@ -2345,7 +2348,6 @@ def build_candidate(
     sap_pdcsap_match = clean_text(matrix.get("sap_pdcsap_match"))
     odd_even_result = clean_text(matrix.get("odd_even_result"))
     rotation_risk = clean_text(matrix.get("rotation_risk"))
-    matrix_transits = safe_int_or_none(matrix.get("n_transits"))
     matrix_visible_transits = safe_int_or_none(matrix.get("visible_transits"))
     # Matrix is the single published decision. Supplemental reports remain
     # visible as evidence and cannot silently replace status, score or ephemeris.
@@ -2400,6 +2402,7 @@ def build_candidate(
         evidence_score=native_metrics.get("evidence_score", evidence_score),
         hz=hz_status,
         is_violet=is_violet,
+        catalogue_status=(analysis_integration.get("catalogue") or {}).get("status", "NOT_CHECKED"),
     )
     if native_metrics:
         multi_method['ttvStatus'] = 'NOT_RECOMPUTED_AFTER_NATIVE_REASSESSMENT'

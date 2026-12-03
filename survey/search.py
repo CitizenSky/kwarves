@@ -34,8 +34,13 @@ PLANET_RADIUS_LIMIT = 22.0     # Earth radii; deeper signals are almost always e
 
 # ----------------------------------------------------------------------------------------- loading
 
-def load_product(path: Path, tic: int) -> dict[str, Any]:
-    """SPOC (PDCSAP) or FFI (TESS-SPOC PDCSAP, QLP SYS_RM_FLUX) light curve in the common product format."""
+def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[str, Any]:
+    """SPOC (PDCSAP) or FFI (TESS-SPOC PDCSAP, QLP SYS_RM_FLUX) light curve in the common product format.
+
+    SPOC and TESS-SPOC PDCSAP are corrected for the light of neighbour stars, QLP is not: its flux is
+    corrected here with the TIC contamination ratio c (flux of neighbours / target), f -> f (1 + c) - c,
+    so that depths, radii and the depth comparison between sectors agree across pipelines.
+    """
     from astropy.io import fits
     with fits.open(path, memmap=False) as hdul:
         header, data = hdul[0].header, hdul[1].data
@@ -59,7 +64,10 @@ def load_product(path: Path, tic: int) -> dict[str, Any]:
         keep = flux - 1 < 5 * sigma if np.isfinite(sigma) else np.ones(len(flux), bool)
         name = Path(path).name
         provider = 'QLP' if '_qlp_' in name else 'TESS-SPOC' if 'tess-spoc' in name else 'SPOC'
-        return {'time': time[keep], 'flux': flux[keep], 'sap': sap[keep], 'sector': int(header['SECTOR']),
+        diluted = provider == 'QLP' and contratio is not None and math.isfinite(contratio) and contratio > 0
+        if diluted:
+            flux, sap = flux * (1 + contratio) - contratio, sap * (1 + contratio) - contratio
+        return {'dilutionCorrected': bool(diluted), 'time': time[keep], 'flux': flux[keep], 'sap': sap[keep], 'sector': int(header['SECTOR']),
                 'product': name, 'provider': provider,
                 'cadence_seconds': float(np.median(np.diff(time)) * 86400),
                 'crowdsap': S._header_number(hdul[1].header, 'CROWDSAP'),
@@ -68,10 +76,12 @@ def load_product(path: Path, tic: int) -> dict[str, Any]:
 
 # ------------------------------------------------------------------------------------ periodic BLS
 
-def flatten(products: list[dict]) -> list[dict]:
+def flatten(products: list[dict], trend_days: float | None = None) -> list[dict]:
+    """Per-sector trend removal. The 2-d default window keeps transits up to ~4 h; long (HZ) transits of
+    6-11 h lose 20-45 % of their depth in it, so long-period searches use C.LONG_TREND_DAYS (4 d)."""
     out = []
     for product in products:
-        t, f = P.prepare(product['time'], product['flux'])
+        t, f = P.prepare(product['time'], product['flux'], trend_days)
         out.append({**product, 'time': t, 'flux': f, 'sap': np.interp(t, product['time'], product['sap'])})
     return out
 
@@ -169,7 +179,8 @@ def _rebin(x: np.ndarray, y: np.ndarray, e: np.ndarray, minutes: float) -> tuple
     return np.add.reduceat(w * x, idx) / sw, np.add.reduceat(w * y, idx) / sw, 1 / np.sqrt(sw)
 
 
-def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarray) -> dict[str, np.ndarray]:
+def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarray,
+                  y_long: np.ndarray | None = None, e_long: np.ndarray | None = None) -> dict[str, np.ndarray]:
     """BLS in period segments, each with only the plausible durations and a matching bin width.
 
     A K-dwarf transit lasts about D(P) = 13 h (P/1 yr)^(1/3) rho^(-1/3); durations between 0.5 D (grazing,
@@ -189,7 +200,9 @@ def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarr
             use = durations[[int(np.argmin(np.abs(durations - lo_d)))]]
             use = use[use < 0.3 * lo] if (use < 0.3 * lo).any() else durations[:1]
         width = max(C.BIN_MINUTES, float(use.min()) * 1440 / 6)
-        xb, yb, eb = _rebin(x, y, e, width) if width > C.BIN_MINUTES * 1.2 else (x, y, e)
+        long_trend = y_long is not None and float(use.max()) >= C.LONG_TREND_MIN_DURATION
+        ys, es = (y_long, e_long) if long_trend else (y, e)
+        xb, yb, eb = _rebin(x, ys, es, width) if width > C.BIN_MINUTES * 1.2 else (x, ys, es)
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
             result = BoxLeastSquares(xb, yb, dy=eb).power(periods[sel], use, objective='snr', oversample=C.BLS_PHASE_OVERSAMPLE)
@@ -198,16 +211,23 @@ def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarr
     return {k: np.concatenate(v) if v else np.array([]) for k, v in parts.items()}
 
 
-def bls_signals(products: list[dict]) -> tuple[list[dict], dict]:
+def bls_signals(products: list[dict], long_products: list[dict] | None = None) -> tuple[list[dict], dict]:
     """Iterative BLS on the flattened, binned light curve.
 
     Each peak must be periodic: at least two transit epochs with data and a combined SNR without the
     strongest epoch of at least half the detection threshold. A peak carried by one deep event (an
     eclipse, a long-period planet, a systematic) is masked and the search repeats; such events are
     left to the single-transit search. Accepted signals are masked as well (multi-planet systems).
+    long_products: the same light curves flattened with the long trend window; period segments with
+    long durations are searched in them (both share the time stamps).
     """
     t, f = _stitched(products)
     tb, fb, eb = _binned(t, f, C.BIN_MINUTES)
+    fl = el = None
+    if long_products is not None:
+        t2, f2 = _stitched(long_products)
+        if len(t2) == len(t) and np.array_equal(t2, t):
+            _, fl, el = _binned(t2, f2, C.BIN_MINUTES)
     durations = np.array(C.DURATIONS)
     periods = period_grid(tb, durations)
     info = {'points': int(len(t)), 'binnedPoints': int(len(tb)), 'baselineDays': round(float(t.max() - t.min()), 2),
@@ -222,7 +242,8 @@ def bls_signals(products: list[dict]) -> tuple[list[dict], dict]:
         x, y, e = tb[mask], fb[mask], eb[mask]
         if len(x) < 200 or len(signals) >= C.MAX_SIGNALS:
             break
-        result = segmented_bls(x, y, e, periods)
+        yl, ell = (fl[mask], el[mask]) if fl is not None else (None, None)
+        result = segmented_bls(x, y, e, periods, yl, ell)
         power = result['power']
         if not len(power) or not np.isfinite(power).any():
             break
@@ -231,7 +252,10 @@ def bls_signals(products: list[dict]) -> tuple[list[dict], dict]:
         depth, snr = float(result['depth'][i]), float(result['depth_snr'][i])
         if snr < C.DETECTION_SNR or depth <= 0:
             break
-        rows = epoch_depths(x, y, e, period, epoch, duration)
+        long_trend = yl is not None and duration >= C.LONG_TREND_MIN_DURATION
+        rows = epoch_depths(x, yl if long_trend else y, ell if long_trend else e, period, epoch, duration)
+        if not rows:   # peak without in-transit data (edge case): nothing to vet
+            break
         loo = leave_one_out_snr(rows)
         if len(rows) < C.MIN_TRANSITS or loo < C.DETECTION_SNR / 2:
             if len(info['maskedSingleEvents']) >= C.MAX_MASKED_EVENTS:
@@ -302,8 +326,10 @@ def search_products(products: list[dict], star: dict) -> dict[str, Any]:
         record['status'] = 'NO_DATA'
         return record
     flat = flatten(products)
-    signals, record['search'] = bls_signals(flat)
-    record['signals'] = [vet(flat, signal, star, record['flags']) for signal in signals]
+    flat_long = flatten(products, C.LONG_TREND_DAYS)
+    signals, record['search'] = bls_signals(flat, flat_long)
+    record['signals'] = [vet(flat_long if signal['duration'] >= C.LONG_TREND_MIN_DURATION else flat,
+                             signal, star, record['flags']) for signal in signals]
     mask = [{'period': s['period'], 'epoch': s['epoch'], 'duration': s['duration']} for s in record['signals']]
     single = S.search_star(products, tic=int(star['tic']), teff=star.get('teff'), rstar=star.get('rstar'),
                            mstar=star.get('mstar'), mask=mask or None)

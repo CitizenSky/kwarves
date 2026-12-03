@@ -75,6 +75,75 @@ class Inventory(unittest.TestCase):
             self.assertEqual(states, {1: 'INVENTORIED', 2: 'NO_DATA'})
 
 
+class RefreshAndNetwork(unittest.TestCase):
+    def test_refresh_requeues_only_stars_with_new_sectors(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            old = json.dumps([{'sector': 1}])
+            conn.executemany("INSERT INTO targets (tic, priority, distance_ly, star, state, observations) VALUES (?,?,?,?,?,?)",
+                             [(1, 1, 10.0, '{}', 'DONE', old), (2, 2, 20.0, '{}', 'DONE', old), (3, 3, 30.0, '{}', 'NO_DATA', '[]')])
+            args = mock.Mock(max_distance=None, limit=None, refresh=True)
+            found = {1: [{'sector': 1}], 2: [{'sector': 1}, {'sector': 70}], 3: [{'sector': 70}]}
+            with mock.patch.object(I, 'inventory_batch', return_value=found):
+                R.cmd_inventory(conn, args)
+            states = dict(conn.execute('SELECT tic, state FROM targets'))
+            self.assertEqual(states, {1: 'DONE', 2: 'INVENTORIED', 3: 'INVENTORIED'})
+
+    def test_network_errors_are_recognised(self):
+        import urllib.error
+        self.assertTrue(I._network(urllib.error.URLError('down')))
+        self.assertTrue(I._network(urllib.error.HTTPError('u', 503, 'busy', {}, None)))
+        self.assertTrue(I._network(TimeoutError()))
+        self.assertFalse(I._network(urllib.error.HTTPError('u', 404, 'missing', {}, None)))
+        self.assertFalse(I._network(ValueError('bad file')))
+
+    def test_download_failure_from_network_raises_network_error(self):
+        import urllib.error
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch('urllib.request.urlretrieve', side_effect=urllib.error.URLError('down')):
+            with self.assertRaises(I.NetworkError):
+                I.download({'filename': 'x_lc.fits', 'uri': 'mast:x'}, folder)
+            self.assertFalse(list(Path(folder).iterdir()))   # no partial file left
+
+
+class LightCurves(unittest.TestCase):
+    def _fits(self, folder, name, flux):
+        from astropy.io import fits
+        time = np.arange(1000.0, 1027.0, 600 / 86400)
+        cols = [fits.Column(name='TIME', format='D', array=time),
+                fits.Column(name='SYS_RM_FLUX', format='D', array=np.full(len(time), flux)),
+                fits.Column(name='SAP_FLUX', format='D', array=np.full(len(time), flux)),
+                fits.Column(name='QUALITY', format='J', array=np.zeros(len(time), int))]
+        flux_arr = flux * (1 + np.random.default_rng(2).normal(0, 1e-4, len(time)))
+        flux_arr[100:110] = flux * 0.99          # 1 % dip as observed (diluted)
+        cols[1] = fits.Column(name='SYS_RM_FLUX', format='D', array=flux_arr)
+        hdu0 = fits.PrimaryHDU(); hdu0.header['TICID'] = 7; hdu0.header['SECTOR'] = 40
+        path = Path(folder) / name
+        fits.HDUList([hdu0, fits.BinTableHDU.from_columns(cols)]).writeto(path)
+        return path
+
+    def test_qlp_depth_is_corrected_for_neighbour_light(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = self._fits(folder, 'hlsp_qlp_tess_ffi_s0040-0000000000000007_tess_v01_llc.fits', 1000.0)
+            plain = S.load_product(path, 7)
+            corrected = S.load_product(path, 7, contratio=0.5)
+            self.assertFalse(plain['dilutionCorrected'])
+            self.assertTrue(corrected['dilutionCorrected'])
+            dip = lambda p: 1 - float(np.median(p['flux'][100:110]))
+            self.assertAlmostEqual(dip(plain), 0.01, places=3)
+            self.assertAlmostEqual(dip(corrected), 0.015, places=3)   # 1 % * (1 + 0.5)
+
+    def test_long_transit_keeps_its_depth_in_the_long_trend_window(self):
+        product = sector(1000.0, 1, noise=3e-4)
+        center, duration, depth = 1006.0, 0.42, 4e-4
+        product['flux'][np.abs(product['time'] - center) < duration / 2] -= depth
+        short = S.flatten([product])[0]
+        long = S.flatten([product], C.LONG_TREND_DAYS)[0]
+        measure = lambda p: S.P.event(p['time'], p['flux'], center, duration)['depth'] / depth
+        self.assertLess(measure(short), 0.8)
+        self.assertGreater(measure(long), 0.85)
+
+
 class PeriodicSearch(unittest.TestCase):
     STAR = {'tic': 1, 'teff': 4600, 'rstar': 0.72, 'mstar': 0.75}
 

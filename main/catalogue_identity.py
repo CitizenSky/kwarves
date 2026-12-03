@@ -9,6 +9,22 @@ import re
 PUBLISHED_VALIDATIONS = Path(__file__).resolve().parents[1] / 'special/catalogue/published_validations.json'
 
 PERIOD_TOLERANCE = .001  # TIC must match exactly; period agreement within 0.1%.
+ALIAS_RATIOS = (2.0, 3.0, 0.5, 1 / 3)  # local period / catalogue period; BLS often locks onto these
+
+
+def _alias_hints(period: float, entries: list[dict]) -> list[dict]:
+    """Catalogue planets whose period is an integer alias of the local one. Information only: a true
+    2:1 or 3:1 resonant planet is possible, so the catalogue status is not changed."""
+    hints = []
+    for entry in entries:
+        known = entry.get("period")
+        if period <= 0 or not known:
+            continue
+        for ratio in ALIAS_RATIOS:
+            if abs(period / known - ratio) / ratio <= PERIOD_TOLERANCE * 2:
+                hints.append({"name": entry.get("name") or entry.get("toi") or "", "toi": entry.get("toi") or "",
+                              "cataloguePeriodDays": known, "periodRatio": round(ratio, 4)})
+    return hints
 
 
 def load_catalogue_sources(root: Path, tics: list[int]) -> dict:
@@ -78,6 +94,8 @@ def identify_catalogue(candidate: dict, record: dict | None) -> dict:
         status, label = "TOI_UNCLASSIFIED", "TOI ohne eindeutigen Katalogstatus"
     elif entries:
         status, label = "HOST_ONLY", "Bekanntes System; lokales Signal nicht zugeordnet"
+        if _alias_hints(period, entries):
+            label += "; Periode ist ein Vielfaches/Bruchteil eines bekannten Planeten (möglicher Alias)"
     elif data.get("sources"):
         status, label = "NO_MATCH", "Kein passender Katalogeintrag"
     else:
@@ -86,5 +104,6 @@ def identify_catalogue(candidate: dict, record: dict | None) -> dict:
             "toiIds": sorted({entry["toi"] for entry in matching if entry["toi"]}), "dispositions": dispositions,
             "cataloguePeriodsDays": sorted({entry["period"] for entry in matching}), "periodToleranceFraction": PERIOD_TOLERANCE,
             "validationReferences": [e["validationReference"] for e in matching if e.get("validationReference")],
+            "periodAliasOf": _alias_hints(period, entries) if not matching else [],
             "matchBasis": "Exact TIC and compatible period; not a new confirmation", "sources": data.get("sources") or [],
             "sourceUrl": f"https://exofop.ipac.caltech.edu/tess/target.php?id={int(candidate['TIC'])}"}

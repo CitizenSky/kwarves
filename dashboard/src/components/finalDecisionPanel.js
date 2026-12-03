@@ -1,6 +1,7 @@
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { tr } from '../i18n.js';
+import { knownObjectStatusOf } from '../logic/knownObject.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
 import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 
@@ -181,7 +182,7 @@ function renderMultiMethodEvidence(candidate) {
     ["TTV", candidate.ttvStatus || candidate.ttv_status],
     [tr("Gaia-Astrometrie", "Gaia astrometry", "Astrométrie Gaia"), candidate.gaiaAstrometryStatus || candidate.gaia_astrometry_status],
     [tr("Variabilität", "Variability", "Variabilité"), candidate.variabilityStatus || candidate.variability_status],
-    [tr("Bekanntes Objekt", "Known object", "Objet connu"), candidate.knownObjectStatus || candidate.known_object_status],
+    [tr("Bekanntes Objekt", "Known object", "Objet connu"), knownObjectStatusOf(candidate)],
     ["Blend", candidate.blendStatus || candidate.blend_status],
     [tr("RV-Priorität", "RV priority", "Priorité VR"), candidate.rvPriorityStatus || candidate.rv_priority_status],
     [tr("Wissenschaftliche Priorität", "Science priority", "Priorité scientifique"), candidate.sciencePriorityStatus || candidate.science_priority_status]
