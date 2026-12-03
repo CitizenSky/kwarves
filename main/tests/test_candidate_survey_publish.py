@@ -52,12 +52,12 @@ class PublishSurveyDetections(unittest.TestCase):
         self.assertEqual(result["counts"], {"CANDIDATE": 1, "SINGLE_TRANSIT_CANDIDATE": 1})
 
     def native(self, **changes):
-        record = {"status": "COMPLETE", "coreSha256": "core", "evidenceScore": 85, "reviewFlags": [],
+        record = {"status": "COMPLETE", "coreSha256": "core", "policySha256": "policy", "evidenceScore": 85, "reviewFlags": [],
                   "hypothesis": {"period": 41.0, "epoch": 1500.0, "duration": 0.12}, "availableSectors": [10, 37]}
         return {**record, **changes}
 
     def test_native_reassessment_gives_evidence_points_and_matrix_rank(self):
-        result = pub.build(self.payload(), {25}, {900000001: self.native()}, "core", [99.0, 90.0, 85.0, 40.0])
+        result = pub.build(self.payload(), {25}, {900000001: self.native()}, "core", [99.0, 90.0, 85.0, 40.0], "policy")
         periodic = result["detections"][0]
         self.assertEqual(periodic["evidencePoints"], 85)
         self.assertEqual(periodic["nativeAssessment"]["publishStatus"], "CURRENT")
@@ -67,11 +67,12 @@ class PublishSurveyDetections(unittest.TestCase):
 
     def test_no_points_for_an_outdated_core_a_changed_signal_or_missing_products(self):
         cases = {"OUTDATED_CORE": (self.native(coreSha256="old"), "core"),
+                 "OUTDATED_CORE ": (self.native(policySha256="old-policy"), "core"),
                  "OUTDATED_SIGNAL": (self.native(hypothesis={"period": 41.5, "epoch": 1500.0, "duration": 0.12}), "core"),
                  "NO_NATIVE_PRODUCTS": (self.native(status="NO_NATIVE_PRODUCTS", evidenceScore=None), "core")}
         for expected, (record, core) in cases.items():
-            periodic = pub.build(self.payload(), {25}, {900000001: record}, core, [50.0])["detections"][0]
-            self.assertEqual((periodic["evidencePoints"], periodic["nativeAssessment"]["publishStatus"]), (0, expected))
+            periodic = pub.build(self.payload(), {25}, {900000001: record}, core, [50.0], "policy")["detections"][0]
+            self.assertEqual((periodic["evidencePoints"], periodic["nativeAssessment"]["publishStatus"]), (0, expected.strip()))
 
     def test_missing_export_publishes_an_empty_list(self):
         with tempfile.TemporaryDirectory() as folder:
