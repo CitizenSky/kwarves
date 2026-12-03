@@ -11,11 +11,16 @@ export function mapGroupOf(candidate) {
   return candidate.color;
 }
 
+// candidate.map is an equatorial unit vector (x towards RA 0°, z towards the celestial north pole)
+// scaled by distance, with the Sun at the origin. Same scale on all axes and no offset, so the Sun
+// stays in the centre; celestial north points up on screen and the scene spins around it.
+const MAP_SCALE = 1.85;
+
 export function map3dPosition(candidate) {
   return {
-    x: candidate.map.x * 1.85,
-    y: candidate.map.y * 1.85,
-    z: (candidate.map.z - 0.45) * 2.4
+    x: candidate.map.x * MAP_SCALE,
+    y: candidate.map.z * MAP_SCALE,
+    z: -candidate.map.y * MAP_SCALE
   };
 }
 
@@ -151,8 +156,8 @@ export function init3dMap() {
   scene.add(referenceGroup);
 
   const northSouthAxis = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(0, 0, -1.25),
-    new THREE.Vector3(0, 0, 1.25)
+    new THREE.Vector3(0, -1.8, 0),   // celestial south pole direction
+    new THREE.Vector3(0, 1.8, 0)     // celestial north pole direction
   ]);
   const northSouthLine = new THREE.Line(
     northSouthAxis,
