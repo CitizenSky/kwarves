@@ -11,6 +11,7 @@ Archivierte oder kandidatenspezifische Einmalskripte liegen unter:
   /Users/koni/astro_projects/archive/scripts
 
 Suche nach neuen Kandidaten (seit 2026-12): survey/run_survey.py, siehe survey/README.md.
+Survey-Funde ins Dashboard übernehmen: main/publish_survey_detections.py → dashboard/survey-detections.json (Ansicht „Survey“, ohne Evidenzpunkte, nicht in candidates-summary.json bis zur nativen Nachprüfung).
 Der Survey durchsucht alle K-Zwerge bis 500 Lj, die nächsten zuerst. masterscript_v2.py war nur
 für den Erstaufbau gedacht und kam bei der Abarbeitung nach TIC-Nummer bis etwa TIC 100 Mio.
 

@@ -1,5 +1,6 @@
 import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets } from './completedPlanets.js';
+import { renderSurveyPanel } from './surveyPanel.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
@@ -247,6 +248,7 @@ export function filteredMapCandidates() {
 
 export function renderTable() {
   renderCompletedPlanets();
+  renderSurveyPanel();
   let rows = filteredCandidates();
   const sortBy = state.sortBy || "evidence";
   const sortOrder = state.sortOrder || "desc";
