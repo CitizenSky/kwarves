@@ -18,11 +18,12 @@ export async function loadSurveyDetections(fetcher = (path) => fetch(path, { cac
 export function surveyTableHtml(payload, query = '') {
   const rows = surveyDetections(payload, query).map(surveyRowView);
   if (!rows.length) {
-    return `<tr><td colspan="9">${tr('Keine Survey-Funde.', 'No survey detections.', 'Aucune détection du relevé.')}</td></tr>`;
+    return `<tr><td colspan="10">${tr('Keine Survey-Funde.', 'No survey detections.', 'Aucune détection du relevé.')}</td></tr>`;
   }
   return rows.map((row) => `<tr${row.isHz ? ' class="survey-hz"' : ''}>`
     + `<td><a href="${escape(row.exofopUrl)}" target="_blank" rel="noopener noreferrer">TIC ${row.tic}</a></td>`
     + `<td><span class="pill ${escape(row.statusClass)}">${escape(row.status)}</span></td>`
+    + `<td>${escape(row.evidenceText)}${row.rankText ? `<br><small>${escape(row.rankText)}</small>` : ''}</td>`
     + `<td>${escape(row.distanceText)}</td><td>${escape(row.periodText)}</td><td>${escape(row.radiusText)}</td>`
     + `<td>${escape(row.snrText)}</td><td>${escape(row.transitsText)}</td><td>${escape(row.hzText)}</td>`
     + `<td><small>${escape(row.flagsText || '-')}</small><br><small>${tr('Sektoren', 'Sectors', 'Secteurs')}: ${escape(row.sectorsText || '-')}</small></td></tr>`).join('');
