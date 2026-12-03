@@ -2,7 +2,13 @@
 
 `catalogue_identity.py` reads the NASA Exoplanet Archive confirmed-planet and
 TOI caches produced by the external catalogue check. Identity is associated only
-when the TIC matches exactly and the current signal period agrees within 0.1%.
+when the TIC matches exactly and the current signal period agrees within 1 %.
+(Until 2026-12 the tolerance was 0.1 %; a BLS period from one or two sectors is
+often off by a few 0.1 % at long periods. Two planets of one star never orbit
+within 1 % of each other, so the wider tolerance cannot mix them up.) Periods at
+2x, 3x, 1/2 or 1/3 of a catalogued planet (within 0.5 %) are noted as possible
+aliases without changing the status. Linking a published validation to its TOI
+entry stays at 0.1 %.
 A known host alone does not identify the current signal. Repeated literature
 rows are deduplicated by planet name. Missing caches are reported as NOT_CHECKED.
 

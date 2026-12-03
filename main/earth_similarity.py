@@ -18,7 +18,7 @@ import math
 from typing import Any
 
 from rv_feasibility import number, positive
-from habitable_zone import hz_edge, luminosity as stellar_luminosity
+from habitable_zone import hz_borderline, luminosity as stellar_luminosity, zone_for_insolation
 
 ROCKY_RADIUS = (0.8, 1.6)  # Earth radii; above ~1.6 R_earth most planets keep a thick envelope
 MIN_TRANSITS_FOR_PERIOD = 2  # a single transit does not fix the period, so the HZ zone is a guess
@@ -41,15 +41,7 @@ def equilibrium_temperature(s: float | None, albedo: float = 0.3) -> float | Non
 
 
 def hz_zone(teff: float, s: float) -> str:
-    if s > hz_edge(teff, "RECENT_VENUS"):
-        return "ZU_HEISS"
-    if s > hz_edge(teff, "RUNAWAY_GREENHOUSE"):
-        return "OPT_HZ_INNEN"
-    if s >= hz_edge(teff, "MAXIMUM_GREENHOUSE"):
-        return "KONSERVATIVE_HZ"
-    if s >= hz_edge(teff, "EARLY_MARS"):
-        return "OPT_HZ_AUSSEN"
-    return "ZU_KALT"
+    return zone_for_insolation(teff, s)
 
 
 def esi(rp: float, s: float) -> float:
@@ -78,6 +70,7 @@ def earth_similarity_record(*, period: float | None, rp: float | None, teff: flo
         "periodDays": _rounded(period, 4),
         "visibleTransits": int(transits) if transits is not None else None,
         "periodConstrained": transits is not None and transits >= MIN_TRANSITS_FOR_PERIOD,
+        **hz_borderline(teff, s),
         "evidencePoints": 0,
         "method": METHOD,
     }

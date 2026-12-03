@@ -1,5 +1,5 @@
 import { tr } from '../i18n.js';
-import { isHabitableZoneCandidate } from './habitableZone.js';
+import { isHabitableZoneCandidate, isHzBorderline } from './habitableZone.js';
 import { statusText } from './statusLabels.js';
 
 // Earth similarity = how Earth-like the planet would be if the transit is real.
@@ -48,10 +48,22 @@ export function isHzPeriodUncertain(candidate) {
 
 export function hzDisplayLabel(candidate) {
   if (!candidate?.hz) return "-";
-  const label = statusText(candidate.hz);
-  return isHzPeriodUncertain(candidate)
-    ? `${label} · ${tr("Periode unsicher", "period uncertain", "période incertaine")}`
-    : label;
+  const parts = [statusText(candidate.hz)];
+  if (isHzBorderline(candidate)) parts.push(tr("HZ-Grenzfall", "HZ borderline", "cas limite ZH"));
+  if (isHzPeriodUncertain(candidate)) parts.push(tr("Periode unsicher", "period uncertain", "période incertaine"));
+  return parts.join(" · ");
+}
+
+export function hzBorderlineNote(candidate) {
+  if (!isHzBorderline(candidate)) return "";
+  const range = candidate.earthSimilarity.hzZoneRange || [];
+  const tolerance = Math.round((Number(candidate.earthSimilarity.hzBorderlineTolerance) || 0.15) * 100);
+  const zones = range.map((zone) => statusText(zone)).join(tr(" bis ", " to ", " à "));
+  return tr(
+    `HZ-Grenzfall: Die Einstrahlung liegt innerhalb von ±${tolerance} % einer HZ-Grenze. Mit den Unsicherheiten von Teff und Sternradius ist ${zones} möglich.`,
+    `HZ borderline: the insolation lies within ±${tolerance} % of an HZ edge. Given the Teff and stellar-radius uncertainties, ${zones} is possible.`,
+    `Cas limite ZH : l’insolation est à ±${tolerance} % d’une limite de la ZH. Avec les incertitudes sur Teff et le rayon stellaire, ${zones} est possible.`
+  );
 }
 
 export function hzUncertaintyNote() {

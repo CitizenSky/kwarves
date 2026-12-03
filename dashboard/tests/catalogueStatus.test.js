@@ -11,6 +11,10 @@ describe('official catalogue identity', () => {
   it('does not turn a TOI into a confirmed planet', () => {
     expect(renderCatalogueStatus({ ...candidate, catalogueStatus: 'TOI_CANDIDATE', catalogueLabel: 'TOI-Planetenkandidat', catalogueReference: { status: 'TOI_CANDIDATE' } })).toContain('noch keine Planetenbestätigung');
   });
+  it('shows the period tolerance stored with the match', () => {
+    expect(renderCatalogueStatus({ ...candidate, catalogueReference: { ...candidate.catalogueReference, periodToleranceFraction: 0.001 } })).toContain('Toleranz 0,1 %');
+    expect(renderCatalogueStatus({ ...candidate, catalogueReference: { ...candidate.catalogueReference, periodToleranceFraction: 0.01 } })).toContain('Toleranz 1 %');
+  });
   it('escapes catalogue text and hides unavailable associations', () => {
     expect(catalogueBadge({ ...candidate, cataloguePlanetNames: ['<script>'] })).toContain('&lt;script&gt;');
     expect(catalogueBadge({ catalogueStatus: 'NO_MATCH' })).toBe('');
