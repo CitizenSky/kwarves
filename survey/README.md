@@ -113,6 +113,35 @@ python3 main/publish_survey_detections.py   # ins Dashboard übernehmen
 - `inventory --refresh` prüft alle Sterne auf neue TESS-Sektoren. Fertige Sterne mit neuen Daten
   kommen zurück in die Warteschlange.
 
+## Lauf ohne Mac (GitHub Actions)
+
+Der Workflow `.github/workflows/survey.yml` führt den Survey in Etappen auf GitHub aus. Ein Mac ist
+dafür nicht nötig. Er nutzt nur numpy, scipy und astropy.
+
+- Er startet alle 6 Stunden von selbst und lässt sich unter **Actions → K-dwarf survey → Run workflow**
+  auch von Hand starten, wahlweise mit Entfernungsgrenze und Zeitbudget.
+- Jede Etappe sucht etwa 5 Stunden (`search --minutes 300`) und macht dann dort weiter, wo die
+  letzte aufgehört hat. Laufende Sterne werden noch fertig gerechnet und gespeichert.
+- Der Stand (`survey.db`) liegt komprimiert auf dem Branch `survey-state`, zusammen mit einer
+  `STATUS.txt`. Der Branch hat immer nur einen Commit, der bei jedem Lauf ersetzt wird.
+- Funde gehen nach `survey/data/detections.json` und `dashboard/survey-detections.json` auf `main`,
+  danach wird das Dashboard neu veröffentlicht. Das geschieht bei neuen Funden und einmal am Tag
+  für die Fortschrittszahlen.
+- Im Test mit 4 Kernen schaffte die Suche etwa 70 Sterne pro Stunde, also rund 350 pro Etappe und
+  1 400 pro Tag. Die nahen Sterne haben viele Sektoren und dauern am längsten. Die rund 3 200 Sterne
+  bis 150 Lj sind damit nach 2–3 Tagen durch. Der ganze Katalog (108 689 Sterne, davon 2 049
+  übersprungen) braucht mehrere Monate.
+- Das Skript `survey/ci_run.sh` macht eine Etappe und läuft auch auf jedem anderen Linux-Rechner.
+
+Den Stand des GitHub-Laufs auf den Mac holen:
+
+```bash
+git fetch origin survey-state
+mkdir -p ../survey_state && git show origin/survey-state:survey.db.gz | gunzip > ../survey_state/survey.db
+```
+
+Mac und GitHub sollten nicht gleichzeitig suchen, sonst rechnen beide dieselben Sterne.
+
 ## Laufzeit
 
 In der Testumgebung (4 Kerne) brauchte ein Stern 10 s (ein Sektor) bis etwa 4 min (über 10
