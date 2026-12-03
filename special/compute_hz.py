@@ -20,7 +20,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+import sys
+
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "main"))
+from stellar_mass import L_SUN_TEFF, estimated_mass, hz_mass  # noqa: E402
 
 DB_PATH = Path("/Users/koni/astro_projects/database/planet_hunter.db")
 
@@ -48,7 +53,7 @@ def s_eff(teff_k: float, edge: str) -> float:
 
 def luminosity_solar(teff_k: float, radius_rsun: float) -> float:
     """L/L_sun aus Stefan-Boltzmann: L ∝ R² · T⁴."""
-    return (radius_rsun ** 2) * ((teff_k / 5778.0) ** 4)
+    return (radius_rsun ** 2) * ((teff_k / L_SUN_TEFF) ** 4)
 
 
 def hz_distance_au(teff_k: float, radius_rsun: float, edge: str) -> float:
@@ -58,16 +63,8 @@ def hz_distance_au(teff_k: float, radius_rsun: float, edge: str) -> float:
 
 
 def stellar_mass_estimate(teff_k: float, radius_rsun: float) -> float:
-    """
-    Sehr grobe Mass-Schätzung für Hauptreihen K/M-Zwerge.
-    Nutzt Mass-Radius-Relation für die untere Hauptreihe (M ≈ R^1.0 für M-Zwerge,
-    M ≈ R^0.8 für K-Zwerge).
-    """
-    if teff_k < 3700:        # M-Zwerg
-        return radius_rsun
-    if teff_k < 5300:        # K-Zwerg
-        return radius_rsun ** 0.8 * 0.95
-    return radius_rsun ** 0.8  # G-Zwerg-Bereich
+    """Fallback only; HZ periods use the TIC mass (main/stellar_mass.py)."""
+    return estimated_mass(teff_k, radius_rsun)
 
 
 def period_at_au(au: float, mass_msun: float) -> float:
@@ -115,9 +112,8 @@ class HZResult:
         return "ZU KALT"
 
 
-def compute(teff: float, radius: float, mass: Optional[float] = None) -> HZResult:
-    if mass is None:
-        mass = stellar_mass_estimate(teff, radius)
+def compute(teff: float, radius: float, mass: Optional[float] = None, tic: Optional[int] = None) -> HZResult:
+    mass, _source = hz_mass(teff, radius, tic=tic, mass=mass)
     L = luminosity_solar(teff, radius)
     cins = hz_distance_au(teff, radius, "Runaway Greenhouse")
     cout = hz_distance_au(teff, radius, "Maximum Greenhouse")
@@ -193,7 +189,7 @@ def cmd_db():
             continue
 
         try:
-            hz = compute(t["teff"], t["radius"])
+            hz = compute(t["teff"], t["radius"], tic=t["TIC"])
         except Exception as e:
             print(f"{t['TIC']:>11} ERROR: {e}")
             continue
@@ -209,8 +205,8 @@ def cmd_db():
     conn.close()
 
 
-def cmd_single(teff: float, radius: float, period: Optional[float] = None):
-    hz = compute(teff, radius)
+def cmd_single(teff: float, radius: float, period: Optional[float] = None, mass: Optional[float] = None):
+    hz = compute(teff, radius, mass=mass)
     print("HZ-BERECHNUNG (Kopparapu 2014)")
     print("=" * 60)
     print(hz.as_table())
@@ -223,13 +219,14 @@ def main():
     ap.add_argument("--teff",   type=float, help="Teff [K]")
     ap.add_argument("--radius", type=float, help="Stellar radius [R_sun]")
     ap.add_argument("--period", type=float, default=None, help="Planeten-Periode [d]")
+    ap.add_argument("--mass", type=float, default=None, help="TIC-Sternmasse [M_sun]; ohne Angabe grobe Schätzung")
     ap.add_argument("--db", action="store_true", help="alle DB-Kandidaten durchgehen")
     args = ap.parse_args()
 
     if args.db:
         cmd_db()
     elif args.teff and args.radius:
-        cmd_single(args.teff, args.radius, args.period)
+        cmd_single(args.teff, args.radius, args.period, args.mass)
     else:
         ap.print_help()
 

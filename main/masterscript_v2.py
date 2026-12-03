@@ -45,6 +45,9 @@ warnings.filterwarnings("ignore", message="Degrees of freedom <= 0 for slice.*",
 import numpy as np
 import pandas as pd
 
+from stellar_mass import estimated_mass
+from habitable_zone import HZ_CLASSES, hz_periods
+
 try:
     from tqdm.std import tqdm
     from tqdm.std import tqdm as _tqdm_cls
@@ -173,7 +176,6 @@ MAX_TRANSIT_DEPTH = 0.08
 # --- HZ-Revisit / SPC ---
 # One HZ definition project-wide: conservative HZ plus both optimistic edges (Kopparapu 2014:
 # Recent Venus .. Early Mars). Same set in dashboard/src/logic/habitableZone.js.
-HZ_CLASSES = ("KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN")
 REVISIT_HZ_CLASSES = set(HZ_CLASSES)
 REVISIT_MAX_DISTANCE_LY = float(os.environ.get("REVISIT_MAX_DISTANCE_LY", "150"))
 REVISIT_MIN_SNR = float(os.environ.get("REVISIT_MIN_SNR", str(MIN_TRANSIT_SNR)))
@@ -228,36 +230,13 @@ def safe_print(*args, **kwargs) -> None:
 # HABITABLE-ZONE  (Kopparapu et al. 2014)
 # ============================================================
 
-_KOPPARAPU = {
-    "Recent Venus":       dict(S=1.7763, a=1.4335e-4, b=3.3954e-9,  c=-7.6364e-12, d=-1.1950e-15),
-    "Runaway Greenhouse": dict(S=1.0385, a=1.2456e-4, b=1.4612e-8,  c=-7.6345e-12, d=-1.7511e-15),
-    "Maximum Greenhouse": dict(S=0.3507, a=5.9578e-5, b=1.6707e-9,  c=-3.0058e-12, d=-5.1925e-16),
-    "Early Mars":         dict(S=0.3207, a=5.4471e-5, b=1.5275e-9,  c=-2.1709e-12, d=-3.8282e-16),
-}
-
-
-def _s_eff(teff: float, edge: str) -> float:
-    p = _KOPPARAPU[edge]
-    t = teff - 5780.0
-    return p["S"] + p["a"]*t + p["b"]*t**2 + p["c"]*t**3 + p["d"]*t**4
-
-
-def _luminosity(teff: float, radius: float) -> float:
-    return radius**2 * (teff / 5778.0)**4
+# Kopparapu coefficients, luminosity and the TIC stellar mass live in habitable_zone.py /
+# stellar_mass.py, shared with the dashboard builder, Earth similarity and the survey.
 
 
 def _stellar_mass(teff: float, radius: float) -> float:
-    if teff < 3700:   return radius
-    if teff < 5300:   return radius**0.8 * 0.95
-    return radius**0.8
-
-
-def _period_at_au(au: float, mass: float) -> float:
-    return float(np.sqrt(au**3 / mass) * 365.25)
-
-
-def _hz_au(teff: float, radius: float, edge: str) -> float:
-    return float(np.sqrt(_luminosity(teff, radius) / _s_eff(teff, edge)))
+    """Fallback only; HZ periods use the TIC mass (stellar_mass.hz_mass)."""
+    return estimated_mass(teff, radius)
 
 
 @dataclass
@@ -284,19 +263,13 @@ class HZPeriods:
         return "ZU_KALT"
 
 
-def compute_hz(teff: float, radius: float) -> Optional[HZPeriods]:
-    try:
-        if not (teff and radius and teff > 0 and radius > 0):
-            return None
-        mass = _stellar_mass(teff, radius)
-        return HZPeriods(
-            cons_inner_d=_period_at_au(_hz_au(teff, radius, "Runaway Greenhouse"), mass),
-            cons_outer_d=_period_at_au(_hz_au(teff, radius, "Maximum Greenhouse"), mass),
-            opt_inner_d =_period_at_au(_hz_au(teff, radius, "Recent Venus"),       mass),
-            opt_outer_d =_period_at_au(_hz_au(teff, radius, "Early Mars"),         mass),
-        )
-    except Exception:
+def compute_hz(teff: float, radius: float, tic: object = None, mass: object = None) -> Optional[HZPeriods]:
+    """HZ periods with the TIC stellar mass (by ``mass`` or ``tic``); estimate only without TIC mass."""
+    edges = hz_periods(teff, radius, tic=tic, mass=mass)
+    if edges is None:
         return None
+    return HZPeriods(cons_inner_d=edges["cons_inner_d"], cons_outer_d=edges["cons_outer_d"],
+                     opt_inner_d=edges["opt_inner_d"], opt_outer_d=edges["opt_outer_d"])
 
 
 def normalize_hz_class(value: object) -> str:
@@ -306,10 +279,10 @@ def normalize_hz_class(value: object) -> str:
     return "UNKNOWN"
 
 
-def compute_hz_class(teff: object, radius: object, period_days: object) -> str:
+def compute_hz_class(teff: object, radius: object, period_days: object, tic: object = None, mass: object = None) -> str:
     try:
         period = float(period_days)
-        hz = compute_hz(float(teff), float(radius))
+        hz = compute_hz(float(teff), float(radius), tic=tic, mass=mass)
     except Exception:
         return "UNKNOWN"
     return hz.classify_hz_class(period) if hz else "UNKNOWN"
@@ -1011,7 +984,7 @@ def _bls_worker(args: tuple) -> tuple:
             return tic_id, None
 
         # HZ + Sektor-/Revisit-Metriken vor dem harten Transitanzahl-Gate.
-        hz = compute_hz(teff, stellar_r) if (teff and stellar_r) else None
+        hz = compute_hz(teff, stellar_r, tic=tic_id) if (teff and stellar_r) else None
         hz_status = hz.classify(period) if hz else None
         hz_class = hz.classify_hz_class(period) if hz else "UNKNOWN"
         sector_quality = compute_sector_quality(
@@ -2396,7 +2369,7 @@ def refresh_revisit_fields(conn: sqlite3.Connection) -> None:
         tic = int(row.TIC)
         if not should_investigate(tic, row.best_period):
             continue
-        hz_class = compute_hz_class(row.teff, row.stellar_radius, row.best_period)
+        hz_class = compute_hz_class(row.teff, row.stellar_radius, row.best_period, tic=tic)
         if hz_class == "UNKNOWN":
             hz_class = normalize_hz_class(row.hz_status)
 
