@@ -10,6 +10,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any, Iterable
 
 import config as C
@@ -18,10 +19,27 @@ MAST = 'https://mast.stsci.edu/api/v0/invoke'
 DOWNLOAD = 'https://mast.stsci.edu/api/v0.1/Download/file?uri='
 
 
+class NetworkError(RuntimeError):
+    """MAST unreachable or overloaded: the star is retried later, it never counts as a failed attempt."""
+
+
+def _network(exc: BaseException) -> bool:
+    import socket
+    import urllib.error
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in (408, 429) or exc.code >= 500
+    return isinstance(exc, (urllib.error.URLError, TimeoutError, socket.timeout, ConnectionError))
+
+
 def mast(request: dict, timeout: int = 180) -> list[dict]:
     data = urllib.parse.urlencode({'request': json.dumps(request)}).encode()
-    with urllib.request.urlopen(MAST, data=data, timeout=timeout) as response:
-        return json.loads(response.read())['data']
+    try:
+        with urllib.request.urlopen(MAST, data=data, timeout=timeout) as response:
+            return json.loads(response.read())['data']
+    except Exception as exc:
+        if _network(exc):
+            raise NetworkError(f'MAST: {exc}') from exc
+        raise
 
 
 def _rank(row: dict) -> tuple[int, float]:
@@ -99,13 +117,19 @@ def product_files(observations: list[dict]) -> list[dict]:
     return out
 
 
-def download(product: dict, folder) -> 'Path':
+def download(product: dict, folder) -> Path:
     from pathlib import Path
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / product['filename']
     if not target.is_file() or target.stat().st_size == 0:
         tmp = target.with_suffix('.part')
-        urllib.request.urlretrieve(DOWNLOAD + urllib.parse.quote(product['uri']), tmp)
+        try:
+            urllib.request.urlretrieve(DOWNLOAD + urllib.parse.quote(product['uri']), tmp)
+        except Exception as exc:
+            tmp.unlink(missing_ok=True)
+            if _network(exc):
+                raise NetworkError(f'download {product["filename"]}: {exc}') from exc
+            raise
         tmp.replace(target)
     return target

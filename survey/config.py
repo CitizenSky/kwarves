@@ -10,7 +10,7 @@ TARGETS_FILE = DATA / 'targets.csv.gz'
 DEFAULT_STATE = ROOT.parent / 'survey_state' / 'survey.db'     # outside the repository (Mac)
 DEFAULT_CACHE = ROOT.parent / 'survey_state' / 'lightcurves'   # temporary, emptied per star
 
-VERSION = '1.0.0'
+VERSION = '1.1.0'
 
 # --- target selection: K dwarfs (main sequence) within 500 ly -----------------------------------
 LY_PER_PC = 3.26156
@@ -37,6 +37,8 @@ MAX_PERIOD = 400.0               # covers the K-dwarf habitable zone; needs >= 2
 MIN_TRANSITS = 2                 # transits inside the data for the BLS period range
 MIN_PERIODIC_EVENTS = 3          # detected transits of a periodic candidate (2 = duo-transit search)
 DURATIONS = (0.04, 0.06, 0.09, 0.13, 0.18, 0.25, 0.35, 0.45)   # days
+LONG_TREND_DAYS = 4.0            # trend window for long transits (2 d keeps only 55-80 % of a 6-11 h transit)
+LONG_TREND_MIN_DURATION = 0.2    # days; durations from here on are searched and vetted in the 4-d flattening
 BIN_MINUTES = 10.0               # light curves are binned before the BLS (speed; 2-min and FFI alike)
 MAX_FREQUENCIES = 1_500_000
 PERIOD_SEGMENTS = 8              # BLS segments with their own durations and bin width

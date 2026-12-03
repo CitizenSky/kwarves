@@ -1,6 +1,7 @@
 import { activeResearchCandidates } from './candidateLifecycle.js';
 import { t, tr } from '../i18n.js';
 import { localizeText } from './displayText.js';
+import { knownObjectStatusOf } from './knownObject.js';
 import { state } from '../state.js';
 import { data } from '../dataLoader.js';
 import { matrixText, localizedBaseColorLabel, isSpcStrong, isSpcPrepCandidate, isSpcArt, isSpc, isRvNeeded } from '../logic/colorFor.js';
@@ -129,7 +130,7 @@ export function exofopReadiness(candidate) {
   const requiredStatusesClean = (
     ["SUPPORTS", "PARTIAL_SUPPORT"].includes(String(candidate.transitEvidenceStatus || candidate.transit_evidence_status || "").toUpperCase()) &&
     String(candidate.blendStatus || candidate.blend_status || "").toUpperCase() === "NO_LOCAL_BLEND_FLAG" &&
-    String(candidate.knownObjectStatus || candidate.known_object_status || "").toUpperCase() === "NO_KNOWN_MATCH" &&
+    knownObjectStatusOf(candidate) === "NO_KNOWN_MATCH" &&
     String(candidate.variabilityStatus || candidate.variability_status || "").toUpperCase() === "CLEAN"
   );
   if (

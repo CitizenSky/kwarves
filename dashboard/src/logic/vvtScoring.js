@@ -1,3 +1,5 @@
+import { knownObjectStatusOf } from "./knownObject.js";
+
 const HARD_BLOCKING_TTV_STATUSES = new Set([]);
 const REVIEW_TTV_STATUSES = new Set([
   "TIMING_OR_DEPTH_SCATTER_RISK",
@@ -43,7 +45,7 @@ export function evaluateVvt(candidate) {
   const transitStatus = normalize(candidate.transitEvidenceStatus || candidate.transit_evidence_status);
   const ttvStatus = normalize(candidate.ttvStatus || candidate.ttv_status);
   const blendStatus = normalize(candidate.blendStatus || candidate.blend_status);
-  const knownObjectStatus = normalize(candidate.knownObjectStatus || candidate.known_object_status);
+  const knownObjectStatus = normalize(knownObjectStatusOf(candidate));
   const variabilityStatus = normalize(candidate.variabilityStatus || candidate.variability_status);
   const sectors = numberOrZero(candidate.observedSectorCount ?? candidate.matrixSectors);
   const visibleTransits = numberOrZero(candidate.matrixVisibleTransits ?? candidate.visibleTransits);
@@ -102,7 +104,9 @@ export function evaluateVvt(candidate) {
     status = "WAIT_FOR_DATA";
   } else if (uniqueBlockers.length) {
     status = "BLOCKED";
-  } else if (score >= 85 && cleanForExofop === true && !["STRONG_TTV", "IRREGULAR_TTV"].includes(ttvStatus)) {
+  } else if (score >= 85 && cleanForExofop === true && !["STRONG_TTV", "IRREGULAR_TTV"].includes(ttvStatus)
+    && (!knownObjectStatus || knownObjectStatus === "NO_KNOWN_MATCH")) {
+    // A catalogued planet or known host is not a new ExoFOP submission; it stays in NEEDS_REVIEW.
     status = "EXOFOP_READY";
   }
 
