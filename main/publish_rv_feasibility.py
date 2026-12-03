@@ -50,6 +50,7 @@ def enrich(candidate: dict[str, Any], detail: dict[str, Any], stellar: dict[str,
         mstar=stellar.get("mstar"),
         vmag=stellar.get("vmag"),
         false_positive=is_false_positive(candidate),
+        dec=number(detail.get("decDeg", candidate.get("decDeg"))),
     )
     measurement = rv_measurement_record(candidate, detail)
     for target in (candidate, detail):
