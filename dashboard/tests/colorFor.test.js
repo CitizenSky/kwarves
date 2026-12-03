@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('../src/state.js', () => ({
-  colors: { green: '#2ca98c', yellow: '#e3b341', red: '#d35a5a', violet: '#9b59b6', gray: '#888888', spcPrep: '#d4a030', hz: '#06b6d4' }
+  colors: { confirmed: '#4ade80', darkgreen: '#08713f', green: '#2ca98c', yellow: '#e3b341', red: '#d35a5a', violet: '#9b59b6', gray: '#888888', spcPrep: '#d4a030', hz: '#06b6d4' }
 }));
 vi.mock('../src/i18n.js', () => ({
   t: (key) => key,
@@ -9,7 +9,7 @@ vi.mock('../src/i18n.js', () => ({
   formatFloat: (n, d, f) => f ?? String(n)
 }));
 
-const { colorClass, candidateMapColor, candidateHzColor, isSpcPrepCandidate, isSpcArt, matrixColorClass, matrixText } = await import('../src/logic/colorFor.js');
+const { colorClass, candidateMapColor, candidateHzColor, isConfirmedPlanet, isSpcPrepCandidate, isSpcArt, matrixColorClass, matrixText } = await import('../src/logic/colorFor.js');
 
 describe('HZ marker color', () => {
   it('marks HZ independently while preserving the status color', () => {
@@ -81,5 +81,16 @@ describe('matrixColorClass', () => {
   });
   it('returns gray as fallback', () => {
     expect(matrixColorClass(makeCandidate({}))).toBe('gray');
+  });
+});
+
+describe('confirmed planets on the star maps', () => {
+  it('draws catalogue-confirmed planets bright green, other darkgreen or host-only stars unchanged', () => {
+    const confirmed = { catalogueStatus: 'CONFIRMED_PLANET', color: 'darkgreen' };
+    expect(isConfirmedPlanet(confirmed)).toBe(true);
+    expect(candidateMapColor(confirmed)).toBe('#4ade80');
+    expect(isConfirmedPlanet({ catalogueStatus: 'HOST_ONLY', color: 'violet' })).toBe(false);
+    expect(candidateMapColor({ catalogueStatus: 'HOST_ONLY', color: 'violet' })).toBe('#9b59b6');
+    expect(candidateMapColor({ catalogueStatus: 'NO_MATCH', color: 'darkgreen' })).toBe('#08713f');
   });
 });

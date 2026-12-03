@@ -41,6 +41,11 @@ export function isSpc(candidate) {
   return isSpcStrong(candidate) || isRvNeeded(candidate) || text.includes("SPC_FOLLOWUP_READY") || candidate.color === "green";
 }
 
+// Catalogue-confirmed (or statistically validated) planet: highlighted bright green on the star maps.
+export function isConfirmedPlanet(candidate) {
+  return candidate?.catalogueStatus === "CONFIRMED_PLANET";
+}
+
 export function isSpcPrepCandidate(candidate) {
   const text = matrixText(candidate);
   return candidate.color === "yellow" && text.includes("SPC_FOLLOWUP_READY");
@@ -91,6 +96,7 @@ export function candidateVisualClass(candidate) {
 }
 
 export function candidateMapColor(candidate) {
+  if (isConfirmedPlanet(candidate)) return colors.confirmed;
   return isSpcPrepCandidate(candidate) ? colors.spcPrep : (colors[candidate.color] || colors.gray);
 }
 
