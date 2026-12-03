@@ -127,3 +127,11 @@ describe('exofopReadiness', () => {
     }))).toBe('NOT_READY');
   });
 });
+
+describe('exofopReadiness with catalogue matches', () => {
+  it('is not READY_FOR_EXOFOP for a known planet host', () => {
+    const base = { color: 'green', matrixClass: 'SPC_FOLLOWUP_READY', multiMethodCleanForExofop: true, transitEvidenceStatus: 'SUPPORTS', blendStatus: 'NO_LOCAL_BLEND_FLAG', knownObjectStatus: 'NO_KNOWN_MATCH', variabilityStatus: 'CLEAN' };
+    expect(exofopReadiness(makeCandidate(base))).toBe('READY_FOR_EXOFOP');
+    expect(exofopReadiness(makeCandidate({ ...base, catalogueStatus: 'HOST_ONLY' }))).toBe('NOT_READY');
+  });
+});

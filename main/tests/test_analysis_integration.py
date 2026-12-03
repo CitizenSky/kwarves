@@ -174,6 +174,22 @@ class AnalysisIntegrationTest(unittest.TestCase):
             self.assertEqual(result['archiveWatch'], {'latestGaiaRelease':3})
             self.assertEqual([r['tic'] for r in result['candidates']], [123])
 
+    def test_catalogue_match_sets_known_object_status_and_blocks_clean_for_exofop(self):
+        module_path = Path(__file__).resolve().parents[2] / 'dashboard/build_dashboard_data.py'
+        spec = importlib.util.spec_from_file_location('dashboard_known_object_test', module_path)
+        builder = importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
+        def evidence(status):
+            return builder.build_multi_method_evidence(
+                tic=1, merged={'visible_transits': 4}, matrix={'visible_transits': 4}, monitor_result={'productsAvailable': True},
+                full_vetting={}, single_transit_statistics={}, ttv_oc_metrics=None, observed_sectors=[1, 2], distance=50.0,
+                period=5.0, snr=12.0, evidence_score=80.0, hz='ZU_HEISS', is_violet=False, catalogue_status=status)
+        self.assertEqual(evidence('NO_MATCH')['knownObjectStatus'], 'NO_KNOWN_MATCH')
+        for status, expected in (('CONFIRMED_PLANET', 'KNOWN_PLANET'), ('HOST_ONLY', 'KNOWN_MATCH_REVIEW'),
+                                 ('CATALOGUE_FALSE_POSITIVE', 'KNOWN_FP_OR_EB')):
+            result = evidence(status)
+            self.assertEqual(result['knownObjectStatus'], expected)
+            self.assertFalse(result['cleanForExofop'])
+
     def test_export_refuses_late_analysis_when_automatic_rebuild_is_disabled(self):
         module_path = Path(__file__).resolve().parents[2] / "dashboard/build_dashboard_data.py"
         spec = importlib.util.spec_from_file_location("dashboard_builder_test", module_path)
@@ -227,6 +243,11 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertEqual((result["status_color"], result["evidence_score"]), ("DARK_GREEN", 100))
         self.assertEqual(identify_catalogue({**candidate, "best_period": 12}, records["catalogue_identity"])["status"], "HOST_ONLY")
         self.assertNotEqual(input_fingerprint(candidate, {}), input_fingerprint(candidate, records))
+        alias = identify_catalogue({**candidate, "best_period": 9.229291 / 2}, records["catalogue_identity"])
+        self.assertEqual(alias["status"], "HOST_ONLY")  # a 2:1 resonant planet stays possible
+        self.assertEqual({h["periodRatio"] for h in alias["periodAliasOf"]}, {0.5})
+        self.assertIn("Alias", alias["label"])
+        self.assertEqual(identify_catalogue({**candidate, "best_period": 12}, records["catalogue_identity"])["periodAliasOf"], [])
 
     def test_toi_candidate_is_not_confirmation_and_conflicts_are_explicit(self):
         from catalogue_identity import identify_catalogue

@@ -360,7 +360,6 @@ def check_secondary(candidate: Candidate, time_arr: np.ndarray, flux_arr: np.nda
     best_phase = float("nan")
     best_depth = -np.inf
     for phase in phase_grid:
-        center = candidate.t0 + phase * candidate.period
         folded_center = ph - phase * candidate.period
         folded_center = ((folded_center + candidate.period / 2.0) % candidate.period) - candidate.period / 2.0
         inside = np.abs(folded_center) <= candidate.duration / 2.0
