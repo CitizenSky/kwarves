@@ -89,6 +89,20 @@ class RefreshAndNetwork(unittest.TestCase):
             states = dict(conn.execute('SELECT tic, state FROM targets'))
             self.assertEqual(states, {1: 'DONE', 2: 'INVENTORIED', 3: 'INVENTORIED'})
 
+    def test_stars_with_existing_matrix_candidates_are_skipped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            known = Path(folder) / 'summary.json'
+            known.write_text(json.dumps({'candidates': [{'tic': 1}, {'tic': 2}, {'tic': 4}]}))
+            conn.executemany("INSERT INTO targets (tic, priority, distance_ly, star, state) VALUES (?,?,?,?,?)",
+                             [(1, 1, 10.0, '{}', 'PENDING'), (2, 2, 20.0, '{}', 'DONE'), (3, 3, 30.0, '{}', 'INVENTORIED'),
+                              (4, 4, 40.0, '{}', 'INVENTORIED')])
+            self.assertEqual(R.mark_known(conn, path=known), 2)
+            self.assertEqual(dict(conn.execute('SELECT tic, state FROM targets')),
+                             {1: 'KNOWN', 2: 'DONE', 3: 'INVENTORIED', 4: 'KNOWN'})  # finished results are kept
+            self.assertEqual(R.mark_known(conn, include_known=True, path=known), -2)
+            self.assertEqual(dict(conn.execute("SELECT tic, state FROM targets WHERE tic IN (1, 4)")), {1: 'PENDING', 4: 'PENDING'})
+
     def test_network_errors_are_recognised(self):
         import urllib.error
         self.assertTrue(I._network(urllib.error.URLError('down')))

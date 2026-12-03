@@ -28,5 +28,6 @@ selbst bleibt als historischer Stand unverändert.
 - Die 2049 Kandidaten der Matrix stammen aus diesem Erstlauf.
 - Über die anderen rund 75 % der K-Zwerge bis 500 Lj ist nichts bekannt.
 - Auch bei den durchsuchten Sternen können schwache oder zweite Planeten fehlen (Punkte 5–8).
-- Der Survey durchsucht deshalb **alle** 108 689 Sterne, die bereits bearbeiteten eingeschlossen.
-  Die bestehenden Kandidaten bleiben mit ihren Prüfungen erhalten.
+- Der Survey durchsucht deshalb alle 108 689 Sterne erneut, auch die vom Erstlauf schon bearbeiteten.
+  Ausgenommen sind die 2049 Sterne mit einem Kandidaten in der Matrix (Status `KNOWN`); ihre
+  Kandidaten bleiben mit ihren Prüfungen erhalten. `init --include-known` nimmt sie mit auf.
