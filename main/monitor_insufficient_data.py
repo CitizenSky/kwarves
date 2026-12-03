@@ -106,7 +106,8 @@ def load_targets(conn: sqlite3.Connection, limit: int | None) -> list[dict[str, 
            CASE COALESCE(hz_status, '')
              WHEN 'KONSERVATIVE_HZ' THEN 0
              WHEN 'OPT_HZ_INNEN' THEN 1
-             ELSE 2
+             WHEN 'OPT_HZ_AUSSEN' THEN 2
+             ELSE 3
            END,
            COALESCE(revisit_priority, 0) DESC,
            COALESCE(transit_snr, 0) DESC,

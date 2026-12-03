@@ -15,7 +15,7 @@ from candidate_lifecycle import active_targets
 def initialize(run):
  if (run/'targets.json').exists():return
  summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text())
- selected=[row for row in active_targets(summary['candidates']) if row.get('hz') in {'KONSERVATIVE_HZ','OPT_HZ_INNEN'}]
+ selected=[row for row in active_targets(summary['candidates']) if row.get('hz') in {'KONSERVATIVE_HZ','OPT_HZ_INNEN','OPT_HZ_AUSSEN'}]
  if not selected:raise RuntimeError('No current HZ candidates')
  targets=[]
  with sqlite3.connect(f'file:{ROOT}/database/planet_hunter.db?mode=ro',uri=True) as db:

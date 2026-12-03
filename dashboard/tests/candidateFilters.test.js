@@ -117,7 +117,7 @@ describe('candidate color filters', () => {
     expect(filter('vvt').every((candidate) => (candidate.vvtBlockingIssues || []).join(' ').match(/TTV|TIMING|SCATTER/i) || (candidate.vvtBlockingIssues || []).length === 0)).toBe(true);
     expect(filter('ttv').every(isTtvMultiPlanetReviewCandidate)).toBe(true);
     expect(filter('violet').map((candidate) => candidate.tic)).toEqual(
-      candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
+      candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
     );
     expect(filter('violet').every(isHabitableZoneCandidate)).toBe(true);
     expect(filter('violet').some((candidate) => candidate.hz === 'ZU_HEISS')).toBe(false);
