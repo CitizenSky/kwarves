@@ -1,0 +1,107 @@
+# K-Zwerg-Survey: alle K-Sterne bis 500 Lichtjahre
+
+Stand: 2026-12-03. Diese Pipeline ersetzt den Erstaufbau mit `main/masterscript_v2.py`. Das alte
+Skript hatte die Ziele nach TIC-Nummer abgearbeitet und war nur bis etwa TIC 100 Mio. gekommen.
+Damit war nur rund ein Viertel der Sterne durchsucht, und am Himmel blieben Lücken, zum Beispiel
+bei Dec 0° bis +10°.
+
+## Auswahl
+
+| Kriterium | Wert |
+|---|---|
+| Spektraltyp | K-Zwerge, Teff 3900–5300 K |
+| Hauptreihe | log g 4,2–5,2 (keine Riesen oder Unterriesen) |
+| Entfernung | Parallaxe ≥ 6,523 mas, also ≤ 500 Lj |
+| Helligkeit | Tmag ≤ 13,5 |
+| Katalog | TIC v8.2, ohne Artefakte und Duplikate |
+
+Das sind rund 108 700 Sterne. Die Reihenfolge geht nach Entfernung, die nächsten Sterne zuerst.
+
+## Ablauf
+
+1. **`targets.py`**: erzeugt den Zielkatalog `survey/data/targets.csv.gz`.
+   - Der TIC wird in Teff-Blöcken × Deklinationsbändern abgefragt.
+   - Jeder Block wird gegen eine COUNT-Abfrage geprüft. Wäre eine Antwort abgeschnitten, bricht
+     der Aufbau ab, statt eine stille Lücke am Himmel zu hinterlassen.
+2. **`run_survey.py init`**: lädt den Katalog in die Statusdatenbank (SQLite, außerhalb des Repos).
+3. **`run_survey.py inventory`**: ermittelt pro Stern die beste Lichtkurve je Sektor.
+   - Reihenfolge der Quellen: SPOC 2-min, dann TESS-SPOC-FFI, dann QLP.
+   - Ein gescheiterter MAST-Batch bleibt „offen“ und wird beim nächsten Lauf wiederholt. Er wird
+     nie als „keine Daten“ markiert.
+4. **`run_survey.py search`**: durchsucht pro Stern die Lichtkurven (`search.py`). Die
+   Lichtkurven werden dafür vorübergehend geladen und danach gelöscht.
+   - **Periodische BLS-Suche** von 0,5 bis 400 d, mit mindestens 2 Transiten in den Daten.
+     - Das Periodenraster richtet sich nach der erwarteten Transitdauer eines K-Zwergs. Der
+       Phasenfehler bleibt so über die ganze Datenspanne unter ⅓ der Transitdauer.
+     - Gesucht wird in 8 Periodenabschnitten, jeweils nur mit den dort plausiblen Transitdauern.
+   - **Leave-one-out-Prüfung**: Ohne sein stärkstes Einzelereignis muss ein Signal weiter tragen.
+     - Ein einzelnes tiefes Ereignis wird maskiert und an die Einzeltransit-Suche übergeben, dann
+       sucht die BLS erneut. Ein solches Ereignis kann eine Bedeckung, ein langperiodischer Planet
+       oder Systematik sein.
+     - Bis zu 3 Signale pro Stern sind möglich (Mehrplanetensysteme).
+   - **Vetting** jedes Signals mit `photometry_v3.assess`: Einzeltransite, Odd/Even,
+     Sekundärtransit, Tiefenkonstanz, SAP/PDCSAP.
+   - **Einzel- und Doppeltransit-Suche** (`main/single_transit_search.py`) für lange Perioden und
+     die habitable Zone.
+     - Ein periodischer Kandidat braucht mindestens 3 Transite. Zwei Einbrüche im Abstand von Jahren
+       passen bei Hunderttausenden getesteten Perioden fast immer zufällig zu irgendeiner Periode.
+     - Zwei-Transit-Signale prüft deshalb die Duo-Transit-Suche mit strengeren Regeln: SNR ≥ 7 je
+       Ereignis, gleiche Tiefe und Dauer, Abgleich mit den Datenlücken.
+5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`. Von dort
+   werden sie in das Dashboard übernommen.
+
+## Ergebnisstatus pro Stern
+
+| Status | Bedeutung |
+|---|---|
+| `CANDIDATE` | periodisches Signal mit SNR ≥ 7, ≥ 3 Einzeltransiten und ohne harte Warnung |
+| `SINGLE_TRANSIT_CANDIDATE` | ein bis zwei glaubwürdige Einzeltransite |
+| `REVIEW` | Signal ist etabliert, hat aber eine Warnung: Odd/Even, Sekundärtransit, zu groß für einen Planeten oder gesättigter Stern (Tmag < 6) |
+| `NO_SIGNAL` | nichts über der Schwelle |
+| `NO_DATA` | keine TESS-Lichtkurve vorhanden |
+
+Ein Fund ist ein Kandidat für die Nachbeobachtung, keine Bestätigung. Er vergibt keine
+Evidenzpunkte.
+
+## Benutzung auf dem Mac
+
+```bash
+cd ~/astro_projects/scripts            # Repository-Wurzel
+python3 survey/targets.py              # Katalog neu aufbauen (optional, liegt im Repo)
+python3 survey/run_survey.py init
+python3 survey/run_survey.py inventory
+python3 survey/run_survey.py search --workers 6 --max-distance 150   # nächste Sterne zuerst
+python3 survey/run_survey.py search --workers 6                      # danach alle
+python3 survey/run_survey.py status
+python3 survey/run_survey.py export
+```
+
+- Abbrechen mit Ctrl-C ist jederzeit möglich. Fertige Sterne bleiben gespeichert, und der
+  nächste Aufruf macht weiter.
+- Die Statusdatenbank liegt in `../survey_state/survey.db`. Einen anderen Ort setzt man mit
+  `--state`.
+- Neue TESS-Sektoren holt `inventory --refresh`. Danach `search` erneut starten.
+- `search --redo` durchsucht Sterne neu, die mit einer älteren Pipeline-Version gelaufen sind.
+
+## Laufzeit
+
+In der Testumgebung (4 Kerne) brauchte ein Stern 10 s (ein Sektor) bis etwa 4 min (über 10
+Sektoren). Am meisten Zeit kostet die BLS. Bei 6 parallelen Prozessen auf einem aktuellen Mac
+ergibt das grob:
+- etwa 1 Tag für die rund 3 200 Sterne bis 150 Lj,
+- 2–4 Wochen für alle Sterne.
+
+## Prüfung
+
+- Bekannte Planeten werden wiedergefunden:
+  - HAT-P-11 b: P = 4,8878 d, 4,3 R⊕.
+  - TOI-2134 b: P = 9,2292 d, 2,9 R⊕. Den tiefen Einzeltransit von TOI-2134 c hat die Suche
+    vorher maskiert.
+- Bei 61 Cyg A (gesättigt, Tmag 4) wurden zwei Systematik-Dips aus verschiedenen Jahren
+  zunächst als 158-d-Signal gemeldet. Deshalb gelten jetzt die 3-Transit-Regel und die
+  Sättigungsregel; 61 Cyg A endet als `REVIEW`.
+- In einer Stichprobe aus 13 zufälligen K-Zwergen gab es keinen Fehlalarm. Ein bekanntes
+  SPOC-Signal wurde eigenständig gefunden (TIC 234345288, P = 23,52 d).
+- Unit-Tests: `main/tests/test_candidate_survey.py`. Sie decken Auswahl, Inventar, einen
+  gescheiterten Batch, das Periodenraster, einen injizierten Planeten, einen Planeten neben einem
+  tiefen Einzelereignis und reines Rauschen ab.
