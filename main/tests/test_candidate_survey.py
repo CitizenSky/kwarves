@@ -103,6 +103,26 @@ class RefreshAndNetwork(unittest.TestCase):
             self.assertEqual(R.mark_known(conn, include_known=True, path=known), -2)
             self.assertEqual(dict(conn.execute("SELECT tic, state FROM targets WHERE tic IN (1, 4)")), {1: 'PENDING', 4: 'PENDING'})
 
+    def test_time_budget_leaves_queued_stars_for_the_next_run(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from types import SimpleNamespace
+        import time as clock
+        def star(tic, *_):
+            clock.sleep(0.05)
+            return {'status': 'NO_SIGNAL'}
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            conn.executemany("INSERT INTO targets (tic, priority, distance_ly, star, observations, state) VALUES (?,?,?,?,?,?)",
+                             [(tic, tic, float(tic), '{}', '[]', 'INVENTORIED') for tic in range(1, 9)])
+            args = SimpleNamespace(redo=False, max_distance=None, limit=None, workers=1, cache=Path(folder), minutes=1e-6)
+            with mock.patch.object(R, 'ProcessPoolExecutor', ThreadPoolExecutor), \
+                    mock.patch.object(R, 'process_star', star), mock.patch.object(R, 'mark_known', lambda conn: 0):
+                R.cmd_search(conn, args)
+            states = dict(conn.execute('SELECT state, COUNT(*) FROM targets GROUP BY state').fetchall())
+            self.assertGreaterEqual(states.get('DONE', 0), 1)
+            self.assertGreaterEqual(states.get('INVENTORIED', 0), 5)       # queued stars stay queued
+            self.assertNotIn('ERROR', states)                              # a cancelled star is no failure
+
     def test_network_errors_are_recognised(self):
         import urllib.error
         self.assertTrue(I._network(urllib.error.URLError('down')))

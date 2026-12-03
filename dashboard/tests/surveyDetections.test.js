@@ -4,7 +4,7 @@ import { surveyTableHtml } from '../src/components/surveyPanel.js';
 
 const periodic = {
   tic: 101, status: 'CANDIDATE', star: { distanceLy: 42.13 }, sectors: [1, 2],
-  signal: { period: 12.3456789, planetRadiusEarth: 1.42, snr: 11.27, detectedEvents: 4, coveredEvents: 5, flags: ['ODD_EVEN_REVIEW'] },
+  signal: { period: 12.3456789, planetRadiusEarth: 1.42, snr: 11.27, detectedEvents: 4, coveredEvents: 5, flags: ['ODD_EVEN_REVIEW', 'DEPTH_VARIATION_REVIEW'] },
   hz: 'ZU_HEISS', hzBorderline: { hzBorderline: true, hzPossible: true }
 };
 const single = {
@@ -29,6 +29,7 @@ describe('survey detections', () => {
     expect(row.isHz).toBe(true);
     expect(row.hzText).toMatch(/Grenzfall|borderline/);
     expect(row.distanceText).toBe('42.1 ly');
+    expect(row.flagsText).toMatch(/Tiefe schwankt|depth varies/);
   });
 
   it('shows the period range and HZ share of a single transit', () => {

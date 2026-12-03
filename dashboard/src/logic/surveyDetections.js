@@ -14,6 +14,7 @@ const FLAGS = {
   ONLY_TWO_TRANSITS: ["nur 2 Transite", "only 2 transits", "seulement 2 transits"],
   ODD_EVEN_REVIEW: ["Odd/Even auffällig", "odd/even mismatch", "pair/impair suspect"],
   SECONDARY_REVIEW: ["Sekundärtransit", "secondary eclipse", "éclipse secondaire"],
+  DEPTH_VARIATION_REVIEW: ["Tiefe schwankt", "depth varies", "profondeur variable"],
   TOO_LARGE_FOR_PLANET: ["zu groß für einen Planeten", "too large for a planet", "trop grand pour une planète"],
   SATURATED_STAR: ["gesättigter Stern", "saturated star", "étoile saturée"]
 };

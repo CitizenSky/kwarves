@@ -199,11 +199,15 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
     print(f'search of {len(rows)} stars with {args.workers} workers', flush=True)
     import inventory as I
     started, done, network_errors, consecutive = time.time(), 0, 0, 0
+    deadline = started + args.minutes * 60 if getattr(args, 'minutes', None) else None
+    out_of_time = False
     with ProcessPoolExecutor(max_workers=max(1, args.workers)) as pool:
         futures = {pool.submit(process_star, tic, json.loads(star), json.loads(obs), str(args.cache)): tic
                    for tic, star, obs in rows}
         try:
             for future in as_completed(futures):
+                if future.cancelled():  # left queued by the time budget
+                    continue
                 tic = futures[future]
                 done += 1
                 try:
@@ -226,6 +230,12 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
                 conn.commit()
                 rate = done / max(time.time() - started, 1) * 3600
                 print(f'{done}/{len(rows)} TIC {tic}: {label}  ({rate:.0f} stars/h)', flush=True)
+                if deadline and not out_of_time and time.time() >= deadline:
+                    # time budget used: queued stars stay queued, running ones are finished and saved
+                    out_of_time = True
+                    cancelled = sum(pending.cancel() for pending in futures)
+                    print(f'time budget of {args.minutes} min used - {cancelled} stars stay queued for the next run',
+                          flush=True)
                 if consecutive >= MAX_CONSECUTIVE_NETWORK_ERRORS:
                     print(f'MAST unreachable ({consecutive} network errors in a row) - stopping; run search again later',
                           flush=True)
@@ -282,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--refresh', action='store_true', help='new TESS sectors: re-check all stars, re-queue those with new data')
     p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
     p.add_argument('--limit', type=int); p.add_argument('--cache', type=Path, default=C.DEFAULT_CACHE)
+    p.add_argument('--minutes', type=float, help='time budget: stop starting new stars after this many minutes')
     p.add_argument('--redo', action='store_true', help='also re-run stars searched with an older version')
     sub.add_parser('status')
     p = sub.add_parser('export'); p.add_argument('--output', type=Path, default=DETECTIONS_FILE)
