@@ -7,14 +7,16 @@ import { isHabitableZoneCandidate, isHabitableZoneClass } from '../src/logic/hab
 const dashboardRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 describe('habitable zone decision helper', () => {
-  it('accepts only conservative and optimistic inner HZ classes', () => {
+  it('accepts the conservative HZ and both optimistic edges', () => {
     expect(isHabitableZoneClass('KONSERVATIVE_HZ')).toBe(true);
     expect(isHabitableZoneClass('OPT_HZ_INNEN')).toBe(true);
+    expect(isHabitableZoneClass('OPT_HZ_AUSSEN')).toBe(true);
     expect(isHabitableZoneClass(' konservative_hz ')).toBe(true);
   });
 
   it('excludes hot, unknown, empty, null, and missing HZ values', () => {
     expect(isHabitableZoneCandidate({ hz: 'ZU_HEISS' })).toBe(false);
+    expect(isHabitableZoneCandidate({ hz: 'ZU_KALT' })).toBe(false);
     expect(isHabitableZoneCandidate({ hz: 'unknown' })).toBe(false);
     expect(isHabitableZoneCandidate({ hz: '' })).toBe(false);
     expect(isHabitableZoneCandidate({ hz: null })).toBe(false);
@@ -27,9 +29,9 @@ describe('habitable zone decision helper', () => {
     const hzCandidates = payload.candidates.filter(isHabitableZoneCandidate);
 
     expect(hzCandidates.map((candidate) => candidate.tic)).toEqual(
-      payload.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
+      payload.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
     );
-    expect(new Set(hzCandidates.map((candidate) => candidate.hz))).toEqual(new Set(['KONSERVATIVE_HZ', 'OPT_HZ_INNEN']));
+    expect([...new Set(hzCandidates.map((candidate) => candidate.hz))].every(isHabitableZoneClass)).toBe(true);
     expect(payload.candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });
 
@@ -43,10 +45,10 @@ describe('habitable zone decision helper', () => {
     const summary = JSON.parse(fs.readFileSync(path.join(dashboardRoot, 'candidates-summary.json'), 'utf8'));
     expect(candidates).toHaveLength(summary.candidates.length);
     expect(hzCandidates.map((candidate) => candidate.tic).sort((a, b) => a - b)).toEqual(
-      summary.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(candidate.hz))
+      summary.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz))
         .map((candidate) => candidate.tic).sort((a, b) => a - b),
     );
-    expect(new Set(hzCandidates.map((candidate) => candidate.hz))).toEqual(new Set(['KONSERVATIVE_HZ', 'OPT_HZ_INNEN']));
+    expect([...new Set(hzCandidates.map((candidate) => candidate.hz))].every(isHabitableZoneClass)).toBe(true);
     expect(candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });
 

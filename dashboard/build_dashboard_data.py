@@ -2297,7 +2297,7 @@ def build_candidate(
     )
     color = color_for(merged, matrix)
     hz_status = clean_text(merged.get("hz_status") or merged.get("hz_class"))
-    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN"}
+    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"}
     distance = safe_float(merged.get("distance_ly")) or 0.0
     period = safe_float(merged.get("best_period")) or 0.0
     snr = safe_float(merged.get("transit_snr")) or 0.0
@@ -2767,7 +2767,9 @@ def build_tree(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "children": [
                 {"label": "Konservative HZ", "count": bucket(hz, "KONSERVATIVE_HZ"), "meaning": "Periode liegt im engeren HZ-Fenster."},
                 {"label": "Optimistische HZ innen", "count": bucket(hz, "OPT_HZ_INNEN"), "meaning": "Nah an der warmen HZ-Kante."},
+                {"label": "Optimistische HZ aussen", "count": bucket(hz, "OPT_HZ_AUSSEN"), "meaning": "Nah an der kalten HZ-Kante."},
                 {"label": "Zu heiss", "count": bucket(hz, "ZU_HEISS"), "meaning": "Nicht HZ, aber kann trotzdem gruen sein."},
+                {"label": "Zu kalt", "count": bucket(hz, "ZU_KALT"), "meaning": "Jenseits der aeusseren HZ-Kante."},
             ],
         },
         {

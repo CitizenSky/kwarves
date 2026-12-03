@@ -133,7 +133,7 @@ describe('pipeline end-to-end consistency', () => {
   }, 20000);
   it('includes every current HZ candidate, including gray cases, in the follow-up', () => {
     const candidates = readJson('candidates-summary.json').candidates;
-    const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(row.hz));
+    const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(row.hz));
     expect(hz.length).toBeGreaterThan(0);
     for (const row of candidates) {
       const detail = readJson(row.detailsPath);

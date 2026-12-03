@@ -28,7 +28,7 @@ from lightkurve.utils import TessQualityFlags
 from focus_transit_candidate import measure,flatten,phase_distance,alias_scan,clean_json
 
 
-HZ_CLASSES={'KONSERVATIVE_HZ','OPT_HZ_INNEN'}
+HZ_CLASSES={'KONSERVATIVE_HZ','OPT_HZ_INNEN','OPT_HZ_AUSSEN'}
 VERSION=2
 
 
