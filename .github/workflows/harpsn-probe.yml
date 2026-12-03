@@ -7,11 +7,15 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
       - run: pip install -q dace-query
-      - run: python3 -u special/harpsn/probe.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: python3 -u special/harpsn/dace_rv_crossmatch.py --output dace_rv_inventory.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dace-rv-inventory
+          path: dace_rv_inventory.json
