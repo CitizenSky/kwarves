@@ -73,7 +73,7 @@ def main():
             m=record['summary'];s=m['search'];r=target['stellar_radius'];depth=m['depth']
             radius=math.sqrt(depth)*r*109.076 if depth and depth>0 and r else None
             notes='NATIVE_V3_REASSESSED;LOCAL_EVIDENCE_NOT_CONFIRMATION'
-            hz=compute_hz_class(target['teff'],target['stellar_radius'],s['period'])
+            hz=compute_hz_class(target['teff'],target['stellar_radius'],s['period'],tic=target['TIC'])
             if m['diagnostic_snr']<7 or m['detected_events']<2:notes+=';REASSESSMENT_NO_SIGNAL'
             db.execute('''UPDATE candidates_v2 SET best_period=?,transit_time=?,duration=?,depth=?,transit_snr=?,transit_count=?,visible_transits=?,
               planet_radius_earth=?,lightcurve_dir=?,fp_oe_flag=0,fp_sec_flag=0,fp_scatter_flag=0,fp_baseline_flag=0,fp_baseline_std_flag=0,

@@ -8,7 +8,7 @@ it never adds evidence for the planet itself (``evidencePoints`` is always 0).
 - Orbit       a = (M* P^2)^(1/3), P in years                  [AU]
 - Insolation  S = L / a^2                                     [S_earth]
 - Teq         = 278.6 K * (1 - 0.3)^(1/4) * S^(1/4)           (Bond albedo 0.3, full redistribution)
-- HZ edges    Kopparapu et al. 2014, same coefficients as special/compute_hz.py
+- HZ edges    Kopparapu et al. 2014 (habitable_zone.py), TIC stellar mass
 - ESI         = 1 - sqrt(((S-1)/(S+1))^2 / 2 + ((R-1)/(R+1))^2 / 2)   (radius/flux form, Earth = 1)
 """
 
@@ -18,6 +18,7 @@ import math
 from typing import Any
 
 from rv_feasibility import number, positive
+from habitable_zone import hz_edge, luminosity as stellar_luminosity
 
 ROCKY_RADIUS = (0.8, 1.6)  # Earth radii; above ~1.6 R_earth most planets keep a thick envelope
 MIN_TRANSITS_FOR_PERIOD = 2  # a single transit does not fix the period, so the HZ zone is a guess
@@ -27,24 +28,10 @@ METHOD = ("S = L/a^2 with L from Teff and R*, a from Kepler III with TIC stellar
           "HZ edges Kopparapu 2014; Teq for albedo 0.3; ESI from radius and insolation; "
           "rocky = 0.8-1.6 R_earth. Display aid, no evidence.")
 
-KOPPARAPU = {  # S_eff(T) = S0 + a T + b T^2 + c T^3 + d T^4, T = Teff - 5780 K
-    "RECENT_VENUS": (1.7763, 1.4335e-4, 3.3954e-9, -7.6364e-12, -1.1950e-15),
-    "RUNAWAY_GREENHOUSE": (1.0385, 1.2456e-4, 1.4612e-8, -7.6345e-12, -1.7511e-15),
-    "MAXIMUM_GREENHOUSE": (0.3507, 5.9578e-5, 1.6707e-9, -3.0058e-12, -5.1925e-16),
-    "EARLY_MARS": (0.3207, 5.4471e-5, 1.5275e-9, -2.1709e-12, -3.8282e-16),
-}
-
-
-def hz_edge(teff: float, edge: str) -> float:
-    s0, a, b, c, d = KOPPARAPU[edge]
-    t = teff - 5780.0
-    return s0 + a * t + b * t ** 2 + c * t ** 3 + d * t ** 4
-
-
 def insolation(teff: float | None, rstar: float | None, mstar: float | None, period: float | None) -> float | None:
     if not all(value is not None and value > 0 for value in (teff, rstar, mstar, period)):
         return None
-    luminosity = rstar ** 2 * (teff / 5772.0) ** 4
+    luminosity = stellar_luminosity(teff, rstar)
     semi_major_axis = (mstar * (period / 365.25) ** 2) ** (1 / 3)
     return luminosity / semi_major_axis ** 2
 

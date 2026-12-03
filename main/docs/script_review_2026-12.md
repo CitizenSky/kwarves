@@ -34,9 +34,13 @@ Wirtsstern als ExoFOP-bereit gelten können.
    `normalize_hz_class` (vorher `OPT_HZ_AUSSEN` → `ZU_KALT`), die HZ-Revisit-Liste, die
    Sortierungen, die HZ-Follow-ups in `special/`, die violette Markierung in
    `build_dashboard_data.py` und `dashboard/src/logic/habitableZone.js`.
-2. **Sternmasse für die HZ-Perioden.** Die Matrix nutzt die Schätzung M ≈ 0,95·R^0,8, die
-   Erdähnlichkeit die TIC-Masse. Bei 7 Kandidaten weichen die HZ-Zonen deshalb voneinander ab
-   (z. B. `KONSERVATIVE_HZ` gegen `OPT_HZ_INNEN`).
+2. **Sternmasse für die HZ-Perioden (erledigt).** Alle HZ-Perioden nutzen jetzt die TIC-Masse
+   (`main/stellar_mass.py`, `main/habitable_zone.py`). Die Schätzung 0,95·R^0,8 greift nur noch,
+   wenn der TIC keine Masse hat. Die Leuchtkraft rechnet überall mit Teff☉ = 5772 K.
+   `main/refresh_hz_classes.py` setzt die gespeicherten HZ-Klassen in der Datenbank neu; der
+   Schritt läuft in `run_project_reassessment.py` vor dem Matrix-Neuaufbau. Für die aktuellen
+   Daten ändern sich 7 Klassen; danach stimmen Matrix-HZ und Erdähnlichkeit bei allen 2049
+   Kandidaten überein.
 3. **Periodentoleranz 0,1 %** im Katalogabgleich. Bei langen Perioden aus wenigen Sektoren ist
    die BLS-Periode oft ungenauer. Eine echte Übereinstimmung kann dann als `HOST_ONLY` enden.
 
