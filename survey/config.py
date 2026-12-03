@@ -30,6 +30,8 @@ TIC_COLUMNS = ['ID', 'ra', 'dec', 'plx', 'e_plx', 'd', 'Tmag', 'Teff', 'logg', '
 PROVIDERS = ('SPOC', 'TESS-SPOC', 'QLP')
 INVENTORY_BATCH = 150            # TICs per MAST query
 INVENTORY_RETRIES = 4
+DOWNLOAD_TIMEOUT = 120          # seconds without data before a light-curve download counts as a network error
+STRAGGLER_MINUTES = 15          # after the time budget: wait this long for running stars, then leave them queued
 
 # --- periodic search (BLS) ---------------------------------------------------------------------
 MIN_PERIOD = 0.5                 # days

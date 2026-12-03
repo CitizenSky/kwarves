@@ -10,10 +10,11 @@ out of candidates-summary.json: the release QC requires a native v3 reassessment
 image for every entry there. Stars that already have a matrix candidate are left out here.
 
 Evidence points come from survey/native_assessment.py (survey/data/native_assessments.json): the same
-native reassessment and score (main/reassess_v3.py, photometry_v3) as the matrix candidates. They
-count only while the record matches the current photometry core and the published signal; the entry
-also carries the rank the score would have among the matrix candidates. Points are a ranking, never a
-confirmation.
+native reassessment (main/reassess_v3.py, photometry_v3) and evidence policy
+(candidate_assessment.assess_candidate) as the matrix evidenceScore. They count only while the record
+matches the current photometry core, the current policy and the published signal; the entry also
+carries the rank the score would have among the open matrix candidates (archived confirmed planets
+left out). Points are a ranking, never a confirmation.
 """
 from __future__ import annotations
 
@@ -35,7 +36,8 @@ DEFAULT_OUTPUT = SCRIPTS / "dashboard" / "survey-detections.json"
 SUMMARY = SCRIPTS / "dashboard" / "candidates-summary.json"
 NATIVE = SCRIPTS / "survey" / "data" / "native_assessments.json"
 CORE = SCRIPTS / "main" / "photometry_v3.py"
-NATIVE_FIELDS = ("status", "assessedAtUtc", "version", "evidenceScore", "scoreComponents", "reviewFlags", "period",
+NATIVE_FIELDS = ("status", "assessedAtUtc", "version", "evidenceScore", "localSignalScore", "assessment",
+                 "scoreComponents", "reviewFlags", "period",
                  "epoch", "duration", "depth", "diagnosticSnr", "coveredEvents", "detectedEvents", "oddEven",
                  "secondary", "depthStability", "sapPdc", "availableSectors")
 STATUS_ORDER = {"CANDIDATE": 0, "SINGLE_TRANSIT_CANDIDATE": 1, "REVIEW": 2}
@@ -59,12 +61,13 @@ def primary_signal(signals: list[dict]) -> dict | None:
     return ranked[0] if ranked else None
 
 
-def native_view(record: dict | None, signal: dict | None, core_sha: str, scores: list[float]) -> tuple[dict | None, int]:
+def native_view(record: dict | None, signal: dict | None, core_sha: str, scores: list[float],
+                policy_sha: str | None = None) -> tuple[dict | None, float]:
     """Published native reassessment and the evidence points it earns (0 unless current)."""
     if not record:
         return None, 0
     view = {k: record.get(k) for k in NATIVE_FIELDS}
-    current = record.get("coreSha256") == core_sha
+    current = record.get("coreSha256") == core_sha and (policy_sha is None or record.get("policySha256") == policy_sha)
     matches = bool(signal) and all(
         _number(signal.get(k)) is not None and math.isclose(float(signal[k]), float((record.get("hypothesis") or {}).get(k, math.nan)),
                                                             rel_tol=0, abs_tol=1e-5)
@@ -79,10 +82,11 @@ def native_view(record: dict | None, signal: dict | None, core_sha: str, scores:
     view["publishStatus"] = "CURRENT"
     view["matrixRank"] = 1 + sum(1 for other in scores if other > score)
     view["matrixCandidates"] = len(scores)
-    return view, int(score)
+    return view, float(score)
 
 
-def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", scores: list[float] | None = None) -> dict:
+def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", scores: list[float] | None = None,
+              policy_sha: str | None = None) -> dict:
     star = detection.get("star") or {}
     tic = int(star.get("tic") or detection["tic"])
     teff, rstar, mstar = (_number(star.get(k)) for k in ("teff", "rstar", "mstar"))
@@ -101,7 +105,7 @@ def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", s
     assessed = next((s for s in sorted(detection.get("signals") or [],
                                        key=lambda s: ({"CANDIDATE": 0, "REVIEW": 1}.get(s.get("status"), 2), -(s.get("snr") or 0)))
                      if s.get("status") in ("CANDIDATE", "REVIEW")), None)
-    native_record, points = native_view(native, assessed, core_sha, scores or [])
+    native_record, points = native_view(native, assessed, core_sha, scores or [], policy_sha)
     return {
         "tic": tic,
         "status": detection.get("status"),
@@ -129,7 +133,7 @@ def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", s
 
 
 def build(payload: dict, known: set[int], native: dict | None = None, core_sha: str = "",
-          scores: list[float] | None = None) -> dict:
+          scores: list[float] | None = None, policy_sha: str | None = None) -> dict:
     detections = payload.get("detections") or []
     native = native or {}
     entries, skipped = [], 0
@@ -138,7 +142,7 @@ def build(payload: dict, known: set[int], native: dict | None = None, core_sha: 
         if tic in known:
             skipped += 1
             continue
-        entries.append(entry_for(detection, native.get(tic), core_sha, scores))
+        entries.append(entry_for(detection, native.get(tic), core_sha, scores, policy_sha))
     entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), -e["evidencePoints"],
                                 _number(e["star"].get("distanceLy")) or 1e9))
     return {
@@ -165,10 +169,13 @@ def main(argv: list[str] | None = None) -> int:
     payload = json.loads(args.input.read_text(encoding="utf-8")) if args.input.is_file() else {}
     candidates = json.loads(args.summary.read_text(encoding="utf-8"))["candidates"] if args.summary.is_file() else []
     known = {int(c["tic"]) for c in candidates}
-    scores = [float(c["evidenceScore"]) for c in candidates if _number(c.get("evidenceScore")) is not None]
+    # rank among the open candidates: archived confirmed planets carry a fixed 100
+    scores = [float(c["evidenceScore"]) for c in candidates
+              if _number(c.get("evidenceScore")) is not None and c.get("investigationStatus") != "COMPLETED_CONFIRMED"]
     native = {int(k): v for k, v in (json.loads(args.native.read_text(encoding="utf-8")).get("assessments") or {}).items()} \
         if args.native.is_file() else {}
-    result = build(payload, known, native, hashlib.sha256(CORE.read_bytes()).hexdigest(), scores)
+    from candidate_assessment import policy_hash
+    result = build(payload, known, native, hashlib.sha256(CORE.read_bytes()).hexdigest(), scores, policy_hash())
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n",
                            encoding="utf-8")
     print(f"survey detections: {len(result['detections'])} published {result['counts']}, "

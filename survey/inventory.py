@@ -118,14 +118,19 @@ def product_files(observations: list[dict]) -> list[dict]:
 
 
 def download(product: dict, folder) -> Path:
+    """Light-curve file into folder. A stalled connection times out (C.DOWNLOAD_TIMEOUT per read) instead of
+    blocking a survey worker for good; the star then stays queued as a network error."""
     from pathlib import Path
+    import shutil
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / product['filename']
     if not target.is_file() or target.stat().st_size == 0:
         tmp = target.with_suffix('.part')
         try:
-            urllib.request.urlretrieve(DOWNLOAD + urllib.parse.quote(product['uri']), tmp)
+            with urllib.request.urlopen(DOWNLOAD + urllib.parse.quote(product['uri']), timeout=C.DOWNLOAD_TIMEOUT) as response, \
+                    open(tmp, 'wb') as handle:
+                shutil.copyfileobj(response, handle, 1 << 20)
         except Exception as exc:
             tmp.unlink(missing_ok=True)
             if _network(exc):

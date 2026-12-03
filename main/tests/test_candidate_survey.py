@@ -123,6 +123,26 @@ class RefreshAndNetwork(unittest.TestCase):
             self.assertGreaterEqual(states.get('INVENTORIED', 0), 5)       # queued stars stay queued
             self.assertNotIn('ERROR', states)                              # a cancelled star is no failure
 
+    def test_a_stuck_star_does_not_hold_the_run_after_the_budget(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from types import SimpleNamespace
+        import time as clock
+        def star(tic, *_):
+            clock.sleep(3 if tic == 1 else 0.01)
+            return {'status': 'NO_SIGNAL'}
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            conn.executemany("INSERT INTO targets (tic, priority, distance_ly, star, observations, state) VALUES (?,?,?,?,?,?)",
+                             [(tic, tic, float(tic), '{}', '[]', 'INVENTORIED') for tic in range(1, 4)])
+            args = SimpleNamespace(redo=False, max_distance=None, limit=None, workers=2, cache=Path(folder), minutes=1e-6)
+            begin = clock.time()
+            with mock.patch.object(R, 'ProcessPoolExecutor', ThreadPoolExecutor), mock.patch.object(R.C, 'STRAGGLER_MINUTES', 0), \
+                    mock.patch.object(R, 'process_star', star), mock.patch.object(R, 'mark_known', lambda conn: 0):
+                R.cmd_search(conn, args)
+            self.assertLess(clock.time() - begin, 2.5)                     # did not wait for the stuck star
+            state = conn.execute('SELECT state FROM targets WHERE tic=1').fetchone()[0]
+            self.assertEqual(state, 'INVENTORIED')                         # stays queued, not an error
+
     def test_network_errors_are_recognised(self):
         import urllib.error
         self.assertTrue(I._network(urllib.error.URLError('down')))
@@ -134,10 +154,13 @@ class RefreshAndNetwork(unittest.TestCase):
     def test_download_failure_from_network_raises_network_error(self):
         import urllib.error
         with tempfile.TemporaryDirectory() as folder, \
-                mock.patch('urllib.request.urlretrieve', side_effect=urllib.error.URLError('down')):
+                mock.patch('urllib.request.urlopen', side_effect=urllib.error.URLError('down')):
             with self.assertRaises(I.NetworkError):
                 I.download({'filename': 'x_lc.fits', 'uri': 'mast:x'}, folder)
             self.assertFalse(list(Path(folder).iterdir()))   # no partial file left
+        with tempfile.TemporaryDirectory() as folder, mock.patch('urllib.request.urlopen', side_effect=TimeoutError('stalled')):
+            with self.assertRaises(I.NetworkError):          # a stalled download times out as a network error
+                I.download({'filename': 'x_lc.fits', 'uri': 'mast:x'}, folder)
 
 
 class LightCurves(unittest.TestCase):

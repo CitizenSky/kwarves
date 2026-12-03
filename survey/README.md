@@ -69,8 +69,11 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      des Sterns, inklusive HZ-Grenzfall. Dazu kommt die Erdähnlichkeit.
    - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
    - Evidenzpunkte zählen nur, wenn die Nachprüfung zum aktuellen Photometrie-Kern und zum
-     veröffentlichten Signal passt (sonst `OUTDATED_CORE` bzw. `OUTDATED_SIGNAL`, 0 Punkte). Dazu
-     kommt der Rang, den die Punktzahl unter den Matrix-Kandidaten hätte. Die Liste ist nach Status
+     veröffentlichten Signal passt (sonst `OUTDATED_CORE` bzw. `OUTDATED_SIGNAL`, 0 Punkte). Die
+     Punkte entstehen wie der `evidenceScore` der Matrix über `candidate_assessment.assess_candidate`
+     (60 Signal- + 40 Validierungspunkte; die rohe photometry_v3-Punktzahl steht als
+     `localSignalScore` daneben). Dazu kommt der Rang unter den offenen Matrix-Kandidaten
+     (archivierte bestätigte Planeten zählen nicht mit). Die Liste ist nach Status
      und dann nach Punkten sortiert.
    - Die Funde stehen weiter nicht in `candidates-summary.json`: Dort entsteht jeder Eintrag aus der
      Matrix-Datenbank `candidates_v2` auf dem Mac. Die Übernahme in die Matrix ist der nächste
@@ -134,8 +137,14 @@ dafür nicht nötig. Er nutzt nur numpy, scipy und astropy.
   auch von Hand starten, wahlweise mit Entfernungsgrenze und Zeitbudget.
 - Jede Etappe hat 300 Minuten (`SURVEY_MINUTES`) für Inventur, Suche und Nachprüfung zusammen. Die
   Suche bekommt, was die Inventur übrig lässt, abzüglich 25 Minuten für die native Nachprüfung
-  (`SURVEY_NATIVE_MINUTES`). Danach macht die nächste Etappe dort weiter. Laufende Sterne werden
-  noch fertig gerechnet und gespeichert.
+  (`SURVEY_NATIVE_MINUTES`). Danach macht die nächste Etappe dort weiter. Laufende Sterne bekommen
+  noch 15 Minuten (`STRAGGLER_MINUTES`); was dann nicht fertig ist, bleibt für die nächste Etappe in
+  der Warteschlange. Ein hängender Download bricht nach 120 s ohne Daten ab (`DOWNLOAD_TIMEOUT`).
+- Suche (`ci_run.sh search`) und Veröffentlichung (`ci_run.sh publish`: Export, native Nachprüfung,
+  Dashboard-Datei) sind getrennte Schritte. Die Funde werden also auch veröffentlicht, wenn der
+  Suchschritt abgebrochen wird.
+- Vor dem Sichern wird das SQLite-WAL in die Datenbank geschrieben (Checkpoint); sonst fehlten nach
+  einer abgebrochenen Suche die letzten Ergebnisse.
 - Der Stand (`survey.db`) liegt komprimiert auf dem Branch `survey-state`, zusammen mit einer
   `STATUS.txt`. Der Branch hat immer nur einen Commit, der bei jedem Lauf ersetzt wird.
 - Funde gehen nach `survey/data/detections.json` und `dashboard/survey-detections.json` auf `main`,
