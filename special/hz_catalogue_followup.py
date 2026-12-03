@@ -5,7 +5,7 @@ Successful empty tables are distinct from failed queries. Legacy Gaia IDs are
 resolved only through a unique official DR2 neighbourhood link. No database
 identity is silently rewritten and no catalogue statistic confirms a planet.
 """
-import argparse,csv,hashlib,io,json,math
+import argparse,csv,hashlib,io,json,math,re
 from pathlib import Path
 from datetime import datetime,timezone
 from urllib.request import urlopen
@@ -31,6 +31,9 @@ def parse_votable(body):
     for node in xml.iter():
         if node.tag.endswith('INFO') and node.attrib.get('name')=='QUERY_STATUS' and node.attrib.get('value') in {'ERROR','OVERFLOW'}:
             raise RuntimeError('TAP query not complete: '+str(node.text or node.attrib['value']))
+    # The ESA archive declares 2-D char arrays (arraysize="50x*", DR4 nss tables) that astropy cannot
+    # read. With TABLEDATA (votable_plain, see tap) the cell is plain text, so read it as one string.
+    if b'<TABLEDATA' in body:body=re.sub(rb'arraysize="\d+x\*?"',rb'arraysize="*"',body)
     table=parse_single_table(io.BytesIO(body)).to_table(use_names_over_ids=True)
     cols=[k for k in table.colnames if table[k].ndim==1 and all(np.isscalar(v) or isinstance(v,np.ma.core.MaskedConstant) for v in table[k])]
     stream=io.StringIO();table[cols].write(stream,format='ascii.csv');stream.seek(0)
@@ -52,7 +55,8 @@ def fetch(endpoint,params,path,refresh=False):
 
 
 def tap(endpoint,query,path,refresh=False):
-    return fetch(endpoint,{'REQUEST':'doQuery','LANG':'ADQL','FORMAT':'votable','MAXREC':'100000','QUERY':query},path,refresh)
+    fmt='votable_plain' if 'esac.esa.int' in endpoint else 'votable'  # ESA's default is BINARY2
+    return fetch(endpoint,{'REQUEST':'doQuery','LANG':'ADQL','FORMAT':fmt,'MAXREC':'100000','QUERY':query},path,refresh)
 
 
 def gaia_queries(ids,folder,prefix='',refresh=False):

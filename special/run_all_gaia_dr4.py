@@ -41,8 +41,13 @@ sys.path.insert(0, str(SCRIPTS / 'main'))
 from candidate_lifecycle import active_targets  # noqa: E402
 
 TAP_ENDPOINT = 'https://gaia.aip.de/tap/sync'
+# ESA archive: same gaiadr4 schema; used when Gaia@AIP is down (e.g. maintenance after a release)
+ESA_ENDPOINT = 'https://gea.esac.esa.int/tap-server/tap/sync'
 RESULTS_FILE = SCRIPTS / 'special' / 'gaia_dr4' / 'gaia_dr4_results.json'  # compact per-star results, kept in git
 SCHEMA = RELEASE_SCHEMAS['DR4']
+# Only the columns the summary reads: SELECT * on this table (large per-segment arrays) times out at the
+# ESA archive (HTTP 408), while the column subset answers in seconds.
+TABLE_COLUMNS = {'vari_rotation_modulation': 'source_id, best_rotation_period'}
 LIMITATIONS = ('Gaia-DR4-Katalogprüfung neben DR3. Auffällige Astrometrie kann durch stellare Begleiter, '
                'Überlagerung oder Messprobleme entstehen. Ein erdgroßer Planet ist astrometrisch nicht messbar; '
                'unauffällige Werte schließen kleine Planeten nicht aus. Keine Evidenzpunkte.')
@@ -115,7 +120,8 @@ def query_tables(ids: set[str], schema: dict, folder: Path, refresh: bool) -> di
     names = ['gaia_source', *schema['nss_tables'], *([schema['planet_table']] if schema['planet_table'] else []),
              *schema['context_tables']]
     for name in names:
-        query = f"SELECT * FROM {SCHEMA}.{name} WHERE source_id IN ({','.join(sorted(ids))})"
+        columns = TABLE_COLUMNS.get(name, '*')
+        query = f"SELECT {columns} FROM {SCHEMA}.{name} WHERE source_id IN ({','.join(sorted(ids))})"
         try:
             rows = tap(TAP_ENDPOINT, query, folder / f'{name}.vot', refresh) if ids else []
             results[name] = {'status': 'SUCCESS', 'rows': len(rows), 'data': rows}
@@ -201,7 +207,11 @@ def main() -> int:
     parser.add_argument('--refresh', action='store_true')
     parser.add_argument('--tic', type=int, nargs='*', help='only these TICs (test runs)')
     parser.add_argument('--publish-summary', action='store_true')
+    parser.add_argument('--endpoint', choices=['aip', 'esa'], default='aip', help='TAP service (default Gaia@AIP)')
     args = parser.parse_args()
+    global TAP_ENDPOINT
+    if args.endpoint == 'esa':
+        TAP_ENDPOINT = ESA_ENDPOINT
     if not 1 <= args.batch_size <= 75:
         parser.error('batch-size must be between 1 and 75')
     run = args.run_dir or ROOT / 'reports/gaia_dr4_all_candidates' / datetime.now().strftime('%Y%m%d_%H%M%S')
