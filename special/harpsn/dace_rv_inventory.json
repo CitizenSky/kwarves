@@ -1,0 +1,7069 @@
+{
+ "schema": 1,
+ "generated": "2026-12-03T19:26:50+00:00",
+ "source": "DACE public spectroscopy database (dace.unige.ch), public mode without account",
+ "coneArcsec": 60.0,
+ "identityArcsec": 10.0,
+ "checked": 2049,
+ "failed": [],
+ "rule": "Inventory only. Evidence needs an orbit fit at the transit period and phase.",
+ "stars": {
+  "613419": {
+   "tic": 613419,
+   "daceTarget": "HD30858",
+   "separationArcsec": 0.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD30858",
+     "separationArcsec": 0.5,
+     "spectra": {
+      "HARPS03": 3,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 6214.0,
+     "firstRjd": 52946.831,
+     "lastRjd": 59160.832,
+     "rvScatterMs": 12.67,
+     "rvPeakToPeakMs": 24.2,
+     "medianRvErrorMs": 2.23
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "1720764": {
+   "tic": 1720764,
+   "daceTarget": "HD178787",
+   "separationArcsec": 2.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD178787",
+     "separationArcsec": 2.7,
+     "spectra": {
+      "HARPS03": 10
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 1524.9,
+     "firstRjd": 47727.673,
+     "lastRjd": 49252.531,
+     "rvScatterMs": 410.12,
+     "rvPeakToPeakMs": 580.0,
+     "medianRvErrorMs": 430.0
+    },
+    "HARPS": {
+     "rvCount": 10,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 2095.3,
+     "firstRjd": 54367.523,
+     "lastRjd": 56462.837,
+     "rvScatterMs": 5.5,
+     "rvPeakToPeakMs": 14.1,
+     "medianRvErrorMs": 0.95
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "4646810": {
+   "tic": 4646810,
+   "daceTarget": "HD15906",
+   "separationArcsec": 3.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD15906",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS03": 15,
+      "HARPS15": 4
+     }
+    },
+    {
+     "name": "TOI-461",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "ESPRESSO19": 6
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 19,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 6552.0,
+     "firstRjd": 52946.747,
+     "lastRjd": 59498.737,
+     "rvScatterMs": 9.26,
+     "rvPeakToPeakMs": 32.5,
+     "medianRvErrorMs": 1.89
+    },
+    "ESPRESSO": {
+     "rvCount": 6,
+     "instruments": [
+      "ESPRESSO19"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 35.9,
+     "firstRjd": 59765.859,
+     "lastRjd": 59801.788,
+     "rvScatterMs": 3.9,
+     "rvPeakToPeakMs": 11.1,
+     "medianRvErrorMs": 0.51
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "9440485": {
+   "tic": 9440485,
+   "daceTarget": "HIP62471B",
+   "separationArcsec": 6.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP62471B",
+     "separationArcsec": 6.5,
+     "spectra": {
+      "HARPS15": 7,
+      "HARPS03": 10
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 17,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 5823.0,
+     "firstRjd": 53831.695,
+     "lastRjd": 59654.681,
+     "rvScatterMs": 235.17,
+     "rvPeakToPeakMs": 501.0,
+     "medianRvErrorMs": 2.13
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "9440488": {
+   "tic": 9440488,
+   "daceTarget": "HIP62471B",
+   "separationArcsec": 5.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP62471B",
+     "separationArcsec": 5.7,
+     "spectra": {
+      "HARPS03": 10,
+      "HARPS15": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 17,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 5823.0,
+     "firstRjd": 53831.695,
+     "lastRjd": 59654.681,
+     "rvScatterMs": 235.17,
+     "rvPeakToPeakMs": 501.0,
+     "medianRvErrorMs": 2.13
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "9591283": {
+   "tic": 9591283,
+   "daceTarget": "HD112100",
+   "separationArcsec": 1.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD112100",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS15": 3,
+      "HARPS03": 6
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 5940.9,
+     "firstRjd": 53411.861,
+     "lastRjd": 59352.787,
+     "rvScatterMs": 3.75,
+     "rvPeakToPeakMs": 9.5,
+     "medianRvErrorMs": 1.69
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "9788099": {
+   "tic": 9788099,
+   "daceTarget": "HD224432",
+   "separationArcsec": 4.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD224432",
+     "separationArcsec": 4.5,
+     "spectra": {
+      "HARPS03": 2,
+      "HARPS15": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 6065.3,
+     "firstRjd": 53307.6,
+     "lastRjd": 59372.922,
+     "rvScatterMs": 13.18,
+     "rvPeakToPeakMs": 25.2,
+     "medianRvErrorMs": 2.12
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "11649919": {
+   "tic": 11649919,
+   "daceTarget": "HD8912",
+   "separationArcsec": 2.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD8912",
+     "separationArcsec": 2.3,
+     "spectra": {
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 7,
+     "instruments": [
+      "CORAVEL",
+      "HIRES"
+     ],
+     "series": 2,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 5,
+     "baselineDays": 6166.2,
+     "firstRjd": 47815.761,
+     "lastRjd": 53981.992,
+     "rvScatterMs": 3.6,
+     "rvPeakToPeakMs": 8.8,
+     "medianRvErrorMs": 1.37
+    },
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 964.3,
+     "firstRjd": 52987.634,
+     "lastRjd": 53951.936,
+     "rvScatterMs": 3.1,
+     "rvPeakToPeakMs": 8.4,
+     "medianRvErrorMs": 1.25
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "12356378": {
+   "tic": 12356378,
+   "daceTarget": "HD139710",
+   "separationArcsec": 3.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD139710",
+     "separationArcsec": 3.2,
+     "spectra": {
+      "HARPS15": 1,
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 8,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 5518.0,
+     "firstRjd": 53834.863,
+     "lastRjd": 59352.847,
+     "rvScatterMs": 7.1,
+     "rvPeakToPeakMs": 22.1,
+     "medianRvErrorMs": 2.84
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "12523915": {
+   "tic": 12523915,
+   "daceTarget": "HD21251",
+   "separationArcsec": 0.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD21251",
+     "separationArcsec": 0.9,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 6129.2,
+     "firstRjd": 53031.55,
+     "lastRjd": 59160.709,
+     "rvScatterMs": 2.86,
+     "rvPeakToPeakMs": 6.8,
+     "medianRvErrorMs": 1.83
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "13230903": {
+   "tic": 13230903,
+   "daceTarget": "BD-184289",
+   "separationArcsec": 1.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-184289",
+     "separationArcsec": 1.5,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 5884.1,
+     "firstRjd": 53468.802,
+     "lastRjd": 59352.871,
+     "rvScatterMs": 675.08,
+     "rvPeakToPeakMs": 1607.6,
+     "medianRvErrorMs": 2.89
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "14307739": {
+   "tic": 14307739,
+   "daceTarget": "HD191902",
+   "separationArcsec": 4.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD191902",
+     "separationArcsec": 4.5,
+     "spectra": {
+      "HARPS15": 1,
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 3665.9,
+     "firstRjd": 55013.806,
+     "lastRjd": 58679.687,
+     "rvScatterMs": 2.43,
+     "rvPeakToPeakMs": 3.4,
+     "medianRvErrorMs": 2.38
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "14331880": {
+   "tic": 14331880,
+   "daceTarget": "HIP18946",
+   "separationArcsec": 2.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP18946",
+     "separationArcsec": 2.0,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 56975.717,
+     "lastRjd": 56975.717,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 0.83
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "14344965": {
+   "tic": 14344965,
+   "daceTarget": "BD-002387",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-002387",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS03": 2,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 4483.7,
+     "firstRjd": 53375.871,
+     "lastRjd": 57859.565,
+     "rvScatterMs": 1.64,
+     "rvPeakToPeakMs": 2.3,
+     "medianRvErrorMs": 1.78
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "15756558": {
+   "tic": 15756558,
+   "daceTarget": "HIP19082",
+   "separationArcsec": 2.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP19082",
+     "separationArcsec": 2.0,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 57011.604,
+     "lastRjd": 57011.604,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 2.0
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "15757189": {
+   "tic": 15757189,
+   "daceTarget": "HIP19098",
+   "separationArcsec": 2.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP19098",
+     "separationArcsec": 2.1,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 1,
+     "mainSeries": "SOPHIE|HR  DRS-3.1b",
+     "mainSeriesCount": 3,
+     "baselineDays": 361.9,
+     "firstRjd": 56567.632,
+     "lastRjd": 56929.559,
+     "rvScatterMs": 7.42,
+     "rvPeakToPeakMs": 14.5,
+     "medianRvErrorMs": 3.96
+    },
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 10.0,
+     "firstRjd": 56973.744,
+     "lastRjd": 56983.718,
+     "rvScatterMs": 17.64,
+     "rvPeakToPeakMs": 24.9,
+     "medianRvErrorMs": 1.2
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "17383020": {
+   "tic": 17383020,
+   "daceTarget": "HIP20563",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP20563",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 1,
+     "mainSeries": "SOPHIE|HR  DRS-3.1 ",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 55586.364,
+     "lastRjd": 55587.377,
+     "rvScatterMs": 12.59,
+     "rvPeakToPeakMs": 17.8,
+     "medianRvErrorMs": 5.96
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 56978.746,
+     "lastRjd": 56978.746,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 0.8
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "19024584": {
+   "tic": 19024584,
+   "daceTarget": "TYC1363-1583",
+   "separationArcsec": 0.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "TYC1363-1583",
+     "separationArcsec": 0.7,
+     "spectra": {
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {},
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "19025965": {
+   "tic": 19025965,
+   "daceTarget": "493.01",
+   "separationArcsec": 1.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "493.01",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS15": 10
+     }
+    },
+    {
+     "name": "TOI-493",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS15": 5
+     }
+    }
+   ],
+   "rv": {},
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "20096267": {
+   "tic": 20096267,
+   "daceTarget": "HD40503",
+   "separationArcsec": 2.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD40503",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "CORALIE07": 6,
+      "CORALIE14": 8,
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 2915.1,
+     "firstRjd": 52989.709,
+     "lastRjd": 55904.826,
+     "rvScatterMs": 13.3,
+     "rvPeakToPeakMs": 30.2,
+     "medianRvErrorMs": 4.74
+    },
+    "OTHER": {
+     "rvCount": 27,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14"
+     ],
+     "series": 2,
+     "mainSeries": "CORALIE14|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 3957.2,
+     "firstRjd": 55543.647,
+     "lastRjd": 59500.806,
+     "rvScatterMs": 18.75,
+     "rvPeakToPeakMs": 60.1,
+     "medianRvErrorMs": 5.26
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "20320305": {
+   "tic": 20320305,
+   "daceTarget": "HIP54446",
+   "separationArcsec": 1.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP54446",
+     "separationArcsec": 1.5,
+     "spectra": {
+      "HARPS03": 6,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 6290.8,
+     "firstRjd": 53061.775,
+     "lastRjd": 59352.539,
+     "rvScatterMs": 18.96,
+     "rvPeakToPeakMs": 53.4,
+     "medianRvErrorMs": 3.29
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "20375215": {
+   "tic": 20375215,
+   "daceTarget": "HIP54597",
+   "separationArcsec": 1.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP54597",
+     "separationArcsec": 1.2,
+     "spectra": {
+      "HARPS15": 33,
+      "HARPS03": 38
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 71,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 38,
+     "baselineDays": 6595.9,
+     "firstRjd": 53057.818,
+     "lastRjd": 59653.691,
+     "rvScatterMs": 24.2,
+     "rvPeakToPeakMs": 78.8,
+     "medianRvErrorMs": 1.84
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "20499329": {
+   "tic": 20499329,
+   "daceTarget": "HIP55014",
+   "separationArcsec": 5.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP55014",
+     "separationArcsec": 5.3,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 1885.9,
+     "firstRjd": 53428.764,
+     "lastRjd": 55314.628,
+     "rvScatterMs": 5.18,
+     "rvPeakToPeakMs": 10.1,
+     "medianRvErrorMs": 1.83
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "23835175": {
+   "tic": 23835175,
+   "daceTarget": "HD128113",
+   "separationArcsec": 4.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD128113",
+     "separationArcsec": 4.4,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 8,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 6251.9,
+     "firstRjd": 53484.778,
+     "lastRjd": 59736.643,
+     "rvScatterMs": 3.74,
+     "rvPeakToPeakMs": 8.5,
+     "medianRvErrorMs": 2.09
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "26306369": {
+   "tic": 26306369,
+   "daceTarget": "HIP50267",
+   "separationArcsec": 4.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP50267",
+     "separationArcsec": 4.9,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53358.853,
+     "lastRjd": 53359.824,
+     "rvScatterMs": 0.3,
+     "rvPeakToPeakMs": 0.4,
+     "medianRvErrorMs": 3.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "28831845": {
+   "tic": 28831845,
+   "daceTarget": "HIP15300",
+   "separationArcsec": 3.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP15300",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 56974.636,
+     "lastRjd": 56974.636,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 2.73
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "30938252": {
+   "tic": 30938252,
+   "daceTarget": "HD33487",
+   "separationArcsec": 0.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD33487",
+     "separationArcsec": 0.1,
+     "spectra": {
+      "CORALIE98": 23,
+      "CORALIE07": 7,
+      "CORALIE14": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 65,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 45,
+     "baselineDays": 8324.1,
+     "firstRjd": 49730.726,
+     "lastRjd": 58054.834,
+     "rvScatterMs": 2857.5,
+     "rvPeakToPeakMs": 10782.8,
+     "medianRvErrorMs": 9.75
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "33355302": {
+   "tic": 33355302,
+   "daceTarget": "BD-082823",
+   "separationArcsec": 6.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-082823",
+     "separationArcsec": 6.0,
+     "spectra": {
+      "HARPS03": 112,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 196,
+     "instruments": [
+      "HARPS",
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 3,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 112,
+     "baselineDays": 5208.8,
+     "firstRjd": 53007.833,
+     "lastRjd": 58216.645,
+     "rvScatterMs": 10.89,
+     "rvPeakToPeakMs": 45.7,
+     "medianRvErrorMs": 1.65
+    },
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 1,
+     "mainSeries": "SOPHIE|HR  DRS-3.1b",
+     "mainSeriesCount": 3,
+     "baselineDays": 38.9,
+     "firstRjd": 57465.436,
+     "lastRjd": 57504.342,
+     "rvScatterMs": 12.5,
+     "rvPeakToPeakMs": 25.0,
+     "medianRvErrorMs": 12.4
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "34077285": {
+   "tic": 34077285,
+   "daceTarget": "TOI-880",
+   "separationArcsec": 0.4,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "TOI-880",
+     "separationArcsec": 0.4,
+     "spectra": {
+      "HARPS15": 27
+     }
+    },
+    {
+     "name": "HD  43629",
+     "separationArcsec": 0.4,
+     "spectra": {
+      "HARPS15": 19
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 270.1,
+     "firstRjd": 58915.561,
+     "lastRjd": 59185.695,
+     "rvScatterMs": 6.99,
+     "rvPeakToPeakMs": 21.1,
+     "medianRvErrorMs": 1.41
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "34576133": {
+   "tic": 34576133,
+   "daceTarget": "HIP13806",
+   "separationArcsec": 3.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP13806",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 1,
+     "mainSeries": "SOPHIE|HR  DRS-3.1 ",
+     "mainSeriesCount": 3,
+     "baselineDays": 12.0,
+     "firstRjd": 55453.628,
+     "lastRjd": 55465.614,
+     "rvScatterMs": 23.72,
+     "rvPeakToPeakMs": 46.3,
+     "medianRvErrorMs": 4.01
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 56973.638,
+     "lastRjd": 56973.638,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.1
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "35028591": {
+   "tic": 35028591,
+   "daceTarget": "HIP58608",
+   "separationArcsec": 8.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP58608",
+     "separationArcsec": 8.0,
+     "spectra": {
+      "HARPS03": 6,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 5123.9,
+     "firstRjd": 53064.807,
+     "lastRjd": 58188.741,
+     "rvScatterMs": 5.55,
+     "rvPeakToPeakMs": 14.3,
+     "medianRvErrorMs": 2.61
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "35491954": {
+   "tic": 35491954,
+   "daceTarget": "BD-065663",
+   "separationArcsec": 7.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-065663",
+     "separationArcsec": 7.1,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 1371.1,
+     "firstRjd": 55392.775,
+     "lastRjd": 56763.894,
+     "rvScatterMs": 2.93,
+     "rvPeakToPeakMs": 6.9,
+     "medianRvErrorMs": 2.11
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "35647934": {
+   "tic": 35647934,
+   "daceTarget": "HD201161",
+   "separationArcsec": 6.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD201161",
+     "separationArcsec": 6.3,
+     "spectra": {
+      "HARPS15": 9,
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 16,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 9,
+     "baselineDays": 5941.8,
+     "firstRjd": 53945.762,
+     "lastRjd": 59887.558,
+     "rvScatterMs": 74.07,
+     "rvPeakToPeakMs": 147.4,
+     "medianRvErrorMs": 1.77
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "37069130": {
+   "tic": 37069130,
+   "daceTarget": "BD-064196",
+   "separationArcsec": 1.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-064196",
+     "separationArcsec": 1.5,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 2258.9,
+     "firstRjd": 53834.838,
+     "lastRjd": 56093.73,
+     "rvScatterMs": 9.22,
+     "rvPeakToPeakMs": 18.3,
+     "medianRvErrorMs": 2.04
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "38122081": {
+   "tic": 38122081,
+   "daceTarget": "HIP44785",
+   "separationArcsec": 4.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP44785",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 321.1,
+     "firstRjd": 53017.787,
+     "lastRjd": 53338.846,
+     "rvScatterMs": 4.31,
+     "rvPeakToPeakMs": 7.9,
+     "medianRvErrorMs": 2.04
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "38829360": {
+   "tic": 38829360,
+   "daceTarget": "HD134985",
+   "separationArcsec": 6.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD134985",
+     "separationArcsec": 6.0,
+     "spectra": {
+      "HARPS03": 23
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 10,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 10,
+     "baselineDays": 3689.0,
+     "firstRjd": 44657.695,
+     "lastRjd": 48346.68,
+     "rvScatterMs": 452.37,
+     "rvPeakToPeakMs": 1320.0,
+     "medianRvErrorMs": 430.0
+    },
+    "HARPS": {
+     "rvCount": 23,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 23,
+     "baselineDays": 3029.8,
+     "firstRjd": 53062.877,
+     "lastRjd": 56092.679,
+     "rvScatterMs": 192.98,
+     "rvPeakToPeakMs": 636.9,
+     "medianRvErrorMs": 1.04
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "41117582": {
+   "tic": 41117582,
+   "daceTarget": "HD153851",
+   "separationArcsec": 2.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD153851",
+     "separationArcsec": 2.1,
+     "spectra": {
+      "HARPS03": 11
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 1,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 51013.394,
+     "lastRjd": 51013.394,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 450.0
+    },
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 396.9,
+     "firstRjd": 53578.593,
+     "lastRjd": 53975.511,
+     "rvScatterMs": 12.31,
+     "rvPeakToPeakMs": 38.1,
+     "medianRvErrorMs": 0.81
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "43866397": {
+   "tic": 43866397,
+   "daceTarget": "HD33725",
+   "separationArcsec": 9.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD33725",
+     "separationArcsec": 9.0,
+     "spectra": {
+      "HARPS03": 25
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 2826.0,
+     "firstRjd": 48287.595,
+     "lastRjd": 51113.634,
+     "rvScatterMs": 202.38,
+     "rvPeakToPeakMs": 490.0,
+     "medianRvErrorMs": 350.0
+    },
+    "HARPS": {
+     "rvCount": 25,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 25,
+     "baselineDays": 3670.9,
+     "firstRjd": 52943.803,
+     "lastRjd": 56614.75,
+     "rvScatterMs": 1.89,
+     "rvPeakToPeakMs": 8.1,
+     "medianRvErrorMs": 0.54
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "45770873": {
+   "tic": 45770873,
+   "daceTarget": "HD86249",
+   "separationArcsec": 2.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD86249",
+     "separationArcsec": 2.5,
+     "spectra": {
+      "CORALIE98": 17,
+      "CORALIE07": 7,
+      "CORALIE14": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 58,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 34,
+     "baselineDays": 11650.2,
+     "firstRjd": 47959.705,
+     "lastRjd": 59609.862,
+     "rvScatterMs": 1122.76,
+     "rvPeakToPeakMs": 2605.8,
+     "medianRvErrorMs": 7.49
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "46259631": {
+   "tic": 46259631,
+   "daceTarget": "EPIC211826254",
+   "separationArcsec": 2.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "EPIC211826254",
+     "separationArcsec": 2.7,
+     "spectra": {
+      "HARPS15": 28
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 2,
+     "mainSeries": "SOPHIE|HR  DRS-3.1 ",
+     "mainSeriesCount": 2,
+     "baselineDays": 441.9,
+     "firstRjd": 55513.713,
+     "lastRjd": 55955.582,
+     "rvScatterMs": 23.9,
+     "rvPeakToPeakMs": 33.8,
+     "medianRvErrorMs": 3.47
+    },
+    "HARPS": {
+     "rvCount": 28,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 28,
+     "baselineDays": 54.9,
+     "firstRjd": 58107.815,
+     "lastRjd": 58162.673,
+     "rvScatterMs": 4.93,
+     "rvPeakToPeakMs": 23.5,
+     "medianRvErrorMs": 0.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "46907042": {
+   "tic": 46907042,
+   "daceTarget": "HD082558",
+   "separationArcsec": 4.0,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD082558",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS15": 8,
+      "HARPS03": 16
+     }
+    },
+    {
+     "name": "HD82558",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS03": 8
+     }
+    },
+    {
+     "name": "LQ-Hya",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS03": 8
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 9,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 9,
+     "baselineDays": 2140.1,
+     "firstRjd": 49057.441,
+     "lastRjd": 51197.573,
+     "rvScatterMs": 822.42,
+     "rvPeakToPeakMs": 2230.0,
+     "medianRvErrorMs": 750.0
+    },
+    "HARPS": {
+     "rvCount": 39,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 31,
+     "baselineDays": 4787.0,
+     "firstRjd": 52983.773,
+     "lastRjd": 57770.731,
+     "rvScatterMs": 331.22,
+     "rvPeakToPeakMs": 1395.0,
+     "medianRvErrorMs": 11.16
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW",
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "47345026": {
+   "tic": 47345026,
+   "daceTarget": "HIP25220",
+   "separationArcsec": 4.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP25220",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS15": 7
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 28,
+     "instruments": [
+      "HIRES",
+      "SOPHIE"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 10,
+     "baselineDays": 2130.1,
+     "firstRjd": 54779.018,
+     "lastRjd": 56909.089,
+     "rvScatterMs": 8.77,
+     "rvPeakToPeakMs": 24.0,
+     "medianRvErrorMs": 3.97
+    },
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 29.9,
+     "firstRjd": 58781.881,
+     "lastRjd": 58811.813,
+     "rvScatterMs": 85.06,
+     "rvPeakToPeakMs": 236.5,
+     "medianRvErrorMs": 0.71
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "47389199": {
+   "tic": 47389199,
+   "daceTarget": "HD215722",
+   "separationArcsec": 1.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD215722",
+     "separationArcsec": 1.6,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 3318.0,
+     "firstRjd": 53204.862,
+     "lastRjd": 56522.866,
+     "rvScatterMs": 8.36,
+     "rvPeakToPeakMs": 16.6,
+     "medianRvErrorMs": 2.47
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "49045639": {
+   "tic": 49045639,
+   "daceTarget": "HIP53559",
+   "separationArcsec": 3.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP53559",
+     "separationArcsec": 3.7,
+     "spectra": {
+      "HARPS03": 12
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 12,
+     "baselineDays": 333.1,
+     "firstRjd": 53033.785,
+     "lastRjd": 53366.871,
+     "rvScatterMs": 974.04,
+     "rvPeakToPeakMs": 3462.3,
+     "medianRvErrorMs": 1.8
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "49379766": {
+   "tic": 49379766,
+   "daceTarget": "HIP32530",
+   "separationArcsec": 2.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP32530",
+     "separationArcsec": 2.0,
+     "spectra": {
+      "HARPS03": 6
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 6,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 3619.1,
+     "firstRjd": 53005.751,
+     "lastRjd": 56624.865,
+     "rvScatterMs": 6.0,
+     "rvPeakToPeakMs": 15.1,
+     "medianRvErrorMs": 2.06
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "49596352": {
+   "tic": 49596352,
+   "daceTarget": "HD15612",
+   "separationArcsec": 3.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD15612",
+     "separationArcsec": 3.4,
+     "spectra": {
+      "HARPS03": 46,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 46,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 45,
+     "baselineDays": 5304.6,
+     "firstRjd": 52851.939,
+     "lastRjd": 58156.566,
+     "rvScatterMs": 11.05,
+     "rvPeakToPeakMs": 53.0,
+     "medianRvErrorMs": 2.06
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "50587969": {
+   "tic": 50587969,
+   "daceTarget": "HD36003",
+   "separationArcsec": 13.7,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD36003",
+     "separationArcsec": 13.7,
+     "spectra": {
+      "HARPS03": 270,
+      "HARPS15": 15
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 338,
+     "instruments": [
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 4,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 155,
+     "baselineDays": 13270.2,
+     "firstRjd": 45610.688,
+     "lastRjd": 58880.889,
+     "rvScatterMs": 3.6,
+     "rvPeakToPeakMs": 18.6,
+     "medianRvErrorMs": 1.21
+    },
+    "HARPS": {
+     "rvCount": 284,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 269,
+     "baselineDays": 4488.8,
+     "firstRjd": 52986.737,
+     "lastRjd": 57475.52,
+     "rvScatterMs": 2.5,
+     "rvPeakToPeakMs": 14.3,
+     "medianRvErrorMs": 0.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "52059019": {
+   "tic": 52059019,
+   "daceTarget": "HIP5114",
+   "separationArcsec": 4.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP5114",
+     "separationArcsec": 4.4,
+     "spectra": {
+      "HARPS03": 20
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 20,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 20,
+     "baselineDays": 2114.1,
+     "firstRjd": 53341.655,
+     "lastRjd": 55455.78,
+     "rvScatterMs": 3.53,
+     "rvPeakToPeakMs": 13.1,
+     "medianRvErrorMs": 2.48
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "52368076": {
+   "tic": 52368076,
+   "daceTarget": "TOI-125",
+   "separationArcsec": 0.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "TOI-125",
+     "separationArcsec": 0.1,
+     "spectra": {
+      "HARPS15": 119,
+      "CORALIE14": 6
+     }
+    },
+    {
+     "name": "TOI_125",
+     "separationArcsec": 2.7,
+     "spectra": {
+      "HARPS15": 5
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 10,
+     "instruments": [
+      "CORALIE14"
+     ],
+     "series": 1,
+     "mainSeries": "CORALIE14|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 376.0,
+     "firstRjd": 58368.687,
+     "lastRjd": 58744.686,
+     "rvScatterMs": 35.56,
+     "rvPeakToPeakMs": 98.8,
+     "medianRvErrorMs": 18.24
+    },
+    "HARPS": {
+     "rvCount": 124,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 124,
+     "baselineDays": 258.2,
+     "firstRjd": 58383.707,
+     "lastRjd": 58641.936,
+     "rvScatterMs": 4.72,
+     "rvPeakToPeakMs": 20.3,
+     "medianRvErrorMs": 1.5
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "53280272": {
+   "tic": 53280272,
+   "daceTarget": "HD111631",
+   "separationArcsec": 6.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD111631",
+     "separationArcsec": 6.4,
+     "spectra": {
+      "HARPS03": 10
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 101,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 50,
+     "baselineDays": 6532.1,
+     "firstRjd": 51582.071,
+     "lastRjd": 58114.167,
+     "rvScatterMs": 5.99,
+     "rvPeakToPeakMs": 24.9,
+     "medianRvErrorMs": 1.36
+    },
+    "HARPS": {
+     "rvCount": 10,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 3693.9,
+     "firstRjd": 53410.857,
+     "lastRjd": 57104.714,
+     "rvScatterMs": 5.6,
+     "rvPeakToPeakMs": 18.3,
+     "medianRvErrorMs": 1.85
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "53287554": {
+   "tic": 53287554,
+   "daceTarget": "TOI-5172",
+   "separationArcsec": 0.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "TOI-5172",
+     "separationArcsec": 0.6,
+     "spectra": {
+      "HARPS15": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 59626.859,
+     "lastRjd": 59626.859,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.8
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "53952985": {
+   "tic": 53952985,
+   "daceTarget": "HD208272",
+   "separationArcsec": 3.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD208272",
+     "separationArcsec": 3.0,
+     "spectra": {
+      "HARPS03": 31
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 5,
+     "baselineDays": 2549.9,
+     "firstRjd": 46979.886,
+     "lastRjd": 49529.8,
+     "rvScatterMs": 278.35,
+     "rvPeakToPeakMs": 700.0,
+     "medianRvErrorMs": 320.0
+    },
+    "HARPS": {
+     "rvCount": 31,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 31,
+     "baselineDays": 527.3,
+     "firstRjd": 52943.542,
+     "lastRjd": 53470.882,
+     "rvScatterMs": 12.2,
+     "rvPeakToPeakMs": 40.0,
+     "medianRvErrorMs": 0.6
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "55440009": {
+   "tic": 55440009,
+   "daceTarget": "BD-070699",
+   "separationArcsec": 8.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-070699",
+     "separationArcsec": 8.4,
+     "spectra": {
+      "HARPS15": 1,
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 4804.8,
+     "firstRjd": 52946.797,
+     "lastRjd": 57751.606,
+     "rvScatterMs": 2.35,
+     "rvPeakToPeakMs": 4.6,
+     "medianRvErrorMs": 2.23
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "55857683": {
+   "tic": 55857683,
+   "daceTarget": "HIP7228",
+   "separationArcsec": 3.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP7228",
+     "separationArcsec": 3.7,
+     "spectra": {
+      "HARPS03": 8,
+      "HARPS15": 8
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 16,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 8,
+     "baselineDays": 6527.1,
+     "firstRjd": 53338.619,
+     "lastRjd": 59865.712,
+     "rvScatterMs": 4.15,
+     "rvPeakToPeakMs": 10.5,
+     "medianRvErrorMs": 1.79
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "57611256": {
+   "tic": 57611256,
+   "daceTarget": "HD100623",
+   "separationArcsec": 17.0,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD100623",
+     "separationArcsec": 17.0,
+     "spectra": {
+      "HARPS15": 16,
+      "HARPS03": 6
+     }
+    },
+    {
+     "name": "HD 100623",
+     "separationArcsec": 17.0,
+     "spectra": {
+      "ESPRESSO19": 154,
+      "ESPRESSO18": 29
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 165,
+     "instruments": [
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 4,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 76,
+     "baselineDays": 11609.3,
+     "firstRjd": 47223.83,
+     "lastRjd": 58833.171,
+     "rvScatterMs": 7.46,
+     "rvPeakToPeakMs": 35.0,
+     "medianRvErrorMs": 1.19
+    },
+    "HARPS": {
+     "rvCount": 21,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 16,
+     "baselineDays": 5462.0,
+     "firstRjd": 52854.465,
+     "lastRjd": 58316.496,
+     "rvScatterMs": 0.44,
+     "rvPeakToPeakMs": 1.5,
+     "medianRvErrorMs": 0.46
+    },
+    "ESPRESSO": {
+     "rvCount": 181,
+     "instruments": [
+      "ESPRESSO18",
+      "ESPRESSO19"
+     ],
+     "series": 2,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 152,
+     "baselineDays": 1620.7,
+     "firstRjd": 58488.823,
+     "lastRjd": 60109.497,
+     "rvScatterMs": 2.67,
+     "rvPeakToPeakMs": 10.6,
+     "medianRvErrorMs": 0.11
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "58534825": {
+   "tic": 58534825,
+   "daceTarget": "HIP65674",
+   "separationArcsec": 7.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP65674",
+     "separationArcsec": 7.8,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 1472.0,
+     "firstRjd": 53789.891,
+     "lastRjd": 55261.861,
+     "rvScatterMs": 4.78,
+     "rvPeakToPeakMs": 11.6,
+     "medianRvErrorMs": 1.62
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "60285843": {
+   "tic": 60285843,
+   "daceTarget": "BD+141876",
+   "separationArcsec": 4.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD+141876",
+     "separationArcsec": 4.4,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 2.0,
+     "firstRjd": 53358.784,
+     "lastRjd": 53360.769,
+     "rvScatterMs": 3.87,
+     "rvPeakToPeakMs": 7.1,
+     "medianRvErrorMs": 2.63
+    },
+    "OTHER": {
+     "rvCount": 23,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 23,
+     "baselineDays": 1902.9,
+     "firstRjd": 54806.022,
+     "lastRjd": 56708.913,
+     "rvScatterMs": 10.07,
+     "rvPeakToPeakMs": 36.1,
+     "medianRvErrorMs": 1.39
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "60943781": {
+   "tic": 60943781,
+   "daceTarget": "BD+191739",
+   "separationArcsec": 4.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD+191739",
+     "separationArcsec": 4.4,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53358.769,
+     "lastRjd": 53359.767,
+     "rvScatterMs": 0.41,
+     "rvPeakToPeakMs": 0.6,
+     "medianRvErrorMs": 2.32
+    },
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "SOPHIE"
+     ],
+     "series": 1,
+     "mainSeries": "SOPHIE|HR  DRS-3.1b",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 56948.64,
+     "lastRjd": 56949.621,
+     "rvScatterMs": 4.38,
+     "rvPeakToPeakMs": 6.2,
+     "medianRvErrorMs": 3.72
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "61098813": {
+   "tic": 61098813,
+   "daceTarget": "HD119217",
+   "separationArcsec": 7.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD119217",
+     "separationArcsec": 7.3,
+     "spectra": {
+      "HARPS15": 6,
+      "HARPS03": 8
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 14,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 8,
+     "baselineDays": 5904.8,
+     "firstRjd": 53831.785,
+     "lastRjd": 59736.584,
+     "rvScatterMs": 7.93,
+     "rvPeakToPeakMs": 26.3,
+     "medianRvErrorMs": 1.99
+    },
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 5,
+     "baselineDays": 275.1,
+     "firstRjd": 55395.869,
+     "lastRjd": 55670.994,
+     "rvScatterMs": 2.79,
+     "rvPeakToPeakMs": 7.4,
+     "medianRvErrorMs": 1.02
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "61110114": {
+   "tic": 61110114,
+   "daceTarget": "HD119291",
+   "separationArcsec": 5.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD119291",
+     "separationArcsec": 5.2,
+     "spectra": {
+      "HARPS15": 4,
+      "HARPS03": 35
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 39,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 35,
+     "baselineDays": 5836.0,
+     "firstRjd": 53787.898,
+     "lastRjd": 59623.91,
+     "rvScatterMs": 5.69,
+     "rvPeakToPeakMs": 25.0,
+     "medianRvErrorMs": 1.86
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "63841772": {
+   "tic": 63841772,
+   "daceTarget": "HIP4691",
+   "separationArcsec": 6.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP4691",
+     "separationArcsec": 6.8,
+     "spectra": {
+      "HARPS03": 5,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 6,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 5197.9,
+     "firstRjd": 53310.645,
+     "lastRjd": 58508.535,
+     "rvScatterMs": 10.05,
+     "rvPeakToPeakMs": 24.8,
+     "medianRvErrorMs": 1.83
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "64032649": {
+   "tic": 64032649,
+   "daceTarget": "BD-200470",
+   "separationArcsec": 3.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-200470",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS03": 11
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 2956.0,
+     "firstRjd": 53315.658,
+     "lastRjd": 56271.645,
+     "rvScatterMs": 3.28,
+     "rvPeakToPeakMs": 10.0,
+     "medianRvErrorMs": 1.81
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "64070385": {
+   "tic": 64070385,
+   "daceTarget": "GJ1048",
+   "separationArcsec": 1.4,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "GJ1048",
+     "separationArcsec": 1.4,
+     "spectra": {
+      "HARPS03": 16
+     }
+    },
+    {
+     "name": "HD16270",
+     "separationArcsec": 1.4,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 18,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 18,
+     "baselineDays": 1384.2,
+     "firstRjd": 52989.637,
+     "lastRjd": 54373.88,
+     "rvScatterMs": 27.73,
+     "rvPeakToPeakMs": 70.7,
+     "medianRvErrorMs": 1.97
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "64071894": {
+   "tic": 64071894,
+   "daceTarget": "TOI-458",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "TOI-458",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "ESPRESSO19": 15
+     }
+    }
+   ],
+   "rv": {
+    "ESPRESSO": {
+     "rvCount": 15,
+     "instruments": [
+      "ESPRESSO19"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 40.9,
+     "firstRjd": 59857.738,
+     "lastRjd": 59898.632,
+     "rvScatterMs": 17.44,
+     "rvPeakToPeakMs": 52.6,
+     "medianRvErrorMs": 0.58
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "65406275": {
+   "tic": 65406275,
+   "daceTarget": "HIP34785",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP34785",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS03": 15
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 15,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 2213.0,
+     "firstRjd": 53005.762,
+     "lastRjd": 55218.801,
+     "rvScatterMs": 2.64,
+     "rvPeakToPeakMs": 10.2,
+     "medianRvErrorMs": 1.58
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "66409287": {
+   "tic": 66409287,
+   "daceTarget": "HD5133",
+   "separationArcsec": 9.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD5133",
+     "separationArcsec": 9.9,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 19,
+     "instruments": [
+      "CORAVEL",
+      "HAMILTON",
+      "HIRES"
+     ],
+     "series": 3,
+     "mainSeries": "HAMILTON|2014ApJS..210....5F",
+     "mainSeriesCount": 9,
+     "baselineDays": 9900.2,
+     "firstRjd": 46995.943,
+     "lastRjd": 56896.138,
+     "rvScatterMs": 12.5,
+     "rvPeakToPeakMs": 33.5,
+     "medianRvErrorMs": 4.09
+    },
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53359.536,
+     "lastRjd": 53360.559,
+     "rvScatterMs": 1.5,
+     "rvPeakToPeakMs": 2.1,
+     "medianRvErrorMs": 1.59
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "66534229": {
+   "tic": 66534229,
+   "daceTarget": "HD006569",
+   "separationArcsec": 2.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD006569",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 3,
+      "HARPS15": 8
+     }
+    },
+    {
+     "name": "HD6569",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 17
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 28,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 20,
+     "baselineDays": 4288.1,
+     "firstRjd": 53312.677,
+     "lastRjd": 57600.786,
+     "rvScatterMs": 31.49,
+     "rvPeakToPeakMs": 112.3,
+     "medianRvErrorMs": 2.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "66574369": {
+   "tic": 66574369,
+   "daceTarget": "HD15767",
+   "separationArcsec": 2.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD15767",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53363.652,
+     "lastRjd": 53364.669,
+     "rvScatterMs": 7.76,
+     "rvPeakToPeakMs": 11.0,
+     "medianRvErrorMs": 1.87
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "69747593": {
+   "tic": 69747593,
+   "daceTarget": "HD212658",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD212658",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS15": 3,
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 9,
+     "baselineDays": 5519.9,
+     "firstRjd": 53945.816,
+     "lastRjd": 59465.756,
+     "rvScatterMs": 16.36,
+     "rvPeakToPeakMs": 42.5,
+     "medianRvErrorMs": 2.27
+    },
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 4,
+     "baselineDays": 469.9,
+     "firstRjd": 54717.809,
+     "lastRjd": 55187.704,
+     "rvScatterMs": 10.51,
+     "rvPeakToPeakMs": 24.7,
+     "medianRvErrorMs": 1.07
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "70514364": {
+   "tic": 70514364,
+   "daceTarget": "HD13513A",
+   "separationArcsec": 4.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD13513A",
+     "separationArcsec": 4.3,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 10
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 17,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 7019.9,
+     "firstRjd": 52852.927,
+     "lastRjd": 59872.84,
+     "rvScatterMs": 261.16,
+     "rvPeakToPeakMs": 633.7,
+     "medianRvErrorMs": 2.58
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "70596114": {
+   "tic": 70596114,
+   "daceTarget": "PPM213757",
+   "separationArcsec": 1.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "PPM213757",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS03": 12
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 12,
+     "baselineDays": 454.8,
+     "firstRjd": 53311.803,
+     "lastRjd": 53766.584,
+     "rvScatterMs": 150.45,
+     "rvPeakToPeakMs": 541.0,
+     "medianRvErrorMs": 1.86
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "70964316": {
+   "tic": 70964316,
+   "daceTarget": "BD-150767",
+   "separationArcsec": 3.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-150767",
+     "separationArcsec": 3.4,
+     "spectra": {
+      "HARPS15": 6,
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 6630.9,
+     "firstRjd": 52941.8,
+     "lastRjd": 59572.734,
+     "rvScatterMs": 4.72,
+     "rvPeakToPeakMs": 11.5,
+     "medianRvErrorMs": 2.25
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "71391602": {
+   "tic": 71391602,
+   "daceTarget": "BD-075223",
+   "separationArcsec": 4.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-075223",
+     "separationArcsec": 4.3,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 2843.0,
+     "firstRjd": 53920.823,
+     "lastRjd": 56763.853,
+     "rvScatterMs": 7.59,
+     "rvPeakToPeakMs": 18.1,
+     "medianRvErrorMs": 1.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "72567514": {
+   "tic": 72567514,
+   "daceTarget": "HD108935",
+   "separationArcsec": 7.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD108935",
+     "separationArcsec": 7.3,
+     "spectra": {
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 9,
+     "baselineDays": 2617.0,
+     "firstRjd": 53047.818,
+     "lastRjd": 55664.784,
+     "rvScatterMs": 1.82,
+     "rvPeakToPeakMs": 5.6,
+     "medianRvErrorMs": 1.68
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "72817270": {
+   "tic": 72817270,
+   "daceTarget": "HD109368",
+   "separationArcsec": 2.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD109368",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 2706.6,
+     "firstRjd": 53047.84,
+     "lastRjd": 55754.452,
+     "rvScatterMs": 7.73,
+     "rvPeakToPeakMs": 19.5,
+     "medianRvErrorMs": 2.78
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "79841001": {
+   "tic": 79841001,
+   "daceTarget": "GJ664",
+   "separationArcsec": 19.6,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "GJ664",
+     "separationArcsec": 19.6,
+     "spectra": {
+      "HARPS03": 57
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 77,
+     "instruments": [
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04",
+      "SOPHIE"
+     ],
+     "series": 6,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 27,
+     "baselineDays": 12771.5,
+     "firstRjd": 45476.565,
+     "lastRjd": 58248.089,
+     "rvScatterMs": 4.5,
+     "rvPeakToPeakMs": 20.0,
+     "medianRvErrorMs": 1.48
+    },
+    "HARPS": {
+     "rvCount": 57,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 57,
+     "baselineDays": 0.3,
+     "firstRjd": 57162.584,
+     "lastRjd": 57162.922,
+     "rvScatterMs": 1.17,
+     "rvPeakToPeakMs": 5.8,
+     "medianRvErrorMs": 1.0
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "88479531": {
+   "tic": 88479531,
+   "daceTarget": "HIP14593A",
+   "separationArcsec": 28.0,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HIP14593A",
+     "separationArcsec": 28.0,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 6883.2,
+     "firstRjd": 52989.628,
+     "lastRjd": 59872.799,
+     "rvScatterMs": 229.8,
+     "rvPeakToPeakMs": 479.7,
+     "medianRvErrorMs": 3.17
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "88533834": {
+   "tic": 88533834,
+   "daceTarget": "HD20280",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD20280",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS15": 20,
+      "HARPS03": 10
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 30,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 20,
+     "baselineDays": 6922.0,
+     "firstRjd": 52944.772,
+     "lastRjd": 59866.8,
+     "rvScatterMs": 8.34,
+     "rvPeakToPeakMs": 27.9,
+     "medianRvErrorMs": 2.19
+    },
+    "OTHER": {
+     "rvCount": 10,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 10,
+     "baselineDays": 2105.2,
+     "firstRjd": 54778.955,
+     "lastRjd": 56884.117,
+     "rvScatterMs": 6.22,
+     "rvPeakToPeakMs": 18.8,
+     "medianRvErrorMs": 1.25
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "89148220": {
+   "tic": 89148220,
+   "daceTarget": "HIP17346",
+   "separationArcsec": 6.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP17346",
+     "separationArcsec": 6.0,
+     "spectra": {
+      "HARPS03": 31,
+      "HARPS15": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 35,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 31,
+     "baselineDays": 6436.1,
+     "firstRjd": 53064.534,
+     "lastRjd": 59500.675,
+     "rvScatterMs": 5.33,
+     "rvPeakToPeakMs": 20.0,
+     "medianRvErrorMs": 1.98
+    },
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 5,
+     "baselineDays": 1429.1,
+     "firstRjd": 54778.951,
+     "lastRjd": 56208.042,
+     "rvScatterMs": 3.25,
+     "rvPeakToPeakMs": 8.1,
+     "medianRvErrorMs": 1.29
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "121025936": {
+   "tic": 121025936,
+   "daceTarget": "HD23356",
+   "separationArcsec": 5.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD23356",
+     "separationArcsec": 5.6,
+     "spectra": {
+      "HARPS03": 33
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 208,
+     "instruments": [
+      "APF",
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 5,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 79,
+     "baselineDays": 11681.3,
+     "firstRjd": 47062.897,
+     "lastRjd": 58744.152,
+     "rvScatterMs": 2.89,
+     "rvPeakToPeakMs": 12.5,
+     "medianRvErrorMs": 1.24
+    },
+    "HARPS": {
+     "rvCount": 33,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 33,
+     "baselineDays": 2227.8,
+     "firstRjd": 52940.749,
+     "lastRjd": 55168.586,
+     "rvScatterMs": 3.32,
+     "rvPeakToPeakMs": 13.1,
+     "medianRvErrorMs": 1.06
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "124306858": {
+   "tic": 124306858,
+   "daceTarget": "HD 114386",
+   "separationArcsec": 5.6,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD 114386",
+     "separationArcsec": 5.6,
+     "spectra": {
+      "HARPS15": 27
+     }
+    },
+    {
+     "name": "HD114386",
+     "separationArcsec": 5.6,
+     "spectra": {
+      "HARPS03": 17
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 60,
+     "instruments": [
+      "CORALIE",
+      "CORAVEL"
+     ],
+     "series": 2,
+     "mainSeries": "CORALIE|2004A&A...415..391M",
+     "mainSeriesCount": 58,
+     "baselineDays": 5070.1,
+     "firstRjd": 47726.488,
+     "lastRjd": 52796.614,
+     "rvScatterMs": 25.31,
+     "rvPeakToPeakMs": 115.0,
+     "medianRvErrorMs": 8.0
+    },
+    "HARPS": {
+     "rvCount": 44,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 27,
+     "baselineDays": 6911.0,
+     "firstRjd": 53033.842,
+     "lastRjd": 59944.842,
+     "rvScatterMs": 8.31,
+     "rvPeakToPeakMs": 37.1,
+     "medianRvErrorMs": 0.69
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "126741967": {
+   "tic": 126741967,
+   "daceTarget": "HD78746",
+   "separationArcsec": 2.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD78746",
+     "separationArcsec": 2.1,
+     "spectra": {
+      "CORALIE98": 33,
+      "CORALIE07": 27,
+      "CORALIE14": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 130,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 66,
+     "baselineDays": 9515.9,
+     "firstRjd": 49732.812,
+     "lastRjd": 59248.745,
+     "rvScatterMs": 730.64,
+     "rvPeakToPeakMs": 1833.4,
+     "medianRvErrorMs": 5.09
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "127382459": {
+   "tic": 127382459,
+   "daceTarget": "HIP70849",
+   "separationArcsec": 3.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP70849",
+     "separationArcsec": 3.3,
+     "spectra": {
+      "HARPS03": 42,
+      "HARPS15": 18
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 60,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 42,
+     "baselineDays": 5770.9,
+     "firstRjd": 53831.864,
+     "lastRjd": 59602.786,
+     "rvScatterMs": 34.88,
+     "rvPeakToPeakMs": 199.3,
+     "medianRvErrorMs": 2.44
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "140206488": {
+   "tic": 140206488,
+   "daceTarget": "HD25004",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD25004",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS15": 10,
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 17,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 6287.8,
+     "firstRjd": 52991.699,
+     "lastRjd": 59279.524,
+     "rvScatterMs": 3.55,
+     "rvPeakToPeakMs": 12.1,
+     "medianRvErrorMs": 1.69
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "142299854": {
+   "tic": 142299854,
+   "daceTarget": "HD17155",
+   "separationArcsec": 8.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD17155",
+     "separationArcsec": 8.5,
+     "spectra": {
+      "CORALIE98": 6,
+      "CORALIE07": 9,
+      "CORALIE14": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 40,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE07|DRS",
+     "mainSeriesCount": 18,
+     "baselineDays": 11671.0,
+     "firstRjd": 47820.746,
+     "lastRjd": 59491.785,
+     "rvScatterMs": 1340.71,
+     "rvPeakToPeakMs": 4048.0,
+     "medianRvErrorMs": 5.39
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "142937186": {
+   "tic": 142937186,
+   "daceTarget": "TOI-2427",
+   "separationArcsec": 2.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "TOI-2427",
+     "separationArcsec": 2.5,
+     "spectra": {
+      "HARPS15": 100
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 12.9,
+     "firstRjd": 59596.67,
+     "lastRjd": 59609.535,
+     "rvScatterMs": 5.04,
+     "rvPeakToPeakMs": 9.6,
+     "medianRvErrorMs": 1.41
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "144516963": {
+   "tic": 144516963,
+   "daceTarget": "HIP26542",
+   "separationArcsec": 4.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP26542",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 1134.9,
+     "firstRjd": 52942.836,
+     "lastRjd": 54077.709,
+     "rvScatterMs": 4.56,
+     "rvPeakToPeakMs": 14.7,
+     "medianRvErrorMs": 1.38
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "146443052": {
+   "tic": 146443052,
+   "daceTarget": "HIP23516",
+   "separationArcsec": 5.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP23516",
+     "separationArcsec": 5.6,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 29.0,
+     "firstRjd": 53008.621,
+     "lastRjd": 53037.601,
+     "rvScatterMs": 3704.17,
+     "rvPeakToPeakMs": 7098.5,
+     "medianRvErrorMs": 2.34
+    },
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 4,
+     "baselineDays": 1418.1,
+     "firstRjd": 54779.001,
+     "lastRjd": 56197.15,
+     "rvScatterMs": 9437.82,
+     "rvPeakToPeakMs": 20022.1,
+     "medianRvErrorMs": 1.79
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "150098542": {
+   "tic": 150098542,
+   "daceTarget": "HD42505",
+   "separationArcsec": 3.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD42505",
+     "separationArcsec": 3.0,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 6153.1,
+     "firstRjd": 53007.764,
+     "lastRjd": 59160.862,
+     "rvScatterMs": 2.99,
+     "rvPeakToPeakMs": 7.1,
+     "medianRvErrorMs": 2.39
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "155776776": {
+   "tic": 155776776,
+   "daceTarget": "BD-130718",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-130718",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS03": 6
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 6,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 3288.1,
+     "firstRjd": 52945.722,
+     "lastRjd": 56233.839,
+     "rvScatterMs": 7.54,
+     "rvPeakToPeakMs": 21.3,
+     "medianRvErrorMs": 2.85
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "165347984": {
+   "tic": 165347984,
+   "daceTarget": "HD158233",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD158233",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 8,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 8,
+     "baselineDays": 5866.0,
+     "firstRjd": 53543.684,
+     "lastRjd": 59409.671,
+     "rvScatterMs": 4.75,
+     "rvPeakToPeakMs": 13.2,
+     "medianRvErrorMs": 1.95
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "167485954": {
+   "tic": 167485954,
+   "daceTarget": "HD30523",
+   "separationArcsec": 2.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD30523",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 6,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 6143.2,
+     "firstRjd": 53017.615,
+     "lastRjd": 59160.827,
+     "rvScatterMs": 8.75,
+     "rvPeakToPeakMs": 20.4,
+     "medianRvErrorMs": 2.12
+    },
+    "OTHER": {
+     "rvCount": 10,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 10,
+     "baselineDays": 1391.1,
+     "firstRjd": 54805.909,
+     "lastRjd": 56197.048,
+     "rvScatterMs": 14.62,
+     "rvPeakToPeakMs": 42.3,
+     "medianRvErrorMs": 1.55
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "167756732": {
+   "tic": 167756732,
+   "daceTarget": "HD035650",
+   "separationArcsec": 1.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD035650",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 6
+     }
+    },
+    {
+     "name": "HD35650",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS03": 32
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 45,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 39,
+     "baselineDays": 4823.9,
+     "firstRjd": 52945.82,
+     "lastRjd": 57769.679,
+     "rvScatterMs": 21.34,
+     "rvPeakToPeakMs": 92.6,
+     "medianRvErrorMs": 2.25
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "178199109": {
+   "tic": 178199109,
+   "daceTarget": "HD18168",
+   "separationArcsec": 8.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD18168",
+     "separationArcsec": 8.7,
+     "spectra": {
+      "CORALIE07": 3,
+      "CORALIE14": 30,
+      "CORALIE98": 3
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 67,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98"
+     ],
+     "series": 3,
+     "mainSeries": "CORALIE14|DRS",
+     "mainSeriesCount": 56,
+     "baselineDays": 6682.8,
+     "firstRjd": 52543.853,
+     "lastRjd": 59226.619,
+     "rvScatterMs": 69363.33,
+     "rvPeakToPeakMs": 494797.0,
+     "medianRvErrorMs": 4.12
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "180030300": {
+   "tic": 180030300,
+   "daceTarget": "HD125595",
+   "separationArcsec": 9.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD125595",
+     "separationArcsec": 9.1,
+     "spectra": {
+      "HARPS03": 137,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 138,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 137,
+     "baselineDays": 5570.9,
+     "firstRjd": 53153.616,
+     "lastRjd": 58724.51,
+     "rvScatterMs": 5.18,
+     "rvPeakToPeakMs": 30.5,
+     "medianRvErrorMs": 1.3
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "180325572": {
+   "tic": 180325572,
+   "daceTarget": "BD-043873",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-043873",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 8,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 5359.3,
+     "firstRjd": 53204.572,
+     "lastRjd": 58563.834,
+     "rvScatterMs": 4.89,
+     "rvPeakToPeakMs": 12.8,
+     "medianRvErrorMs": 2.45
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "181273463": {
+   "tic": 181273463,
+   "daceTarget": "HD74576",
+   "separationArcsec": 7.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD74576",
+     "separationArcsec": 7.3,
+     "spectra": {
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 1081.1,
+     "firstRjd": 47589.633,
+     "lastRjd": 48670.694,
+     "rvScatterMs": 221.06,
+     "rvPeakToPeakMs": 530.0,
+     "medianRvErrorMs": 280.0
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 58149.684,
+     "lastRjd": 58149.684,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 0.46
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "188087957": {
+   "tic": 188087957,
+   "daceTarget": "HD93380",
+   "separationArcsec": 2.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD93380",
+     "separationArcsec": 2.9,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 3732.7,
+     "firstRjd": 53035.893,
+     "lastRjd": 56768.615,
+     "rvScatterMs": 2.88,
+     "rvPeakToPeakMs": 7.9,
+     "medianRvErrorMs": 1.08
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "200781244": {
+   "tic": 200781244,
+   "daceTarget": "HD21209A",
+   "separationArcsec": 5.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD21209A",
+     "separationArcsec": 5.8,
+     "spectra": {
+      "HARPS15": 23,
+      "HARPS03": 42
+     }
+    },
+    {
+     "name": "HIP15771B",
+     "separationArcsec": 20.3,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 7
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 3,
+     "baselineDays": 845.8,
+     "firstRjd": 47820.774,
+     "lastRjd": 48666.612,
+     "rvScatterMs": 242.49,
+     "rvPeakToPeakMs": 480.0,
+     "medianRvErrorMs": 370.0
+    },
+    "HARPS": {
+     "rvCount": 64,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 42,
+     "baselineDays": 4720.1,
+     "firstRjd": 52941.751,
+     "lastRjd": 57661.866,
+     "rvScatterMs": 204.95,
+     "rvPeakToPeakMs": 1338.4,
+     "medianRvErrorMs": 0.74
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "200781247": {
+   "tic": 200781247,
+   "daceTarget": "HIP15771B",
+   "separationArcsec": 5.9,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HIP15771B",
+     "separationArcsec": 5.9,
+     "spectra": {
+      "HARPS15": 7,
+      "HARPS03": 7
+     }
+    },
+    {
+     "name": "HD21209A",
+     "separationArcsec": 9.2,
+     "spectra": {
+      "HARPS03": 42,
+      "HARPS15": 23
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 3,
+     "baselineDays": 845.8,
+     "firstRjd": 47820.776,
+     "lastRjd": 48666.616,
+     "rvScatterMs": 450.78,
+     "rvPeakToPeakMs": 800.0,
+     "medianRvErrorMs": 550.0
+    },
+    "HARPS": {
+     "rvCount": 14,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 6873.2,
+     "firstRjd": 53005.619,
+     "lastRjd": 59878.803,
+     "rvScatterMs": 3.6,
+     "rvPeakToPeakMs": 9.3,
+     "medianRvErrorMs": 2.35
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "200851505": {
+   "tic": 200851505,
+   "daceTarget": "HD22496",
+   "separationArcsec": 8.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD22496",
+     "separationArcsec": 8.1,
+     "spectra": {
+      "HARPS03": 45
+     }
+    },
+    {
+     "name": "HD  22496",
+     "separationArcsec": 8.1,
+     "spectra": {
+      "ESPRESSO19": 39,
+      "ESPRESSO18": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 45,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 45,
+     "baselineDays": 3014.7,
+     "firstRjd": 52944.793,
+     "lastRjd": 55959.517,
+     "rvScatterMs": 4.46,
+     "rvPeakToPeakMs": 20.1,
+     "medianRvErrorMs": 1.89
+    },
+    "ESPRESSO": {
+     "rvCount": 43,
+     "instruments": [
+      "ESPRESSO18",
+      "ESPRESSO19"
+     ],
+     "series": 2,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 39,
+     "baselineDays": 1044.3,
+     "firstRjd": 58416.598,
+     "lastRjd": 59460.907,
+     "rvScatterMs": 2.71,
+     "rvPeakToPeakMs": 11.4,
+     "medianRvErrorMs": 0.19
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "204325307": {
+   "tic": 204325307,
+   "daceTarget": "HD218294",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD218294",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 2725.7,
+     "firstRjd": 53920.924,
+     "lastRjd": 56646.61,
+     "rvScatterMs": 2.21,
+     "rvPeakToPeakMs": 4.8,
+     "medianRvErrorMs": 2.03
+    },
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 4,
+     "baselineDays": 1891.8,
+     "firstRjd": 54721.999,
+     "lastRjd": 56613.813,
+     "rvScatterMs": 1.75,
+     "rvPeakToPeakMs": 3.8,
+     "medianRvErrorMs": 1.14
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "206828302": {
+   "tic": 206828302,
+   "daceTarget": "HD144628",
+   "separationArcsec": 5.8,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD144628",
+     "separationArcsec": 5.8,
+     "spectra": {
+      "HARPS03": 268,
+      "HARPS15": 188,
+      "ESPRESSO18": 16
+     }
+    },
+    {
+     "name": "HD 144628",
+     "separationArcsec": 5.8,
+     "spectra": {
+      "ESPRESSO19": 73,
+      "ESPRESSO18": 3
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 1457.0,
+     "firstRjd": 48112.537,
+     "lastRjd": 49569.524,
+     "rvScatterMs": 141.42,
+     "rvPeakToPeakMs": 200.0,
+     "medianRvErrorMs": 300.0
+    },
+    "HARPS": {
+     "rvCount": 453,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 266,
+     "baselineDays": 5381.2,
+     "firstRjd": 53202.597,
+     "lastRjd": 58583.802,
+     "rvScatterMs": 2.13,
+     "rvPeakToPeakMs": 14.2,
+     "medianRvErrorMs": 0.47
+    },
+    "ESPRESSO": {
+     "rvCount": 90,
+     "instruments": [
+      "ESPRESSO18",
+      "ESPRESSO19"
+     ],
+     "series": 2,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 71,
+     "baselineDays": 1482.1,
+     "firstRjd": 58303.568,
+     "lastRjd": 59785.632,
+     "rvScatterMs": 12.54,
+     "rvPeakToPeakMs": 33.6,
+     "medianRvErrorMs": 0.37
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "212984956": {
+   "tic": 212984956,
+   "daceTarget": "HD154387",
+   "separationArcsec": 0.7,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD154387",
+     "separationArcsec": 0.7,
+     "spectra": {
+      "HARPS03": 13
+     }
+    },
+    {
+     "name": "HD 154387",
+     "separationArcsec": 0.7,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 16,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 16,
+     "baselineDays": 2906.1,
+     "firstRjd": 53506.797,
+     "lastRjd": 56412.883,
+     "rvScatterMs": 108.05,
+     "rvPeakToPeakMs": 306.2,
+     "medianRvErrorMs": 2.4
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "216611426": {
+   "tic": 216611426,
+   "daceTarget": "HIP84452",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP84452",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "HARPS15": 4,
+      "HARPS03": 17
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 21,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 17,
+     "baselineDays": 5176.9,
+     "firstRjd": 53506.803,
+     "lastRjd": 58683.686,
+     "rvScatterMs": 10.04,
+     "rvPeakToPeakMs": 43.3,
+     "medianRvErrorMs": 2.72
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "217831699": {
+   "tic": 217831699,
+   "daceTarget": "BD-114672",
+   "separationArcsec": 6.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-114672",
+     "separationArcsec": 6.0,
+     "spectra": {
+      "HARPS15": 5,
+      "HARPS03": 43
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 48,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 43,
+     "baselineDays": 5775.3,
+     "firstRjd": 53577.639,
+     "lastRjd": 59352.951,
+     "rvScatterMs": 8.55,
+     "rvPeakToPeakMs": 33.6,
+     "medianRvErrorMs": 1.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "220571983": {
+   "tic": 220571983,
+   "daceTarget": "HD19819",
+   "separationArcsec": 3.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD19819",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS15": 17,
+      "HARPS03": 18
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 35,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 18,
+     "baselineDays": 6837.2,
+     "firstRjd": 53059.518,
+     "lastRjd": 59896.686,
+     "rvScatterMs": 5.75,
+     "rvPeakToPeakMs": 18.4,
+     "medianRvErrorMs": 1.94
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "223456058": {
+   "tic": 223456058,
+   "daceTarget": "HD147555A",
+   "separationArcsec": 3.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD147555A",
+     "separationArcsec": 3.6,
+     "spectra": {
+      "HARPS03": 5,
+      "HARPS15": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 5486.1,
+     "firstRjd": 52852.467,
+     "lastRjd": 58338.554,
+     "rvScatterMs": 6.73,
+     "rvPeakToPeakMs": 17.6,
+     "medianRvErrorMs": 2.59
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "231005905": {
+   "tic": 231005905,
+   "daceTarget": "HD10360",
+   "separationArcsec": 4.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD10360",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS15": 14
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 5,
+     "baselineDays": 1950.7,
+     "firstRjd": 47398.866,
+     "lastRjd": 49349.601,
+     "rvScatterMs": 391.82,
+     "rvPeakToPeakMs": 1040.0,
+     "medianRvErrorMs": 270.0
+    },
+    "HARPS": {
+     "rvCount": 14,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 14,
+     "baselineDays": 978.1,
+     "firstRjd": 57338.766,
+     "lastRjd": 58316.821,
+     "rvScatterMs": 3.11,
+     "rvPeakToPeakMs": 8.4,
+     "medianRvErrorMs": 0.29
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "231704229": {
+   "tic": 231704229,
+   "daceTarget": "HD211970",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD211970",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 8,
+      "HARPS15": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 13,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 8,
+     "baselineDays": 7025.9,
+     "firstRjd": 52852.75,
+     "lastRjd": 59878.634,
+     "rvScatterMs": 1.57,
+     "rvPeakToPeakMs": 5.3,
+     "medianRvErrorMs": 2.33
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "241940434": {
+   "tic": 241940434,
+   "daceTarget": "HD187760",
+   "separationArcsec": 0.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD187760",
+     "separationArcsec": 0.7,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 2.0,
+     "firstRjd": 53918.774,
+     "lastRjd": 53920.776,
+     "rvScatterMs": 5.13,
+     "rvPeakToPeakMs": 10.0,
+     "medianRvErrorMs": 1.92
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "250107647": {
+   "tic": 250107647,
+   "daceTarget": "BD-035691",
+   "separationArcsec": 6.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-035691",
+     "separationArcsec": 6.7,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 53295.723,
+     "lastRjd": 53295.723,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 2.42
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "255263370": {
+   "tic": 255263370,
+   "daceTarget": "HD142709",
+   "separationArcsec": 5.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD142709",
+     "separationArcsec": 5.1,
+     "spectra": {
+      "HARPS15": 13,
+      "HARPS03": 39
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 1127.9,
+     "firstRjd": 47669.775,
+     "lastRjd": 48797.669,
+     "rvScatterMs": 375.14,
+     "rvPeakToPeakMs": 790.0,
+     "medianRvErrorMs": 330.0
+    },
+    "HARPS": {
+     "rvCount": 52,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 39,
+     "baselineDays": 4298.2,
+     "firstRjd": 53206.553,
+     "lastRjd": 57504.802,
+     "rvScatterMs": 3.87,
+     "rvPeakToPeakMs": 15.7,
+     "medianRvErrorMs": 0.63
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "257393898": {
+   "tic": 257393898,
+   "daceTarget": "HD4628",
+   "separationArcsec": 21.9,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD4628",
+     "separationArcsec": 21.9,
+     "spectra": {
+      "HARPS15": 6,
+      "HARPS03": 177
+     }
+    },
+    {
+     "name": "HD   4628",
+     "separationArcsec": 21.9,
+     "spectra": {
+      "ESPRESSO19": 55
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 1085,
+     "instruments": [
+      "APF",
+      "HAMILTON",
+      "HIRES",
+      "HIRES-POST04"
+     ],
+     "series": 5,
+     "mainSeries": "APF|2021ApJS..255....8R",
+     "mainSeriesCount": 432,
+     "baselineDays": 11766.9,
+     "firstRjd": 47046.913,
+     "lastRjd": 58813.81,
+     "rvScatterMs": 3.6,
+     "rvPeakToPeakMs": 34.8,
+     "medianRvErrorMs": 1.73
+    },
+    "HARPS": {
+     "rvCount": 183,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 177,
+     "baselineDays": 4477.9,
+     "firstRjd": 52939.603,
+     "lastRjd": 57417.525,
+     "rvScatterMs": 1.68,
+     "rvPeakToPeakMs": 8.8,
+     "medianRvErrorMs": 0.47
+    },
+    "ESPRESSO": {
+     "rvCount": 55,
+     "instruments": [
+      "ESPRESSO19"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 55,
+     "baselineDays": 1216.8,
+     "firstRjd": 58695.828,
+     "lastRjd": 59912.622,
+     "rvScatterMs": 3.7,
+     "rvPeakToPeakMs": 24.7,
+     "medianRvErrorMs": 0.09
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "259539733": {
+   "tic": 259539733,
+   "daceTarget": "HD30501",
+   "separationArcsec": 8.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD30501",
+     "separationArcsec": 8.9,
+     "spectra": {
+      "CORALIE98": 41,
+      "CORALIE07": 14,
+      "CORALIE14": 3
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 93,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 56,
+     "baselineDays": 10128.2,
+     "firstRjd": 47605.523,
+     "lastRjd": 57733.689,
+     "rvScatterMs": 676.24,
+     "rvPeakToPeakMs": 2218.9,
+     "medianRvErrorMs": 4.72
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "260043481": {
+   "tic": 260043481,
+   "daceTarget": "HD42286",
+   "separationArcsec": 12.4,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD42286",
+     "separationArcsec": 12.4,
+     "spectra": {
+      "CORALIE98": 8,
+      "CORALIE07": 9,
+      "CORALIE14": 6
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 50,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE07|DRS",
+     "mainSeriesCount": 18,
+     "baselineDays": 11703.0,
+     "firstRjd": 47190.612,
+     "lastRjd": 58893.619,
+     "rvScatterMs": 1754.28,
+     "rvPeakToPeakMs": 5845.0,
+     "medianRvErrorMs": 5.43
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "260795451": {
+   "tic": 260795451,
+   "daceTarget": "HD218511",
+   "separationArcsec": 6.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD218511",
+     "separationArcsec": 6.1,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 1764.2,
+     "firstRjd": 47820.59,
+     "lastRjd": 49584.768,
+     "rvScatterMs": 190.92,
+     "rvPeakToPeakMs": 270.0,
+     "medianRvErrorMs": 400.0
+    },
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 3678.9,
+     "firstRjd": 52943.642,
+     "lastRjd": 56622.528,
+     "rvScatterMs": 1.79,
+     "rvPeakToPeakMs": 3.2,
+     "medianRvErrorMs": 0.63
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "268804174": {
+   "tic": 268804174,
+   "daceTarget": "BD-210397",
+   "separationArcsec": 6.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-210397",
+     "separationArcsec": 6.1,
+     "spectra": {
+      "HARPS15": 42,
+      "HARPS03": 65
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 107,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 65,
+     "baselineDays": 6548.0,
+     "firstRjd": 53373.643,
+     "lastRjd": 59921.626,
+     "rvScatterMs": 32.62,
+     "rvPeakToPeakMs": 124.7,
+     "medianRvErrorMs": 1.9
+    },
+    "OTHER": {
+     "rvCount": 18,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 18,
+     "baselineDays": 2161.0,
+     "firstRjd": 54723.111,
+     "lastRjd": 56884.112,
+     "rvScatterMs": 13.43,
+     "rvPeakToPeakMs": 58.1,
+     "medianRvErrorMs": 1.18
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "270576040": {
+   "tic": 270576040,
+   "daceTarget": "HIP27323",
+   "separationArcsec": 5.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP27323",
+     "separationArcsec": 5.2,
+     "spectra": {
+      "HARPS03": 11,
+      "HARPS15": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 13,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 5062.1,
+     "firstRjd": 53056.574,
+     "lastRjd": 58118.707,
+     "rvScatterMs": 7.04,
+     "rvPeakToPeakMs": 18.4,
+     "medianRvErrorMs": 2.04
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "270582021": {
+   "tic": 270582021,
+   "daceTarget": "HD213042",
+   "separationArcsec": 13.5,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD213042",
+     "separationArcsec": 13.5,
+     "spectra": {
+      "HARPS03": 40,
+      "HARPS15": 6
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 151,
+     "instruments": [
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 4,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 73,
+     "baselineDays": 11350.2,
+     "firstRjd": 47373.828,
+     "lastRjd": 58724.004,
+     "rvScatterMs": 5.31,
+     "rvPeakToPeakMs": 21.2,
+     "medianRvErrorMs": 1.43
+    },
+    "HARPS": {
+     "rvCount": 45,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 40,
+     "baselineDays": 4431.0,
+     "firstRjd": 52939.567,
+     "lastRjd": 57370.551,
+     "rvScatterMs": 3.14,
+     "rvPeakToPeakMs": 12.5,
+     "medianRvErrorMs": 0.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "278199697": {
+   "tic": 278199697,
+   "daceTarget": "HIP35937",
+   "separationArcsec": 3.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP35937",
+     "separationArcsec": 3.0,
+     "spectra": {
+      "HARPS03": 8
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 8,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 8,
+     "baselineDays": 1136.8,
+     "firstRjd": 53006.785,
+     "lastRjd": 54143.607,
+     "rvScatterMs": 2.81,
+     "rvPeakToPeakMs": 8.9,
+     "medianRvErrorMs": 2.31
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "279741379": {
+   "tic": 279741379,
+   "daceTarget": "HD21749",
+   "separationArcsec": 6.9,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD21749",
+     "separationArcsec": 6.9,
+     "spectra": {
+      "CORALIE98": 10,
+      "CORALIE07": 4,
+      "HARPS03": 55,
+      "CORALIE14": 1,
+      "HARPS15": 5
+     }
+    },
+    {
+     "name": "TOI-186",
+     "separationArcsec": 6.9,
+     "spectra": {
+      "ESPRESSO19": 10
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 32,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 20,
+     "baselineDays": 9945.8,
+     "firstRjd": 47820.78,
+     "lastRjd": 57766.594,
+     "rvScatterMs": 17.29,
+     "rvPeakToPeakMs": 69.2,
+     "medianRvErrorMs": 6.29
+    },
+    "HARPS": {
+     "rvCount": 60,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 55,
+     "baselineDays": 4805.0,
+     "firstRjd": 52944.721,
+     "lastRjd": 57749.702,
+     "rvScatterMs": 6.66,
+     "rvPeakToPeakMs": 27.9,
+     "medianRvErrorMs": 0.6
+    },
+    "ESPRESSO": {
+     "rvCount": 10,
+     "instruments": [
+      "ESPRESSO19"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 618.1,
+     "firstRjd": 58817.735,
+     "lastRjd": 59435.805,
+     "rvScatterMs": 5.82,
+     "rvPeakToPeakMs": 16.0,
+     "medianRvErrorMs": 0.14
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "281764250": {
+   "tic": 281764250,
+   "daceTarget": "HD4838",
+   "separationArcsec": 1.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD4838",
+     "separationArcsec": 1.6,
+     "spectra": {
+      "HARPS03": 9,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 10,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 9,
+     "baselineDays": 5812.0,
+     "firstRjd": 52851.896,
+     "lastRjd": 58663.917,
+     "rvScatterMs": 9.09,
+     "rvPeakToPeakMs": 29.6,
+     "medianRvErrorMs": 2.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "283552865": {
+   "tic": 283552865,
+   "daceTarget": "HD200779",
+   "separationArcsec": 9.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD200779",
+     "separationArcsec": 9.1,
+     "spectra": {
+      "HARPS03": 12
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 15,
+     "instruments": [
+      "ELODIE",
+      "HIRES",
+      "SOPHIE"
+     ],
+     "series": 3,
+     "mainSeries": "ELODIE|TACOS",
+     "mainSeriesCount": 5,
+     "baselineDays": 4015.1,
+     "firstRjd": 53214.521,
+     "lastRjd": 57229.595,
+     "rvScatterMs": 10.72,
+     "rvPeakToPeakMs": 28.0,
+     "medianRvErrorMs": 5.08
+    },
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 12,
+     "baselineDays": 433.7,
+     "firstRjd": 53502.938,
+     "lastRjd": 53936.683,
+     "rvScatterMs": 2.32,
+     "rvPeakToPeakMs": 8.0,
+     "medianRvErrorMs": 0.65
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "287157634": {
+   "tic": 287157634,
+   "daceTarget": "HD-131977",
+   "separationArcsec": 31.9,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD-131977",
+     "separationArcsec": 31.9,
+     "spectra": {
+      "HARPS03": 7
+     }
+    },
+    {
+     "name": "HR5568",
+     "separationArcsec": 32.1,
+     "spectra": {
+      "HARPS03": 45
+     }
+    },
+    {
+     "name": "GJ570A",
+     "separationArcsec": 32.1,
+     "spectra": {
+      "HARPS03": 3
+     }
+    },
+    {
+     "name": "RVSTD",
+     "separationArcsec": 32.1,
+     "spectra": {
+      "HARPS03": 8
+     }
+    },
+    {
+     "name": "HD131977",
+     "separationArcsec": 32.1,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 157,
+     "instruments": [
+      "CORAVEL",
+      "HAMILTON"
+     ],
+     "series": 2,
+     "mainSeries": "HAMILTON|2014ApJS..210....5F",
+     "mainSeriesCount": 116,
+     "baselineDays": 11035.2,
+     "firstRjd": 43578.637,
+     "lastRjd": 54613.835,
+     "rvScatterMs": 19.49,
+     "rvPeakToPeakMs": 114.6,
+     "medianRvErrorMs": 3.23
+    },
+    "HARPS": {
+     "rvCount": 67,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 67,
+     "baselineDays": 3002.0,
+     "firstRjd": 53039.87,
+     "lastRjd": 56041.848,
+     "rvScatterMs": 1075.52,
+     "rvPeakToPeakMs": 8152.9,
+     "medianRvErrorMs": 0.41
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW",
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "291243756": {
+   "tic": 291243756,
+   "daceTarget": "HIP115955",
+   "separationArcsec": 3.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP115955",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS15": 10,
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 19,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 6586.0,
+     "firstRjd": 53292.623,
+     "lastRjd": 59878.668,
+     "rvScatterMs": 21.19,
+     "rvPeakToPeakMs": 76.6,
+     "medianRvErrorMs": 2.17
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "322777782": {
+   "tic": 322777782,
+   "daceTarget": "HIP55119",
+   "separationArcsec": 3.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP55119",
+     "separationArcsec": 3.5,
+     "spectra": {
+      "HARPS03": 6,
+      "HARPS15": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 5104.0,
+     "firstRjd": 53781.866,
+     "lastRjd": 58885.879,
+     "rvScatterMs": 7.84,
+     "rvPeakToPeakMs": 21.7,
+     "medianRvErrorMs": 2.17
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "326105628": {
+   "tic": 326105628,
+   "daceTarget": "HD6378",
+   "separationArcsec": 5.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD6378",
+     "separationArcsec": 5.1,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 2507.2,
+     "firstRjd": 53311.643,
+     "lastRjd": 55818.827,
+     "rvScatterMs": 3.47,
+     "rvPeakToPeakMs": 8.6,
+     "medianRvErrorMs": 1.54
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "326186977": {
+   "tic": 326186977,
+   "daceTarget": "HD196998",
+   "separationArcsec": 13.6,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD196998",
+     "separationArcsec": 13.6,
+     "spectra": {
+      "CORALIE07": 3,
+      "CORALIE14": 16,
+      "CORALIE98": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 50,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE14|DRS",
+     "mainSeriesCount": 32,
+     "baselineDays": 13050.2,
+     "firstRjd": 45274.542,
+     "lastRjd": 58324.707,
+     "rvScatterMs": 9475.88,
+     "rvPeakToPeakMs": 30362.8,
+     "medianRvErrorMs": 13.09
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "332819192": {
+   "tic": 332819192,
+   "daceTarget": "HD13789",
+   "separationArcsec": 3.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD13789",
+     "separationArcsec": 3.5,
+     "spectra": {
+      "HARPS03": 11
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 28,
+     "instruments": [
+      "CORAVEL",
+      "HIRES"
+     ],
+     "series": 2,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 20,
+     "baselineDays": 10599.5,
+     "firstRjd": 46310.597,
+     "lastRjd": 56910.06,
+     "rvScatterMs": 11.02,
+     "rvPeakToPeakMs": 44.0,
+     "medianRvErrorMs": 1.53
+    },
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 397.9,
+     "firstRjd": 52940.714,
+     "lastRjd": 53338.656,
+     "rvScatterMs": 10.62,
+     "rvPeakToPeakMs": 36.0,
+     "medianRvErrorMs": 0.73
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "334137017": {
+   "tic": 334137017,
+   "daceTarget": "HIP73362",
+   "separationArcsec": 6.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP73362",
+     "separationArcsec": 6.2,
+     "spectra": {
+      "HARPS03": 13,
+      "HARPS15": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 16,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 13,
+     "baselineDays": 5140.0,
+     "firstRjd": 53543.617,
+     "lastRjd": 58683.631,
+     "rvScatterMs": 1264.79,
+     "rvPeakToPeakMs": 4575.9,
+     "medianRvErrorMs": 2.91
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
+  "334844739": {
+   "tic": 334844739,
+   "daceTarget": "HIP73631",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP73631",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 16,
+      "HARPS15": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 18,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 16,
+     "baselineDays": 6600.0,
+     "firstRjd": 52850.471,
+     "lastRjd": 59450.471,
+     "rvScatterMs": 5.11,
+     "rvPeakToPeakMs": 19.0,
+     "medianRvErrorMs": 2.34
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "347626733": {
+   "tic": 347626733,
+   "daceTarget": "BD-133333",
+   "separationArcsec": 3.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-133333",
+     "separationArcsec": 3.4,
+     "spectra": {
+      "HARPS15": 2,
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 5570.7,
+     "firstRjd": 53781.861,
+     "lastRjd": 59352.548,
+     "rvScatterMs": 6.42,
+     "rvPeakToPeakMs": 19.2,
+     "medianRvErrorMs": 2.08
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "349155285": {
+   "tic": 349155285,
+   "daceTarget": "HD56533",
+   "separationArcsec": 10.1,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD56533",
+     "separationArcsec": 10.1,
+     "spectra": {
+      "HARPS03": 11,
+      "HARPS15": 19
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 30,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 19,
+     "baselineDays": 6865.1,
+     "firstRjd": 53008.722,
+     "lastRjd": 59873.862,
+     "rvScatterMs": 4.61,
+     "rvPeakToPeakMs": 20.3,
+     "medianRvErrorMs": 1.62
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "354518617": {
+   "tic": 354518617,
+   "daceTarget": "HD274255",
+   "separationArcsec": 2.4,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD274255",
+     "separationArcsec": 2.4,
+     "spectra": {
+      "HARPS03": 5,
+      "HARPS15": 1
+     }
+    },
+    {
+     "name": "VZ_Col",
+     "separationArcsec": 2.4,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 5492.1,
+     "firstRjd": 53016.647,
+     "lastRjd": 58508.718,
+     "rvScatterMs": 4.87,
+     "rvPeakToPeakMs": 10.6,
+     "medianRvErrorMs": 2.01
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "358289822": {
+   "tic": 358289822,
+   "daceTarget": "HIP19333",
+   "separationArcsec": 2.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP19333",
+     "separationArcsec": 2.3,
+     "spectra": {
+      "HARPS15": 10,
+      "HARPS03": 16
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 26,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 16,
+     "baselineDays": 6924.0,
+     "firstRjd": 52942.796,
+     "lastRjd": 59866.824,
+     "rvScatterMs": 9.25,
+     "rvPeakToPeakMs": 35.1,
+     "medianRvErrorMs": 2.32
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "363549734": {
+   "tic": 363549734,
+   "daceTarget": "HD099492",
+   "separationArcsec": 12.0,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD099492",
+     "separationArcsec": 12.0,
+     "spectra": {
+      "HARPS15": 3
+     }
+    },
+    {
+     "name": "HD99492",
+     "separationArcsec": 12.0,
+     "spectra": {
+      "HARPS15": 91
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 415,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04",
+      "SOPHIE"
+     ],
+     "series": 5,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 178,
+     "baselineDays": 8445.8,
+     "firstRjd": 50462.114,
+     "lastRjd": 58907.866,
+     "rvScatterMs": 6.6,
+     "rvPeakToPeakMs": 34.2,
+     "medianRvErrorMs": 1.34
+    },
+    "HARPS": {
+     "rvCount": 94,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 94,
+     "baselineDays": 1105.0,
+     "firstRjd": 57559.553,
+     "lastRjd": 58664.514,
+     "rvScatterMs": 48.85,
+     "rvPeakToPeakMs": 480.2,
+     "medianRvErrorMs": 0.58
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "374859347": {
+   "tic": 374859347,
+   "daceTarget": "HD40307",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD40307",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "HARPS15": 29,
+      "CORALIE98": 22,
+      "CORALIE07": 7,
+      "ESPRESSO18": 1150,
+      "HARPS03": 451
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 56,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 3,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 39,
+     "baselineDays": 9004.3,
+     "firstRjd": 47219.596,
+     "lastRjd": 56223.88,
+     "rvScatterMs": 15.8,
+     "rvPeakToPeakMs": 84.8,
+     "medianRvErrorMs": 5.34
+    },
+    "HARPS": {
+     "rvCount": 609,
+     "instruments": [
+      "HARPS",
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 3,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 451,
+     "baselineDays": 5639.7,
+     "firstRjd": 52942.822,
+     "lastRjd": 58582.545,
+     "rvScatterMs": 4.42,
+     "rvPeakToPeakMs": 75.5,
+     "medianRvErrorMs": 0.4
+    },
+    "ESPRESSO": {
+     "rvCount": 1150,
+     "instruments": [
+      "ESPRESSO18"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO18|DRS",
+     "mainSeriesCount": 1150,
+     "baselineDays": 6.2,
+     "firstRjd": 58474.516,
+     "lastRjd": 58480.741,
+     "rvScatterMs": 2.17,
+     "rvPeakToPeakMs": 12.9,
+     "medianRvErrorMs": 0.65
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "375058105": {
+   "tic": 375058105,
+   "daceTarget": "HD831878",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD831878",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "HARPS15": 14,
+      "HARPS03": 7
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 21,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 14,
+     "baselineDays": 787.0,
+     "firstRjd": 56982.754,
+     "lastRjd": 57769.795,
+     "rvScatterMs": 30.25,
+     "rvPeakToPeakMs": 83.0,
+     "medianRvErrorMs": 1.55
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "384882783": {
+   "tic": 384882783,
+   "daceTarget": "HIP5110",
+   "separationArcsec": 3.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HIP5110",
+     "separationArcsec": 3.2,
+     "spectra": {
+      "HARPS15": 1
+     }
+    },
+    {
+     "name": "NLTT3598",
+     "separationArcsec": 3.5,
+     "spectra": {
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 58432.592,
+     "lastRjd": 58432.592,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 0.95
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "384882785": {
+   "tic": 384882785,
+   "daceTarget": "NLTT3598",
+   "separationArcsec": 3.1,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "NLTT3598",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS15": 1
+     }
+    },
+    {
+     "name": "HIP5110",
+     "separationArcsec": 9.1,
+     "spectra": {
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 58432.604,
+     "lastRjd": 58432.604,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 2.52
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "387609654": {
+   "tic": 387609654,
+   "daceTarget": "HD18632",
+   "separationArcsec": 5.3,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD18632",
+     "separationArcsec": 5.3,
+     "spectra": {
+      "HARPS03": 6
+     }
+    },
+    {
+     "name": "HIP13976",
+     "separationArcsec": 5.3,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 75,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 32,
+     "baselineDays": 6817.6,
+     "firstRjd": 51012.111,
+     "lastRjd": 57829.717,
+     "rvScatterMs": 12.7,
+     "rvPeakToPeakMs": 43.4,
+     "medianRvErrorMs": 1.39
+    },
+    "HARPS": {
+     "rvCount": 10,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 3705.7,
+     "firstRjd": 53279.821,
+     "lastRjd": 56985.558,
+     "rvScatterMs": 11.92,
+     "rvPeakToPeakMs": 36.6,
+     "medianRvErrorMs": 0.76
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "389198736": {
+   "tic": 389198736,
+   "daceTarget": "HR7703",
+   "separationArcsec": 26.3,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HR7703",
+     "separationArcsec": 26.3,
+     "spectra": {
+      "HARPS03": 121
+     }
+    },
+    {
+     "name": "HD 191408",
+     "separationArcsec": 26.3,
+     "spectra": {
+      "ESPRESSO19": 217,
+      "ESPRESSO18": 24
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 241,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04"
+     ],
+     "series": 2,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 131,
+     "baselineDays": 5559.8,
+     "firstRjd": 53237.91,
+     "lastRjd": 58797.676,
+     "rvScatterMs": 11.0,
+     "rvPeakToPeakMs": 45.9,
+     "medianRvErrorMs": 1.09
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "390730327": {
+   "tic": 390730327,
+   "daceTarget": "HD119802",
+   "separationArcsec": 1.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD119802",
+     "separationArcsec": 1.9,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 4,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 8.0,
+     "firstRjd": 53501.627,
+     "lastRjd": 53509.597,
+     "rvScatterMs": 6.76,
+     "rvPeakToPeakMs": 15.5,
+     "medianRvErrorMs": 1.87
+    },
+    "OTHER": {
+     "rvCount": 6,
+     "instruments": [
+      "HIRES",
+      "SOPHIE"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 4,
+     "baselineDays": 223.9,
+     "firstRjd": 56847.745,
+     "lastRjd": 57071.653,
+     "rvScatterMs": 4.02,
+     "rvPeakToPeakMs": 9.1,
+     "medianRvErrorMs": 1.19
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "395744004": {
+   "tic": 395744004,
+   "daceTarget": "HD120744",
+   "separationArcsec": 2.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD120744",
+     "separationArcsec": 2.8,
+     "spectra": {
+      "CORALIE98": 30,
+      "CORALIE07": 7,
+      "CORALIE14": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 83,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 60,
+     "baselineDays": 9163.0,
+     "firstRjd": 49736.85,
+     "lastRjd": 58899.873,
+     "rvScatterMs": 554.14,
+     "rvPeakToPeakMs": 2165.7,
+     "medianRvErrorMs": 8.87
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "408130762": {
+   "tic": 408130762,
+   "daceTarget": "HD14635",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD14635",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 16,
+     "instruments": [
+      "CORAVEL",
+      "HIRES"
+     ],
+     "series": 2,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 11,
+     "baselineDays": 10567.5,
+     "firstRjd": 46316.632,
+     "lastRjd": 56884.121,
+     "rvScatterMs": 10.2,
+     "rvPeakToPeakMs": 33.0,
+     "medianRvErrorMs": 1.69
+    },
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 48.9,
+     "firstRjd": 52988.652,
+     "lastRjd": 53037.535,
+     "rvScatterMs": 6.08,
+     "rvPeakToPeakMs": 8.6,
+     "medianRvErrorMs": 1.12
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "408191404": {
+   "tic": 408191404,
+   "daceTarget": "HD34751A",
+   "separationArcsec": 2.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD34751A",
+     "separationArcsec": 2.3,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 71.8,
+     "firstRjd": 52945.831,
+     "lastRjd": 53017.625,
+     "rvScatterMs": 4.38,
+     "rvPeakToPeakMs": 6.2,
+     "medianRvErrorMs": 2.55
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "412778373": {
+   "tic": 412778373,
+   "daceTarget": "BD-171959",
+   "separationArcsec": 1.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-171959",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS03": 5,
+      "HARPS15": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 5026.1,
+     "firstRjd": 52991.801,
+     "lastRjd": 58017.862,
+     "rvScatterMs": 14.23,
+     "rvPeakToPeakMs": 33.0,
+     "medianRvErrorMs": 2.83
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "413356994": {
+   "tic": 413356994,
+   "daceTarget": "HD125072",
+   "separationArcsec": 14.9,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD125072",
+     "separationArcsec": 14.9,
+     "spectra": {
+      "HARPS15": 20,
+      "HARPS03": 75
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 1977.6,
+     "firstRjd": 47604.868,
+     "lastRjd": 49582.513,
+     "rvScatterMs": 290.33,
+     "rvPeakToPeakMs": 580.0,
+     "medianRvErrorMs": 280.0
+    },
+    "HARPS": {
+     "rvCount": 94,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 74,
+     "baselineDays": 4918.7,
+     "firstRjd": 53051.82,
+     "lastRjd": 57970.55,
+     "rvScatterMs": 3.22,
+     "rvPeakToPeakMs": 12.3,
+     "medianRvErrorMs": 0.32
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "423437103": {
+   "tic": 423437103,
+   "daceTarget": "BD-203194",
+   "separationArcsec": 7.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-203194",
+     "separationArcsec": 7.2,
+     "spectra": {
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 9,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 9,
+     "baselineDays": 3719.9,
+     "firstRjd": 53035.87,
+     "lastRjd": 56755.729,
+     "rvScatterMs": 7.96,
+     "rvPeakToPeakMs": 23.5,
+     "medianRvErrorMs": 1.66
+    },
+    "OTHER": {
+     "rvCount": 20,
+     "instruments": [
+      "HIRES"
+     ],
+     "series": 1,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 20,
+     "baselineDays": 864.7,
+     "firstRjd": 54806.153,
+     "lastRjd": 55670.807,
+     "rvScatterMs": 8.83,
+     "rvPeakToPeakMs": 35.5,
+     "medianRvErrorMs": 1.38
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "429927313": {
+   "tic": 429927313,
+   "daceTarget": "BD-144622",
+   "separationArcsec": 3.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-144622",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 7,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 3807.8,
+     "firstRjd": 54902.879,
+     "lastRjd": 58710.682,
+     "rvScatterMs": 3.91,
+     "rvPeakToPeakMs": 8.8,
+     "medianRvErrorMs": 2.87
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "435045600": {
+   "tic": 435045600,
+   "daceTarget": "BD-124699",
+   "separationArcsec": 2.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-124699",
+     "separationArcsec": 2.3,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 6219.9,
+     "firstRjd": 53516.785,
+     "lastRjd": 59736.696,
+     "rvScatterMs": 10.21,
+     "rvPeakToPeakMs": 26.9,
+     "medianRvErrorMs": 2.54
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "436248822": {
+   "tic": 436248822,
+   "daceTarget": "HD245409",
+   "separationArcsec": 0.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD245409",
+     "separationArcsec": 0.9,
+     "spectra": {
+      "HARPS03": 19,
+      "HARPS15": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 151,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04",
+      "SOPHIE"
+     ],
+     "series": 6,
+     "mainSeries": "SOPHIE|HR  DRS-3.1b",
+     "mainSeriesCount": 37,
+     "baselineDays": 7964.1,
+     "firstRjd": 50420.013,
+     "lastRjd": 58384.099,
+     "rvScatterMs": 183.24,
+     "rvPeakToPeakMs": 422.1,
+     "medianRvErrorMs": 2.74
+    },
+    "HARPS": {
+     "rvCount": 21,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 19,
+     "baselineDays": 3976.0,
+     "firstRjd": 53358.716,
+     "lastRjd": 57334.751,
+     "rvScatterMs": 19.51,
+     "rvPeakToPeakMs": 68.0,
+     "medianRvErrorMs": 2.63
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "437325588": {
+   "tic": 437325588,
+   "daceTarget": "HD120467",
+   "separationArcsec": 29.1,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD120467",
+     "separationArcsec": 29.1,
+     "spectra": {
+      "HARPS15": 11,
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 119,
+     "instruments": [
+      "HIRES",
+      "HIRES-POST04",
+      "HIRES-PRE04"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 54,
+     "baselineDays": 8371.0,
+     "firstRjd": 50546.032,
+     "lastRjd": 58917.013,
+     "rvScatterMs": 5.88,
+     "rvPeakToPeakMs": 27.2,
+     "medianRvErrorMs": 1.14
+    },
+    "HARPS": {
+     "rvCount": 20,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 6882.0,
+     "firstRjd": 53063.856,
+     "lastRjd": 59945.86,
+     "rvScatterMs": 5.95,
+     "rvPeakToPeakMs": 20.0,
+     "medianRvErrorMs": 1.76
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "1277142190": {
+   "tic": 1277142190,
+   "daceTarget": "GJ663B",
+   "separationArcsec": 19.7,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "GJ663B",
+     "separationArcsec": 19.7,
+     "spectra": {
+      "HARPS03": 57
+     }
+    },
+    {
+     "name": "HD155885",
+     "separationArcsec": 19.7,
+     "spectra": {
+      "HARPS03": 4
+     }
+    },
+    {
+     "name": "GJ663A",
+     "separationArcsec": 22.8,
+     "spectra": {
+      "HARPS03": 57
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 11,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 11,
+     "baselineDays": 3273.1,
+     "firstRjd": 45476.558,
+     "lastRjd": 48749.61,
+     "rvScatterMs": 274.56,
+     "rvPeakToPeakMs": 860.0,
+     "medianRvErrorMs": 330.0
+    },
+    "HARPS": {
+     "rvCount": 61,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 61,
+     "baselineDays": 1185.1,
+     "firstRjd": 55977.827,
+     "lastRjd": 57162.925,
+     "rvScatterMs": 81.04,
+     "rvPeakToPeakMs": 519.6,
+     "medianRvErrorMs": 0.6
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  }
+ }
+}
