@@ -94,6 +94,7 @@ def instrument_group(name: str) -> str:
 def rv_statistics(series: dict[str, list]) -> dict[str, dict]:
     """Per instrument group: RV count, time span, scatter and peak-to-peak (m/s), quality-checked RVs only."""
     groups: dict[str, list[tuple[float, float, float | None]]] = {}
+    per_name: dict[str, list[float]] = {}
     instruments: dict[str, set] = {}
     count = len(series.get("rv") or [])
     for i in range(count):
@@ -106,6 +107,7 @@ def rv_statistics(series: dict[str, list]) -> dict[str, dict]:
         group = instrument_group(name)
         groups.setdefault(group, []).append((rjd, rv, _finite((series.get("rv_err") or [None] * count)[i])))
         instruments.setdefault(group, set()).add(name)
+        per_name.setdefault(name, []).append(rv)
     stats = {}
     for group, points in groups.items():
         rvs = [p[1] for p in points]
@@ -114,12 +116,7 @@ def rv_statistics(series: dict[str, list]) -> dict[str, dict]:
         mean = sum(rvs) / len(rvs)
         scatter = math.sqrt(sum((v - mean) ** 2 for v in rvs) / (len(rvs) - 1)) if len(rvs) > 1 else None
         # different DRS versions or instrument upgrades carry offsets: peak-to-peak per instrument name
-        spans = []
-        for name in instruments[group]:
-            values = [series["rv"][i] for i in range(count) if str(series["instrument_name"][i]) == name
-                      and _finite(series["rv"][i]) is not None]
-            if len(values) > 1:
-                spans.append(max(values) - min(values))
+        spans = [max(per_name[name]) - min(per_name[name]) for name in instruments[group] if len(per_name[name]) > 1]
         stats[group] = {
             "rvCount": len(rvs),
             "instruments": sorted(instruments[group]),

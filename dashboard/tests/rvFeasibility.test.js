@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { setLanguage } from '../src/i18n.js';
-import { isRvFeasible, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../src/logic/rvFeasibility.js';
+import { daceRvView, isRvFeasible, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../src/logic/rvFeasibility.js';
 
 afterEach(() => setLanguage('de', false));
 
@@ -59,5 +59,25 @@ describe('RV spectrograph visibility', () => {
   it('returns null without visibility data', () => {
     expect(rvInstrumentsView({ rvFeasibility: { status: 'GREEN' } })).toBeNull();
     expect(rvInstrumentsView(null)).toBeNull();
+  });
+});
+
+describe('DACE RV archive view', () => {
+  it('summarises HARPS-N first and flags a large variation', () => {
+    const view = daceRvView({ daceRv: { status: 'RV_AVAILABLE', target: 'HD219134', separationArcsec: 1.2, flags: ['LARGE_RV_VARIATION'], rv: {
+      HARPS: { rvCount: 3, baselineDays: 400, rvScatterMs: 2.5 },
+      'HARPS-N': { rvCount: 42, baselineDays: 1461, rvScatterMs: 3.21 }
+    } } });
+    expect(view.summary).toBe('HARPS-N 42 RV · 4.0 J · σ 3.2 m/s | HARPS 3 RV · 1.1 J · σ 2.5 m/s');
+    expect(view.warning).toBe(true);
+    expect(view.flagsText).toContain('Begleitstern');
+    expect(view.title).toContain('HD219134');
+  });
+
+  it('marks missing data and missing records', () => {
+    const none = daceRvView({ daceRv: { status: 'NO_PUBLIC_DACE_DATA' } });
+    expect(none.hasData).toBe(false);
+    expect(none.summary).toBe('keine öffentlichen Daten');
+    expect(daceRvView({})).toBeNull();
   });
 });

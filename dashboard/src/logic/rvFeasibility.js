@@ -99,3 +99,42 @@ export function rvMeasurementLabel(candidate) {
 export function isRvFeasible(candidate) {
   return (candidate?.rvFeasibilityStatus || candidate?.rvFeasibility?.status) === "GREEN";
 }
+
+const DACE_FLAGS = {
+  LARGE_RV_VARIATION: ["RV-Variation über 1 km/s (Begleitstern?)", "RV variation above 1 km/s (stellar companion?)", "variation VR supérieure à 1 km/s (compagnon stellaire ?)"],
+  ELEVATED_RV_SCATTER: ["erhöhte RV-Streuung", "elevated RV scatter", "dispersion VR élevée"],
+  IDENTITY_REVIEW: ["Identität prüfen", "identity to review", "identité à vérifier"]
+};
+
+const DACE_STATUS = {
+  RV_AVAILABLE: ["öffentliche RVs", "public RVs", "VR publiques"],
+  SPECTRA_ONLY: ["nur Spektren, keine RVs", "spectra only, no RVs", "spectres seulement, pas de VR"],
+  IDENTITY_REVIEW: ["Treffer, Identität prüfen", "match, identity to review", "correspondance, identité à vérifier"],
+  NO_PUBLIC_DACE_DATA: ["keine öffentlichen Daten", "no public data", "pas de données publiques"]
+};
+
+// Public archive RVs from DACE (HARPS-N, HARPS, ESPRESSO). An inventory, not evidence:
+// RVs support a planet only with an orbit fit at the transit period and phase.
+export function daceRvView(candidate) {
+  const record = candidate?.daceRv;
+  if (!record?.status) return null;
+  const years = (days) => (Number(days) / 365.25).toFixed(1);
+  const parts = Object.entries(record.rv || {})
+    .filter(([group]) => group !== "OTHER")
+    .sort(([a], [b]) => (a === "HARPS-N" ? -1 : b === "HARPS-N" ? 1 : a.localeCompare(b)))
+    .map(([group, v]) => [`${group} ${v.rvCount} RV`, v.rvCount > 1 ? `${years(v.baselineDays)} ${tr("J", "yr", "ans")}` : "",
+      Number.isFinite(Number(v.rvScatterMs)) && v.rvScatterMs !== null ? `σ ${Number(v.rvScatterMs).toFixed(1)} m/s` : ""]
+      .filter(Boolean).join(" · "));
+  const flags = (record.flags || []).map((flag) => pick(DACE_FLAGS[flag], flag));
+  const label = pick(DACE_STATUS[record.status], record.status);
+  return {
+    status: record.status,
+    hasData: record.status !== "NO_PUBLIC_DACE_DATA",
+    warning: flags.length > 0,
+    summary: parts.length ? parts.join(" | ") : label,
+    flagsText: flags.join(", "),
+    title: [label, record.target ? `DACE: ${record.target} (${record.separationArcsec}″)` : "", ...flags,
+      tr("Archivdaten, keine Bestätigung; Evidenz nur mit Bahnfit", "Archive data, not a confirmation; evidence only with an orbit fit", "Données d’archive, pas une confirmation ; preuve seulement avec ajustement orbital")]
+      .filter(Boolean).join(" · ")
+  };
+}
