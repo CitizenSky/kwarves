@@ -5,7 +5,9 @@ Each periodic survey detection (primary signal CANDIDATE or REVIEW, not yet a ma
 assessed with main/reassess_v3.worker, the code that scores the matrix candidates on the Mac: original
 SPOC light curves (TESS-SPOC FFI light curves where a sector has no 2-min data; QLP has no PDCSAP/SAP
 pair and is not used), one product per sector, the survey period/epoch/duration as the hypothesis, and
-photometry_v3.assess for the events, odd/even, secondary, depth consistency, SAP/PDCSAP and the score.
+photometry_v3.assess for the events, odd/even, secondary, depth consistency, SAP/PDCSAP and the local
+signal score. The evidence points are then main/candidate_assessment.assess_candidate, the policy that
+turns the local signal score into the matrix evidenceScore (60 signal + 40 validation points).
 
 Writes survey/data/native_assessments.json (compact, committed). A record is reused while the signal,
 the products and the photometry core are unchanged. Light curves and the full reassessment files stay
@@ -43,6 +45,11 @@ def core_sha() -> str:
     return hashlib.sha256((ROOT / 'main' / 'photometry_v3.py').read_bytes()).hexdigest()
 
 
+def policy_sha() -> str:
+    from candidate_assessment import policy_hash
+    return policy_hash()
+
+
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
@@ -76,18 +83,26 @@ def native_observations(observations: list[dict]) -> list[dict]:
 
 def reusable(old: dict | None, target: dict, sectors: list[int], sha: str) -> bool:
     return bool(old) and old.get('status') in ('COMPLETE', 'NO_NATIVE_PRODUCTS') and old.get('coreSha256') == sha \
+        and old.get('policySha256') == policy_sha() \
         and old.get('hypothesis') == target['hypothesis'] and old.get('availableSectors') == sectors
 
 
 def compact(record: dict, target: dict, sectors: list[int], sha: str, observations: list[dict]) -> dict:
+    from candidate_assessment import assess_candidate
     m = record['summary']
+    assessment = assess_candidate(m)
     search = m['search']
     providers = {o['sector']: o['provider'] for o in observations}
     used = [p['sector'] for p in m['products']]
     return {
         'tic': target['tic'], 'status': 'COMPLETE', 'assessedAtUtc': now(), 'version': record['version'],
-        'coreSha256': sha, 'hypothesis': target['hypothesis'], 'availableSectors': sectors,
-        'evidenceScore': m['evidence_score'], 'scoreComponents': m['score_components'],
+        'coreSha256': sha, 'policySha256': assessment['policySha256'],
+        'hypothesis': target['hypothesis'], 'availableSectors': sectors,
+        'evidenceScore': assessment['score'], 'localSignalScore': m['evidence_score'],
+        'scoreComponents': m['score_components'],
+        'assessment': {k: assessment[k] for k in ('version', 'status', 'signalPoints', 'signalMaximum', 'validationPoints',
+                                                  'validationMaximum', 'reviewFlags')}
+                      | {'validations': {k: v['status'] for k, v in assessment['validations'].items()}},
         'reviewFlags': m['review_flags'] + (['FFI_PRODUCTS'] if any(providers.get(s) == 'TESS-SPOC' for s in used) else []),
         'period': search['period'], 'epoch': search['epoch'], 'duration': search['duration'],
         'depth': m['depth'], 'diagnosticSnr': m['diagnostic_snr'],
@@ -97,7 +112,7 @@ def compact(record: dict, target: dict, sectors: list[int], sha: str, observatio
         'products': [{'product': p['product'], 'sector': p['sector'], 'provider': providers.get(p['sector']),
                       'sha256': p['sha256']} for p in m['products']],
         'productErrors': [e['product'] for e in m.get('product_errors') or []],
-        'evidencePointsNote': 'Same native reassessment and score as the matrix candidates; not a confirmation.',
+        'evidencePointsNote': 'Same native reassessment and evidence policy as the matrix candidates; not a confirmation.',
     }
 
 
@@ -106,6 +121,7 @@ def assess_target(target: dict, observations: list[dict], work: Path, sha: str) 
     sectors = [o['sector'] for o in observations]
     if not observations:
         return {'tic': target['tic'], 'status': 'NO_NATIVE_PRODUCTS', 'assessedAtUtc': now(), 'coreSha256': sha,
+                'policySha256': policy_sha(),
                 'hypothesis': target['hypothesis'], 'availableSectors': sectors, 'evidenceScore': None,
                 'note': 'Only QLP light curves: no PDCSAP/SAP pair for the native reassessment.'}
     folder = work / 'lightcurves' / f"TIC_{target['tic']}"

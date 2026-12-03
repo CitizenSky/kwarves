@@ -24,7 +24,7 @@ concurrency:
 jobs:
   survey:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 355
     env:
       SURVEY_STATE: survey_state/survey.db
       SURVEY_CACHE: survey_state/lightcurves
@@ -51,11 +51,19 @@ jobs:
             echo "no saved state - starting a new survey"
           fi
       - name: Survey batch
-        run: ./survey/ci_run.sh
+        timeout-minutes: 300
+        run: ./survey/ci_run.sh search
+      - name: Export, native reassessment and dashboard file
+        id: export
+        if: always() && hashFiles('survey_state/survey.db') != ''
+        timeout-minutes: 40
+        run: ./survey/ci_run.sh publish
       - name: Save survey state
         if: always() && hashFiles('survey_state/survey.db') != ''
         run: |
           dir=$(mktemp -d)
+          # fold the WAL into the database file: after a stopped search the latest results live only in survey.db-wal
+          python3 -c "import sqlite3, sys; c = sqlite3.connect(sys.argv[1]); print('checkpoint', c.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()); c.close()" "$SURVEY_STATE"
           gzip -c "$SURVEY_STATE" > "$dir/survey.db.gz"
           python3 survey/run_survey.py --state "$SURVEY_STATE" status > "$dir/STATUS.txt"
           cd "$dir"
@@ -65,6 +73,7 @@ jobs:
             commit -q -m "Survey state $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" survey-state
       - name: Publish detections
+        if: always() && steps.export.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
