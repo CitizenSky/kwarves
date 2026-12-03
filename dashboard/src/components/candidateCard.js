@@ -4,7 +4,7 @@ import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, cand
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
-import { rvFeasibilityView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
+import { rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 import { earthSimilarityView, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
@@ -288,6 +288,9 @@ function renderContextStrip(candidate) {
   const rv = rvFeasibilityView(candidate);
   const measured = rvMeasurementLabel(candidate);
   if (rv) tiles.push(["RV", rv.summary, [rv.title, measured ? `${tr("Messung", "Measurement", "Mesure")}: ${measured}` : ""].filter(Boolean).join(" · "), `rv-badge ${rv.className}`]);
+  const spectrographs = rvInstrumentsView(candidate);
+  if (spectrographs) tiles.push([tr("RV-Spektrograf", "RV spectrograph", "Spectrographe VR"), spectrographs.summary,
+    `${spectrographs.title} · ${tr("Beste Höhe im Meridian aus der Deklination; Luftmasse ≤ 2 gilt als beobachtbar", "Best altitude at culmination from the declination; airmass ≤ 2 counts as observable", "Hauteur maximale au méridien d’après la déclinaison ; masse d’air ≤ 2 considérée observable")}`, ""]);
   const single = singleTransitView(candidate);
   if (single) tiles.push([tr("Einzeltransit", "Single transit", "Transit unique"), single.summary, [single.title, single.eventText].filter(Boolean).join(" · "), `single-badge ${single.className}`]);
   const ffi = ffiCheckView(candidate);
