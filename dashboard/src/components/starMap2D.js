@@ -2,7 +2,7 @@ import { state, colors, mapZoom } from '../state.js';
 import { t, formatNumber } from '../i18n.js';
 import { els, data, selectedMapFocus, candidateMapColor, points2d } from '../dataLoader.js';
 import { filteredMapCandidates } from './candidateList.js';
-import { candidateHzColor } from '../logic/colorFor.js';
+import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
 
 export function setupCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
@@ -68,16 +68,18 @@ export function draw2dMap() {
     if (x < -30 || x > width + 30 || y < -30 || y > height + 30) return;
     const isSelected = state.selected && state.selected.tic === candidate.tic;
     var size = Math.max(0.9, Math.min(2.4, Math.sqrt(candidate.snr || 1) * 0.23 + 0.5));
+    const confirmed = isConfirmedPlanet(candidate);
+    if (confirmed) size = Math.max(size, 2.6);
     if (isSelected) size = Math.max(size, 2.8);
-    plotted.push({ x, y, size, candidate, isSelected });
+    plotted.push({ x, y, size, candidate, isSelected, confirmed });
   });
 
   // draw small points first (better layering)
-  plotted.sort(function (a, b) { return a.size - b.size; });
+  plotted.sort(function (a, b) { return (a.confirmed - b.confirmed) || (a.size - b.size); });
 
   for (var i = 0; i < plotted.length; i++) {
     var p = plotted[i];
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = p.confirmed ? 1 : 0.75;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     ctx.fillStyle = candidateMapColor(p.candidate);
@@ -94,6 +96,14 @@ export function draw2dMap() {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    if (p.confirmed) {
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size + 3.2, 0, Math.PI * 2);
+      ctx.strokeStyle = colors.confirmed;
       ctx.lineWidth = 1.2;
       ctx.stroke();
     }
