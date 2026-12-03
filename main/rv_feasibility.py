@@ -161,7 +161,10 @@ def rv_measurement_record(candidate: dict[str, Any], detail: dict[str, Any]) -> 
     """Measured RV status. Evidence points need an orbit fit matching the transit; none exist yet."""
     sources = (detail.get("analysisIntegration") or {}).get("sources", {})
     companion_rv = ((sources.get("gaia_companion") or {}).get("metrics") or {}).get("rv") or {}
-    counts = [number(candidate.get("harpsMeasurementCount")), number(companion_rv.get("measurement_count"))]
+    dace = detail.get("daceRv") or candidate.get("daceRv") or {}
+    dace_count = sum(number(v.get("rvCount")) or 0 for v in (dace.get("rv") or {}).values()) \
+        if dace.get("identity") == "MATCHED" else None
+    counts = [number(candidate.get("harpsMeasurementCount")), number(companion_rv.get("measurement_count")), dace_count]
     measurements = int(max((c for c in counts if c is not None), default=0))
     status = "MEASUREMENTS_WITHOUT_ORBIT_FIT" if measurements > 0 else "NOT_MEASURED"
     return {

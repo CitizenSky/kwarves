@@ -3,7 +3,7 @@ import { evaluateVvt } from '../logic/vvtScoring.js';
 import { tr } from '../i18n.js';
 import { knownObjectStatusOf } from '../logic/knownObject.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
-import { rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
+import { daceRvView, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 
 function statusLabels() {
   return {
@@ -191,6 +191,8 @@ function renderMultiMethodEvidence(candidate) {
   if (rv) statusRows.push([tr("RV-Machbarkeit (keine Evidenz)", "RV feasibility (not evidence)", "Faisabilité VR (pas une preuve)"), rv.summary + (rv.reason ? ' · ' + rv.reason : '')]);
   var spectrographs = rvInstrumentsView(candidate);
   if (spectrographs) statusRows.push([tr("RV-Spektrograf (Sichtbarkeit)", "RV spectrograph (visibility)", "Spectrographe VR (visibilité)"), spectrographs.title]);
+  var dace = daceRvView(candidate);
+  if (dace) statusRows.push([tr("RV-Archiv DACE (HARPS-N, HARPS, ESPRESSO)", "RV archive DACE (HARPS-N, HARPS, ESPRESSO)", "Archive VR DACE (HARPS-N, HARPS, ESPRESSO)"), dace.summary + (dace.flagsText ? ' · ' + dace.flagsText : '')]);
   var measured = rvMeasurementLabel(candidate);
   if (measured) statusRows.push([tr("RV-Messung (Evidenz nur mit Bahnfit)", "RV measurement (evidence only with orbit fit)", "Mesure VR (preuve seulement avec ajustement orbital)"), measured]);
   var flagsHtml = flags.map(function (flag) {
