@@ -57,10 +57,23 @@ class DaceCrossmatchTest(unittest.TestCase):
         self.assertEqual(record['identity'], 'MULTIPLE_TARGETS')
         self.assertIn('IDENTITY_REVIEW', record['flags'])
 
+    def test_offsets_between_series_do_not_fake_variation(self):
+        # HARPS before/after the fibre upgrade and published relative RVs have their own zero points
+        series = {'rv': [-18000.0, -18002.0, -18001.0, -17980.0, -17981.0, 1.0, -1.0, 0.5],
+                  'rjd': [55000.0, 55100.0, 55200.0, 57500.0, 57600.0, 55050.0, 55150.0, 55250.0],
+                  'instrument_name': ['HARPS03'] * 3 + ['HARPS15'] * 2 + ['HARPS03'] * 3,
+                  'program_code': ['', '', '', '', '', 'PUB', 'PUB', 'PUB'],
+                  'pub_bibcode': [''] * 5 + ['2020A&A...1X'] * 3}
+        stats = D.rv_statistics(series)['HARPS']
+        self.assertEqual((stats['rvCount'], stats['series']), (8, 3))
+        self.assertLess(stats['rvPeakToPeakMs'], 5)
+        self.assertLess(stats['rvScatterMs'], 2)
+        self.assertEqual(D.flags_for('MATCHED', {'HARPS': stats}), [])
+
     def test_large_variation_is_a_companion_warning(self):
         stats = {'HARPS-N': {'rvCount': 5, 'rvPeakToPeakMs': 8000.0, 'rvScatterMs': 3000.0}}
         self.assertEqual(D.flags_for('MATCHED', stats), ['LARGE_RV_VARIATION'])
-        self.assertEqual(D.flags_for('MATCHED', {'HARPS-N': {'rvCount': 5, 'rvPeakToPeakMs': 90.0, 'rvScatterMs': 30.0}}),
+        self.assertEqual(D.flags_for('MATCHED', {'HARPS-N': {'rvCount': 5, 'mainSeriesCount': 5, 'rvPeakToPeakMs': 90.0, 'rvScatterMs': 30.0}}),
                          ['ELEVATED_RV_SCATTER'])
 
     def test_no_spectra_near_the_star(self):
