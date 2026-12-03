@@ -1,0 +1,46 @@
+name: HARPS-N RV archive (DACE)
+# Monthly inventory of public archive RVs (HARPS-N, HARPS, ESPRESSO) from DACE for every candidate.
+# Runs on GitHub because DACE is not reachable from the cloud development environment. Writes the
+# inventory and the dashboard fields to main and redeploys the dashboard. No evidence points.
+on:
+  schedule:
+    - cron: '43 4 7 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: harpsn-dace
+  cancel-in-progress: false
+jobs:
+  dace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install -q dace-query
+      - name: Cross-match candidates with DACE
+        run: python3 -u special/harpsn/dace_rv_crossmatch.py
+      - name: Publish to the dashboard data
+        run: cd main && python3 publish_dace_rv.py
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add special/harpsn/dace_rv_inventory.json dashboard/candidates-summary.json dashboard/candidate-details
+          # the inventory carries its run time; commit only when a candidate's data changed
+          if git diff --cached --quiet -- dashboard/candidate-details; then
+            echo "no change for any candidate"; exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Publish public DACE RV inventory (HARPS-N, HARPS, ESPRESSO)'
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 15
+          done
+          gh workflow run deploy.yml --ref main

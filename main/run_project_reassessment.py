@@ -31,6 +31,7 @@ def main():
         ['main/build_candidate_matrix.py','--no-color-index'],
         ['dashboard/build_dashboard_data.py','--no-auto-update','--offline-cache','--require-complete'],
         ['main/publish_rv_feasibility.py','--refresh-tic'],
+        ['main/publish_dace_rv.py'],
         ['main/publish_earth_similarity.py'],
         ['main/single_transit_search.py','--inventory',str(inventory)],
         ['main/publish_single_transits.py'],
