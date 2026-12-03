@@ -14,7 +14,7 @@ describe('completed confirmed planet archive', () => {
    expect(active.every(c=>c.catalogueStatus!=='CONFIRMED_PLANET')).toBe(true);
    for (const c of closed) {
      expect(c.evidenceScore).toBe(100);expect(c.researchEligible).toBe(false);
-     expect(matrixColorClass(c)).toBe('darkgreen');expect(candidateMapColor(c)).toBe('#08713f');
+     expect(matrixColorClass(c)).toBe('darkgreen');expect(candidateMapColor(c)).toBe('#4ade80');
      expect(computeFinalDecision(c).status).toBe('COMPLETED_CONFIRMED');
      expect(computeFinalDecision(c).blockers).toEqual([]);
      expect(isVvtShortlistCandidate(c)).toBe(false);expect(isTtvMultiPlanetReviewCandidate(c)).toBe(false);

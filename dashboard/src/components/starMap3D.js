@@ -1,9 +1,15 @@
 import { state, colors, mapZoom } from '../state.js';
 import { els, data, three, isSpcPrepCandidate, selectedMapFocus } from '../dataLoader.js';
 import { filteredMapCandidates } from './candidateList.js';
-import { candidateHzColor } from '../logic/colorFor.js';
+import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
 
-const MAP_GROUPS = ["darkgreen", "green", "spc-prep", "yellow", "red", "violet", "gray"];
+const MAP_GROUPS = ["confirmed", "darkgreen", "green", "spc-prep", "yellow", "red", "violet", "gray"];
+
+export function mapGroupOf(candidate) {
+  if (isConfirmedPlanet(candidate)) return "confirmed";
+  if (isSpcPrepCandidate(candidate)) return "spc-prep";
+  return candidate.color;
+}
 
 export function map3dPosition(candidate) {
   return {
@@ -35,7 +41,7 @@ export function update3dData() {
   const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray");
   const temp = new THREE.Object3D();
   MAP_GROUPS.forEach((key) => {
-    const subset = candidates.filter((candidate) => key === "spc-prep" ? isSpcPrepCandidate(candidate) : (!isSpcPrepCandidate(candidate) && candidate.color === key));
+    const subset = candidates.filter((candidate) => mapGroupOf(candidate) === key);
     subset.forEach((candidate, index) => {
       const position = map3dPosition(candidate);
       const scale = Math.max(0.9, Math.min(1.25, 0.9 + Math.sqrt(Number(candidate.snr || 0)) / 40));
@@ -47,16 +53,36 @@ export function update3dData() {
     three.groups[key].mesh.count = subset.length;
     three.groups[key].mesh.instanceMatrix.needsUpdate = true;
   });
-  const hz = candidates.filter((candidate) => candidateHzColor(candidate));
-  const positions = new Float32Array(hz.length * 3);
-  hz.forEach((candidate, index) => {
+  setRingMarkers(three.hzMarkers, candidates.filter((candidate) => candidateHzColor(candidate)));
+  setRingMarkers(three.confirmedMarkers, candidates.filter((candidate) => isConfirmedPlanet(candidate)));
+  update3dSelection();
+}
+
+function setRingMarkers(markers, subset) {
+  const positions = new Float32Array(subset.length * 3);
+  subset.forEach((candidate, index) => {
     const p = map3dPosition(candidate);
     positions.set([p.x, p.y, p.z], index * 3);
   });
-  three.hzMarkers.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  three.hzMarkers.visible = hz.length > 0;
-  if (hz.length) three.hzMarkers.geometry.computeBoundingSphere();
-  update3dSelection();
+  markers.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  markers.visible = subset.length > 0;
+  if (subset.length) markers.geometry.computeBoundingSphere();
+}
+
+// Transparent point sprites remain circular as the 3D scene rotates.
+function ringMarkers(color, size) {
+  const ring = document.createElement('canvas');
+  ring.width = ring.height = 64;
+  const ringContext = ring.getContext('2d');
+  ringContext.strokeStyle = color;
+  ringContext.lineWidth = 3;
+  ringContext.beginPath();
+  ringContext.arc(32, 32, 25, 0, Math.PI * 2);
+  ringContext.stroke();
+  return new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({
+    map: new THREE.CanvasTexture(ring), size,
+    transparent: true, depthWrite: false, alphaTest: 0.01
+  }));
 }
 
 export function update3dSelection() {
@@ -144,11 +170,11 @@ export function init3dMap() {
   const groups = {};
   const maxInstances = Math.max(1, (data.candidates || []).length);
   MAP_GROUPS.forEach((key) => {
-    const geometry = new THREE.SphereGeometry(0.0065, 12, 10);
+    const geometry = new THREE.SphereGeometry(key === "confirmed" ? 0.016 : 0.0065, 12, 10);
     const material = new THREE.MeshBasicMaterial({
       color: key === "spc-prep" ? colors.spcPrep : colors[key],
       transparent: true,
-      opacity: 0.9
+      opacity: key === "confirmed" ? 1 : 0.9
     });
     const mesh = new THREE.InstancedMesh(geometry, material, maxInstances);
     mesh.count = 0;
@@ -162,22 +188,12 @@ export function init3dMap() {
   const selectedMesh = new THREE.Mesh(selectedGeometry, selectedMaterial);
   scene.add(selectedMesh);
 
-  // Transparent point sprites remain circular as the 3D scene rotates.
-  const ring = document.createElement('canvas');
-  ring.width = ring.height = 64;
-  const ringContext = ring.getContext('2d');
-  ringContext.strokeStyle = colors.hz;
-  ringContext.lineWidth = 3;
-  ringContext.beginPath();
-  ringContext.arc(32, 32, 25, 0, Math.PI * 2);
-  ringContext.stroke();
-  const hzMarkers = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({
-    map: new THREE.CanvasTexture(ring), size: 0.035,
-    transparent: true, depthWrite: false, alphaTest: 0.01
-  }));
+  const hzMarkers = ringMarkers(colors.hz, 0.035);
+  const confirmedMarkers = ringMarkers(colors.confirmed, 0.09);
   scene.add(hzMarkers);
+  scene.add(confirmedMarkers);
 
-  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, earthMesh, hzMarkers, rotation: 0 });
+  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, earthMesh, hzMarkers, confirmedMarkers, rotation: 0 });
   state.sceneReady = true;
   update3dCameraZoom();
   update3dData();
