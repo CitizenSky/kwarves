@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""K-dwarf survey runner: all K dwarfs within 500 ly, nearest first, resumable.
+
+Steps (each can be interrupted and restarted at any time):
+  init       load survey/data/targets.csv.gz into the state database (new targets are added,
+             finished ones are kept)
+  inventory  find the TESS light curves of every pending star (batched MAST queries). A failed
+             batch stays pending and is retried on the next run; it is never marked "no data".
+  search     download the light curves of each star into a temporary folder, run the transit search
+             (survey/search.py), store the result and delete the files again.
+  status     progress by state and distance
+  export     detections -> survey/data/detections.json (input for the dashboard integration)
+
+Typical use on the Mac:
+  python3 survey/run_survey.py init
+  python3 survey/run_survey.py inventory
+  python3 survey/run_survey.py search --workers 6            # runs until done; Ctrl-C is safe
+  python3 survey/run_survey.py search --max-distance 150     # e.g. the nearest stars first
+  python3 survey/run_survey.py status
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import shutil
+import sqlite3
+import sys
+import time
+import traceback
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import config as C  # noqa: E402
+
+STATES = ('PENDING', 'INVENTORIED', 'NO_DATA', 'DONE', 'ERROR')
+MAX_ATTEMPTS = 3
+DETECTIONS_FILE = C.DATA / 'detections.json'
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+def connect(path: Path) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(path, timeout=60)
+    conn.execute('PRAGMA journal_mode=WAL')
+    conn.execute('''CREATE TABLE IF NOT EXISTS targets (
+        tic INTEGER PRIMARY KEY, priority INTEGER, distance_ly REAL, star TEXT,
+        state TEXT NOT NULL DEFAULT 'PENDING', observations TEXT, sectors INTEGER,
+        result_status TEXT, result TEXT, attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT,
+        version TEXT, updated_at TEXT)''')
+    conn.execute('CREATE INDEX IF NOT EXISTS targets_state ON targets(state, priority)')
+    conn.execute('CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)')
+    return conn
+
+
+# ------------------------------------------------------------------------------------------- init
+
+def cmd_init(conn: sqlite3.Connection, args) -> None:
+    import targets as T
+    rows = T.read(args.targets)
+    before = conn.execute('SELECT COUNT(*) FROM targets').fetchone()[0]
+    conn.executemany('''INSERT INTO targets (tic, priority, distance_ly, star, updated_at) VALUES (?,?,?,?,?)
+                        ON CONFLICT(tic) DO UPDATE SET priority=excluded.priority, distance_ly=excluded.distance_ly,
+                        star=excluded.star''',
+                     [(r['tic'], r['priority'], r['distanceLy'], json.dumps(r), now()) for r in rows])
+    conn.execute("INSERT OR REPLACE INTO meta VALUES ('targets_loaded', ?)", (now(),))
+    conn.commit()
+    after = conn.execute('SELECT COUNT(*) FROM targets').fetchone()[0]
+    print(f'{len(rows)} targets in the catalogue, {after - before} new, {after} in the state database')
+
+
+# -------------------------------------------------------------------------------------- inventory
+
+def cmd_inventory(conn: sqlite3.Connection, args) -> None:
+    import inventory as I
+    where = 'state = ?' + (' AND distance_ly <= ?' if args.max_distance else '')
+    params: list[Any] = ['PENDING'] + ([args.max_distance] if args.max_distance else [])
+    if args.refresh:  # new TESS sectors: re-inventory stars without data as well
+        where = "state IN ('PENDING','NO_DATA')" + (' AND distance_ly <= ?' if args.max_distance else '')
+        params = params[1:]
+    tics = [r[0] for r in conn.execute(f'SELECT tic FROM targets WHERE {where} ORDER BY priority', params)]
+    if args.limit:
+        tics = tics[:args.limit]
+    print(f'inventory of {len(tics)} stars')
+    failed = 0
+    for start in range(0, len(tics), C.INVENTORY_BATCH):
+        batch = tics[start:start + C.INVENTORY_BATCH]
+        try:
+            found = I.inventory_batch(batch)
+        except Exception as exc:  # stays PENDING, retried next run
+            failed += len(batch)
+            print(f'  batch {start}: {exc} -> stays pending', flush=True)
+            continue
+        conn.executemany('UPDATE targets SET state=?, observations=?, sectors=?, updated_at=? WHERE tic=?',
+                         [('INVENTORIED' if obs else 'NO_DATA', json.dumps(obs), len(obs), now(), tic)
+                          for tic, obs in found.items()])
+        conn.commit()
+        print(f'  {min(start + len(batch), len(tics))}/{len(tics)}', flush=True)
+    print(f'inventory done, {failed} stars stay pending after MAST errors')
+
+
+# ----------------------------------------------------------------------------------------- search
+
+def process_star(tic: int, star: dict, observations: list[dict], cache: str) -> dict:
+    """Worker: download, search, clean up. Runs in a separate process."""
+    import inventory as I
+    import search as S
+    folder = Path(cache) / f'TIC_{tic}'
+    try:
+        files = I.product_files(observations)
+        products, errors = [], []
+        for item in files:
+            try:
+                products.append(S.load_product(I.download(item, folder), tic))
+            except Exception as exc:  # one unreadable sector does not stop the star
+                errors.append({'sector': item['sector'], 'error': str(exc)[:200]})
+        record = S.search_products(products, star)
+        record['productErrors'] = errors
+        record['missingSectors'] = sorted({o['sector'] for o in observations} - {p['sector'] for p in products})
+        return record
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def _clean(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {k: _clean(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_clean(v) for v in value]
+    if hasattr(value, 'item'):
+        value = value.item()
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value
+
+
+def cmd_search(conn: sqlite3.Connection, args) -> None:
+    where = "(state = 'INVENTORIED' OR (state = 'ERROR' AND attempts < ?))"
+    params: list[Any] = [MAX_ATTEMPTS]
+    if args.max_distance:
+        where += ' AND distance_ly <= ?'
+        params.append(args.max_distance)
+    if args.redo:
+        where = f"({where} OR (state = 'DONE' AND (version IS NULL OR version != ?)))"
+        params.append(C.VERSION)
+    rows = conn.execute(f'SELECT tic, star, observations FROM targets WHERE {where} ORDER BY priority'
+                        + (f' LIMIT {int(args.limit)}' if args.limit else ''), params).fetchall()
+    print(f'search of {len(rows)} stars with {args.workers} workers', flush=True)
+    started, done = time.time(), 0
+    with ProcessPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        futures = {pool.submit(process_star, tic, json.loads(star), json.loads(obs), str(args.cache)): tic
+                   for tic, star, obs in rows}
+        try:
+            for future in as_completed(futures):
+                tic = futures[future]
+                done += 1
+                try:
+                    record = _clean(future.result())
+                    conn.execute('''UPDATE targets SET state='DONE', result_status=?, result=?, version=?,
+                                    last_error=NULL, updated_at=? WHERE tic=?''',
+                                 (record['status'], json.dumps(record, separators=(',', ':')), C.VERSION, now(), tic))
+                    label = record['status']
+                except Exception as exc:
+                    conn.execute('''UPDATE targets SET state='ERROR', attempts=attempts+1, last_error=?, updated_at=?
+                                    WHERE tic=?''', (''.join(traceback.format_exception_only(exc))[-500:], now(), tic))
+                    label = f'ERROR {exc}'[:120]
+                conn.commit()
+                rate = done / max(time.time() - started, 1) * 3600
+                print(f'{done}/{len(rows)} TIC {tic}: {label}  ({rate:.0f} stars/h)', flush=True)
+        except KeyboardInterrupt:
+            print('interrupted - finished stars are saved, restart to continue', flush=True)
+            for future in futures:
+                future.cancel()
+            raise
+
+
+# ------------------------------------------------------------------------------- status / export
+
+def cmd_status(conn: sqlite3.Connection, args) -> None:
+    total = conn.execute('SELECT COUNT(*) FROM targets').fetchone()[0]
+    print(f'{total} targets')
+    for state, n in conn.execute('SELECT state, COUNT(*) FROM targets GROUP BY state ORDER BY 2 DESC'):
+        print(f'  {state:12s} {n}')
+    print('results:')
+    for status, n in conn.execute("SELECT result_status, COUNT(*) FROM targets WHERE state='DONE' GROUP BY 1 ORDER BY 2 DESC"):
+        print(f'  {status:26s} {n}')
+    print('done by distance:')
+    for low in (0, 100, 200, 300, 400):
+        row = conn.execute("SELECT COUNT(*), SUM(state IN ('DONE','NO_DATA')) FROM targets WHERE distance_ly > ? AND distance_ly <= ?",
+                           (low, low + 100)).fetchone()
+        print(f'  {low:3d}-{low + 100:3d} ly: {row[1] or 0}/{row[0]}')
+
+
+DETECTION_STATUSES = ('CANDIDATE', 'SINGLE_TRANSIT_CANDIDATE', 'REVIEW')
+
+
+def cmd_export(conn: sqlite3.Connection, args) -> None:
+    rows = conn.execute(f"SELECT tic, star, result FROM targets WHERE state='DONE' AND result_status IN "
+                        f"({','.join('?' * len(DETECTION_STATUSES))}) ORDER BY priority", DETECTION_STATUSES).fetchall()
+    progress = dict(conn.execute('SELECT state, COUNT(*) FROM targets GROUP BY state').fetchall())
+    payload = {'schema': 1, 'version': C.VERSION, 'generated': now(), 'progress': progress,
+               'detections': [{'star': json.loads(star), **json.loads(result)} for _, star, result in rows]}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n')
+    print(f'{len(rows)} detections -> {args.output}')
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--state', type=Path, default=C.DEFAULT_STATE, help='SQLite state database')
+    sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('init'); p.add_argument('--targets', type=Path, default=C.TARGETS_FILE)
+    p = sub.add_parser('inventory'); p.add_argument('--max-distance', type=float); p.add_argument('--limit', type=int)
+    p.add_argument('--refresh', action='store_true', help='also re-check stars without data (new sectors)')
+    p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
+    p.add_argument('--limit', type=int); p.add_argument('--cache', type=Path, default=C.DEFAULT_CACHE)
+    p.add_argument('--redo', action='store_true', help='also re-run stars searched with an older version')
+    sub.add_parser('status')
+    p = sub.add_parser('export'); p.add_argument('--output', type=Path, default=DETECTIONS_FILE)
+    args = parser.parse_args(argv)
+    conn = connect(args.state)
+    {'init': cmd_init, 'inventory': cmd_inventory, 'search': cmd_search, 'status': cmd_status,
+     'export': cmd_export}[args.command](conn, args)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

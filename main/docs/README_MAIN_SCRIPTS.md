@@ -10,7 +10,11 @@ Archivierte oder kandidatenspezifische Einmalskripte liegen unter:
 
   /Users/koni/astro_projects/archive/scripts
 
-Empfohlene Haupt-Pipeline:
+Suche nach neuen Kandidaten (seit 2026-12): survey/run_survey.py, siehe survey/README.md.
+Der Survey durchsucht alle K-Zwerge bis 500 Lj, die nächsten zuerst. masterscript_v2.py war nur
+für den Erstaufbau gedacht und kam bei der Abarbeitung nach TIC-Nummer bis etwa TIC 100 Mio.
+
+Empfohlene Haupt-Pipeline (Erstaufbau, historisch):
 
   1. masterscript_v2.py
   2. export_all_reference_combined_plots.py
