@@ -1,0 +1,64 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import publish_survey_detections as pub  # noqa: E402
+
+STAR = {"tic": 900000001, "ra": 10.0, "dec": -5.0, "distanceLy": 80.0, "tmag": 9.1, "teff": 4600.0,
+        "logg": 4.6, "rstar": 0.72, "mstar": 0.74, "gaiaDr3": "1"}
+
+
+def signal(status, period, snr, radius=1.4):
+    return {"status": status, "period": period, "epoch": 1500.0, "duration": 0.12, "depth": 3e-4,
+            "depthError": 3e-5, "snr": snr, "sde": 12.0, "coveredEvents": 6, "detectedEvents": 5,
+            "planetRadiusEarth": radius, "insolationEarth": 2.0, "oddEven": "CONSISTENT",
+            "secondary": "NONE", "depthStability": "STABLE", "sapPdc": "CONSISTENT", "flags": [],
+            "evidenceScore": 70, "events": [{"time": 1500.0, "sector": 10, "snr": 4.0}]}
+
+
+class PublishSurveyDetections(unittest.TestCase):
+    def payload(self):
+        periodic = {"star": STAR, "tic": STAR["tic"], "version": "1.1.0", "status": "CANDIDATE",
+                    "sectors": [10, 37], "providers": ["SPOC"], "flags": [],
+                    "signals": [signal("REVIEW", 3.1, 20.0, 9.0), signal("CANDIDATE", 41.0, 9.0)],
+                    "singleTransit": {"status": "NO_EVENT", "flags": [], "period": None, "hz": None}}
+        single = {"star": {**STAR, "tic": 900000002, "distanceLy": 40.0}, "tic": 900000002, "status": "SINGLE_TRANSIT_CANDIDATE",
+                  "sectors": [12], "providers": ["QLP"], "flags": [], "signals": [],
+                  "singleTransit": {"status": "SINGLE_TRANSIT", "flags": [], "period": {"lowDays": 30.0, "highDays": 400.0},
+                                    "hz": {"optimistic": 0.4}, "leadEvent": {"time": 1700.0, "depth": 6e-4, "durationDays": 0.3,
+                                                                              "snr": 9.0, "planetRadiusEarth": 1.9, "sector": 12}}}
+        known = {"star": {**STAR, "tic": 25}, "tic": 25, "status": "CANDIDATE", "signals": [signal("CANDIDATE", 5.0, 30.0)]}
+        return {"version": "1.1.0", "generated": "2026-12-03T00:00:00+00:00", "progress": {"DONE": 3},
+                "detections": [periodic, single, known]}
+
+    def test_entries_use_the_candidate_signal_and_skip_matrix_candidates(self):
+        result = pub.build(self.payload(), known={25})
+        self.assertEqual(result["skippedKnownCandidates"], 1)
+        self.assertEqual([e["tic"] for e in result["detections"]], [900000001, 900000002])  # candidate first
+        periodic, single = result["detections"]
+        self.assertEqual(periodic["signal"]["period"], 41.0)          # CANDIDATE wins over a stronger REVIEW
+        self.assertEqual(len(periodic["signals"]), 2)
+        self.assertNotIn("events", periodic["signal"])
+        self.assertEqual(periodic["evidencePoints"], 0)
+        self.assertIn(periodic["hz"], {"ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "OPT_HZ_AUSSEN", "ZU_KALT"})
+        self.assertEqual(periodic["earthSimilarity"]["periodDays"], 41.0)
+        self.assertEqual(single["hz"], "UNKNOWN")                       # no period guess for a single transit
+        self.assertIsNone(single["signal"])
+        self.assertEqual(single["singleTransit"]["leadEvent"]["planetRadiusEarth"], 1.9)
+        self.assertEqual(result["counts"], {"CANDIDATE": 1, "SINGLE_TRANSIT_CANDIDATE": 1})
+
+    def test_missing_export_publishes_an_empty_list(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "survey-detections.json"
+            self.assertEqual(pub.main(["--input", str(Path(folder) / "none.json"), "--output", str(out),
+                                       "--summary", str(Path(folder) / "none.json")]), 0)
+            data = json.loads(out.read_text())
+        self.assertEqual((data["detections"], data["counts"]), ([], {}))
+
+
+if __name__ == "__main__":
+    unittest.main()

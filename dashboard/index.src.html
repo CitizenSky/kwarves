@@ -42,6 +42,10 @@
             <i data-lucide="search"></i>
             <span>Analyse</span>
           </button>
+          <button type="button" title="Survey" data-nav-target="surveyPanel">
+            <i data-lucide="radar"></i>
+            <span>Survey</span>
+          </button>
           <button type="button" title="TESS" data-nav-target="tessPanel">
             <i data-lucide="sun-medium"></i>
             <span>TESS</span>
@@ -324,6 +328,12 @@
                   <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
                   <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
                   <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                </details>
+                <details class="panel completed-archive survey-archive" id="surveyPanel" open>
+                  <summary><span data-i18n="survey_title">Survey-Funde – neu, noch nicht geprüft</span> (<span id="surveyCount">0</span>)</summary>
+                  <p class="mini" data-i18n="survey_note">Neue Signale aus der Suche über alle K-Zwerge bis 500 Lj. Sie haben noch keine native Nachprüfung durchlaufen, tragen keine Evidenzpunkte und sind keine Bestätigung. Sterne mit vorhandenem Kandidaten fehlen hier.</p>
+                  <p class="mini" id="surveyProgress"></p>
+                  <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="survey_th_status">Status</th><th data-i18n="survey_th_distance">Entfernung</th><th data-i18n="survey_th_period">Periode</th><th data-i18n="survey_th_radius">Radius</th><th>SNR</th><th data-i18n="survey_th_transits">Transite</th><th>HZ</th><th data-i18n="survey_th_flags">Hinweise</th></tr></thead><tbody id="surveyRows"></tbody></table></div>
                 </details>
           <!-- C-H) Detail Sections -->
 

@@ -52,8 +52,18 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      - Zwei-Transit-Signale prüft deshalb die Duo-Transit-Suche mit strengeren Regeln: SNR ≥ 7 je
        Ereignis, gleiche Tiefe und Dauer, Abgleich mit den Datenlücken.
 5. **`run_survey.py export`**: schreibt die Funde nach `survey/data/detections.json`.
-   Die Übernahme in Kandidatenmatrix und Dashboard ist noch nicht automatisiert; bis dahin ist
-   diese Datei die Fundliste.
+6. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
+   (`dashboard/survey-detections.json`, Ansicht „Survey“ unterhalb der Kandidatenliste).
+   - Pro Fund: Stern, stärkstes Signal (Kandidat vor Prüffall, dann nach SNR), alle Signale,
+     Einzeltransit-Ergebnis mit Periodenbereich und HZ-Anteil.
+   - Die HZ-Klasse nutzt die gemeinsame Definition (`main/habitable_zone.py`) mit der TIC-Masse
+     des Sterns, inklusive HZ-Grenzfall. Dazu kommt die Erdähnlichkeit.
+   - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
+   - Die Funde stehen bewusst nicht in `candidates-summary.json`. Die Release-Prüfung verlangt dort
+     für jeden Kandidaten eine native v3-Nachprüfung und ein Lichtkurvenbild. Ein Survey-Fund kommt
+     erst nach dieser Nachprüfung in die Matrix (Datenbank `candidates_v2`, Manifest, native
+     SPOC-FITS). Bis dahin trägt er keine Evidenzpunkte.
+   - Der Schritt läuft auch in `run_project_reassessment.py`; ohne Export entsteht eine leere Liste.
 
 ## Korrekturen aus der Code-Prüfung (Version 1.1.0)
 
@@ -91,6 +101,7 @@ python3 survey/run_survey.py search --workers 6 --max-distance 150   # nächste 
 python3 survey/run_survey.py search --workers 6                      # danach alle
 python3 survey/run_survey.py status
 python3 survey/run_survey.py export
+python3 main/publish_survey_detections.py   # ins Dashboard übernehmen
 ```
 
 - Abbrechen mit Ctrl-C ist jederzeit möglich. Fertige Sterne bleiben gespeichert, und der

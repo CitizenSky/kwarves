@@ -38,6 +38,7 @@ def main():
         ['main/publish_plato_pic.py'],
         ['main/publish_ffi_check.py'],
         ['main/publish_tess_recheck.py'],
+        ['main/publish_survey_detections.py'],
         ['main/quality_control.py','--native']]
     state={'run':str(args.run_dir),'stages':[],'status':'RUNNING'}
     for number,command in enumerate(stages,1):
