@@ -134,7 +134,6 @@ class LightCurves(unittest.TestCase):
             self.assertAlmostEqual(dip(corrected), 0.015, places=3)   # 1 % * (1 + 0.5)
 
     def test_long_transit_keeps_its_depth_in_the_long_trend_window(self):
-        rng = np.random.default_rng(5)
         product = sector(1000.0, 1, noise=3e-4)
         center, duration, depth = 1006.0, 0.42, 4e-4
         product['flux'][np.abs(product['time'] - center) < duration / 2] -= depth

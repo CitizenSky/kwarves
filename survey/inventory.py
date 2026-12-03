@@ -10,6 +10,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
 from typing import Any, Iterable
 
 import config as C
@@ -116,7 +117,7 @@ def product_files(observations: list[dict]) -> list[dict]:
     return out
 
 
-def download(product: dict, folder) -> 'Path':
+def download(product: dict, folder) -> Path:
     from pathlib import Path
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
