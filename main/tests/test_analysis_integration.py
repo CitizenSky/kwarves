@@ -248,6 +248,9 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertEqual({h["periodRatio"] for h in alias["periodAliasOf"]}, {0.5})
         self.assertIn("Alias", alias["label"])
         self.assertEqual(identify_catalogue({**candidate, "best_period": 12}, records["catalogue_identity"])["periodAliasOf"], [])
+        # a long-period BLS value 0.5 % off still matches; 1.5 % off does not
+        self.assertEqual(identify_catalogue({**candidate, "best_period": 95.853 * 1.005}, records["catalogue_identity"])["status"], "CONFIRMED_PLANET")
+        self.assertEqual(identify_catalogue({**candidate, "best_period": 95.853 * 1.015}, records["catalogue_identity"])["status"], "HOST_ONLY")
 
     def test_toi_candidate_is_not_confirmation_and_conflicts_are_explicit(self):
         from catalogue_identity import identify_catalogue
