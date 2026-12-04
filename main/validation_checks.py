@@ -16,9 +16,12 @@ reassessment), using the same code as the K-dwarf survey (survey/search.py):
 
   activity_systematics  rotation / spot modulation (activity) and the TESS orbit
       PASS           the transit period is not the rotation period (or 2x, 3x, 1/2, 1/3 of it) of a
-                     clear modulation, and not the 13.7-d TESS orbit (or 2x, 1/2)
+                     clear modulation, and not the 13.7-d TESS orbit (or 2x, 1/2); only for an
+                     established signal (>= 3 detected events in >= 2 sectors) with a period below
+                     15 d and below half the longest run of consecutive sectors, where the rotation
+                     search can see a modulation at all
       FAILED         flag ACTIVITY_PERIOD_MATCH or TESS_ORBIT_PERIOD
-      NOT_VALIDATED  too few data points
+      NOT_VALIDATED  too few data points, signal not established, or period outside the rotation range
 
 The measurements are stored per TIC with the transit hypothesis they were made for
 (main/data/validation_checks.json); a record counts only while the native hypothesis (period, epoch,
@@ -62,6 +65,10 @@ ROTATION_MIN_POWER = 0.2        # Lomb-Scargle power of a clear modulation
 ROTATION_MIN_AMPLITUDE_NOISE = 3.0
 PERIOD_MATCH = 0.03             # relative distance of the transit period to k x rotation (k = 1/3 .. 3)
 TESS_ORBIT_DAYS = 13.7
+MIN_EVENTS = 3                  # activity points need an established period ...
+MIN_EVENT_SECTORS = 2           # ... seen in more than one sector
+SECTOR_DAYS = 27.4
+ROTATION_SEARCH_MAX = 15.0      # upper end of the Lomb-Scargle range (survey/config.ACTIVITY_MAX_ROTATION)
 ORBIT_MATCH = 0.02
 BLEND_ACTIVITY_PENDING = 'NATIVE_BLEND_ACTIVITY_VALIDATION_PENDING'
 FAILURE_TEXT = {   # plain sentences in the decision reason (translated in dashboard/src/logic/pipelineText.js)
@@ -133,7 +140,27 @@ def source_validation(record: dict) -> dict:
     return {**out, 'status': 'PASS', 'points': 10, 'reason': 'NO_CENTROID_SHIFT'}
 
 
-def activity_validation(record: dict, period: float) -> dict:
+def established_events(metrics: dict) -> tuple[int, int]:
+    """Detected events (diagnostic SNR >= 3) and the number of sectors they fall in."""
+    events = [e for e in metrics.get('events') or []
+              if e.get('status') == 'MEASURED' and (e.get('snr') or 0) >= 3 and e.get('sector') is not None]
+    return len(events), len({e['sector'] for e in events})
+
+
+def rotation_baseline(sectors) -> float:
+    """Longest stretch of consecutive sectors in days: the rotation search sees periods up to half of it."""
+    best = run = 0
+    previous = None
+    for sector in sorted(set(int(s) for s in sectors or [])):
+        run = run + 1 if previous is not None and sector == previous + 1 else 1
+        best, previous = max(best, run), sector
+    return best * SECTOR_DAYS
+
+
+def activity_validation(record: dict, period: float, metrics: dict | None = None) -> dict:
+    """Warnings (TESS orbit, rotation match) always count. Points only for an established signal
+    (>= MIN_EVENTS detected events in >= MIN_EVENT_SECTORS sectors) whose period lies where the rotation
+    search can see a modulation (below ROTATION_SEARCH_MAX and half the longest continuous baseline)."""
     activity = record.get('activity') or {}
     out = {'maximum': 10, 'points': 0, 'measured': {k: activity.get(k) for k in ('rotationDays', 'amplitude', 'power', 'noise')}}
     orbit = _ratio_match(period, TESS_ORBIT_DAYS, (1, 2, 0.5), ORBIT_MATCH)
@@ -149,8 +176,15 @@ def activity_validation(record: dict, period: float) -> dict:
     if match is not None:
         return {**out, 'status': 'FAILED', 'reason': 'ROTATION_PERIOD_MATCH', 'flag': 'ACTIVITY_PERIOD_MATCH',
                 'factor': round(match, 4), 'modulated': True}
-    return {**out, 'status': 'PASS', 'points': 10, 'reason': 'ROTATION_UNRELATED' if modulated else 'NO_CLEAR_MODULATION',
-            'modulated': bool(modulated)}
+    out['modulated'] = bool(modulated)
+    events, sectors = established_events(metrics or {})
+    if events < MIN_EVENTS or sectors < MIN_EVENT_SECTORS:
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'SIGNAL_NOT_ESTABLISHED', 'events': events, 'eventSectors': sectors}
+    baseline = rotation_baseline(record.get('sectors'))
+    out['baselineDays'] = round(baseline, 1)
+    if period >= min(ROTATION_SEARCH_MAX, baseline / 2):
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'ROTATION_RANGE'}
+    return {**out, 'status': 'PASS', 'points': 10, 'reason': 'ROTATION_UNRELATED' if modulated else 'NO_CLEAR_MODULATION'}
 
 
 def assess_with_checks(metrics: dict, record: dict | None) -> dict:
@@ -162,7 +196,7 @@ def assess_with_checks(metrics: dict, record: dict | None) -> dict:
     a = copy.deepcopy(assessment)
     period = float(metrics['search']['period'])
     a['validations']['source_localization'] = source_validation(record)
-    a['validations']['activity_systematics'] = activity_validation(record, period)
+    a['validations']['activity_systematics'] = activity_validation(record, period, metrics)
     pending = {k.upper() + '_PENDING' for k in a['validations']}
     flags = [f for f in a['reviewFlags'] if f not in pending]
     flags += [k.upper() + '_PENDING' for k, v in a['validations'].items() if v['status'] != 'PASS']
