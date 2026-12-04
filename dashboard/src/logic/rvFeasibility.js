@@ -133,6 +133,10 @@ export function daceRvView(candidate) {
     warning: flags.length > 0,
     summary: parts.length ? parts.join(" | ") : label,
     flagsText: flags.join(", "),
+    // one readable line: what was measured and what stands out; "no public data" stays visible too
+    text: record.status === "NO_PUBLIC_DACE_DATA"
+      ? tr("keine öffentlichen Messungen", "no public measurements", "pas de mesures publiques")
+      : [parts.length ? parts.join(" | ") : label, ...flags, tr("kein Bahnfit", "no orbit fit", "sans ajustement orbital")].join(" · "),
     title: [label, record.target ? `DACE: ${record.target} (${record.separationArcsec}″)` : "", ...flags,
       tr("Archivdaten, keine Bestätigung; Evidenz nur mit Bahnfit", "Archive data, not a confirmation; evidence only with an orbit fit", "Données d’archive, pas une confirmation ; preuve seulement avec ajustement orbital")]
       .filter(Boolean).join(" · ")

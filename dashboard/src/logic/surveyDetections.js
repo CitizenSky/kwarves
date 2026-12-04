@@ -1,5 +1,7 @@
 import { tr } from '../i18n.js';
 import { statusText } from './statusLabels.js';
+import { gaiaDr4Text } from './gaiaReleases.js';
+import { daceRvView } from './rvFeasibility.js';
 
 // K-dwarf survey detections (dashboard/survey-detections.json, written by main/publish_survey_detections.py).
 // Evidence points come from the same native reassessment as the matrix candidates (survey/native_assessment.py);
@@ -102,6 +104,10 @@ export function surveyRowView(row) {
     hzText,
     isHz: ["KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"].includes(row?.hz) || row?.hzBorderline?.hzPossible === true,
     flagsText: flags.map(surveyFlagText).join(", "),
+    gaiaText: row?.gaiaDr4 ? gaiaDr4Text(row.gaiaDr4, row.gaiaReleaseComparison) : tr("Gaia DR4: noch nicht geprüft", "Gaia DR4: not checked yet", "Gaia DR4 : pas encore vérifié"),
+    rvText: row?.daceRv
+      ? `${tr("RV-Messungen (Archiv)", "RV measurements (archive)", "Mesures VR (archive)")}: ${daceRvView(row).text}`
+      : tr("RV-Archiv: noch nicht geprüft", "RV archive: not checked yet", "Archive VR : pas encore vérifiée"),
     sectorsText: (row?.sectors || []).join(", "),
     exofopUrl: row?.exofopUrl || `https://exofop.ipac.caltech.edu/tess/target.php?id=${Number(row?.tic)}`
   };

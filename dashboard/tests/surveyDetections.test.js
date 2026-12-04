@@ -64,4 +64,15 @@ describe('survey detections', () => {
     expect(surveyEvidenceView({ ...scored, nativeAssessment: null }).evidenceText).toMatch(/ausstehend|pending/);
     expect(surveyEvidenceView(single).evidenceText).toBe('-');
   });
+
+  it('writes Gaia DR4 and archive RVs as readable text, or that they are not checked yet', () => {
+    const checked = { ...periodic, gaiaDr4: { status: 'NSS_SOLUTION_REPORTED', solutionTables: ['nss_two_body_orbit'] },
+      gaiaReleaseComparison: { companionOrbitPeriodMatch: { period_days: 12.3457, factor: 1 } },
+      daceRv: { status: 'NO_PUBLIC_DACE_DATA', evidencePoints: 0 } };
+    const row = surveyRowView(checked);
+    expect(row.gaiaText).toBe('Gaia DR4: Begleiter-Lösung · Gaia-Begleiterbahn P 12.346 d passt zum Transit: wahrscheinlich Doppelstern');
+    expect(row.rvText).toBe('RV-Messungen (Archiv): keine öffentlichen Messungen');
+    expect(surveyRowView(periodic).gaiaText).toBe('Gaia DR4: noch nicht geprüft');
+    expect(surveyTableHtml({ detections: [checked] })).toMatch(/wahrscheinlich Doppelstern/);
+  });
 });
