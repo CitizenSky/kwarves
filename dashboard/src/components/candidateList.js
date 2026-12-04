@@ -2,6 +2,7 @@ import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets } from './completedPlanets.js';
 import { activeResearchCandidates, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
+import { periodClassRank, periodClassShort } from '../logic/periodClass.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
@@ -330,7 +331,7 @@ export function renderTable() {
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
       <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${rankBadge}${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${platoBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
-      <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
+      <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}${periodClassRank(candidate, data.candidates) ? `<small class="period-class-rank" title="${tr("Rang unter gelben und grünen Kandidaten derselben Periodenklasse", "Rank among yellow and green candidates of the same period class", "Rang parmi les candidats jaunes et verts de la même classe de période")}">${periodClassShort(candidate, data.candidates)}</small>` : ""}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
       <td data-label="${tr("Priorität", "Priority", "Priorité")}">
         <span class="prio-pill ${prioClass}">${prio}</span>

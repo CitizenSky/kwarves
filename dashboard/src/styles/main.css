@@ -6057,3 +6057,7 @@ tr.darkgreen {
 .context-tile strong.ffi-confirms { color: #0f6b5b; }
 .context-tile strong.ffi-contradicts { color: #a3342d; }
 .context-tile strong.ffi-neutral { color: var(--muted); }
+
+/* rank within the period class (logic/periodClass.js) */
+small.period-class-rank { display: block; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85rem; }
