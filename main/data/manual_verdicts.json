@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "policy": "Manual verdicts after a documented check of the data. A verdict applies to one signal (TIC and period, also at twice or half the period), never to the whole star. It overrides the automatic colour but keeps every measurement and score. Remove an entry to undo it.",
+ "verdicts": [
+  {
+   "tic": 29629659,
+   "periodDays": 0.5989652,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "CONTACT_BINARY_LIKELY_NEIGHBOUR",
+   "decidedAt": "2026-12-04",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Manuelle Prüfung: kein Planet. Die Lichtkurve zeigt eine gleichmäßige Schwingung mit 0,1497 d (3,6 h, ±0,65 ppt), genau ein Viertel der Kandidatenperiode, in Sektor 6, 7 und 33 gleich. Auf 0,2995 d gefaltet hat sie zwei fast gleiche Minima: typisch für einen Kontaktdoppelstern (W-UMa-Typ). Der Lichtschwerpunkt bewegt sich im selben Takt, das Licht kommt also vermutlich von einem Nachbarstern (Gaia: G = 14,6 und 15,2 in 15″). Sternflecken scheiden aus (3,6 h Rotation, über zwei Jahre unverändert). Der Gaia-DR4-Kandidat mit ~1190 d (Gaia-ASOI-07951) ist davon nicht betroffen.",
+   "textEn": "Manual check: not a planet. The light curve shows a steady 0.1497 d variation (3.6 h, ±0.65 ppt), exactly a quarter of the candidate period, identical in sectors 6, 7 and 33. Folded at 0.2995 d it has two nearly equal minima: typical of a contact binary (W UMa type). The centroid moves with the same period, so the light probably comes from a neighbouring star (Gaia: G = 14.6 and 15.2 at 15″). Star spots are ruled out (3.6 h rotation, unchanged over two years). The Gaia DR4 candidate at ~1190 d (Gaia-ASOI-07951) is not affected.",
+   "evidence": {
+    "dominantPeriodDays": 0.14974,
+    "semiAmplitudePpt": 0.65,
+    "binaryPeriodDays": 0.2995,
+    "sectors": [
+     6,
+     7,
+     33
+    ],
+    "centroidAtPeriodMas": {
+     "S6": [
+      1.41,
+      3.72
+     ],
+     "S7": [
+      1.19,
+      2.74
+     ],
+     "S33": [
+      3.72,
+      3.34
+     ]
+    },
+    "centroidRandomFrequency95Mas": {
+     "S6": [
+      0.78,
+      2.7
+     ],
+     "S7": [
+      1.6,
+      2.33
+     ],
+     "S33": [
+      1.22,
+      1.05
+     ]
+    },
+    "secondaryDiagnosticSnr": 15.3,
+    "neighboursGaiaDr3": [
+     {
+      "sourceId": "2894746079914387456",
+      "sepArcsec": 14.9,
+      "g": 15.22
+     },
+     {
+      "sourceId": "2894746079914388224",
+      "sepArcsec": 15.5,
+      "g": 14.6
+     }
+    ],
+    "notSeenIn": "QLP sector 87 (different aperture)"
+   },
+   "textFr": "Vérification manuelle : pas une planète. La courbe de lumière montre une variation régulière de 0,1497 j (3,6 h, ±0,65 ppt), exactement un quart de la période du candidat, identique dans les secteurs 6, 7 et 33. Repliée sur 0,2995 j, elle présente deux minima presque égaux : typique d’une binaire de contact (type W UMa). Le photocentre se déplace au même rythme : la lumière vient donc probablement d’une étoile voisine (Gaia : G = 14,6 et 15,2 à 15″). Les taches stellaires sont exclues (rotation de 3,6 h, inchangée sur deux ans). Le candidat Gaia DR4 à ~1190 j (Gaia-ASOI-07951) n’est pas concerné."
+  }
+ ]
+}

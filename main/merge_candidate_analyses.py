@@ -11,6 +11,7 @@ from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
 from candidate_assessment import assess_candidate, policy_hash
+from manual_verdicts import decision as manual_decision, find as find_manual_verdict, record as manual_record
 
 from candidate_lifecycle import completed_assessment
 
@@ -403,6 +404,12 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     if native_current and catalogue['status']=='CATALOGUE_FALSE_POSITIVE':
         status,color,extended='FP','RED','CATALOGUE_FALSE_POSITIVE'
         reason+=' Externer Katalog ordnet dieses TIC/Periodensignal als False Positive ein.'
+    # a documented manual check of this signal (main/data/manual_verdicts.json) decides over the colour
+    manual = find_manual_verdict(candidate.get("TIC"), candidate.get("best_period"))
+    if manual:
+        status, color, extended = manual_decision(manual)
+        reason = manual['textDe'] + ' ' + reason
+        next_step = 'Abgeschlossen für dieses Signal: kein Planet (manuelle Prüfung). Andere Signale des Sterns bleiben offen.'
     focused = source_rows.get('focused_followup', {})
     if focused.get('status') == 'CURRENT' and focused.get('flags'):
         reason += ' ' + focused['metrics'].get('interpretation_de', '')
@@ -435,6 +442,8 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
                "researchEligible": not completed, "archivedReviewFlags": review if completed else [],
                "reviewRequired": bool(review) and not completed, "reviewFlags": [] if completed else review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
+    if manual:
+        payload["manualVerdict"] = manual_record(manual)
     hz_metrics = hz_review.get('metrics', {}) if hz_review.get('status') == 'CURRENT' else {}
     return {**base, "status": status, "status_color": color, "extended_class": extended,
             "hz_followup_status": hz_metrics.get('status'),

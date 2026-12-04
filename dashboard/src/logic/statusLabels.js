@@ -6,6 +6,7 @@ const LABELS = {
   NATIVE_SECONDARY_REVIEW: ["Sekundärer Einbruch prüfen", "Check secondary dip", "Vérifier le creux secondaire"],
   NATIVE_SIGNAL_REVIEW: ["Signal in Prüfung", "Signal under review", "Signal en examen"],
   CATALOGUE_FALSE_POSITIVE: ["Katalog: False Positive", "Catalogue: false positive", "Catalogue : faux positif"],
+  MANUAL_FALSE_POSITIVE: ["Manuell geprüft: kein Planet", "Checked by hand: not a planet", "Vérifié à la main : pas une planète"],
   NEEDS_MORE_DATA: ["Mehr Daten nötig", "More data needed", "Plus de données nécessaires"],
   SPC_ART: ["Starkes Signal, Artefakt möglich", "Strong signal, artifact possible", "Signal fort, artefact possible"],
   SPC_STRONG: ["Starker Kandidat", "Strong candidate", "Candidat fort"],

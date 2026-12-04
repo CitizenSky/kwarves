@@ -1,36 +1,122 @@
 name: K-dwarf survey
-# Runs the survey in batches on GitHub, no Mac needed. Each run continues where the last stopped:
-# the state database lives on the branch survey-state (one commit, replaced every run). Found signals
-# are published to dashboard/survey-detections.json on main and the dashboard is redeployed.
+# Runs the survey on GitHub in parallel jobs, no Mac needed. Each run continues where the last stopped:
+# the state database lives on the branch survey-state (one commit, replaced every run).
+#   prepare  restore the state, load new targets, find the TESS light curves of pending stars
+#   search   SURVEY_SHARDS parallel jobs, each on its own copy of the state (stars with tic % N == i)
+#   merge    combine the shards, save the state, export the detections, Gaia/RV/catalogue checks
+#   native   evidence points (native reassessment) in NATIVE_SHARDS parallel jobs
+#   publish  dashboard file on main, redeploy, and start the next run while stars are left
+# Found signals are published to dashboard/survey-detections.json.
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */6 * * *'     # backup: each run starts the next one itself
   workflow_dispatch:
     inputs:
       max_distance:
-        description: 'Only stars up to this distance in light years (empty = all, nearest first anyway)'
+        description: 'Only stars up to this distance in light years (empty = all)'
         required: false
         default: ''
       minutes:
-        description: 'Search time budget in minutes'
+        description: 'Search time budget per job in minutes'
         required: false
-        default: '300'
+        default: '290'
+      continue:
+        description: 'Start the next run when this one is done and stars are left'
+        required: false
+        default: 'true'
 permissions:
   contents: write
   actions: write
 concurrency:
   group: kdwarf-survey
   cancel-in-progress: false
+env:
+  SURVEY_STATE: survey_state/survey.db
+  SURVEY_MAX_DISTANCE: ${{ inputs.max_distance || '' }}
 jobs:
-  survey:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
-    env:
-      SURVEY_STATE: survey_state/survey.db
-      SURVEY_CACHE: survey_state/lightcurves
-      SURVEY_WORKERS: '4'
-      SURVEY_MINUTES: ${{ inputs.minutes || '300' }}
-      SURVEY_MAX_DISTANCE: ${{ inputs.max_distance || '' }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - name: Restore survey state
+        run: |
+          mkdir -p survey_state
+          if git fetch -q --depth 1 origin survey-state; then
+            git show FETCH_HEAD:survey.db.gz | gunzip > "$SURVEY_STATE"
+            echo "state restored ($(du -h "$SURVEY_STATE" | cut -f1))"
+          else
+            echo "no saved state - starting a new survey"
+          fi
+      - name: Targets and light-curve inventory
+        run: |
+          DIST=(); [ -n "$SURVEY_MAX_DISTANCE" ] && DIST=(--max-distance "$SURVEY_MAX_DISTANCE")
+          python3 survey/run_survey.py --state "$SURVEY_STATE" init
+          # the whole queue is inventoried step by step, so the search can take the best stars first
+          python3 survey/run_survey.py --state "$SURVEY_STATE" inventory --limit 20000 "${DIST[@]}"
+          python3 -c "import sqlite3, sys; c = sqlite3.connect(sys.argv[1]); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()" "$SURVEY_STATE"
+          gzip -c "$SURVEY_STATE" > survey_state/base.db.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: state-base
+          path: survey_state/base.db.gz
+          retention-days: 3
+
+  search:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: state-base
+          path: survey_state
+      - name: Search shard ${{ matrix.shard }} of 8
+        timeout-minutes: 315
+        run: |
+          gunzip -c survey_state/base.db.gz > "$SURVEY_STATE"
+          DIST=(); [ -n "$SURVEY_MAX_DISTANCE" ] && DIST=(--max-distance "$SURVEY_MAX_DISTANCE")
+          # new stars first, then a second pass over stars searched with an older search version
+          python3 survey/run_survey.py --state "$SURVEY_STATE" search --shard ${{ matrix.shard }}/8 --workers 4 \
+            --cache survey_state/lightcurves --minutes ${{ inputs.minutes || '290' }} --redo "${DIST[@]}"
+      - name: Keep the shard result
+        if: always() && hashFiles('survey_state/survey.db') != ''
+        run: |
+          python3 -c "import sqlite3, sys; c = sqlite3.connect(sys.argv[1]); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()" "$SURVEY_STATE"
+          gzip -c "$SURVEY_STATE" > survey_state/shard.db.gz
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('survey_state/shard.db.gz') != ''
+        with:
+          name: shard-${{ matrix.shard }}
+          path: survey_state/shard.db.gz
+          retention-days: 3
+
+  merge:
+    needs: [prepare, search]
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,28 +127,25 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-quality.txt
       - run: pip install -r requirements-quality.txt dace-query
-      - name: Restore survey state
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Merge the shards
         run: |
           mkdir -p survey_state
-          if git fetch -q --depth 1 origin survey-state; then
-            git show FETCH_HEAD:survey.db.gz | gunzip > "$SURVEY_STATE"
-            echo "state restored ($(du -h "$SURVEY_STATE" | cut -f1))"
-          else
-            echo "no saved state - starting a new survey"
-          fi
-      - name: Survey batch
-        timeout-minutes: 300
-        run: ./survey/ci_run.sh search
-      - name: Export, native reassessment and dashboard file
-        id: export
-        if: always() && hashFiles('survey_state/survey.db') != ''
-        timeout-minutes: 40
-        run: ./survey/ci_run.sh publish
+          gunzip -c artifacts/state-base/base.db.gz > "$SURVEY_STATE"
+          for i in 0 1 2 3 4 5 6 7; do
+            if [ -f "artifacts/shard-$i/shard.db.gz" ]; then
+              gunzip -c "artifacts/shard-$i/shard.db.gz" > "survey_state/shard-$i.db"
+              python3 survey/run_survey.py --state "$SURVEY_STATE" merge "survey_state/shard-$i.db" --shard "$i/8"
+            else
+              echo "shard $i missing - its stars stay queued"
+            fi
+          done
+          python3 survey/run_survey.py --state "$SURVEY_STATE" status
       - name: Save survey state
-        if: always() && hashFiles('survey_state/survey.db') != ''
         run: |
           dir=$(mktemp -d)
-          # fold the WAL into the database file: after a stopped search the latest results live only in survey.db-wal
           python3 -c "import sqlite3, sys; c = sqlite3.connect(sys.argv[1]); print('checkpoint', c.execute('PRAGMA wal_checkpoint(TRUNCATE)').fetchone()); c.close()" "$SURVEY_STATE"
           gzip -c "$SURVEY_STATE" > "$dir/survey.db.gz"
           python3 survey/run_survey.py --state "$SURVEY_STATE" status > "$dir/STATUS.txt"
@@ -72,31 +155,114 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m "Survey state $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" survey-state
+      - name: Export, Gaia DR4, archive RVs and catalogues
+        run: |
+          python3 survey/run_survey.py --state "$SURVEY_STATE" export
+          # a failing archive never stops the publish; it is retried next run
+          python3 survey/context_checks.py || echo "context checks failed - retried next run"
+          python3 survey/run_survey.py --state "$SURVEY_STATE" queue > survey_state/queue.txt
+          echo "stars left: $(cat survey_state/queue.txt)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survey-data
+          path: |
+            survey/data/detections.json
+            survey/data/context_checks.json
+            survey_state/queue.txt
+          retention-days: 3
+
+  native:
+    needs: merge
+    if: always() && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: survey-data
+          path: .
+      - name: Native reassessment shard ${{ matrix.shard }} of 4
+        timeout-minutes: 50
+        run: |
+          python3 survey/native_assessment.py --work survey_state/native --minutes 40 --shard ${{ matrix.shard }}/4 \
+            --previous survey/data/native_assessments.json --output survey_state/native-part.json
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('survey_state/native-part.json') != ''
+        with:
+          name: native-${{ matrix.shard }}
+          path: survey_state/native-part.json
+          retention-days: 3
+
+  publish:
+    needs: [merge, native]
+    if: always() && needs.merge.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: survey-data
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: native-*
+          path: native-parts
+      - name: Evidence points and dashboard file
+        run: |
+          parts=$(find native-parts -name native-part.json 2>/dev/null | sort)
+          if [ -n "$parts" ]; then
+            python3 survey/native_assessment.py --merge $parts --output survey/data/native_assessments.json
+          else
+            echo "no native results this run - earlier records are kept"
+          fi
+          python3 main/publish_survey_detections.py
       - name: Publish detections
-        if: always() && steps.export.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # publish when the list of detections changed, and once a day for the progress figures
-          changed=$(python3 - <<'PY'
-          import json, subprocess
-          def rows(text):
-              return [(d['tic'], d['status'], (d.get('signal') or {}).get('period'), d.get('evidencePoints'))
-                      for d in json.loads(text or '{}').get('detections', [])]
-          old = subprocess.run(['git', 'show', 'HEAD:dashboard/survey-detections.json'], capture_output=True, text=True).stdout
-          new = open('dashboard/survey-detections.json', encoding='utf-8').read()
-          print('yes' if rows(old) != rows(new) else 'no')
-          PY
-          )
-          if [ "$changed" = no ] && [ "$(date -u +%H)" -ge 6 ]; then
-            echo "no new detections"; exit 0
-          fi
           git add survey/data/detections.json survey/data/native_assessments.json survey/data/context_checks.json dashboard/survey-detections.json
-          git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -q -m 'Publish K-dwarf survey detections'
-          for attempt in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && break
-            sleep 15
-          done
-          gh workflow run deploy.yml --ref main
+          if git diff --cached --quiet; then
+            echo "nothing changed"
+          else
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m 'Publish K-dwarf survey detections'
+            for attempt in 1 2 3; do
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              sleep 15
+            done
+            gh workflow run deploy.yml --ref main
+          fi
+      - name: Start the next run
+        if: always() && inputs.continue != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(cat survey_state/queue.txt 2>/dev/null || echo 0)
+          if [ "$left" -gt 0 ]; then
+            echo "$left stars left - starting the next run"
+            gh workflow run survey.yml --ref main
+          else
+            echo "queue empty - no next run"
+          fi

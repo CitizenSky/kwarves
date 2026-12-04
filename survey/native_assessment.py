@@ -36,6 +36,7 @@ import inventory as I  # noqa: E402
 DETECTIONS = C.DATA / 'detections.json'
 OUTPUT = C.DATA / 'native_assessments.json'
 SUMMARY = ROOT / 'dashboard' / 'candidates-summary.json'
+CONTEXT = C.DATA / 'context_checks.json'
 NATIVE_PROVIDERS = ('SPOC', 'TESS-SPOC')
 ASSESSED_SIGNALS = ('CANDIDATE', 'REVIEW')
 STATUS_ORDER = {'CANDIDATE': 0, 'REVIEW': 1}
@@ -139,23 +140,68 @@ def assess_target(target: dict, observations: list[dict], work: Path, sha: str) 
     return compact(record, target, sectors, sha, observations)
 
 
+KNOWN_CATALOG = {'KNOWN_PLANET', 'KNOWN_FALSE_POSITIVE', 'KNOWN_TOI'}
+
+
+def order_targets(selected: list[dict], context_path: Path) -> list[dict]:
+    """New finds first: a signal that is a known planet, TOI or eclipsing binary waits until the rest
+    is assessed (the time budget is short and one star takes minutes)."""
+    if not context_path.is_file():
+        return selected
+    from catalogs import classify
+    stars = ((json.loads(context_path.read_text(encoding='utf-8')).get('catalogs') or {}).get('stars') or {})
+
+    def known(target: dict) -> bool:
+        entry = stars.get(str(target['tic'])) or {}
+        status = classify(target['hypothesis']['period'], entry.get('knownPlanets') or [], entry.get('tois') or [],
+                          entry.get('eclipsingBinaries') or [])['status']
+        return status in KNOWN_CATALOG
+    return sorted(selected, key=known)
+
+
+def merge(parts: list[Path], output: Path) -> int:
+    """Per star the newest record of all parallel jobs (each job only reassesses its own stars)."""
+    payloads = [json.loads(p.read_text(encoding='utf-8')) for p in parts if p.is_file()]
+    result: dict[str, dict] = {}
+    for payload in payloads:
+        for tic, record in (payload.get('assessments') or {}).items():
+            if tic not in result or (record.get('assessedAtUtc') or '') > (result[tic].get('assessedAtUtc') or ''):
+                result[tic] = record
+    merged = {'schema': 1, 'generated': now(), 'coreSha256': core_sha(),
+              'selected': max((p.get('selected') or 0) for p in payloads) if payloads else 0,
+              'errors': [e for p in payloads for e in p.get('errors') or []],
+              'deferred': sum(p.get('deferred') or 0 for p in payloads),
+              'assessments': {k: result[k] for k in sorted(result, key=int)}}
+    output.write_text(json.dumps(merged, ensure_ascii=False, indent=1, allow_nan=False) + '\n')
+    print(f'native reassessment merged from {len(payloads)} jobs: {len(result)} records, {merged["deferred"]} deferred -> {output}')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--detections', type=Path, default=DETECTIONS)
     parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--previous', type=Path, help='earlier records to reuse (default: --output)')
     parser.add_argument('--summary', type=Path, default=SUMMARY)
     parser.add_argument('--work', type=Path, default=C.ROOT.parent / 'survey_state' / 'native')
     parser.add_argument('--minutes', type=float, default=20.0, help='stop starting new stars after this many minutes')
+    parser.add_argument('--shard', help='i/N: only assess stars with tic %% N == i (parallel jobs); others are copied')
+    parser.add_argument('--context', type=Path, default=CONTEXT, help='catalogue matches: new finds go first')
+    parser.add_argument('--merge', type=Path, nargs='+', help='combine the outputs of parallel jobs into --output')
     args = parser.parse_args(argv)
+    if args.merge:
+        return merge(args.merge, args.output)
     start = time.monotonic()
     detections = json.loads(args.detections.read_text())['detections'] if args.detections.is_file() else []
     known = {int(c['tic']) for c in json.loads(args.summary.read_text())['candidates']} if args.summary.is_file() else set()
-    old = {int(k): v for k, v in (json.loads(args.output.read_text()).get('assessments') or {}).items()} \
-        if args.output.is_file() else {}
-    selected = targets(detections, known)
+    previous = args.previous or args.output
+    old = {int(k): v for k, v in (json.loads(previous.read_text()).get('assessments') or {}).items()} \
+        if previous.is_file() else {}
+    selected = order_targets(targets(detections, known), args.context)
+    shard = tuple(int(x) for x in args.shard.split('/')) if args.shard else None
     sha = core_sha()
     inventory = {}
-    tics = [t['tic'] for t in selected]
+    tics = [t['tic'] for t in selected if not shard or t['tic'] % shard[1] == shard[0]]
     for i in range(0, len(tics), C.INVENTORY_BATCH):
         inventory.update(I.inventory_batch(tics[i:i + C.INVENTORY_BATCH]))
     result, done, reused, errors, deferred = {}, 0, 0, [], 0
@@ -163,6 +209,10 @@ def main(argv: list[str] | None = None) -> int:
         observations = native_observations(inventory.get(target['tic'], []))
         sectors = [o['sector'] for o in observations]
         previous = old.get(target['tic'])
+        if shard and target['tic'] % shard[1] != shard[0]:   # another job's star
+            if previous:
+                result[target['tic']] = previous
+            continue
         if reusable(previous, target, sectors, sha):
             result[target['tic']] = previous
             reused += 1

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'survey'))
 
 import context_checks as C  # noqa: E402
+import catalogs as K  # noqa: E402
 
 
 def detections(folder: Path, tics) -> Path:
@@ -25,7 +26,7 @@ class SurveyContextChecks(unittest.TestCase):
         self.out = self.folder / 'context.json'
         self.gaia_calls, self.dace_calls = [], []
 
-    def run_checks(self, tics, *extra, gaia_error=None):
+    def run_checks(self, tics, *extra, gaia_error=None, eb_error=None):
         def gaia(targets, work, endpoint):
             if gaia_error:
                 raise gaia_error
@@ -36,9 +37,27 @@ class SurveyContextChecks(unittest.TestCase):
             self.dace_calls.append([t['tic'] for t in targets])
             return {str(t['tic']): {'checkedAtUtc': C.now(), 'record': None} for t in targets}, []
 
-        with mock.patch.object(C, 'gaia_dr4', gaia), mock.patch.object(C, 'dace', dace):
+        def ebs(tics):
+            if eb_error:
+                raise eb_error
+            return {2: [{'periodDays': 1.5}]}
+
+        with mock.patch.object(C, 'gaia_dr4', gaia), mock.patch.object(C, 'dace', dace), \
+                mock.patch.object(K, 'fetch_known_planets', lambda: {1: [{'name': 'X b', 'periodDays': 3.0}]}), \
+                mock.patch.object(K, 'fetch_tois', lambda: {}), mock.patch.object(K, 'fetch_tess_ebs', ebs):
             C.main(['--detections', str(detections(self.folder, tics)), '--output', str(self.out), *extra])
         return json.loads(self.out.read_text())
+
+    def test_catalogues_are_stored_and_a_failed_source_keeps_old_entries(self):
+        data = self.run_checks([1, 2])
+        stars = data['catalogs']['stars']
+        self.assertEqual(stars['1']['knownPlanets'][0]['name'], 'X b')
+        self.assertEqual(stars['2']['eclipsingBinaries'], [{'periodDays': 1.5}])
+        data = self.run_checks([1, 2], eb_error=ConnectionResetError('VizieR down'))
+        self.assertEqual(data['catalogs']['stars']['2']['eclipsingBinaries'], [{'periodDays': 1.5}])
+        self.assertEqual(data['catalogs']['sources']['eclipsingBinaries']['status'], 'OK')
+        self.assertIn('VizieR down', data['catalogs']['sources']['eclipsingBinaries']['lastError'])
+        self.assertTrue(any(e['service'] == 'catalog:eclipsingBinaries' for e in data['errors']))
 
     def test_only_new_or_stale_stars_are_queried(self):
         self.run_checks([1, 2])

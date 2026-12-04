@@ -33,6 +33,7 @@ from habitable_zone import hz_borderline, hz_class, insolation_for_period
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS / "special"))
+sys.path.insert(0, str(SCRIPTS / "survey"))
 DEFAULT_INPUT = SCRIPTS / "survey" / "data" / "detections.json"
 DEFAULT_OUTPUT = SCRIPTS / "dashboard" / "survey-detections.json"
 SUMMARY = SCRIPTS / "dashboard" / "candidates-summary.json"
@@ -43,10 +44,11 @@ NATIVE_FIELDS = ("status", "assessedAtUtc", "version", "evidenceScore", "localSi
                  "scoreComponents", "reviewFlags", "period",
                  "epoch", "duration", "depth", "diagnosticSnr", "coveredEvents", "detectedEvents", "oddEven",
                  "secondary", "depthStability", "sapPdc", "availableSectors")
+KNOWN = ("KNOWN_PLANET", "KNOWN_FALSE_POSITIVE", "KNOWN_TOI")
 STATUS_ORDER = {"CANDIDATE": 0, "SINGLE_TRANSIT_CANDIDATE": 1, "REVIEW": 2}
 SIGNAL_FIELDS = ("status", "period", "epoch", "duration", "depth", "depthError", "snr", "sde", "coveredEvents",
                  "detectedEvents", "planetRadiusEarth", "insolationEarth", "oddEven", "secondary", "depthStability",
-                 "sapPdc", "flags", "evidenceScore")
+                 "sapPdc", "centroid", "flags", "evidenceScore")
 
 
 def _number(value: Any) -> float | None:
@@ -88,7 +90,7 @@ def native_view(record: dict | None, signal: dict | None, core_sha: str, scores:
     return view, float(score)
 
 
-def context_view(tic: int, period: float | None, context: dict | None) -> dict:
+def context_view(tic: int, period: float | None, context: dict | None, event_time: float | None = None) -> dict:
     """Gaia DR4 and DACE RV archive fields as for the matrix candidates (None = not checked yet)."""
     from publish_dace_rv import dace_entry
     from publish_gaia_dr4 import compact
@@ -96,7 +98,17 @@ def context_view(tic: int, period: float | None, context: dict | None) -> dict:
     context = context or {}
     gaia = (context.get("gaiaDr4") or {}).get(str(tic))
     rv = (context.get("daceRv") or {}).get(str(tic))
+    catalogs = context.get("catalogs") or {}
+    entry = (catalogs.get("stars") or {}).get(str(tic))
+    catalog = None
+    if entry is not None:
+        from catalogs import classify
+        catalog = classify(period, entry.get("knownPlanets") or [], entry.get("tois") or [],
+                           entry.get("eclipsingBinaries") or [], event_time)
+        catalog["missingSources"] = [k for k in ("knownPlanets", "tois", "eclipsingBinaries")
+                                     if (catalogs.get("sources") or {}).get(k, {}).get("status") != "OK" and k not in entry]
     return {
+        "catalog": catalog,
         "gaiaDr4": compact(gaia["summary"], None) if gaia else None,
         # no published DR3 review for survey stars: the comparison carries the DR4 findings only
         "gaiaReleaseComparison": compare_releases(None, gaia["summary"], period) if gaia else None,
@@ -134,6 +146,7 @@ def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", s
         "sectors": detection.get("sectors") or [],
         "providers": detection.get("providers") or [],
         "starFlags": detection.get("flags") or [],
+        "activity": detection.get("activity"),
         "signal": primary,
         "signals": signals,
         "singleTransit": {**{k: single.get(k) for k in ("status", "flags", "period", "hz")},
@@ -148,7 +161,7 @@ def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", s
         "exofopUrl": f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}",
         "nativeAssessment": native_record,
         "evidencePoints": points,
-        **context_view(tic, period, context),
+        **context_view(tic, period, context, _number((single.get("leadEvent") or {}).get("time")) if not period else None),
     }
 
 
@@ -163,7 +176,8 @@ def build(payload: dict, known: set[int], native: dict | None = None, core_sha: 
             skipped += 1
             continue
         entries.append(entry_for(detection, native.get(tic), core_sha, scores, policy_sha, context))
-    entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), -e["evidencePoints"],
+    # what is already in a catalogue (known planet, TOI, eclipsing binary) goes behind the new finds
+    entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), (e.get("catalog") or {}).get("status") in KNOWN, -e["evidencePoints"],
                                 _number(e["star"].get("distanceLy")) or 1e9))
     return {
         "schema": 1,
@@ -173,6 +187,7 @@ def build(payload: dict, known: set[int], native: dict | None = None, core_sha: 
         "progress": payload.get("progress") or {},
         "counts": dict(Counter(e["status"] for e in entries)),
         "nativeAssessed": sum(1 for e in entries if e["evidencePoints"] > 0),
+        "catalogCounts": dict(Counter((e.get("catalog") or {}).get("status", "NOT_CHECKED") for e in entries)),
         "skippedKnownCandidates": skipped,
         "note": "Survey detections: new; evidence points from the same native reassessment as the matrix candidates where available. Not a confirmation.",
         "detections": entries,
