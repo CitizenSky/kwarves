@@ -124,8 +124,15 @@ def cmd_inventory(conn: sqlite3.Connection, args) -> None:
     if args.limit:
         tics = tics[:args.limit]
     print(f'inventory of {len(tics)} stars')
+    # time budget: a MAST batch takes ~30 s, so a large --limit can outlast the job; the rest stays
+    # PENDING for the next run instead of the job being cancelled with all its progress
+    budget = args.minutes if isinstance(getattr(args, 'minutes', None), (int, float)) else None
+    begin = time.monotonic()
     failed = 0
     for start in range(0, len(tics), C.INVENTORY_BATCH):
+        if budget is not None and time.monotonic() - begin > budget * 60:
+            print(f'  time budget of {budget:g} min reached: {len(tics) - start} stars stay pending', flush=True)
+            break
         batch = tics[start:start + C.INVENTORY_BATCH]
         try:
             found = I.inventory_batch(batch)
@@ -338,6 +345,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser('init'); p.add_argument('--targets', type=Path, default=C.TARGETS_FILE)
     p.add_argument('--include-known', action='store_true', help='also search stars that already have a matrix candidate')
     p = sub.add_parser('inventory'); p.add_argument('--max-distance', type=float); p.add_argument('--limit', type=int)
+    p.add_argument('--minutes', type=float, help='time budget: stop starting new MAST batches after this many minutes')
     p.add_argument('--refresh', action='store_true', help='new TESS sectors: re-check all stars, re-queue those with new data')
     p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
     p.add_argument('--limit', type=int); p.add_argument('--cache', type=Path, default=C.DEFAULT_CACHE)

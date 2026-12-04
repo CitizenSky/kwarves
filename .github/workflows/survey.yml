@@ -61,7 +61,8 @@ jobs:
           DIST=(); [ -n "$SURVEY_MAX_DISTANCE" ] && DIST=(--max-distance "$SURVEY_MAX_DISTANCE")
           python3 survey/run_survey.py --state "$SURVEY_STATE" init
           # the whole queue is inventoried step by step, so the search can take the best stars first
-          python3 survey/run_survey.py --state "$SURVEY_STATE" inventory --limit 20000 "${DIST[@]}"
+          # about 30 s per MAST batch of 150 stars: the time budget ends the step well inside the job limit
+          python3 survey/run_survey.py --state "$SURVEY_STATE" inventory --limit 20000 --minutes 40 "${DIST[@]}"
           python3 -c "import sqlite3, sys; c = sqlite3.connect(sys.argv[1]); c.execute('PRAGMA wal_checkpoint(TRUNCATE)'); c.close()" "$SURVEY_STATE"
           gzip -c "$SURVEY_STATE" > survey_state/base.db.gz
       - uses: actions/upload-artifact@v4
