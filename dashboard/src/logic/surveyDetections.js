@@ -179,6 +179,20 @@ export function surveyProgressText(payload) {
   );
 }
 
+// What happens to the survey signals: new periodic ones go into the matrix (main/import_survey_candidates.py on the Mac);
+// single transits are not taken over yet.
+export function surveyFindsText(payload) {
+  const detections = payload?.detections || [];
+  if (!detections.length) return "";
+  const single = detections.filter((d) => d.status === "SINGLE_TRANSIT_CANDIDATE").length;
+  const periodic = detections.length - single;
+  return tr(
+    `${detections.length} Signale gefunden: ${periodic} periodische werden nach dem Katalogabgleich in die Matrix übernommen, wenn sie neu sind (bekannte Planeten und Fehlalarme bleiben draußen); ${single} Einzeltransits haben keine feste Periode und werden noch nicht übernommen.`,
+    `${detections.length} signals found: ${periodic} periodic ones enter the matrix after the catalogue check if they are new (known planets and false positives stay out); ${single} single transits have no fixed period and are not taken over yet.`,
+    `${detections.length} signaux trouvés : ${periodic} périodiques entrent dans la matrice après le recoupement des catalogues s’ils sont nouveaux (planètes connues et faux positifs exclus) ; ${single} transits uniques n’ont pas de période fixe et ne sont pas encore repris.`
+  );
+}
+
 // Injection and recovery (dashboard/survey-completeness.json): share of injected planets found.
 export function surveyCompletenessView(summary) {
   if (!summary?.trials) return { text: tr("Vollständigkeit: noch nicht gemessen.", "Completeness: not measured yet.", "Complétude : pas encore mesurée."), rows: [], periods: [] };

@@ -70,26 +70,36 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
    - Eine Gaia-Begleiterbahn mit der Transitperiode (auch doppelt oder halb) wird als Warnung
      „wahrscheinlich Doppelstern“ angezeigt.
    - Ergebnis: `survey/data/context_checks.json`. Keine Evidenzpunkte.
-8. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
-   (`dashboard/survey-detections.json`, Ansicht „Survey“ unterhalb der Kandidatenliste).
+8. **`main/publish_survey_detections.py`**: schreibt die Funde nach `dashboard/survey-detections.json`.
+   Das Dashboard listet sie nicht mehr einzeln. Der Bereich „K-Zwerg-Survey“ zeigt nur den Fortschritt,
+   wie viele Signale gefunden wurden und die Vollständigkeitstabelle.
    - Pro Fund: Stern, stärkstes Signal (Kandidat vor Prüffall, dann nach SNR), alle Signale,
-     Einzeltransit-Ergebnis mit Periodenbereich und HZ-Anteil.
-   - Die HZ-Klasse nutzt die gemeinsame Definition (`main/habitable_zone.py`) mit der TIC-Masse
-     des Sterns, inklusive HZ-Grenzfall. Dazu kommt die Erdähnlichkeit.
+     Einzeltransit-Ergebnis, HZ-Klasse, Katalogabgleich, Gaia DR4, Archiv-RVs, native Nachprüfung.
    - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
-   - Gaia DR4 und Archiv-RVs stehen als Klartext in der Spalte „Hinweise“, oder dort steht „noch
-     nicht geprüft“.
-   - Evidenzpunkte zählen nur, wenn die Nachprüfung zum aktuellen Photometrie-Kern und zum
-     veröffentlichten Signal passt (sonst `OUTDATED_CORE` bzw. `OUTDATED_SIGNAL`, 0 Punkte). Die
-     Punkte entstehen wie der `evidenceScore` der Matrix über `candidate_assessment.assess_candidate`
-     (60 Signal- + 40 Validierungspunkte; die rohe photometry_v3-Punktzahl steht als
-     `localSignalScore` daneben). Dazu kommt der Rang unter den offenen Matrix-Kandidaten
-     (archivierte bestätigte Planeten zählen nicht mit). Die Liste ist nach Status
-     und dann nach Punkten sortiert.
-   - Die Funde stehen weiter nicht in `candidates-summary.json`: Dort entsteht jeder Eintrag aus der
-     Matrix-Datenbank `candidates_v2` auf dem Mac. Die Übernahme in die Matrix ist der nächste
-     Schritt.
    - Der Schritt läuft auch in `run_project_reassessment.py`; ohne Export entsteht eine leere Liste.
+9. **`main/import_survey_candidates.py`** (auf dem Mac): übernimmt neue Signale in die Matrix
+   (`database/planet_hunter.db`, Tabelle `candidates_v2`). Danach durchlaufen sie mit
+   `run_project_reassessment.py` dieselbe Nachprüfung, Farbe und Punktvergabe wie alle Kandidaten.
+   - Übernommen wird das stärkste periodische Signal (Kandidat, sonst Prüffall), wenn der Katalogabgleich
+     für den Stern gelaufen ist und das Signal **neu** ist oder eine neue Periode bei einem bekannten
+     System. Bekannte Planeten, TOIs, bekannte Fehlalarme, Sterne schon in der Matrix und Signale mit
+     manuellem Urteil bleiben draußen. Einzeltransits haben keine feste Periode und werden noch nicht
+     übernommen (die Einzeltransit-Suche der Matrix läuft nur über Matrix-Kandidaten).
+   - Ohne `--apply` nur Probelauf (zeigt, was übernommen würde). Mit `--apply`: Sicherung von
+     Datenbank, Manifest und Gaia-Cache unter `database/backups/before-survey-import-…/`, Download der
+     SPOC- und TESS-SPOC-Lichtkurven nach `tess_fits/survey/`, dann je Stern eine Zeile in
+     `candidates_v2` (Status `RECHECK`, Klasse `SURVEY_IMPORT`), im Manifest und im Gaia-Cache.
+   - Spalten werden nur gefüllt, wo Tabelle und Dateien sie haben. Braucht die Tabelle eine Pflichtspalte,
+     die der Survey nicht liefert, bricht das Skript ab, bevor es etwas schreibt. Ein zweiter Lauf legt
+     nichts doppelt an.
+   - `run_project_reassessment.py` nimmt die Sterne jetzt aus der Matrix (nicht mehr aus dem Dashboard)
+     und erkennt auch TESS-SPOC-Dateinamen, damit übernommene Sterne mitlaufen.
+
+   ```bash
+   python3 main/import_survey_candidates.py           # Probelauf
+   python3 main/import_survey_candidates.py --apply   # übernehmen
+   python3 main/run_project_reassessment.py
+   ```
 
 ## Korrekturen aus der Code-Prüfung (Version 1.1.0)
 
