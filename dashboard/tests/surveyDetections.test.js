@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { surveyCatalogText, surveyCompletenessView, surveyDetections, surveyEvidenceView, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
-import { surveyCompletenessHtml, surveyTableHtml } from '../src/components/surveyPanel.js';
+import { surveyCatalogText, surveyCompletenessView, surveyDetections, surveyFindsText, surveyEvidenceView, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
+import { surveyCompletenessHtml } from '../src/components/surveyPanel.js';
 
 const periodic = {
   tic: 101, status: 'CANDIDATE', star: { distanceLy: 42.13 }, sectors: [1, 2],
@@ -48,9 +48,9 @@ describe('survey detections', () => {
     expect(surveyProgressText({ detections: [] })).toMatch(/noch keine|not published/);
   });
 
-  it('renders the table and an empty message', () => {
-    expect(surveyTableHtml(payload)).toContain('TIC 101');
-    expect(surveyTableHtml({ detections: [] })).toMatch(/Keine Survey-Funde|No survey detections/);
+  it('says where the signals go instead of listing them', () => {
+    expect(surveyFindsText(payload)).toMatch(/2 Signale gefunden: 1 periodische .*Matrix.*neu.*1 Einzeltransits|2 signals found: 1 periodic .*matrix.*new.*1 single/);
+    expect(surveyFindsText({ detections: [] })).toBe('');
   });
 
   it('shows native evidence points with the matrix rank, or why there are none', () => {
@@ -58,7 +58,6 @@ describe('survey detections', () => {
       nativeAssessment: { publishStatus: 'CURRENT', matrixRank: 12, matrixCandidates: 2049 } };
     expect(surveyEvidenceView(scored).evidenceText).toMatch(/83/);
     expect(surveyEvidenceView(scored).rankText).toMatch(/12 .*2049/);
-    expect(surveyTableHtml({ detections: [scored] })).toMatch(/83 (Punkte|points)/);
     const outdated = { ...scored, evidencePoints: 0, nativeAssessment: { publishStatus: 'OUTDATED_CORE' } };
     expect(surveyEvidenceView(outdated).evidenceText).toMatch(/veraltet|outdated/);
     expect(surveyEvidenceView({ ...scored, nativeAssessment: null }).evidenceText).toMatch(/ausstehend|pending/);
@@ -73,7 +72,6 @@ describe('survey detections', () => {
     expect(row.gaiaText).toBe('Gaia DR4: Begleiter-Lösung · Gaia-Begleiterbahn P 12.346 d passt zum Transit: wahrscheinlich Doppelstern');
     expect(row.rvText).toBe('RV-Messungen (Archiv): keine öffentlichen Messungen');
     expect(surveyRowView(periodic).gaiaText).toBe('Gaia DR4: noch nicht geprüft');
-    expect(surveyTableHtml({ detections: [checked] })).toMatch(/wahrscheinlich Doppelstern/);
   });
 });
 
