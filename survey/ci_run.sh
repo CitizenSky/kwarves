@@ -36,5 +36,7 @@ run status
 run export
 # same native reassessment and evidence points as the matrix candidates (main/reassess_v3.py)
 python3 survey/native_assessment.py --work "$(dirname "$STATE")/native" --minutes "$NATIVE_MINUTES"
+# Gaia DR4 and public archive RVs (DACE) for new detections; a failing archive never stops the publish
+python3 survey/context_checks.py || echo "context checks failed - retried next run"
 python3 main/publish_survey_detections.py
 fi

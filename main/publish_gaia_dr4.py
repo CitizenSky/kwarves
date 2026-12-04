@@ -47,7 +47,8 @@ def compact(summary: dict[str, Any], epoch: dict[str, Any] | None) -> dict[str, 
         'association': {k: (summary.get('association') or {}).get(k) for k in ('status', 'match_count', 'probable_match')}
                        if summary.get('association') else None,
         'epoch': {k: epoch.get(k) for k in ('status', 'best_period_days', 'photocentre_amplitude_mas',
-                                             'false_alarm_probability', 'unit_weight_error', 'n_measurements')}
+                                             'false_alarm_probability', 'unit_weight_error', 'n_measurements',
+                                             'time_span_days')}
                  if epoch else None,
         'evidencePoints': 0,
     }

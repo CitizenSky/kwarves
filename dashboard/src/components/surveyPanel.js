@@ -26,7 +26,8 @@ export function surveyTableHtml(payload, query = '') {
     + `<td>${escape(row.evidenceText)}${row.rankText ? `<br><small>${escape(row.rankText)}</small>` : ''}</td>`
     + `<td>${escape(row.distanceText)}</td><td>${escape(row.periodText)}</td><td>${escape(row.radiusText)}</td>`
     + `<td>${escape(row.snrText)}</td><td>${escape(row.transitsText)}</td><td>${escape(row.hzText)}</td>`
-    + `<td><small>${escape(row.flagsText || '-')}</small><br><small>${tr('Sektoren', 'Sectors', 'Secteurs')}: ${escape(row.sectorsText || '-')}</small></td></tr>`).join('');
+    + `<td><small>${escape(row.flagsText || '-')}</small><br><small>${escape(row.gaiaText)}</small><br><small>${escape(row.rvText)}</small>`
+    + `<br><small>${tr('Sektoren', 'Sectors', 'Secteurs')}: ${escape(row.sectorsText || '-')}</small></td></tr>`).join('');
 }
 
 export function renderSurveyPanel() {

@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import math
+import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,10 +32,12 @@ from earth_similarity import earth_similarity_record
 from habitable_zone import hz_borderline, hz_class, insolation_for_period
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS / "special"))
 DEFAULT_INPUT = SCRIPTS / "survey" / "data" / "detections.json"
 DEFAULT_OUTPUT = SCRIPTS / "dashboard" / "survey-detections.json"
 SUMMARY = SCRIPTS / "dashboard" / "candidates-summary.json"
 NATIVE = SCRIPTS / "survey" / "data" / "native_assessments.json"
+CONTEXT = SCRIPTS / "survey" / "data" / "context_checks.json"
 CORE = SCRIPTS / "main" / "photometry_v3.py"
 NATIVE_FIELDS = ("status", "assessedAtUtc", "version", "evidenceScore", "localSignalScore", "assessment",
                  "scoreComponents", "reviewFlags", "period",
@@ -85,8 +88,24 @@ def native_view(record: dict | None, signal: dict | None, core_sha: str, scores:
     return view, float(score)
 
 
+def context_view(tic: int, period: float | None, context: dict | None) -> dict:
+    """Gaia DR4 and DACE RV archive fields as for the matrix candidates (None = not checked yet)."""
+    from publish_dace_rv import dace_entry
+    from publish_gaia_dr4 import compact
+    from gaia_dr4_astrometry import compare_releases
+    context = context or {}
+    gaia = (context.get("gaiaDr4") or {}).get(str(tic))
+    rv = (context.get("daceRv") or {}).get(str(tic))
+    return {
+        "gaiaDr4": compact(gaia["summary"], None) if gaia else None,
+        # no published DR3 review for survey stars: the comparison carries the DR4 findings only
+        "gaiaReleaseComparison": compare_releases(None, gaia["summary"], period) if gaia else None,
+        "daceRv": dace_entry(rv.get("record")) if rv else None,
+    }
+
+
 def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", scores: list[float] | None = None,
-              policy_sha: str | None = None) -> dict:
+              policy_sha: str | None = None, context: dict | None = None) -> dict:
     star = detection.get("star") or {}
     tic = int(star.get("tic") or detection["tic"])
     teff, rstar, mstar = (_number(star.get(k)) for k in ("teff", "rstar", "mstar"))
@@ -129,11 +148,12 @@ def entry_for(detection: dict, native: dict | None = None, core_sha: str = "", s
         "exofopUrl": f"https://exofop.ipac.caltech.edu/tess/target.php?id={tic}",
         "nativeAssessment": native_record,
         "evidencePoints": points,
+        **context_view(tic, period, context),
     }
 
 
 def build(payload: dict, known: set[int], native: dict | None = None, core_sha: str = "",
-          scores: list[float] | None = None, policy_sha: str | None = None) -> dict:
+          scores: list[float] | None = None, policy_sha: str | None = None, context: dict | None = None) -> dict:
     detections = payload.get("detections") or []
     native = native or {}
     entries, skipped = [], 0
@@ -142,7 +162,7 @@ def build(payload: dict, known: set[int], native: dict | None = None, core_sha: 
         if tic in known:
             skipped += 1
             continue
-        entries.append(entry_for(detection, native.get(tic), core_sha, scores, policy_sha))
+        entries.append(entry_for(detection, native.get(tic), core_sha, scores, policy_sha, context))
     entries.sort(key=lambda e: (STATUS_ORDER.get(e["status"], 9), -e["evidencePoints"],
                                 _number(e["star"].get("distanceLy")) or 1e9))
     return {
@@ -165,6 +185,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--summary", type=Path, default=SUMMARY)
     parser.add_argument("--native", type=Path, default=NATIVE)
+    parser.add_argument("--context", type=Path, default=CONTEXT)
     args = parser.parse_args(argv)
     payload = json.loads(args.input.read_text(encoding="utf-8")) if args.input.is_file() else {}
     candidates = json.loads(args.summary.read_text(encoding="utf-8"))["candidates"] if args.summary.is_file() else []
@@ -175,7 +196,8 @@ def main(argv: list[str] | None = None) -> int:
     native = {int(k): v for k, v in (json.loads(args.native.read_text(encoding="utf-8")).get("assessments") or {}).items()} \
         if args.native.is_file() else {}
     from candidate_assessment import policy_hash
-    result = build(payload, known, native, hashlib.sha256(CORE.read_bytes()).hexdigest(), scores, policy_hash())
+    context = json.loads(args.context.read_text(encoding="utf-8")) if args.context.is_file() else {}
+    result = build(payload, known, native, hashlib.sha256(CORE.read_bytes()).hexdigest(), scores, policy_hash(), context)
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n",
                            encoding="utf-8")
     print(f"survey detections: {len(result['detections'])} published {result['counts']}, "

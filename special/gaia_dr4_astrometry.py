@@ -213,8 +213,11 @@ def compare_releases(dr3: dict | None, dr4: dict | None, transit_period: float |
     gaia_transits = context.get('gaia_transit') or []
     eb_match = period_match(transit_period, [e.get('period_days') for e in eclipsing])
     transit_match = period_match(transit_period, [t.get('period_days') for t in gaia_transits])
+    # a Gaia companion orbit at the transit period (or twice/half of it) points to a binary star
+    orbit_match = period_match(transit_period, _periods(dr4 or {}))
     return {'status': status, 'dr3Status': (dr3 or {}).get('status'), 'dr4Status': (dr4 or {}).get('status'),
-            'reviewRequired': status in REVIEW_COMPARISONS or bool(eclipsing),
+            'reviewRequired': status in REVIEW_COMPARISONS or bool(eclipsing) or bool(orbit_match),
+            'companionOrbitPeriodMatch': orbit_match,
             'companionIndicated': status in COMPANION_COMPARISONS,
             'dr4PlanetCandidate': (dr4 or {}).get('status') == 'EXOPLANET_CANDIDATE_REPORTED',
             'gaiaEclipsingBinary': bool(eclipsing), 'eclipsingBinaryPeriodMatch': eb_match,

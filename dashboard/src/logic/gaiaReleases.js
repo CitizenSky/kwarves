@@ -38,10 +38,10 @@ export function hasGaiaReleaseFlag(candidate) {
   return Boolean(comparison && (comparison.reviewRequired || comparison.companionIndicated || comparison.dr4PlanetCandidate || comparison.gaiaEclipsingBinary));
 }
 
-export function gaiaReleaseView(candidate) {
-  const comparison = gaiaReleaseComparison(candidate);
-  if (!comparison) return null;
-  const dr4 = candidate?.gaiaDr4 || {};
+const MJUP_PER_MSUN = 1047.57;
+
+// Readable Gaia findings of one star (shared by the candidate properties and the survey table).
+export function gaiaFindings(comparison, dr4 = {}) {
   const flags = [];
   if (comparison.gaiaEclipsingBinary) {
     const match = comparison.eclipsingBinaryPeriodMatch;
@@ -49,16 +49,53 @@ export function gaiaReleaseView(candidate) {
       ? tr(`Gaia: bedeckender Doppelstern (P ${match.period_days.toFixed(3)} d passt zum Transit)`, `Gaia: eclipsing binary (P ${match.period_days.toFixed(3)} d matches the transit)`, `Gaia : binaire à éclipses (P ${match.period_days.toFixed(3)} j correspond au transit)`)
       : tr("Gaia: bedeckender Doppelstern", "Gaia: eclipsing binary", "Gaia : binaire à éclipses"));
   }
+  if (comparison.companionOrbitPeriodMatch) {
+    const p = Number(comparison.companionOrbitPeriodMatch.period_days).toFixed(3);
+    flags.push(tr(`Gaia-Begleiterbahn P ${p} d passt zum Transit: wahrscheinlich Doppelstern`, `Gaia companion orbit P ${p} d matches the transit: probably a binary star`, `orbite de compagnon Gaia P ${p} j correspond au transit : probablement une binaire`));
+  }
   if (comparison.gaiaTransitPeriodMatch) {
     const p = comparison.gaiaTransitPeriodMatch.period_days.toFixed(3);
     flags.push(tr(`Gaia sieht den Transit (P ${p} d)`, `Gaia sees the transit (P ${p} d)`, `Gaia voit le transit (P ${p} j)`));
   } else if (comparison.gaiaTransitDetected) {
     flags.push(tr("Gaia-Transit mit anderer Periode", "Gaia transit with another period", "transit Gaia d’une autre période"));
   }
-  if (comparison.dr4PlanetCandidate) flags.push(tr("Gaia-DR4-Exoplanetenkandidat", "Gaia DR4 exoplanet candidate", "candidat exoplanète Gaia DR4"));
-  if (dr4.epoch?.status === "ORBIT_SIGNAL_REVIEW") {
-    flags.push(tr(`Epochen-Astrometrie: Bahnsignal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Epoch astrometry: orbit signal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Astrométrie par époque : signal orbital P ≈ ${Math.round(dr4.epoch.best_period_days)} j`));
+  if (comparison.dr4PlanetCandidate) {
+    const id = (dr4.planetCandidates || []).map((p) => p.candidate_id).filter(Boolean).join(", ");
+    const period = (dr4.solutionPeriodsDays || []).find((p) => Number.isFinite(Number(p)));
+    const mass = Number(dr4.companionMassMaxSolar);
+    const details = [
+      period ? tr(`Bahn ≈ ${Math.round(period)} d`, `orbit ≈ ${Math.round(period)} d`, `orbite ≈ ${Math.round(period)} j`) : "",
+      Number.isFinite(mass) && mass > 0 ? tr(`Begleiter ≤ ${(mass * MJUP_PER_MSUN).toFixed(1).replace(".", ",")} Jupitermassen`, `companion ≤ ${(mass * MJUP_PER_MSUN).toFixed(1)} Jupiter masses`, `compagnon ≤ ${(mass * MJUP_PER_MSUN).toFixed(1).replace(".", ",")} masses de Jupiter`) : ""
+    ].filter(Boolean).join(", ");
+    flags.push(tr("Gaia-DR4-Exoplanetenkandidat", "Gaia DR4 exoplanet candidate", "candidat exoplanète Gaia DR4") + (id ? ` ${id}` : "") + (details ? ` (${details})` : ""));
   }
+  if ((dr4.solutionTables || []).includes("nss_resolved_pair")) {
+    flags.push(tr("Gaia trennt einen nahen Nachbarstern: Transitquelle prüfen", "Gaia resolves a close neighbour star: check the transit source", "Gaia sépare une étoile voisine proche : vérifier la source du transit"));
+  }
+  if (dr4.epoch?.status === "ORBIT_SIGNAL_REVIEW") {
+    const p = Math.round(dr4.epoch.best_period_days);
+    // A best period at the length of the measurement series is a long-term trend (acceleration), not a resolved orbit.
+    if (dr4.epoch.time_span_days && dr4.epoch.best_period_days >= 0.9 * dr4.epoch.time_span_days) {
+      flags.push(tr("Epochen-Astrometrie: Langzeittrend, Bahn nicht aufgelöst", "Epoch astrometry: long-term trend, orbit not resolved", "Astrométrie par époque : tendance à long terme, orbite non résolue"));
+    } else {
+      flags.push(tr(`Epochen-Astrometrie: Bahnsignal P ≈ ${p} d`, `Epoch astrometry: orbit signal P ≈ ${p} d`, `Astrométrie par époque : signal orbital P ≈ ${p} j`));
+    }
+  }
+  return flags;
+}
+
+// DR4 alone, for stars without a published DR3 review (survey detections).
+export function gaiaDr4Text(dr4, comparison) {
+  if (!dr4?.status) return "";
+  const label = pick(RELEASE_STATUS[dr4.status], dr4.status);
+  return [`Gaia DR4: ${label}`, ...gaiaFindings(comparison || {}, dr4)].join(" · ");
+}
+
+export function gaiaReleaseView(candidate) {
+  const comparison = gaiaReleaseComparison(candidate);
+  if (!comparison) return null;
+  const dr4 = candidate?.gaiaDr4 || {};
+  const flags = gaiaFindings(comparison, dr4);
   const ruwe = Number.isFinite(Number(dr4.ruwe)) && dr4.ruwe !== null ? ` · RUWE ${Number(dr4.ruwe).toFixed(2)}` : "";
   const label = pick(COMPARISON[comparison.status], comparison.status);
   const review = comparison.reviewRequired || comparison.gaiaEclipsingBinary;
