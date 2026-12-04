@@ -13,6 +13,10 @@ on:
         description: 'Measuring time per process in minutes'
         required: false
         default: '100'
+      measurements_run:
+        description: 'Only publish: take the measurements of this earlier run (ID, kept 3 days) instead of measuring'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -21,6 +25,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   measure:
+    if: ${{ !inputs.measurements_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 130
     strategy:
@@ -56,9 +61,9 @@ jobs:
 
   publish:
     needs: measure
-    if: always()
+    if: ${{ always() && needs.measure.result != 'cancelled' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45   # the quality control downloads its control light curves
     steps:
       - uses: actions/checkout@v6
         with:
@@ -73,6 +78,8 @@ jobs:
         with:
           pattern: validation-*
           path: parts
+          run-id: ${{ inputs.measurements_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Merge, rebuild assessments and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,8 +88,8 @@ jobs:
           [ -n "$parts" ] || { echo 'no measurements'; exit 1; }
           python3 main/validation_checks.py merge $parts
           python3 main/validation_checks.py publish
-          python3 main/quality_control.py --native
-          git checkout dashboard/quality-control-latest.json 2>/dev/null || true
+          # release gate: the rebuilt assessments must pass the scientific quality control
+          python3 main/quality_control.py --native --cache .qc-native --output "$RUNNER_TEMP/quality-control.json"
           git add main/data/validation_checks.json dashboard/candidates-summary.json dashboard/candidate-details
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

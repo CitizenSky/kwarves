@@ -31,6 +31,12 @@ def metrics():
     return published()[2]['analysisIntegration']['sources']['native_v3']['metrics']
 
 
+def established(m):
+    """Metrics with three detected events in two sectors (an established period)."""
+    events = [{'status': 'MEASURED', 'snr': 6.0, 'sector': s} for s in (34, 34, 35)]
+    return {**m, 'events': events}
+
+
 def record(m, centroid=None, activity=None, tessmag=11.0):
     return {'tic': TIC, 'version': V.MEASUREMENT_VERSION, 'checkedAtUtc': '2026-12-04T12:00:00+00:00', 'status': 'COMPLETE',
             'hypothesis': V.hypothesis(m), 'sectors': [34, 35], 'products': ['a_lc.fits'], 'tessmag': tessmag,
@@ -50,16 +56,35 @@ class Rules(unittest.TestCase):
         self.assertEqual(V.source_validation(record(m, {'status': 'NO_CENTROIDS'}))['reason'], 'NO_CENTROIDS')
 
     def test_activity_and_systematics(self):
-        m = metrics()
+        m = established(metrics())
         spotted = {'rotationDays': 3.6, 'amplitude': 5e-3, 'power': 0.6, 'noise': 1e-3}
-        self.assertEqual(V.activity_validation(record(m), 3.5632)['reason'], 'NO_CLEAR_MODULATION')
-        match = V.activity_validation(record(m, activity=spotted), 3.5632)
+        self.assertEqual(V.activity_validation(record(m), 3.5632, m)['reason'], 'NO_CLEAR_MODULATION')
+        match = V.activity_validation(record(m, activity=spotted), 3.5632, m)
         self.assertEqual((match['status'], match['flag']), ('FAILED', 'ACTIVITY_PERIOD_MATCH'))
-        self.assertEqual(V.activity_validation(record(m, activity=spotted), 7.19)['flag'], 'ACTIVITY_PERIOD_MATCH')   # 2 x rotation
-        unrelated = V.activity_validation(record(m, activity=spotted), 5.0)
+        self.assertEqual(V.activity_validation(record(m, activity=spotted), 7.19, m)['flag'], 'ACTIVITY_PERIOD_MATCH')   # 2 x rotation
+        unrelated = V.activity_validation(record(m, activity=spotted), 5.0, m)
         self.assertEqual((unrelated['status'], unrelated['reason']), ('PASS', 'ROTATION_UNRELATED'))
-        self.assertEqual(V.activity_validation(record(m), 13.75)['flag'], 'TESS_ORBIT_PERIOD')
-        self.assertEqual(V.activity_validation(record(m, activity={'rotationDays': None}), 5.0)['status'], 'NOT_VALIDATED')
+        self.assertEqual(V.activity_validation(record(m), 13.75, m)['flag'], 'TESS_ORBIT_PERIOD')
+        self.assertEqual(V.activity_validation(record(m, activity={'rotationDays': None}), 5.0, m)['status'], 'NOT_VALIDATED')
+
+
+    def test_activity_points_need_an_established_signal_in_rotation_range(self):
+        m = metrics()
+        single = {**m, 'events': [{'status': 'MEASURED', 'snr': 5.0, 'sector': 5}]}
+        r = record(m)
+        self.assertEqual(V.activity_validation(r, 3.0, single)['reason'], 'SIGNAL_NOT_ESTABLISHED')
+        good = established(m)
+        self.assertEqual(V.activity_validation(r, 3.0, good)['status'], 'PASS')
+        # one pair of consecutive sectors (54.8 d): periods from 15 d on are out of the rotation range
+        self.assertEqual(V.activity_validation(r, 14.29, good)['status'], 'PASS')
+        self.assertEqual(V.activity_validation(r, 16.0, good)['reason'], 'ROTATION_RANGE')
+        lone = {**r, 'sectors': [5, 30]}   # single sectors (27.4 d): only periods below 13.7 d
+        self.assertEqual(V.activity_validation(lone, 14.29, good)['reason'], 'ROTATION_RANGE')
+        self.assertEqual(V.activity_validation(lone, 12.0, good)['status'], 'PASS')
+        # a warning counts even for a weak signal
+        spotted = {**r, 'activity': {'rotationDays': 3.0, 'amplitude': 5e-3, 'power': 0.6, 'noise': 1e-3}}
+        self.assertEqual(V.activity_validation(spotted, 3.0, single)['flag'], 'ACTIVITY_PERIOD_MATCH')
+        self.assertEqual(V.rotation_baseline([34, 35, 36, 61]), 3 * 27.4)
 
 
 class Assessment(unittest.TestCase):
