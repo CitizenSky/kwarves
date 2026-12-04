@@ -68,6 +68,13 @@ class GaiaReleaseTest(unittest.TestCase):
         self.assertEqual(result['gaiaTransitPeriodMatch']['factor'], 1.0)
         self.assertIsNone(period_match(3.0, [3.5]))
 
+    def test_companion_orbit_at_the_transit_period_points_to_a_binary(self):
+        orbit = {'status': 'NSS_SOLUTION_REPORTED', 'nss_solutions': [{'period_days': 2.1305}]}
+        result = compare_releases(None, orbit, transit_period=2.130514)
+        self.assertEqual(result['companionOrbitPeriodMatch']['factor'], 1.0)
+        self.assertTrue(result['reviewRequired'])
+        self.assertIsNone(compare_releases(None, orbit, transit_period=1.19)['companionOrbitPeriodMatch'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -287,18 +287,19 @@ function renderContextStrip(candidate) {
   }
   const rv = rvFeasibilityView(candidate);
   const measured = rvMeasurementLabel(candidate);
-  if (rv) tiles.push(["RV", rv.summary, [rv.title, measured ? `${tr("Messung", "Measurement", "Mesure")}: ${measured}` : ""].filter(Boolean).join(" · "), `rv-badge ${rv.className}`]);
+  if (rv) tiles.push([tr("RV-Messbarkeit (Prognose)", "RV feasibility (prediction)", "Faisabilité VR (prévision)"), `${rv.summary}${rv.reason ? ` · ${rv.reason}` : ""}`, [rv.title, measured ? `${tr("Messung", "Measurement", "Mesure")}: ${measured}` : ""].filter(Boolean).join(" · "), `rv-badge ${rv.className}`]);
   const spectrographs = rvInstrumentsView(candidate);
   if (spectrographs) tiles.push([tr("RV-Spektrograf", "RV spectrograph", "Spectrographe VR"), spectrographs.summary,
     `${spectrographs.title} · ${tr("Beste Höhe im Meridian aus der Deklination; Luftmasse ≤ 2 gilt als beobachtbar", "Best altitude at culmination from the declination; airmass ≤ 2 counts as observable", "Hauteur maximale au méridien d’après la déclinaison ; masse d’air ≤ 2 considérée observable")}`, ""]);
   const dace = daceRvView(candidate);
-  if (dace?.hasData) tiles.push([tr("RV-Archiv (DACE)", "RV archive (DACE)", "Archive VR (DACE)"), `${dace.summary}${dace.flagsText ? ` · ${dace.flagsText}` : ""}`, dace.title, dace.warning ? "rv-badge rv-orange" : ""]);
+  if (dace) tiles.push([tr("RV-Messungen (Archiv)", "RV measurements (archive)", "Mesures VR (archive)"), dace.text, dace.title, dace.warning ? "rv-badge rv-orange" : ""]);
   const single = singleTransitView(candidate);
   if (single) tiles.push([tr("Einzeltransit", "Single transit", "Transit unique"), single.summary, [single.title, single.eventText].filter(Boolean).join(" · "), `single-badge ${single.className}`]);
   const ffi = ffiCheckView(candidate);
   if (ffi) tiles.push([tr("FFI-Prüfung", "FFI check", "Contrôle FFI"), [ffi.label, ...ffi.details].join(" · "), ffi.title, `ffi-badge ${ffi.className}`]);
   const gaia = gaiaReleaseView(candidate);
-  if (gaia) tiles.push(["Gaia DR3 | DR4", `${gaia.dr3Label} | ${gaia.dr4Label}`, gaia.title, `gaia-badge ${gaia.className}`]);
+  if (gaia) tiles.push([tr("Gaia (Begleiter)", "Gaia (companions)", "Gaia (compagnons)"), [gaia.label, ...gaia.flags].join(" · "),
+    `DR3: ${gaia.dr3Label} · DR4: ${gaia.dr4Label} · ${gaia.title}`, `gaia-badge ${gaia.className}`]);
   const plato = platoView(candidate);
   if (plato) tiles.push(["PLATO", plato.observed ? [plato.summary.split(" · ").slice(1).join(" · "), plato.earthText].filter(Boolean).join(" · ") || plato.label : plato.label, plato.title, `plato-badge ${plato.className}`]);
   if (!tiles.length) return "";

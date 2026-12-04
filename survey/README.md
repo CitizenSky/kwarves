@@ -61,13 +61,24 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      `NO_NATIVE_PRODUCTS`.
    - Ergebnis: `survey/data/native_assessments.json`. Ein Eintrag wird wiederverwendet, solange
      Signal, Sektoren und Photometrie-Kern gleich bleiben.
-7. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
+7. **`survey/context_checks.py`**: Gaia DR4 und öffentliche Archiv-RVs (DACE) für jeden Fund, mit
+   denselben Abfragen wie bei den Matrix-Kandidaten (`special/run_all_gaia_dr4.py`,
+   `special/harpsn/dace_rv_crossmatch.py`).
+   - Abgefragt werden neue Funde und Funde, deren letzte Prüfung älter als 30 Tage ist.
+   - Ein ausgefallenes Archiv wird gemeldet und im nächsten Lauf erneut versucht; es gilt nie als
+     „nichts gefunden“.
+   - Eine Gaia-Begleiterbahn mit der Transitperiode (auch doppelt oder halb) wird als Warnung
+     „wahrscheinlich Doppelstern“ angezeigt.
+   - Ergebnis: `survey/data/context_checks.json`. Keine Evidenzpunkte.
+8. **`main/publish_survey_detections.py`**: übernimmt die Funde ins Dashboard
    (`dashboard/survey-detections.json`, Ansicht „Survey“ unterhalb der Kandidatenliste).
    - Pro Fund: Stern, stärkstes Signal (Kandidat vor Prüffall, dann nach SNR), alle Signale,
      Einzeltransit-Ergebnis mit Periodenbereich und HZ-Anteil.
    - Die HZ-Klasse nutzt die gemeinsame Definition (`main/habitable_zone.py`) mit der TIC-Masse
      des Sterns, inklusive HZ-Grenzfall. Dazu kommt die Erdähnlichkeit.
    - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
+   - Gaia DR4 und Archiv-RVs stehen als Klartext in der Spalte „Hinweise“, oder dort steht „noch
+     nicht geprüft“.
    - Evidenzpunkte zählen nur, wenn die Nachprüfung zum aktuellen Photometrie-Kern und zum
      veröffentlichten Signal passt (sonst `OUTDATED_CORE` bzw. `OUTDATED_SIGNAL`, 0 Punkte). Die
      Punkte entstehen wie der `evidenceScore` der Matrix über `candidate_assessment.assess_candidate`
