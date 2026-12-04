@@ -45,3 +45,17 @@ publishes newly available TESS sectors for monitored targets and reports new
 Gaia source catalogues in the run log. Transit analysis, full matrix builds,
 and Gaia source cross-matching use the local science pipeline. The root
 `index.html` redirects to `dashboard/index.html`.
+
+### Generated dashboard data
+
+`dashboard/lightcurves/` and `dashboard/candidate-details/` are not on `main`. They live on the
+`dashboard-data` branch, which always holds just the current state as one commit, so the
+repository does not grow with every run. Fetch them after cloning and publish them after a local
+pipeline run:
+
+```sh
+python3 dashboard/data_branch.py pull                     # fill both folders
+python3 dashboard/data_branch.py push -m "What changed"   # publish your changes
+```
+
+`dashboard/auto_update_and_publish.py` and the workflows do both steps themselves.
