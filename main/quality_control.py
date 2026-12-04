@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from photometry_v3 import VERSION,CONFIG,prepare,assess,phase
 from reassess_v3 import load_product,save
-from candidate_assessment import assess_candidate
+from validation_checks import assess_with_checks, checks_for
 
 SCRIPTS=Path(__file__).resolve().parents[1]
 
@@ -96,7 +96,7 @@ def data_checks():
         native=sources.get('native_v3',{})
         if native_expected:valid=valid and native.get('status')=='CURRENT'
         if native.get('status')=='CURRENT':
-            m=native['metrics'];assessment=assess_candidate(m)
+            m=native['metrics'];assessment=assess_with_checks(m,checks_for(c['tic'],m))
             if completed:
                 archived=c.get('candidateAssessment',{})
                 valid=valid and c.get('catalogueStatus')=='CONFIRMED_PLANET' and c['evidenceScore']==100 and c['matrixColor']=='DARK_GREEN'
