@@ -17,7 +17,7 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/index-B7WRhAxG.js"></script>
+    <script type="module" crossorigin src="./assets/index-CLaK8Uck.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-fsshuraM.css">
   </head>
   <body>
@@ -42,10 +42,6 @@
           <button type="button" title="Analyse" data-nav-target="treePanel">
             <i data-lucide="search"></i>
             <span>Analyse</span>
-          </button>
-          <button type="button" title="Survey" data-nav-target="surveyPanel">
-            <i data-lucide="radar"></i>
-            <span>Survey</span>
           </button>
           <button type="button" title="TESS" data-nav-target="tessPanel">
             <i data-lucide="sun-medium"></i>
@@ -335,13 +331,6 @@
                   <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
                   <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
                   <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
-                </details>
-                <details class="panel completed-archive survey-archive" id="surveyPanel" open>
-                  <summary><span data-i18n="survey_title">K-Zwerg-Survey</span></summary>
-                  <p class="mini" data-i18n="survey_note">Suche über alle K-Zwerge bis 500 Lj. Neue Signale erscheinen nicht hier, sondern gehen über die Matrix in die Kandidatenliste und durchlaufen dort dieselben Prüfungen wie alle Kandidaten.</p>
-                  <p class="mini" id="surveyProgress"></p>
-                  <p class="mini" id="surveyFinds"></p>
-                  <div id="surveyCompleteness"></div>
                 </details>
           <!-- C-H) Detail Sections -->
 

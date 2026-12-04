@@ -71,8 +71,8 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      „wahrscheinlich Doppelstern“ angezeigt.
    - Ergebnis: `survey/data/context_checks.json`. Keine Evidenzpunkte.
 8. **`main/publish_survey_detections.py`**: schreibt die Funde nach `dashboard/survey-detections.json`.
-   Das Dashboard listet sie nicht mehr einzeln. Der Bereich „K-Zwerg-Survey“ zeigt nur den Fortschritt,
-   wie viele Signale gefunden wurden und die Vollständigkeitstabelle.
+   Diese Datei ist nur noch Datensatz: Das Dashboard zeigt keinen eigenen Survey-Bereich. Neue Signale
+   erscheinen erst über die Matrix (Schritt 9) als normale Kandidaten.
    - Pro Fund: Stern, stärkstes Signal (Kandidat vor Prüffall, dann nach SNR), alle Signale,
      Einzeltransit-Ergebnis, HZ-Klasse, Katalogabgleich, Gaia DR4, Archiv-RVs, native Nachprüfung.
    - Sterne, die inzwischen einen Matrix-Kandidaten haben, werden ausgelassen.
@@ -116,12 +116,12 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
 
 | Punkt | Was | Wo |
 |---|---|---|
-| Kataloge | Jeder Fund wird mit dem NASA Exoplanet Archive (bestätigte Planeten), der TOI-Liste und dem TESS-Doppelsternkatalog (Prša et al. 2022, VizieR) abgeglichen. Gleiche Periode, doppelte oder halbe Periode zählen als dasselbe Objekt. Einzeltransite werden mit den Ephemeriden verglichen (±0,15 d). Das Ergebnis steht als Klartext unter dem Status: „Bekannter Planet: …“, „Bekannter TESS-Kandidat TOI …“, „Bekannter Fehlalarm …“, „Neu bei bekanntem System …“ oder „Neu: in keinem Katalog“. Bekannte Funde stehen innerhalb ihres Status hinter den neuen. | `catalogs.py`, `context_checks.py` |
-| Vollständigkeit | Künstliche Transits (0,7–4 R⊕, 0,5–200 d) in echten Lichtkurven von Sternen ohne Signal, gesucht mit der unveränderten Suche. Die Tabelle „Anteil gefunden nach Radius und Periode“ steht im Survey-Bereich. Monatlich in 12 parallelen Jobs (`survey-injection.yml`). Keine Beweispunkte. | `injection_recovery.py` |
+| Kataloge | Jeder Fund wird mit dem NASA Exoplanet Archive (bestätigte Planeten), der TOI-Liste und dem TESS-Doppelsternkatalog (Prša et al. 2022, VizieR) abgeglichen. Gleiche Periode, doppelte oder halbe Periode zählen als dasselbe Objekt. Einzeltransite werden mit den Ephemeriden verglichen (±0,15 d). Der Abgleich entscheidet, welche Signale in die Matrix übernommen werden (nur neue). | `catalogs.py`, `context_checks.py` |
+| Vollständigkeit | Künstliche Transits (0,7–4 R⊕, 0,5–200 d) in echten Lichtkurven von Sternen ohne Signal, gesucht mit der unveränderten Suche. Ergebnis in `dashboard/survey-completeness.json` und `survey/data/injection_recovery.json` (nicht im Dashboard angezeigt). Monatlich in 12 parallelen Jobs (`survey-injection.yml`). Keine Beweispunkte. | `injection_recovery.py` |
 | Parallele Jobs | Die Suche läuft in 8 parallelen Jobs (Stern `tic % 8`), die native Nachprüfung in 4. Am Ende startet jeder Lauf den nächsten selbst, solange Sterne übrig sind; der 6-Stunden-Cron bleibt als Reserve. | `survey.yml`, `run_survey.py merge/queue` |
 | Aktive Sterne | Rotation (Lomb-Scargle, 0,3–15 d) wird gemessen. Bei schneller Rotation (≤ 8 d, deutliche Amplitude) werden 3 Rotationsharmonische mit langsam veränderlicher Amplitude abschnittsweise herausgerechnet; kurze Transite werden in dieser Lichtkurve gesucht. | `search.py` |
 | Lichtschwerpunkt | Bei SPOC-Daten wird geprüft, ob sich der Lichtschwerpunkt im Transit verschiebt (≥ 7″ und p < 10⁻⁴): dann kommt das Signal vermutlich von einem Nachbarstern („Lichtschwerpunkt wandert“). | `search.py` |
-| Einzeltransit-Periode | Die Periode aus Transitdauer und Datenlücken wurde schon vorher berechnet; sie steht jetzt auch im Dashboard. | `main/single_transit_search.py` |
+| Einzeltransit-Periode | Die Periode aus Transitdauer und Datenlücken wurde schon vorher berechnet; sie steht in den Survey-Daten (`singleTransit.period`). | `main/single_transit_search.py` |
 | Suchreihenfolge | Neue Sterne zuerst, geordnet nach dem erwarteten SNR einer Erde in der habitablen Zone; danach der zweite Durchgang über Sterne mit älterer Suchversion. | `priority.py` |
 
 ## Ergebnisstatus pro Stern
@@ -149,7 +149,8 @@ python3 survey/run_survey.py search --workers 6 --max-distance 150   # nächste 
 python3 survey/run_survey.py search --workers 6                      # danach alle
 python3 survey/run_survey.py status
 python3 survey/run_survey.py export
-python3 main/publish_survey_detections.py   # ins Dashboard übernehmen
+python3 main/publish_survey_detections.py   # Survey-Datensatz schreiben
+python3 main/import_survey_candidates.py     # Probelauf: was in die Matrix käme
 ```
 
 - Abbrechen mit Ctrl-C ist jederzeit möglich. Fertige Sterne bleiben gespeichert, und der
