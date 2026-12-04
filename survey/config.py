@@ -66,3 +66,7 @@ ACTIVITY_SEGMENT_PER_DURATION = 10.0  # prewhitened search only for durations <=
 TESS_PIXEL_ARCSEC = 21.0
 CENTROID_P_VALUE = 1e-4          # combined chi-square of all sectors
 CENTROID_MIN_OFFSET_ARCSEC = 7.0 # implied source distance; below a third of a pixel it is the target itself
+CENTROID_PERMUTATIONS = 1000     # phases without a transit for the empirical false-alarm level
+CENTROID_PERMUTATION_P = 0.003   # the hypothesis must beat 99.7 % of them (calibrated on confirmed planets
+                                 # and fake epochs: 0 of 320 fake epochs below 0.0025)
+CENTROID_MIN_PERMUTATIONS = 200  # fewer usable phases (very short periods): chi-square p-value alone

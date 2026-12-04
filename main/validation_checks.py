@@ -7,12 +7,14 @@ them with measurements on the original TESS light curves (SPOC / TESS-SPOC, the 
 reassessment), using the same code as the K-dwarf survey (survey/search.py):
 
   source_localization   flux-weighted centroid during the transits (centroid_shift)
-      PASS           no significant in-transit motion, and the 3-sigma limit of the implied source
-                     distance is <= one TESS pixel (21"): an eclipse on a neighbour star further away
-                     would have moved the centroid. Neighbours within one pixel are not excluded.
+      PASS           no hint of in-transit motion (permutation p >= 0.05), and the detection limit of
+                     the implied source distance is <= one TESS pixel (21"): an eclipse on a neighbour
+                     star further away would have moved the centroid. Closer neighbours are not excluded.
       FAILED         significant motion: the dimming source is probably a neighbour star
                      (flag CENTROID_SHIFT_REVIEW)
-      NOT_VALIDATED  no centroids, saturated star, or signal too weak for the test
+      NOT_VALIDATED  no centroids, saturated star, signal too weak, or a marginal shift
+    Significance and limit come from 1000 phases without a transit (survey/search.centroid_shift);
+    the plain chi-square p-value is far too optimistic for the correlated centroid noise.
 
   activity_systematics  rotation / spot modulation (activity) and the TESS orbit
       PASS           the transit period is not the rotation period (or 2x, 3x, 1/2, 1/3 of it) of a
@@ -56,10 +58,11 @@ from candidate_assessment import assess_candidate  # noqa: E402
 
 CHECKS = ROOT / 'main' / 'data' / 'validation_checks.json'
 DASHBOARD = ROOT / 'dashboard'
-MEASUREMENT_VERSION = 1
+MEASUREMENT_VERSION = 2       # 2: centroid test calibrated with phases without a transit
 NATIVE_PROVIDERS = ('SPOC', 'TESS-SPOC')
 
 PIXEL_ARCSEC = 21.0             # source test must exclude neighbours beyond one TESS pixel
+MARGINAL_SHIFT_P = 0.05         # a hint of a shift (permutation p below this) earns no points either
 SATURATION_TMAG = 6.8           # brighter stars bleed over many pixels: the centroid says nothing
 ROTATION_MIN_POWER = 0.2        # Lomb-Scargle power of a clear modulation
 ROTATION_MIN_AMPLITUDE_NOISE = 3.0
@@ -110,7 +113,8 @@ def raw_record(tic: Any, path: Path = CHECKS) -> dict | None:
 def checks_for(tic: Any, metrics: dict, path: Path = CHECKS) -> dict | None:
     """The measurement for this TIC, if it was made for the current native transit hypothesis."""
     record = raw_record(tic, path)
-    if not record or record.get('status') != 'COMPLETE' or record.get('hypothesis') != hypothesis(metrics):
+    if not record or record.get('status') != 'COMPLETE' or record.get('version') != MEASUREMENT_VERSION \
+            or record.get('hypothesis') != hypothesis(metrics):
         return None
     return record
 
@@ -126,7 +130,8 @@ def _ratio_match(period: float, base: float, factors, tolerance: float) -> float
 
 def source_validation(record: dict) -> dict:
     centroid = record.get('centroid') or {}
-    out = {'maximum': 10, 'points': 0, 'measured': {k: centroid.get(k) for k in ('status', 'pValue', 'sectors', 'offsetArcsec', 'limitArcsec')}}
+    out = {'maximum': 10, 'points': 0, 'measured': {k: centroid.get(k) for k in
+                                                    ('status', 'pValue', 'permutationP', 'sectors', 'offsetArcsec', 'limitArcsec')}}
     tessmag = record.get('tessmag')
     if centroid.get('status') == 'SHIFT':
         return {**out, 'status': 'FAILED', 'reason': 'CENTROID_SHIFT', 'flag': 'CENTROID_SHIFT_REVIEW'}
@@ -137,6 +142,8 @@ def source_validation(record: dict) -> dict:
     limit = centroid.get('limitArcsec')
     if limit is None or limit > PIXEL_ARCSEC:
         return {**out, 'status': 'NOT_VALIDATED', 'reason': 'NOT_SENSITIVE'}
+    if (centroid.get('permutationP') or 1.0) < MARGINAL_SHIFT_P:
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'MARGINAL_SHIFT'}
     return {**out, 'status': 'PASS', 'points': 10, 'reason': 'NO_CENTROID_SHIFT'}
 
 

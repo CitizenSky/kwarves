@@ -318,6 +318,28 @@ class PeriodicSearch(unittest.TestCase):
         self.assertIn('CENTROID_SHIFT_REVIEW', record['signals'][0]['flags'])
         self.assertEqual(record['signals'][0]['status'], 'REVIEW')
 
+    def test_centroid_jumps_are_no_shift(self):
+        # correlated centroid noise: short excursions (momentum dumps, scattered light) all over the
+        # sector, one of them inside a transit. The chi-square alone calls this a shift; the phases
+        # without a transit show such excursions are common, so it is not one.
+        planet = (3.4567, 1003.2, 0.09, 1.5e-3)
+        rng = np.random.default_rng(7)
+        products = []
+        for start, number in ((1000.0, 1), (1027.0, 2)):
+            product = sector(start, number, transits=[planet])
+            t = product['time']
+            col, row = rng.normal(0, 2e-3, len(t)), rng.normal(0, 2e-3, len(t))
+            centres = list(rng.uniform(start, start + 26.0, 40)) + [planet[1] + planet[0] * (number - 1) * 8]
+            for centre in centres:
+                hit = np.abs(t - centre) < 0.05
+                col[hit] += rng.choice([-1, 1]) * 0.01
+                row[hit] += rng.choice([-1, 1]) * 0.01
+            products.append({**product, 'centroid': (col, row)})
+        result = S.centroid_shift(S.flatten(products), *planet)
+        self.assertLess(result['pValue'], C.CENTROID_P_VALUE)          # the plain test would warn
+        self.assertGreater(result['permutationP'], C.CENTROID_PERMUTATION_P)
+        self.assertEqual(result['status'], 'NO_SIGNIFICANT_SHIFT')
+
     def test_no_products_is_no_data(self):
         self.assertEqual(S.search_products([], self.STAR)['status'], 'NO_DATA')
 

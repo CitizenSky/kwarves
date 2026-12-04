@@ -55,6 +55,20 @@ class Rules(unittest.TestCase):
         self.assertEqual(V.source_validation(record(m, tessmag=5.5))['reason'], 'SATURATED_STAR')
         self.assertEqual(V.source_validation(record(m, {'status': 'NO_CENTROIDS'}))['reason'], 'NO_CENTROIDS')
 
+    def test_marginal_shift_and_old_measurements(self):
+        m = metrics()
+        marginal = V.source_validation(record(m, {'status': 'NO_SIGNIFICANT_SHIFT', 'permutationP': 0.02, 'offsetArcsec': 17.0, 'limitArcsec': 18.0}))
+        self.assertEqual((marginal['status'], marginal['reason'], marginal['points']), ('NOT_VALIDATED', 'MARGINAL_SHIFT', 0))
+        self.assertNotIn('flag', marginal)
+        clean = V.source_validation(record(m, {'status': 'NO_SIGNIFICANT_SHIFT', 'permutationP': 0.4, 'offsetArcsec': 1.0, 'limitArcsec': 15.0}))
+        self.assertEqual(clean['status'], 'PASS')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'checks.json'
+            path.write_text(json.dumps({'checks': {str(TIC): {**record(m), 'version': V.MEASUREMENT_VERSION - 1}}}))
+            V._load.cache_clear()
+            self.assertIsNone(V.checks_for(TIC, m, path))   # miscalibrated older measurements no longer count
+        V._load.cache_clear()
+
     def test_activity_and_systematics(self):
         m = established(metrics())
         spotted = {'rotationDays': 3.6, 'amplitude': 5e-3, 'power': 0.6, 'noise': 1e-3}
