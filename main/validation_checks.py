@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""Source localisation and activity checks for the matrix candidates (validation points).
+
+The assessment policy (candidate_assessment.py) reserves 40 validation points, 10 each for transit
+morphology, source localisation, activity/systematics and sector repetition. This module fills two of
+them with measurements on the original TESS light curves (SPOC / TESS-SPOC, the sectors of the native
+reassessment), using the same code as the K-dwarf survey (survey/search.py):
+
+  source_localization   flux-weighted centroid during the transits (centroid_shift)
+      PASS           no significant in-transit motion, and the 3-sigma limit of the implied source
+                     distance is <= one TESS pixel (21"): an eclipse on a neighbour star further away
+                     would have moved the centroid. Neighbours within one pixel are not excluded.
+      FAILED         significant motion: the dimming source is probably a neighbour star
+                     (flag CENTROID_SHIFT_REVIEW)
+      NOT_VALIDATED  no centroids, saturated star, or signal too weak for the test
+
+  activity_systematics  rotation / spot modulation (activity) and the TESS orbit
+      PASS           the transit period is not the rotation period (or 2x, 3x, 1/2, 1/3 of it) of a
+                     clear modulation, and not the 13.7-d TESS orbit (or 2x, 1/2)
+      FAILED         flag ACTIVITY_PERIOD_MATCH or TESS_ORBIT_PERIOD
+      NOT_VALIDATED  too few data points
+
+The measurements are stored per TIC with the transit hypothesis they were made for
+(main/data/validation_checks.json); a record counts only while the native hypothesis (period, epoch,
+duration) is unchanged. The rules above are applied when the assessment is built, so a change of the
+rules needs no new measurement.
+
+  run      measure (one job of several: --shard i/N), write a part file
+  merge    combine the part files into main/data/validation_checks.json
+  publish  rebuild the assessments in the published dashboard files (summary, details)
+
+Used by merge_candidate_analyses.integrate (matrix run on the Mac) and quality_control.py.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import math
+import shutil
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from candidate_assessment import assess_candidate  # noqa: E402
+
+CHECKS = ROOT / 'main' / 'data' / 'validation_checks.json'
+DASHBOARD = ROOT / 'dashboard'
+MEASUREMENT_VERSION = 1
+NATIVE_PROVIDERS = ('SPOC', 'TESS-SPOC')
+
+PIXEL_ARCSEC = 21.0             # source test must exclude neighbours beyond one TESS pixel
+SATURATION_TMAG = 6.8           # brighter stars bleed over many pixels: the centroid says nothing
+ROTATION_MIN_POWER = 0.2        # Lomb-Scargle power of a clear modulation
+ROTATION_MIN_AMPLITUDE_NOISE = 3.0
+PERIOD_MATCH = 0.03             # relative distance of the transit period to k x rotation (k = 1/3 .. 3)
+TESS_ORBIT_DAYS = 13.7
+ORBIT_MATCH = 0.02
+BLEND_ACTIVITY_PENDING = 'NATIVE_BLEND_ACTIVITY_VALIDATION_PENDING'
+FAILURE_TEXT = {   # plain sentences in the decision reason (translated in dashboard/src/logic/pipelineText.js)
+    'CENTROID_SHIFT_REVIEW': 'Lichtschwerpunkt wandert während der Transits: Quelle vermutlich ein Nachbarstern.',
+    'ACTIVITY_PERIOD_MATCH': 'Transitperiode passt zur Rotationsperiode des Sterns: Absenkungen können von Sternflecken stammen.',
+    'TESS_ORBIT_PERIOD': 'Periode entspricht der TESS-Umlaufperiode: Verdacht auf einen Instrumenteneffekt.'}
+
+
+def policy_hash() -> str:
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
+def hypothesis(metrics: dict) -> dict | None:
+    search = metrics.get('search') or {}
+    try:
+        return {k: round(float(search[k]), 6) for k in ('period', 'epoch', 'duration')}
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+@lru_cache(maxsize=4)
+def _load(path: Path) -> dict:
+    if not path.is_file():
+        return {}
+    return json.loads(path.read_text(encoding='utf-8')).get('checks') or {}
+
+
+def raw_record(tic: Any, path: Path = CHECKS) -> dict | None:
+    try:
+        return _load(Path(path)).get(str(int(tic)))
+    except (TypeError, ValueError):
+        return None
+
+
+def checks_for(tic: Any, metrics: dict, path: Path = CHECKS) -> dict | None:
+    """The measurement for this TIC, if it was made for the current native transit hypothesis."""
+    record = raw_record(tic, path)
+    if not record or record.get('status') != 'COMPLETE' or record.get('hypothesis') != hypothesis(metrics):
+        return None
+    return record
+
+
+# ------------------------------------------------------------------------------------ rules
+
+def _ratio_match(period: float, base: float, factors, tolerance: float) -> float | None:
+    for k in factors:
+        if base > 0 and abs(period - k * base) <= tolerance * k * base:
+            return k
+    return None
+
+
+def source_validation(record: dict) -> dict:
+    centroid = record.get('centroid') or {}
+    out = {'maximum': 10, 'points': 0, 'measured': {k: centroid.get(k) for k in ('status', 'pValue', 'sectors', 'offsetArcsec', 'limitArcsec')}}
+    tessmag = record.get('tessmag')
+    if centroid.get('status') == 'SHIFT':
+        return {**out, 'status': 'FAILED', 'reason': 'CENTROID_SHIFT', 'flag': 'CENTROID_SHIFT_REVIEW'}
+    if tessmag is not None and tessmag < SATURATION_TMAG:
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'SATURATED_STAR'}
+    if centroid.get('status') != 'NO_SIGNIFICANT_SHIFT':
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'NO_CENTROIDS'}
+    limit = centroid.get('limitArcsec')
+    if limit is None or limit > PIXEL_ARCSEC:
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'NOT_SENSITIVE'}
+    return {**out, 'status': 'PASS', 'points': 10, 'reason': 'NO_CENTROID_SHIFT'}
+
+
+def activity_validation(record: dict, period: float) -> dict:
+    activity = record.get('activity') or {}
+    out = {'maximum': 10, 'points': 0, 'measured': {k: activity.get(k) for k in ('rotationDays', 'amplitude', 'power', 'noise')}}
+    orbit = _ratio_match(period, TESS_ORBIT_DAYS, (1, 2, 0.5), ORBIT_MATCH)
+    if orbit is not None:
+        return {**out, 'status': 'FAILED', 'reason': 'TESS_ORBIT_PERIOD', 'flag': 'TESS_ORBIT_PERIOD', 'factor': orbit}
+    rotation = activity.get('rotationDays')
+    if rotation is None:
+        return {**out, 'status': 'NOT_VALIDATED', 'reason': 'TOO_FEW_POINTS'}
+    noise = activity.get('noise') or 0
+    modulated = (activity.get('power') or 0) >= ROTATION_MIN_POWER and \
+        (activity.get('amplitude') or 0) >= ROTATION_MIN_AMPLITUDE_NOISE * noise and noise > 0
+    match = _ratio_match(period, rotation, (1, 2, 3, 0.5, 1 / 3), PERIOD_MATCH) if modulated else None
+    if match is not None:
+        return {**out, 'status': 'FAILED', 'reason': 'ROTATION_PERIOD_MATCH', 'flag': 'ACTIVITY_PERIOD_MATCH',
+                'factor': round(match, 4), 'modulated': True}
+    return {**out, 'status': 'PASS', 'points': 10, 'reason': 'ROTATION_UNRELATED' if modulated else 'NO_CLEAR_MODULATION',
+            'modulated': bool(modulated)}
+
+
+def assess_with_checks(metrics: dict, record: dict | None) -> dict:
+    """candidate_assessment.assess_candidate, with source localisation and activity filled from a
+    measurement record. Without a record the result is exactly assess_candidate."""
+    assessment = assess_candidate(metrics)
+    if not record:
+        return assessment
+    a = copy.deepcopy(assessment)
+    period = float(metrics['search']['period'])
+    a['validations']['source_localization'] = source_validation(record)
+    a['validations']['activity_systematics'] = activity_validation(record, period)
+    pending = {k.upper() + '_PENDING' for k in a['validations']}
+    flags = [f for f in a['reviewFlags'] if f not in pending]
+    flags += [k.upper() + '_PENDING' for k, v in a['validations'].items() if v['status'] != 'PASS']
+    flags += [v['flag'] for v in a['validations'].values() if v.get('flag')]
+    a['reviewFlags'] = flags
+    a['validationPoints'] = sum(v['points'] for v in a['validations'].values())
+    a['score'] = round(a['signalPoints'] + a['validationPoints'], 1)
+    a['status'] = 'VALIDATION_PENDING' if flags else 'CHECKS_COMPLETE'
+    a['externalChecks'] = {'policySha256': policy_hash(), 'measuredAtUtc': record.get('checkedAtUtc'),
+                           'measurementVersion': record.get('version'), 'products': record.get('products')}
+    return a
+
+
+def failure_text(assessment: dict | None) -> str:
+    """' '-prefixed plain sentences for failed checks ('' if none)."""
+    flags = (assessment or {}).get('reviewFlags') or []
+    return ''.join(' ' + text for flag, text in FAILURE_TEXT.items() if flag in flags)
+
+
+def blend_activity_resolved(assessment: dict) -> bool:
+    v = assessment.get('validations') or {}
+    return all((v.get(k) or {}).get('status') == 'PASS' for k in ('source_localization', 'activity_systematics'))
+
+
+def merged_flags(old_flags: list, old: dict, new: dict) -> list:
+    """Review flags of the integrated analysis after replacing the assessment old by new."""
+    flags = [f for f in old_flags or [] if f not in set(old.get('reviewFlags') or [])]
+    flags += new['reviewFlags']
+    if blend_activity_resolved(new):
+        flags = [f for f in flags if f != BLEND_ACTIVITY_PENDING]
+    elif BLEND_ACTIVITY_PENDING in (old_flags or []):
+        flags.append(BLEND_ACTIVITY_PENDING)
+    return sorted(set(flags))
+
+
+# ------------------------------------------------------------------------------- measurement
+
+def targets(summary_path: Path = DASHBOARD / 'candidates-summary.json') -> list[dict]:
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    out = []
+    for row in summary['candidates']:
+        if row.get('investigationStatus') == 'COMPLETED_CONFIRMED':
+            continue
+        detail = json.loads((summary_path.parent / row['detailsPath']).read_text(encoding='utf-8'))
+        native = ((detail.get('analysisIntegration') or {}).get('sources') or {}).get('native_v3') or {}
+        m = native.get('metrics') or {}
+        h = hypothesis(m)
+        if native.get('status') != 'CURRENT' or h is None:
+            continue
+        out.append({'tic': int(row['tic']), 'hypothesis': h, 'depth': m.get('depth'),
+                    'sectors': sorted({int(p['sector']) for p in m.get('products') or [] if p.get('sector') is not None})})
+    return out
+
+
+def reusable(old: dict | None, target: dict) -> bool:
+    return bool(old) and old.get('status') in ('COMPLETE', 'NO_PRODUCTS') and old.get('version') == MEASUREMENT_VERSION \
+        and old.get('hypothesis') == target['hypothesis'] and old.get('sectors') == target['sectors']
+
+
+def measure(target: dict, observations: list[dict], work: Path) -> dict:
+    import inventory as I
+    import search as S
+    base = {'tic': target['tic'], 'version': MEASUREMENT_VERSION, 'checkedAtUtc': now(),
+            'hypothesis': target['hypothesis'], 'sectors': target['sectors']}
+    chosen = [o for o in observations if o['provider'] in NATIVE_PROVIDERS and o['sector'] in target['sectors']]
+    files = I.product_files(chosen)
+    if not files:
+        return {**base, 'status': 'NO_PRODUCTS'}
+    folder = work / f"TIC_{target['tic']}"
+    try:
+        products = []
+        for f in files:
+            try:
+                products.append(S.load_product(I.download(f, folder), target['tic']))
+            except ValueError:
+                continue
+        if not products:
+            return {**base, 'status': 'NO_PRODUCTS'}
+        h, depth = target['hypothesis'], target['depth']
+        activity = S.activity(products)
+        flat = S.flatten(products)
+        centroid = S.centroid_shift(flat, h['period'], h['epoch'], h['duration'], depth if depth and depth > 0 else None)
+        tessmag = next((p['tessmag'] for p in products if p.get('tessmag') is not None), None)
+        return {**base, 'status': 'COMPLETE', 'products': sorted(p['product'] for p in products),
+                'activity': activity, 'centroid': centroid, 'tessmag': tessmag}
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def run(args) -> int:
+    sys.path.insert(0, str(ROOT / 'survey'))
+    import config as C
+    import inventory as I
+    start = time.monotonic()
+    shard = tuple(int(x) for x in args.shard.split('/'))
+    old = _load(Path(args.previous)) if args.previous else {}
+    selected = [t for t in targets(args.summary) if t['tic'] % shard[1] == shard[0]]
+    todo = [t for t in selected if not reusable(old.get(str(t['tic'])), t)]
+    result = {str(t['tic']): old[str(t['tic'])] for t in selected if str(t['tic']) not in {str(x['tic']) for x in todo}}
+    errors, deferred, done = [], 0, 0
+    for i in range(0, len(todo), C.INVENTORY_BATCH):
+        if time.monotonic() - start > args.minutes * 60:
+            deferred += len(todo) - i
+            break
+        batch = todo[i:i + C.INVENTORY_BATCH]
+        try:
+            inventory = I.inventory_batch([t['tic'] for t in batch])
+        except Exception as exc:
+            errors += [{'tic': t['tic'], 'error': f'inventory: {exc}'[:300]} for t in batch]
+            continue
+        for target in batch:
+            try:
+                record = measure(target, inventory.get(target['tic'], []), args.work)
+                result[str(target['tic'])] = record
+                done += 1
+                c = record.get('centroid') or {}
+                print(f"TIC {target['tic']}: {record['status']} centroid={c.get('status')} limit={c.get('limitArcsec')} "
+                      f"rotation={(record.get('activity') or {}).get('rotationDays')}", flush=True)
+            except Exception as exc:   # one star never stops the others; retried next run
+                errors.append({'tic': target['tic'], 'error': str(exc)[:300]})
+                traceback.print_exc()
+    payload = {'schema': 1, 'generated': now(), 'selected': len(selected), 'measured': done,
+               'deferred': deferred, 'errors': errors, 'checks': result}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False) + '\n')
+    print(f'validation checks shard {args.shard}: {len(selected)} candidates, {done} measured, '
+          f'{len(selected) - len(todo)} reused, {deferred} deferred, {len(errors)} errors -> {args.output}')
+    return 0
+
+
+def merge(parts: list[Path], output: Path, previous: Path | None = None) -> int:
+    """Newest record per TIC of all jobs; earlier records of TICs no job reached are kept."""
+    result = dict(_load(previous)) if previous else {}
+    payloads = [json.loads(p.read_text(encoding='utf-8')) for p in parts if p.is_file()]
+    for payload in payloads:
+        for tic, record in (payload.get('checks') or {}).items():
+            if (record.get('checkedAtUtc') or '') >= (result.get(tic, {}).get('checkedAtUtc') or ''):
+                result[tic] = record
+    merged = {'schema': 1, 'generated': now(), 'measurementVersion': MEASUREMENT_VERSION,
+              'measured': sum(p.get('measured') or 0 for p in payloads),
+              'deferred': sum(p.get('deferred') or 0 for p in payloads),
+              'errors': [e for p in payloads for e in p.get('errors') or []],
+              'checks': {k: result[k] for k in sorted(result, key=int)}}
+    output.write_text(json.dumps(merged, ensure_ascii=False, indent=1, allow_nan=False) + '\n')
+    _load.cache_clear()
+    print(f'validation checks merged from {len(payloads)} jobs: {len(result)} records, {merged["deferred"]} deferred -> {output}')
+    return 0
+
+
+# ------------------------------------------------------------------------------- published files
+
+REVIEW_PREFIX = ' Zusammengefuehrte Pruefhinweise: '
+
+
+def _reason(reason: str, flags: list, assessment: dict) -> str:
+    """Decision reason with the current failure sentences and review flag list."""
+    head = reason.split(REVIEW_PREFIX)[0].rstrip()
+    tail = reason.split(REVIEW_PREFIX, 1)[1].split('.', 1)[1] if REVIEW_PREFIX in reason else ''
+    for text in FAILURE_TEXT.values():
+        head = head.replace(' ' + text, '').replace(text, '').rstrip()
+    head += failure_text(assessment)
+    return head + (REVIEW_PREFIX + ', '.join(flags) + '.' if flags else '') + tail
+
+
+def apply_detail(detail: dict, path: Path = CHECKS) -> dict | None:
+    """Detail with the assessment rebuilt from the current measurement, or None if nothing changes."""
+    from merge_candidate_analyses import canonical_final_decision
+    if detail.get('investigationStatus') == 'COMPLETED_CONFIRMED':
+        return None
+    analysis = detail.get('analysisIntegration') or {}
+    native = (analysis.get('sources') or {}).get('native_v3') or {}
+    if native.get('status') != 'CURRENT':
+        return None
+    m = native['metrics']
+    old = detail.get('candidateAssessment') or {}
+    new = assess_with_checks(m, checks_for(detail.get('tic'), m, path))
+    if new == old:
+        return None
+    flags = merged_flags(analysis.get('reviewFlags'), old, new)
+    reason = _reason(detail.get('decisionReason') or '', flags, new)
+    analysis = {**analysis, 'candidateAssessment': new, 'reviewFlags': flags, 'reviewRequired': bool(flags),
+                'decision': {**(analysis.get('decision') or {}), 'score': new['score']}}
+    out = {**detail, 'candidateAssessment': new, 'evidenceScore': new['score'], 'multiMethodScore': new['score'],
+           'analysisIntegration': analysis, 'analysisReviewRequired': bool(flags),
+           'decisionReason': reason, 'reason': reason}
+    if 'multi_method_score' in detail:
+        out['multi_method_score'] = new['score']
+    if detail.get('finalDecision'):
+        old_final = detail['finalDecision']
+        diagnostic = {**old_final, 'status': old_final.get('diagnosticStatus', old_final.get('status')),
+                      'reason': old_final.get('diagnosticReason', old_final.get('reason'))}
+        out['finalDecision'] = canonical_final_decision(diagnostic, analysis, reason, detail.get('nextStep') or '')
+    return out
+
+
+SUMMARY_FIELDS = ('candidateAssessment', 'evidenceScore', 'multiMethodScore', 'decisionReason', 'analysisReviewRequired')
+
+
+def publish(dashboard: Path = DASHBOARD, path: Path = CHECKS) -> int:
+    summary_path = dashboard / 'candidates-summary.json'
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    changed = 0
+    for i, row in enumerate(summary['candidates']):
+        detail_path = dashboard / row['detailsPath']
+        detail = apply_detail(json.loads(detail_path.read_text(encoding='utf-8')), path)
+        if detail is None:
+            continue
+        detail_path.write_text(json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        summary['candidates'][i] = {**row, **{k: detail[k] for k in SUMMARY_FIELDS if k in row or k in detail}}
+        changed += 1
+    if changed:
+        summary_path.write_text(json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'validation checks applied to {changed} published candidates')
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest='command', required=True)
+    p = sub.add_parser('run')
+    p.add_argument('--shard', default='0/1')
+    p.add_argument('--minutes', type=float, default=90.0, help='stop starting new stars after this many minutes')
+    p.add_argument('--summary', type=Path, default=DASHBOARD / 'candidates-summary.json')
+    p.add_argument('--previous', type=Path, default=CHECKS, help='earlier records to reuse')
+    p.add_argument('--work', type=Path, default=ROOT.parent / 'validation_work')
+    p.add_argument('--output', type=Path, required=True)
+    p = sub.add_parser('merge')
+    p.add_argument('parts', type=Path, nargs='+')
+    p.add_argument('--output', type=Path, default=CHECKS)
+    p = sub.add_parser('publish')
+    args = parser.parse_args(argv)
+    if args.command == 'run':
+        return run(args)
+    if args.command == 'merge':
+        return merge(args.parts, args.output, CHECKS)
+    return publish()
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

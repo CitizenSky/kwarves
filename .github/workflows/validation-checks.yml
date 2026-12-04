@@ -1,0 +1,94 @@
+name: Candidate validation checks
+# Centroid (source localisation) and rotation/systematics checks for all active matrix candidates
+# (main/validation_checks.py) on the original TESS light curves. Fills two of the four validations of
+# the assessment (up to 10 points each) or adds a warning flag; measurements in
+# main/data/validation_checks.json, then the published assessments are rebuilt. Monthly, and by hand.
+# Only stars whose native transit hypothesis changed are measured again.
+on:
+  schedule:
+    - cron: '41 4 6 * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Measuring time per process in minutes'
+        required: false
+        default: '100'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: candidate-validation-checks
+  cancel-in-progress: false
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - name: Measure centroids and rotation (4 processes)
+        run: |
+          mkdir -p parts
+          for k in 0 1 2 3; do
+            shard=$(( ${{ matrix.job }} * 4 + k ))
+            python3 main/validation_checks.py run --shard "$shard/48" --minutes ${{ inputs.minutes || '100' }} \
+              --work "work-$k" --output "parts/part-$shard.json" > "parts/log-$shard.txt" 2>&1 &
+          done
+          wait
+          tail -n 3 parts/log-*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-${{ matrix.job }}
+          path: parts/part-*.json
+          retention-days: 3
+
+  publish:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: validation-*
+          path: parts
+      - name: Merge, rebuild assessments and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          parts=$(find parts -name 'part-*.json' | sort)
+          [ -n "$parts" ] || { echo 'no measurements'; exit 1; }
+          python3 main/validation_checks.py merge $parts
+          python3 main/validation_checks.py publish
+          python3 main/quality_control.py --native
+          git checkout dashboard/quality-control-latest.json 2>/dev/null || true
+          git add main/data/validation_checks.json dashboard/candidates-summary.json dashboard/candidate-details
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Publish candidate validation checks (centroid, rotation)'
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 15
+          done
+          gh workflow run deploy.yml --ref main
