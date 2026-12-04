@@ -27,6 +27,12 @@ describe('Gaia DR3/DR4 comparison', () => {
     expect(gaiaReleaseView(eb).title).toMatch(/Keine Evidenzpunkte/);
   });
 
+  it('tells a resolved orbit signal from a long-term trend in the epoch astrometry', () => {
+    const epoch = (best) => gaiaReleaseView({ gaiaReleaseComparison: base, gaiaDr4: { epoch: { status: 'ORBIT_SIGNAL_REVIEW', best_period_days: best, time_span_days: 1800 } } }).flags[0];
+    expect(epoch(10.6)).toBe('Epochen-Astrometrie: Bahnsignal P ≈ 11 d');
+    expect(epoch(1800)).toBe('Epochen-Astrometrie: Langzeittrend, Bahn nicht aufgelöst');
+  });
+
   it('translates', () => {
     setLanguage('en', false);
     const view = gaiaReleaseView({ gaiaReleaseComparison: { ...base, gaiaTransitDetected: true, gaiaTransitPeriodMatch: { period_days: 3.0, factor: 1 } } });
