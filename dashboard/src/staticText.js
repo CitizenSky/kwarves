@@ -23,8 +23,6 @@ const STATIC_TEXT = {
   header_title: ["Kwarves Kandidaten-Vetting", "Kwarves Candidate Vetting", "Vetting des candidats Kwarves"],
   header_subtitle: ["TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten", "TESS/Gaia Exoplanet Candidate Screening Dashboard", "Tableau de bord de tri des candidats exoplanètes TESS/Gaia"],
 
-  survey_title: ["K-Zwerg-Survey", "K-dwarf survey", "Relevé des naines K"],
-  survey_note: ["Suche über alle K-Zwerge bis 500 Lj. Neue Signale erscheinen nicht hier, sondern gehen über die Matrix in die Kandidatenliste und durchlaufen dort dieselben Prüfungen wie alle Kandidaten.", "Search of all K dwarfs within 500 ly. New signals are not listed here; they enter the candidate list through the matrix and go through the same checks as every candidate.", "Recherche sur toutes les naines K à moins de 500 al. Les nouveaux signaux ne sont pas listés ici ; ils entrent dans la liste des candidats via la matrice et passent les mêmes vérifications que tous les candidats."],
   completed_title: ["Bestätigte Planeten – abgeschlossen", "Confirmed planets – closed", "Planètes confirmées – clôturées"],
   completed_note: ["100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.", "100 evidence · dark green · no further candidate checks. They remain visible on the star map.", "100 de preuve · vert foncé · plus aucun contrôle de candidat. Elles restent visibles sur la carte stellaire."],
   completed_th_planet: ["Planet", "Planet", "Planète"],
