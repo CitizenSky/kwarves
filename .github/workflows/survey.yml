@@ -249,9 +249,13 @@ jobs:
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -q -m 'Publish K-dwarf survey detections'
             for attempt in 1 2 3; do
-              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              # the rebase rewrites the commit and needs an identity; a failed rebase is undone before the next try
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull -q --rebase origin main && git push -q origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
               sleep 15
             done
+            git fetch -q origin main && git merge-base --is-ancestor HEAD origin/main \
+              || { echo '::error::push to main failed'; exit 1; }
             gh workflow run deploy.yml --ref main
           fi
       - name: Start the next run
