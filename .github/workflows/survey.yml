@@ -40,7 +40,7 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: requirements-quality.txt
-      - run: pip install -r requirements-quality.txt
+      - run: pip install -r requirements-quality.txt dace-query
       - name: Restore survey state
         run: |
           mkdir -p survey_state
@@ -91,7 +91,7 @@ jobs:
           if [ "$changed" = no ] && [ "$(date -u +%H)" -ge 6 ]; then
             echo "no new detections"; exit 0
           fi
-          git add survey/data/detections.json survey/data/native_assessments.json dashboard/survey-detections.json
+          git add survey/data/detections.json survey/data/native_assessments.json survey/data/context_checks.json dashboard/survey-detections.json
           git diff --cached --quiet && exit 0
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -q -m 'Publish K-dwarf survey detections'

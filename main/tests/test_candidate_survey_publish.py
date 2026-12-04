@@ -82,6 +82,19 @@ class PublishSurveyDetections(unittest.TestCase):
             data = json.loads(out.read_text())
         self.assertEqual((data["detections"], data["counts"]), ([], {}))
 
+    def test_gaia_dr4_and_archive_rvs_are_attached_and_unchecked_stars_say_so(self):
+        summary = {"status": "NSS_SOLUTION_REPORTED", "source_id": "7", "ruwe": 1.1, "nss_solutions": [{"table": "nss_two_body_orbit", "period_days": 41.02}],
+                   "nss_tables": ["nss_two_body_orbit"], "planet_candidates": [], "context": {}}
+        context = {"gaiaDr4": {"900000001": {"checkedAtUtc": "2026-12-04T00:00:00+00:00", "summary": summary}},
+                   "daceRv": {"900000001": {"checkedAtUtc": "2026-12-04T00:00:00+00:00", "record": None}}}
+        result = pub.build(self.payload(), {25}, context=context)
+        periodic, single = result["detections"]
+        self.assertEqual(periodic["gaiaDr4"]["status"], "NSS_SOLUTION_REPORTED")
+        self.assertEqual(periodic["gaiaReleaseComparison"]["companionOrbitPeriodMatch"]["factor"], 1.0)  # orbit = transit period
+        self.assertEqual(periodic["daceRv"], {"status": "NO_PUBLIC_DACE_DATA", "evidencePoints": 0})
+        self.assertEqual(periodic["evidencePoints"], 0)                     # context never adds points
+        self.assertEqual((single["gaiaDr4"], single["gaiaReleaseComparison"], single["daceRv"]), (None, None, None))
+
 
 if __name__ == "__main__":
     unittest.main()

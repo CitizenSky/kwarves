@@ -1,6 +1,6 @@
 {
   "targets": 2041,
-  "completed_at_utc": "2026-12-03T21:36:38.530260+00:00",
+  "completed_at_utc": "2026-12-04T02:51:56.564620+00:00",
   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
   "schema": "gaiadr4",
   "missing_tables": [],
@@ -20,7 +20,10 @@
     "DR4_NOT_AVAILABLE": 9,
     "DR3_SOLUTION_NOT_IN_DR4": 8
   },
-  "epoch_outcomes": {},
+  "epoch_outcomes": {
+    "ORBIT_SIGNAL_REVIEW": 481,
+    "NO_SIGNIFICANT_ORBIT_SIGNAL": 58
+  },
   "epoch_errors": [],
   "limitations_de": "Gaia-DR4-Katalogprüfung neben DR3. Auffällige Astrometrie kann durch stellare Begleiter, Überlagerung oder Messprobleme entstehen. Ein erdgroßer Planet ist astrometrisch nicht messbar; unauffällige Werte schließen kleine Planeten nicht aus. Keine Evidenzpunkte.",
   "manifest_sha256": "9403697e726dedb7c49fadc4606bc250e5c85ce0fe53f72ab74091252b0214e3"

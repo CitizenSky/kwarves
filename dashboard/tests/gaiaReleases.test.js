@@ -27,6 +27,20 @@ describe('Gaia DR3/DR4 comparison', () => {
     expect(gaiaReleaseView(eb).title).toMatch(/Keine Evidenzpunkte/);
   });
 
+  it('tells a resolved orbit signal from a long-term trend in the epoch astrometry', () => {
+    const epoch = (best) => gaiaReleaseView({ gaiaReleaseComparison: base, gaiaDr4: { epoch: { status: 'ORBIT_SIGNAL_REVIEW', best_period_days: best, time_span_days: 1800 } } }).flags[0];
+    expect(epoch(10.6)).toBe('Epochen-Astrometrie: Bahnsignal P ≈ 11 d');
+    expect(epoch(1800)).toBe('Epochen-Astrometrie: Langzeittrend, Bahn nicht aufgelöst');
+  });
+
+  it('names the Gaia exoplanet candidate with its orbit and mass, and a resolved neighbour star', () => {
+    const view = gaiaReleaseView({ gaiaReleaseComparison: { ...base, status: 'NEW_DR4_COMPANION_SOLUTION', dr4PlanetCandidate: true },
+      gaiaDr4: { planetCandidates: [{ candidate_id: 'Gaia-ASOI-04431' }], solutionPeriodsDays: [1559.13], companionMassMaxSolar: 0.000495,
+        solutionTables: ['nss_resolved_pair', 'nss_two_body_orbit'] } });
+    expect(view.flags).toEqual(['Gaia-DR4-Exoplanetenkandidat Gaia-ASOI-04431 (Bahn ≈ 1559 d, Begleiter ≤ 0,5 Jupitermassen)',
+      'Gaia trennt einen nahen Nachbarstern: Transitquelle prüfen']);
+  });
+
   it('translates', () => {
     setLanguage('en', false);
     const view = gaiaReleaseView({ gaiaReleaseComparison: { ...base, gaiaTransitDetected: true, gaiaTransitPeriodMatch: { period_days: 3.0, factor: 1 } } });
