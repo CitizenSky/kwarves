@@ -288,6 +288,8 @@ class PeriodicSearch(unittest.TestCase):
             products.append({**product, 'centroid': (col, row)})
         on_target = S.centroid_shift(S.flatten(products), planet[0], planet[1], planet[2], planet[3])
         self.assertEqual(on_target['status'], 'NO_SIGNIFICANT_SHIFT')
+        # the 3-sigma limit of the source distance: a neighbour at one pixel (21") would have been seen
+        self.assertLess(on_target['limitArcsec'], 21.0)
         for product in products:   # source 1 pixel away: the centroid moves by depth x 1 px in transit
             phase = (product['time'] - planet[1] + planet[0] / 2) % planet[0] - planet[0] / 2
             product['centroid'][0][np.abs(phase) < planet[2] / 2] += planet[3] * 1.0

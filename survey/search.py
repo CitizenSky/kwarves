@@ -356,7 +356,7 @@ def activity(products: list[dict]) -> dict[str, Any]:
     active = rotation <= C.ACTIVITY_FAST_ROTATION and float(np.max(power)) >= C.ACTIVITY_MIN_POWER \
         and amplitude >= C.ACTIVITY_MIN_AMPLITUDE_NOISE * float(np.median(eb))
     return {'rotationDays': round(rotation, 4), 'amplitude': round(amplitude, 6), 'power': round(float(np.max(power)), 3),
-            'prewhitened': bool(active)}
+            'noise': round(float(np.median(eb)), 7), 'prewhitened': bool(active)}
 
 
 def _rotation_design(t: np.ndarray, t0: float, rotation: float) -> np.ndarray:
@@ -436,9 +436,12 @@ def centroid_shift(flat: list[dict], period: float, epoch: float, duration: floa
         return {'status': 'NO_CENTROIDS'}
     p_value = float(chi2.sf(total, dof))
     offset = float(np.average(offsets, weights=weights)) if offsets else None
+    # 3-sigma upper limit of the source distance: a neighbour this far away would have shown up
+    limit = 3 * math.sqrt(1 / sum(weights)) / depth * C.TESS_PIXEL_ARCSEC if weights else None
     significant = p_value < C.CENTROID_P_VALUE and (offset is None or offset >= C.CENTROID_MIN_OFFSET_ARCSEC)
     return {'status': 'SHIFT' if significant else 'NO_SIGNIFICANT_SHIFT', 'pValue': p_value, 'sectors': dof // 2,
-            'offsetArcsec': round(offset, 1) if offset is not None else None}
+            'offsetArcsec': round(offset, 1) if offset is not None else None,
+            'limitArcsec': round(limit, 1) if limit is not None else None}
 
 
 def _running_median(t: np.ndarray, y: np.ndarray, window: float) -> np.ndarray:

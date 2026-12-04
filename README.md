@@ -12,6 +12,17 @@ CitizenSky/Kwarves analyzes publicly available TESS, Gaia DR3, and TIC data to o
 
 The public dashboard includes candidate status, evidence scores, TESS sector/recheck information, light-curve previews, matrix statistics, and project methodology notes.
 
+### Evidence score and validations
+
+The overall score (0-100) combines up to 60 points for local signal screening and up to 40 points
+for completed validations (10 each): transit shape, source localisation, activity/systematics and
+repetition in two sectors. The [validation checks workflow](.github/workflows/validation-checks.yml)
+(`main/validation_checks.py`, monthly) measures for every active candidate on the original TESS light
+curves whether the centre of light moves during the transits (dimming on a neighbour star) and
+whether the transit period matches the star's rotation or the TESS orbit. A passed check earns its 10
+points; a failed check adds a plain-text warning and blocks a green status. The score is a
+prioritisation, not a planet probability.
+
 ## Data Sources
 
 - TESS / MAST light curves and sector products
