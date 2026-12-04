@@ -931,9 +931,10 @@ export function applyLanguageToUi() {
 
   // labels follow the value element (#kpiRed, #kpiSpcPrep, ...), not the tile position
   [["kpiTotal", "kpi_total_sub", "folder-tree"], ["kpiGreen", "kpi_green_sub", "arrow-up-right"], ["kpiYellow", "kpi_yellow_sub", "hourglass"],
-   ["kpiRed", "kpi_red_sub", "ban"], ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"]]
+   ["kpiRed", "kpi_red_sub", "ban"], ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"],
+   ["kpiArchive", "kpi_archive_sub", "badge-check"]]
     .forEach(([id, key, icon]) => {
-      const line = document.getElementById(id)?.closest("article")?.querySelector(".metric-line");
+      const line = document.getElementById(id)?.closest(".card")?.querySelector(".metric-line");
       if (line) line.innerHTML = `<i data-lucide="${icon}"></i> ${t(key)}`;
     });
 
@@ -1120,6 +1121,14 @@ document.querySelectorAll("[data-nav-target]").forEach((button) => {
     setNavButtonActive(target);
     scrollToPanel(target);
   });
+});
+
+// the archive tile opens the list of confirmed (closed) planets
+document.getElementById("kpiArchiveCard")?.addEventListener("click", () => {
+  const archive = document.getElementById("completedPlanetsArchive");
+  if (!archive) return;
+  archive.open = true;
+  archive.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 document.querySelectorAll("#langSwitch [data-lang]").forEach((button) => {

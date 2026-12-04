@@ -17,8 +17,8 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/index-Dda5Lf6y.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BTbibAXq.css">
+    <script type="module" crossorigin src="./assets/index-Du52bE0C.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fsshuraM.css">
   </head>
   <body>
     <div id="dataStatus" style="position:fixed;bottom:8px;right:8px;padding:4px 10px;border-radius:4px;font-size:12px;z-index:9999;background:#ffeaa7;color:#2d3436;">Lade Daten…</div>
@@ -184,6 +184,7 @@
                 <article class="card">
                   <p class="big-number" id="kpiGreen">...</p>
                   <span class="metric-line">SPC</span>
+                  <span class="kpi-note" id="kpiGreenNote"></span>
                 </article>
                 <article class="card">
                   <p class="big-number" id="kpiYellow">...</p>
@@ -201,6 +202,11 @@
                   <p class="big-number" id="kpiViolet">...</p>
                   <span class="metric-line">echte HZ</span>
                 </article>
+                <button class="card kpi-archive" type="button" id="kpiArchiveCard">
+                  <p class="big-number" id="kpiArchive">...</p>
+                  <span class="metric-line">Bestätigt (Archiv)</span>
+                  <span class="kpi-note" id="kpiArchiveNote"></span>
+                </button>
               </div>
               <div class="selected-card-section" id="selectedCardSection">
                 <div class="selected-card-head">
