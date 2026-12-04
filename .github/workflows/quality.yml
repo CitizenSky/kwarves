@@ -7,6 +7,11 @@ on:
         type: string
         required: false
         default: main
+      data_ref:
+        description: 'dashboard-data commit to check (empty = branch head)'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
@@ -18,6 +23,8 @@ jobs:
         with:
           ref: ${{ inputs.ref || 'main' }}
           persist-credentials: false
+      - name: Fetch light curves and candidate details
+        run: python3 dashboard/data_branch.py pull ${{ inputs.data_ref && format('--ref {0}', inputs.data_ref) || '' }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'

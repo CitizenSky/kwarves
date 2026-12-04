@@ -24,6 +24,8 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install -q dace-query
+      - name: Fetch light curves and candidate details
+        run: python3 dashboard/data_branch.py pull
       - name: Cross-match candidates with DACE
         run: python3 -u special/harpsn/dace_rv_crossmatch.py
       - name: Publish to the dashboard data
@@ -32,13 +34,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add special/harpsn/dace_rv_inventory.json dashboard/candidates-summary.json dashboard/candidate-details
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # the inventory carries its run time; commit only when a candidate's data changed
-          if git diff --cached --quiet -- dashboard/candidate-details; then
+          if ! python3 dashboard/data_branch.py push -m 'Publish public DACE RV inventory (HARPS-N, HARPS, ESPRESSO)' | grep -q published; then
             echo "no change for any candidate"; exit 0
           fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -q -m 'Publish public DACE RV inventory (HARPS-N, HARPS, ESPRESSO)'
+          git add special/harpsn/dace_rv_inventory.json dashboard/candidates-summary.json
+          git diff --cached --quiet || git commit -q -m 'Publish public DACE RV inventory (HARPS-N, HARPS, ESPRESSO)'
           for attempt in 1 2 3; do
             # the rebase rewrites the commit and needs an identity; a failed rebase is undone before the next try
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull -q --rebase origin main && git push -q origin HEAD:main && break

@@ -47,6 +47,7 @@ jobs:
       contents: write
     outputs:
       commit: ${{ steps.archive.outputs.commit }}
+      data: ${{ steps.archive.outputs.data }}
       deploy: ${{ steps.archive.outputs.deploy }}
     steps:
       - uses: actions/checkout@v6
@@ -57,8 +58,8 @@ jobs:
             /main/
             /dashboard/auto_update_and_publish.py
             /dashboard/update_archive_data.py
+            /dashboard/data_branch.py
             /dashboard/candidates-summary.json
-            /dashboard/candidate-details/
             /dashboard/dashboard-notifications.js
       - uses: actions/setup-python@v6
         with:
@@ -66,19 +67,23 @@ jobs:
       - name: Check MAST and Gaia
         id: archive
         run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python dashboard/data_branch.py pull
           python dashboard/update_archive_data.py
-          git add -- dashboard/candidates-summary.json dashboard/candidate-details dashboard/dashboard-notifications.js
+          python dashboard/data_branch.py push -m 'Refresh public TESS and Gaia archive metadata'
+          git add -- dashboard/candidates-summary.json dashboard/dashboard-notifications.js
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' \
-                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-                commit -m 'Refresh public TESS and Gaia archive metadata'
+            git commit -m 'Refresh public TESS and Gaia archive metadata'
             git push origin HEAD:refs/heads/main
           fi
           commit=$(git rev-parse HEAD)
+          data=$(python dashboard/data_branch.py sha)
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "data=$data" >> "$GITHUB_OUTPUT"
           published=$(curl --fail --silent --location --max-time 15 \
             "https://citizensky.github.io/kwarves/dashboard/deployment-revision.txt?run=$GITHUB_RUN_ID" || true)
-          if [[ "$published" != "$commit" ]]; then
+          if [[ "$published" != "$commit $data" ]]; then
             echo 'deploy=true' >> "$GITHUB_OUTPUT"
           fi
 
@@ -90,6 +95,7 @@ jobs:
     uses: ./.github/workflows/quality.yml
     with:
       ref: ${{ needs.watch.outputs.commit || github.sha }}
+      data_ref: ${{ needs.watch.outputs.data }}
 
   build:
     needs: [watch, quality]
@@ -106,6 +112,8 @@ jobs:
         with:
           ref: ${{ needs.watch.outputs.commit || github.sha }}
           persist-credentials: false
+      - name: Fetch light curves and candidate details
+        run: python3 dashboard/data_branch.py pull ${{ needs.watch.outputs.data && format('--ref {0}', needs.watch.outputs.data) || '' }}
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -125,7 +133,7 @@ jobs:
           cp index.html favicon.svg robots.txt sitemap.xml .nojekyll _site/
           cp -r dashboard/dist/. _site/dashboard/
           cp -r dashboard/lightcurves _site/dashboard/
-          git rev-parse HEAD > _site/dashboard/deployment-revision.txt
+          echo "$(git rev-parse HEAD) $(python3 dashboard/data_branch.py sha)" > _site/dashboard/deployment-revision.txt
           python - <<'PY'
           import json
           from pathlib import Path

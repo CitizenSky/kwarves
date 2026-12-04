@@ -44,6 +44,7 @@ jobs:
       - run: pip install -r requirements-quality.txt
       - name: Measure centroids and rotation (4 processes)
         run: |
+          python3 dashboard/data_branch.py pull
           mkdir -p parts
           for k in 0 1 2 3; do
             shard=$(( ${{ matrix.job }} * 4 + k ))
@@ -86,14 +87,17 @@ jobs:
         run: |
           parts=$(find parts -name 'part-*.json' | sort)
           [ -n "$parts" ] || { echo 'no measurements'; exit 1; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 dashboard/data_branch.py pull
           python3 main/validation_checks.py merge $parts
           python3 main/validation_checks.py publish
           # release gate: the rebuilt assessments must pass the scientific quality control
           python3 main/quality_control.py --native --cache .qc-native --output "$RUNNER_TEMP/quality-control.json"
-          git add main/data/validation_checks.json dashboard/candidates-summary.json dashboard/candidate-details
-          git diff --cached --quiet && exit 0
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -q -m 'Publish candidate validation checks (centroid, rotation)'
+          python3 dashboard/data_branch.py push -m 'Publish candidate validation checks (centroid, rotation)'
+          git add main/data/validation_checks.json dashboard/candidates-summary.json
+          git diff --cached --quiet && { gh workflow run deploy.yml --ref main; exit 0; }
+          git commit -q -m 'Publish candidate validation checks (centroid, rotation)'
           for attempt in 1 2 3; do
             # the rebase rewrites the commit and needs an identity; a failed rebase is undone before the next try
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull -q --rebase origin main && git push -q origin HEAD:main && break

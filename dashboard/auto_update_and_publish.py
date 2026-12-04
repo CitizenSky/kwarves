@@ -17,10 +17,11 @@ DETAILS_DIR = SCRIPT_ROOT / "dashboard" / "candidate-details"
 NOTIFICATION_PATH = SCRIPT_ROOT / "dashboard" / "dashboard-notifications.js"
 TRACKED_OUTPUTS = [
     "dashboard/candidates-summary.json",
-    "dashboard/candidate-details",
     "dashboard/dashboard-notifications.js",
     "dashboard/gaia_coordinates_cache.csv",
 ]
+# dashboard/candidate-details and dashboard/lightcurves live on the dashboard-data branch.
+DATA_BRANCH = [sys.executable, "dashboard/data_branch.py"]
 WATCHED_FIELDS = [
     "rank",
     "color",
@@ -275,12 +276,15 @@ def main() -> int:
     after = load_dashboard_candidates()
     write_notifications(build_notifications(before, after))
 
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+    message = (WATCHER_COMMIT_PREFIX if args.from_watcher else "Auto-update dashboard data ") + stamp
+    run([*DATA_BRANCH, "push", "-m", message])
+
     changed = changed_tracked_outputs()
     if not changed:
-        print("No dashboard data changes to publish.")
+        print("No dashboard data changes to publish on main.")
         return 0
 
-    stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     if args.from_watcher:
         run(["git", "add", "-A", "--", *TRACKED_OUTPUTS])
         run(["git", "commit", "--only", "-m", WATCHER_COMMIT_PREFIX + stamp, "--", *TRACKED_OUTPUTS])
