@@ -1,6 +1,7 @@
 """K-dwarf survey: target selection, light-curve inventory, periodic search and resumable state."""
 from pathlib import Path
-import json, sys, tempfile, unittest
+import io, json, sys, tempfile, unittest
+from contextlib import redirect_stdout
 from unittest import mock
 
 import numpy as np
@@ -73,6 +74,23 @@ class Inventory(unittest.TestCase):
                 R.cmd_inventory(conn, args)
             states = dict(conn.execute('SELECT tic, state FROM targets'))
             self.assertEqual(states, {1: 'INVENTORIED', 2: 'NO_DATA'})
+
+
+    def test_inventory_stops_at_the_time_budget(self):
+        with tempfile.TemporaryDirectory() as folder:
+            conn = R.connect(Path(folder) / 'state.db')
+            conn.executemany('INSERT INTO targets (tic, priority, distance_ly, star) VALUES (?,?,?,?)',
+                             [(t, t, 10.0, '{}') for t in range(1, 2 * R.C.INVENTORY_BATCH + 1)])
+            args = mock.Mock(max_distance=None, limit=None, refresh=False, minutes=0.0)
+            clock = iter([0.0, 0.0, 1.0, 1.0])   # start, first batch in budget, second one after it
+            with mock.patch.object(R.time, 'monotonic', side_effect=lambda: next(clock)), \
+                    mock.patch.object(I, 'inventory_batch', side_effect=lambda b: {t: [] for t in b}) as batch, \
+                    redirect_stdout(io.StringIO()):
+                R.cmd_inventory(conn, args)
+            self.assertEqual(batch.call_count, 1)
+            states = [r[0] for r in conn.execute('SELECT state FROM targets ORDER BY tic')]
+            self.assertEqual(states.count('NO_DATA'), R.C.INVENTORY_BATCH)
+            self.assertEqual(states.count('PENDING'), R.C.INVENTORY_BATCH)
 
 
 class RefreshAndNetwork(unittest.TestCase):
