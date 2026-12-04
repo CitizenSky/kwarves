@@ -38,6 +38,18 @@ class CandidateAssessmentTest(unittest.TestCase):
         events[-1]['snr']=1
         self.assertEqual(assess_candidate(signal(events=events))['score'],60)
 
+    def test_long_period_needs_three_events_in_two_sectors(self):
+        # a 30-d planet fits at most one or two transits into a 27-d sector
+        long = lambda sectors: {**signal(events=[{'sector':s,'status':'MEASURED','snr':5} for s in sectors]),'search':{'period':30.0}}
+        a=assess_candidate(long([80,81,95]))
+        self.assertEqual(a['validations']['sector_repeatability']['status'],'PASS')
+        self.assertEqual(a['validations']['sector_repeatability']['rule'],'LONG_PERIOD_3_EVENTS_2_SECTORS')
+        self.assertEqual(a['score'],70)
+        self.assertEqual(assess_candidate(long([80,81]))['validationPoints'],0)       # two events are not enough
+        self.assertEqual(assess_candidate(long([80,80,80]))['validationPoints'],0)    # one sector is not repetition
+        short={**long([80,81,95]),'search':{'period':5.0}}                              # short periods keep the old rule
+        self.assertEqual(assess_candidate(short)['validationPoints'],0)
+
     def test_legacy_passes_cannot_supply_new_validation_credit(self):
         m={**signal(),'blend_check':'PASS','morphology':'U_SHAPE','activity_status':'PASS','catalogueStatus':'CONFIRMED_PLANET'}
         self.assertEqual(assess_candidate(m)['validationPoints'],0)
