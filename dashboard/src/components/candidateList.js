@@ -1,7 +1,7 @@
 import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets } from './completedPlanets.js';
 import { renderSurveyPanel } from './surveyPanel.js';
-import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
+import { activeResearchCandidates, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
@@ -77,7 +77,15 @@ export function renderKpis() {
   
 
   document.getElementById("kpiTotal").textContent = formatNumber(publicRows.length);
-  document.getElementById("kpiGreen").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "green"));
+  const green = countWhere(publicRows, (candidate) => candidate.color === "green");
+  document.getElementById("kpiGreen").textContent = formatNumber(green);
+  const greenNote = document.getElementById("kpiGreenNote");
+  if (greenNote) greenNote.textContent = green ? "" : t("kpi_green_none");
+  // confirmed planets are closed, not research candidates: counted apart from SPC
+  const archive = document.getElementById("kpiArchive");
+  if (archive) archive.textContent = formatNumber(countWhere(data.candidates || [], isCompletedPlanet));
+  const archiveNote = document.getElementById("kpiArchiveNote");
+  if (archiveNote) archiveNote.textContent = t("kpi_archive_note");
   document.getElementById("kpiYellow").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "yellow" && !isSpcPrepCandidate(candidate)));
   document.getElementById("kpiSpcPrep").textContent = formatNumber(countWhere(publicRows, isSpcPrepCandidate));
   document.getElementById("kpiRed").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "red"));
