@@ -10,7 +10,7 @@ TARGETS_FILE = DATA / 'targets.csv.gz'
 DEFAULT_STATE = ROOT.parent / 'survey_state' / 'survey.db'     # outside the repository (Mac)
 DEFAULT_CACHE = ROOT.parent / 'survey_state' / 'lightcurves'   # temporary, emptied per star
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'   # 1.2: rotation removed for active stars, centroid test
 
 # --- target selection: K dwarfs (main sequence) within 500 ly -----------------------------------
 LY_PER_PC = 3.26156
@@ -51,3 +51,18 @@ MAX_SIGNALS = 3                  # iterative search: mask the strongest signal, 
 MAX_MASKED_EVENTS = 4            # single deep events masked before the periodic search gives up
 DETECTION_SNR = 7.0              # BLS depth SNR of a periodic candidate
 DETECTION_SDE = 7.0              # robust SDE (median/MAD) of the BLS peak; false alarms are removed by the vetting
+
+# stellar activity (search.activity / prewhiten): a fast, strong spot modulation is divided out first
+ACTIVITY_MIN_ROTATION = 0.3      # days, Lomb-Scargle range
+ACTIVITY_MAX_ROTATION = 15.0
+ACTIVITY_FAST_ROTATION = 8.0     # slower modulations are followed by the 2-d trend window anyway
+ACTIVITY_MIN_POWER = 0.2         # Lomb-Scargle power of the rotation peak
+ACTIVITY_MIN_AMPLITUDE_NOISE = 3.0   # half peak-to-peak amplitude in units of the 30-min noise
+ACTIVITY_HARMONICS = 3
+ACTIVITY_SEGMENT_ROTATIONS = 2.0 # fit segment length in rotation periods (tested: 2 keeps 0.8-0.9 of the depth)
+ACTIVITY_SEGMENT_PER_DURATION = 10.0  # prewhitened search only for durations <= segment / 10
+
+# centroid test (search.centroid_shift)
+TESS_PIXEL_ARCSEC = 21.0
+CENTROID_P_VALUE = 1e-4          # combined chi-square of all sectors
+CENTROID_MIN_OFFSET_ARCSEC = 7.0 # implied source distance; below a third of a pixel it is the target itself

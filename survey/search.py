@@ -54,13 +54,20 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
         time = np.array(data['TIME'], float)
         flux = np.array(data[flux_col], float)
         sap = np.array(data['SAP_FLUX'], float)
+        # flux-weighted centroids (SPOC and TESS-SPOC; QLP has none): an off-target eclipse moves them
+        centroid = (np.array(data['MOM_CENTR1'], float), np.array(data['MOM_CENTR2'], float)) \
+            if {'MOM_CENTR1', 'MOM_CENTR2'} <= names else None
         quality = np.array(data['QUALITY']) if 'QUALITY' in names else np.zeros(len(time), int)
         keep = np.isfinite(time) & np.isfinite(flux) & np.isfinite(sap) & (quality == 0) & (flux > 0) & (sap > 0)
         time, flux, sap = time[keep], flux[keep], sap[keep]
+        if centroid is not None:
+            centroid = (centroid[0][keep], centroid[1][keep])
         if len(time) < 100:
             raise ValueError('too few valid points')
         order = np.argsort(time)
         time, flux, sap = time[order], flux[order] / np.median(flux), sap[order] / np.median(sap)
+        if centroid is not None:
+            centroid = (centroid[0][order], centroid[1][order])
         sigma = S._robust_sigma(flux)
         keep = flux - 1 < 5 * sigma if np.isfinite(sigma) else np.ones(len(flux), bool)
         name = Path(path).name
@@ -69,6 +76,7 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
         if diluted:
             flux, sap = flux * (1 + contratio) - contratio, sap * (1 + contratio) - contratio
         return {'dilutionCorrected': bool(diluted), 'time': time[keep], 'flux': flux[keep], 'sap': sap[keep], 'sector': int(header['SECTOR']),
+                'centroid': (centroid[0][keep], centroid[1][keep]) if centroid is not None else None,
                 'product': name, 'provider': provider,
                 'cadence_seconds': float(np.median(np.diff(time)) * 86400),
                 'crowdsap': S._header_number(hdul[1].header, 'CROWDSAP'),
@@ -103,7 +111,12 @@ def flatten(products: list[dict], trend_days: float | None = None) -> list[dict]
     for product in products:
         with _trend_window(trend_days):
             t, f = P.prepare(product['time'], product['flux'])
-        out.append({**product, 'time': t, 'flux': f, 'sap': np.interp(t, product['time'], product['sap'])})
+        item = {**product, 'time': t, 'flux': f, 'sap': np.interp(t, product['time'], product['sap'])}
+        if product.get('centroid') is not None:   # prepare() keeps a subset of the time stamps
+            idx = np.clip(np.searchsorted(product['time'], t), 0, len(product['time']) - 1)
+            same = product['time'][idx] == t
+            item['centroid'] = tuple(np.where(same, c[idx], np.nan) for c in product['centroid'])
+        out.append(item)
     return out
 
 
@@ -201,7 +214,9 @@ def _rebin(x: np.ndarray, y: np.ndarray, e: np.ndarray, minutes: float) -> tuple
 
 
 def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarray,
-                  y_long: np.ndarray | None = None, e_long: np.ndarray | None = None) -> dict[str, np.ndarray]:
+                  y_long: np.ndarray | None = None, e_long: np.ndarray | None = None,
+                  y_active: np.ndarray | None = None, e_active: np.ndarray | None = None,
+                  active_max_duration: float = 0.0) -> dict[str, np.ndarray]:
     """BLS in period segments, each with only the plausible durations and a matching bin width.
 
     A K-dwarf transit lasts about D(P) = 13 h (P/1 yr)^(1/3) rho^(-1/3); durations between 0.5 D (grazing,
@@ -221,8 +236,7 @@ def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarr
             use = durations[[int(np.argmin(np.abs(durations - lo_d)))]]
             use = use[use < 0.3 * lo] if (use < 0.3 * lo).any() else durations[:1]
         width = max(C.BIN_MINUTES, float(use.min()) * 1440 / 6)
-        long_trend = y_long is not None and float(use.max()) >= C.LONG_TREND_MIN_DURATION
-        ys, es = (y_long, e_long) if long_trend else (y, e)
+        ys, es = _flattening(float(use.max()), (y, e), (y_long, e_long), (y_active, e_active), active_max_duration)
         xb, yb, eb = _rebin(x, ys, es, width) if width > C.BIN_MINUTES * 1.2 else (x, ys, es)
         with warnings.catch_warnings():
             warnings.simplefilter('ignore')
@@ -232,7 +246,20 @@ def segmented_bls(x: np.ndarray, y: np.ndarray, e: np.ndarray, periods: np.ndarr
     return {k: np.concatenate(v) if v else np.array([]) for k, v in parts.items()}
 
 
-def bls_signals(products: list[dict], long_products: list[dict] | None = None) -> tuple[list[dict], dict]:
+def _flattening(duration: float, normal, long, active, active_max_duration: float):
+    """Which flattened light curve a duration is searched and vetted in: long transits in the 4-d
+    window, short ones of an active star after removing its rotation, the rest in the default."""
+    def present(choice) -> bool:   # (flux, errors) of the binned search or a list of products
+        return choice is not None and not (isinstance(choice, tuple) and choice[0] is None)
+    if present(long) and duration >= C.LONG_TREND_MIN_DURATION:
+        return long
+    if present(active) and duration <= active_max_duration:
+        return active
+    return normal
+
+
+def bls_signals(products: list[dict], long_products: list[dict] | None = None,
+                active_products: list[dict] | None = None, active_max_duration: float = 0.0) -> tuple[list[dict], dict]:
     """Iterative BLS on the flattened, binned light curve.
 
     Each peak must be periodic: at least two transit epochs with data and a combined SNR without the
@@ -249,6 +276,11 @@ def bls_signals(products: list[dict], long_products: list[dict] | None = None) -
         t2, f2 = _stitched(long_products)
         if len(t2) == len(t) and np.array_equal(t2, t):
             _, fl, el = _binned(t2, f2, C.BIN_MINUTES)
+    fa = ea = None
+    if active_products is not None:
+        t3, f3 = _stitched(active_products)
+        if len(t3) == len(t) and np.array_equal(t3, t):
+            _, fa, ea = _binned(t3, f3, C.BIN_MINUTES)
     durations = np.array(C.DURATIONS)
     periods = period_grid(tb, durations)
     info = {'points': int(len(t)), 'binnedPoints': int(len(tb)), 'baselineDays': round(float(t.max() - t.min()), 2),
@@ -264,7 +296,8 @@ def bls_signals(products: list[dict], long_products: list[dict] | None = None) -
         if len(x) < 200 or len(signals) >= C.MAX_SIGNALS:
             break
         yl, ell = (fl[mask], el[mask]) if fl is not None else (None, None)
-        result = segmented_bls(x, y, e, periods, yl, ell)
+        ya, eact = (fa[mask], ea[mask]) if fa is not None else (None, None)
+        result = segmented_bls(x, y, e, periods, yl, ell, ya, eact, active_max_duration)
         power = result['power']
         if not len(power) or not np.isfinite(power).any():
             break
@@ -273,8 +306,8 @@ def bls_signals(products: list[dict], long_products: list[dict] | None = None) -
         depth, snr = float(result['depth'][i]), float(result['depth_snr'][i])
         if snr < C.DETECTION_SNR or depth <= 0:
             break
-        long_trend = yl is not None and duration >= C.LONG_TREND_MIN_DURATION
-        rows = epoch_depths(x, yl if long_trend else y, ell if long_trend else e, period, epoch, duration)
+        ys, es = _flattening(duration, (y, e), (yl, ell), (ya, eact), active_max_duration)
+        rows = epoch_depths(x, ys, es, period, epoch, duration)
         if not rows:   # peak without in-transit data (edge case): nothing to vet
             break
         loo = leave_one_out_snr(rows)
@@ -295,6 +328,131 @@ def bls_signals(products: list[dict], long_products: list[dict] | None = None) -
         signals.append(signal)
         mask &= np.abs(P.phase(tb, period, epoch)) > duration   # 2 x duration around every transit
     return signals, info
+
+
+# ------------------------------------------------------------------------------- stellar activity
+
+def activity(products: list[dict]) -> dict[str, Any]:
+    """Rotation period and amplitude from the normalised (not flattened) light curves.
+
+    K dwarfs are often active. A fast spot modulation survives the 2-d trend window as residual
+    wiggles: the BLS then finds the rotation itself and loses shallow transits. For a fast and strong
+    modulation the rotation is removed first (prewhiten), then the usual trend window is applied."""
+    from astropy.timeseries import LombScargle
+    t, f = _stitched(products)
+    none = {'rotationDays': None, 'amplitude': None, 'prewhitened': False}
+    if len(t) < 500:
+        return none
+    tb, fb, eb = _binned(t, f, 30.0)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        frequency, power = LombScargle(tb, fb).autopower(minimum_frequency=1 / C.ACTIVITY_MAX_ROTATION,
+                                                         maximum_frequency=1 / C.ACTIVITY_MIN_ROTATION,
+                                                         samples_per_peak=5)
+    if not len(power):
+        return none
+    rotation = float(1 / frequency[int(np.argmax(power))])
+    amplitude = float(np.percentile(fb, 95) - np.percentile(fb, 5)) / 2
+    active = rotation <= C.ACTIVITY_FAST_ROTATION and float(np.max(power)) >= C.ACTIVITY_MIN_POWER \
+        and amplitude >= C.ACTIVITY_MIN_AMPLITUDE_NOISE * float(np.median(eb))
+    return {'rotationDays': round(rotation, 4), 'amplitude': round(amplitude, 6), 'power': round(float(np.max(power)), 3),
+            'prewhitened': bool(active)}
+
+
+def _rotation_design(t: np.ndarray, t0: float, rotation: float) -> np.ndarray:
+    x = t - t0
+    cols = [np.ones_like(t), x, x ** 2]
+    for k in range(1, C.ACTIVITY_HARMONICS + 1):
+        for fn in (np.sin, np.cos):
+            base = fn(2 * np.pi * k * t / rotation)
+            cols += [base, base * x, base * x ** 2]     # spots evolve: amplitude may drift within a segment
+    return np.column_stack(cols)
+
+
+def prewhiten(product: dict, rotation: float) -> dict:
+    """Divide out the spot modulation: harmonics of the rotation period with drifting amplitude, fitted
+    in segments of ACTIVITY_SEGMENT_ROTATIONS rotations (half a segment overlap on each side). Points
+    more than 3 sigma below the fit are excluded from it, so transits are not fitted away."""
+    t, f = product['time'], product['flux']
+    out = f.copy()
+    segment = max(C.ACTIVITY_SEGMENT_ROTATIONS * rotation, 1.0)
+    edges = np.arange(t.min(), t.max() + segment, segment)
+    for a, b in zip(edges[:-1], edges[1:]):
+        core = (t >= a) & (t < b)
+        near = (t >= a - segment / 2) & (t < b + segment / 2)
+        if core.sum() < 50 or near.sum() < 100:
+            continue
+        t0 = (a + b) / 2
+        matrix, y = _rotation_design(t[near], t0, rotation), f[near]
+        use = np.ones(len(y), bool)
+        for _ in range(3):
+            coef, *_ = np.linalg.lstsq(matrix[use], y[use], rcond=None)
+            r = y - matrix @ coef
+            sigma = 1.4826 * float(np.median(np.abs(r - np.median(r))))
+            use = r > -3 * sigma
+        model = _rotation_design(t[core], t0, rotation) @ coef
+        out[core] = f[core] / np.maximum(model, 1e-6)
+    return {**product, 'flux': out}
+
+
+# -------------------------------------------------------------------------------------- centroid
+
+def centroid_shift(flat: list[dict], period: float, epoch: float, duration: float, depth: float | None) -> dict[str, Any]:
+    """In-transit motion of the flux-weighted centroid, per sector (the pixel axes differ by camera).
+
+    A transit on the target barely moves the centroid; an eclipse on a neighbour star moves it by
+    about depth x separation. Per sector the centroid is detrended with a running median (1 d), the
+    in-transit mean is compared with the mean right around the transits, and the sectors are combined
+    as a chi-square. offsetArcsec is the implied distance of the dimming source (shift / depth)."""
+    from scipy.stats import chi2
+    total, dof, offsets, weights = 0.0, 0, [], []
+    for product in flat:
+        if product.get('centroid') is None:
+            continue
+        t = product['time']
+        ph = np.abs(P.phase(t, period, epoch))
+        inside, near = ph < duration / 2, (ph > duration) & (ph < 3 * duration)
+        shifts = []
+        for c in product['centroid']:
+            ok = np.isfinite(c)
+            if (inside & ok).sum() < 5 or (near & ok).sum() < 20:
+                shifts = []
+                break
+            trend = _running_median(t[ok], c[ok], 1.0)
+            r = np.full(len(c), np.nan)
+            r[ok] = c[ok] - trend
+            out = r[near & ok]
+            sigma = 1.4826 * float(np.median(np.abs(out - np.median(out)))) or float(np.std(out))
+            n_in = int((inside & ok).sum())
+            shifts.append((float(np.mean(r[inside & ok]) - np.mean(out)), sigma / math.sqrt(n_in)))
+        if len(shifts) != 2 or not all(e > 0 for _, e in shifts):
+            continue
+        total += sum((d / e) ** 2 for d, e in shifts)
+        dof += 2
+        if depth and depth > 0:
+            offsets.append(math.hypot(*(d for d, _ in shifts)) / depth * C.TESS_PIXEL_ARCSEC)
+            weights.append(1 / sum(e ** 2 for _, e in shifts))
+    if not dof:
+        return {'status': 'NO_CENTROIDS'}
+    p_value = float(chi2.sf(total, dof))
+    offset = float(np.average(offsets, weights=weights)) if offsets else None
+    significant = p_value < C.CENTROID_P_VALUE and (offset is None or offset >= C.CENTROID_MIN_OFFSET_ARCSEC)
+    return {'status': 'SHIFT' if significant else 'NO_SIGNIFICANT_SHIFT', 'pValue': p_value, 'sectors': dof // 2,
+            'offsetArcsec': round(offset, 1) if offset is not None else None}
+
+
+def _running_median(t: np.ndarray, y: np.ndarray, window: float) -> np.ndarray:
+    """Median in bins of a tenth of the window, interpolated back (fast enough for 2-min data)."""
+    width = window / 10
+    keys = np.floor((t - t.min()) / width).astype(int)
+    centers, medians = [], []
+    for k in np.unique(keys):
+        sel = keys == k
+        centers.append(float(np.mean(t[sel])))
+        medians.append(float(np.median(y[sel])))
+    centers, medians = np.array(centers), np.array(medians)
+    smooth = np.array([np.median(medians[np.abs(centers - c) <= window / 2]) for c in centers])
+    return np.interp(t, centers, smooth)
 
 
 # -------------------------------------------------------------------------------------- vetting
@@ -321,7 +479,12 @@ def vet(flat: list[dict], signal: dict, star: dict, star_flags: list[str] | None
         flags.append('ONLY_TWO_TRANSITS')
     flags += [f for f in (star_flags or []) if f == 'SATURATED_STAR']
     established = a['diagnostic_snr'] >= C.DETECTION_SNR and a['detected_events'] >= C.MIN_PERIODIC_EVENTS
-    severe = {'ODD_EVEN_REVIEW', 'SECONDARY_REVIEW', 'TOO_LARGE_FOR_PLANET', 'SATURATED_STAR'} & set(flags)
+    # a saturated star bleeds over many pixels: its centroid says nothing about the source
+    centroid = centroid_shift(flat, s['period'], s['epoch'], s['duration'], a['depth']) \
+        if established and 'SATURATED_STAR' not in flags else {'status': 'NOT_TESTED'}
+    if centroid['status'] == 'SHIFT':
+        flags.append('CENTROID_SHIFT_REVIEW')
+    severe = {'ODD_EVEN_REVIEW', 'SECONDARY_REVIEW', 'TOO_LARGE_FOR_PLANET', 'SATURATED_STAR', 'CENTROID_SHIFT_REVIEW'} & set(flags)
     status = 'CANDIDATE' if established and not severe else 'REVIEW' if established else 'WEAK'
     return {'status': status, 'period': round(s['period'], 6), 'epoch': round(s['epoch'], 6),
             'duration': round(s['duration'], 5), 'depth': a['depth'], 'depthError': a['depth_error'],
@@ -331,7 +494,7 @@ def vet(flat: list[dict], signal: dict, star: dict, star_flags: list[str] | None
             'insolationEarth': round(sinc, 3) if sinc is not None else None,
             'hzZone': hz_zone(star.get('teff'), sinc) if sinc is not None else None,
             'oddEven': a['odd_even_status'], 'secondary': a['secondary_status'], 'depthStability': a['depth_status'],
-            'sapPdc': a['sap_pdc_status'], 'flags': flags, 'evidenceScore': a['evidence_score'],
+            'sapPdc': a['sap_pdc_status'], 'centroid': centroid, 'flags': flags, 'evidenceScore': a['evidence_score'],
             'events': [{'time': round(r['center'], 4), 'sector': r['sector'], 'snr': round(r['snr'], 1)}
                        for r in a['events'] if r.get('status') == 'MEASURED'][:40]}
 
@@ -348,8 +511,13 @@ def search_products(products: list[dict], star: dict) -> dict[str, Any]:
         return record
     flat = flatten(products)
     flat_long = flatten(products, C.LONG_TREND_DAYS)
-    signals, record['search'] = bls_signals(flat, flat_long)
-    record['signals'] = [vet(flat_long if signal['duration'] >= C.LONG_TREND_MIN_DURATION else flat,
+    record['activity'] = activity(products)
+    rotation = record['activity']['rotationDays'] if record['activity']['prewhitened'] else None
+    flat_active = flatten([prewhiten(p, rotation) for p in products]) if rotation else None
+    # long transits next to a segment of a few rotations would be partly fitted away: those keep the 4-d window
+    active_max = C.ACTIVITY_SEGMENT_ROTATIONS * rotation / C.ACTIVITY_SEGMENT_PER_DURATION if rotation else 0.0
+    signals, record['search'] = bls_signals(flat, flat_long, flat_active, active_max)
+    record['signals'] = [vet(_flattening(signal['duration'], flat, flat_long, flat_active, active_max),
                              signal, star, record['flags']) for signal in signals]
     mask = [{'period': s['period'], 'epoch': s['epoch'], 'duration': s['duration']} for s in record['signals']]
     single = S.search_star(products, tic=int(star['tic']), teff=star.get('teff'), rstar=star.get('rstar'),

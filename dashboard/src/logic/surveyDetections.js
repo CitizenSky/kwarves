@@ -19,8 +19,59 @@ const FLAGS = {
   SECONDARY_REVIEW: ["Sekundärtransit", "secondary eclipse", "éclipse secondaire"],
   DEPTH_VARIATION_REVIEW: ["Tiefe schwankt", "depth varies", "profondeur variable"],
   TOO_LARGE_FOR_PLANET: ["zu groß für einen Planeten", "too large for a planet", "trop grand pour une planète"],
-  SATURATED_STAR: ["gesättigter Stern", "saturated star", "étoile saturée"]
+  SATURATED_STAR: ["gesättigter Stern", "saturated star", "étoile saturée"],
+  CENTROID_SHIFT_REVIEW: ["Lichtschwerpunkt wandert im Transit: Quelle evtl. Nachbarstern", "centroid moves in transit: source may be a neighbour star", "le photocentre se déplace pendant le transit : source peut-être voisine"]
 };
+
+const fmt = (value, digits) => Number(value).toFixed(digits);
+
+// Catalogue status: is the signal already a known planet, TOI or eclipsing binary?
+export function surveyCatalogText(row) {
+  const catalog = row?.catalog;
+  if (!catalog) return tr("Kataloge: noch nicht geprüft", "Catalogues: not checked yet", "Catalogues : pas encore vérifiés");
+  const planet = (catalog.knownPlanets || []).find((p) => p.periodMatch);
+  const toi = (catalog.tois || []).find((t) => t.periodMatch);
+  const alias = (entry) => (entry?.periodMatch && entry.periodMatch !== 1 ? tr(" (bei doppelter/halber Periode)", " (at twice/half the period)", " (au double/à la moitié de la période)") : "");
+  const missing = (catalog.missingSources || []).length
+    ? tr(" · TESS-Doppelsternkatalog nicht erreichbar", " · TESS EB catalogue unreachable", " · catalogue EB TESS inaccessible") : "";
+  switch (catalog.status) {
+    case "KNOWN_PLANET":
+      return tr(`Bekannter Planet: ${planet?.name || `TOI ${toi?.toi}`}`, `Known planet: ${planet?.name || `TOI ${toi?.toi}`}`, `Planète connue : ${planet?.name || `TOI ${toi?.toi}`}`) + alias(planet || toi);
+    case "KNOWN_TOI":
+      return tr(`Bekannter TESS-Kandidat TOI ${toi.toi}`, `Known TESS candidate TOI ${toi.toi}`, `Candidat TESS connu TOI ${toi.toi}`) + alias(toi);
+    case "KNOWN_FALSE_POSITIVE":
+      return toi
+        ? tr(`Bekannter Fehlalarm: TOI ${toi.toi} (${toi.disposition})`, `Known false positive: TOI ${toi.toi} (${toi.disposition})`, `Faux positif connu : TOI ${toi.toi} (${toi.disposition})`)
+        : tr("Bekannter Doppelstern (TESS-Katalog)", "Known eclipsing binary (TESS catalogue)", "Binaire à éclipses connue (catalogue TESS)");
+    case "OTHER_SIGNAL_KNOWN": {
+      const names = [...(catalog.knownPlanets || []).map((p) => `${p.name} (${fmt(p.periodDays, 2)} d)`),
+        ...(catalog.tois || []).map((t) => `TOI ${t.toi} (${fmt(t.periodDays, 2)} d)`)].slice(0, 3).join(", ");
+      return tr(`Neu bei bekanntem System: ${names}`, `New in a known system: ${names}`, `Nouveau dans un système connu : ${names}`) + missing;
+    }
+    default:
+      return tr("Neu: in keinem Katalog", "New: in no catalogue", "Nouveau : dans aucun catalogue") + missing;
+  }
+}
+
+export function surveyIsKnown(row) {
+  return ["KNOWN_PLANET", "KNOWN_TOI", "KNOWN_FALSE_POSITIVE"].includes(row?.catalog?.status);
+}
+
+function activityText(row) {
+  const act = row?.activity;
+  if (!act?.prewhitened) return "";
+  return tr(`aktiver Stern: Rotation ${fmt(act.rotationDays, 2)} d vor der Suche herausgerechnet`, `active star: rotation ${fmt(act.rotationDays, 2)} d removed before the search`, `étoile active : rotation ${fmt(act.rotationDays, 2)} j retirée avant la recherche`);
+}
+
+function singlePeriodText(row) {
+  const period = row?.singleTransit?.period;
+  if (row?.signal || !period) return "";
+  const parts = [];
+  if (finite(period.fromDurationDays) !== null) parts.push(tr(`aus der Transitdauer ≈ ${Math.round(period.fromDurationDays)} d`, `from the transit duration ≈ ${Math.round(period.fromDurationDays)} d`, `d’après la durée du transit ≈ ${Math.round(period.fromDurationDays)} j`));
+  const ranges = (period.allowedRanges || []).slice(0, 3).map(([a, b]) => `${Math.round(a)}–${Math.round(b)} d`);
+  if (ranges.length) parts.push(tr(`mit den Datenlücken verträglich: ${ranges.join(", ")}`, `consistent with the data gaps: ${ranges.join(", ")}`, `compatible avec les lacunes : ${ranges.join(", ")}`));
+  return parts.length ? tr("Periode ", "Period ", "Période ") + parts.join("; ") : "";
+}
 
 const finite = (value) => (value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value)) ? Number(value) : null);
 
@@ -103,7 +154,9 @@ export function surveyRowView(row) {
     transitsText: signal ? `${signal.detectedEvents ?? "-"}/${signal.coveredEvents ?? "-"}` : (single?.status === "DUO_TRANSIT" ? "2" : single ? "1" : "-"),
     hzText,
     isHz: ["KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"].includes(row?.hz) || row?.hzBorderline?.hzPossible === true,
-    flagsText: flags.map(surveyFlagText).join(", "),
+    flagsText: [...flags.map(surveyFlagText), activityText(row), singlePeriodText(row)].filter(Boolean).join(", "),
+    catalogText: surveyCatalogText(row),
+    isKnown: surveyIsKnown(row),
     gaiaText: row?.gaiaDr4 ? gaiaDr4Text(row.gaiaDr4, row.gaiaReleaseComparison) : tr("Gaia DR4: noch nicht geprüft", "Gaia DR4: not checked yet", "Gaia DR4 : pas encore vérifié"),
     rvText: row?.daceRv
       ? `${tr("RV-Messungen (Archiv)", "RV measurements (archive)", "Mesures VR (archive)")}: ${daceRvView(row).text}`
@@ -124,4 +177,24 @@ export function surveyProgressText(payload) {
     `${searched} of ${total} stars searched, ${skipped} with an existing candidate skipped. As of ${payload.surveyGenerated || "-"}.`,
     `${searched} étoiles sur ${total} analysées, ${skipped} avec un candidat existant ignorées. État ${payload.surveyGenerated || "-"}.`
   );
+}
+
+// Injection and recovery (dashboard/survey-completeness.json): share of injected planets found.
+export function surveyCompletenessView(summary) {
+  if (!summary?.trials) return { text: tr("Vollständigkeit: noch nicht gemessen.", "Completeness: not measured yet.", "Complétude : pas encore mesurée."), rows: [], periods: [] };
+  const periods = (summary.periodBins || []).slice(0, -1).map((lo, i) => `${lo}–${summary.periodBins[i + 1]} d`);
+  const radii = (summary.radiusBins || []).slice(0, -1).map((lo, i) => [lo, summary.radiusBins[i + 1]]);
+  const rows = radii.map(([lo, hi]) => ({
+    label: `${lo}–${hi} R⊕`,
+    cells: (summary.cells || []).filter((c) => c.radius[0] === lo && c.radius[1] === hi)
+      .map((c) => (c.trials ? `${Math.round(c.fraction * 100)} % (${c.trials})` : "–"))
+  }));
+  const found = Object.entries(summary.recovered || {}).filter(([k]) => k !== "NONE").reduce((a, [, v]) => a + v, 0);
+  return {
+    text: tr(`Vollständigkeit der Suche (Version ${summary.searchVersion}): ${found} von ${summary.trials} künstlichen Transits in echten Lichtkurven von ${summary.stars} Sternen wiedergefunden. Gezählt sind nur Versuche mit mindestens einem Transit in den Daten. Anteil gefunden (Anzahl Versuche) nach Planetenradius und Periode:`,
+      `Search completeness (version ${summary.searchVersion}): ${found} of ${summary.trials} artificial transits in real light curves of ${summary.stars} stars recovered. Only trials with at least one transit in the data count. Share found (trials) by planet radius and period:`,
+      `Complétude de la recherche (version ${summary.searchVersion}) : ${found} sur ${summary.trials} transits artificiels retrouvés dans les courbes réelles de ${summary.stars} étoiles. Seuls les essais avec au moins un transit dans les données comptent. Part trouvée (essais) selon le rayon et la période :`),
+    periods,
+    rows
+  };
 }

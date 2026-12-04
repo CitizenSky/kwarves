@@ -10,6 +10,7 @@ Steps (each can be interrupted and restarted at any time):
              batch stays pending and is retried on the next run; it is never marked "no data".
   search     download the light curves of each star into a temporary folder, run the transit search
              (survey/search.py), store the result and delete the files again.
+  merge      take the stars of one shard (tic % N == i) from the state copy of a parallel job
   status     progress by state and distance
   export     detections -> survey/data/detections.json (input for the dashboard integration)
 
@@ -194,8 +195,15 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
     if args.max_distance:
         where += ' AND distance_ly <= ?'
         params.append(args.max_distance)
-    rows = conn.execute(f'SELECT tic, star, observations FROM targets WHERE {where} ORDER BY priority'
-                        + (f' LIMIT {int(args.limit)}' if args.limit else ''), params).fetchall()
+    if getattr(args, 'shard', None):
+        index, count = (int(x) for x in args.shard.split('/'))
+        where += ' AND tic % ? = ?'
+        params += [count, index]
+    import priority as Q
+    found = conn.execute(f'SELECT tic, star, observations, state FROM targets WHERE {where}', params).fetchall()
+    # new stars before re-runs of older versions; within each, an Earth in the HZ most measurable first
+    found.sort(key=lambda r: (r[3] == 'DONE', -Q.earth_hz_snr(json.loads(r[1]), len(json.loads(r[2] or '[]'))), r[0]))
+    rows = [r[:3] for r in found][:int(args.limit) if args.limit else None]
     print(f'search of {len(rows)} stars with {args.workers} workers', flush=True)
     import inventory as I
     started, done, network_errors, consecutive = time.time(), 0, 0, 0
@@ -264,7 +272,35 @@ def cmd_search(conn: sqlite3.Connection, args) -> None:
                 process.terminate()
 
 
+# ---------------------------------------------------------------------------------------- shards
+
+SHARD_COLUMNS = ('state', 'observations', 'sectors', 'result_status', 'result', 'attempts', 'last_error',
+                 'version', 'updated_at')
+
+
+def cmd_merge(conn: sqlite3.Connection, args) -> None:
+    """Take the stars of one shard from a parallel job's copy of the state (tic % N == i)."""
+    index, count = (int(x) for x in args.shard.split('/'))
+    conn.execute('ATTACH DATABASE ? AS shard', (str(args.source),))
+    columns = ', '.join(f'{c} = (SELECT s.{c} FROM shard.targets s WHERE s.tic = targets.tic)' for c in SHARD_COLUMNS)
+    changed = conn.execute(f'''UPDATE targets SET {columns} WHERE tic % ? = ? AND EXISTS (
+                                 SELECT 1 FROM shard.targets s WHERE s.tic = targets.tic AND
+                                 (s.state IS NOT targets.state OR s.updated_at IS NOT targets.updated_at))''',
+                           (count, index)).rowcount
+    conn.commit()
+    conn.execute('DETACH DATABASE shard')
+    print(f'shard {index}/{count}: {changed} stars taken from {args.source}')
+
+
 # ------------------------------------------------------------------------------- status / export
+
+def cmd_queue(conn: sqlite3.Connection, args) -> None:
+    """Stars still to search: never searched, retryable errors, and older search versions (second pass)."""
+    left = conn.execute('''SELECT COUNT(*) FROM targets WHERE state IN ('PENDING', 'INVENTORIED')
+                           OR (state = 'ERROR' AND attempts < ?)
+                           OR (state = 'DONE' AND (version IS NULL OR version != ?))''', (MAX_ATTEMPTS, C.VERSION)).fetchone()[0]
+    print(left)
+
 
 def cmd_status(conn: sqlite3.Connection, args) -> None:
     total = conn.execute('SELECT COUNT(*) FROM targets').fetchone()[0]
@@ -306,13 +342,16 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser('search'); p.add_argument('--workers', type=int, default=4); p.add_argument('--max-distance', type=float)
     p.add_argument('--limit', type=int); p.add_argument('--cache', type=Path, default=C.DEFAULT_CACHE)
     p.add_argument('--minutes', type=float, help='time budget: stop starting new stars after this many minutes')
-    p.add_argument('--redo', action='store_true', help='also re-run stars searched with an older version')
+    p.add_argument('--redo', action='store_true', help='also re-run stars searched with an older version (after the new ones)')
+    p.add_argument('--shard', help='i/N: only stars with tic %% N == i (parallel jobs on separate copies of the state)')
+    p = sub.add_parser('merge'); p.add_argument('source', type=Path); p.add_argument('--shard', required=True)
     sub.add_parser('status')
+    sub.add_parser('queue')
     p = sub.add_parser('export'); p.add_argument('--output', type=Path, default=DETECTIONS_FILE)
     args = parser.parse_args(argv)
     conn = connect(args.state)
     {'init': cmd_init, 'inventory': cmd_inventory, 'search': cmd_search, 'status': cmd_status,
-     'export': cmd_export}[args.command](conn, args)
+     'export': cmd_export, 'merge': cmd_merge, 'queue': cmd_queue}[args.command](conn, args)
     return 0
 
 
