@@ -102,6 +102,18 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
 | `search --redo` ignorierte `--max-distance` | Neu-Rechnung aller Entfernungen | Behoben |
 | `inventory --refresh` übersprang fertige Sterne | Neue TESS-Sektoren erreichten durchsuchte Sterne nie | Fertige Sterne mit neuen Sektoren kommen zurück in die Warteschlange |
 
+## Zweite Suchwelle (Version 1.2.0)
+
+| Punkt | Was | Wo |
+|---|---|---|
+| Kataloge | Jeder Fund wird mit dem NASA Exoplanet Archive (bestätigte Planeten), der TOI-Liste und dem TESS-Doppelsternkatalog (Prša et al. 2022, VizieR) abgeglichen. Gleiche Periode, doppelte oder halbe Periode zählen als dasselbe Objekt. Einzeltransite werden mit den Ephemeriden verglichen (±0,15 d). Das Ergebnis steht als Klartext unter dem Status: „Bekannter Planet: …“, „Bekannter TESS-Kandidat TOI …“, „Bekannter Fehlalarm …“, „Neu bei bekanntem System …“ oder „Neu: in keinem Katalog“. Bekannte Funde stehen innerhalb ihres Status hinter den neuen. | `catalogs.py`, `context_checks.py` |
+| Vollständigkeit | Künstliche Transits (0,7–4 R⊕, 0,5–200 d) in echten Lichtkurven von Sternen ohne Signal, gesucht mit der unveränderten Suche. Die Tabelle „Anteil gefunden nach Radius und Periode“ steht im Survey-Bereich. Monatlich in 12 parallelen Jobs (`survey-injection.yml`). Keine Beweispunkte. | `injection_recovery.py` |
+| Parallele Jobs | Die Suche läuft in 8 parallelen Jobs (Stern `tic % 8`), die native Nachprüfung in 4. Am Ende startet jeder Lauf den nächsten selbst, solange Sterne übrig sind; der 6-Stunden-Cron bleibt als Reserve. | `survey.yml`, `run_survey.py merge/queue` |
+| Aktive Sterne | Rotation (Lomb-Scargle, 0,3–15 d) wird gemessen. Bei schneller Rotation (≤ 8 d, deutliche Amplitude) werden 3 Rotationsharmonische mit langsam veränderlicher Amplitude abschnittsweise herausgerechnet; kurze Transite werden in dieser Lichtkurve gesucht. | `search.py` |
+| Lichtschwerpunkt | Bei SPOC-Daten wird geprüft, ob sich der Lichtschwerpunkt im Transit verschiebt (≥ 7″ und p < 10⁻⁴): dann kommt das Signal vermutlich von einem Nachbarstern („Lichtschwerpunkt wandert“). | `search.py` |
+| Einzeltransit-Periode | Die Periode aus Transitdauer und Datenlücken wurde schon vorher berechnet; sie steht jetzt auch im Dashboard. | `main/single_transit_search.py` |
+| Suchreihenfolge | Neue Sterne zuerst, geordnet nach dem erwarteten SNR einer Erde in der habitablen Zone; danach der zweite Durchgang über Sterne mit älterer Suchversion. | `priority.py` |
+
 ## Ergebnisstatus pro Stern
 
 | Status | Bedeutung |
@@ -144,16 +156,14 @@ python3 main/publish_survey_detections.py   # ins Dashboard übernehmen
 Der Workflow `.github/workflows/survey.yml` führt den Survey in Etappen auf GitHub aus. Ein Mac ist
 dafür nicht nötig. Er nutzt nur numpy, scipy und astropy.
 
-- Er startet alle 6 Stunden von selbst und lässt sich unter **Actions → K-dwarf survey → Run workflow**
-  auch von Hand starten, wahlweise mit Entfernungsgrenze und Zeitbudget.
-- Jede Etappe hat 300 Minuten (`SURVEY_MINUTES`) für Inventur, Suche und Nachprüfung zusammen. Die
-  Suche bekommt, was die Inventur übrig lässt, abzüglich 25 Minuten für die native Nachprüfung
-  (`SURVEY_NATIVE_MINUTES`). Danach macht die nächste Etappe dort weiter. Laufende Sterne bekommen
-  noch 15 Minuten (`STRAGGLER_MINUTES`); was dann nicht fertig ist, bleibt für die nächste Etappe in
-  der Warteschlange. Ein hängender Download bricht nach 120 s ohne Daten ab (`DOWNLOAD_TIMEOUT`).
-- Suche (`ci_run.sh search`) und Veröffentlichung (`ci_run.sh publish`: Export, native Nachprüfung,
-  Dashboard-Datei) sind getrennte Schritte. Die Funde werden also auch veröffentlicht, wenn der
-  Suchschritt abgebrochen wird.
+- Ein Lauf hat die Jobs `prepare` (Stand laden, Inventur), `search` (8 parallele Jobs, je 290 min),
+  `merge` (Ergebnisse zusammenführen, Stand sichern, Gaia/RV/Kataloge), `native` (4 parallele Jobs)
+  und `publish` (Dashboard-Datei, neu veröffentlichen, nächsten Lauf starten).
+- Der nächste Lauf startet von selbst, solange Sterne übrig sind (Eingabe `continue`); der
+  6-Stunden-Cron ist nur Reserve. Von Hand: **Actions → K-dwarf survey → Run workflow**.
+- Ein hängender Download bricht nach 120 s ohne Daten ab (`DOWNLOAD_TIMEOUT`). Fehlt ein Such-Job,
+  bleiben seine Sterne in der Warteschlange.
+- `survey/ci_run.sh` macht eine Etappe in einem einzigen Job und läuft auch auf jedem anderen Linux-Rechner.
 - Vor dem Sichern wird das SQLite-WAL in die Datenbank geschrieben (Checkpoint); sonst fehlten nach
   einer abgebrochenen Suche die letzten Ergebnisse.
 - Der Stand (`survey.db`) liegt komprimiert auf dem Branch `survey-state`, zusammen mit einer
@@ -161,11 +171,9 @@ dafür nicht nötig. Er nutzt nur numpy, scipy und astropy.
 - Funde gehen nach `survey/data/detections.json` und `dashboard/survey-detections.json` auf `main`,
   danach wird das Dashboard neu veröffentlicht. Das geschieht bei neuen Funden und einmal am Tag
   für die Fortschrittszahlen.
-- Im Test mit 4 Kernen schaffte die Suche etwa 70 Sterne pro Stunde, also rund 350 pro Etappe und
-  1 400 pro Tag. Die nahen Sterne haben viele Sektoren und dauern am längsten. Die rund 3 200 Sterne
-  bis 150 Lj sind damit nach 2–3 Tagen durch. Der ganze Katalog (108 689 Sterne, davon 2 049
-  übersprungen) braucht mehrere Monate.
-- Das Skript `survey/ci_run.sh` macht eine Etappe und läuft auch auf jedem anderen Linux-Rechner.
+- Im Test mit 4 Kernen schaffte ein Job etwa 70 Sterne pro Stunde; mit 8 parallelen Jobs sind das rund 2 700 pro Lauf.
+  Die nahen Sterne haben viele Sektoren und dauern am längsten. Der ganze Katalog (108 689 Sterne,
+  davon 2 049 übersprungen) braucht so einige Wochen statt Monate.
 
 Den Stand des GitHub-Laufs auf den Mac holen:
 

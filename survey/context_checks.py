@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Gaia DR4 and public archive RVs (DACE) for the survey detections, as for the matrix candidates.
+"""Gaia DR4, public archive RVs (DACE) and known-planet catalogues for the survey detections.
 
 Gaia DR4: the same queries as special/run_all_gaia_dr4.py (DR3 -> DR4 association, gaia_source,
 companion solutions, exoplanet candidates, eclipsing binary and Gaia transit context). The survey has
 no published DR3 review, so only the DR4 result is shown; epoch astrometry is not run here.
 DACE: the same cone search and RV statistics as special/harpsn/dace_rv_crossmatch.py.
+Catalogues (survey/catalogs.py): known planets, TOIs and TESS eclipsing binaries, fetched every run for
+every detection (the TOI list changes weekly); a failed source keeps its previous entries.
 
 Stars not checked yet, or checked more than ``--max-age-days`` ago (default 30: new archive releases),
 are queried; ``--refresh`` checks all again. A
@@ -86,6 +88,30 @@ def dace(targets: list[dict]) -> tuple[dict[str, dict], list[dict]]:
     return result, failures
 
 
+def catalogues(targets: list[dict], old: dict) -> tuple[dict, list[dict]]:
+    """Known planets, TOIs and TESS EBs per TIC; a failed source keeps what the last run found."""
+    import catalogs as K
+    tics = [t['tic'] for t in targets]
+    old_stars = old.get('stars') or {}
+    sources, errors, found = dict(old.get('sources') or {}), [], {}
+    for key, fetch in (('knownPlanets', K.fetch_known_planets), ('tois', K.fetch_tois),
+                       ('eclipsingBinaries', lambda: K.fetch_tess_ebs(tics))):
+        try:
+            found[key] = fetch()
+            sources[key] = {'status': 'OK', 'checkedAtUtc': now()}
+        except Exception as exc:
+            errors.append({'service': f'catalog:{key}', 'error': f'{type(exc).__name__}: {str(exc)[:200]}'})
+            sources.setdefault(key, {'status': 'NEVER_CHECKED'})
+            sources[key] = {**sources[key], 'lastError': str(exc)[:200]}
+    stars = {}
+    for tic in tics:
+        entry = dict(old_stars.get(str(tic)) or {})
+        for key, table in found.items():
+            entry[key] = table.get(tic, [])
+        stars[str(tic)] = entry
+    return {'sources': sources, 'stars': stars}, errors
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--detections', type=Path, default=DETECTIONS)
@@ -96,6 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--max-age-days', type=float, default=30.0, help='check a star again after this many days')
     parser.add_argument('--skip-gaia', action='store_true')
     parser.add_argument('--skip-dace', action='store_true')
+    parser.add_argument('--skip-catalogs', action='store_true')
     args = parser.parse_args(argv)
     old = json.loads(args.output.read_text(encoding='utf-8')) if args.output.is_file() else {}
     gaia, rv = dict(old.get('gaiaDr4') or {}), dict(old.get('daceRv') or {})
@@ -124,14 +151,20 @@ def main(argv: list[str] | None = None) -> int:
             traceback.print_exc()
             errors.append({'service': 'dace', 'error': f'{type(exc).__name__}: {str(exc)[:300]}'})
 
+    catalog = old.get('catalogs') or {}
+    if targets and not args.skip_catalogs:
+        catalog, failures = catalogues(targets, catalog)
+        errors += failures
+
     payload = {'schema': 1, 'generated': now(), 'errors': errors,
-               'note': 'Gaia DR4 and public DACE RVs for survey detections. No evidence points.',
+               'note': 'Gaia DR4, public DACE RVs and catalogue matches for survey detections. No evidence points.',
                'gaiaDr4': dict(sorted(gaia.items(), key=lambda kv: int(kv[0]))),
-               'daceRv': dict(sorted(rv.items(), key=lambda kv: int(kv[0])))}
+               'daceRv': dict(sorted(rv.items(), key=lambda kv: int(kv[0]))),
+               'catalogs': catalog}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False) + '\n', encoding='utf-8')
     print(f'context checks: {len(targets)} detections, Gaia DR4 {len(gaia)}, DACE {len(rv)}, '
-          f'{len(errors)} errors -> {args.output}')
+          f"catalogues {len(catalog.get('stars') or {})}, {len(errors)} errors -> {args.output}")
     return 0
 
 

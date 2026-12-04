@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Manual verdicts on single signals (main/data/manual_verdicts.json).
+
+A verdict marks one signal (TIC + period, also at twice/half the period) after a documented check of
+the data, e.g. a transit candidate that is a contact binary on a neighbour star. It sets the decision
+to FP / RED / MANUAL_FALSE_POSITIVE and adds the reason in plain text; measurements and scores stay.
+
+  - merge_candidate_analyses.integrate() applies it on every matrix run (Mac),
+  - `python3 main/manual_verdicts.py` applies it to the published dashboard files right away
+    (summary, candidate details, colour counts). Running it twice changes nothing.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+VERDICTS = ROOT / 'main' / 'data' / 'manual_verdicts.json'
+DASHBOARD = ROOT / 'dashboard'
+CLASS = {'FALSE_POSITIVE': 'MANUAL_FALSE_POSITIVE'}
+PERIOD_TOLERANCE = 0.01
+
+
+@lru_cache(maxsize=4)
+def load(path: Path = VERDICTS) -> tuple[dict, ...]:
+    if not path.is_file():
+        return ()
+    return tuple(json.loads(path.read_text(encoding='utf-8')).get('verdicts') or [])
+
+
+def find(tic: Any, period: Any, path: Path = VERDICTS) -> dict | None:
+    """The verdict for this TIC and signal period, or None."""
+    try:
+        tic, period = int(tic), float(period)
+    except (TypeError, ValueError):
+        return None
+    for verdict in load(path):
+        if int(verdict['tic']) != tic or verdict.get('verdict') not in CLASS:
+            continue
+        own = float(verdict['periodDays'])
+        if any(abs(period - f * own) <= PERIOD_TOLERANCE * f * own for f in (1.0, 2.0, 0.5)):
+            return verdict
+    return None
+
+
+def record(verdict: dict) -> dict:
+    return {k: verdict.get(k) for k in ('verdict', 'cause', 'periodDays', 'decidedAt', 'decidedBy', 'textDe', 'textEn', 'textFr', 'evidence')}
+
+
+def decision(verdict: dict) -> tuple[str, str, str]:
+    return 'FP', 'RED', CLASS[verdict['verdict']]
+
+
+# ----------------------------------------------------------------------------- published files
+
+COLOR = {'RED': 'red'}
+LABEL = {'RED': 'Rot'}
+
+
+def _labels(labels: list, klass: str) -> list:
+    rest = [x for x in labels or [] if x not in ('SPC', 'SPC_ART', 'NEEDS_MORE_DATA', 'FP', 'IGNORE')
+            and not str(x).startswith(('NATIVE_', 'CATALOGUE_', 'MANUAL_'))]
+    return sorted({klass, 'FP', *rest})
+
+
+def apply_detail(detail: dict, verdict: dict) -> dict:
+    from merge_candidate_analyses import canonical_final_decision
+    status, color, klass = decision(verdict)
+    text = verdict['textDe']
+    reason = detail.get('decisionReason') or ''
+    if text not in reason:
+        reason = (text + ' ' + reason).strip()
+    next_step = 'Abgeschlossen für dieses Signal: kein Planet (manuelle Prüfung). Andere Signale des Sterns bleiben offen.'
+    labels = _labels(detail.get('displayLabels'), klass)
+    analysis = detail.get('analysisIntegration') or {}
+    analysis = {**analysis, 'manualVerdict': record(verdict),
+                'decision': {**(analysis.get('decision') or {}), 'status': status, 'color': color, 'class': klass,
+                             'score': detail.get('evidenceScore')}}
+    old = detail.get('finalDecision') or {}
+    diagnostic = {**old, 'status': old.get('diagnosticStatus', old.get('status')),
+                  'reason': old.get('diagnosticReason', old.get('reason'))}
+    return {**detail, 'status': status, 'matrixStatus': status, 'matrixColor': color, 'matrixClass': klass,
+            'color': COLOR[color], 'colorLabel': LABEL[color], 'baseColorLabel': LABEL[color],
+            'markierung': color, 'markierungsKlasse': klass, 'displayLabels': labels, 'candidateFlags': labels,
+            'candidate_flags': labels, 'decisionReason': reason, 'reason': reason, 'nextStep': next_step,
+            'manualVerdict': record(verdict), 'analysisIntegration': analysis,
+            'finalDecision': canonical_final_decision(diagnostic, analysis, reason, next_step)}
+
+
+SUMMARY_FIELDS = ('status', 'matrixStatus', 'matrixColor', 'matrixClass', 'color', 'colorLabel', 'baseColorLabel',
+                  'displayLabels', 'candidateFlags', 'decisionReason', 'nextStep', 'manualVerdict')
+
+
+def recount(summary: dict) -> None:
+    candidates = summary.get('candidates') or []
+    counts = {c: sum(1 for x in candidates if x.get('color') == c) for c in ('green', 'yellow', 'red')}
+    summary.setdefault('summary', {}).update(counts)
+    names = {'Gruen': 'green', 'Gelb': 'yellow', 'Rot': 'red'}
+    for node in summary.get('tree') or []:
+        if node.get('id') == 'level0':
+            for child in node.get('children') or []:
+                if child.get('label') in names:
+                    child['count'] = counts[names[child['label']]]
+
+
+def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
+    summary_path = dashboard / 'candidates-summary.json'
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    changed = 0
+    for i, row in enumerate(summary['candidates']):
+        verdict = find(row.get('tic'), row.get('signalPeriodDays', row.get('period')), path)
+        if not verdict:
+            continue
+        detail_path = dashboard / row['detailsPath']
+        detail = apply_detail(json.loads(detail_path.read_text(encoding='utf-8')), verdict)
+        detail_path.write_text(json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+        summary['candidates'][i] = {**row, **{k: detail[k] for k in SUMMARY_FIELDS}}
+        changed += 1
+    recount(summary)
+    summary_path.write_text(json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'manual verdicts applied to {changed} published candidates')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    raise SystemExit(publish())

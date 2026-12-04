@@ -32,6 +32,19 @@ class AnalysisIntegrationTest(unittest.TestCase):
         self.assertEqual(source["metrics"]["evidence_score"], 81)
         self.assertIn("INCOMPLETE_DIAGNOSTICS", source["flags"])
 
+    def test_manual_verdict_marks_only_its_signal_as_false_positive(self):
+        verdict = {"tic": 123, "periodDays": 10.0, "verdict": "FALSE_POSITIVE", "textDe": "Manuelle Prüfung: kein Planet."}
+        with patch("merge_candidate_analyses.find_manual_verdict", lambda tic, period: verdict if abs(period - 10) < .1 else None):
+            result = integrate(self.base, self.candidate, {})
+            other = integrate(self.base, {**self.candidate, "best_period": 1190.}, {})
+        self.assertEqual((result["status"], result["status_color"], result["extended_class"], result["evidence_score"]),
+                         ("FP", "RED", "MANUAL_FALSE_POSITIVE", 96))
+        self.assertTrue(result["decision_reason"].startswith("Manuelle Prüfung"))
+        payload = json.loads(result["analysis_sources_json"])
+        self.assertEqual(payload["decision"]["status"], "FP")
+        self.assertEqual(payload["manualVerdict"]["verdict"], "FALSE_POSITIVE")
+        self.assertEqual(other["status"], "SPC")
+
     def test_negative_gp_model_gates_green_without_changing_or_averaging_score(self):
         base = {**self.base, "next_step": "Level6-Dossier vorbereiten."}
         result = integrate(base, self.candidate, {"gp_bic": self.record({"period": 10, "epoch": 100, "bayes_class": "MODEL_NOT_FAVORED", "evidence_score": 85, "delta_bic": -12})})

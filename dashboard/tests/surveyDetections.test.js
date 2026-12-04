@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { surveyDetections, surveyEvidenceView, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
-import { surveyTableHtml } from '../src/components/surveyPanel.js';
+import { surveyCatalogText, surveyCompletenessView, surveyDetections, surveyEvidenceView, surveyProgressText, surveyRowView, surveyStatusLabel } from '../src/logic/surveyDetections.js';
+import { surveyCompletenessHtml, surveyTableHtml } from '../src/components/surveyPanel.js';
 
 const periodic = {
   tic: 101, status: 'CANDIDATE', star: { distanceLy: 42.13 }, sectors: [1, 2],
@@ -74,5 +74,38 @@ describe('survey detections', () => {
     expect(row.rvText).toBe('RV-Messungen (Archiv): keine öffentlichen Messungen');
     expect(surveyRowView(periodic).gaiaText).toBe('Gaia DR4: noch nicht geprüft');
     expect(surveyTableHtml({ detections: [checked] })).toMatch(/wahrscheinlich Doppelstern/);
+  });
+});
+
+describe('survey wave 2 texts', () => {
+  it('names known planets, TOIs and new signals in plain words', () => {
+    expect(surveyCatalogText({})).toMatch(/noch nicht geprüft|not checked/);
+    expect(surveyCatalogText({ catalog: { status: 'KNOWN_PLANET', knownPlanets: [{ name: 'HD 189733 b', periodMatch: 1 }] } })).toMatch(/HD 189733 b/);
+    expect(surveyCatalogText({ catalog: { status: 'KNOWN_PLANET', knownPlanets: [{ name: 'HD 97658 b', periodMatch: 2 }] } })).toMatch(/doppelter|twice/);
+    expect(surveyCatalogText({ catalog: { status: 'KNOWN_FALSE_POSITIVE', tois: [{ toi: '1028.01', disposition: 'FP', periodMatch: 1 }] } })).toMatch(/1028\.01/);
+    expect(surveyCatalogText({ catalog: { status: 'OTHER_SIGNAL_KNOWN', knownPlanets: [{ name: '55 Cnc e', periodDays: 0.74 }] } })).toMatch(/55 Cnc e \(0\.74 d\)/);
+    expect(surveyCatalogText({ catalog: { status: 'NEW', missingSources: ['eclipsingBinaries'] } })).toMatch(/nicht erreichbar|unreachable/);
+  });
+
+  it('marks known finds and explains centroid, activity and the duration period', () => {
+    const row = surveyRowView({ ...periodic, catalog: { status: 'KNOWN_TOI', tois: [{ toi: '5.01', periodMatch: 1 }] },
+      activity: { prewhitened: true, rotationDays: 1.3 }, signal: { ...periodic.signal, flags: ['CENTROID_SHIFT_REVIEW'] } });
+    expect(row.isKnown).toBe(true);
+    expect(row.flagsText).toMatch(/Lichtschwerpunkt|centroid/);
+    expect(row.flagsText).toMatch(/1\.30 d/);
+    const st = surveyRowView({ ...single, singleTransit: { ...single.singleTransit, period: { fromDurationDays: 63.4, allowedRanges: [[40, 90]] } } });
+    expect(st.flagsText).toMatch(/63 d/);
+    expect(st.flagsText).toMatch(/40–90 d/);
+  });
+
+  it('shows the completeness table', () => {
+    expect(surveyCompletenessView(null).rows).toEqual([]);
+    const summary = { trials: 2, stars: 2, searchVersion: '1.2.0', recovered: { PERIODIC: 1, NONE: 1 },
+      radiusBins: [1, 2], periodBins: [1, 10, 100],
+      cells: [{ radius: [1, 2], period: [1, 10], trials: 2, recovered: 1, fraction: 0.5 }, { radius: [1, 2], period: [10, 100], trials: 0, fraction: null }] };
+    const view = surveyCompletenessView(summary);
+    expect(view.text).toMatch(/1 von 2|1 of 2/);
+    expect(view.rows[0].cells).toEqual(['50 % (2)', '–']);
+    expect(surveyCompletenessHtml(summary)).toContain('<table>');
   });
 });
