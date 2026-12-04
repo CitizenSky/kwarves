@@ -57,7 +57,13 @@ export function gaiaReleaseView(candidate) {
   }
   if (comparison.dr4PlanetCandidate) flags.push(tr("Gaia-DR4-Exoplanetenkandidat", "Gaia DR4 exoplanet candidate", "candidat exoplanète Gaia DR4"));
   if (dr4.epoch?.status === "ORBIT_SIGNAL_REVIEW") {
-    flags.push(tr(`Epochen-Astrometrie: Bahnsignal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Epoch astrometry: orbit signal P ≈ ${Math.round(dr4.epoch.best_period_days)} d`, `Astrométrie par époque : signal orbital P ≈ ${Math.round(dr4.epoch.best_period_days)} j`));
+    const p = Math.round(dr4.epoch.best_period_days);
+    // A best period at the length of the measurement series is a long-term trend (acceleration), not a resolved orbit.
+    if (dr4.epoch.time_span_days && dr4.epoch.best_period_days >= 0.9 * dr4.epoch.time_span_days) {
+      flags.push(tr("Epochen-Astrometrie: Langzeittrend, Bahn nicht aufgelöst", "Epoch astrometry: long-term trend, orbit not resolved", "Astrométrie par époque : tendance à long terme, orbite non résolue"));
+    } else {
+      flags.push(tr(`Epochen-Astrometrie: Bahnsignal P ≈ ${p} d`, `Epoch astrometry: orbit signal P ≈ ${p} d`, `Astrométrie par époque : signal orbital P ≈ ${p} j`));
+    }
   }
   const ruwe = Number.isFinite(Number(dr4.ruwe)) && dr4.ruwe !== null ? ` · RUWE ${Number(dr4.ruwe).toFixed(2)}` : "";
   const label = pick(COMPARISON[comparison.status], comparison.status);

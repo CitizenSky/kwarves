@@ -267,6 +267,7 @@ def main() -> int:
     if args.publish_summary:
         RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
         save(RESULTS_FILE, compact)
+        args.dashboard.mkdir(parents=True, exist_ok=True)
         shutil.copy2(run / 'gaia_dr4_summary.csv', args.dashboard / 'gaia-dr4-summary.csv')
         save(args.dashboard / 'gaia-dr4-run.json', {k: v for k, v in result.items() if k != 'candidates'} | {'run_dir': str(run)})
     print(json.dumps({k: v for k, v in result.items() if k != 'candidates'}, indent=2, ensure_ascii=False))
