@@ -60,7 +60,8 @@ export function sourceValidationText(v) {
   const why = {
     SATURATED_STAR: tr('Stern zu hell (gesättigt), der Lichtschwerpunkt ist nicht aussagekräftig', 'star too bright (saturated), the centre of light is not meaningful', 'étoile trop brillante (saturée), le centre de lumière n’est pas significatif'),
     NOT_SENSITIVE: tr(`Signal zu schwach für den Schwerpunkttest (nur Quellen weiter als ${limit}″ wären erkennbar)`, `signal too weak for the centroid test (only sources beyond ${limit}″ would be detectable)`, `signal trop faible pour le test du centre de lumière (seules des sources au-delà de ${limit}″ seraient détectables)`),
-    NO_CENTROIDS: tr('keine Schwerpunktdaten in den Lichtkurven', 'no centroid data in the light curves', 'pas de données de centre de lumière dans les courbes')
+    NO_CENTROIDS: tr('keine Schwerpunktdaten in den Lichtkurven', 'no centroid data in the light curves', 'pas de données de centre de lumière dans les courbes'),
+    MARGINAL_SHIFT: tr(`Hinweis auf eine leichte Verschiebung des Lichtschwerpunkts (Quelle etwa ${escapeAnalysisText(num(m.offsetArcsec, 1))}″ entfernt), aber nicht eindeutig; weder bestanden noch Warnung`, `hint of a slight shift of the centre of light (source about ${escapeAnalysisText(num(m.offsetArcsec, 1))}″ away), but not conclusive; neither passed nor a warning`, `indice d’un léger déplacement du centre de lumière (source à environ ${escapeAnalysisText(num(m.offsetArcsec, 1))}″), mais pas concluant ; ni réussi ni alerte`)
   }[v?.reason];
   return `${label}: ${tr('noch nicht validiert', 'not yet validated', 'pas encore validée')}${why ? ` (${why})` : ''}`;
 }

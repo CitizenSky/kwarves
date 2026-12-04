@@ -397,34 +397,43 @@ def prewhiten(product: dict, rotation: float) -> dict:
 
 # -------------------------------------------------------------------------------------- centroid
 
-def centroid_shift(flat: list[dict], period: float, epoch: float, duration: float, depth: float | None) -> dict[str, Any]:
-    """In-transit motion of the flux-weighted centroid, per sector (the pixel axes differ by camera).
-
-    A transit on the target barely moves the centroid; an eclipse on a neighbour star moves it by
-    about depth x separation. Per sector the centroid is detrended with a running median (1 d), the
-    in-transit mean is compared with the mean right around the transits, and the sectors are combined
-    as a chi-square. offsetArcsec is the implied distance of the dimming source (shift / depth)."""
-    from scipy.stats import chi2
-    total, dof, offsets, weights = 0.0, 0, [], []
+def _centroid_residuals(flat: list[dict]) -> list[tuple[np.ndarray, list[np.ndarray]]]:
+    """Per sector: time and both centroid axes minus a running median (1 d); NaN where missing."""
+    out = []
     for product in flat:
         if product.get('centroid') is None:
             continue
         t = product['time']
+        axes = []
+        for c in product['centroid']:
+            ok = np.isfinite(c)
+            if ok.sum() < 25:
+                axes = []
+                break
+            r = np.full(len(c), np.nan)
+            r[ok] = c[ok] - _running_median(t[ok], c[ok], 1.0)
+            axes.append(r)
+        if len(axes) == 2:
+            out.append((t, axes))
+    return out
+
+
+def _centroid_statistic(residuals, period: float, epoch: float, duration: float, depth: float | None):
+    """Chi-square of the in-transit centroid shifts (all sectors, both axes), degrees of freedom and
+    the implied source distance (weighted over sectors)."""
+    total, dof, offsets, weights = 0.0, 0, [], []
+    for t, axes in residuals:
         ph = np.abs(P.phase(t, period, epoch))
         inside, near = ph < duration / 2, (ph > duration) & (ph < 3 * duration)
         shifts = []
-        for c in product['centroid']:
-            ok = np.isfinite(c)
+        for r in axes:
+            ok = np.isfinite(r)
             if (inside & ok).sum() < 5 or (near & ok).sum() < 20:
                 shifts = []
                 break
-            trend = _running_median(t[ok], c[ok], 1.0)
-            r = np.full(len(c), np.nan)
-            r[ok] = c[ok] - trend
             out = r[near & ok]
             sigma = 1.4826 * float(np.median(np.abs(out - np.median(out)))) or float(np.std(out))
-            n_in = int((inside & ok).sum())
-            shifts.append((float(np.mean(r[inside & ok]) - np.mean(out)), sigma / math.sqrt(n_in)))
+            shifts.append((float(np.mean(r[inside & ok]) - np.mean(out)), sigma / math.sqrt(int((inside & ok).sum()))))
         if len(shifts) != 2 or not all(e > 0 for _, e in shifts):
             continue
         total += sum((d / e) ** 2 for d, e in shifts)
@@ -432,14 +441,54 @@ def centroid_shift(flat: list[dict], period: float, epoch: float, duration: floa
         if depth and depth > 0:
             offsets.append(math.hypot(*(d for d, _ in shifts)) / depth * C.TESS_PIXEL_ARCSEC)
             weights.append(1 / sum(e ** 2 for _, e in shifts))
+    offset = float(np.average(offsets, weights=weights)) if offsets else None
+    return total, dof, offset
+
+
+def centroid_shift(flat: list[dict], period: float, epoch: float, duration: float, depth: float | None,
+                   permutations: int | None = None) -> dict[str, Any]:
+    """In-transit motion of the flux-weighted centroid, per sector (the pixel axes differ by camera).
+
+    A transit on the target barely moves the centroid; an eclipse on a neighbour star moves it by
+    about depth x separation. Per sector the centroid is detrended with a running median (1 d), the
+    in-transit mean is compared with the mean right around the transits, and the sectors are combined
+    as a chi-square. offsetArcsec is the implied distance of the dimming source (shift / depth).
+
+    The centroid noise is correlated and has jumps (momentum dumps), so the chi-square p-value alone
+    is far too optimistic: at phases without a transit it fell below 1e-4 in ~11 % of the trials.
+    The implied source distance is therefore also computed at `permutations` phases without a transit
+    (same period and duration, shifted epoch). A SHIFT needs the hypothesis to beat them
+    (permutationP <= CENTROID_PERMUTATION_P); limitArcsec is the distance that noise alone exceeds in
+    only that fraction of the phases: a dimming neighbour further away would have shown up."""
+    from scipy.stats import chi2
+    permutations = C.CENTROID_PERMUTATIONS if permutations is None else permutations
+    residuals = _centroid_residuals(flat)
+    total, dof, offset = _centroid_statistic(residuals, period, epoch, duration, depth)
     if not dof:
         return {'status': 'NO_CENTROIDS'}
     p_value = float(chi2.sf(total, dof))
-    offset = float(np.average(offsets, weights=weights)) if offsets else None
-    # 3-sigma upper limit of the source distance: a neighbour this far away would have shown up
-    limit = 3 * math.sqrt(1 / sum(weights)) / depth * C.TESS_PIXEL_ARCSEC if weights else None
-    significant = p_value < C.CENTROID_P_VALUE and (offset is None or offset >= C.CENTROID_MIN_OFFSET_ARCSEC)
+    null_chi, null_offset = [], []
+    span = period - 8 * duration                 # fake transits stay 4 durations away from the real ones
+    if permutations and span > 0:
+        rng = np.random.default_rng(int(abs(epoch) * 1e4) % (2 ** 32))   # reproducible per hypothesis
+        for shift in 4 * duration + rng.uniform(0.0, span, permutations):
+            n_total, n_dof, n_offset = _centroid_statistic(residuals, period, epoch + shift, duration, depth)
+            if n_dof:
+                null_chi.append(n_total / n_dof)
+                if n_offset is not None:
+                    null_offset.append(n_offset)
+    # the test statistic is the implied source distance itself (with a depth), else the chi-square
+    if offset is not None and len(null_offset) >= C.CENTROID_MIN_PERMUTATIONS:
+        perm_p = (1 + sum(v >= offset for v in null_offset)) / (len(null_offset) + 1)
+        limit = float(np.quantile(null_offset, 1 - C.CENTROID_PERMUTATION_P))
+    elif len(null_chi) >= C.CENTROID_MIN_PERMUTATIONS:
+        perm_p, limit = (1 + sum(v >= total / dof for v in null_chi)) / (len(null_chi) + 1), None
+    else:
+        perm_p, limit = None, None
+    significant = p_value < C.CENTROID_P_VALUE and (offset is None or offset >= C.CENTROID_MIN_OFFSET_ARCSEC) \
+        and (perm_p is None or perm_p <= C.CENTROID_PERMUTATION_P)
     return {'status': 'SHIFT' if significant else 'NO_SIGNIFICANT_SHIFT', 'pValue': p_value, 'sectors': dof // 2,
+            'permutationP': round(perm_p, 5) if perm_p is not None else None, 'permutations': len(null_chi),
             'offsetArcsec': round(offset, 1) if offset is not None else None,
             'limitArcsec': round(limit, 1) if limit is not None else None}
 
