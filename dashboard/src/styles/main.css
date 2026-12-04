@@ -467,6 +467,36 @@ h3 {
   border-top-color: var(--violet);
 }
 
+/* Confirmed planets: closed archive, counted apart from the SPC candidates */
+.kpis .card.kpi-archive {
+  grid-column: 1 / -1;
+  border-top-color: #08713f;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.kpis .card.kpi-archive .big-number {
+  color: #08713f;
+}
+
+.kpis .card.kpi-archive:hover,
+.kpis .card.kpi-archive:focus-visible {
+  outline: 2px solid #08713f;
+  outline-offset: 1px;
+}
+
+.kpi-note {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.kpi-note:empty {
+  display: none;
+}
+
 .card-top {
   display: flex;
   align-items: center;
