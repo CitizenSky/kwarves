@@ -1,7 +1,7 @@
 import { ADMIN_CREDENTIAL } from './adminCredential.js';
 import { adminLoginConfigured, verifyAdminLogin } from './logic/adminAuth.js';
 import { state, mapZoom, analytics, tessMission, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
-import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel, tr } from './i18n.js';
+import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
 import { applyStaticTexts } from './staticText.js';
 import { localizeText } from './logic/displayText.js';
@@ -16,7 +16,6 @@ import { renderMatrixStats, renderVisitorTimeline, renderLabelLegend } from './c
 import { renderCurves } from './components/lightcurveView.js';
 import { renderTess, drawTessSector2d, updateTessSector3dData, initTessSector3d, resizeTessSector3d, setTessCompareCollapsed } from './components/tessMissionControl.js';
 import { renderAdmin } from './components/followupPanel.js';
-import { loadSurveyCompleteness, loadSurveyDetections, renderSurveyPanel } from './components/surveyPanel.js';
 import { showToast, openNotifications, closeNotifications, initPanelCollapseControls, renderNotifications, renderNotificationBadge, setPanelCollapsed } from './ui.js';
 import { renderStatRows } from './logic/renderHelpers.js';
 import { currentMapNoticeText } from './logic/colorFor.js';
@@ -667,7 +666,6 @@ export function applyLanguageToUi() {
   document.querySelector(".nav").setAttribute("aria-label", labels.navAria);
   setNav("tablePanel", t("nav_kandidaten"));
   setNav("treePanel", t("nav_analyse"));
-  setNav("surveyPanel", tr("Survey", "Survey", "Relevé"));
   setNav("tessPanel", t("nav_tess"));
   setNav("docsPanel", t("nav_projekt"));
 
@@ -1584,7 +1582,6 @@ loadData().then(async (ok) => {
     if (!response.ok) throw new Error('Quality report unavailable');
     return response.json();
   }).then((report) => { qualityControlReport = report; renderQualityControlStatus(); }).catch(() => renderQualityControlStatus());
-  Promise.all([loadSurveyDetections(), loadSurveyCompleteness()]).then(() => renderSurveyPanel());
   if (!ok) {
     console.error('[kwarves] Data load failed - showing error');
     const errorDiv = document.createElement('div');
