@@ -260,6 +260,44 @@ class PeriodicSearch(unittest.TestCase):
         self.assertEqual(record['signals'][0]['status'], 'REVIEW')
         self.assertNotEqual(record['status'], 'CANDIDATE')
 
+    def test_active_star_gets_a_shorter_window_and_keeps_a_shallow_planet(self):
+        planet = (2.7313, 1001.3, 0.06, 5e-4)
+        products = []
+        for start, number in ((1000.0, 1), (1027.0, 2)):
+            product = sector(start, number, noise=3e-4, transits=[planet])
+            # 2 % spots, 1.3 d rotation, amplitude evolving by 30 % over 20 d
+            product['flux'] *= 1 + 0.02 * np.sin(2 * np.pi * product['time'] / 1.3) * (1 + 0.3 * np.sin(2 * np.pi * product['time'] / 20))
+            products.append(product)
+        act = S.activity(products)
+        self.assertAlmostEqual(act['rotationDays'], 1.3, delta=0.02)
+        self.assertTrue(act['prewhitened'])
+        default, _ = S.bls_signals(S.flatten(products))
+        self.assertAlmostEqual(default[0]['period'], 1.3, delta=0.01)        # without: the rotation is "found"
+        record = S.search_products(products, self.STAR)
+        self.assertTrue(record['signals'])
+        self.assertAlmostEqual(record['signals'][0]['period'], planet[0], delta=0.005)
+        self.assertFalse(S.activity([sector(1000.0, 1), sector(1027.0, 2)])['prewhitened'])
+
+    def test_centroid_moves_for_an_eclipse_on_a_neighbour_star(self):
+        planet = (3.4567, 1003.2, 0.09, 1.5e-3)
+        products = []
+        for start, number in ((1000.0, 1), (1027.0, 2)):
+            product = sector(start, number, transits=[planet])
+            phase = (product['time'] - planet[1] + planet[0] / 2) % planet[0] - planet[0] / 2
+            col, row = RNG.normal(0, 2e-3, len(product['time'])), RNG.normal(0, 2e-3, len(product['time']))
+            products.append({**product, 'centroid': (col, row)})
+        on_target = S.centroid_shift(S.flatten(products), planet[0], planet[1], planet[2], planet[3])
+        self.assertEqual(on_target['status'], 'NO_SIGNIFICANT_SHIFT')
+        for product in products:   # source 1 pixel away: the centroid moves by depth x 1 px in transit
+            phase = (product['time'] - planet[1] + planet[0] / 2) % planet[0] - planet[0] / 2
+            product['centroid'][0][np.abs(phase) < planet[2] / 2] += planet[3] * 1.0
+        shifted = S.centroid_shift(S.flatten(products), planet[0], planet[1], planet[2], planet[3])
+        self.assertEqual(shifted['status'], 'SHIFT')
+        self.assertAlmostEqual(shifted['offsetArcsec'], 21.0, delta=5)
+        record = S.search_products(products, self.STAR)
+        self.assertIn('CENTROID_SHIFT_REVIEW', record['signals'][0]['flags'])
+        self.assertEqual(record['signals'][0]['status'], 'REVIEW')
+
     def test_no_products_is_no_data(self):
         self.assertEqual(S.search_products([], self.STAR)['status'], 'NO_DATA')
 

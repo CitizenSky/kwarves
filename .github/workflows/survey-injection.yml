@@ -1,0 +1,91 @@
+name: K-dwarf survey completeness
+# Injection and recovery (survey/injection_recovery.py): artificial transits in real light curves of
+# survey stars without a signal, searched with the unchanged survey search. Gives the share of planets
+# the search finds per size and period (dashboard/survey-completeness.json). Monthly, and by hand after
+# a change of the search. No evidence points.
+on:
+  schedule:
+    - cron: '23 9 14 * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Injection time per process in minutes'
+        required: false
+        default: '90'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kdwarf-survey-injection
+  cancel-in-progress: false
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - name: Inject and search (4 processes)
+        run: |
+          mkdir -p survey_state parts
+          git fetch -q --depth 1 origin survey-state
+          git show FETCH_HEAD:survey.db.gz | gunzip > survey_state/survey.db
+          for k in 0 1 2 3; do
+            shard=$(( ${{ matrix.job }} * 4 + k ))
+            python3 survey/injection_recovery.py run --state survey_state/survey.db --shard "$shard/48" \
+              --minutes ${{ inputs.minutes || '90' }} --cache "survey_state/lc-$k" --output "parts/part-$shard.json" \
+              > "parts/log-$shard.txt" 2>&1 &
+          done
+          wait
+          grep -h -- '->' parts/log-*.txt | tail -n 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: injection-${{ matrix.job }}
+          path: parts/part-*.json
+          retention-days: 3
+
+  merge:
+    needs: inject
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-quality.txt
+      - run: pip install -r requirements-quality.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: injection-*
+          path: parts
+      - name: Completeness table and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 survey/injection_recovery.py merge $(find parts -name 'part-*.json' | sort)
+          git add survey/data/injection_recovery.json dashboard/survey-completeness.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Publish K-dwarf survey completeness (injection and recovery)'
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && break
+            sleep 15
+          done
+          gh workflow run deploy.yml --ref main
