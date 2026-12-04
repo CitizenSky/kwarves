@@ -179,7 +179,7 @@ describe('pipeline end-to-end consistency', () => {
       expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.localSignalScore);
       expect(detail.candidateAssessment.score).toBe(detail.evidenceScore);
       expect(candidate.candidateAssessment).toEqual(detail.candidateAssessment);
-      if (detail.investigationStatus === 'COMPLETED_CONFIRMED') { expect(detail.evidenceScore).toBe(100); expect(detail.researchEligible).toBe(false); } else expect(detail.evidenceScore).toBeLessThanOrEqual(70);
+      if (detail.investigationStatus === 'COMPLETED_CONFIRMED') { expect(detail.evidenceScore).toBe(100); expect(detail.researchEligible).toBe(false); } else { expect(detail.evidenceScore).toBeLessThanOrEqual(90); expect(detail.evidenceScore).toBeCloseTo(detail.candidateAssessment.signalPoints + detail.candidateAssessment.validationPoints, 6); }
       expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.localSignalScore);
       expect(detail.matrixStatus).toBe(analysis.decision.status);
       expect(detail.status).toBe(detail.matrixStatus);

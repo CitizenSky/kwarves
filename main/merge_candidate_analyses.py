@@ -11,6 +11,8 @@ from typing import Any
 from catalogue_identity import load_catalogue_sources, identify_catalogue
 
 from candidate_assessment import assess_candidate, policy_hash
+from validation_checks import assess_with_checks, blend_activity_resolved, checks_for, failure_text, raw_record
+from validation_checks import policy_hash as validation_policy_hash
 from manual_verdicts import decision as manual_decision, find as find_manual_verdict, record as manual_record
 
 from candidate_lifecycle import completed_assessment
@@ -45,6 +47,7 @@ def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, n
 def input_fingerprint(candidate: dict, records: dict) -> str:
     curve = Path(candidate.get("lightcurve_dir") or "")
     payload = {"candidate": dict(candidate), "sources": records, "assessmentPolicy": policy_hash(),
+               "validationPolicy": validation_policy_hash(), "validationCheck": raw_record(candidate.get("TIC")),
                "curve_mtime_ns": curve.stat().st_mtime_ns if curve.is_file() else None}
     return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
@@ -383,11 +386,16 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
             review.extend(risks)
     assessment = None
     if native_current:
-        assessment = assess_candidate(source_rows['native_v3']['metrics'])
+        # centroid and activity measurements (main/data/validation_checks.json) fill two validations
+        native_metrics = source_rows['native_v3']['metrics']
+        assessment = assess_with_checks(native_metrics, checks_for(candidate.get("TIC"), native_metrics))
+        if blend_activity_resolved(assessment):
+            review = [r for r in review if r != 'NATIVE_BLEND_ACTIVITY_VALIDATION_PENDING']
         review.extend(assessment['reviewFlags'])
         base = {**base, 'evidence_score': assessment['score'],
                 'score_interpretation': 'VALIDATION_PENDING',
-                'decision_reason': base['decision_reason'] + ' Gesamtbewertung berücksichtigt ausstehende Validierungen; Signalqualität separat ausgewiesen.'}
+                'decision_reason': base['decision_reason'] + ' Gesamtbewertung berücksichtigt ausstehende Validierungen; Signalqualität separat ausgewiesen.'
+                + failure_text(assessment)}
         if 'SECONDARY_DIP_REQUIRES_REVIEW' in assessment['reviewFlags']:
             base.update(secondary_eclipse='REVIEW', extended_class='NATIVE_SECONDARY_REVIEW')
     review = sorted(set(review))
