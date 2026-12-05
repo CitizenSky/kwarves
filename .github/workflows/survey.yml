@@ -32,6 +32,9 @@ concurrency:
   cancel-in-progress: false
 env:
   SURVEY_STATE: survey_state/survey.db
+  # parallel search jobs; keep the matrix below in step. The free plan runs 20 jobs at once in
+  # total, so 18 leave room for the hourly dashboard deploy while a survey run is searching.
+  SURVEY_SHARDS: 18
   SURVEY_MAX_DISTANCE: ${{ inputs.max_distance || '' }}
 jobs:
   prepare:
@@ -78,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -93,13 +96,13 @@ jobs:
         with:
           name: state-base
           path: survey_state
-      - name: Search shard ${{ matrix.shard }} of 8
+      - name: Search shard ${{ matrix.shard }} of ${{ env.SURVEY_SHARDS }}
         timeout-minutes: 315
         run: |
           gunzip -c survey_state/base.db.gz > "$SURVEY_STATE"
           DIST=(); [ -n "$SURVEY_MAX_DISTANCE" ] && DIST=(--max-distance "$SURVEY_MAX_DISTANCE")
           # new stars first, then a second pass over stars searched with an older search version
-          python3 survey/run_survey.py --state "$SURVEY_STATE" search --shard ${{ matrix.shard }}/8 --workers 4 \
+          python3 survey/run_survey.py --state "$SURVEY_STATE" search --shard ${{ matrix.shard }}/$SURVEY_SHARDS --workers 4 \
             --cache survey_state/lightcurves --minutes ${{ inputs.minutes || '290' }} --redo "${DIST[@]}"
       - name: Keep the shard result
         if: always() && hashFiles('survey_state/survey.db') != ''
@@ -135,10 +138,10 @@ jobs:
         run: |
           mkdir -p survey_state
           gunzip -c artifacts/state-base/base.db.gz > "$SURVEY_STATE"
-          for i in 0 1 2 3 4 5 6 7; do
+          for i in $(seq 0 $((SURVEY_SHARDS - 1))); do
             if [ -f "artifacts/shard-$i/shard.db.gz" ]; then
               gunzip -c "artifacts/shard-$i/shard.db.gz" > "survey_state/shard-$i.db"
-              python3 survey/run_survey.py --state "$SURVEY_STATE" merge "survey_state/shard-$i.db" --shard "$i/8"
+              python3 survey/run_survey.py --state "$SURVEY_STATE" merge "survey_state/shard-$i.db" --shard "$i/$SURVEY_SHARDS"
             else
               echo "shard $i missing - its stars stay queued"
             fi
