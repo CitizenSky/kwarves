@@ -32,7 +32,7 @@ DEFAULT_ERRORS = {"teff_err": 150.0, "rad_err_rel": 0.10, "mass_err_rel": 0.15}
 UNCERTAIN_LIMITS = {"teff_err": 200.0, "rad_err_rel": 0.15, "mass_err_rel": 0.20}
 # Late K dwarfs (K5V..K9V after Pecaut & Mamajek 2013): prioritised HZ targets.
 LATE_K_TEFF = (3880.0, 4520.0)
-FULL_COVERAGE_SECTORS = 13  # one year of TESS observations (continuous viewing zone)
+FULL_COVERAGE_SECTORS = 26  # two years in the TESS continuous viewing zone; fewer sectors scale linearly
 
 KOPPARAPU = {  # S_eff(T) = S0 + a T + b T^2 + c T^3 + d T^4, T = Teff - 5780 K; Kopparapu 2014, 1 M_earth
     "RECENT_VENUS": (1.776, 2.136e-4, 2.533e-8, -1.332e-11, -3.097e-15),

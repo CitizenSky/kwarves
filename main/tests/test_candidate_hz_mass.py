@@ -84,15 +84,15 @@ class HzAssessmentTest(unittest.TestCase):
     def test_record_has_distance_luminosity_edges_and_priority(self):
         edges = hzmod.hz_periods(4200.0, 0.65, mass=0.66)
         period = (edges["cons_inner_d"] + edges["cons_outer_d"]) / 2
-        rec = hzmod.hz_assessment(4200.0, 0.65, period, mass=0.66, errors=self.ERR, sectors=20)
+        rec = hzmod.hz_assessment(4200.0, 0.65, period, mass=0.66, errors=self.ERR, sectors=30)
         self.assertEqual(rec["class"], "KONSERVATIVE_HZ")
         self.assertTrue(rec["classCertain"])
         self.assertEqual(rec["parameterStatus"], "SICHER")
         self.assertAlmostEqual(rec["semiMajorAxisAu"], hzmod.semi_major_axis_au(period, 0.66), places=4)
         self.assertLess(rec["consInnerAu"], rec["semiMajorAxisAu"])
         self.assertLess(rec["semiMajorAxisAu"], rec["consOuterAu"])
-        self.assertEqual(rec["priority"], {"score": 100.0, "lateK": True, "sectors": 20,
-                                           "expectedTransits": round(20 * 27.4 / period, 1)})
+        self.assertEqual(rec["priority"], {"score": 100.0, "lateK": True, "sectors": 30,
+                                           "expectedTransits": round(30 * 27.4 / period, 1)})
 
     def test_priority_prefers_late_k_with_more_sectors(self):
         def score(teff, radius, mass, sectors):
@@ -105,7 +105,7 @@ class HzAssessmentTest(unittest.TestCase):
     def test_no_priority_outside_filter_classes(self):
         e = hzmod.hz_periods(4200.0, 0.65, mass=0.66)
         for period in (5.0, e["opt_outer_d"] * 0.99):
-            rec = hzmod.hz_assessment(4200.0, 0.65, period, mass=0.66, errors=self.ERR, sectors=20)
+            rec = hzmod.hz_assessment(4200.0, 0.65, period, mass=0.66, errors=self.ERR, sectors=30)
             self.assertIn(rec["class"], ("ZU_HEISS", "OPT_HZ_AUSSEN"))
             self.assertIsNone(rec["priority"])
 
