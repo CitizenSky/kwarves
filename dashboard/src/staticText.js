@@ -33,6 +33,9 @@ const STATIC_TEXT = {
   completed_title: ["Bestätigte Planeten – abgeschlossen", "Confirmed planets – closed", "Planètes confirmées – clôturées"],
   completed_note: ["100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.", "100 evidence · dark green · no further candidate checks. They remain visible on the star map.", "100 de preuve · vert foncé · plus aucun contrôle de candidat. Elles restent visibles sur la carte stellaire."],
   completed_th_planet: ["Planet", "Planet", "Planète"],
+  fp_archive_title: ["Fehlalarme – archiviert", "False positives – archived", "Faux positifs – archivés"],
+  fp_archive_note: ["0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.", "0 evidence · not a planet after a documented check · no further candidate checks. The measurements are kept.", "0 de preuve · pas une planète après une vérification documentée · plus d’analyses de candidat. Les mesures sont conservées."],
+  fp_archive_th_reason: ["Begründung", "Reason", "Motif"],
   completed_th_status: ["Status", "Status", "Statut"],
   completed_th_period: ["Periode", "Period", "Période"],
 

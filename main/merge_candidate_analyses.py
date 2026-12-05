@@ -15,7 +15,7 @@ from validation_checks import assess_with_checks, blend_activity_resolved, check
 from validation_checks import policy_hash as validation_policy_hash
 from manual_verdicts import decision as manual_decision, find as find_manual_verdict, record as manual_record
 
-from candidate_lifecycle import completed_assessment
+from candidate_lifecycle import COMPLETED_FALSE_POSITIVE, completed_assessment, false_positive_assessment
 
 VERSION = 11
 SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits", "tls_artifact", "ttv", "spc_assessment", "special_reports", "focused_followup", "gaia_dr3", "hz_followup", "hz_deep", "native_v3", "gaia_companion")
@@ -33,6 +33,8 @@ def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, n
         return diagnostic
     status = {"SPC": "GREEN_SPC", "SPC_ART": "PURPLE_SPC_ART", "NEEDS_MORE_DATA": "YELLOW_RECHECK", "FP": "RED_FP", "IGNORE": "LOW_CONFIDENCE", "COMPLETED_CONFIRMED": "COMPLETED_CONFIRMED"}.get(decision.get("status"), "LOW_CONFIDENCE")
     action = {"FP": "exclude", "NEEDS_MORE_DATA": "wait_for_more_sectors", "IGNORE": "wait_for_more_transits", "COMPLETED_CONFIRMED": "none_completed"}.get(decision.get("status"), "manual_review_required")
+    if integration.get("investigationStatus") == COMPLETED_FALSE_POSITIVE:
+        action = "none_completed"
     if status == 'COMPLETED_CONFIRMED':
         return {**diagnostic, 'archivedDiagnostic': diagnostic, 'status':status, 'vettingStage2Class':status,
                 'reason':reason,'decisionReason':reason,'next_action':'none_completed','suggestedAction':next_step,
@@ -436,6 +438,15 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
         reason += ' ' + deep_review['metrics'].get('interpretation_de', '')
         next_step = deep_review['metrics'].get('next_step_de') or next_step
     completed = catalogue['status'] == 'CONFIRMED_PLANET'
+    # a documented false positive (manual check or catalogue) is archived at 0 evidence points
+    false_positive = not completed and (bool(manual) or (native_current and catalogue['status'] == 'CATALOGUE_FALSE_POSITIVE'))
+    if false_positive:
+        basis = 'MANUAL_FALSE_POSITIVE' if manual else 'CATALOGUE_FALSE_POSITIVE'
+        assessment = false_positive_assessment(assessment or {}, basis, candidate["TIC"])
+        base = {**base, 'evidence_score': 0, 'score_interpretation': 'FALSE_POSITIVE_ARCHIVE'}
+        next_step = 'Abgeschlossen: kein Planet. Signal mit 0 Evidenzpunkten archiviert; Messungen bleiben erhalten. Andere Signale des Sterns bleiben offen.'
+    investigation = 'COMPLETED_CONFIRMED' if completed else COMPLETED_FALSE_POSITIVE if false_positive else 'ACTIVE'
+    archived = investigation != 'ACTIVE'
     if completed:
         assessment = completed_assessment(assessment or {}, catalogue, candidate["TIC"])
         status, color, extended = 'COMPLETED_CONFIRMED', 'DARK_GREEN', 'COMPLETED_CONFIRMED'
@@ -446,9 +457,9 @@ def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
                "candidateAssessment": assessment,
                "policy": "Native candidates: 60 points signal screening + 40 completed validation; missing validation earns no credit. Not a planet probability. Catalogue status gives no bonus.",
                "baseStatus": base["status"], "baseColor": base["status_color"], "baseScore": base["evidence_score"],
-               "investigationStatus": "COMPLETED_CONFIRMED" if completed else "ACTIVE",
-               "researchEligible": not completed, "archivedReviewFlags": review if completed else [],
-               "reviewRequired": bool(review) and not completed, "reviewFlags": [] if completed else review, "notes": notes, "sources": source_rows,
+               "investigationStatus": investigation,
+               "researchEligible": not archived, "archivedReviewFlags": review if archived else [],
+               "reviewRequired": bool(review) and not archived, "reviewFlags": [] if archived else review, "notes": notes, "sources": source_rows,
                "decision": {"status": status, "color": color, "class": extended, "score": base["evidence_score"]}}
     if manual:
         payload["manualVerdict"] = manual_record(manual)

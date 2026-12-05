@@ -207,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
     known = {int(c["tic"]) for c in candidates}
     # rank among the open candidates: archived confirmed planets carry a fixed 100
     scores = [float(c["evidenceScore"]) for c in candidates
-              if _number(c.get("evidenceScore")) is not None and c.get("investigationStatus") != "COMPLETED_CONFIRMED"]
+              if _number(c.get("evidenceScore")) is not None and c.get("investigationStatus") not in ("COMPLETED_CONFIRMED", "COMPLETED_FALSE_POSITIVE")]
     native = {int(k): v for k, v in (json.loads(args.native.read_text(encoding="utf-8")).get("assessments") or {}).items()} \
         if args.native.is_file() else {}
     from candidate_assessment import policy_hash

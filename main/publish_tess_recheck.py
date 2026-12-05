@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     before = [{field: c.get(field) for field in PROTECTED_FIELDS} for c in candidates]
     counts: Counter = Counter()
     for candidate in candidates:
-        if candidate.get('investigationStatus') == 'COMPLETED_CONFIRMED':
+        if candidate.get('investigationStatus') in ('COMPLETED_CONFIRMED', 'COMPLETED_FALSE_POSITIVE'):
             counts[candidate.get('recheckStatus')] += 1
             continue  # closed investigations keep their COMPLETED status
         # sectors already analysed from FFI light curves (publish_ffi_check.py) count as observed

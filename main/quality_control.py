@@ -92,6 +92,7 @@ def data_checks():
         d=json.loads((SCRIPTS/'dashboard'/c['detailsPath']).read_text())
         valid=all(d.get(k)==c.get(k) for k in ['tic','period','evidenceScore','matrixStatus','matrixColor'])
         completed=c.get('investigationStatus')=='COMPLETED_CONFIRMED'
+        archived_fp=c.get('investigationStatus')=='COMPLETED_FALSE_POSITIVE'
         sources=d.get('analysisIntegration',{}).get('sources',{})
         native=sources.get('native_v3',{})
         if native_expected:valid=valid and native.get('status')=='CURRENT'
@@ -101,6 +102,12 @@ def data_checks():
                 archived=c.get('candidateAssessment',{})
                 valid=valid and c.get('catalogueStatus')=='CONFIRMED_PLANET' and c['evidenceScore']==100 and c['matrixColor']=='DARK_GREEN'
                 valid=valid and archived==d.get('candidateAssessment') and archived.get('basis')=='CATALOGUE_CONFIRMED_PLANET'
+                valid=valid and c.get('researchEligible') is False and d.get('vvtStatus')=='COMPLETED' and not d.get('analysisReviewRequired')
+                valid=valid and not d.get('nextChecks') and d.get('finalDecision',{}).get('next_action')=='none_completed'
+            elif archived_fp:
+                archived=c.get('candidateAssessment',{})
+                valid=valid and c['evidenceScore']==0 and c['matrixColor']=='RED' and c.get('matrixStatus')=='FP'
+                valid=valid and archived==d.get('candidateAssessment') and archived.get('basis') in ('MANUAL_FALSE_POSITIVE','CATALOGUE_FALSE_POSITIVE')
                 valid=valid and c.get('researchEligible') is False and d.get('vvtStatus')=='COMPLETED' and not d.get('analysisReviewRequired')
                 valid=valid and not d.get('nextChecks') and d.get('finalDecision',{}).get('next_action')=='none_completed'
             else:
@@ -118,7 +125,7 @@ def data_checks():
         expected=f"lightcurves/v3_TIC_{c['tic']}_lightcurve.png"
         image=SCRIPTS/'dashboard'/expected
         valid=valid and c.get('lightcurveImg')==expected and all(d.get(k)==expected for k in ('lightcurveImg','lightcurveImgLocal','lightcurveImgDeploy'))
-        valid=valid and (completed or curve.get('core_sha256')==current_hash) and curve.get('points',0)>0
+        valid=valid and (completed or archived_fp or curve.get('core_sha256')==current_hash) and curve.get('points',0)>0
         valid=valid and curve.get('image')==expected and d.get('nativeLightcurve')==curve
         valid=valid and all(curve.get(k)==native.get('metrics',{}).get('search',{}).get(k) for k in ('period','epoch','duration'))
         valid=valid and image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest()==curve.get('image_sha256')

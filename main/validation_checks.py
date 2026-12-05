@@ -245,8 +245,8 @@ def targets(summary_path: Path = DASHBOARD / 'candidates-summary.json') -> list[
     summary = json.loads(summary_path.read_text(encoding='utf-8'))
     out = []
     for row in summary['candidates']:
-        if row.get('investigationStatus') == 'COMPLETED_CONFIRMED':
-            continue
+        if row.get('investigationStatus') in ('COMPLETED_CONFIRMED', 'COMPLETED_FALSE_POSITIVE'):
+            continue  # archived: no further checks
         detail = json.loads((summary_path.parent / row['detailsPath']).read_text(encoding='utf-8'))
         native = ((detail.get('analysisIntegration') or {}).get('sources') or {}).get('native_v3') or {}
         m = native.get('metrics') or {}
@@ -371,7 +371,7 @@ def _reason(reason: str, flags: list, assessment: dict) -> str:
 def apply_detail(detail: dict, path: Path = CHECKS) -> dict | None:
     """Detail with the assessment rebuilt from the current measurement, or None if nothing changes."""
     from merge_candidate_analyses import canonical_final_decision
-    if detail.get('investigationStatus') == 'COMPLETED_CONFIRMED':
+    if detail.get('investigationStatus') in ('COMPLETED_CONFIRMED', 'COMPLETED_FALSE_POSITIVE'):
         return None
     analysis = detail.get('analysisIntegration') or {}
     native = (analysis.get('sources') or {}).get('native_v3') or {}

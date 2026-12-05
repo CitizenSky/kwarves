@@ -38,10 +38,14 @@ class AnalysisIntegrationTest(unittest.TestCase):
             result = integrate(self.base, self.candidate, {})
             other = integrate(self.base, {**self.candidate, "best_period": 1190.}, {})
         self.assertEqual((result["status"], result["status_color"], result["extended_class"], result["evidence_score"]),
-                         ("FP", "RED", "MANUAL_FALSE_POSITIVE", 96))
+                         ("FP", "RED", "MANUAL_FALSE_POSITIVE", 0))
         self.assertTrue(result["decision_reason"].startswith("Manuelle Prüfung"))
         payload = json.loads(result["analysis_sources_json"])
         self.assertEqual(payload["decision"]["status"], "FP")
+        # archived at 0 points; the local measurements stay in the archived assessment
+        self.assertEqual((payload["investigationStatus"], payload["researchEligible"]), ("COMPLETED_FALSE_POSITIVE", False))
+        self.assertEqual((payload["candidateAssessment"]["score"], payload["candidateAssessment"]["basis"]), (0, "MANUAL_FALSE_POSITIVE"))
+        self.assertEqual(json.loads(other["analysis_sources_json"])["investigationStatus"], "ACTIVE")
         self.assertEqual(payload["manualVerdict"]["verdict"], "FALSE_POSITIVE")
         self.assertEqual(other["status"], "SPC")
 

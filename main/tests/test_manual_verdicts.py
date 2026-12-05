@@ -49,12 +49,15 @@ class ManualVerdicts(unittest.TestCase):
         row = out['candidates'][0]
         det = json.loads((dash / 'candidate-details' / 'TIC_7.json').read_text())
         self.assertEqual((row['status'], row['color'], row['matrixClass']), ('FP', 'red', 'MANUAL_FALSE_POSITIVE'))
-        self.assertEqual(det['analysisIntegration']['decision'], {'status': 'FP', 'color': 'RED', 'class': 'MANUAL_FALSE_POSITIVE', 'score': 64.0})
+        self.assertEqual(det['analysisIntegration']['decision'], {'status': 'FP', 'color': 'RED', 'class': 'MANUAL_FALSE_POSITIVE', 'score': 0})
+        self.assertEqual((row['evidenceScore'], row['investigationStatus'], row['researchEligible']), (0, 'COMPLETED_FALSE_POSITIVE', False))
+        self.assertEqual(det['finalDecision']['next_action'], 'none_completed')
         self.assertEqual(det['finalDecision']['status'], 'RED_FP')
         self.assertEqual(det['finalDecision']['diagnosticStatus'], 'RED_FP')
         self.assertTrue(det['decisionReason'].startswith('Manuelle Prüfung'))
         self.assertEqual(det['decisionReason'].count('Manuelle Prüfung'), 1)
-        self.assertEqual(det['evidenceScore'], 64.0)                 # measurements and score stay
+        self.assertEqual(det['evidenceScore'], 0)                    # archived at 0 points ...
+        self.assertEqual(det['candidateAssessment']['archivedLocalAssessment'].get('score'), 64.0)  # ... measurements stay
         self.assertEqual(out['summary']['yellow'], 0)
         self.assertEqual(out['tree'][0]['children'][1]['count'], 1)
         self.assertEqual(out['candidates'][1]['color'], 'violet')

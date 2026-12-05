@@ -3,7 +3,8 @@
 
 A verdict marks one signal (TIC + period, also at twice/half the period) after a documented check of
 the data, e.g. a transit candidate that is a contact binary on a neighbour star. It sets the decision
-to FP / RED / MANUAL_FALSE_POSITIVE and adds the reason in plain text; measurements and scores stay.
+to FP / RED / MANUAL_FALSE_POSITIVE, adds the reason in plain text and archives the signal at 0 evidence
+points (investigationStatus COMPLETED_FALSE_POSITIVE); the local measurements stay in the archived assessment.
 
   - merge_candidate_analyses.integrate() applies it on every matrix run (Mac),
   - `python3 main/manual_verdicts.py` applies it to the published dashboard files right away
@@ -73,25 +74,33 @@ def apply_detail(detail: dict, verdict: dict) -> dict:
     reason = detail.get('decisionReason') or ''
     if text not in reason:
         reason = (text + ' ' + reason).strip()
-    next_step = 'Abgeschlossen für dieses Signal: kein Planet (manuelle Prüfung). Andere Signale des Sterns bleiben offen.'
+    next_step = 'Abgeschlossen: kein Planet. Signal mit 0 Evidenzpunkten archiviert; Messungen bleiben erhalten. Andere Signale des Sterns bleiben offen.'
     labels = _labels(detail.get('displayLabels'), klass)
+    from candidate_lifecycle import COMPLETED_FALSE_POSITIVE, false_positive_assessment
+    local = detail.get('candidateAssessment') or {'score': detail.get('evidenceScore'), 'localSignalScore': detail.get('localSignalScore')}
+    assessment = false_positive_assessment(local, 'MANUAL_FALSE_POSITIVE', detail.get('tic'))
     analysis = detail.get('analysisIntegration') or {}
-    analysis = {**analysis, 'manualVerdict': record(verdict),
-                'decision': {**(analysis.get('decision') or {}), 'status': status, 'color': color, 'class': klass,
-                             'score': detail.get('evidenceScore')}}
+    analysis = {**analysis, 'manualVerdict': record(verdict), 'investigationStatus': COMPLETED_FALSE_POSITIVE,
+                'researchEligible': False, 'candidateAssessment': assessment,
+                'decision': {**(analysis.get('decision') or {}), 'status': status, 'color': color, 'class': klass, 'score': 0}}
     old = detail.get('finalDecision') or {}
     diagnostic = {**old, 'status': old.get('diagnosticStatus', old.get('status')),
                   'reason': old.get('diagnosticReason', old.get('reason'))}
     return {**detail, 'status': status, 'matrixStatus': status, 'matrixColor': color, 'matrixClass': klass,
-            'color': COLOR[color], 'colorLabel': LABEL[color], 'baseColorLabel': LABEL[color],
+            'color': COLOR[color],
             'markierung': color, 'markierungsKlasse': klass, 'displayLabels': labels, 'candidateFlags': labels,
             'candidate_flags': labels, 'decisionReason': reason, 'reason': reason, 'nextStep': next_step,
+            'evidenceScore': 0, 'investigationStatus': COMPLETED_FALSE_POSITIVE, 'researchEligible': False,
+            'candidateAssessment': assessment, 'colorLabel': 'Rot · Fehlalarm, archiviert',
+            'baseColorLabel': 'Rot · Fehlalarm, archiviert', 'vvtStatus': 'COMPLETED', 'nextChecks': [],
+            'analysisReviewRequired': False,
             'manualVerdict': record(verdict), 'analysisIntegration': analysis,
             'finalDecision': canonical_final_decision(diagnostic, analysis, reason, next_step)}
 
 
 SUMMARY_FIELDS = ('status', 'matrixStatus', 'matrixColor', 'matrixClass', 'color', 'colorLabel', 'baseColorLabel',
-                  'displayLabels', 'candidateFlags', 'decisionReason', 'nextStep', 'manualVerdict')
+                  'displayLabels', 'candidateFlags', 'decisionReason', 'nextStep', 'manualVerdict', 'evidenceScore',
+                  'investigationStatus', 'researchEligible', 'candidateAssessment', 'vvtStatus', 'nextChecks')
 
 
 def recount(summary: dict) -> None:

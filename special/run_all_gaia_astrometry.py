@@ -149,7 +149,7 @@ def publish_summary(run):
     with (run / 'gaia_astrometry_summary.csv').open(newline='') as handle:
         reader = csv.DictReader(handle); fields = reader.fieldnames; rows = list(reader)
     archived = {c['tic'] for c in json.loads((dashboard / 'candidates-summary.json').read_text())['candidates']
-                if c.get('investigationStatus') == 'COMPLETED_CONFIRMED'}
+                if c.get('investigationStatus') in ('COMPLETED_CONFIRMED', 'COMPLETED_FALSE_POSITIVE')}
     done = {c['tic'] for c in summary['candidates']}
     previous_json, previous_csv = dashboard / 'gaia-astrometry-run.json', dashboard / 'gaia-astrometry-summary.csv'
     if previous_json.exists():

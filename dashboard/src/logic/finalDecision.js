@@ -880,6 +880,11 @@ export function computeFinalDecision(candidate) {
     reason:candidate.decisionReason, decisionReason:candidate.decisionReason, suggestedAction:'Abgeschlossen; keine weiteren Untersuchungen.',
     blockers:[], check_tree:[{name:'Bestätigter Planet',status:'passed',reason:'Abgeschlossener Archivstatus'}]
   };
+  if (candidate?.investigationStatus === 'COMPLETED_FALSE_POSITIVE') return {
+    status:'RED_FP', vettingStage2Class:'RED_FP', next_action:'none_completed',
+    reason:candidate.decisionReason, decisionReason:candidate.decisionReason, suggestedAction:'Abgeschlossen: kein Planet, archiviert.',
+    blockers:[], check_tree:[{name:'Fehlalarm (Archiv)',status:'failed',reason:'Archivierter Fehlalarm, 0 Evidenzpunkte'}]
+  };
   const result = computeFinalDecisionBase(candidate);
   if (candidate?.analysisStatus || candidate?.analysisIntegration?.version) {
     const decision = candidate.analysisIntegration?.decision || { status: candidate.matrixStatus };

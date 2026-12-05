@@ -13,6 +13,7 @@ const num = (value) => (value !== null && value !== undefined && Number.isFinite
 
 function excluded(candidate) {
   return candidate?.investigationStatus === "COMPLETED_CONFIRMED"
+    || candidate?.investigationStatus === "COMPLETED_FALSE_POSITIVE"
     || candidate?.matrixStatus === "FP"
     || candidate?.color === "red"
     || candidate?.catalogueStatus === "CATALOGUE_FALSE_POSITIVE";

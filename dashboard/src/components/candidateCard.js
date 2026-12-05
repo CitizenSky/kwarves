@@ -14,7 +14,7 @@ import { ffiCheckView } from '../logic/ffiCheck.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoReviewHints, platoView } from '../logic/plato.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
-import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep } from './integratedAnalyses.js';
+import { renderIntegratedAnalyses, renderFocusedFollowup, renderGaiaDr3Review, renderGaiaCompanionReview, renderNativeReview, renderHzFollowup, renderHzDeep, escapeAnalysisText } from './integratedAnalyses.js';
 import { renderCatalogueStatus } from './catalogueStatus.js';
 
 export function candidateChip(candidate) {
@@ -477,6 +477,14 @@ export function renderSelected() {
     if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · ${tr("bestätigt", "confirmed", "confirmé")}`;
     if (els.selectedCardTic) els.selectedCardTic.textContent = tr('100 Evidenz · abgeschlossen', '100 evidence · closed', '100 de preuve · clôturé');
     if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">${tr("Bestätigt · abgeschlossen", "Confirmed · closed", "Confirmé · clôturé")}</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
+    return;
+  }
+  if (candidate.investigationStatus === 'COMPLETED_FALSE_POSITIVE') {
+    const verdict = candidate.manualVerdict || candidate.analysisIntegration?.manualVerdict;
+    const text = verdict ? tr(verdict.textDe, verdict.textEn || verdict.textDe, verdict.textFr || verdict.textEn || verdict.textDe) : (candidate.decisionReason || '');
+    if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · ${tr("Fehlalarm", "false positive", "faux positif")}`;
+    if (els.selectedCardTic) els.selectedCardTic.textContent = tr('0 Evidenz · archiviert', '0 evidence · archived', '0 de preuve · archivé');
+    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill red">${tr("Kein Planet · archiviert", "Not a planet · archived", "Pas une planète · archivé")}</span><p class="mini">${escapeAnalysisText(text)}</p>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
     return;
   }
   const detailLoadError = candidate._detailLoadError;

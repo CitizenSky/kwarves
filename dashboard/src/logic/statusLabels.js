@@ -15,6 +15,8 @@ const LABELS = {
   FP: ["False Positive", "False positive", "Faux positif"],
   COMPLETED_CONFIRMED: ["Bestätigt, abgeschlossen", "Confirmed, closed", "Confirmé, clôturé"],
   CONFIRMED_ARCHIVE: ["Bestätigt (Archiv)", "Confirmed (archive)", "Confirmé (archive)"],
+  COMPLETED_FALSE_POSITIVE: ["Fehlalarm, archiviert", "False positive, archived", "Faux positif, archivé"],
+  FALSE_POSITIVE_ARCHIVE: ["Fehlalarm (Archiv)", "False positive (archive)", "Faux positif (archive)"],
   VALIDATION_PENDING: ["Validierung ausstehend", "Validation pending", "Validation en attente"],
   KONSERVATIVE_HZ: ["Konservative HZ", "Conservative HZ", "ZH conservatrice"],
   OPT_HZ_INNEN: ["Optimistische HZ (innen)", "Optimistic HZ (inner)", "ZH optimiste (intérieure)"],
