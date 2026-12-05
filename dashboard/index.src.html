@@ -203,16 +203,26 @@
                   <p class="big-number" id="kpiViolet">...</p>
                   <span class="metric-line">echte HZ</span>
                 </article>
-                <button class="card kpi-archive" type="button" id="kpiArchiveCard">
+                <button class="card kpi-archive" type="button" id="kpiArchiveCard" aria-controls="completedPlanetsArchive" aria-expanded="false">
                   <p class="big-number" id="kpiArchive">...</p>
                   <span class="metric-line">Bestätigt (Archiv)</span>
                   <span class="kpi-note" id="kpiArchiveNote"></span>
                 </button>
-                <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard">
+                  <details class="completed-archive kpi-archive-list" id="completedPlanetsArchive">
+                    <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
+                    <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
+                    <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                  </details>
+                <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard" aria-controls="falsePositiveArchive" aria-expanded="false">
                   <p class="big-number" id="kpiFpArchive">...</p>
                   <span class="metric-line">Fehlalarm (Archiv)</span>
                   <span class="kpi-note" id="kpiFpArchiveNote"></span>
                 </button>
+                  <details class="completed-archive kpi-archive-list kpi-archive-list-fp" id="falsePositiveArchive">
+                    <summary><span data-i18n="fp_archive_title">Fehlalarme – archiviert</span> (<span id="falsePositiveCount">0</span>)</summary>
+                    <p class="mini" data-i18n="fp_archive_note">0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.</p>
+                    <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="fp_archive_th_reason">Begründung</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="falsePositiveRows"></tbody></table></div>
+                  </details>
               </div>
               <div class="selected-card-section" id="selectedCardSection">
                 <div class="selected-card-head">
@@ -337,16 +347,6 @@
               </section>
             </div>
           </div>
-                <details class="panel completed-archive" id="completedPlanetsArchive" open>
-                  <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
-                  <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
-                  <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
-                </details>
-                <details class="panel completed-archive" id="falsePositiveArchive">
-                  <summary><span data-i18n="fp_archive_title">Fehlalarme – archiviert</span> (<span id="falsePositiveCount">0</span>)</summary>
-                  <p class="mini" data-i18n="fp_archive_note">0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.</p>
-                  <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="fp_archive_th_reason">Begründung</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="falsePositiveRows"></tbody></table></div>
-                </details>
           <!-- C-H) Detail Sections -->
 
           <section class="panel compact-hidden" id="treePanel">

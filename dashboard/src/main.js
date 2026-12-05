@@ -1123,20 +1123,16 @@ document.querySelectorAll("[data-nav-target]").forEach((button) => {
   });
 });
 
-// the red archive tile opens the list of archived false positives
-document.getElementById("kpiFpArchiveCard")?.addEventListener("click", () => {
-  const archive = document.getElementById("falsePositiveArchive");
-  if (!archive) return;
-  archive.open = true;
-  archive.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-// the archive tile opens the list of confirmed (closed) planets
-document.getElementById("kpiArchiveCard")?.addEventListener("click", () => {
-  const archive = document.getElementById("completedPlanetsArchive");
-  if (!archive) return;
-  archive.open = true;
-  archive.scrollIntoView({ behavior: "smooth", block: "start" });
+// each archive tile opens and closes its list right below it
+[["kpiArchiveCard", "completedPlanetsArchive"], ["kpiFpArchiveCard", "falsePositiveArchive"]].forEach(([tileId, listId]) => {
+  const tile = document.getElementById(tileId);
+  const list = document.getElementById(listId);
+  if (!tile || !list) return;
+  tile.addEventListener("click", () => { list.open = !list.open; });
+  list.addEventListener("toggle", () => {
+    tile.setAttribute("aria-expanded", String(list.open));
+    tile.classList.toggle("is-open", list.open);
+  });
 });
 
 document.querySelectorAll("#langSwitch [data-lang]").forEach((button) => {
