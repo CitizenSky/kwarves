@@ -64,6 +64,33 @@
     "notSeenIn": "QLP sector 87 (different aperture)"
    },
    "textFr": "Vérification manuelle : pas une planète. La courbe de lumière montre une variation régulière de 0,1497 j (3,6 h, ±0,65 ppt), exactement un quart de la période du candidat, identique dans les secteurs 6, 7 et 33. Repliée sur 0,2995 j, elle présente deux minima presque égaux : typique d’une binaire de contact (type W UMa). Le photocentre se déplace au même rythme : la lumière vient donc probablement d’une étoile voisine (Gaia : G = 14,6 et 15,2 à 15″). Les taches stellaires sont exclues (rotation de 3,6 h, inchangée sur deux ans). Le candidat Gaia DR4 à ~1190 j (Gaia-ASOI-07951) n’est pas concerné."
+  },
+  {
+   "tic": 73010588,
+   "periodDays": 0.8106427,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "CONTACT_BINARY_LIKELY",
+   "decidedAt": "2026-12-05",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Manuelle Prüfung: kein Planet, vermutlich ein Doppelstern. Die Lichtkurve zeigt keine Transits, sondern eine gleichmäßige Schwingung mit 0,2027 d (4,9 h), genau ein Viertel der Kandidatenperiode, in Sektor 9, 36 und 62 (2019 bis 2023) mit 0,8 bis 1,2 ppt Spitze-Spitze. Auf der Kandidatenperiode ist der „Nebeneinbruch“ bei Phase 0,5 so tief wie der „Transit“ (0,38 gegen 0,41 ppt). Auf 0,405 d (9,7 h) gefaltet zeigt sie zwei fast gleiche Minima (0,46 und 0,37 ppt): typisch für einen Kontaktdoppelstern (W-UMa-Typ), stark verdünnt oder auf einem Nachbarstern. Eine Rotation von 4,9 h ist für einen K-Zwerg (4979 K) unplausibel. Lichtschwerpunkt noch nicht geprüft.",
+   "textEn": "Manual check: not a planet, probably a binary star. The light curve shows no transits but a steady 0.2027 d (4.9 h) variation, exactly a quarter of the candidate period, in sectors 9, 36 and 62 (2019 to 2023) with 0.8 to 1.2 ppt peak to peak. At the candidate period the 'secondary' at phase 0.5 is as deep as the 'transit' (0.38 vs 0.41 ppt). Folded at 0.405 d (9.7 h) it has two nearly equal minima (0.46 and 0.37 ppt): typical of a contact binary (W UMa type), strongly diluted or on a neighbouring star. A 4.9 h rotation is implausible for a K dwarf (4979 K). Centroid not yet checked.",
+   "textFr": "Vérification manuelle : pas une planète, probablement une étoile double. La courbe de lumière ne montre pas de transits mais une variation régulière de 0,2027 j (4,9 h), exactement un quart de la période du candidat, dans les secteurs 9, 36 et 62 (2019 à 2023), avec 0,8 à 1,2 ppt crête à crête. À la période du candidat, le « creux secondaire » à la phase 0,5 est aussi profond que le « transit » (0,38 contre 0,41 ppt). Repliée sur 0,405 j (9,7 h), elle présente deux minima presque égaux (0,46 et 0,37 ppt) : typique d’une binaire à contact (type W UMa), fortement diluée ou sur une étoile voisine. Une rotation de 4,9 h est peu plausible pour une naine K (4979 K). Barycentre de lumière pas encore vérifié.",
+   "evidence": {
+    "dominant_period_days": 0.20266,
+    "candidate_period_days": 0.8106427,
+    "phase05_depth_ppt": 0.375,
+    "primary_depth_ppt": 0.406,
+    "folded_0405d_minima_ppt": [
+     0.46,
+     0.37
+    ],
+    "peak_to_peak_ppt_by_sector": {
+     "9": 0.84,
+     "36": 0.99,
+     "62": 1.18
+    },
+    "source": "reports/reassessment_v3/20261205_041815/TIC_73010588/lightcurve.csv"
+   }
   }
  ]
 }
