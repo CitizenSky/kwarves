@@ -6056,7 +6056,6 @@ tr.darkgreen {
 .context-tile strong.ffi-neutral { color: var(--muted); }
 
 /* rank within the period class (logic/periodClass.js) */
-small.period-class-rank { display: block; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
 p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85rem; }
 
 /* ========== Sort menu at the start of the filter bar ========== */
@@ -6153,14 +6152,6 @@ p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85re
 
 /* desktop table: rank without class text, period compact under the distance */
 @media (min-width: 769px) {
-  #tablePanel .period-class-rank {
-    display: block;
-    white-space: nowrap;
-  }
-  #tablePanel .period-class-rank .prc-class,
-  #tablePanel .period-class-rank .prc-word {
-    display: none;
-  }
   #tablePanel .cand-period {
     white-space: nowrap;
     color: var(--muted);
