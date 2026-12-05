@@ -88,7 +88,7 @@ def main():
     save(run/'applied.json',info);save(run/'published.json',info)
     public=[]
     for target,record in records:
-        m=record['summary'];public.append({'tic':target['TIC'],'previous_score':old[target['TIC']]['evidenceScore'],
+        m=record['summary'];public.append({'tic':target['TIC'],'previous_score':old.get(target['TIC'],{}).get('evidenceScore'),
             'new_score':m['evidence_score'],'period':m['search']['period'],'diagnostic_snr':m['diagnostic_snr'],
             'covered_events':m['covered_events'],'detected_events':m['detected_events'],'review_flags':m['review_flags'],
             'coverage_status':m['native_coverage_status']})
