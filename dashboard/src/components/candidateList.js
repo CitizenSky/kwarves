@@ -93,7 +93,6 @@ export function renderKpis() {
   if (fpNote) fpNote.textContent = tr("Kein Planet nach dokumentierter Prüfung; 0 Evidenz. Klick zeigt die Liste.", "Not a planet after a documented check; 0 evidence. Click to show the list.", "Pas une planète après une vérification documentée ; 0 de preuve. Cliquer pour afficher la liste.");
   document.getElementById("kpiYellow").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "yellow" && !isSpcPrepCandidate(candidate)));
   document.getElementById("kpiSpcPrep").textContent = formatNumber(countWhere(publicRows, isSpcPrepCandidate));
-  document.getElementById("kpiRed").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "red"));
   document.getElementById("kpiViolet").textContent = formatNumber(countWhere(publicRows, isHabitableZoneCandidate));
   document.getElementById("lcCount").textContent = formatNumber(data.lightcurveCandidates?.length || 0);
   document.getElementById("generatedAt").textContent = new Date(data.generatedAt).toLocaleTimeString(currentLocale(), {

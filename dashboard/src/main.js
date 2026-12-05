@@ -927,9 +927,9 @@ export function applyLanguageToUi() {
     });
   }
 
-  // labels follow the value element (#kpiRed, #kpiSpcPrep, ...), not the tile position
+  // labels follow the value element (#kpiSpcPrep, #kpiViolet, ...), not the tile position
   [["kpiTotal", "kpi_total_sub", "folder-tree"], ["kpiGreen", "kpi_green_sub", "arrow-up-right"], ["kpiYellow", "kpi_yellow_sub", "hourglass"],
-   ["kpiRed", "kpi_red_sub", "ban"], ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"],
+   ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"],
    ["kpiArchive", "kpi_archive_sub", "badge-check"]]
     .forEach(([id, key, icon]) => {
       const line = document.getElementById(id)?.closest(".card")?.querySelector(".metric-line");

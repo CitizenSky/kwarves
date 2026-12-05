@@ -447,23 +447,20 @@ h3 {
   box-shadow: 0 4px 14px rgba(19, 34, 31, 0.045);
 }
 
-.kpis .card:nth-child(2) {
+/* colour follows the tile's value, not its position */
+.kpis .card:has(#kpiGreen) {
   border-top-color: var(--green);
 }
 
-.kpis .card:nth-child(3) {
+.kpis .card:has(#kpiYellow) {
   border-top-color: var(--yellow);
 }
 
-.kpis .card:nth-child(4) {
+.kpis .card:has(#kpiSpcPrep) {
   border-top-color: var(--spc-prep);
 }
 
-.kpis .card:nth-child(5) {
-  border-top-color: var(--red);
-}
-
-.kpis .card:nth-child(6) {
+.kpis .card:has(#kpiViolet) {
   border-top-color: var(--violet);
 }
 
@@ -6132,4 +6129,11 @@ p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85re
 }
 .kpis .card.kpi-archive.is-open::after {
   transform: rotate(180deg);
+}
+
+/* without the red FP tile (false positives are archived): on phones the total spans the row, 2 × 2 below */
+@media (max-width: 520px) {
+  .kpis > .card:first-child {
+    grid-column: 1 / -1;
+  }
 }
