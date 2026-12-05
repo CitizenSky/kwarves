@@ -176,18 +176,20 @@ def tic_stellar_values(tics: list[int], cache_path: Path | None) -> dict[int, di
     cache: dict[str, Any] = {}
     if cache_path and cache_path.is_file():
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
-    missing = [tic for tic in tics if str(tic) not in cache]
+    missing = [tic for tic in tics if "teff_err" not in cache.get(str(tic), {})]
     for start in range(0, len(missing), 500):
         chunk = missing[start:start + 500]
         request = {"service": "Mast.Catalogs.Filtered.Tic", "format": "json",
-                   "params": {"columns": "ID,mass,Vmag", "filters": [{"paramName": "ID", "values": [str(t) for t in chunk]}]}}
+                   "params": {"columns": "ID,mass,Vmag,e_Teff,e_rad,e_mass,lumclass", "filters": [{"paramName": "ID", "values": [str(t) for t in chunk]}]}}
         body = urllib.parse.urlencode({"request": json.dumps(request)}).encode()
         with urllib.request.urlopen(urllib.request.Request(MAST_URL, data=body), timeout=120) as response:
             rows = json.load(response).get("data", [])
         found = {int(row["ID"]): row for row in rows}
         for tic in chunk:
             row = found.get(tic, {})
-            cache[str(tic)] = {"mstar": number(row.get("mass")), "vmag": number(row.get("Vmag"))}
+            cache[str(tic)] = {"mstar": number(row.get("mass")), "vmag": number(row.get("Vmag")),
+                               "teff_err": number(row.get("e_Teff")), "rad_err": number(row.get("e_rad")),
+                               "mass_err": number(row.get("e_mass")), "lumclass": row.get("lumclass")}
     if cache_path:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cache, indent=2) + "\n", encoding="utf-8")

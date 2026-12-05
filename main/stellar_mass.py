@@ -17,10 +17,37 @@ L_SUN_TEFF = 5772.0  # IAU 2015 nominal solar effective temperature
 
 
 @lru_cache(maxsize=1)
-def _tic_masses() -> dict[int, float]:
+def _tic_stars() -> dict[str, dict]:
     if not TIC_STELLAR_CATALOGUE.is_file():
         return {}
-    stars = json.loads(TIC_STELLAR_CATALOGUE.read_text(encoding="utf-8")).get("stars", {})
+    return json.loads(TIC_STELLAR_CATALOGUE.read_text(encoding="utf-8")).get("stars", {})
+
+
+def _positive(value: object) -> float | None:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) and number > 0 else None
+
+
+def tic_uncertainties(tic: object) -> dict | None:
+    """TIC v8.2 1-sigma errors of Teff [K], radius and mass [solar units] and the luminosity class.
+
+    None when the star is not in the catalogue file; a missing error is None (reported as missing)."""
+    try:
+        row = _tic_stars().get(str(int(tic)))
+    except (TypeError, ValueError):
+        return None
+    if row is None or "teff_err" not in row:
+        return None
+    return {"teff_err": _positive(row.get("teff_err")), "rad_err": _positive(row.get("rad_err")),
+            "mass_err": _positive(row.get("mass_err")), "lumclass": row.get("lumclass")}
+
+
+@lru_cache(maxsize=1)
+def _tic_masses() -> dict[int, float]:
+    stars = _tic_stars()
     out = {}
     for tic, row in stars.items():
         try:

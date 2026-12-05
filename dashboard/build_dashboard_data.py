@@ -54,6 +54,8 @@ ARCHIVED_STATUSES = ("COMPLETED_CONFIRMED", "COMPLETED_FALSE_POSITIVE")
 
 # Scoring and decision rules live in dashboard_decisions.py (re-exported here).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.append(str(Path(__file__).resolve().parents[1] / "main"))
+from habitable_zone import HZ_FILTER_CLASSES, hz_assessment  # noqa: E402
 from dashboard_decisions import (  # noqa: E402,F401
     _load_pipeline_config,
     _method_flag,
@@ -1223,8 +1225,9 @@ def build_candidate(
     )
     color = color_for(merged, matrix)
     hz_status = clean_text(merged.get("hz_status") or merged.get("hz_class"))
-    # violet HZ focus only for the HZ classes; a ZU_HEISS/ZU_KALT star near an HZ edge is a note, not HZ
-    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"}
+    # violet HZ focus and HZ filter: KONSERVATIVE_HZ and OPT_HZ_INNEN only (main/habitable_zone.py);
+    # OPT_HZ_AUSSEN is reviewed separately, ZU_HEISS/ZU_KALT near an HZ edge is a note, never HZ
+    is_violet = hz_status in HZ_FILTER_CLASSES
     distance = safe_float(merged.get("distance_ly")) or 0.0
     period = safe_float(merged.get("best_period")) or 0.0
     snr = safe_float(merged.get("transit_snr")) or 0.0
@@ -1461,7 +1464,18 @@ def build_candidate(
         candidate_flags = list(dict.fromkeys(candidate_flags))
     investigation = analysis_integration.get("investigationStatus")
     investigation = investigation if investigation in ARCHIVED_STATUSES else "ACTIVE"
+    # Kopparapu 2014 with the individual Teff, radius, TIC mass and TIC errors: distance, insolation,
+    # 1-sigma class range, flags for missing/uncertain stellar parameters, priority for the HZ filter classes
+    hz_record = hz_assessment(merged.get("teff"), merged.get("stellar_radius"), merged.get("best_period"), tic=tic,
+                              sectors=safe_int_or_none(sector.get("sector_count")) or len(observed_sectors))
+    if hz_status not in HZ_FILTER_CLASSES:
+        hz_record["priority"] = None
     return {
+        "hzAssessment": hz_record,
+        "hzClassRange": hz_record.get("classRange"),
+        "hzParameterStatus": hz_record.get("parameterStatus"),
+        "hzParameterFlags": hz_record.get("parameterFlags"),
+        "hzPriority": hz_record.get("priority"),
         "investigationStatus": investigation,
         "researchEligible": investigation == "ACTIVE",
         "manualVerdict": analysis_integration.get("manualVerdict"),
@@ -1696,7 +1710,7 @@ def build_tree(candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "children": [
                 {"label": "Konservative HZ", "count": bucket(hz, "KONSERVATIVE_HZ"), "meaning": "Periode liegt im engeren HZ-Fenster."},
                 {"label": "Optimistische HZ innen", "count": bucket(hz, "OPT_HZ_INNEN"), "meaning": "Nah an der warmen HZ-Kante."},
-                {"label": "Optimistische HZ aussen", "count": bucket(hz, "OPT_HZ_AUSSEN"), "meaning": "Nah an der kalten HZ-Kante."},
+                {"label": "Optimistische HZ aussen", "count": bucket(hz, "OPT_HZ_AUSSEN"), "meaning": "Nah an der kalten HZ-Kante. Nicht im HZ-Filter, wird gesondert geprüft."},
                 {"label": "Zu heiss", "count": bucket(hz, "ZU_HEISS"), "meaning": "Nicht HZ, aber kann trotzdem gruen sein."},
                 {"label": "Zu kalt", "count": bucket(hz, "ZU_KALT"), "meaning": "Jenseits der aeusseren HZ-Kante."},
             ],
@@ -1808,6 +1822,7 @@ def apply_candidate_ranking(candidates: list[dict[str, Any]], previous_by_tic: d
 def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
     fields = [
         "tic", "status", "color", "colorLabel", "baseColorLabel", "isViolet", "hz",
+        "hzClassRange", "hzParameterStatus", "hzParameterFlags", "hzPriority",
         "investigationStatus", "researchEligible", "manualVerdict", "signalPeriodDays",
         "distance", "period", "snr", "evidenceScore", "localSignalScore", "candidateAssessment", "multiMethodScore",
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",

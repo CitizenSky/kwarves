@@ -11,6 +11,7 @@ import { topWorklist, worklistRank } from '../logic/worklist.js';
 import { singleTransitView } from '../logic/singleTransit.js';
 import { platoView } from '../logic/plato.js';
 import { earthSimilarityView, earthSimilarityIndex, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
+import { hzPriorityScore } from '../logic/habitableZone.js';
 
 export function matchesCandidate(candidate, term) {
   if (!term) return true;
@@ -278,13 +279,10 @@ export function renderTable() {
       case "distance": va = a.distance || 0; vb = b.distance || 0; break;
       case "snr": va = a.snr || 0; vb = b.snr || 0; break;
       case "transits": va = expectedTransits(a) || 0; vb = expectedTransits(b) || 0; break;
-      case "hz": va = a.hz || ""; vb = b.hz || ""; break;
+      // HZ priority: late K dwarfs with high TESS coverage first, then evidence (main/habitable_zone.py)
+      case "hz": va = hzPriorityScore(a) * 1000 + (a.evidenceScore || 0); vb = hzPriorityScore(b) * 1000 + (b.evidenceScore || 0); break;
       case "esi": va = earthSimilarityIndex(a) ?? -1; vb = earthSimilarityIndex(b) ?? -1; break;
       default: va = a.evidenceScore || 0; vb = b.evidenceScore || 0;
-    }
-    if (sortBy === "hz") {
-      const order = sortOrder === "asc" ? 1 : -1;
-      return va.localeCompare(vb) * order;
     }
     return sortOrder === "desc" ? vb - va : va - vb;
   });

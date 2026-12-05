@@ -196,7 +196,7 @@ export function renderVisitorCharts() {
     ["chartEvidence", chartRows(["0-39", "40-59", "60-74", "75-89", "90-100"], (c) => numericBucket(c.evidenceScore, [{ label: "0-39", min: 0, max: 40 }, { label: "40-59", min: 40, max: 60 }, { label: "60-74", min: 60, max: 75 }, { label: "75-89", min: 75, max: 90 }, { label: "90-100", min: 90, max: 101 }]))],
     ["chartTransits", chartRows(["0-2", "3-4", "5-9", "10-19", "20+"], (c) => numericBucket(expectedTransits(c), [{ label: "0-2", min: 0, max: 3 }, { label: "3-4", min: 3, max: 5 }, { label: "5-9", min: 5, max: 10 }, { label: "10-19", min: 10, max: 20 }, { label: "20+", min: 20, max: 9999 }]))],
     ["chartDistance", chartRows(["0-25", "25-50", "50-75", "75-100", "100-150", "150+"], (c) => numericBucket(c.distance, [{ label: "0-25", min: 0, max: 25 }, { label: "25-50", min: 25, max: 50 }, { label: "50-75", min: 50, max: 75 }, { label: "75-100", min: 75, max: 100 }, { label: "100-150", min: 100, max: 150 }, { label: "150+", min: 150, max: 9999 }]))],
-    ["chartHz", chartRows(["ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "OPT_HZ_AUSSEN", "ZU_KALT"], (c) => c.hz || "ZU_HEISS")],
+    ["chartHz", chartRows(["ZU_HEISS", "OPT_HZ_INNEN", "KONSERVATIVE_HZ", "OPT_HZ_AUSSEN", "ZU_KALT"], (c) => c.hz || "UNKNOWN")],
     ["chartLabels", chartRows(["SPC_STRONG", "SPC", "SPC_ART", "NEEDS_MORE_DATA", "EB_RISK", "REJECTED", "IGNORE"], matrixStatusBucket)],
     ["chartSectors", chartRows(["0", "1", "2", "3-4", "5+"], (c) => numericBucket(c.matrixSectors ?? c.observedSectorCount ?? 0, [{ label: "0", min: 0, max: 1 }, { label: "1", min: 1, max: 2 }, { label: "2", min: 2, max: 3 }, { label: "3-4", min: 3, max: 5 }, { label: "5+", min: 5, max: 9999 }]))]
   ];

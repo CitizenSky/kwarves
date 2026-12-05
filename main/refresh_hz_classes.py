@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Recompute hz_status / hz_class of all candidates with the TIC stellar mass.
+"""Recompute hz_status / hz_class and the HZ edge periods of all candidates (Kopparapu 2014, TIC mass).
 
-Earlier runs converted the HZ edges into periods with a rough mass estimate (0.95 R^0.8), while
-Earth similarity and the survey used the TIC mass. This step brings the stored HZ classes onto the
-shared definition in habitable_zone.py. Only the two HZ columns are written; a candidate without
-Teff, radius or period keeps its stored class.
+Brings the stored HZ classes and the columns hz_opt_inner_d, hz_cons_inner_d, hz_cons_outer_d,
+hz_opt_outer_d onto the shared definition in habitable_zone.py (individual Teff, radius, TIC mass).
+Only these HZ columns are written; a candidate without Teff, radius or period keeps its stored class.
 """
 from __future__ import annotations
 
@@ -20,6 +19,7 @@ from habitable_zone import hz_class, hz_periods
 SCRIPTS = Path(__file__).resolve().parents[1]
 ROOT = SCRIPTS.parent
 DEFAULT_DB = ROOT / "database" / "planet_hunter.db"
+EDGE_COLUMNS = ("opt_inner_d", "cons_inner_d", "cons_outer_d", "opt_outer_d")
 
 
 def plan(rows: list[dict]) -> tuple[list[dict], Counter]:
@@ -28,10 +28,15 @@ def plan(rows: list[dict]) -> tuple[list[dict], Counter]:
         new = hz_class(row["teff"], row["stellar_radius"], row["best_period"], tic=row["TIC"])
         if new == "UNKNOWN":
             continue
-        sources[hz_periods(row["teff"], row["stellar_radius"], tic=row["TIC"])["mass_source"]] += 1
+        edges = hz_periods(row["teff"], row["stellar_radius"], tic=row["TIC"])
+        sources[edges["mass_source"]] += 1
         old = (row.get("hz_class") or row.get("hz_status") or "").strip().upper()
-        if new != old or (row.get("hz_status") or "").strip().upper() != new:
-            changes.append({"id": row["id"], "tic": row["TIC"], "old": old or None, "new": new})
+        stored = [row.get(f"hz_{key}") for key in EDGE_COLUMNS]
+        fresh = [round(edges[key], 3) for key in EDGE_COLUMNS]
+        stale_edges = any(v is None or abs(float(v) - f) > 1e-3 for v, f in zip(stored, fresh))
+        if new != old or (row.get("hz_status") or "").strip().upper() != new or stale_edges:
+            changes.append({"id": row["id"], "tic": row["TIC"], "old": old or None, "new": new,
+                            "edges": dict(zip(EDGE_COLUMNS, fresh))})
     return changes, sources
 
 
@@ -45,14 +50,17 @@ def main(argv: list[str] | None = None) -> int:
     with sqlite3.connect(args.db, timeout=60) as db:
         db.row_factory = sqlite3.Row
         rows = [dict(r) for r in db.execute(
-            "SELECT id, TIC, teff, stellar_radius, best_period, hz_status, hz_class FROM candidates_v2")]
+            "SELECT id, TIC, teff, stellar_radius, best_period, hz_status, hz_class, hz_opt_inner_d, "
+            "hz_cons_inner_d, hz_cons_outer_d, hz_opt_outer_d FROM candidates_v2")]
         changes, sources = plan(rows)
         if not args.dry_run:
-            db.executemany("UPDATE candidates_v2 SET hz_status=?, hz_class=? WHERE id=? AND TIC=?",
-                           [(c["new"], c["new"], c["id"], c["tic"]) for c in changes])
+            db.executemany("UPDATE candidates_v2 SET hz_status=?, hz_class=?, hz_opt_inner_d=?, hz_cons_inner_d=?, "
+                           "hz_cons_outer_d=?, hz_opt_outer_d=? WHERE id=? AND TIC=?",
+                           [(c["new"], c["new"], *c["edges"].values(), c["id"], c["tic"]) for c in changes])
             db.commit()
-    moves = Counter(f"{c['old']} -> {c['new']}" for c in changes)
-    print(f"HZ classes: {len(rows)} candidates, mass source {dict(sources)}, {len(changes)} changed"
+    moves = Counter(f"{c['old']} -> {c['new']}" for c in changes if c["old"] != c["new"])
+    print(f"HZ classes: {len(rows)} candidates, mass source {dict(sources)}, {sum(moves.values())} classes changed, "
+          f"{len(changes)} rows updated"
           + (" (dry run)" if args.dry_run else ""))
     for move, count in sorted(moves.items()):
         print(f"  {move}: {count}")

@@ -29,26 +29,16 @@ from stellar_mass import L_SUN_TEFF, estimated_mass, hz_mass  # noqa: E402
 
 DB_PATH = Path("/Users/koni/astro_projects/database/planet_hunter.db")
 
-# ---------- Kopparapu 2014, Tabelle 1, Polynom-Koeffizienten ----------
-#
-# S_eff(T) = S_eff_sun + a*T + b*T^2 + c*T^3 + d*T^4
-#   wobei T = Teff - 5780 [K]
-# Gültig für 2600 K ≤ Teff ≤ 7200 K.
-KOPPARAPU = {
-    # --- Innerer Rand ---
-    "Recent Venus":         dict(S_eff_sun=1.7763, a=1.4335e-4, b=3.3954e-9, c=-7.6364e-12, d=-1.1950e-15),
-    "Runaway Greenhouse":   dict(S_eff_sun=1.0385, a=1.2456e-4, b=1.4612e-8, c=-7.6345e-12, d=-1.7511e-15),
-    # --- Äußerer Rand ---
-    "Maximum Greenhouse":   dict(S_eff_sun=0.3507, a=5.9578e-5, b=1.6707e-9, c=-3.0058e-12, d=-5.1925e-16),
-    "Early Mars":           dict(S_eff_sun=0.3207, a=5.4471e-5, b=1.5275e-9, c=-2.1709e-12, d=-3.8282e-16),
-}
+# ---------- Kopparapu 2014, Tabelle 1 (1 Erdmasse): eine Definition in main/habitable_zone.py ----------
+from habitable_zone import hz_edge  # noqa: E402
+
+EDGE_NAMES = {"Recent Venus": "RECENT_VENUS", "Runaway Greenhouse": "RUNAWAY_GREENHOUSE",
+              "Maximum Greenhouse": "MAXIMUM_GREENHOUSE", "Early Mars": "EARLY_MARS"}
 
 
 def s_eff(teff_k: float, edge: str) -> float:
     """Bestrahlungs-Schwellwert (S/S_earth) am gegebenen HZ-Rand."""
-    p = KOPPARAPU[edge]
-    t = teff_k - 5780.0
-    return p["S_eff_sun"] + p["a"]*t + p["b"]*t**2 + p["c"]*t**3 + p["d"]*t**4
+    return hz_edge(teff_k, EDGE_NAMES[edge])
 
 
 def luminosity_solar(teff_k: float, radius_rsun: float) -> float:

@@ -99,7 +99,7 @@ def run_batch(run, targets, batch_size=75, refresh=False):
             dest = run / f"TIC_{t['tic']}"
             dest.mkdir(exist_ok=True)
             shutil.copy2(folder / dest.name / 'gaia_astrometry_review.json', dest / 'gaia_astrometry_review.json')
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    with ThreadPoolExecutor(max_workers=2) as executor:  # ESA-Archiv drosselt bei mehr parallelen Abfragen
         list(executor.map(process_batch, range(0, len(targets), batch_size)))
     rows = []
     for target in targets:

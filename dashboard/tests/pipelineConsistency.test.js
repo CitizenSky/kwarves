@@ -135,7 +135,7 @@ describe('pipeline end-to-end consistency', () => {
   }, 20000);
   it('keeps the HZ follow-up replaced by native photometry and Gaia current for every HZ candidate', () => {
     const candidates = readJson('candidates-summary.json').candidates;
-    const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(row.hz));
+    const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(row.hz));
     expect(hz.length).toBeGreaterThan(0);
     let followed = 0;
     for (const row of candidates) {

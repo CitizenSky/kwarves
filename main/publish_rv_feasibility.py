@@ -29,14 +29,16 @@ UNCHANGED_FIELDS = ("evidenceScore", "localSignalScore", "multiMethodScore", "ma
 
 
 def refresh_catalogue(tics: list[int], path: Path = STELLAR_CATALOGUE) -> int:
-    """Query MAST for stars missing in the catalogue file; returns the number of added stars."""
+    """Query MAST for stars missing in the catalogue file (or lacking TIC errors); returns their number."""
     from rv_feasibility_report import tic_stellar_values
     payload = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"schema": 1, "stars": {}}
-    missing = [tic for tic in tics if str(tic) not in payload["stars"]]
+    # stars without the TIC errors (used for the HZ uncertainty, main/habitable_zone.py) are refetched once
+    missing = [tic for tic in tics if "teff_err" not in payload["stars"].get(str(tic), {})]
     if not missing:
         return 0
     for tic, values in tic_stellar_values(missing, None).items():
-        payload["stars"][str(tic)] = {"mstar": values.get("mstar"), "vmag": values.get("vmag")}
+        payload["stars"][str(tic)] = {key: values.get(key) for key in
+                                      ("mstar", "vmag", "teff_err", "rad_err", "mass_err", "lumclass")}
     payload["stars"] = dict(sorted(payload["stars"].items(), key=lambda item: int(item[0])))
     payload["retrieved"] = date.today().isoformat()
     path.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")

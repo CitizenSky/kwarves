@@ -1,5 +1,5 @@
 import { tr } from '../i18n.js';
-import { isHabitableZoneCandidate, isHzBorderline } from './habitableZone.js';
+import { hzClassRange, hzParameterFlags, isHabitableZoneCandidate, isHzBorderline } from './habitableZone.js';
 import { statusText } from './statusLabels.js';
 
 // Earth similarity = how Earth-like the planet would be if the transit is real.
@@ -56,14 +56,68 @@ export function hzDisplayLabel(candidate) {
 
 export function hzBorderlineNote(candidate) {
   if (!isHzBorderline(candidate)) return "";
-  const range = candidate.earthSimilarity.hzZoneRange || [];
+  const zones = (hzClassRange(candidate) || []).map((zone) => statusText(zone)).join(tr(" bis ", " to ", " à "));
+  if (Array.isArray(candidate?.hzClassRange ?? candidate?.hzAssessment?.classRange)) {
+    return tr(
+      `HZ-Grenzfall: Mit den TIC-Unsicherheiten (1σ) von Teff, Sternradius und Sternmasse ist ${zones} möglich.`,
+      `HZ borderline: given the TIC uncertainties (1σ) of Teff, stellar radius and stellar mass, ${zones} is possible.`,
+      `Cas limite ZH : avec les incertitudes TIC (1σ) sur Teff, le rayon et la masse stellaires, ${zones} est possible.`
+    );
+  }
   const tolerance = Math.round((Number(candidate.earthSimilarity.hzBorderlineTolerance) || 0.15) * 100);
-  const zones = range.map((zone) => statusText(zone)).join(tr(" bis ", " to ", " à "));
   return tr(
     `HZ-Grenzfall: Die Einstrahlung liegt innerhalb von ±${tolerance} % einer HZ-Grenze. Mit den Unsicherheiten von Teff und Sternradius ist ${zones} möglich.`,
     `HZ borderline: the insolation lies within ±${tolerance} % of an HZ edge. Given the Teff and stellar-radius uncertainties, ${zones} is possible.`,
     `Cas limite ZH : l’insolation est à ±${tolerance} % d’une limite de la ZH. Avec les incertitudes sur Teff et le rayon stellaire, ${zones} est possible.`
   );
+}
+
+const HZ_PARAMETER_FLAG_TEXT = {
+  TEFF_FEHLT: ["Teff fehlt", "Teff missing", "Teff manquante"],
+  RADIUS_FEHLT: ["Sternradius fehlt", "stellar radius missing", "rayon stellaire manquant"],
+  PERIODE_FEHLT: ["Periode fehlt", "period missing", "période manquante"],
+  MASSE_GESCHAETZT: ["Sternmasse geschätzt (keine TIC-Masse)", "stellar mass estimated (no TIC mass)", "masse stellaire estimée (pas de masse TIC)"],
+  STERNFEHLER_UNBEKANNT: ["Unsicherheiten der Sternparameter unbekannt", "stellar parameter errors unknown", "incertitudes des paramètres stellaires inconnues"],
+  TEFF_FEHLER_FEHLT: ["Teff-Fehler fehlt", "Teff error missing", "erreur sur Teff manquante"],
+  RADIUS_FEHLER_FEHLT: ["Radiusfehler fehlt", "radius error missing", "erreur sur le rayon manquante"],
+  MASSE_FEHLER_FEHLT: ["Massenfehler fehlt", "mass error missing", "erreur sur la masse manquante"],
+  TEFF_UNSICHER: ["Teff unsicher (σ > 200 K)", "Teff uncertain (σ > 200 K)", "Teff incertaine (σ > 200 K)"],
+  RADIUS_UNSICHER: ["Sternradius unsicher (σ > 15 %)", "stellar radius uncertain (σ > 15 %)", "rayon stellaire incertain (σ > 15 %)"],
+  MASSE_UNSICHER: ["Sternmasse unsicher (σ > 20 %)", "stellar mass uncertain (σ > 20 %)", "masse stellaire incertaine (σ > 20 %)"],
+  TEFF_AUSSERHALB_KOPPARAPU: ["Teff außerhalb 2600–7200 K (Kopparapu extrapoliert)", "Teff outside 2600–7200 K (Kopparapu extrapolated)", "Teff hors 2600–7200 K (Kopparapu extrapolé)"],
+  KEIN_HAUPTREIHENSTERN: ["kein Hauptreihenstern laut TIC", "not a dwarf according to the TIC", "pas une naine selon le TIC"],
+};
+
+// Explicit note for missing or uncertain stellar parameters behind the HZ class ("" when all are reliable).
+export function hzParameterNote(candidate) {
+  const flags = hzParameterFlags(candidate);
+  if (!flags.length) return "";
+  const missing = (candidate?.hzParameterStatus ?? candidate?.hzAssessment?.parameterStatus) === "FEHLEND";
+  const items = flags.map((flag) => (HZ_PARAMETER_FLAG_TEXT[flag] ? tr(...HZ_PARAMETER_FLAG_TEXT[flag]) : flag)).join(", ");
+  return missing
+    ? tr(`Sternparameter fehlen: ${items}. HZ-Einstufung nur eingeschränkt belastbar.`, `Stellar parameters missing: ${items}. HZ class only partly reliable.`, `Paramètres stellaires manquants : ${items}. Classe ZH peu fiable.`)
+    : tr(`Sternparameter unsicher: ${items}.`, `Stellar parameters uncertain: ${items}.`, `Paramètres stellaires incertains : ${items}.`);
+}
+
+// Kopparapu details of the candidate: orbital distance, insolation and HZ edges from its own star.
+export function hzAssessmentLine(candidate) {
+  const a = candidate?.hzAssessment;
+  if (!a || !Number.isFinite(Number(a.semiMajorAxisAu))) return "";
+  const f = (v, d) => Number(v).toFixed(d);
+  return tr(
+    `Umlaufdistanz ${f(a.semiMajorAxisAu, 3)} AU, Einstrahlung ${f(a.insolationEarth, 2)} S⊕ (±${Math.round(a.insolationSigmaRel * 100)} %), L = ${f(a.luminositySun, 3)} L☉, M = ${f(a.massSun, 2)} M☉. Konservative HZ ${f(a.consInnerAu, 3)}–${f(a.consOuterAu, 3)} AU (${f(a.consInnerDays, 0)}–${f(a.consOuterDays, 0)} d), optimistisch ab ${f(a.optInnerAu, 3)} AU (${f(a.optInnerDays, 0)} d).`,
+    `Orbital distance ${f(a.semiMajorAxisAu, 3)} AU, insolation ${f(a.insolationEarth, 2)} S⊕ (±${Math.round(a.insolationSigmaRel * 100)} %), L = ${f(a.luminositySun, 3)} L☉, M = ${f(a.massSun, 2)} M☉. Conservative HZ ${f(a.consInnerAu, 3)}–${f(a.consOuterAu, 3)} AU (${f(a.consInnerDays, 0)}–${f(a.consOuterDays, 0)} d), optimistic from ${f(a.optInnerAu, 3)} AU (${f(a.optInnerDays, 0)} d).`,
+    `Distance orbitale ${f(a.semiMajorAxisAu, 3)} UA, insolation ${f(a.insolationEarth, 2)} S⊕ (±${Math.round(a.insolationSigmaRel * 100)} %), L = ${f(a.luminositySun, 3)} L☉, M = ${f(a.massSun, 2)} M☉. ZH conservatrice ${f(a.consInnerAu, 3)}–${f(a.consOuterAu, 3)} UA (${f(a.consInnerDays, 0)}–${f(a.consOuterDays, 0)} j), optimiste dès ${f(a.optInnerAu, 3)} UA (${f(a.optInnerDays, 0)} j).`
+  );
+}
+
+export function hzPriorityNote(candidate) {
+  const p = candidate?.hzPriority;
+  if (!p || !isHabitableZoneCandidate(candidate)) return "";
+  const k = p.lateK ? tr("später K-Zwerg", "late K dwarf", "naine K tardive") : tr("kein später K-Zwerg", "not a late K dwarf", "pas une naine K tardive");
+  return tr(`HZ-Priorität ${p.score}/100: ${k}, ${p.sectors} TESS-Sektoren (≈ ${p.expectedTransits} erwartete Transits).`,
+    `HZ priority ${p.score}/100: ${k}, ${p.sectors} TESS sectors (≈ ${p.expectedTransits} expected transits).`,
+    `Priorité ZH ${p.score}/100 : ${k}, ${p.sectors} secteurs TESS (≈ ${p.expectedTransits} transits attendus).`);
 }
 
 export function hzUncertaintyNote() {
