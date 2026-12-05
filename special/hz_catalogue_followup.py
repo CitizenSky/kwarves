@@ -59,14 +59,31 @@ def tap(endpoint,query,path,refresh=False):
     return fetch(endpoint,{'REQUEST':'doQuery','LANG':'ADQL','FORMAT':fmt,'MAXREC':'100000','QUERY':query},path,refresh)
 
 
+# Gaia DR3 at Gaia@AIP first; the ESA Gaia Archive serves the same gaiadr3 tables when AIP is down.
+GAIA_ENDPOINTS=('https://gaia.aip.de/tap/sync','https://gea.esac.esa.int/tap-server/tap/sync')
+
+
+def gaia_tap(query,path,refresh=False):
+    """Query Gaia DR3 at the first endpoint that answers; returns (rows, endpoint used)."""
+    errors=[]
+    for endpoint in GAIA_ENDPOINTS:
+        try:return tap(endpoint,query,path,refresh),endpoint
+        except Exception as e:errors.append(f'{endpoint}: {e}')
+    raise RuntimeError('; '.join(errors))
+
+
+def gaia_origin(endpoint):
+    return 'Gaia DR3 via ESA Gaia Archive TAP' if endpoint and 'esac.esa.int' in endpoint else 'Gaia DR3 via Gaia@AIP TAP'
+
+
 def gaia_queries(ids,folder,prefix='',refresh=False):
-    endpoint='https://gaia.aip.de/tap/sync';results={}
+    results={}
     for name in ['gaia_source',*NSS_TABLES]:
         query=f"SELECT * FROM gaiadr3.{name} WHERE source_id IN ({','.join(sorted(ids))})"
         try:
-            rows=tap(endpoint,query,folder/f'{prefix}{name}.vot',refresh)
+            rows,endpoint=gaia_tap(query,folder/f'{prefix}{name}.vot',refresh)
             results[name]={'status':'SUCCESS','rows':len(rows),'data':rows,'query':query,'endpoint':endpoint}
-        except Exception as e:results[name]={'status':'ERROR','error':str(e),'data':[],'query':query,'endpoint':endpoint}
+        except Exception as e:results[name]={'status':'ERROR','error':str(e),'data':[],'query':query,'endpoint':None}
     return results
 
 
@@ -83,7 +100,7 @@ def check_gaia(targets,run,refresh=False):
     if missing and results['gaia_source']['status']=='SUCCESS':
         query="SELECT * FROM gaiadr3.dr2_neighbourhood WHERE dr2_source_id IN ("+','.join(sorted(missing))+')'
         try:
-            links=tap('https://gaia.aip.de/tap/sync',query,folder/'dr2_neighbourhood.vot',refresh)
+            links,_=gaia_tap(query,folder/'dr2_neighbourhood.vot',refresh)
             for old in missing:
                 rows=[row for row in links if row.get('dr2_source_id')==old]
                 if len(rows)==1:
@@ -100,7 +117,7 @@ def check_gaia(targets,run,refresh=False):
         except Exception as e:
             metrics={'status':'GAIA_SOURCE_UNRESOLVED','source_id':sid,'ruwe':None,'nss_query_complete':False,'nss_rows':{name:None for name in NSS_TABLES},
                 'interpretation_de':'Die Gaia-Identität oder vollständige DR3-Abfrage bleibt ungeklärt. Fehlende Werte sind kein unauffälliger Befund.',
-                'data_origin':'Gaia DR3 via Gaia@AIP','retrieved_at_utc':stamp,'limitations_de':str(e)}
+                'data_origin':gaia_origin(results['gaia_source'].get('endpoint')),'retrieved_at_utc':stamp,'limitations_de':str(e)}
         report={'TIC':tic,'source_id':sid,'release':'DR3','summary':metrics}
         if association:report['association']=association;metrics['association']=association
         save(directory/'gaia_astrometry_review.json',report)

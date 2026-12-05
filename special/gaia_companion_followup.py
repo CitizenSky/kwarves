@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from gaia_dr3_astrometry import number
-from hz_catalogue_followup import check_harps, save, tap
+from hz_catalogue_followup import check_harps, gaia_tap, save, tap
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 ROOT = SCRIPTS.parent
@@ -164,8 +164,8 @@ def acquire(run, source_run, refresh=False):
         ids = ','.join(t['source_id'] for t in targets[start:start+75])
         if any(not t['source_id'].isdigit() for t in targets[start:start+75]):
             raise ValueError('Invalid Gaia source identifier')
-        rows += tap('https://gaia.aip.de/tap/sync', f'SELECT * FROM gaiadr3.binary_masses WHERE source_id IN ({ids})',
-                    run / 'catalogues' / f'binary_masses_{start:03d}.vot', refresh)
+        rows += gaia_tap(f'SELECT * FROM gaiadr3.binary_masses WHERE source_id IN ({ids})',
+                         run / 'catalogues' / f'binary_masses_{start:03d}.vot', refresh)[0]
     save(run / 'binary_masses_rows.json', rows)
     if refresh or not all((run / f"TIC_{t['tic']}/spectra_review.json").exists() for t in targets):
         check_harps(targets, run, refresh)

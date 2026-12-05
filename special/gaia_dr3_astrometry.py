@@ -22,6 +22,7 @@ def number(row,key):
 def summarize(query_result, source_id):
     tables=query_result['tables']
     main=tables.get('gaia_source',{})
+    esa='esac.esa.int' in str(main.get('endpoint') or '')  # which Gaia archive answered
     if main.get('status')!='SUCCESS' or len(main.get('data',[]))!=1:
         raise ValueError('Exactly one successful Gaia DR3 main-source row is required')
     row=main['data'][0]
@@ -54,8 +55,9 @@ def summarize(query_result, source_id):
         radial_velocity_kms=number(row,'radial_velocity'),radial_velocity_error_kms=number(row,'radial_velocity_error'),
         rv_nb_transits=number(row,'rv_nb_transits'),rv_chisq_pvalue=number(row,'rv_chisq_pvalue'),
         rv_amplitude_robust_kms=number(row,'rv_amplitude_robust'),
-        data_origin='Gaia DR3 via Gaia@AIP TAP',retrieved_at_utc=query_result.get('retrieved_at_utc'),
-        source_url='https://gaia.aip.de/metadata/gaiadr3/gaia_source/',
+        data_origin=('Gaia DR3 via ESA Gaia Archive TAP' if esa else 'Gaia DR3 via Gaia@AIP TAP'),retrieved_at_utc=query_result.get('retrieved_at_utc'),
+        source_url=('https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html'
+                    if esa else 'https://gaia.aip.de/metadata/gaiadr3/gaia_source/'),
         limitations_de='DR3 liefert hier keine astrometrischen Einzelmessungen zum eigenen Bahnfit. Excess noise ist keine Bahnamplitude; seine Signifikanz ist kein Gauß-Sigma-Planetennachweis. Unauffällige Katalogindikatoren schließen kleine Planeten nicht aus.')
     result['nss_solutions'] = [dict(table=name, solution_type=r.get('nss_solution_type'),
         period_days=number(r,'period'), period_error_days=number(r,'period_error'),
