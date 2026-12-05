@@ -9,7 +9,6 @@ import { earthSimilarityView, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNot
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { worklistRank } from '../logic/worklist.js';
-import { periodClassText } from '../logic/periodClass.js';
 import { ffiCheckView } from '../logic/ffiCheck.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
 import { platoReviewHints, platoView } from '../logic/plato.js';
@@ -233,7 +232,6 @@ function renderCandidateSummaryHeader(candidate) {
         ${quality ? `<small>${quality}</small>` : ""}
       </div>
       ${renderWorklistLine(candidate)}
-      ${periodClassText(candidate, data.candidates) ? `<p class="period-class-rank">${periodClassText(candidate, data.candidates)}</p>` : ""}
     </section>
   `;
 }
