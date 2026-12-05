@@ -14,9 +14,10 @@ describe('habitable zone decision helper', () => {
     expect(isHabitableZoneClass(' konservative_hz ')).toBe(true);
   });
 
-  it('keeps HZ borderline cases next to the HZ, but not hot stars far from it', () => {
+  it('never counts a hot star as HZ, even next to an HZ edge (borderline stays a note)', () => {
     const near = { hz: 'ZU_HEISS', earthSimilarity: { hzBorderline: true, hzPossible: true, hzZoneRange: ['ZU_HEISS', 'OPT_HZ_INNEN'], hzBorderlineTolerance: 0.15 } };
-    expect(isHabitableZoneCandidate(near)).toBe(true);
+    expect(isHabitableZoneCandidate(near)).toBe(false);
+    expect(isHabitableZoneCandidate({ hz: 'OPT_HZ_AUSSEN' })).toBe(true);
     expect(isHzBorderline(near)).toBe(true);
     expect(isHabitableZoneCandidate({ hz: 'ZU_HEISS', earthSimilarity: { hzBorderline: false, hzPossible: false } })).toBe(false);
     expect(isHzBorderline({ hz: 'OPT_HZ_INNEN' })).toBe(false);
@@ -37,10 +38,10 @@ describe('habitable zone decision helper', () => {
     const hzCandidates = payload.candidates.filter(isHabitableZoneCandidate);
 
     expect(hzCandidates.map((candidate) => candidate.tic)).toEqual(
-      payload.candidates.filter((candidate) => (['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz) || candidate.earthSimilarity?.hzPossible === true)).map((candidate) => candidate.tic),
+      payload.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz)).map((candidate) => candidate.tic),
     );
-    expect(hzCandidates.every((candidate) => isHabitableZoneClass(candidate.hz) || isHzBorderline(candidate))).toBe(true);
-    expect(payload.candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && candidate.earthSimilarity?.hzPossible !== true && isHabitableZoneCandidate(candidate))).toHaveLength(0);
+    expect(hzCandidates.every((candidate) => isHabitableZoneClass(candidate.hz))).toBe(true);
+    expect(payload.candidates.filter((candidate) => ['ZU_HEISS', 'ZU_KALT'].includes(candidate.hz) && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });
 
   it('keeps lazy candidate-details HZ candidates limited to valid classes', () => {
@@ -53,11 +54,11 @@ describe('habitable zone decision helper', () => {
     const summary = JSON.parse(fs.readFileSync(path.join(dashboardRoot, 'candidates-summary.json'), 'utf8'));
     expect(candidates).toHaveLength(summary.candidates.length);
     expect(hzCandidates.map((candidate) => candidate.tic).sort((a, b) => a - b)).toEqual(
-      summary.candidates.filter((candidate) => (['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz) || candidate.earthSimilarity?.hzPossible === true))
+      summary.candidates.filter((candidate) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(candidate.hz))
         .map((candidate) => candidate.tic).sort((a, b) => a - b),
     );
-    expect(hzCandidates.every((candidate) => isHabitableZoneClass(candidate.hz) || isHzBorderline(candidate))).toBe(true);
-    expect(candidates.filter((candidate) => candidate.hz === 'ZU_HEISS' && candidate.earthSimilarity?.hzPossible !== true && isHabitableZoneCandidate(candidate))).toHaveLength(0);
+    expect(hzCandidates.every((candidate) => isHabitableZoneClass(candidate.hz))).toBe(true);
+    expect(candidates.filter((candidate) => ['ZU_HEISS', 'ZU_KALT'].includes(candidate.hz) && isHabitableZoneCandidate(candidate))).toHaveLength(0);
   });
 
   it('renders the matrix from the active filtered candidate set', () => {

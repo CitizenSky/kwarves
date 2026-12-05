@@ -1128,18 +1128,6 @@ def _clean_status(status: str) -> bool:
     return clean_text(status).upper() in {"CLEAN", "SUPPORTS", "LOW_RISK", "HIGH_PRIORITY", "MEDIUM_PRIORITY"}
 
 
-def hz_borderline_possible(merged: dict[str, Any], tic: int) -> bool:
-    """HZ borderline case: insolation within +-15 % of an HZ edge (habitable_zone.py). It stays a
-    violet focus target even when the stored class is ZU_HEISS or ZU_KALT."""
-    main_dir = str(Path(__file__).resolve().parents[1] / "main")
-    if main_dir not in sys.path:
-        sys.path.insert(0, main_dir)
-    from habitable_zone import hz_borderline, insolation_for_period
-    teff = safe_float(merged.get("teff"))
-    s = insolation_for_period(teff, merged.get("stellar_radius"), merged.get("best_period"), tic=tic)
-    return bool(hz_borderline(teff, s)["hzPossible"])
-
-
 def real_vetting_data_source(
     single_transit_statistics: dict[str, Any],
     spc_art_stage2_export: dict[str, Any],
@@ -1235,7 +1223,8 @@ def build_candidate(
     )
     color = color_for(merged, matrix)
     hz_status = clean_text(merged.get("hz_status") or merged.get("hz_class"))
-    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"} or hz_borderline_possible(merged, tic)
+    # violet HZ focus only for the HZ classes; a ZU_HEISS/ZU_KALT star near an HZ edge is a note, not HZ
+    is_violet = hz_status in {"KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN"}
     distance = safe_float(merged.get("distance_ly")) or 0.0
     period = safe_float(merged.get("best_period")) or 0.0
     snr = safe_float(merged.get("transit_snr")) or 0.0
