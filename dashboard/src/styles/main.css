@@ -6061,3 +6061,32 @@ tr.darkgreen {
 /* rank within the period class (logic/periodClass.js) */
 small.period-class-rank { display: block; color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
 p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85rem; }
+
+/* ========== Sort menu at the start of the filter bar ========== */
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.sort-control .sort-order {
+  min-width: 34px;
+  padding: 0 9px;
+}
+.sort-menu > summary {
+  white-space: nowrap;
+}
+.sort-menu .filter-more-menu {
+  left: 0;
+  right: auto;
+}
+/* collapse toggle next to the title, so filters and sorting stay on one line */
+#tablePanel .panel-header {
+  position: relative;
+}
+#tablePanel .panel-actions {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: auto;
+}

@@ -1270,19 +1270,72 @@ document.addEventListener("click", (e) => {
   document.querySelector("#tablePanel .table-wrap")?.scrollTo({ top: 0, left: 0, behavior: "smooth" });
 });
 
-document.querySelectorAll("[data-sort]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const sortBy = button.dataset.sort;
-    if (state.sortBy === sortBy) {
-      state.sortOrder = state.sortOrder === "desc" ? "asc" : "desc";
-    } else {
-      state.sortBy = sortBy;
-      state.sortOrder = "desc";
+// One toolbar: a sort menu (same style as "More filters") plus a direction toggle, then the filters.
+const sortOrderButton = document.getElementById("tableSortOrder");
+const sortLabel = document.getElementById("tableSortLabel");
+function syncSortControls() {
+  const sortBy = state.sortBy || "evidence";
+  document.querySelectorAll("[data-sort-option]").forEach((button) => {
+    const active = button.dataset.sortOption === sortBy;
+    button.classList.toggle("active", active);
+    if (active && sortLabel) {
+      sortLabel.dataset.i18n = button.dataset.i18n;
+      sortLabel.textContent = button.textContent;
     }
-    document.querySelectorAll("[data-sort]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+  });
+  if (sortOrderButton) sortOrderButton.textContent = (state.sortOrder || "desc") === "desc" ? "↓" : "↑";
+}
+document.querySelectorAll("[data-sort-option]").forEach((button) => {
+  button.addEventListener("click", () => {
+    state.sortBy = button.dataset.sortOption;
+    state.sortOrder = "desc";
+    state.tablePage = 0;
+    button.closest("details")?.removeAttribute("open");
+    syncSortControls();
     renderTable();
   });
+});
+// On phones the filter bar scrolls sideways and clips anything that drops below it, so the menus
+// ("Weitere Filter", sort) are laid over the page right under their button instead.
+function placeFilterMenu(details) {
+  const menu = details.querySelector(".filter-more-menu");
+  const row = details.closest(".filter-row");
+  if (!menu || !row) return;
+  const clipped = ["auto", "scroll"].includes(getComputedStyle(row).overflowX);
+  if (!details.open || !clipped) {
+    ["position", "top", "left", "right", "width", "zIndex"].forEach((key) => { menu.style[key] = ""; });
+    return;
+  }
+  const rect = details.querySelector("summary").getBoundingClientRect();
+  const width = Math.min(260, window.innerWidth - 32);
+  const top = rect.bottom + 6;
+  const left = Math.max(16, Math.min(rect.left, window.innerWidth - 16 - width));
+  Object.assign(menu.style, { position: "fixed", top: `${top}px`, left: `${left}px`, right: "auto", width: `${width}px`, zIndex: "60" });
+  // a transformed ancestor moves the reference box of position: fixed; correct by the measured offset
+  const placed = menu.getBoundingClientRect();
+  menu.style.top = `${top - (placed.top - top)}px`;
+  menu.style.left = `${left - (placed.left - left)}px`;
+}
+document.querySelectorAll("#tablePanel details.filter-more").forEach((details) => {
+  details.addEventListener("toggle", () => {
+    if (details.open) {
+      document.querySelectorAll("#tablePanel details.filter-more[open]").forEach((other) => { if (other !== details) other.open = false; });
+    }
+    placeFilterMenu(details);
+  });
+});
+window.addEventListener("scroll", () => {
+  document.querySelectorAll("#tablePanel details.filter-more[open]").forEach((details) => {
+    const rect = details.querySelector("summary").getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > window.innerHeight) details.open = false;
+    else placeFilterMenu(details);
+  });
+}, { passive: true });
+sortOrderButton?.addEventListener("click", () => {
+  state.sortOrder = state.sortOrder === "desc" ? "asc" : "desc";
+  state.tablePage = 0;
+  syncSortControls();
+  renderTable();
 });
 
 els.globalSearch.addEventListener("input", () => {
@@ -1602,6 +1655,7 @@ loadData().then(async (ok) => {
   }
   state.sortBy = "evidence";
   state.sortOrder = "desc";
+  syncSortControls();
   if (state.tessMapMode === "3d") {
     initTessSector3d();
   }
