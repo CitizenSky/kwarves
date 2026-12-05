@@ -1,6 +1,6 @@
 import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets, renderFalsePositiveArchive } from './completedPlanets.js';
-import { activeResearchCandidates, isCompletedPlanet } from '../logic/candidateLifecycle.js';
+import { activeResearchCandidates, isArchivedFalsePositive, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
 import { periodClassRank, periodClassShort } from '../logic/periodClass.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
@@ -86,6 +86,11 @@ export function renderKpis() {
   if (archive) archive.textContent = formatNumber(countWhere(data.candidates || [], isCompletedPlanet));
   const archiveNote = document.getElementById("kpiArchiveNote");
   if (archiveNote) archiveNote.textContent = t("kpi_archive_note");
+  // documented false positives: 0 evidence, archived, listed apart
+  const fpArchive = document.getElementById("kpiFpArchive");
+  if (fpArchive) fpArchive.textContent = formatNumber(countWhere(data.candidates || [], isArchivedFalsePositive));
+  const fpNote = document.getElementById("kpiFpArchiveNote");
+  if (fpNote) fpNote.textContent = tr("Kein Planet nach dokumentierter Prüfung; 0 Evidenz. Klick zeigt die Liste.", "Not a planet after a documented check; 0 evidence. Click to show the list.", "Pas une planète après une vérification documentée ; 0 de preuve. Cliquer pour afficher la liste.");
   document.getElementById("kpiYellow").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "yellow" && !isSpcPrepCandidate(candidate)));
   document.getElementById("kpiSpcPrep").textContent = formatNumber(countWhere(publicRows, isSpcPrepCandidate));
   document.getElementById("kpiRed").textContent = formatNumber(countWhere(publicRows, (candidate) => candidate.color === "red"));

@@ -6090,3 +6090,15 @@ p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85re
   right: 10px;
   width: auto;
 }
+
+/* red archive tile for documented false positives, under the green one */
+.kpis .card.kpi-archive-fp {
+  border-top-color: #b3261e;
+}
+.kpis .card.kpi-archive-fp .big-number {
+  color: #b3261e;
+}
+.kpis .card.kpi-archive-fp:hover,
+.kpis .card.kpi-archive-fp:focus-visible {
+  outline-color: #b3261e;
+}

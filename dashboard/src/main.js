@@ -1,7 +1,7 @@
 import { ADMIN_CREDENTIAL } from './adminCredential.js';
 import { adminLoginConfigured, verifyAdminLogin } from './logic/adminAuth.js';
 import { state, mapZoom, analytics, tessMission, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
-import { t, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
+import { t, tr, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
 import { applyStaticTexts } from './staticText.js';
 import { localizeText } from './logic/displayText.js';
@@ -935,6 +935,8 @@ export function applyLanguageToUi() {
       const line = document.getElementById(id)?.closest(".card")?.querySelector(".metric-line");
       if (line) line.innerHTML = `<i data-lucide="${icon}"></i> ${t(key)}`;
     });
+  const fpLine = document.getElementById("kpiFpArchive")?.closest(".card")?.querySelector(".metric-line");
+  if (fpLine) fpLine.innerHTML = `<i data-lucide="circle-x"></i> ${tr("Fehlalarm (Archiv)", "False positive (archive)", "Faux positif (archive)")}`;
 
   setText("#treePanel h2", labels.treeTitle);
   setText("#treePanel .panel-subtitle", labels.treeSub);
@@ -1119,6 +1121,14 @@ document.querySelectorAll("[data-nav-target]").forEach((button) => {
     setNavButtonActive(target);
     scrollToPanel(target);
   });
+});
+
+// the red archive tile opens the list of archived false positives
+document.getElementById("kpiFpArchiveCard")?.addEventListener("click", () => {
+  const archive = document.getElementById("falsePositiveArchive");
+  if (!archive) return;
+  archive.open = true;
+  archive.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 // the archive tile opens the list of confirmed (closed) planets
