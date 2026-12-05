@@ -6137,3 +6137,36 @@ p.period-class-rank { margin: 0.4rem 0 0; color: var(--muted); font-size: 0.85re
     grid-column: 1 / -1;
   }
 }
+
+/* period under the distance in the candidate list */
+.cand-period {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+}
+.cand-period-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+/* desktop table: rank without class text, period compact under the distance */
+@media (min-width: 769px) {
+  #tablePanel .period-class-rank {
+    display: block;
+    white-space: nowrap;
+  }
+  #tablePanel .period-class-rank .prc-class,
+  #tablePanel .period-class-rank .prc-word {
+    display: none;
+  }
+  #tablePanel .cand-period {
+    white-space: nowrap;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  #tablePanel .cand-period-label {
+    display: none;
+  }
+}

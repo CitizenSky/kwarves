@@ -2,7 +2,7 @@ import { localizeText } from '../logic/displayText.js';
 import { renderCompletedPlanets, renderFalsePositiveArchive } from './completedPlanets.js';
 import { activeResearchCandidates, isArchivedFalsePositive, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
-import { periodClassRank, periodClassShort } from '../logic/periodClass.js';
+import { periodClassRank } from '../logic/periodClass.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, matrixText, countWhere, expectedTransits, localizedBaseColorLabel, colorClass, colorName, candidateVisualClass, candidateLabel, shortText, candidateNotes, followupShortLabel, top20Candidates, followupCandidates, vvtQueueCandidates, isHabitableZoneCandidate, evaluateVvt } from '../dataLoader.js';
 import { candidateMatchesColorFilter } from '../logic/candidateFilters.js';
@@ -228,6 +228,21 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+// "Platz 1/50 · von 1 bis 10 Tagen"; the class part is hidden in the narrow desktop table (tooltip keeps it)
+function periodRankHtml(candidate) {
+  const r = periodClassRank(candidate, data.candidates);
+  if (!r) return "";
+  return `<span class="prc-word">${tr("Platz", "Rank", "Rang")} </span>${r.rank}/${r.total}<span class="prc-class"> · ${r.cls.label()}</span>`;
+}
+
+// signal period under the distance: more decimals for short periods
+function periodLine(candidate) {
+  const period = Number(candidate.signalPeriodDays ?? candidate.period);
+  if (!Number.isFinite(period) || period <= 0) return "";
+  const digits = period < 1 ? 3 : period < 10 ? 2 : period < 100 ? 1 : 0;
+  return `<span class="cand-period"><span class="cand-period-label">${tr("Periode", "Period", "Période")}</span> ${period.toFixed(digits)} d</span>`;
+}
+
 function candidateTablePageSize(total) {
   if (!total) return DEFAULT_PAGE_SIZE;
   if (!window.matchMedia(DESKTOP_TABLE_QUERY).matches) return DEFAULT_PAGE_SIZE;
@@ -336,8 +351,8 @@ export function renderTable() {
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
       <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${rankBadge}${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${platoBadge}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
-      <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}${periodClassRank(candidate, data.candidates) ? `<small class="period-class-rank" title="${tr("Rang unter gelben und grünen Kandidaten derselben Periodenklasse", "Rank among yellow and green candidates of the same period class", "Rang parmi les candidats jaunes et verts de la même classe de période")}">${periodClassShort(candidate, data.candidates)}</small>` : ""}</td>
-      <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}</td>
+      <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}${periodClassRank(candidate, data.candidates) ? `<small class="period-class-rank" title="${tr("Rang unter gelben und grünen Kandidaten derselben Periodenklasse", "Rank among yellow and green candidates of the same period class", "Rang parmi les candidats jaunes et verts de la même classe de période")}">${periodRankHtml(candidate)}</small>` : ""}</td>
+      <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}${periodLine(candidate)}</td>
       <td data-label="${tr("Priorität", "Priority", "Priorité")}">
         <span class="prio-pill ${prioClass}">${prio}</span>
         <button class="candidate-select-button" type="button" data-select-tic="${candidate.tic}">${tr("Details", "Details", "Détails")}</button>
