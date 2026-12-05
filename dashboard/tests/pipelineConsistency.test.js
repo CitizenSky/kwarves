@@ -71,10 +71,12 @@ describe('pipeline end-to-end consistency', () => {
       expect(control.native_comparison.fits_sha256).toMatch(/^[a-f0-9]{64}$/);
     }
   });
-  it('integrates exactly the 157 reviewed Gaia companions without confirming planets', () => {
+  it('integrates a Gaia companion review for exactly the NSS candidates without confirming planets', () => {
     const manifest = readJson('gaia-companion-run.json');
     const targets = new Map(manifest.candidates.map((r) => [r.tic, r]));
-    expect(targets.size).toBe(157);
+    const nss = readJson('gaia-astrometry-run.json').candidates.filter((r) => r.gaia_status === 'NSS_SOLUTION_REPORTED');
+    expect(targets.size).toBeGreaterThan(0);
+    expect(new Set(targets.keys())).toEqual(new Set(nss.map((r) => r.tic)));
     expect(manifest.multiple_planets_established).toBe(0);
     for (const candidate of readJson('candidates-summary.json').candidates) {
       const source = readJson(candidate.detailsPath).analysisIntegration.sources.gaia_companion;
@@ -131,16 +133,21 @@ describe('pipeline end-to-end consistency', () => {
       }
     }
   }, 20000);
-  it('includes every current HZ candidate, including gray cases, in the follow-up', () => {
+  it('keeps the HZ follow-up replaced by native photometry and Gaia current for every HZ candidate', () => {
     const candidates = readJson('candidates-summary.json').candidates;
     const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN', 'OPT_HZ_AUSSEN'].includes(row.hz));
     expect(hz.length).toBeGreaterThan(0);
+    let followed = 0;
     for (const row of candidates) {
       const detail = readJson(row.detailsPath);
       const source = detail.analysisIntegration.sources.hz_followup;
       if (hz.includes(row)) {
-        expect(source.status).toBe('STALE');
-        expect(source.flags).toContain('REPLACED_BY_NATIVE_PHOTOMETRY_V3');
+        // Candidates that entered the HZ after the follow-up run (survey imports, new HZ class) wait for the next one.
+        if (source.status !== 'NOT_COMPUTED') {
+          followed += 1;
+          expect(source.status).toBe('STALE');
+          expect(source.flags).toContain('REPLACED_BY_NATIVE_PHOTOMETRY_V3');
+        }
         expect(row.hzFollowupStatus).toBeNull();
         expect(detail.analysisIntegration.sources.gaia_dr3.status).toBe('CURRENT');
         expect(typeof detail.gaiaSourceId).toBe('string');
@@ -148,10 +155,13 @@ describe('pipeline end-to-end consistency', () => {
         for (const plot of source.metrics.plot_files || []) {
           expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
         }
-      } else {
-        expect(source.status).toBe('NOT_COMPUTED');
+      } else if (source.status !== 'NOT_COMPUTED') {
+        // Left the HZ after a new HZ class (TIC stellar mass): the old follow-up stays replaced, never current.
+        expect(source.status).toBe('STALE');
+        expect(source.flags).toContain('REPLACED_BY_NATIVE_PHOTOMETRY_V3');
       }
     }
+    expect(followed).toBeGreaterThan(0);
   }, 20000);
   it('uses the canonical integrated decision in every summary, detail and matrix row', () => {
     const summary = readJson('candidates-summary.json');

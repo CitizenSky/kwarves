@@ -141,6 +141,29 @@ def run_batch(run, targets, batch_size=75, refresh=False):
     return summary
 
 
+def publish_summary(run):
+    """Copy the run summary to the dashboard. Archived confirmed planets are no longer screened again;
+    their last published Gaia review is kept so that every dashboard candidate stays covered."""
+    dashboard = SCRIPTS / 'dashboard'
+    summary = json.loads((run / 'gaia_astrometry_summary.json').read_text())
+    with (run / 'gaia_astrometry_summary.csv').open(newline='') as handle:
+        reader = csv.DictReader(handle); fields = reader.fieldnames; rows = list(reader)
+    archived = {c['tic'] for c in json.loads((dashboard / 'candidates-summary.json').read_text())['candidates']
+                if c.get('investigationStatus') == 'COMPLETED_CONFIRMED'}
+    done = {c['tic'] for c in summary['candidates']}
+    previous_json, previous_csv = dashboard / 'gaia-astrometry-run.json', dashboard / 'gaia-astrometry-summary.csv'
+    if previous_json.exists():
+        summary['candidates'] += [c for c in json.loads(previous_json.read_text())['candidates']
+                                  if c['tic'] in archived and c['tic'] not in done]
+        summary['targets'] = len(summary['candidates'])
+    if previous_csv.exists():
+        with previous_csv.open(newline='') as handle:
+            rows += [r for r in csv.DictReader(handle) if int(r['tic']) in archived and int(r['tic']) not in done]
+    save(previous_json, summary)
+    with previous_csv.open('w', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator='\n'); writer.writeheader(); writer.writerows(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir', type=Path)
@@ -153,8 +176,7 @@ def main():
     run = args.run_dir or ROOT / 'reports/gaia_all_candidates' / datetime.now().strftime('%Y%m%d_%H%M%S')
     summary = run_batch(run, initialize(run), args.batch_size, args.refresh)
     if args.publish_summary:
-        shutil.copy2(run / 'gaia_astrometry_summary.csv', SCRIPTS / 'dashboard/gaia-astrometry-summary.csv')
-        shutil.copy2(run / 'gaia_astrometry_summary.json', SCRIPTS / 'dashboard/gaia-astrometry-run.json')
+        publish_summary(run)
     print(json.dumps({k: v for k, v in summary.items() if k not in {'candidates', 'catalogue_files_sha256'}}, indent=2))
     print('Report:', run)
 

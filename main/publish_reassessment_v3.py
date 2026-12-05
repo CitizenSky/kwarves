@@ -92,6 +92,11 @@ def main():
             'new_score':m['evidence_score'],'period':m['search']['period'],'diagnostic_snr':m['diagnostic_snr'],
             'covered_events':m['covered_events'],'detected_events':m['detected_events'],'review_flags':m['review_flags'],
             'coverage_status':m['native_coverage_status']})
+    # Archived confirmed planets are not reassessed again; keep their last published entry.
+    previous_run=SCRIPTS/'dashboard/reassessment-v3-run.json';done={c['tic'] for c in public}
+    archived={tic for tic,c in old.items() if c.get('investigationStatus')=='COMPLETED_CONFIRMED'}
+    if previous_run.exists():
+        public+=[c for c in json.loads(previous_run.read_text())['candidates'] if c['tic'] in archived and c['tic'] not in done]
     save(SCRIPTS/'dashboard/reassessment-v3-run.json',{**info,'counts':dict(Counter(c['coverage_status'] for c in public)),'candidates':public,
          'scope':'All existing local transit hypotheses remeasured/refined against cached original SPOC products. Not an exhaustive blind period search; new archive sectors and non-SPOC products are not guaranteed complete.'})
     print(json.dumps(info,indent=2))
