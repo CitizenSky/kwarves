@@ -212,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--fits', type=Path, default=FITS)
     parser.add_argument('--backups', type=Path, default=BACKUPS)
     parser.add_argument('--skip-download', action='store_true', help='light curves are already in --fits')
+    parser.add_argument('--workers', type=int, default=4, help='parallel light-curve downloads')
     args = parser.parse_args(argv)
 
     detections = json.loads(args.detections.read_text(encoding='utf-8')).get('detections') or []
@@ -238,15 +239,25 @@ def main(argv: list[str] | None = None) -> int:
     saved = backup([args.db, args.manifest, args.gaia_cache], args.backups)
     print(f'backups -> {saved}')
     ready, failed = [], []
-    for item in chosen:
+
+    def fetch(item):
         try:
             files = [] if args.skip_download else download_originals(item, args.fits)
             if not args.skip_download and not files:
                 raise RuntimeError('no SPOC/TESS-SPOC light curves')
-            ready.append(item)
+            return item, None
         except Exception as exc:                     # the star is retried next time
-            failed.append({'tic': item['tic'], 'error': f'{type(exc).__name__}: {exc}'})
-            print(f"  TIC {item['tic']}: not taken over ({exc})")
+            return item, exc
+
+    # downloads wait on MAST; each star has its own folder, so several run at once (results keep their order)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        for item, exc in pool.map(fetch, chosen):
+            if exc is None:
+                ready.append(item)
+            else:
+                failed.append({'tic': item['tic'], 'error': f'{type(exc).__name__}: {exc}'})
+                print(f"  TIC {item['tic']}: not taken over ({exc})", flush=True)
     if not ready:
         print('nothing taken over')
         return 1 if failed else 0
