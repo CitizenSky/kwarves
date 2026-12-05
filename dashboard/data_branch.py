@@ -90,7 +90,8 @@ def local_tree(env: dict) -> str:
     git("read-tree", "--empty", env=env)
     present = [folder for folder in FOLDERS if (REPO / folder).is_dir()]
     if present:
-        git("add", "--force", "--all", "--", *present, env=env)
+        # --sparse: the deploy watcher uses a sparse checkout that excludes these folders
+        git("add", "--force", "--sparse", "--all", "--", *present, env=env)
     return git("write-tree", env=env)
 
 
