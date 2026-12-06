@@ -74,14 +74,16 @@ describe('pipeline end-to-end consistency', () => {
   it('integrates a Gaia companion review for exactly the NSS candidates without confirming planets', () => {
     const manifest = readJson('gaia-companion-run.json');
     const targets = new Map(manifest.candidates.map((r) => [r.tic, r]));
-    const nss = readJson('gaia-astrometry-run.json').candidates.filter((r) => r.gaia_status === 'NSS_SOLUTION_REPORTED');
+    // archived signals (confirmed planets, false positives) keep their Gaia row but need no companion review
+    const archived = new Set(readJson('candidates-summary.json').candidates.filter((c) => c.investigationStatus !== 'ACTIVE').map((c) => c.tic));
+    const nss = readJson('gaia-astrometry-run.json').candidates.filter((r) => r.gaia_status === 'NSS_SOLUTION_REPORTED' && !archived.has(r.tic));
     expect(targets.size).toBeGreaterThan(0);
     expect(new Set(targets.keys())).toEqual(new Set(nss.map((r) => r.tic)));
     expect(manifest.multiple_planets_established).toBe(0);
     for (const candidate of readJson('candidates-summary.json').candidates) {
       const source = readJson(candidate.detailsPath).analysisIntegration.sources.gaia_companion;
       if (!targets.has(candidate.tic)) {
-        expect(source.status).toBe('NOT_COMPUTED');
+        if (!archived.has(candidate.tic)) expect(source.status).toBe('NOT_COMPUTED');  // archived keep their last review
         continue;
       }
       const row = targets.get(candidate.tic);
