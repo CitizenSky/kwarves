@@ -70,8 +70,24 @@ function render() {
   applyStaticText();
   if (!payload) return;
   document.getElementById("hzdTargets").innerHTML = payload.targets.map(renderTarget).join("");
+  document.getElementById("hzdCalibration").innerHTML = renderCalibration(payload.calibration);
   document.getElementById("hzdMethods").innerHTML = `<table class="hzd-table"><tbody>${payload.methods
     .map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(label(m.family))}</td><td>${status(m.status)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function renderCalibration(calibration) {
+  const runs = calibration?.runs || [];
+  if (!runs.length) return "";
+  return runs.slice(-3).reverse().map((run) => run.results.map((r) => {
+    const bins = Object.entries(r.completenessByRadius || {});
+    const head = run.thresholds.map((thr) => `<th>SNR ≥ ${num(thr, 0)}</th>`).join("");
+    const rows = bins.map(([bin, v]) => `<tr><td>${esc(bin)} R⊕ (${v.trials})</td>${run.thresholds.map((thr) => `<td>${num(v[`snr${thr}`] * 100, 0)} %</td>`).join("")}</tr>`).join("");
+    const alarms = run.thresholds.map((thr) => { const x = r.rates[`snr${thr}`]; return `<td>${x.falseAlarmsMirrored} / ${x.falseAlarmsShifted}</td>`; }).join("");
+    return `<article class="hzd-card"><h3>${esc(r.method)} · TIC ${esc(r.tic)}</h3>
+      <p class="hzd-small">${esc(run.run)} · ${r.trials} · ${num(r.secondsPerSearch)} s</p>
+      <table class="hzd-table"><thead><tr><th>${label("Radius")}</th>${head}</tr></thead>
+      <tbody>${rows}<tr><td>${label("Fehlalarme")}</td>${alarms}</tr></tbody></table></article>`;
+  }).join("")).join("");
 }
 
 async function unlock() {
@@ -79,6 +95,7 @@ async function unlock() {
   document.getElementById("hzdContent").hidden = false;
   const response = await fetch(`./hz-deep-search/targets.json?v=${Date.now()}`);
   payload = await response.json();
+  payload.calibration = await fetch(`./hz-deep-search/calibration.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   render();
 }
 

@@ -1,0 +1,84 @@
+{
+ "mode": "HZ_DEEP_SEARCH",
+ "experimental": true,
+ "runs": [
+  {
+   "run": "20261206_191041",
+   "method": "SINGLE_TRANSIT_SEARCH",
+   "thresholds": [
+    5.0,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "controls": [
+    "MIRRORED",
+    "SHIFTED"
+   ],
+   "results": [
+    {
+     "tic": 243277719,
+     "method": "SINGLE_TRANSIT_SEARCH",
+     "seed": 1,
+     "trials": 200,
+     "observableTrials": 200,
+     "hzPeriodRangeDays": [
+      98.6,
+      348.6
+     ],
+     "radiusRangeEarth": [
+      0.5,
+      2.0
+     ],
+     "secondsTotal": 67.6,
+     "secondsPerSearch": 0.33,
+     "rates": {
+      "snr5": {
+       "completeness": 0.255,
+       "falseAlarmsMirrored": 1,
+       "falseAlarmsShifted": 1
+      },
+      "snr6": {
+       "completeness": 0.16,
+       "falseAlarmsMirrored": 1,
+       "falseAlarmsShifted": 0
+      },
+      "snr7": {
+       "completeness": 0.085,
+       "falseAlarmsMirrored": 1,
+       "falseAlarmsShifted": 0
+      },
+      "snr8": {
+       "completeness": 0.05,
+       "falseAlarmsMirrored": 0,
+       "falseAlarmsShifted": 0
+      }
+     },
+     "completenessByRadius": {
+      "0.5-1": {
+       "snr5": 0.0,
+       "snr6": 0.0,
+       "snr7": 0.0,
+       "snr8": 0.0,
+       "trials": 70
+      },
+      "1-1.5": {
+       "snr5": 0.049,
+       "snr6": 0.0,
+       "snr7": 0.0,
+       "snr8": 0.0,
+       "trials": 61
+      },
+      "1.5-2": {
+       "snr5": 0.696,
+       "snr6": 0.464,
+       "snr7": 0.246,
+       "snr8": 0.145,
+       "trials": 69
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

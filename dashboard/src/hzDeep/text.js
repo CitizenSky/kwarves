@@ -21,6 +21,10 @@ export const TEXT = {
   notMeasurableNote: ["„Nicht messbar“ heißt unter der Instrumentengrenze, nicht Evidenz gegen einen Planeten.",
     "“Not measurable” means below the instrument limit, not evidence against a planet.",
     "« Non mesurable » signifie sous la limite instrumentale, pas une preuve contre une planète."],
+  calibration: ["Kalibrierung: Vollständigkeit und Fehlalarme", "Calibration: completeness and false alarms", "Calibration : complétude et fausses alarmes"],
+  calibrationNote: ["Eingesetzte Transits (0,5–2 R⊕, HZ-Perioden des Sterns) in der echten Lichtkurve; Fehlalarme aus gespiegelter und zeitlich verschobener Lichtkurve ohne Transits.",
+    "Transits (0.5–2 R⊕, HZ periods of the star) injected into the real light curve; false alarms from the mirrored and time-shifted light curve without transits.",
+    "Transits (0,5–2 R⊕, périodes ZH de l’étoile) injectés dans la vraie courbe de lumière ; fausses alarmes issues de la courbe inversée et décalée dans le temps, sans transits."],
   lightcurve: ["Lichtkurve und Einzeltransits", "Light curve and single transits", "Courbe de lumière et transits individuels"],
 };
 // table labels
@@ -34,6 +38,8 @@ export const LABEL = {
   "Dauer zentral/gemessen": ["Dauer zentral/gemessen", "Duration central/measured", "Durée centrale/mesurée"],
   "Stoßparameter b": ["Stoßparameter b", "Impact parameter b", "Paramètre d’impact b"],
   Transitwahrscheinlichkeit: ["Transitwahrscheinlichkeit", "Transit probability", "Probabilité de transit"],
+  Radius: ["Radius", "Radius", "Rayon"], Schwelle: ["Schwelle", "Threshold", "Seuil"],
+  Fehlalarme: ["Fehlalarme (gespiegelt / verschoben)", "False alarms (mirrored / shifted)", "Fausses alarmes (inversée / décalée)"],
   Masse: ["Masse", "Mass", "Masse"], Astrometrie: ["Astrometrie", "Astrometry", "Astrométrie"],
   "periodic search": ["periodische Suche", "periodic search", "recherche périodique"],
   "single events": ["Einzelereignisse", "single events", "événements isolés"],
@@ -47,6 +53,7 @@ export const STATUS = {
   PRODUCTION: ["in Produktion", "in production", "en production"],
   PRODUCTION_RESULT: ["Ergebnis der Produktion", "production result", "résultat de production"],
   AVAILABLE_SURVEY_ONLY: ["vorhanden (nur Survey)", "available (survey only)", "disponible (survey seulement)"],
+  AVAILABLE: ["verfügbar", "available", "disponible"],
   PLANNED: ["geplant", "planned", "prévu"],
   CONCEPT: ["Konzept", "concept", "concept"],
 };

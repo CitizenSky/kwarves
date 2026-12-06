@@ -46,3 +46,37 @@ class HzDeepSearchSeparationTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CalibrationToolsTest(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        from hz_deep_search import calibration
+        self.np, self.cal = np, calibration
+        t = np.arange(0, 100, 0.01)
+        self.s = {"time": t, "flux": np.ones_like(t), "mstar": 0.75, "rstar": 0.72, "hzPeriods": (140.0, 350.0)}
+
+    def test_injected_transit_has_the_planet_depth(self):
+        planet = {"period": 50.0, "epoch": 20.0, "durationDays": 0.3, "depth": 6e-4, "ingressFraction": 0.1}
+        flux, mids = self.cal.inject(self.s, planet)
+        self.assertEqual([round(m, 6) for m in mids], [20.0, 70.0])
+        self.assertAlmostEqual(1 - flux.min(), 6e-4, places=8)
+
+    def test_controls_keep_the_noise_but_remove_transits(self):
+        noise = self.np.random.default_rng(0).normal(1, 1e-3, len(self.s["time"]))
+        s = {**self.s, "flux": noise}
+        self.assertAlmostEqual(float(self.np.std(self.cal.mirrored(s))), float(self.np.std(noise)), places=12)
+        shifted = self.cal.shifted(s, self.np.random.default_rng(1))
+        self.assertEqual(sorted(shifted.tolist()), sorted(noise.tolist()))
+
+    def test_drawn_planets_stay_in_the_hz_and_size_range(self):
+        rng = self.np.random.default_rng(2)
+        for _ in range(50):
+            p = self.cal.draw_planet(self.s, rng)
+            self.assertTrue(140 <= p["period"] <= 350 and 0.5 <= p["radiusEarth"] <= 2.0 and 0 < p["durationDays"] < 1)
+
+    def test_production_threshold_is_restored(self):
+        before = dict(self.cal.sts.CONFIG)
+        with self.cal.search_threshold(5.0):
+            self.assertEqual(self.cal.sts.CONFIG["event_snr"], 5.0)
+        self.assertEqual(self.cal.sts.CONFIG, before)

@@ -106,7 +106,13 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
 
 1. ✅ Unterseite, getrennte Daten, TIC 243277719, Trennungstest (Commit 9d1fa289d).
 2. ✅ Dieses Konzept.
-3. Fehlalarm-/Vollständigkeitsrahmen: Injection-Recovery für HZ-Ziele, invertierte/verwürfelte Kontrollen.
+3. ✅ Fehlalarm-/Vollständigkeitsrahmen (`special/hz_deep_search/calibration.py`): Injektionen 0,5–2 R⊕ auf
+   HZ-Perioden des Sterns, Kontrollen gespiegelt und zeitlich verschoben, Raten für SNR 5–8.
+   Erstes Ergebnis TIC 243277719 (200 Versuche, Einzeltransit-Suche): Vollständigkeit bei SNR ≥ 7 für
+   1,5–2 R⊕ 25 %, für 1–1,5 R⊕ 0 %, für < 1 R⊕ 0 %; bei SNR ≥ 5 für 1,5–2 R⊕ 70 %. Ein 2-R⊕-HZ-Transit
+   erreicht einzeln nur SNR ≈ 7, die drei echten Ereignisse des Kandidaten liegen einzeln darunter
+   (Erklärung für `SYSTEMATICS_ONLY`). Fehlalarme bisher nur aus je einer Kontrolle: zu dünn, nächster Schritt
+   sind viele Kontrollrealisierungen und mehrere Sterne. 0,36 s pro Suche.
 4. Vergleich BLS / TLS / Einzeltransit-Suche auf dem Rahmen; erklären, warum die Einzeltransit-Suche
    TIC 243277719 als `SYSTEMATICS_ONLY` einstuft.
 5. KPCD Stufe 1: Dichtekohärenz + Lücken-Likelihood; Härtetest TIC 243277719 („3 von 5“, Aliase).
