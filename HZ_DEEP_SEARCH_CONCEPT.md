@@ -160,6 +160,15 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
    (alle ≥ 7), BLS auf HZ-Perioden SDE 4,3 (beste Periode 283 d statt 224 d) bei Kontrollmaximum 6,8. Kein Gegenbeweis
    (schwache Planeten können im Rauschen liegen), aber die produktive Einstufung ist eher optimistisch.
    Keine Änderung der Produktion ohne Entscheidung des Projekts.
+5c. ✅ KPCD Stufe 1b (Seeds je Segment, Flankentest, Abschlag für Zwei-Transit-Hypothesen), gleiche Injektionen und
+   Kontrollen wie 5b; Vollständigkeit bei FAP 1 % (KPCD 1 → 1b; zum Vergleich BLS / Einzeltransit):
+   - TIC 243277719 (42 Sektoren): 5 % → **12,5 %** (1,5–2 R⊕: 29 %); BLS 10 %, Einzeltransit 2,5 % → KPCD 1b hier am besten.
+   - TIC 27694703 (13 Sektoren): 2,8 % → 2,8 %; BLS 25 % → BLS klar besser.
+   - TIC 352786602 (3 Sektoren): 0 % → 0 %; Einzeltransit 48 % (meist nur ein Transit sichtbar, KPCD braucht zwei).
+   - Rechenzeit bei 42 Sektoren 48 s pro Suche (mehr Seeds).
+   Folgerung: KPCD lohnt sich bei langen Datenreihen mit vielen Lücken, BLS bei mittleren, die Einzeltransit-Suche
+   bei wenigen Sektoren. Ziel für Stufe 2: Verfahren je Stern nach Datenlage kombinieren, mit gemeinsamer,
+   je Stern kalibrierter Fehlalarmrate.
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.
 

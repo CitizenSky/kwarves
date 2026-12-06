@@ -714,6 +714,111 @@
      }
     }
    ]
+  },
+  {
+   "run": "20261206_211124",
+   "faps": [
+    0.05,
+    0.01
+   ],
+   "results": [
+    {
+     "tic": 352786602,
+     "seed": 1,
+     "trials": 25,
+     "controls": 21,
+     "methods": {
+      "KPCD": {
+       "secondsPerSearch": 0.52,
+       "fap": {
+        "0.05": {
+         "threshold": 7.49,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        },
+        "0.01": {
+         "threshold": 7.53,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.095
+      }
+     }
+    },
+    {
+     "tic": 27694703,
+     "seed": 1,
+     "trials": 36,
+     "controls": 21,
+     "methods": {
+      "KPCD": {
+       "secondsPerSearch": 2.86,
+       "fap": {
+        "0.05": {
+         "threshold": 7.03,
+         "completeness": 0.028,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.067
+         }
+        },
+        "0.01": {
+         "threshold": 7.63,
+         "completeness": 0.028,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.067
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.095
+      }
+     }
+    },
+    {
+     "tic": 243277719,
+     "seed": 1,
+     "trials": 40,
+     "controls": 21,
+     "methods": {
+      "KPCD": {
+       "secondsPerSearch": 47.76,
+       "fap": {
+        "0.05": {
+         "threshold": 9.09,
+         "completeness": 0.125,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.294
+         }
+        },
+        "0.01": {
+         "threshold": 9.18,
+         "completeness": 0.125,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.294
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.762
+      }
+     }
+    }
+   ]
   }
  ]
 }
