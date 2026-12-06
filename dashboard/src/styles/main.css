@@ -1200,26 +1200,6 @@ h3 {
   cursor: grabbing;
 }
 
-.map-touch-hint {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  text-align: center;
-  font-weight: 700;
-  color: #fff;
-  background: rgba(8, 14, 16, 0.62);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 200ms ease;
-  z-index: 3;
-}
-
-.map-touch-hint.is-visible {
-  opacity: 1;
-}
-
 canvas {
   display: block;
   width: 100%;

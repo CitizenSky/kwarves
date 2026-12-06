@@ -40,7 +40,6 @@ const STATIC_TEXT = {
   completed_th_period: ["Periode", "Period", "Période"],
 
   map_zoom_reset: ["Zoom zurücksetzen", "Reset zoom", "Réinitialiser le zoom"],
-  map_touch_hint: ["Zum Verschieben der Karte zwei Finger verwenden", "Use two fingers to move the map", "Utilisez deux doigts pour déplacer la carte"],
   map_legend_completed: ["Bestätigte Planeten abgeschlossen", "Confirmed planets, closed", "Planètes confirmées, clôturées"],
 
   docs_table_label: ["Skriptübersicht", "Script overview", "Vue d’ensemble des scripts"],
