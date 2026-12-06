@@ -9,7 +9,7 @@
     "build": "node scripts/build-pages.mjs",
     "deploy": "npm run build && cp -r dist/* . && rm -rf dist/",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "NODE_OPTIONS=--max-old-space-size=8192 vitest run",
     "test:watch": "vitest",
     "admin-hash": "node scripts/admin-hash.mjs"
   },
