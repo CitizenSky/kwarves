@@ -70,6 +70,7 @@ function render() {
   applyStaticText();
   if (!payload) return;
   document.getElementById("hzdTargets").innerHTML = payload.targets.map(renderTarget).join("");
+  document.getElementById("hzdCompare").innerHTML = renderCompare(payload.compare);
   document.getElementById("hzdCalibration").innerHTML = renderCalibration(payload.calibration);
   document.getElementById("hzdMethods").innerHTML = `<table class="hzd-table"><tbody>${payload.methods
     .map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(label(m.family))}</td><td>${status(m.status)}</td></tr>`).join("")}</tbody></table>`;
@@ -90,11 +91,27 @@ function renderCalibration(calibration) {
   }).join("")).join("");
 }
 
+function renderCompare(compare) {
+  const run = compare?.runs?.at(-1);
+  if (!run) return "";
+  return run.results.map((r) => {
+    const fapHead = run.faps.map((fap) => `<th colspan="5">FAP ${num(fap * 100, 0)} %</th>`).join("");
+    const subHead = run.faps.map(() => `<th>${label("Schwellwert")}</th><th>${label("Gesamt")}</th><th>0,5–1</th><th>1–1,5</th><th>1,5–2 R⊕</th>`).join("");
+    const rows = Object.entries(r.methods).map(([name, m]) => `<tr><td>${esc(name)}</td>${run.faps.map((fap) => {
+      const x = m.fap[String(fap)];
+      return `<td>${num(x.threshold, 1)}</td><td>${num(x.completeness * 100, 0)} %</td>${Object.values(x.byRadius).map((v) => `<td>${num(v * 100, 0)} %</td>`).join("")}`;
+    }).join("")}</tr>`).join("");
+    return `<article class="hzd-card"><h3>TIC ${esc(r.tic)}</h3><p class="hzd-small">${esc(run.run)} · ${r.trials} / ${r.controls}</p>
+      <div style="overflow-x:auto"><table class="hzd-table"><thead><tr><th>${label("Methode")}</th>${fapHead}</tr><tr><th></th>${subHead}</tr></thead><tbody>${rows}</tbody></table></div></article>`;
+  }).join("");
+}
+
 async function unlock() {
   document.getElementById("hzdLock").hidden = true;
   document.getElementById("hzdContent").hidden = false;
   const response = await fetch(`./hz-deep-search/targets.json?v=${Date.now()}`);
   payload = await response.json();
+  payload.compare = await fetch(`./hz-deep-search/compare.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   payload.calibration = await fetch(`./hz-deep-search/calibration.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   render();
 }

@@ -25,6 +25,10 @@ export const TEXT = {
   calibrationNote: ["Eingesetzte Transits (0,5–2 R⊕, HZ-Perioden des Sterns) in der echten Lichtkurve; Fehlalarme aus gespiegelter und zeitlich verschobener Lichtkurve ohne Transits.",
     "Transits (0.5–2 R⊕, HZ periods of the star) injected into the real light curve; false alarms from the mirrored and time-shifted light curve without transits.",
     "Transits (0,5–2 R⊕, périodes ZH de l’étoile) injectés dans la vraie courbe de lumière ; fausses alarmes issues de la courbe inversée et décalée dans le temps, sans transits."],
+  compare: ["Methodenvergleich bei gleicher Fehlalarmrate", "Method comparison at equal false-alarm rate", "Comparaison des méthodes à taux de fausses alarmes égal"],
+  compareNote: ["Jede Methode bekommt ihre Schwelle aus Kontroll-Lichtkurven ohne Transits (FAP 5 % bzw. 1 %); angegeben ist der Anteil wiedergefundener eingesetzter Planeten.",
+    "Each method gets its threshold from control light curves without transits (FAP 5 % or 1 %); shown is the share of injected planets recovered.",
+    "Chaque méthode reçoit son seuil de courbes de contrôle sans transits (FAP 5 % ou 1 %) ; on indique la part des planètes injectées retrouvées."],
   lightcurve: ["Lichtkurve und Einzeltransits", "Light curve and single transits", "Courbe de lumière et transits individuels"],
 };
 // table labels
@@ -40,6 +44,7 @@ export const LABEL = {
   Transitwahrscheinlichkeit: ["Transitwahrscheinlichkeit", "Transit probability", "Probabilité de transit"],
   Radius: ["Radius", "Radius", "Rayon"], Schwelle: ["Schwelle", "Threshold", "Seuil"],
   Fehlalarme: ["Fehlalarme (gespiegelt / verschoben)", "False alarms (mirrored / shifted)", "Fausses alarmes (inversée / décalée)"],
+  Methode: ["Methode", "Method", "Méthode"], Gesamt: ["Gesamt", "All", "Total"], Schwellwert: ["Schwelle", "Threshold", "Seuil"],
   Masse: ["Masse", "Mass", "Masse"], Astrometrie: ["Astrometrie", "Astrometry", "Astrométrie"],
   "periodic search": ["periodische Suche", "periodic search", "recherche périodique"],
   "single events": ["Einzelereignisse", "single events", "événements isolés"],
@@ -54,6 +59,7 @@ export const STATUS = {
   PRODUCTION_RESULT: ["Ergebnis der Produktion", "production result", "résultat de production"],
   AVAILABLE_SURVEY_ONLY: ["vorhanden (nur Survey)", "available (survey only)", "disponible (survey seulement)"],
   AVAILABLE: ["verfügbar", "available", "disponible"],
+  TOO_SLOW: ["zu langsam (> 25 min je Suche)", "too slow (> 25 min per search)", "trop lent (> 25 min par recherche)"],
   PLANNED: ["geplant", "planned", "prévu"],
   CONCEPT: ["Konzept", "concept", "concept"],
 };

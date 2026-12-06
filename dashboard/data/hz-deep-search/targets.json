@@ -2,7 +2,7 @@
  "mode": "HZ_DEEP_SEARCH",
  "experimental": true,
  "schema": 1,
- "generatedAt": "2026-12-06T19:12:41+00:00",
+ "generatedAt": "2026-12-06T19:33:28+00:00",
  "notice": "Experimental research area. Results do not change production scores, ranks or status.",
  "methods": [
   {
@@ -21,8 +21,13 @@
    "family": "validation"
   },
   {
+   "id": "BLS_HZ",
+   "status": "AVAILABLE",
+   "family": "periodic search"
+  },
+  {
    "id": "TLS",
-   "status": "PLANNED",
+   "status": "TOO_SLOW",
    "family": "periodic search"
   },
   {

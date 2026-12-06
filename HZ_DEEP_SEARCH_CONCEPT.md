@@ -113,8 +113,18 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
    erreicht einzeln nur SNR ≈ 7, die drei echten Ereignisse des Kandidaten liegen einzeln darunter
    (Erklärung für `SYSTEMATICS_ONLY`). Fehlalarme bisher nur aus je einer Kontrolle: zu dünn, nächster Schritt
    sind viele Kontrollrealisierungen und mehrere Sterne. 0,36 s pro Suche.
-4. Vergleich BLS / TLS / Einzeltransit-Suche auf dem Rahmen; erklären, warum die Einzeltransit-Suche
-   TIC 243277719 als `SYSTEMATICS_ONLY` einstuft.
+4. ✅ Methodenvergleich bei gleicher Fehlalarmrate (`special/hz_deep_search/compare.py`): Schwelle je Methode aus
+   41 Kontroll-Lichtkurven (40 verschoben, 1 gespiegelt), Vollständigkeit aus 100 Injektionen, TIC 243277719:
+   - BLS auf HZ-Perioden (1-h-Bins, 2,5 s/Suche): FAP 5 % → 12 % gesamt, 32 % für 1,5–2 R⊕; FAP 1 % → 4 % / 11 %.
+   - Einzeltransit-Suche (0,8 s/Suche): FAP 5 % → 6 % / 16 %; FAP 1 % → 1 % / 3 %.
+   - Unter 1,5 R⊕ findet keine Methode etwas.
+   - Wichtig: bei der produktiven Schwelle SNR 7 liefert die Einzeltransit-Suche in 29 % der Kontroll-
+     Lichtkurven dieses Sterns ein sauberes Fehlereignis (BLS: 5 %). Vorbehalt: ein Stern; die zeitliche
+     Verschiebung erzeugt an der Nahtstelle jedes Segments einen Sprung, der Fehlereignisse begünstigen kann →
+     Kontrolle verbessern (Segmente tauschen statt rollen) und auf mehrere Sterne ausweiten, bevor daraus eine
+     Änderung der Produktion abgeleitet wird.
+   - TLS: eine Suche über 42 Sektoren und HZ-Perioden dauerte > 25 min (abgebrochen) → auf dem M4 nicht
+     kalibrierbar; nur mit stark reduziertem Gitter oder nach Vorauswahl einsetzbar.
 5. KPCD Stufe 1: Dichtekohärenz + Lücken-Likelihood; Härtetest TIC 243277719 („3 von 5“, Aliase).
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.

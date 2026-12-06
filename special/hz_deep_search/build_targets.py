@@ -89,7 +89,8 @@ METHODS = [
     {"id": "BLS_NATIVE_V3", "status": "PRODUCTION", "family": "periodic search"},
     {"id": "SINGLE_TRANSIT_SEARCH", "status": "PRODUCTION", "family": "single events"},
     {"id": "INJECTION_RECOVERY", "status": "AVAILABLE", "family": "validation"},
-    {"id": "TLS", "status": "PLANNED", "family": "periodic search"},
+    {"id": "BLS_HZ", "status": "AVAILABLE", "family": "periodic search"},
+    {"id": "TLS", "status": "TOO_SLOW", "family": "periodic search"},
     {"id": "GP_NOISE_MODEL", "status": "PLANNED", "family": "correlated noise"},
     {"id": "KPCD", "status": "CONCEPT", "family": "physical coherence of single events"},
 ]
