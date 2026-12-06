@@ -1280,6 +1280,19 @@ els.mapFrame.addEventListener("touchmove", (event) => {
   mapTouch = now;
   suppressMapClick = true;
 }, { passive: false });
+// iOS Safari treats two fingers as page zoom (gesture events) unless the map claims them.
+["gesturestart", "gesturechange"].forEach((name) => els.mapFrame.addEventListener(name, (event) => event.preventDefault(), { passive: false }));
+
+// One finger moving over the map scrolls the page; show a short hint how to move the map.
+let mapHintTimer = null;
+els.mapFrame.addEventListener("touchmove", (event) => {
+  if (event.touches.length !== 1) return;
+  const hint = document.getElementById("mapTouchHint");
+  if (!hint) return;
+  hint.classList.add("is-visible");
+  clearTimeout(mapHintTimer);
+  mapHintTimer = setTimeout(() => hint.classList.remove("is-visible"), 1400);
+}, { passive: true });
 els.mapFrame.addEventListener("touchend", (event) => {
   if (event.touches.length < 2 && mapTouch) {
     mapTouch = null;
