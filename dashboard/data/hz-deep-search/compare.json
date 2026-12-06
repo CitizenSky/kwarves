@@ -64,6 +64,407 @@
      }
     }
    ]
+  },
+  {
+   "run": "20261206_193424",
+   "faps": [
+    0.05,
+    0.01
+   ],
+   "results": [
+    {
+     "tic": 243277719,
+     "seed": 1,
+     "trials": 60,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 2.2,
+       "fap": {
+        "0.05": {
+         "threshold": 6.17,
+         "completeness": 0.117,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.269
+         }
+        },
+        "0.01": {
+         "threshold": 7.45,
+         "completeness": 0.05,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.115
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.032
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.43,
+       "fap": {
+        "0.05": {
+         "threshold": 7.88,
+         "completeness": 0.083,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.192
+         }
+        },
+        "0.01": {
+         "threshold": 8.17,
+         "completeness": 0.017,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.038
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.29
+      }
+     }
+    },
+    {
+     "tic": 352786602,
+     "seed": 1,
+     "trials": 35,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 0.63,
+       "fap": {
+        "0.05": {
+         "threshold": 3.95,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        },
+        "0.01": {
+         "threshold": 4.37,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.03,
+       "fap": {
+        "0.05": {
+         "threshold": 6.24,
+         "completeness": 0.514,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.5,
+          "1.5-2": 0.812
+         }
+        },
+        "0.01": {
+         "threshold": 6.65,
+         "completeness": 0.486,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.5,
+          "1.5-2": 0.75
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      }
+     }
+    },
+    {
+     "tic": 233509325,
+     "seed": 1,
+     "trials": 58,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 1.32,
+       "fap": {
+        "0.05": {
+         "threshold": 4.61,
+         "completeness": 0.052,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.125,
+          "1.5-2": 0.038
+         }
+        },
+        "0.01": {
+         "threshold": 4.72,
+         "completeness": 0.052,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.125,
+          "1.5-2": 0.038
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.07,
+       "fap": {
+        "0.05": {
+         "threshold": 6.31,
+         "completeness": 0.034,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.077
+         }
+        },
+        "0.01": {
+         "threshold": 6.53,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      }
+     }
+    },
+    {
+     "tic": 297522593,
+     "seed": 1,
+     "trials": 21,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 0.57,
+       "fap": {
+        "0.05": {
+         "threshold": 7.7,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        },
+        "0.01": {
+         "threshold": 7.86,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.129
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.01,
+       "fap": {
+        "0.05": {
+         "threshold": 0.0,
+         "completeness": 0.048,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.125
+         }
+        },
+        "0.01": {
+         "threshold": 0.0,
+         "completeness": 0.048,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.125
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      }
+     }
+    },
+    {
+     "tic": 229650995,
+     "seed": 1,
+     "trials": 60,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 2.02,
+       "fap": {
+        "0.05": {
+         "threshold": 5.1,
+         "completeness": 0.05,
+         "byRadius": {
+          "0.5-1": 0.062,
+          "1-1.5": 0.056,
+          "1.5-2": 0.038
+         }
+        },
+        "0.01": {
+         "threshold": 5.82,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.74,
+       "fap": {
+        "0.05": {
+         "threshold": 13.81,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        },
+        "0.01": {
+         "threshold": 33.91,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.839
+      }
+     }
+    },
+    {
+     "tic": 323602337,
+     "seed": 1,
+     "trials": 21,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 0.76,
+       "fap": {
+        "0.05": {
+         "threshold": 7.61,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        },
+        "0.01": {
+         "threshold": 9.65,
+         "completeness": 0.0,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.0
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.065
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.01,
+       "fap": {
+        "0.05": {
+         "threshold": 6.15,
+         "completeness": 0.048,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.143
+         }
+        },
+        "0.01": {
+         "threshold": 6.7,
+         "completeness": 0.048,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.143
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      }
+     }
+    },
+    {
+     "tic": 27694703,
+     "seed": 1,
+     "trials": 54,
+     "controls": 31,
+     "methods": {
+      "BLS_HZ": {
+       "secondsPerSearch": 1.79,
+       "fap": {
+        "0.05": {
+         "threshold": 3.8,
+         "completeness": 0.185,
+         "byRadius": {
+          "0.5-1": 0.133,
+          "1-1.5": 0.062,
+          "1.5-2": 0.304
+         }
+        },
+        "0.01": {
+         "threshold": 3.98,
+         "completeness": 0.167,
+         "byRadius": {
+          "0.5-1": 0.133,
+          "1-1.5": 0.062,
+          "1.5-2": 0.261
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.0
+      },
+      "SINGLE_TRANSIT_SEARCH": {
+       "secondsPerSearch": 0.05,
+       "fap": {
+        "0.05": {
+         "threshold": 6.87,
+         "completeness": 0.093,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.217
+         }
+        },
+        "0.01": {
+         "threshold": 7.07,
+         "completeness": 0.074,
+         "byRadius": {
+          "0.5-1": 0.0,
+          "1-1.5": 0.0,
+          "1.5-2": 0.174
+         }
+        }
+       },
+       "nullShareAtSnr7": 0.032
+      }
+     }
+    }
+   ]
   }
  ]
 }

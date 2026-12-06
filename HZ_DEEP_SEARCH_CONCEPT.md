@@ -125,6 +125,18 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
      Änderung der Produktion abgeleitet wird.
    - TLS: eine Suche über 42 Sektoren und HZ-Perioden dauerte > 25 min (abgebrochen) → auf dem M4 nicht
      kalibrierbar; nur mit stark reduziertem Gitter oder nach Vorauswahl einsetzbar.
+4b. ✅ Verbesserte Kontrolle (Nahtstelle der Verschiebung als echte Datenlücke) und 7 HZ-Sterne (Teff 3950–4850 K,
+   3–42 Sektoren; 60 Injektionen, 31 Kontrollen je Stern). Vollständigkeit bei FAP 5 %:
+   - Einzeltransit-Suche im Mittel 12 % (1,5–2 R⊕: 22 %), BLS 6 % (9 %). Stark sternabhängig: Bei einem kühlen,
+     kleinen Stern mit 3 Sektoren (TIC 352786602) findet die Einzeltransit-Suche 51 % (81 % für 1,5–2 R⊕), BLS nichts;
+     bei vielen Sektoren ist BLS meist besser. Die Verfahren ergänzen sich.
+   - Fehlalarme bei der produktiven Schwelle SNR 7 (Anteil der Kontroll-Lichtkurven mit sauberem Ereignis):
+     Einzeltransit-Suche im Mittel 17 %, aber 29 % bzw. 84 % bei den beiden Sternen mit 42 Sektoren; BLS 3 %.
+     Die 29 % für TIC 243277719 bleiben mit der verbesserten Kontrolle bestehen.
+   - Folgerung: Eine feste SNR-Schwelle ist bei langen Datenreihen zu niedrig (Look-elsewhere-Effekt wächst mit der
+     Zahl der geprüften Zeitpunkte). Schwellen müssen je Stern aus seinen Kontrollen kalibriert werden. Für die
+     Produktion: Einzeltransit-Ereignisse von Sternen mit vielen Sektoren nicht ohne sternweise Kalibrierung als
+     Evidenz werten (Vorschlag, noch nicht umgesetzt).
 5. KPCD Stufe 1: Dichtekohärenz + Lücken-Likelihood; Härtetest TIC 243277719 („3 von 5“, Aliase).
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.

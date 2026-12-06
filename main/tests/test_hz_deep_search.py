@@ -80,3 +80,14 @@ class CalibrationToolsTest(unittest.TestCase):
         with self.cal.search_threshold(5.0):
             self.assertEqual(self.cal.sts.CONFIG["event_snr"], 5.0)
         self.assertEqual(self.cal.sts.CONFIG, before)
+
+
+class ShiftedControlTest(unittest.TestCase):
+    def test_shift_junction_becomes_a_gap(self):
+        import numpy as np
+        from hz_deep_search import calibration as cal
+        t = np.arange(0, 20, 0.01)
+        s = {"time": t, "flux": np.linspace(1.0, 1.001, len(t))}
+        out = cal.shifted_star(s, np.random.default_rng(3))
+        self.assertLess(len(out["time"]), len(t))
+        self.assertGreaterEqual(float(np.max(np.diff(out["time"]))), cal.JUNCTION_GAP_DAYS - 0.02)

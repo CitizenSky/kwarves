@@ -4,8 +4,8 @@
 Each method gives one detection statistic per light curve (single-transit search: highest SNR of a clean
 event, at an injected transit for injections; BLS: SDE of the HZ period search, counted for injections only
 when the best period matches the injected period or its 1/2 or 2x alias). The null distribution comes from
-many control light curves of the same star without transits (time-shifted segments with different seeds,
-plus the mirrored light curve). The method's threshold is set at a false-alarm probability (FAP) of 5 % and
+many control light curves of the same star without transits (time-shifted segments with different seeds and
+the shift junction cut out as a data gap, plus the mirrored light curve). The method's threshold is set at a false-alarm probability (FAP) of 5 % and
 1 % of that null distribution; completeness is the share of injected planets above that threshold.
 This is the fair comparison: detection rate at equal false-alarm rate, not number of candidates.
 
@@ -87,15 +87,16 @@ def run(tic: int, trials: int, controls: int, seed: int, methods: list[str]) -> 
         flux, mids = cal.inject(s, planet)
         if mids:
             planets.append((planet, flux, mids))
-    null_fluxes = [cal.mirrored(s)] + [cal.shifted(s, np.random.default_rng(seed * 1000 + i)) for i in range(controls)]
-    out = {"tic": tic, "seed": seed, "trials": len(planets), "controls": len(null_fluxes), "methods": {}}
+    null_stars = [{**s, "flux": cal.mirrored(s)}] + [cal.shifted_star(s, np.random.default_rng(seed * 1000 + i)) for i in range(controls)]
+    out = {"tic": tic, "seed": seed, "trials": len(planets), "controls": len(null_stars), "methods": {}}
     for name in methods:
         stat = METHODS[name]
         started = time.perf_counter()
-        null = sorted(stat(s, f, None, None)[0] for f in null_fluxes)
+        null = sorted(stat(n, n["flux"], None, None)[0] for n in null_stars)
         injected = [{"radiusEarth": p["radiusEarth"], "period": p["period"], "statistic": stat(s, f, m, p)[0]} for p, f, m in planets]
         seconds = time.perf_counter() - started
-        result = {"secondsPerSearch": round(seconds / (len(null_fluxes) + len(planets)), 2), "null": null, "fap": {}}
+        result = {"secondsPerSearch": round(seconds / (len(null_stars) + len(planets)), 2), "null": null, "fap": {},
+                  "nullShareAtSnr7": round(sum(x >= 7 for x in null) / len(null), 3)}
         for fap in FAPS:
             threshold = float(np.quantile(null, 1 - fap))
             by_radius = {}

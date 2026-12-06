@@ -112,11 +112,28 @@ def mirrored(s: dict) -> np.ndarray:
     return 2.0 - s["flux"]
 
 
+JUNCTION_GAP_DAYS = 0.5  # data removed around each shift junction so it behaves like a real data gap
+
+
 def shifted(s: dict, rng: np.random.Generator) -> np.ndarray:
+    """Flux of every segment circularly shifted (junction left in place; see shifted_star)."""
     flux = s["flux"].copy()
     for seg in segments(s["time"]):
         flux[seg] = np.roll(flux[seg], int(rng.integers(1, max(2, seg.stop - seg.start))))
     return flux
+
+
+def shifted_star(s: dict, rng: np.random.Generator) -> dict:
+    """Control without transits: every segment circularly shifted, and the points within JUNCTION_GAP_DAYS of
+    the junction removed, so the artificial flux step becomes a data gap like the real ones."""
+    t, flux, keep = s["time"], s["flux"].copy(), np.ones(len(s["time"]), bool)
+    for seg in segments(t):
+        n = seg.stop - seg.start
+        shift = int(rng.integers(1, max(2, n)))
+        flux[seg] = np.roll(flux[seg], shift)
+        junction = t[seg.start + shift] if shift < n else t[seg.stop - 1]
+        keep[seg] &= np.abs(t[seg] - junction) > JUNCTION_GAP_DAYS / 2
+    return {**s, "time": t[keep], "flux": flux[keep]}
 
 
 # ---------------------------------------------------------------- methods (pluggable)
@@ -164,7 +181,8 @@ def run(tic: int, trials: int, method: str, seed: int) -> dict:
         planet = draw_planet(s, rng)
         flux, mids = inject(s, planet)
         injections.append({"planet": planet, "coveredTransits": len(mids), "mids": mids, "events": find(s, flux)})
-    controls = {"MIRRORED": find(s, mirrored(s)), "SHIFTED": find(s, shifted(s, rng))}
+    shifted_s = shifted_star(s, rng)
+    controls = {"MIRRORED": find(s, mirrored(s)), "SHIFTED": find(shifted_s, shifted_s["flux"])}
     seconds = time.perf_counter() - started
     observable = [r for r in injections if r["coveredTransits"] > 0]
     rates = {}
