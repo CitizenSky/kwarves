@@ -5,6 +5,12 @@ Brings the stored HZ classes and the columns hz_opt_inner_d, hz_cons_inner_d, hz
 hz_opt_outer_d onto the shared definition in habitable_zone.py (individual Teff, radius, TIC mass).
 Only these HZ columns are written; a candidate without Teff, radius or period keeps its stored class.
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Rechnet die HZ-Klasse aller Kandidaten in der Datenbank neu (Tabelle candidates_v2) und schreibt sie
+# zusammen mit den vier HZ-Rand-Perioden zurück. Läuft in jeder Neubewertung und nach der Gaia-Astrometrie in
+# der Pipeline, weil sich Perioden ändern können. Mit --dry-run wird nur angezeigt, was sich ändern würde.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import argparse
@@ -22,6 +28,8 @@ DEFAULT_DB = ROOT / "database" / "planet_hunter.db"
 EDGE_COLUMNS = ("opt_inner_d", "cons_inner_d", "cons_outer_d", "opt_outer_d")
 
 
+# [de] Geht alle Kandidaten durch und sammelt, wo sich die Klasse oder die gespeicherten Rand-Perioden von der
+# aktuellen Rechnung unterscheiden. Kandidaten ohne Teff, Radius oder Periode bleiben, wie sie sind.
 def plan(rows: list[dict]) -> tuple[list[dict], Counter]:
     changes, sources = [], Counter()
     for row in rows:
@@ -40,6 +48,8 @@ def plan(rows: list[dict]) -> tuple[list[dict], Counter]:
     return changes, sources
 
 
+# [de] Liest die Kandidaten, plant die Änderungen, schreibt sie (außer bei --dry-run) und gibt eine
+# Zusammenfassung aus: wie viele Klassen sich geändert haben und von welcher in welche Klasse.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)

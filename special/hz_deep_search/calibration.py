@@ -15,6 +15,17 @@ dashboard/data/hz-deep-search/calibration.json (summary only).
 
   python3 special/hz_deep_search/calibration.py --tic 243277719 --trials 20 [--method SINGLE_TRANSIT_SEARCH]
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Kalibrierung: Wie gut findet eine Suchmethode Planeten bei einem bestimmten Stern, und wie oft schlägt sie
+# falsch an?
+# Vollständigkeit: Künstliche Transits (0,5 bis 2 Erdradien, Perioden aus der HZ dieses Sterns) werden in
+# seine echte TESS-Lichtkurve eingesetzt; gezählt wird, wie viele die Methode wiederfindet.
+# Fehlalarme: Dieselbe Lichtkurve ohne Transits als Kontrolle, einmal gespiegelt (Einbrüche werden zu Buckeln
+# und umgekehrt) und einmal zeitlich verschoben. Jeder Treffer dort ist ein Fehlalarm.
+# Die Produktion wird nur gelesen; Ergebnisse gehen nach reports/hz_deep_search und dashboard/data/hz-deep-
+# search.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import argparse
@@ -50,6 +61,8 @@ SEARCH_SNR = 5.0  # lowest threshold searched; rates for higher thresholds are r
 
 # ---------------------------------------------------------------- data (read-only)
 
+# [de] Lädt einen Stern aus der Datenbank (nur lesen): Lichtkurve, Teff, Radius, Masse, HZ-Periodenbereich und
+# das bekannte Signal, das vor der Suche ausgeblendet wird.
 def star(tic: int) -> dict:
     with sqlite3.connect(f"file:{DB}?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
@@ -66,6 +79,7 @@ def star(tic: int) -> dict:
             "mask": [{"period": row["best_period"], "epoch": row["transit_time"], "duration": row["duration"]}]}
 
 
+# [de] Teilt die Zeitachse an Lücken von mehr als 2 Tagen in Abschnitte.
 def segments(t: np.ndarray) -> list[slice]:
     cuts = np.where(np.diff(t) > SEGMENT_GAP_DAYS)[0] + 1
     bounds = [0, *cuts.tolist(), len(t)]
@@ -74,6 +88,8 @@ def segments(t: np.ndarray) -> list[slice]:
 
 # ---------------------------------------------------------------- injection and controls
 
+# [de] Form eines eingesetzten Transits: Trapez (gerader Abstieg, flacher Boden, gerader Anstieg), ohne
+# Randverdunklung.
 def transit_shape(t: np.ndarray, mid: float, duration: float, depth: float, ingress_fraction: float) -> np.ndarray:
     """Trapezoid (no limb darkening): full depth inside, linear ingress/egress."""
     x = np.abs(t - mid)
@@ -82,6 +98,8 @@ def transit_shape(t: np.ndarray, mid: float, duration: float, depth: float, ingr
     return 1.0 - model
 
 
+# [de] Zieht einen zufälligen Testplaneten: Periode in der HZ des Sterns, Radius 0,5 bis 2 Erdradien,
+# Stoßparameter 0 bis 0,9; daraus Tiefe und Dauer.
 def draw_planet(s: dict, rng: np.random.Generator) -> dict:
     lo, hi = s["hzPeriods"]
     period = float(math.exp(rng.uniform(math.log(lo), math.log(hi))))
@@ -95,6 +113,8 @@ def draw_planet(s: dict, rng: np.random.Generator) -> dict:
             "epoch": epoch, "ingressFraction": min(0.5, k / max(1 - b, k) / 2)}
 
 
+# [de] Setzt den Testplaneten in die Lichtkurve ein und gibt die Transitzeiten zurück, die tatsächlich in
+# Daten fallen.
 def inject(s: dict, planet: dict) -> tuple[np.ndarray, list[float]]:
     t, flux = s["time"], s["flux"].copy()
     n = np.arange(math.floor((t.min() - planet["epoch"]) / planet["period"]), math.ceil((t.max() - planet["epoch"]) / planet["period"]) + 1)
@@ -108,6 +128,7 @@ def inject(s: dict, planet: dict) -> tuple[np.ndarray, list[float]]:
     return flux, covered
 
 
+# [de] Kontrolle 1: Lichtkurve um 1 gespiegelt. Echte Einbrüche verschwinden, das Rauschen bleibt gleich.
 def mirrored(s: dict) -> np.ndarray:
     return 2.0 - s["flux"]
 
@@ -115,6 +136,7 @@ def mirrored(s: dict) -> np.ndarray:
 JUNCTION_GAP_DAYS = 0.5  # data removed around each shift junction so it behaves like a real data gap
 
 
+# [de] Lichtkurve je Abschnitt zeitlich im Kreis verschoben (ältere Variante ohne Lücke an der Nahtstelle).
 def shifted(s: dict, rng: np.random.Generator) -> np.ndarray:
     """Flux of every segment circularly shifted (junction left in place; see shifted_star)."""
     flux = s["flux"].copy()
@@ -123,6 +145,8 @@ def shifted(s: dict, rng: np.random.Generator) -> np.ndarray:
     return flux
 
 
+# [de] Kontrolle 2: jeder Abschnitt zeitlich verschoben, und an der Nahtstelle wird ein halber Tag entfernt,
+# damit der künstliche Sprung wie eine echte Datenlücke behandelt wird.
 def shifted_star(s: dict, rng: np.random.Generator) -> dict:
     """Control without transits: every segment circularly shifted, and the points within JUNCTION_GAP_DAYS of
     the junction removed, so the artificial flux step becomes a data gap like the real ones."""
@@ -138,6 +162,8 @@ def shifted_star(s: dict, rng: np.random.Generator) -> dict:
 
 # ---------------------------------------------------------------- methods (pluggable)
 
+# [de] Setzt die Schwelle der produktiven Einzeltransit-Suche nur während der Kalibrierung herab (SNR 5 statt
+# 7) und stellt sie danach sicher wieder her.
 @contextlib.contextmanager
 def search_threshold(snr: float):
     """The production search reports only events above SNR 7; for calibration it searches from SEARCH_SNR."""
@@ -150,6 +176,8 @@ def search_threshold(snr: float):
         sts.CONFIG.update(saved)
 
 
+# [de] Methode: die produktive Einzeltransit-Suche auf einer (veränderten) Lichtkurve; gibt alle Ereignisse
+# mit SNR und Kennzeichen zurück.
 def single_transit_search(s: dict, flux: np.ndarray) -> list[dict]:
     products = [sts.products_from_arrays(s["time"][seg], flux[seg], sector=i) for i, seg in enumerate(segments(s["time"]))]
     with search_threshold(SEARCH_SNR):
@@ -163,15 +191,20 @@ METHODS = {"SINGLE_TRANSIT_SEARCH": single_transit_search}
 
 # ---------------------------------------------------------------- trials and rates
 
+# [de] Gilt ein Testplanet als gefunden? Ja, wenn ein sauberes Ereignis über der Schwelle nahe an einer
+# eingesetzten Transitzeit liegt.
 def recovered(events: list[dict], mids: list[float], planet: dict, threshold: float) -> bool:
     window = max(planet["durationDays"], 0.3)
     return any(e["clean"] and e["snr"] >= threshold and any(abs(e["time"] - m) < window for m in mids) for e in events)
 
 
+# [de] Zahl der sauberen Ereignisse über der Schwelle in einer Kontrolle (alles Fehlalarme).
 def false_alarms(events: list[dict], threshold: float) -> int:
     return sum(1 for e in events if e["clean"] and e["snr"] >= threshold)
 
 
+# [de] Kompletter Kalibrierlauf für einen Stern: Testplaneten einsetzen und suchen, Kontrollen durchsuchen,
+# Raten je Schwelle und je Planetengröße berechnen.
 def run(tic: int, trials: int, method: str, seed: int) -> dict:
     s, find = star(tic), METHODS[method]
     rng = np.random.default_rng(seed)
@@ -203,6 +236,8 @@ def run(tic: int, trials: int, method: str, seed: int) -> dict:
             "rates": rates, "injections": injections, "controls": controls}
 
 
+# [de] Kommandozeile: Kalibrierung für einen oder mehrere Sterne, Ergebnisse speichern und die Zusammenfassung
+# für die Unterseite ergänzen.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--tic", type=int, action="append", required=True)

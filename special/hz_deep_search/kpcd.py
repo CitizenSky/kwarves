@@ -15,10 +15,23 @@ light curve on a fixed grid (BLS), KPCD asks whether several weak dips fit ONE p
 5. Statistic S = joint SNR of the common depth minus the excess scatter of the single depths
    (sqrt(max(0, chi2 - dof))): a dip pattern with very different depths (eclipsing binary, systematics) is
    penalised. Statistically dependent quantities (depth, SNR, shape) enter only through this one likelihood.
+Stage 1b: seeds per segment; flank test (joint SNR of the windows one duration before and after every
+transit is subtracted when positive: broad dips from systematics); two-transit hypotheses get a fixed
+look-elsewhere penalty TWO_TRANSIT_PENALTY.
 
 Stage 1 does not yet compare astrophysical hypotheses (binary, neighbour, activity): stage 2.
 The threshold on S is calibrated per star from control light curves (compare.py), never fixed.
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# KPCD (Kwarves Physical Coherence Detection), unser eigenes experimentelles Suchverfahren.
+# Frage: Passen mehrere schwache Helligkeitseinbrüche eines Sterns zu EINEM Planeten?
+# Ablauf: (1) viele schwache Einbrüche sammeln (Seeds), (2) aus je zwei Einbrüchen mögliche Umlaufperioden
+# bilden, (3) für jede Periode die Transitdauer aus der Sterndichte vorgeben, (4) an jeder vorhergesagten
+# Transitzeit messen, auch dort, wo nichts zu sehen ist, (5) eine gemeinsame Signifikanz S bilden, mit Abzügen
+# für unterschiedliche Tiefen, für breite Senken (Flankentest) und für Hypothesen aus nur zwei Transits.
+# Wichtig: S ist erst mit den Kontroll-Lichtkurven des jeweiligen Sterns bewertbar (compare.py).
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import math
@@ -35,27 +48,35 @@ from single_transit_search import box_scan  # noqa: E402
 AU_RSUN = 215.032
 DAY_GRID = (0.06, 0.09, 0.13, 0.18, 0.25, 0.35, 0.5, 0.7)  # seed box durations in days
 SEED_SNR = 3.0          # low on purpose: the joint test does the work
-MAX_SEEDS = 40
+MAX_SEEDS = 90           # overall cap (pairs grow quadratically)
+SEEDS_PER_SEGMENT = 3    # stage 1b: strongest dips of every segment, not only of the whole light curve
 B_MAX = 0.9             # impact parameters tried: 0 .. B_MAX
 B_STEPS = 6
 MIN_COVERED = 2         # a hypothesis needs at least two predicted transits with data
 MIN_FILL = 0.6          # in-transit points relative to the expected cadence count
 SEGMENT_GAP_DAYS = 2.0
 SEED_DURATION_RATIO = 2.0  # two seeds of one planet have durations within this factor
+TWO_TRANSIT_PENALTY = 2.0  # stage 1b: two dips match by chance far more often than three (look-elsewhere)
+FLANK_OFFSET = 1.0         # flank windows centred one duration before and after the transit
 
 
 # ---------------------------------------------------------------- noise per segment
 
+# [de] Teilt die Lichtkurve an Lücken von mehr als 2 Tagen in Abschnitte (meist ein TESS-Sektor oder Orbit).
 def segments(t: np.ndarray) -> list[slice]:
     cuts = np.where(np.diff(t) > SEGMENT_GAP_DAYS)[0] + 1
     bounds = [0, *cuts.tolist(), len(t)]
     return [slice(a, b) for a, b in zip(bounds[:-1], bounds[1:])]
 
 
+# [de] Robuste Streuung (aus dem Median der Abweichungen): unempfindlich gegen einzelne Ausreißer.
 def robust_sigma(x: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(x - np.median(x)))) if len(x) else float("nan")
 
 
+# [de] Rotrauschen-Faktor β: Wie stark streuen Mittelwerte über Fenster von Transitlänge im Vergleich zu
+# reinem Zufallsrauschen? β > 1 heißt, das Rauschen ist korreliert (Sternaktivität, Instrument), und Fehler
+# werden entsprechend größer angesetzt.
 def red_noise_factor(t: np.ndarray, f: np.ndarray, duration: float) -> float:
     """beta: scatter of means over windows of the transit duration relative to white noise (>= 1)."""
     if len(t) < 50:
@@ -72,6 +93,8 @@ def red_noise_factor(t: np.ndarray, f: np.ndarray, duration: float) -> float:
     return max(1.0, robust_sigma(means) / white) if white > 0 else 1.0
 
 
+# [de] Sortierte, normierte Lichtkurve mit Rauschen und Taktung je Abschnitt, damit Messungen an beliebigen
+# Zeitpunkten schnell gehen.
 class LightCurve:
     """Sorted, normalised light curve with per-segment noise and cadence for fast window measurements."""
 
@@ -93,6 +116,9 @@ class LightCurve:
             self.beta[key] = red_noise_factor(self.t[s], self.f[s], duration)
         return self.beta[key]
 
+    # [de] Misst an einem Zeitpunkt die Tiefe eines Einbruchs: Mittel im Transitfenster gegen den Median der
+    # Umgebung (±2 Transitlängen), mit Fehler inkl. Rotrauschen. None, wenn dort zu wenige Daten liegen
+    # (Lücke).
     def measure(self, mid: float, duration: float) -> tuple[float, float] | None:
         """Depth (1 - in/out) and its error at one transit time, or None without enough data."""
         t = self.t
@@ -114,6 +140,8 @@ class LightCurve:
 
 # ---------------------------------------------------------------- physics
 
+# [de] Welche Transitdauern sind bei dieser Periode physikalisch möglich? Aus Kepler III und der Sterndichte
+# (Radius, Masse) für Stoßparameter b = 0 (zentral, längste Dauer) bis 0,9 (streifend, kürzer).
 def durations_for(period: float, rstar: float, mstar: float) -> np.ndarray:
     """Transit durations allowed by Kepler III and the stellar density for b = 0..B_MAX (circular orbit)."""
     a_r = (mstar * (period / 365.25) ** 2) ** (1 / 3) * AU_RSUN / rstar
@@ -123,6 +151,8 @@ def durations_for(period: float, rstar: float, mstar: float) -> np.ndarray:
 
 # ---------------------------------------------------------------- seeds
 
+# [de] Sucht die stärksten schwachen Einbrüche (ab SNR 3) mit dem schnellen Box-Filter der produktiven
+# Einzeltransit-Suche, höchstens 3 je Abschnitt und 90 insgesamt, ohne Überlappung.
 def seeds(lc: LightCurve) -> list[dict]:
     """Strongest weak dips: vectorised box filter of the production single-transit search (read-only use,
     SNR calibrated per segment from its own depth series), every duration, non-overlapping."""
@@ -137,9 +167,14 @@ def seeds(lc: LightCurve) -> list[dict]:
                           "snr": float(scan["snr"][i])} for i in hits)
     found.sort(key=lambda s: -s["snr"])
     chosen: list[dict] = []
+    per_segment: dict[int, int] = {}
     for s in found:
+        seg = int(lc.seg_of[np.searchsorted(lc.t, s["time"]).clip(0, len(lc.t) - 1)])
+        if per_segment.get(seg, 0) >= SEEDS_PER_SEGMENT:
+            continue
         if all(abs(s["time"] - c["time"]) > max(s["duration"], c["duration"]) for c in chosen):
             chosen.append(s)
+            per_segment[seg] = per_segment.get(seg, 0) + 1
         if len(chosen) >= MAX_SEEDS:
             break
     return chosen
@@ -147,6 +182,10 @@ def seeds(lc: LightCurve) -> list[dict]:
 
 # ---------------------------------------------------------------- joint test
 
+# [de] Kern des Verfahrens für EINE Hypothese (Periode, Epoche, Dauer): misst alle vorhergesagten Transits,
+# bildet die gemeinsame Tiefe (gewichtetes Mittel), deren SNR und das χ² der Einzeltiefen. Flankentest:
+# Fenster direkt vor und nach jedem Transit dürfen nicht ebenfalls tiefer sein. Ergebnis S = SNR − Überschuss-
+# Streuung − Flankensignal − Abschlag bei nur zwei Transits.
 def joint(lc: LightCurve, period: float, epoch: float, duration: float) -> dict | None:
     t0, t1 = lc.t[0], lc.t[-1]
     n = np.arange(math.ceil((t0 - epoch) / period), math.floor((t1 - epoch) / period) + 1)
@@ -158,6 +197,14 @@ def joint(lc: LightCurve, period: float, epoch: float, duration: float) -> dict 
             depths.append(m[0]); errors.append(m[1]); mids.append(float(mid))
     if len(depths) < MIN_COVERED:
         return None
+    # flank test: a transit is confined in time (duration fixed by the stellar density); a broad dip from
+    # systematics or activity also lowers the flux in the windows next to it
+    flanks, flank_errors = [], []
+    for mid in mids:
+        for side in (-1, 1):
+            m = lc.measure(mid + side * FLANK_OFFSET * duration, duration)
+            if m is not None:
+                flanks.append(m[0]); flank_errors.append(m[1])
     d, e = np.array(depths), np.array(errors)
     w = 1 / e ** 2
     depth = float((d * w).sum() / w.sum())
@@ -165,12 +212,19 @@ def joint(lc: LightCurve, period: float, epoch: float, duration: float) -> dict 
     chi2 = float((((d - depth) / e) ** 2).sum())
     dof = len(d) - 1
     snr = depth / error
-    statistic = snr - math.sqrt(max(0.0, chi2 - dof))
+    flank_snr = 0.0
+    if flanks:
+        fw = 1 / np.array(flank_errors) ** 2
+        flank_snr = float((np.array(flanks) * fw).sum() / math.sqrt(fw.sum()))
+    statistic = snr - math.sqrt(max(0.0, chi2 - dof)) - max(0.0, flank_snr) - (TWO_TRANSIT_PENALTY if len(d) == 2 else 0.0)
     return {"period": period, "epoch": epoch, "duration": duration, "depth": depth, "depthError": error, "snr": snr,
-            "chi2": chi2, "dof": dof, "statistic": statistic, "covered": len(d),
+            "chi2": chi2, "dof": dof, "flankSnr": flank_snr, "statistic": statistic, "covered": len(d),
             "transits": [{"time": m, "depth": float(x), "error": float(y)} for m, x, y in zip(mids, d, e)]}
 
 
+# [de] Komplette KPCD-Suche eines Sterns im Periodenbereich (Standard: seine HZ): bildet aus allen Seed-Paaren
+# Perioden P = Abstand / n, prüft jede mit allen erlaubten Dauern und gibt die besten Hypothesen nach S
+# sortiert zurück.
 def search(t: np.ndarray, f: np.ndarray, rstar: float, mstar: float, period_range: tuple[float, float],
            top: int = 5) -> dict:
     """Best KPCD hypotheses in the period range: list sorted by statistic S (highest first)."""
@@ -201,6 +255,8 @@ def search(t: np.ndarray, f: np.ndarray, rstar: float, mstar: float, period_rang
 
 # ---------------------------------------------------------------- research object report
 
+# [de] Prüft eine bekannte Periode und ihre Aliase (1/3, 1/2, 1, 2-fach) mit KPCD: Wie viele vorhergesagte
+# Transits liegen in Daten, wie passen die Tiefen zusammen? So lässt sich klären, ob eine Periode stimmt.
 def alias_table(lc: LightCurve, period: float, epoch: float, rstar: float, mstar: float, duration: float | None = None) -> list[dict]:
     """KPCD joint test at a known period and its aliases (1/3, 1/2, 1, 2 with both epochs)."""
     rows = []
@@ -218,6 +274,8 @@ def alias_table(lc: LightCurve, period: float, epoch: float, rstar: float, mstar
     return rows
 
 
+# [de] Kommandozeile für ein Forschungsobjekt: freie KPCD-Suche plus Alias-Tabelle der produktiven Periode,
+# gespeichert als dashboard/data/hz-deep-search/kpcd_TIC_<nummer>.json für die Unterseite.
 def main(argv: list[str] | None = None) -> int:
     import argparse
     import json

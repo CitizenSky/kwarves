@@ -9,6 +9,13 @@ a planet. Writes only dashboard/data/hz-deep-search/targets.json.
 
   python3 special/hz_deep_search/build_targets.py [--out DIR]
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Baut die Datei der Forschungsobjekte für die HZ-Deep-Search-Seite (dashboard/data/hz-deep-
+# search/targets.json). Je Objekt: eine Kopie der produktiven Bewertung (nur zum Vergleich), die HZ-Bewertung
+# und die physikalische Erwartung (Transittiefe und -dauer, Transitwahrscheinlichkeit, RV- und Astrometrie-
+# Signal für plausible Planetenmassen). Schreibt nur in diesen Ordner.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import argparse
@@ -48,6 +55,9 @@ PRODUCTION_FIELDS = ("hz", "distance", "teff", "starRadius", "period", "radius",
                      "candidateFlags", "lightcurveImg", "individualTransitPlotPath", "gaiaSourceId", "raDeg", "decDeg")
 
 
+# [de] Physikalische Erwartung: erwartete Tiefe aus Planeten- und Sternradius, Dauer eines zentralen Transits,
+# daraus der Stoßparameter b bei Kreisbahn, Transitwahrscheinlichkeit, RV-Halbamplitude und astrometrisches
+# Signal für 2, 5 und 8 Erdmassen. Unter der Messgrenze heißt NOT_MEASURABLE, nie Gegenbeweis.
 def physics(detail: dict, hz: dict) -> dict:
     period, rstar, mstar = detail["period"], detail["starRadius"], hz["massSun"]
     a_au = hz["semiMajorAxisAu"]
@@ -75,6 +85,7 @@ def physics(detail: dict, hz: dict) -> dict:
             "note": "NOT_MEASURABLE means below the instrument limit, not evidence against a planet."}
 
 
+# [de] Stellt ein Forschungsobjekt zusammen: produktive Werte, HZ, Physik, Befund und Stand der Verfahren.
 def target(tic: int) -> dict:
     summary = {c["tic"]: c for c in json.loads((DASHBOARD / "candidates-summary.json").read_text())["candidates"]}
     detail = json.loads((DASHBOARD / summary[tic]["detailsPath"]).read_text())
@@ -102,6 +113,7 @@ METHODS = [
 ]
 
 
+# [de] Schreibt targets.json mit allen Forschungsobjekten und der Verfahrensliste.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, default=OUT)

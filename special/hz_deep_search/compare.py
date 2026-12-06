@@ -14,6 +14,13 @@ dashboard/data/hz-deep-search/compare.json.
 
   python3 special/hz_deep_search/compare.py --tic 243277719 --trials 100 --controls 40
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Methodenvergleich bei gleicher Fehlalarmrate, der faire Maßstab: Jede Methode liefert pro Lichtkurve eine
+# Kennzahl. Aus vielen Kontrollen ohne Transit wird für jede Methode die Schwelle bestimmt, über der nur 5 %
+# bzw. 1 % der Kontrollen liegen. Dann zählt, wie viele eingesetzte Planeten über dieser Schwelle liegen. Mehr
+# Kandidaten allein sind kein Erfolg.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import argparse
@@ -39,12 +46,14 @@ BLS_DURATIONS = (0.1, 0.15, 0.2, 0.3, 0.4)
 PERIOD_MATCH = 0.01  # relative tolerance for the BLS period (or its 1/2, 2x alias)
 
 
+# [de] Mittelt die Lichtkurve auf 1-Stunden-Werte, damit BLS schnell genug ist.
 def binned(t: np.ndarray, f: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     index = np.floor((t - t.min()) / BIN_DAYS).astype(int)
     _, inv, count = np.unique(index, return_inverse=True, return_counts=True)
     return np.bincount(inv, t) / count, np.bincount(inv, f) / count
 
 
+# [de] Blendet das schon bekannte Signal des Kandidaten aus, damit es die Messung nicht verfälscht.
 def masked(s: dict, flux: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     keep = np.ones(len(s["time"]), bool)
     for known in s["mask"]:
@@ -55,6 +64,8 @@ def masked(s: dict, flux: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 # ---------------------------------------------------------------- methods: (statistic, best period or None)
 
+# [de] Kennzahl der Einzeltransit-Suche: höchstes SNR eines sauberen Ereignisses; bei Testplaneten nur
+# Ereignisse an einer eingesetzten Transitzeit.
 def single_transit_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: dict | None) -> tuple[float, None]:
     events = [e for e in cal.single_transit_search(s, flux) if e["clean"]]
     if mids is not None:
@@ -63,6 +74,8 @@ def single_transit_statistic(s: dict, flux: np.ndarray, mids: list[float] | None
     return max((e["snr"] for e in events), default=0.0), None
 
 
+# [de] Kennzahl von BLS auf den HZ-Perioden: SDE (wie stark der beste Peak aus dem Spektrum herausragt); bei
+# Testplaneten nur, wenn die gefundene Periode zur eingesetzten passt (oder halb/doppelt so groß).
 def bls_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: dict | None) -> tuple[float, float]:
     t, f = binned(*masked(s, flux))
     lo, hi = s["hzPeriods"]
@@ -75,6 +88,8 @@ def bls_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: d
     return sde, best
 
 
+# [de] Kennzahl von KPCD: bestes S; bei Testplaneten die beste Hypothese mit passender Periode und einem
+# Transit an einer eingesetzten Zeit.
 def kpcd_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: dict | None) -> tuple[float, float | None]:
     """KPCD stage 1 over the HZ periods; for injections the best hypothesis at the injected period (or its
     1/2, 2x alias) with a transit at an injected mid-time."""
@@ -93,6 +108,8 @@ def kpcd_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: 
 METHODS = {"SINGLE_TRANSIT_SEARCH": single_transit_statistic, "BLS_HZ": bls_statistic, "KPCD": kpcd_statistic}
 
 
+# [de] Ein Vergleich für einen Stern: Testplaneten und Kontrollen erzeugen, jede Methode auf alle anwenden,
+# Schwellen aus den Kontrollen und Vollständigkeit je Planetengröße berechnen.
 def run(tic: int, trials: int, controls: int, seed: int, methods: list[str]) -> dict:
     s = cal.star(tic)
     rng = np.random.default_rng(seed)
@@ -127,6 +144,8 @@ def run(tic: int, trials: int, controls: int, seed: int, methods: list[str]) -> 
     return out
 
 
+# [de] Kommandozeile: Vergleich für einen oder mehrere Sterne, Ergebnisse speichern und die Zusammenfassung
+# für die Unterseite ergänzen.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--tic", type=int, action="append", required=True)

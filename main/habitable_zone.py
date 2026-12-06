@@ -13,6 +13,16 @@
 - Uncertainties: TIC 1-sigma errors of Teff, R* and M* give the range of classes (hz_assessment); missing
   or uncertain stellar parameters are flagged explicitly.
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Diese Datei entscheidet, ob ein Planet in der habitablen Zone (HZ) liegt.
+# Idee: Ein Stern strahlt mit der Leuchtkraft L. Ein Planet im Abstand a bekommt die Einstrahlung S = L / a²
+# (Erde = 1). Kopparapu et al. 2014 geben für jede Sterntemperatur an, ab welcher Einstrahlung es zu heiß oder
+# zu kalt für flüssiges Wasser wird (vier Ränder). Den Abstand a liefert das dritte Keplersche Gesetz aus
+# Umlaufperiode und Sternmasse.
+# Ergebnis ist eine Klasse: ZU_HEISS, OPT_HZ_INNEN, KONSERVATIVE_HZ, OPT_HZ_AUSSEN oder ZU_KALT. Im Dashboard-
+# Filter zählen nur KONSERVATIVE_HZ und OPT_HZ_INNEN.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import itertools
@@ -44,6 +54,8 @@ EDGE_KEYS = {"RECENT_VENUS": "optInner", "RUNAWAY_GREENHOUSE": "consInner",
              "MAXIMUM_GREENHOUSE": "consOuter", "EARLY_MARS": "optOuter"}
 
 
+# [de] Hilfsfunktion: wandelt Werte in Zahlen um und gibt nur dann etwas zurück, wenn alle endlich und größer
+# als null sind (sonst None). So führen fehlende Sterndaten nie zu falschen Rechnungen.
 def _positive(*values: object) -> tuple[float, ...] | None:
     try:
         numbers = tuple(float(v) for v in values)
@@ -52,24 +64,33 @@ def _positive(*values: object) -> tuple[float, ...] | None:
     return numbers if all(math.isfinite(v) and v > 0 for v in numbers) else None
 
 
+# [de] Einstrahlung (in Erd-Einheiten) an einem der vier HZ-Ränder für einen Stern mit Temperatur teff. Das
+# ist das Polynom aus Kopparapu 2014, Tabelle 1.
 def hz_edge(teff: float, edge: str) -> float:
     s0, a, b, c, d = KOPPARAPU[edge]
     t = teff - 5780.0
     return s0 + a * t + b * t ** 2 + c * t ** 3 + d * t ** 4
 
 
+# [de] Leuchtkraft des Sterns in Sonnen-Einheiten aus Radius und Temperatur (Stefan-Boltzmann): L = R² · (T /
+# 5772 K)⁴.
 def luminosity(teff: float, radius: float) -> float:
     return radius ** 2 * (teff / L_SUN_TEFF) ** 4
 
 
+# [de] Bahnabstand in AU aus der Umlaufperiode (Tage) und der Sternmasse (Sonnenmassen) nach Kepler III: a³ =
+# M · P² (P in Jahren).
 def semi_major_axis_au(period_days: float, mass: float) -> float:
     return (mass * (period_days / 365.25) ** 2) ** (1 / 3)
 
 
+# [de] Abstand in AU, in dem ein HZ-Rand liegt: dort ist L / a² genau gleich der Rand-Einstrahlung.
 def edge_distance_au(teff: float, radius: float, edge: str) -> float:
     return math.sqrt(luminosity(teff, radius) / hz_edge(teff, edge))
 
 
+# [de] Die vier HZ-Ränder als Umlaufperioden in Tagen (für die Matrix). Gibt auch zurück, welche Sternmasse
+# benutzt wurde und ob sie aus dem TIC-Katalog stammt oder geschätzt ist.
 def hz_periods(teff: object, radius: object, tic: object = None, mass: object = None) -> dict | None:
     """HZ edges in days, with the stellar mass used and its source (TIC or ESTIMATE)."""
     values = _positive(teff, radius)
@@ -86,6 +107,8 @@ def hz_periods(teff: object, radius: object, tic: object = None, mass: object = 
             "mass": m, "mass_source": source}
 
 
+# [de] Ordnet eine Einstrahlung S einer Zone zu: mehr als am inneren optimistischen Rand = ZU_HEISS, dann
+# OPT_HZ_INNEN, KONSERVATIVE_HZ, OPT_HZ_AUSSEN, und unter dem äußersten Rand ZU_KALT.
 def zone_for_insolation(teff: float, s: float) -> str:
     if s > hz_edge(teff, "RECENT_VENUS"):
         return "ZU_HEISS"
@@ -98,6 +121,8 @@ def zone_for_insolation(teff: float, s: float) -> str:
     return "ZU_KALT"
 
 
+# [de] Grenzfall-Hinweis: prüft, welche Zonen erreichbar wären, wenn die Einstrahlung um ±tolerance (Standard
+# 15 %) falsch ist. Das ist nur ein Hinweis, der HZ-Filter nutzt immer die nominelle Klasse.
 def hz_borderline(teff: float | None, s: float | None, tolerance: float = HZ_BORDER_TOLERANCE) -> dict:
     """Zones reachable within +-tolerance of the insolation S (S_earth).
 
@@ -111,6 +136,7 @@ def hz_borderline(teff: float | None, s: float | None, tolerance: float = HZ_BOR
             "hzPossible": any(zone in HZ_CLASSES for zone in zones), "hzBorderlineTolerance": tolerance}
 
 
+# [de] Einstrahlung eines Planeten mit dieser Umlaufperiode: erst Abstand über Kepler III, dann S = L / a².
 def insolation_for_period(teff: object, radius: object, period_days: object, tic: object = None, mass: object = None) -> float | None:
     values = _positive(teff, radius, period_days)
     if values is None:
@@ -120,6 +146,8 @@ def insolation_for_period(teff: object, radius: object, period_days: object, tic
     return luminosity(teff, radius) / semi_major_axis_au(period, m) ** 2
 
 
+# [de] Ordnet eine Periode einer Zone zu, indem sie mit den Rand-Perioden aus hz_periods verglichen wird
+# (kürzere Periode = näher am Stern = heißer).
 def classify_period(edges: dict, period_days: float) -> str:
     if not math.isfinite(period_days):
         return "UNKNOWN"
@@ -134,6 +162,8 @@ def classify_period(edges: dict, period_days: float) -> str:
     return "ZU_KALT"
 
 
+# [de] Kurzform für die Pipeline: HZ-Klasse aus Teff, Sternradius und Periode, oder UNKNOWN, wenn Daten
+# fehlen.
 def hz_class(teff: object, radius: object, period_days: object, tic: object = None, mass: object = None) -> str:
     edges = hz_periods(teff, radius, tic=tic, mass=mass)
     try:
@@ -145,11 +175,22 @@ def hz_class(teff: object, radius: object, period_days: object, tic: object = No
     return classify_period(edges, period)
 
 
+# [de] Ist der Stern ein später K-Zwerg (K5V bis K9V, etwa 3880 bis 4520 K)? Solche Sterne werden in der HZ
+# bevorzugt, weil ihre HZ-Planeten öfter transitieren und tiefere Transits machen.
 def is_late_k(teff: object) -> bool:
     values = _positive(teff)
     return bool(values) and LATE_K_TEFF[0] <= values[0] < LATE_K_TEFF[1]
 
 
+# [de] Vollständige HZ-Bewertung eines Kandidaten für das Dashboard:
+# 1. prüft, ob Teff, Radius und Periode vorhanden sind (sonst Kennzeichen ..._FEHLT),
+# 2. holt Sternmasse und die 1σ-Fehler aus dem TIC-Katalog und kennzeichnet fehlende oder große Fehler,
+# 3. rechnet Leuchtkraft, Bahnabstand, Einstrahlung und Klasse,
+# 4. rechnet die Klasse an allen 8 Ecken der Fehlerbox (Teff, Radius, Masse jeweils ±1σ): unterscheiden sich
+# die Klassen, ist der Fall unsicher (HZ_KLASSE_UNSICHER),
+# 5. gibt die HZ-Ränder in AU, Tagen und Einstrahlung aus,
+# 6. vergibt für Sterne im HZ-Filter eine Priorität: 50 Punkte für späte K-Zwerge plus bis zu 50 Punkte für
+# viele TESS-Sektoren (voll ab 26).
 def hz_assessment(teff: object, radius: object, period_days: object, tic: object = None, mass: object = None,
                   errors: dict | None = None, sectors: object = None) -> dict:
     """Full HZ record of one candidate: L, a, S, edges in AU and days, class with its 1-sigma range,
