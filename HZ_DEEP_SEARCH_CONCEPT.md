@@ -149,6 +149,17 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
      448 d möglich, erklärt aber den Einbruch bei 3503 nicht.
    - Die freie Suche (50–700 d) findet in dieser Lichtkurve Paare von ~12-h-Einbrüchen mit S bis 12 → S ist erst mit
      der Kontrollverteilung des Sterns bewertbar (Schritt 5b).
+5b. ✅ Vergleich mit KPCD auf 3 Sternen (40 Injektionen, 21 Kontrollen; Vollständigkeit bei FAP 1 %):
+   TIC 352786602 (3 Sektoren): Einzeltransit 48 %, BLS 0 %, KPCD 0 %; TIC 27694703 (13): Einzeltransit 8 %, BLS 25 %,
+   KPCD 3 %; TIC 243277719 (42): Einzeltransit 3 %, BLS 15 % (FAP 5 %), KPCD 5 % (FAP 5 %).
+   KPCD Stufe 1 ist noch schlechter: Zwei-Transit-Hypothesen sind ohne Gegenprobe zu leicht (Kontrollen erreichen
+   S 9–11), Seeds nur die 40 stärksten Einbrüche der ganzen Lichtkurve, bei wenigen Sektoren meist nur ein Transit.
+   Stufe 1b: Look-elsewhere-Korrektur nach Zahl der Hypothesen und gedeckten Transits, Seeds je Segment,
+   Formprüfung gegen lange Systematik-Einbrüche.
+   **Befund TIC 243277719:** gegen die eigenen Kontrollen nicht signifikant – KPCD S 6,2 bei Kontrollmaximum 11,4
+   (alle ≥ 7), BLS auf HZ-Perioden SDE 4,3 (beste Periode 283 d statt 224 d) bei Kontrollmaximum 6,8. Kein Gegenbeweis
+   (schwache Planeten können im Rauschen liegen), aber die produktive Einstufung ist eher optimistisch.
+   Keine Änderung der Produktion ohne Entscheidung des Projekts.
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.
 

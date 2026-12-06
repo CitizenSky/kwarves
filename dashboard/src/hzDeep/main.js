@@ -49,6 +49,7 @@ function renderTarget(target) {
     <td class="${m.astrometry === "MEASURABLE" ? "hzd-ok" : "hzd-no"}">${status(m.astrometry)}</td></tr>`).join("");
   return `<article class="hzd-card">
     <h3>TIC ${esc(target.tic)}</h3>
+    ${target.finding ? `<p class="hzd-notice"><strong>${t("finding")}:</strong> ${esc(target.finding[LANGS.indexOf(lang)])}</p>` : ""}
     <p><strong>${t("question")}:</strong> ${esc(Array.isArray(target.question) ? target.question[LANGS.indexOf(lang)] : target.question)}</p>
     <div class="hzd-grid">
       <div><h4>${t("production")}</h4>${rows([

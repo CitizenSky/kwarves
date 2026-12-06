@@ -13,6 +13,7 @@ export const TEXT = {
   back: ["Zurück zum Dashboard", "Back to the dashboard", "Retour au tableau de bord"],
   objects: ["Forschungsobjekte", "Research objects", "Objets de recherche"],
   methods: ["Verfahren und Entwicklungsstand", "Methods and status", "Méthodes et état"],
+  finding: ["Befund", "Finding", "Résultat"],
   question: ["Offene Frage", "Open question", "Question ouverte"],
   production: ["Produktive Bewertung (nur Vergleich)", "Production assessment (comparison only)", "Évaluation de production (comparaison seulement)"],
   hz: ["Habitable Zone (Kopparapu 2014)", "Habitable zone (Kopparapu 2014)", "Zone habitable (Kopparapu 2014)"],

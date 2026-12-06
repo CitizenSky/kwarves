@@ -27,6 +27,11 @@ from hz_deep_search import MODE  # noqa: E402
 DASHBOARD = SCRIPTS / "dashboard"
 OUT = DASHBOARD / "data" / "hz-deep-search"
 RESEARCH_OBJECTS = (243277719,)  # first research object (2026-12-06)
+# research findings (de, en, fr); experimental, never written back to production
+RESEARCH_FINDINGS = {243277719: [
+    "Bei 224,03 d liegen nur 3 vorhergesagte Transits in Daten, die übrigen in Lücken (es fehlt keiner). Aliase 112 d und 75 d ausgeschlossen. Gegen die eigenen Kontroll-Lichtkurven aber nicht signifikant: KPCD S 6,2 bei Kontrollmaximum 11,4, BLS SDE 4,3 bei 6,8. Kein Gegenbeweis, die produktive Einstufung ist eher optimistisch.",
+    "At 224.03 d only 3 predicted transits fall in data, the others in gaps (none missing). Aliases 112 d and 75 d excluded. Not significant against the star's own control light curves: KPCD S 6.2 vs control maximum 11.4, BLS SDE 4.3 vs 6.8. Not evidence against a planet, but the production assessment is rather optimistic.",
+    "À 224,03 j seuls 3 transits prédits tombent dans les données, les autres dans des lacunes (aucun ne manque). Alias 112 j et 75 j exclus. Non significatif face aux courbes de contrôle de l’étoile : KPCD S 6,2 contre un maximum de contrôle de 11,4, BLS SDE 4,3 contre 6,8. Pas une preuve contre une planète, mais l’évaluation de production est plutôt optimiste."]}
 R_EARTH_RSUN = 0.0091577
 AU_RSUN = 215.032
 M_EARTH_MSUN = 3.0035e-6
@@ -79,6 +84,7 @@ def target(tic: int) -> dict:
             "question": ["In 42 Sektoren wären etwa 5 Transits zu erwarten, 3 sind gesehen: Datenlücken oder falsche Periode (Aliase)?",
                          "About 5 transits expected in 42 sectors, 3 seen: data gaps or wrong period (aliases)?",
                          "Environ 5 transits attendus en 42 secteurs, 3 observés : lacunes de données ou mauvaise période (alias) ?"],
+            "finding": RESEARCH_FINDINGS.get(tic),
             "production": {field: detail.get(field) for field in PRODUCTION_FIELDS},
             "hz": hz, "physics": physics(detail, hz),
             "methods": {"BLS_NATIVE_V3": "PRODUCTION_RESULT", "SINGLE_TRANSIT_SEARCH": detail.get("singleTransitSearchStatus"),
