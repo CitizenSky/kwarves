@@ -137,7 +137,18 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
      Zahl der geprüften Zeitpunkte). Schwellen müssen je Stern aus seinen Kontrollen kalibriert werden. Für die
      Produktion: Einzeltransit-Ereignisse von Sternen mit vielen Sektoren nicht ohne sternweise Kalibrierung als
      Evidenz werten (Vorschlag, noch nicht umgesetzt).
-5. KPCD Stufe 1: Dichtekohärenz + Lücken-Likelihood; Härtetest TIC 243277719 („3 von 5“, Aliase).
+5. ✅ KPCD Stufe 1 (`special/hz_deep_search/kpcd.py`): Seeds aus dem Box-Filter (SNR ≥ 3), Periodenhypothesen aus
+   Seed-Paaren, Dauer aus Kepler III und Sterndichte (b = 0–0,9), jede vorhergesagte Transitzeit gemessen
+   (Lücken tragen nichts bei, fehlende Transits in guten Daten senken die gemeinsame Tiefe), Rotrauschfaktor je
+   Segment, Statistik S = gemeinsames SNR − √max(0, χ² − dof). Synthetiktest: 4 Transits mit Einzel-SNR 4,6 gefunden.
+   Härtetest TIC 243277719:
+   - Bei P = 224,03 d fallen nur 3 vorhergesagte Transits in Daten (1935,2 / 2831,3 / 3503,4 BTJD); die übrigen liegen
+     in Lücken. „3 von 5“ war eine grobe Schätzung aus der Sektorzahl – es fehlt kein Transit.
+   - Tiefen 499 / 368 / 614 ppm, χ² 1,6/2 (stimmig); S = 6,2 (gemeinsames SNR mit Rotrauschen, Produktion 8,1).
+   - Aliase: 112 d und 75 d abgelehnt (vorhergesagte Transits in guten Daten fehlen, χ² 14/7 bzw. 20/7);
+     448 d möglich, erklärt aber den Einbruch bei 3503 nicht.
+   - Die freie Suche (50–700 d) findet in dieser Lichtkurve Paare von ~12-h-Einbrüchen mit S bis 12 → S ist erst mit
+     der Kontrollverteilung des Sterns bewertbar (Schritt 5b).
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.
 

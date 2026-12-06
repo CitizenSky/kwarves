@@ -27,7 +27,7 @@ import numpy as np
 from astropy.timeseries import BoxLeastSquares
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from hz_deep_search import MODE, calibration as cal  # noqa: E402
+from hz_deep_search import MODE, calibration as cal, kpcd  # noqa: E402
 
 SCRIPTS = Path(__file__).resolve().parents[2]
 REPORTS = SCRIPTS.parent / "reports" / "hz_deep_search" / "compare"
@@ -75,7 +75,22 @@ def bls_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: d
     return sde, best
 
 
-METHODS = {"SINGLE_TRANSIT_SEARCH": single_transit_statistic, "BLS_HZ": bls_statistic}
+def kpcd_statistic(s: dict, flux: np.ndarray, mids: list[float] | None, planet: dict | None) -> tuple[float, float | None]:
+    """KPCD stage 1 over the HZ periods; for injections the best hypothesis at the injected period (or its
+    1/2, 2x alias) with a transit at an injected mid-time."""
+    t, f = masked(s, flux)
+    result = kpcd.search(t, f, s["rstar"], s["mstar"], s["hzPeriods"], top=200)
+    if planet is None:
+        return result["statistic"], (result["best"][0]["period"] if result["best"] else None)
+    window = max(planet["durationDays"], 0.3)
+    for h in result["best"]:
+        if any(abs(h["period"] / (planet["period"] * k) - 1) < PERIOD_MATCH for k in (0.5, 1, 2)) and \
+                any(abs(x["time"] - m) < window for x in h["transits"] for m in mids):
+            return h["statistic"], h["period"]
+    return 0.0, None
+
+
+METHODS = {"SINGLE_TRANSIT_SEARCH": single_transit_statistic, "BLS_HZ": bls_statistic, "KPCD": kpcd_statistic}
 
 
 def run(tic: int, trials: int, controls: int, seed: int, methods: list[str]) -> dict:

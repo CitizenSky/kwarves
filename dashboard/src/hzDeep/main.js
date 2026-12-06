@@ -32,6 +32,16 @@ function rows(pairs) {
   return `<dl>${pairs.map(([name, value]) => `<dt>${esc(label(name))}</dt><dd>${value}</dd>`).join("")}</dl>`;
 }
 
+function renderKpcd(k) {
+  if (!k) return "";
+  const rows = k.aliases.map((a) => `<tr><td>${num(a.factor, 2)}×</td><td>${num(a.period, 2)} d</td><td>${a.covered}</td>
+    <td>${a.statistic == null ? "–" : num(a.statistic, 1)}</td><td>${a.chi2 == null ? "–" : `${num(a.chi2, 1)}/${a.dof}`}</td>
+    <td>${a.transits.map((x) => num(x.depth * 1e6, 0)).join(", ")}</td></tr>`).join("");
+  return `<h4>${t("kpcd")}</h4><p class="hzd-small">${t("kpcdNote")}</p><div style="overflow-x:auto"><table class="hzd-table">
+    <thead><tr><th>${label("Faktor")}</th><th>P</th><th>${label("in Daten")}</th><th>S</th><th>χ²/dof</th><th>${label("Tiefen je Transit")}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
 function renderTarget(target) {
   const p = target.production, hz = target.hz, ph = target.physics;
   const masses = ph.masses.map((m) => `<tr><td>${num(m.massEarth, 0)} M⊕</td><td>${num(m.rvSemiAmplitudeMs)} m/s</td>
@@ -60,6 +70,7 @@ function renderTarget(target) {
     <h4>${t("measurable")}</h4>
     <table class="hzd-table"><thead><tr><th>${label("Masse")}</th><th>RV K</th><th>RV</th><th>${label("Astrometrie")}</th><th>Gaia</th></tr></thead><tbody>${masses}</tbody></table>
     <p class="hzd-small">${t("notMeasurableNote")}</p>
+    ${renderKpcd(payload.kpcd?.[target.tic])}
     <h4>${t("lightcurve")}</h4>
     ${p.lightcurveImg ? `<img src="${esc(p.lightcurveImg)}" alt="Lichtkurve TIC ${esc(target.tic)}" loading="lazy" />` : ""}
     ${p.individualTransitPlotPath ? `<img src="${esc(p.individualTransitPlotPath)}" alt="Einzeltransits TIC ${esc(target.tic)}" loading="lazy" />` : ""}
@@ -111,6 +122,10 @@ async function unlock() {
   document.getElementById("hzdContent").hidden = false;
   const response = await fetch(`./hz-deep-search/targets.json?v=${Date.now()}`);
   payload = await response.json();
+  payload.kpcd = {};
+  for (const target of payload.targets) {
+    payload.kpcd[target.tic] = await fetch(`./hz-deep-search/kpcd_TIC_${target.tic}.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  }
   payload.compare = await fetch(`./hz-deep-search/compare.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   payload.calibration = await fetch(`./hz-deep-search/calibration.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   render();

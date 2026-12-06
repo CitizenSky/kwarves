@@ -29,6 +29,10 @@ export const TEXT = {
   compareNote: ["Jede Methode bekommt ihre Schwelle aus Kontroll-Lichtkurven ohne Transits (FAP 5 % bzw. 1 %); angegeben ist der Anteil wiedergefundener eingesetzter Planeten.",
     "Each method gets its threshold from control light curves without transits (FAP 5 % or 1 %); shown is the share of injected planets recovered.",
     "Chaque méthode reçoit son seuil de courbes de contrôle sans transits (FAP 5 % ou 1 %) ; on indique la part des planètes injectées retrouvées."],
+  kpcd: ["KPCD Stufe 1: Perioden-Aliase", "KPCD stage 1: period aliases", "KPCD étape 1 : alias de période"],
+  kpcdNote: ["Gemeinsamer Test aller vorhergesagten Transits: Tiefe, Dauer aus der Sterndichte, Lücken. S ist für diesen Stern noch nicht kalibriert.",
+    "Joint test of all predicted transits: depth, duration from stellar density, gaps. S is not yet calibrated for this star.",
+    "Test conjoint de tous les transits prédits : profondeur, durée selon la densité stellaire, lacunes. S n’est pas encore calibré pour cette étoile."],
   lightcurve: ["Lichtkurve und Einzeltransits", "Light curve and single transits", "Courbe de lumière et transits individuels"],
 };
 // table labels
@@ -45,6 +49,8 @@ export const LABEL = {
   Radius: ["Radius", "Radius", "Rayon"], Schwelle: ["Schwelle", "Threshold", "Seuil"],
   Fehlalarme: ["Fehlalarme (gespiegelt / verschoben)", "False alarms (mirrored / shifted)", "Fausses alarmes (inversée / décalée)"],
   Methode: ["Methode", "Method", "Méthode"], Gesamt: ["Gesamt", "All", "Total"], Schwellwert: ["Schwelle", "Threshold", "Seuil"],
+  Faktor: ["Faktor", "Factor", "Facteur"], "in Daten": ["Transits in Daten", "transits in data", "transits dans les données"],
+  "Tiefen je Transit": ["Tiefen je Transit (ppm)", "depth per transit (ppm)", "profondeur par transit (ppm)"],
   Masse: ["Masse", "Mass", "Masse"], Astrometrie: ["Astrometrie", "Astrometry", "Astrométrie"],
   "periodic search": ["periodische Suche", "periodic search", "recherche périodique"],
   "single events": ["Einzelereignisse", "single events", "événements isolés"],

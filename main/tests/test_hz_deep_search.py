@@ -91,3 +91,24 @@ class ShiftedControlTest(unittest.TestCase):
         out = cal.shifted_star(s, np.random.default_rng(3))
         self.assertLess(len(out["time"]), len(t))
         self.assertGreaterEqual(float(np.max(np.diff(out["time"]))), cal.JUNCTION_GAP_DAYS - 0.02)
+
+
+class KpcdTest(unittest.TestCase):
+    def test_recovers_three_weak_transits_with_gaps_and_rejects_noise(self):
+        import numpy as np
+        from hz_deep_search import kpcd
+        rng = np.random.default_rng(5)
+        # four 27-day "sectors" spread over two years, 2-min cadence, 1000 ppm white noise
+        t = np.concatenate([np.arange(s, s + 27, 2 / 1440) for s in (0, 200, 400, 600)])
+        f = rng.normal(1, 1e-3, len(t))
+        period, epoch, rstar, mstar = 200.0, 10.0, 0.72, 0.75
+        duration = float(kpcd.durations_for(period, rstar, mstar)[0])
+        for k in range(4):
+            inside = np.abs(t - (epoch + k * period)) < duration / 2
+            f[inside] -= 600e-6  # each transit alone has SNR ~ 4.6: below any single-event threshold
+        found = kpcd.search(t, f, rstar, mstar, (140.0, 350.0))
+        best = found["best"][0]
+        self.assertAlmostEqual(best["period"], period, delta=1.0)
+        self.assertGreater(best["statistic"], 7)
+        null = kpcd.search(t, rng.normal(1, 1e-3, len(t)), rstar, mstar, (140.0, 350.0))
+        self.assertLess(null["statistic"], best["statistic"] - 3)
