@@ -1,6 +1,6 @@
 import { ADMIN_CREDENTIAL } from './adminCredential.js';
 import { adminLoginConfigured, verifyAdminLogin } from './logic/adminAuth.js';
-import { state, mapZoom, analytics, tessMission, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
+import { state, mapZoom, mapPan, resetMapPan, analytics, tessMission, emptyAnalyticsStore, ensureCountryBucket, saveAnalyticsStore, loadSelfFilterPreference, applyMapZoom, setAdminLoggedIn, setupGlobalAnalytics, loadTessCompareCollapsed, collapseButtonState, updateMapZoomLabel, loadSelectedCardCollapsed, SELECTED_CARD_COLLAPSE_KEY } from './state.js';
 import { t, tr, setLanguage, setText, setTitle, setLegendText, buildTessScheduleState, formatNumber, currentLocale, projectFlowStepsI18n, projectLevelsI18n, projectScripts, localizeScriptText, localizeScriptLevel } from './i18n.js';
 import { projectOverviewI18n } from './projectOverview.js';
 import { applyStaticTexts } from './staticText.js';
@@ -8,7 +8,7 @@ import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { draw2dMap } from './components/starMap2D.js';
-import { init3dMap, update3dData, update3dSelection, resize3d } from './components/starMap3D.js';
+import { init3dMap, update3dData, update3dSelection, resize3d, update3dCameraZoom, map3dUnitsPerPixel } from './components/starMap3D.js';
 import { setupColorFilterControls } from './logic/colorFilterControls.js';
 import { renderTable, renderTopCandidates, renderFollowupCandidates, renderVisitorKpis, renderKpis, filteredCandidates, publicCandidatePool, publicVisibleCandidates, setFollowupCollapsed } from './components/candidateList.js';
 import { renderSelected, renderYellowReasonPanel } from './components/candidateCard.js';
@@ -131,6 +131,7 @@ export async function selectCandidate(candidate, source = "table", options = {})
     curveForCandidate,
     curveMatchesFilter
   });
+  resetMapPan();
   applyCandidateSelectionSnapshot(state, snapshot);
   if (snapshot?.resetCurveFilter) {
     document.querySelectorAll("[data-curve-filter]").forEach((button) => {
@@ -1197,9 +1198,66 @@ document.querySelectorAll("[data-map-zoom]").forEach((button) => {
     const action = button.dataset.mapZoom;
     if (action === "in") zoomMap(mapZoom * 1.25);
     if (action === "out") zoomMap(mapZoom / 1.25);
-    if (action === "reset") zoomMap(1);
+    if (action === "reset") { resetMapPan(); zoomMap(1); }
   });
 });
+
+// Drag the 2D and 3D star maps: mouse or one finger shifts the map, two fingers pinch-zoom.
+// A short tap still selects a star (click); after a real drag the click is ignored.
+const mapPointers = new Map();
+let mapDrag = null;
+let suppressMapClick = false;
+
+function mapPointerCentre() {
+  const points = [...mapPointers.values()];
+  const x = points.reduce((sum, p) => sum + p.x, 0) / points.length;
+  const y = points.reduce((sum, p) => sum + p.y, 0) / points.length;
+  const spread = points.length > 1 ? Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y) : 0;
+  return { x, y, spread };
+}
+
+function shiftMap(dx, dy) {
+  if (state.mapMode === "3d") {
+    const units = map3dUnitsPerPixel();
+    mapPan.x3d -= dx * units;
+    mapPan.y3d += dy * units;
+    update3dCameraZoom();
+  } else {
+    mapPan.x += dx;
+    mapPan.y += dy;
+    draw2dMap();
+  }
+}
+
+els.mapFrame.addEventListener("pointerdown", (event) => {
+  if (event.target.closest(".map-zoom-controls") || (event.pointerType === "mouse" && event.button !== 0)) return;
+  mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  mapDrag = { ...mapPointerCentre(), moved: mapDrag?.moved || false };
+  els.mapFrame.setPointerCapture?.(event.pointerId);
+});
+
+els.mapFrame.addEventListener("pointermove", (event) => {
+  if (!mapPointers.has(event.pointerId) || !mapDrag) return;
+  mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+  const now = mapPointerCentre();
+  const dx = now.x - mapDrag.x;
+  const dy = now.y - mapDrag.y;
+  if (!mapDrag.moved && Math.hypot(dx, dy) < 4 && !(now.spread && mapDrag.spread && Math.abs(now.spread - mapDrag.spread) > 4)) return;
+  mapDrag.moved = true;
+  els.mapFrame.classList.add("is-dragging");
+  if (now.spread && mapDrag.spread) zoomMap(mapZoom * (now.spread / mapDrag.spread));
+  shiftMap(dx, dy);
+  mapDrag = { ...now, moved: true };
+});
+
+function endMapPointer(event) {
+  if (!mapPointers.delete(event.pointerId)) return;
+  if (mapDrag?.moved) { suppressMapClick = true; setTimeout(() => { suppressMapClick = false; }, 0); }
+  mapDrag = mapPointers.size ? { ...mapPointerCentre(), moved: mapDrag?.moved || false } : null;
+  if (!mapPointers.size) els.mapFrame.classList.remove("is-dragging");
+}
+els.mapFrame.addEventListener("pointerup", endMapPointer);
+els.mapFrame.addEventListener("pointercancel", endMapPointer);
 
 els.mapFrame.addEventListener("wheel", (event) => {
   event.preventDefault();
@@ -1441,6 +1499,7 @@ els.notificationList.addEventListener("click", (event) => {
 });
 
 els.mapCanvas.addEventListener("click", (event) => {
+  if (suppressMapClick) { suppressMapClick = false; return; }
   const rect = els.mapCanvas.getBoundingClientRect();
   const x = event.clientX - rect.left;
   const y = event.clientY - rect.top;

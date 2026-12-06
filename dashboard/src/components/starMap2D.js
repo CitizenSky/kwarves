@@ -1,4 +1,4 @@
-import { state, colors, mapZoom } from '../state.js';
+import { state, colors, mapZoom, mapPan } from '../state.js';
 import { t, formatNumber } from '../i18n.js';
 import { els, data, selectedMapFocus, candidateMapColor, points2d } from '../dataLoader.js';
 import { filteredMapCandidates } from './candidateList.js';
@@ -18,8 +18,8 @@ export function draw2dMap() {
   const { ctx, width, height } = setupCanvas(els.mapCanvas);
   const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray");
   const focus = selectedMapFocus(candidates);
-  const focusBaseX = width / 2;
-  const focusBaseY = height / 2;
+  const focusBaseX = width / 2 + mapPan.x;
+  const focusBaseY = height / 2 + mapPan.y;
   document.getElementById("visibleCount").textContent = formatNumber(candidates.length);
   points2d.length = 0;
   ctx.clearRect(0, 0, width, height);
@@ -37,8 +37,8 @@ export function draw2dMap() {
     ctx.stroke();
   }
 
-  const centerX = width / 2;
-  const centerY = height / 2;
+  const centerX = focusBaseX;
+  const centerY = focusBaseY;
   const axisTop = 42;
   const axisBottom = height - 42;
   ctx.save();
@@ -61,10 +61,10 @@ export function draw2dMap() {
   candidates.forEach((candidate) => {
     const x = focus
       ? focusBaseX + (candidate.map.x - focus.map.x) * width * 0.42 * mapZoom
-      : width / 2 + candidate.map.x * width * 0.42 * mapZoom;
+      : focusBaseX + candidate.map.x * width * 0.42 * mapZoom;
     const y = focus
       ? focusBaseY + (candidate.map.y - focus.map.y) * height * 0.42 * mapZoom
-      : height / 2 + candidate.map.y * height * 0.42 * mapZoom;
+      : focusBaseY + candidate.map.y * height * 0.42 * mapZoom;
     if (x < -30 || x > width + 30 || y < -30 || y > height + 30) return;
     const isSelected = state.selected && state.selected.tic === candidate.tic;
     var size = Math.max(0.9, Math.min(2.4, Math.sqrt(candidate.snr || 1) * 0.23 + 0.5));

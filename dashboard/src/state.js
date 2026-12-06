@@ -151,6 +151,14 @@ export function applyMapZoom(value) {
   updateMapZoomLabel();
 }
 
+// Star map shift by dragging: 2D in screen pixels, 3D in scene units (camera offset). Reset with the zoom
+// reset button and on every new selection, so the selected star is centred again.
+export const mapPan = { x: 0, y: 0, x3d: 0, y3d: 0 };
+
+export function resetMapPan() {
+  mapPan.x = 0; mapPan.y = 0; mapPan.x3d = 0; mapPan.y3d = 0;
+}
+
 export function isLocalHost(host) {
   return host === "localhost" || host === "127.0.0.1" || host === "::1";
 }

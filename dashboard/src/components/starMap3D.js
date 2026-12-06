@@ -1,4 +1,4 @@
-import { state, colors, mapZoom } from '../state.js';
+import { state, colors, mapZoom, mapPan } from '../state.js';
 import { els, data, three, isSpcPrepCandidate, selectedMapFocus } from '../dataLoader.js';
 import { filteredMapCandidates } from './candidateList.js';
 import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
@@ -34,11 +34,21 @@ export function update3dCameraZoom() {
     three.selectedMesh.getWorldPosition(target);
     target.multiplyScalar(zoomFocus);
   }
+  target.x += mapPan.x3d;
+  target.y += mapPan.y3d;
   three.camera.position.x = target.x;
   three.camera.position.y = target.y;
   three.camera.position.z = 4.8 / Math.sqrt(mapZoom);
   three.camera.lookAt(target);
   three.camera.updateProjectionMatrix();
+}
+
+// Scene units per screen pixel at the current zoom (camera distance and field of view), for dragging.
+export function map3dUnitsPerPixel() {
+  if (!state.sceneReady || !three.camera) return 0;
+  const height = Math.max(1, els.map3d.getBoundingClientRect().height);
+  const distance = 4.8 / Math.sqrt(mapZoom);
+  return (2 * distance * Math.tan((three.camera.fov * Math.PI) / 360)) / height;
 }
 
 export function update3dData() {
