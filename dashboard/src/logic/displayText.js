@@ -138,9 +138,13 @@ for (const [source, ...variants] of PIPELINE_PHRASES) {
   }
 }
 
-function fillNumbers(text, values) {
+// English uses a decimal point; German and French keep the decimal comma of the source text.
+function fillNumbers(text, values, lang = 0) {
   let index = 0;
-  return text.replace(/#/g, () => values[index++] ?? "#");
+  return text.replace(/#/g, () => {
+    const value = values[index++] ?? "#";
+    return lang === 1 ? value.replace(/(\d),(\d)/, "$1.$2") : value;
+  });
 }
 
 function langIndex() {
@@ -171,7 +175,7 @@ function localizeSentence(value) {
   if (pipeline) return pipeline[index];
   for (const [pattern, variants] of PIPELINE_NUMBERED) {
     const match = value.match(pattern);
-    if (match) return fillNumbers(variants[index], match.slice(1));
+    if (match) return fillNumbers(variants[index], match.slice(1), index);
   }
   for (const [pattern, variants] of PIPELINE_TEMPLATES) {
     const match = value.match(pattern);
