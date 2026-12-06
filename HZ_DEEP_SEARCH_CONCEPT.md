@@ -1,0 +1,129 @@
+# HZ Deep Search – Forschungskonzept
+
+Stand 2026-12-06 · experimenteller Modus `HZ_DEEP_SEARCH` · Arbeitstitel des eigenen Verfahrens: **KPCD**
+(Kwarves Physical Coherence Detection).
+
+## 1. Ziel und Erfolgskriterium
+
+Kleine Planeten (0,5–2 R⊕) in der habitablen Zone von K-Hauptreihensternen bis 500 ly empfindlicher finden als die
+produktive BLS-Suche, **ohne höhere Fehlalarmrate**. Eine höhere Kandidatenzahl allein ist kein Erfolg. Maßstab:
+Nachweisrate bei fester Fehlalarmrate, gemessen mit Injection-Recovery auf echten TESS-Daten und an Kontrollen.
+Fehlende oder physikalisch nicht messbare Daten sind nie Evidenz gegen einen Planeten.
+
+## 2. Trennung von der Produktion
+
+| Bereich | Produktion | HZ Deep Search |
+|---|---|---|
+| Code | `main/`, `special/`, Pipeline | `special/hz_deep_search/` |
+| Daten | Datenbank, `candidates-summary.json`, Detaildateien | nur `dashboard/data/hz-deep-search/` |
+| Bewertung | Matrix, Score, Rang, Status | eigene Kennzahlen, nie zurückgeschrieben |
+| Seite | `index.html` | `hz-deep-search.html` (Passwort als Sichtschutz, `noindex`) |
+
+Absicherung: `main/tests/test_hz_deep_search.py` vergleicht Prüfsummen der Produktionsdateien vor und nach jedem
+Experimentlauf.
+
+## 3. Bestand: was die Pipeline schon kann
+
+| Baustein | Datei | Rolle in HZ Deep Search |
+|---|---|---|
+| Periodische Suche (BLS, native v3) | `main/run_project_reassessment.py` u. a. | Referenzverfahren |
+| Einzeltransit-Suche ohne Periode, Periodenableitung, HZ-Gewichte | `main/single_transit_search.py` | Basis KPCD Schritt 1, 2, 5 |
+| Pixelanalyse (FFI-Cutouts, Differenzbilder, PRF-Quellentests) | `special/hz_followup_batch.py`, `special/hz_deep_followup.py` | räumliche Signalzuordnung |
+| Injection-Recovery | `survey/injection_recovery.py` | Validierungsrahmen (zu verallgemeinern) |
+| TTV, O-C | `main/ttv_analyse.py` | TTV; TDV fehlt |
+| Gaia-DR3-Astrometrie, Begleiter, RV-Machbarkeit, DACE/HARPS | `special/`, `main/` | Doppelstern-Hypothese |
+| HZ nach Kopparapu 2014 mit 1σ-Klassenbereich | `main/habitable_zone.py` | HZ-Einstufung |
+| TLS | installiert | Vergleichsverfahren |
+
+Fehlt: GP-Rauschmodell (celerite2), Detrending-Vergleich (wotan), Bayes-Modellvergleich mit Nachbarsternen
+(TRICERATOPS-artig), TDV, allgemeiner Fehlalarm-Rahmen (invertierte/verwürfelte Kontrollen).
+
+## 4. Physikalische Nachweisgrenzen (Beispiel TIC 243277719)
+
+Werte aus `dashboard/data/hz-deep-search/targets.json` (M* 0,75 M☉, a 0,656 AU, d 69 pc):
+
+- RV-Halbamplitude für 2–8 M⊕: **0,26–1,0 m/s** → mit Archivdaten nicht messbar.
+- Astrometrisches Signal: **0,08–0,3 µas** → rund 100× unter der Gaia-Epochengenauigkeit, auch mit DR4 nicht messbar.
+- Folge: Astrometrie und RV dienen nur dem **Ausschluss massereicher Begleiter** (Doppelstern-Hypothese), nicht dem
+  Planetennachweis. „Nicht messbar“ wird so ausgewiesen, nie als Gegenbeleg.
+- Transitwahrscheinlichkeit 0,5 %; Dauer zentral 9,0 h, gemessen 4,8 h → bei Kreisbahn b ≈ 0,87 (fast streifend)
+  oder exzentrische Bahn.
+- Photometrie ist der einzige Nachweisweg; die Grenze setzt die TESS-Rauschgrenze bei wenigen Transits.
+
+## 5. Methoden (Bewertung)
+
+| Verfahren | Nutzen für lange Perioden, wenige Transits | Aufwand M4 | Einschätzung |
+|---|---|---|---|
+| BLS | Referenz, schwach bei < 3 Transits | gering | bleibt Vergleich |
+| TLS [1] | realistische Transitform, etwas empfindlicher | mittel (CPU) | einbauen |
+| CETRA [2] | > 20 % mehr schwache Transits als TLS (Autorenangabe) | **braucht NVIDIA/CUDA** | auf dem M4 nicht lauffähig; Idee (lineare Suche → Faltung) in KPCD übernehmen |
+| GTLS [3] | GPU-TLS | NVIDIA | nur Literatur |
+| Matched Filter / lineare Suche | Einzelereignisse ohne Periode | gering | vorhanden, kalibrieren |
+| Wavelet, Autokorrelation | Systematik und Rotation trennen | gering | als Störmodell prüfen |
+| GP-Regression | korreliertes Rauschen, Aktivität | mittel | einbauen (celerite2) |
+| Bayes-Modellvergleich, FPP [4] | Planet vs. Doppelstern vs. Nachbarstern | mittel | Ansatz übernehmen, eigene Priors |
+| Einzel-/Duotransit-Perioden [5] | erlaubte Periodenaliase und Wahrscheinlichkeiten | mittel | Kern von KPCD Schritt 5 |
+| Monte Carlo, Injection-Recovery | Kalibrierung | hoch (Batch) | Pflicht vor jedem Vergleich |
+| TTV/TDV | Begleiter, Bahnform | gering | TDV ergänzen |
+
+## 6. KPCD – Entwurf
+
+1. **Ereignisse:** Einzeltransit-Kandidaten aus der linearen Suche (vorhanden), mit individueller Signifikanz auf
+   sektorweise kalibriertem Rauschen.
+2. **Physikalische Kohärenz:** gemeinsames Modell für alle Ereignisse eines Sterns: eine Tiefe (Rp/R*), eine Form,
+   eine Dauer, die über Kepler III und die Sterndichte (TIC R*, M*) zu jeder Testperiode passen muss.
+3. **Lücken-Likelihood:** für jede erlaubte Periode wird geprüft, ob nicht gesehene Transits in Beobachtungslücken
+   liegen oder in Daten, in denen sie sichtbar sein müssten (dann Strafterm). Das beantwortet direkt „3 von 5“.
+4. **Konkurrierende Hypothesen:** Planet, Doppelstern (auch Nachbarstern, Pixelzuordnung), Sternaktivität (GP),
+   instrumentelle Systematik (Sektor-/Kamerakorrelation), Rauschen (empirisch aus Kontrollen).
+5. **Keine Doppelzählung:** Tiefe, SNR und Form gehen nur über eine gemeinsame Likelihood ein, nicht als addierte
+   Punkte. Abhängige Kenngrößen werden nicht getrennt belohnt.
+6. **Ergebnis:** Posterior über Perioden (Aliasliste mit Wahrscheinlichkeit), Hypothesenwahrscheinlichkeiten,
+   empirische Fehlalarmwahrscheinlichkeit aus Kontrollen.
+
+Neu gegenüber der Literatur wäre die Kombination aus Lücken-Likelihood, Dichtekohärenz, Pixelzuordnung und einer auf
+K-Zwerge kalibrierten empirischen Fehlalarmrate. Einzelbausteine sind bekannt [4][5]; die aktuelle Arbeit zur
+Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
+
+## 7. Validierung
+
+- **Positive Kontrollen:** Injektionen in echte Lichtkurven (0,5–2 R⊕, HZ-Perioden der jeweiligen Sterne);
+  bestätigte Planeten aus dem Archiv, soweit vorhanden.
+- **Negative Kontrollen:** 47 archivierte Fehlalarme inkl. 43 Kontaktdoppelsterne; invertierte Lichtkurven
+  (Fluss gespiegelt) und zeitlich verwürfelte Sektoren als Nullverteilung.
+- **Kennzahlen:** Nachweisrate bei fester Fehlalarmrate, Fehlalarme je Stern, Periodengenauigkeit (Alias richtig?),
+  Rechenzeit, Speicher. Offen: Zielwert, z. B. ≤ 1 % Fehlalarme je Stern in den Kontrollen.
+
+## 8. Hardware (Apple M4, 16 GB)
+
+- Pro Stern: GP, TLS über lange Perioden, KPCD-Modell im Bereich Sekunden bis Minuten.
+- Engpass Injection-Recovery: ~10⁴ Versuche je Stern sind für Dutzende Ziele über Nacht machbar, nicht für Tausende →
+  Vorauswahl (199 HZ-Kandidaten + Kontrollgruppe).
+- Keine NVIDIA-GPU: CUDA-Verfahren (CETRA, GTLS) nur als Ideengeber. Apple-GPU (Metal) erst bei Bedarf prüfen.
+- Speicher unkritisch bei sternweiser Verarbeitung; Plattenplatz begrenzt (Pipeline räumt alte Läufe auf).
+
+## 9. Umsetzungsreihenfolge
+
+1. ✅ Unterseite, getrennte Daten, TIC 243277719, Trennungstest (Commit 9d1fa289d).
+2. ✅ Dieses Konzept.
+3. Fehlalarm-/Vollständigkeitsrahmen: Injection-Recovery für HZ-Ziele, invertierte/verwürfelte Kontrollen.
+4. Vergleich BLS / TLS / Einzeltransit-Suche auf dem Rahmen; erklären, warum die Einzeltransit-Suche
+   TIC 243277719 als `SYSTEMATICS_ONLY` einstuft.
+5. KPCD Stufe 1: Dichtekohärenz + Lücken-Likelihood; Härtetest TIC 243277719 („3 von 5“, Aliase).
+6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
+7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.
+
+Offene Entscheidungen: Zielwert Fehlalarmrate; Erweiterung des Sternbestands auf 500 ly.
+
+## Quellen
+
+1. Hippke & Heller 2019, Transit Least Squares, A&A 623, A39.
+2. Smith et al. 2025, CETRA: A fast, sensitive exoplanet transit detection algorithm implemented for GPUs,
+   MNRAS 539, 297 – https://arxiv.org/abs/2503.20875
+3. GTLS: A GPU-accelerated method for periodic transit detection – https://arxiv.org/abs/2607.00348
+4. Giacalone et al. 2021, TRICERATOPS, AJ 161, 24 – https://arxiv.org/abs/2002.00691
+5. Osborn et al., MonoTools (Open Source); Duotransit-Arbeit in MNRAS 528, 1841 (2024) –
+   https://academic.oup.com/mnras/article/528/2/1841/7589620
+6. Are habitable-zone TESS Objects of Interest really there? Period resolution from the full archive –
+   https://arxiv.org/abs/2611.03019 (noch zu lesen)
+7. Kopparapu et al. 2014, ApJL 787, L29 (HZ-Grenzen).

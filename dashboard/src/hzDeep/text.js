@@ -23,6 +23,24 @@ export const TEXT = {
     "« Non mesurable » signifie sous la limite instrumentale, pas une preuve contre une planète."],
   lightcurve: ["Lichtkurve und Einzeltransits", "Light curve and single transits", "Courbe de lumière et transits individuels"],
 };
+// table labels
+export const LABEL = {
+  Transits: ["Transits", "Transits", "Transits"], Sektoren: ["Sektoren", "Sectors", "Secteurs"],
+  Score: ["Score", "Score", "Score"], Matrix: ["Matrix", "Matrix", "Matrice"], Form: ["Form", "Shape", "Forme"],
+  "Einzeltransit-Suche": ["Einzeltransit-Suche", "Single-transit search", "Recherche de transits isolés"],
+  Klasse: ["Klasse", "Class", "Classe"], "1σ-Bereich": ["1σ-Bereich", "1σ range", "Plage 1σ"],
+  Konservativ: ["Konservativ", "Conservative", "Conservatrice"], Parameter: ["Parameter", "Parameters", "Paramètres"],
+  "Tiefe erwartet/gemessen": ["Tiefe erwartet/gemessen", "Depth expected/measured", "Profondeur attendue/mesurée"],
+  "Dauer zentral/gemessen": ["Dauer zentral/gemessen", "Duration central/measured", "Durée centrale/mesurée"],
+  "Stoßparameter b": ["Stoßparameter b", "Impact parameter b", "Paramètre d’impact b"],
+  Transitwahrscheinlichkeit: ["Transitwahrscheinlichkeit", "Transit probability", "Probabilité de transit"],
+  Masse: ["Masse", "Mass", "Masse"], Astrometrie: ["Astrometrie", "Astrometry", "Astrométrie"],
+  "periodic search": ["periodische Suche", "periodic search", "recherche périodique"],
+  "single events": ["Einzelereignisse", "single events", "événements isolés"],
+  validation: ["Validierung", "validation", "validation"],
+  "correlated noise": ["korreliertes Rauschen", "correlated noise", "bruit corrélé"],
+  "physical coherence of single events": ["physikalische Kohärenz von Einzelereignissen", "physical coherence of single events", "cohérence physique des événements isolés"],
+};
 export const STATUS = {
   MEASURABLE: ["messbar", "measurable", "mesurable"],
   NOT_MEASURABLE: ["nicht messbar", "not measurable", "non mesurable"],

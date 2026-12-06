@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { HZ_DEEP_CREDENTIAL } from '../src/hzDeep/credential.js';
-import { STATUS, TEXT } from '../src/hzDeep/text.js';
+import { LABEL, STATUS, TEXT } from '../src/hzDeep/text.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const payload = JSON.parse(fs.readFileSync(path.join(root, 'data/hz-deep-search/targets.json'), 'utf8'));
@@ -28,7 +28,7 @@ describe('HZ Deep Search (experimental page)', () => {
   });
 
   it('has every text in German, English and French', () => {
-    for (const table of [TEXT, STATUS]) for (const variants of Object.values(table)) expect(variants).toHaveLength(3);
+    for (const table of [TEXT, STATUS, LABEL]) for (const variants of Object.values(table)) expect(variants).toHaveLength(3);
   });
 
   it('stores only a salted hash of the page password', () => {

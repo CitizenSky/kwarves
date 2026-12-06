@@ -2,7 +2,7 @@
 // access to production state. Locked with a password as a privacy screen only.
 import { verifyAdminLogin } from '../logic/adminAuth.js';
 import { HZ_DEEP_CREDENTIAL } from './credential.js';
-import { STATUS, TEXT } from './text.js';
+import { LABEL, STATUS, TEXT } from './text.js';
 
 const LANGUAGE_KEY = "kwarves_ui_language_v1"; // shared with the main dashboard (src/state.js)
 const UNLOCK_KEY = "kwarves_hz_deep_unlocked_v1";
@@ -17,6 +17,7 @@ function write(store, key, value) {
   try { store.setItem(key, value); } catch { /* private mode: works without storage */ }
 }
 const t = (key) => (TEXT[key] || [key])[LANGS.indexOf(lang)] ?? key;
+const label = (key) => (LABEL[key] || [key, key, key])[LANGS.indexOf(lang)] ?? key;
 const status = (key) => (STATUS[key] || [key, key, key])[LANGS.indexOf(lang)] ?? key;
 const esc = (value) => String(value ?? "–").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (value, digits = 2) => (Number.isFinite(Number(value)) ? Number(value).toLocaleString(lang, { maximumFractionDigits: digits }) : "–");
@@ -28,7 +29,7 @@ function applyStaticText() {
 }
 
 function rows(pairs) {
-  return `<dl>${pairs.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${value}</dd>`).join("")}</dl>`;
+  return `<dl>${pairs.map(([name, value]) => `<dt>${esc(label(name))}</dt><dd>${value}</dd>`).join("")}</dl>`;
 }
 
 function renderTarget(target) {
@@ -57,7 +58,7 @@ function renderTarget(target) {
         ["Transitwahrscheinlichkeit", `${num(ph.transitProbability * 100)} %`]])}</div>
     </div>
     <h4>${t("measurable")}</h4>
-    <table class="hzd-table"><thead><tr><th>Masse</th><th>RV K</th><th>RV</th><th>Astrometrie</th><th>Gaia</th></tr></thead><tbody>${masses}</tbody></table>
+    <table class="hzd-table"><thead><tr><th>${label("Masse")}</th><th>RV K</th><th>RV</th><th>${label("Astrometrie")}</th><th>Gaia</th></tr></thead><tbody>${masses}</tbody></table>
     <p class="hzd-small">${t("notMeasurableNote")}</p>
     <h4>${t("lightcurve")}</h4>
     ${p.lightcurveImg ? `<img src="${esc(p.lightcurveImg)}" alt="Lichtkurve TIC ${esc(target.tic)}" loading="lazy" />` : ""}
@@ -70,7 +71,7 @@ function render() {
   if (!payload) return;
   document.getElementById("hzdTargets").innerHTML = payload.targets.map(renderTarget).join("");
   document.getElementById("hzdMethods").innerHTML = `<table class="hzd-table"><tbody>${payload.methods
-    .map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(m.family)}</td><td>${status(m.status)}</td></tr>`).join("")}</tbody></table>`;
+    .map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(label(m.family))}</td><td>${status(m.status)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 async function unlock() {
