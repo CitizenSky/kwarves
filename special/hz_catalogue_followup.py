@@ -5,7 +5,7 @@ Successful empty tables are distinct from failed queries. Legacy Gaia IDs are
 resolved only through a unique official DR2 neighbourhood link. No database
 identity is silently rewritten and no catalogue statistic confirms a planet.
 """
-import argparse,csv,hashlib,io,json,math,re
+import argparse,csv,hashlib,io,json,math,re,time
 from pathlib import Path
 from datetime import datetime,timezone
 from urllib.request import urlopen
@@ -63,13 +63,19 @@ def tap(endpoint,query,path,refresh=False):
 GAIA_ENDPOINTS=('https://gaia.aip.de/tap/sync','https://gea.esac.esa.int/tap-server/tap/sync')
 
 
+GAIA_RETRY_WAIT_S=(5,20)  # the ESA archive rejects a random share of requests with 503 under load
+
+
 def gaia_tap(query,path,refresh=False):
-    """Query Gaia DR3 at the first endpoint that answers; returns (rows, endpoint used)."""
+    """Query Gaia DR3 at the first endpoint that answers, each endpoint up to 3 times;
+    returns (rows, endpoint used)."""
     errors=[]
-    for endpoint in GAIA_ENDPOINTS:
-        try:return tap(endpoint,query,path,refresh),endpoint
-        except Exception as e:errors.append(f'{endpoint}: {e}')
-    raise RuntimeError('; '.join(errors))
+    for wait in (*GAIA_RETRY_WAIT_S,None):
+        for endpoint in GAIA_ENDPOINTS:
+            try:return tap(endpoint,query,path,refresh),endpoint
+            except Exception as e:errors.append(f'{endpoint}: {e}')
+        if wait:time.sleep(wait)
+    raise RuntimeError('; '.join(errors[-len(GAIA_ENDPOINTS):]))
 
 
 def gaia_origin(endpoint):
