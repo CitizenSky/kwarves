@@ -1194,7 +1194,7 @@ canvas {
   position: relative;
   overflow: hidden;
   cursor: grab;
-  touch-action: none; /* one finger drags the map, two fingers zoom (main.js) */
+  /* touch: one finger scrolls the page, two fingers move/zoom the map (touch events in main.js) */
   border: 1px solid var(--line);
   background: radial-gradient(circle at 28% 20%, rgba(105, 86, 197, 0.18), transparent 24%),
     radial-gradient(circle at 74% 76%, rgba(22, 132, 111, 0.14), transparent 26%), #0e1719;

@@ -1202,8 +1202,9 @@ document.querySelectorAll("[data-map-zoom]").forEach((button) => {
   });
 });
 
-// Drag the 2D and 3D star maps: mouse or one finger shifts the map, two fingers pinch-zoom.
-// A short tap still selects a star (click); after a real drag the click is ignored.
+// Drag the 2D and 3D star maps. Mouse/pen: drag shifts the map. Touch: one finger scrolls the page as usual,
+// two fingers shift and pinch-zoom the map (touch events below). A short tap still selects a star (click);
+// after a real drag the click is ignored.
 const mapPointers = new Map();
 let mapDrag = null;
 let suppressMapClick = false;
@@ -1230,6 +1231,7 @@ function shiftMap(dx, dy) {
 }
 
 els.mapFrame.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch") return;
   if (event.target.closest(".map-zoom-controls") || (event.pointerType === "mouse" && event.button !== 0)) return;
   mapPointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
   mapDrag = { ...mapPointerCentre(), moved: mapDrag?.moved || false };
@@ -1258,6 +1260,32 @@ function endMapPointer(event) {
 }
 els.mapFrame.addEventListener("pointerup", endMapPointer);
 els.mapFrame.addEventListener("pointercancel", endMapPointer);
+
+let mapTouch = null;
+function mapTouchCentre(touches) {
+  const [a, b] = [touches[0], touches[1]];
+  return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, spread: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) };
+}
+els.mapFrame.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 2) { mapTouch = null; return; }
+  event.preventDefault();
+  mapTouch = mapTouchCentre(event.touches);
+}, { passive: false });
+els.mapFrame.addEventListener("touchmove", (event) => {
+  if (event.touches.length !== 2 || !mapTouch) return;
+  event.preventDefault();
+  const now = mapTouchCentre(event.touches);
+  if (mapTouch.spread && now.spread) zoomMap(mapZoom * (now.spread / mapTouch.spread));
+  shiftMap(now.x - mapTouch.x, now.y - mapTouch.y);
+  mapTouch = now;
+  suppressMapClick = true;
+}, { passive: false });
+els.mapFrame.addEventListener("touchend", (event) => {
+  if (event.touches.length < 2 && mapTouch) {
+    mapTouch = null;
+    setTimeout(() => { suppressMapClick = false; }, 350);
+  }
+});
 
 els.mapFrame.addEventListener("wheel", (event) => {
   event.preventDefault();
