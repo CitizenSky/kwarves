@@ -1,0 +1,174 @@
+{
+ "mode": "HZ_DEEP_SEARCH",
+ "experimental": true,
+ "schema": 1,
+ "generatedAt": "2026-12-06T19:06:29+00:00",
+ "notice": "Experimental research area. Results do not change production scores, ranks or status.",
+ "methods": [
+  {
+   "id": "BLS_NATIVE_V3",
+   "status": "PRODUCTION",
+   "family": "periodic search"
+  },
+  {
+   "id": "SINGLE_TRANSIT_SEARCH",
+   "status": "PRODUCTION",
+   "family": "single events"
+  },
+  {
+   "id": "INJECTION_RECOVERY",
+   "status": "AVAILABLE_SURVEY_ONLY",
+   "family": "validation"
+  },
+  {
+   "id": "TLS",
+   "status": "PLANNED",
+   "family": "periodic search"
+  },
+  {
+   "id": "GP_NOISE_MODEL",
+   "status": "PLANNED",
+   "family": "correlated noise"
+  },
+  {
+   "id": "KPCD",
+   "status": "CONCEPT",
+   "family": "physical coherence of single events"
+  }
+ ],
+ "targets": [
+  {
+   "tic": 243277719,
+   "status": "RESEARCH_OBJECT",
+   "addedAt": "2026-12-06",
+   "question": [
+    "In 42 Sektoren wären etwa 5 Transits zu erwarten, 3 sind gesehen: Datenlücken oder falsche Periode (Aliase)?",
+    "About 5 transits expected in 42 sectors, 3 seen: data gaps or wrong period (aliases)?",
+    "Environ 5 transits attendus en 42 secteurs, 3 observés : lacunes de données ou mauvaise période (alias) ?"
+   ],
+   "production": {
+    "hz": "KONSERVATIVE_HZ",
+    "distance": 225.23,
+    "teff": 4708.0,
+    "starRadius": 0.719,
+    "period": 224.0328,
+    "radius": 1.99,
+    "snr": 8.06,
+    "transits": 3,
+    "visibleTransits": 3,
+    "observedSectorCount": 42,
+    "evidenceScore": 56.8,
+    "localSignalScore": 78,
+    "matrixStatus": "SPC_ART",
+    "matrixColor": "YELLOW",
+    "depthPpt": 0.6449879478520969,
+    "durationHours": 4.745520000000001,
+    "transitShape": "SHAPE_UNCLEAR",
+    "depthStability": "CONSISTENT_WITH_ERRORS",
+    "oddEvenResult": "UNKNOWN",
+    "secondaryEclipse": "NO",
+    "singleTransitSearchStatus": "SYSTEMATICS_ONLY",
+    "gaiaAstrometryStatus": "NO_STRONG_CATALOGUE_INDICATOR",
+    "rvFeasibilityStatus": "RED",
+    "realVettingDataSource": "NATIVE_V3",
+    "candidateFlags": [
+     "NATIVE_SIGNAL_REVIEW",
+     "SPC_ART",
+     "VALIDATION_PENDING"
+    ],
+    "lightcurveImg": "lightcurves/v3_TIC_243277719_lightcurve.png",
+    "individualTransitPlotPath": "lightcurves/v3_TIC_243277719_events.svg",
+    "gaiaSourceId": "2143647726809353856",
+    "raDeg": 288.1592106349541,
+    "decDeg": 59.42191041208574
+   },
+   "hz": {
+    "class": "KONSERVATIVE_HZ",
+    "classRange": [
+     "KONSERVATIVE_HZ",
+     "KONSERVATIVE_HZ"
+    ],
+    "classCertain": true,
+    "luminositySun": 0.22882,
+    "massSun": 0.75,
+    "massSource": "TIC",
+    "semiMajorAxisAu": 0.6559,
+    "insolationEarth": 0.5319,
+    "insolationSigmaRel": 0.19,
+    "sigmaUsed": {
+     "teffK": 121.3,
+     "radiusRel": 0.071,
+     "massRel": 0.111
+    },
+    "optInnerAu": 0.3795,
+    "consInnerAu": 0.4807,
+    "consOuterAu": 0.8807,
+    "optOuterAu": 0.9289,
+    "optInnerDays": 98.62,
+    "consInnerDays": 140.58,
+    "consOuterDays": 348.59,
+    "optOuterDays": 377.61,
+    "optInnerSeff": 1.5884,
+    "consInnerSeff": 0.9901,
+    "consOuterSeff": 0.295,
+    "optOuterSeff": 0.2652,
+    "kopparapuModel": "Kopparapu 2014, 1 M_earth",
+    "parameterStatus": "SICHER",
+    "parameterFlags": [],
+    "priority": {
+     "score": 50.0,
+     "lateK": false,
+     "sectors": 42,
+     "expectedTransits": 5.1
+    }
+   },
+   "physics": {
+    "semiMajorAxisAu": 0.6559,
+    "aOverRstar": 196.2,
+    "radiusRatio": 0.02535,
+    "expectedDepthPpm": 642,
+    "measuredDepthPpm": 645,
+    "centralDurationHours": 8.95,
+    "measuredDurationHours": 4.75,
+    "impactParameterIfCircular": 0.87,
+    "transitProbability": 0.00523,
+    "masses": [
+     {
+      "massEarth": 2.0,
+      "rvSemiAmplitudeMs": 0.255,
+      "astrometricSignalUas": 0.076,
+      "rv": "NOT_MEASURABLE",
+      "astrometry": "NOT_MEASURABLE"
+     },
+     {
+      "massEarth": 5.0,
+      "rvSemiAmplitudeMs": 0.638,
+      "astrometricSignalUas": 0.19,
+      "rv": "NOT_MEASURABLE",
+      "astrometry": "NOT_MEASURABLE"
+     },
+     {
+      "massEarth": 8.0,
+      "rvSemiAmplitudeMs": 1.02,
+      "astrometricSignalUas": 0.304,
+      "rv": "NOT_MEASURABLE",
+      "astrometry": "NOT_MEASURABLE"
+     }
+    ],
+    "assumptions": {
+     "rvPrecisionMs": 1.0,
+     "gaiaEpochPrecisionUas": 50.0,
+     "measurableAt": "3 sigma",
+     "orbit": "circular, edge-on for RV"
+    },
+    "note": "NOT_MEASURABLE means below the instrument limit, not evidence against a planet."
+   },
+   "methods": {
+    "BLS_NATIVE_V3": "PRODUCTION_RESULT",
+    "SINGLE_TRANSIT_SEARCH": "SYSTEMATICS_ONLY",
+    "TLS": "PLANNED",
+    "KPCD": "PLANNED"
+   }
+  }
+ ]
+}

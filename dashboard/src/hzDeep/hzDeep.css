@@ -1,0 +1,32 @@
+/* HZ Deep Search: same colours as the dashboard (src/styles/main.css), experimental accent in violet. */
+:root { --bg: #f6f8f5; --surface: #fff; --ink: #14211f; --heading: #0b3b32; --muted: #66736f; --line: #d9e1de;
+  --violet: #6956c5; --violet-soft: #ece9fb; --red: #bf3e36; --green: #147a68;
+  font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+.hzd-header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.hzd-header h1 { margin: 0; font-size: 22px; color: var(--heading); }
+.hzd-back { color: var(--green); font-weight: 600; text-decoration: none; }
+.hzd-badge { padding: 4px 10px; border-radius: 999px; background: var(--violet-soft); color: var(--violet); font-weight: 700; font-size: 13px; }
+#hzdLang { margin-left: auto; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+main, .hzd-lock { max-width: 1100px; margin: 0 auto; padding: 16px; }
+.hzd-lock { max-width: 380px; margin-top: 48px; display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.hzd-lock input, .hzd-lock button { padding: 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 16px; }
+.hzd-lock button { background: var(--heading); color: #fff; font-weight: 700; cursor: pointer; }
+.hzd-error { color: var(--red); margin: 0; }
+.hzd-notice { padding: 12px 14px; border-left: 4px solid var(--violet); background: var(--violet-soft); border-radius: 6px; }
+section h2 { color: var(--heading); font-size: 18px; }
+.hzd-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+.hzd-card h3 { margin: 0 0 6px; }
+.hzd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.hzd-grid dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 14px; }
+.hzd-grid dt { color: var(--muted); }
+.hzd-grid dd { margin: 0; font-variant-numeric: tabular-nums; }
+.hzd-card h4 { margin: 12px 0 6px; color: var(--heading); font-size: 15px; }
+table.hzd-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.hzd-table th, .hzd-table td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.hzd-ok { color: var(--green); font-weight: 600; }
+.hzd-no { color: var(--muted); }
+.hzd-card img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.hzd-small { color: var(--muted); font-size: 13px; }
+[hidden] { display: none !important; }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>HZ Deep Search – Kwarves (experimentell)</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="./src/hzDeep/hzDeep.css" />
+  </head>
+  <body>
+    <header class="hzd-header">
+      <a class="hzd-back" href="./index.html" data-t="back">Zurück zum Dashboard</a>
+      <h1 data-t="title">HZ Deep Search</h1>
+      <span class="hzd-badge" data-t="badge">Experimenteller Forschungsbereich</span>
+      <select id="hzdLang" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="fr">FR</option></select>
+    </header>
+    <form id="hzdLock" class="hzd-lock">
+      <h2 data-t="lockTitle">Geschützter Bereich</h2>
+      <p data-t="lockText">Bitte Passwort eingeben.</p>
+      <input id="hzdPassword" type="password" autocomplete="current-password" aria-label="Passwort" />
+      <button type="submit" data-t="open">Öffnen</button>
+      <p id="hzdError" class="hzd-error" hidden data-t="wrong">Passwort falsch.</p>
+    </form>
+    <main id="hzdContent" hidden>
+      <p class="hzd-notice" data-t="notice"></p>
+      <section><h2 data-t="objects"></h2><div id="hzdTargets"></div></section>
+      <section><h2 data-t="methods"></h2><div id="hzdMethods"></div></section>
+    </main>
+    <script type="module" src="./src/hzDeep/main.js"></script>
+  </body>
+</html>

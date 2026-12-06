@@ -75,7 +75,7 @@ button {
 }
 
 .brand,
-.nav button,
+.nav .nav-link-experimental, .nav button ,
 .sidebar-button,
 .metric-line,
 .chip,
@@ -117,7 +117,7 @@ button {
   font-size: 12px;
 }
 
-.nav button,
+.nav .nav-link-experimental, .nav button ,
 .sidebar-button {
   gap: 10px;
   width: 100%;
@@ -131,8 +131,8 @@ button {
   font-weight: 680;
 }
 
-.nav button.active,
-.nav button:hover,
+.nav .nav-link-experimental.active, .nav button.active ,
+.nav .nav-link-experimental:hover, .nav button:hover ,
 .sidebar-button:hover {
   background: rgba(255, 255, 255, 0.09);
   color: #ffffff;
@@ -3187,7 +3187,7 @@ td .final-decision-badge {
 
 /* ========== Scientific dashboard polish ========== */
 
-.nav button,
+.nav .nav-link-experimental, .nav button ,
 .sidebar-button,
 .button,
 .small-button,
@@ -3390,7 +3390,7 @@ th {
     width: 100%;
   }
 
-  .nav button,
+  .nav .nav-link-experimental, .nav button ,
   .sidebar-button {
     justify-content: center;
   }
@@ -3411,7 +3411,7 @@ th {
     overflow-x: auto;
   }
 
-  .nav button {
+  .nav .nav-link-experimental, .nav button {
     min-height: 40px;
     padding: 7px 8px;
     font-size: 12px;
@@ -3473,7 +3473,7 @@ th {
     grid-auto-columns: minmax(68px, 1fr);
   }
 
-  .nav button {
+  .nav .nav-link-experimental, .nav button {
     gap: 5px;
     padding: 7px 6px;
   }
@@ -5304,7 +5304,7 @@ canvas {
   }
 
   .brand > div:last-child,
-  .nav button span,
+  .nav .nav-link-experimental span, .nav button span ,
   .sidebar-button span,
   .sidebar-note {
     display: none;
@@ -5315,7 +5315,7 @@ canvas {
     width: 100%;
   }
 
-  .nav button,
+  .nav .nav-link-experimental, .nav button ,
   .sidebar-button {
     justify-content: center;
     padding-left: 0;
@@ -6166,3 +6166,6 @@ tr.darkgreen {
     display: none;
   }
 }
+
+/* HZ Deep Search link in the sidebar: same look as the nav buttons, experimental accent */
+.nav .nav-link-experimental { display: flex; align-items: center; text-decoration: none; border-top: 1px dashed rgba(255, 255, 255, 0.18); margin-top: 6px; }
