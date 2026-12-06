@@ -10,6 +10,14 @@ points (investigationStatus COMPLETED_FALSE_POSITIVE); the local measurements st
   - `python3 main/manual_verdicts.py` applies it to the published dashboard files right away
     (summary, candidate details, colour counts). Running it twice changes nothing.
 """
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Manuelle Entscheidungen zu einzelnen Signalen (Datei main/data/manual_verdicts.json), z. B. ‚TIC 73010588
+# ist ein Kontaktdoppelstern‘ oder die 43 Doppelsterne aus der Kurzperioden-Prüfung. Eine Entscheidung gilt
+# für Stern + Periode (auch halbe und doppelte Periode). Sie setzt das Signal auf Fehlalarm (FP, rot), Evidenz
+# 0, archiviert, mit Begründung in drei Sprachen; die Messwerte bleiben erhalten. Wirkt automatisch bei jedem
+# Matrixlauf; dieses Skript wendet sie zusätzlich sofort auf die veröffentlichten Dashboard-Dateien an.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import json
@@ -25,6 +33,7 @@ CLASS = {'FALSE_POSITIVE': 'MANUAL_FALSE_POSITIVE'}
 PERIOD_TOLERANCE = 0.01
 
 
+# [de] Liest die Entscheidungen einmal ein und merkt sie sich.
 @lru_cache(maxsize=4)
 def load(path: Path = VERDICTS) -> tuple[dict, ...]:
     if not path.is_file():
@@ -32,6 +41,8 @@ def load(path: Path = VERDICTS) -> tuple[dict, ...]:
     return tuple(json.loads(path.read_text(encoding='utf-8')).get('verdicts') or [])
 
 
+# [de] Gibt die Entscheidung für Stern + Periode zurück (Toleranz 1 %, auch halbe oder doppelte Periode) oder
+# None.
 def find(tic: Any, period: Any, path: Path = VERDICTS) -> dict | None:
     """The verdict for this TIC and signal period, or None."""
     try:
@@ -47,10 +58,12 @@ def find(tic: Any, period: Any, path: Path = VERDICTS) -> dict | None:
     return None
 
 
+# [de] Die Felder einer Entscheidung, die im Dashboard angezeigt werden.
 def record(verdict: dict) -> dict:
     return {k: verdict.get(k) for k in ('verdict', 'cause', 'periodDays', 'decidedAt', 'decidedBy', 'textDe', 'textEn', 'textFr', 'evidence')}
 
 
+# [de] Status, Farbe und Klasse, die eine Entscheidung setzt: FP, rot, MANUAL_FALSE_POSITIVE.
 def decision(verdict: dict) -> tuple[str, str, str]:
     return 'FP', 'RED', CLASS[verdict['verdict']]
 
@@ -61,12 +74,15 @@ COLOR = {'RED': 'red'}
 LABEL = {'RED': 'Rot'}
 
 
+# [de] Bereinigt die Anzeige-Etiketten: alte Bewertungsetiketten raus, FP und die neue Klasse rein.
 def _labels(labels: list, klass: str) -> list:
     rest = [x for x in labels or [] if x not in ('SPC', 'SPC_ART', 'NEEDS_MORE_DATA', 'FP', 'IGNORE')
             and not str(x).startswith(('NATIVE_', 'CATALOGUE_', 'MANUAL_'))]
     return sorted({klass, 'FP', *rest})
 
 
+# [de] Wendet eine Entscheidung auf die Detaildatei eines Kandidaten an: Status, Farbe, Begründung, nächster
+# Schritt, Evidenz 0, archiviert, Endentscheidung neu.
 def apply_detail(detail: dict, verdict: dict) -> dict:
     from merge_candidate_analyses import canonical_final_decision
     status, color, klass = decision(verdict)
@@ -103,6 +119,7 @@ SUMMARY_FIELDS = ('status', 'matrixStatus', 'matrixColor', 'matrixClass', 'color
                   'investigationStatus', 'researchEligible', 'candidateAssessment', 'vvtStatus', 'nextChecks')
 
 
+# [de] Zählt die Farben (grün, gelb, rot) in der Übersicht neu, damit Kacheln und Baumansicht stimmen.
 def recount(summary: dict) -> None:
     candidates = summary.get('candidates') or []
     counts = {c: sum(1 for x in candidates if x.get('color') == c) for c in ('green', 'yellow', 'red')}
@@ -115,6 +132,8 @@ def recount(summary: dict) -> None:
                     child['count'] = counts[names[child['label']]]
 
 
+# [de] Wendet alle Entscheidungen auf die veröffentlichten Dateien an (Übersicht und Details). Zweimal
+# ausführen ändert nichts.
 def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
     summary_path = dashboard / 'candidates-summary.json'
     summary = json.loads(summary_path.read_text(encoding='utf-8'))

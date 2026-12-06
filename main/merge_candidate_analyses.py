@@ -1,4 +1,12 @@
 """Join analysis provenance and review gates without averaging unrelated scores."""
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Führt alle Zusatzanalysen eines Kandidaten zur Endentscheidung zusammen (Analyse-Integration): native
+# Neubewertung, Gaia-Astrometrie und -Begleiter, Pixelanalysen, Katalogabgleich, RV, Einzeltransits, manuelle
+# Entscheidungen usw. Grundsatz: Punktzahlen verschiedener Analysen werden nicht gemittelt. Ungünstige Befunde
+# einer Zusatzanalyse blockieren Grün, gute Punktzahlen löschen keine Risiken. Jede Quelle hat einen Status
+# (CURRENT, STALE = veraltet, NOT_COMPUTED) über Fingerabdrücke ihrer Eingangsdaten.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 
 import csv
@@ -22,11 +30,15 @@ SOURCE_NAMES = ("level2", "level4", "level5", "evidence", "gp_bic", "full_fits",
 LEGACY_PHOTOMETRY = {'level2','level4','level5','evidence','gp_bic','full_fits','tls_artifact','ttv','spc_assessment','focused_followup','hz_followup','hz_deep'}
 
 
+# [de] Fingerabdruck (Hash) aller Quellen außer der Gaia-Begleiterprüfung; ändert sich irgendeine Quelle, gilt
+# die Begleiterprüfung als veraltet.
 def analysis_sources_fingerprint(sources):
     parents = {k: v for k, v in sources.items() if k != 'gaia_companion'}
     return hashlib.sha256(json.dumps(parents, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 
 
+# [de] Endgültige Entscheidung im Dashboard-Format aus der integrierten Entscheidung (Status, Aktion,
+# Begründung); archivierte Signale bekommen die passende Abschlussaktion.
 def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, next_step: str) -> dict:
     decision = integration.get("decision") or {}
     if not decision:
@@ -46,6 +58,8 @@ def canonical_final_decision(diagnostic: dict, integration: dict, reason: str, n
             "next_action": action, "suggestedAction": next_step, "check_tree": tree}
 
 
+# [de] Fingerabdruck der Eingangsdaten eines Kandidaten (Periode, Epoche, Gaia-ID ...), um veraltete Analysen
+# zu erkennen.
 def input_fingerprint(candidate: dict, records: dict) -> str:
     curve = Path(candidate.get("lightcurve_dir") or "")
     payload = {"candidate": dict(candidate), "sources": records, "assessmentPolicy": policy_hash(),
@@ -75,6 +89,8 @@ def path_label(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
 
 
+# [de] Liest jede Analysequelle einmal ein; bei mehreren Läufen gewinnt das neueste Ergebnis, auch wenn es
+# erfolglos war.
 def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     """Read each source once. Newest results win, including unsuccessful results."""
     sources: dict[int, dict[str, dict]] = {}
@@ -205,6 +221,8 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     return sources
 
 
+# [de] Ist eine Analyse noch aktuell? Vergleicht ihren gespeicherten Fingerabdruck mit den aktuellen
+# Eingangsdaten und gibt die Gründe zurück, warum sie veraltet ist.
 def freshness(record: dict, candidate: dict) -> list[str]:
     data = record["data"]
     if "database_snapshot" in data:
@@ -242,6 +260,9 @@ def freshness(record: dict, candidate: dict) -> list[str]:
     return reasons
 
 
+# [de] Kern der Zusammenführung für einen Kandidaten: alle Quellen mit Status, Kennzeichen und Wirkung
+# sammeln, Katalogabgleich (bestätigter Planet → archivieren), manuelle Entscheidungen (Fehlalarm →
+# archivieren), Prüfhinweise, und daraus Status, Farbe, Klasse und Punktzahl der Endentscheidung bilden.
 def integrate(base: dict, candidate: dict, records: dict[str, dict]) -> dict:
     """Adverse supplemental findings gate green; positive scores never erase risks."""
     source_rows = {}

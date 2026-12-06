@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
 """Single supported entry point for QC-gated, original-data reassessments."""
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Einstiegspunkt der Neubewertung: der einzige unterstützte Weg, alle Kandidaten neu aus den Original-TESS-
+# Daten zu bewerten. Er führt 18 Stufen nacheinander aus und bricht bei der ersten fehlerhaften Stufe ab. Jede
+# Stufe schreibt ein eigenes Log in den Laufordner reports/reassessment_v3/<Datum_Uhrzeit>/, status.json zeigt
+# den Fortschritt.
+# --------------------------------------------------------------------------------------
 import argparse,json,os,re,subprocess,sys
 from datetime import datetime
 from pathlib import Path
@@ -7,12 +14,15 @@ from candidate_lifecycle import active_targets
 
 SCRIPTS=Path(__file__).resolve().parents[1];ROOT=SCRIPTS.parent
 
+# [de] Liest die TIC-Nummer aus dem Dateinamen einer Original-Lichtkurve (SPOC oder TESS-SPOC).
 def product_tic(name):
     """TIC of an original light curve: SPOC (...-s0006-0000000029629659-...) or TESS-SPOC HLSP (..._0000000029629659-s0033_...)."""
     match=re.search(r's\d{4}-(\d{16})-',name) or re.search(r'(\d{16})-s\d{4}',name)
     return int(match[1]) if match else None
 
 
+# [de] Alle aktiven TIC-Nummern der Datenbank (archivierte bestätigte Planeten und Fehlalarme ausgenommen),
+# auch frisch aus dem Survey übernommene Sterne.
 def matrix_targets(db=None):
     """Active TICs of the matrix itself, so stars just taken over (survey import) are included."""
     import sqlite3
@@ -22,6 +32,14 @@ def matrix_targets(db=None):
     return {r['TIC'] for r in active_targets(rows)}
 
 
+# [de] Ablauf:
+# 1. Inventar: sucht zu jedem aktiven Stern alle Original-Lichtkurven (lightkurve-Cache und tess_fits). Fehlt
+# zu einem Stern jede Datei, bricht der Lauf ab.
+# 2. Stufen: Qualitätskontrolle vorher, Neubewertung (reassess_v3), Ergebnisse in die Datenbank,
+# Lichtkurvenbilder, HZ-Klassen, Matrix, Dashboard-Daten, Veröffentlichungsstufen (RV-Machbarkeit, DACE,
+# Erdähnlichkeit, Einzeltransit-Suche, Gaia DR4, PLATO, FFI, TESS-Wiederbeobachtung, Survey-Treffer) und am
+# Ende die wissenschaftliche Qualitätskontrolle.
+# 3. Jede Stufe läuft als eigener Prozess; Ergebnis PASS/FAIL steht in status.json.
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',type=Path,default=ROOT/'reports/reassessment_v3'/datetime.now().strftime('%Y%m%d_%H%M%S'))

@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Build the automatic candidate decision matrix."""
 
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Baut die Entscheidungsmatrix: Für jeden Kandidaten werden Messgrößen aus der Lichtkurve gesammelt
+# (Transitzahl, Tiefenstabilität, Form, gerade/ungerade Transits, Nebenminimum, SAP gegen PDCSAP, Datenlücken,
+# Sternrotation), daraus Punkte vergeben (score_components), und eine Entscheidung getroffen (decide): SPC
+# (grün, Kandidat), SPC_ART (gelb, Prüfung nötig), NEEDS_MORE_DATA (violett, mehr Transits abwarten), FP (rot,
+# Fehlalarm) oder IGNORE (grau). Ergebnis geht in die Datenbanktabelle candidate_matrix, als CSV, Markdown und
+# HTML. Danach führt merge_candidate_analyses.py alle Zusatzanalysen dazu.
+# --------------------------------------------------------------------------------------
+
 from __future__ import annotations
 
 import argparse
@@ -128,6 +137,7 @@ FIELDS = [
 ]
 
 
+# [de] Kommandozeilen-Optionen.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Build automatic candidate status/color matrix.")
     parser.add_argument("--limit", type=int, default=None)
@@ -191,6 +201,7 @@ def robust_median(values: list[float]) -> float | None:
     return (clean[midpoint - 1] + clean[midpoint]) / 2.0
 
 
+# [de] Robuste Streuung einer Messreihe (unempfindlich gegen Ausreißer).
 def robust_scatter(values: list[float]) -> float | None:
     clean = [value for value in values if finite(value)]
     if not clean:
@@ -212,6 +223,7 @@ def centered_phase_days(time: float, period: float, t0: float) -> float:
     return ((time - t0 + 0.5 * period) % period) - 0.5 * period
 
 
+# [de] Liest die Messpunkte einer Lichtkurven-CSV.
 def load_lightcurve_points(path_text: str) -> tuple[list[float], list[float]]:
     path = Path(str(path_text or ""))
     if not path.is_absolute():
@@ -239,6 +251,7 @@ def median(values: list[float]) -> float:
     return result if result is not None else float("nan")
 
 
+# [de] Übersetzt Formkennzahlen in einen Formstatus (klar, unklar, V-förmig ...).
 def classify_transit_shape_status(metrics: dict[str, Any]) -> str:
     status = str(metrics.get("shape_status") or "").upper()
     if status == "OK":
@@ -254,6 +267,7 @@ def classify_transit_shape_status(metrics: dict[str, Any]) -> str:
     return "NOT_COMPUTED"
 
 
+# [de] Formpunktzahl aus den Kennzahlen der gefalteten Lichtkurve.
 def shape_score_from_metrics(metrics: dict[str, Any]) -> float | None:
     status = classify_transit_shape_status(metrics)
     shape_snr = safe_float(metrics.get("shape_snr"))
@@ -292,6 +306,8 @@ def folded_lc_quality_from_metrics(metrics: dict[str, Any]) -> str:
     return "UNCLEAR"
 
 
+# [de] Wie V-förmig ist der Transit? Ein V statt eines flachen Bodens deutet auf einen streifenden
+# Doppelstern.
 def v_shape_score_from_metrics(metrics: dict[str, Any], row: sqlite3.Row) -> float | None:
     secondary_ratio = safe_float(metrics.get("secondary_ratio_measured"))
     duration_fraction = safe_float(row["duration_fraction"])
@@ -305,6 +321,7 @@ def v_shape_score_from_metrics(metrics: dict[str, Any], row: sqlite3.Row) -> flo
     return round(score, 3)
 
 
+# [de] Formprobleme, die eine grüne Einstufung verhindern.
 def shape_blocking_issues(metrics: dict[str, Any]) -> list[str]:
     status = classify_transit_shape_status(metrics)
     source = str(metrics.get("transit_shape_source") or "")
@@ -319,6 +336,7 @@ def shape_blocking_issues(metrics: dict[str, Any]) -> list[str]:
     return []
 
 
+# [de] Faltet die Lichtkurve mit der Periode und misst die Transitform (Boden, Flanken, Symmetrie, V-Form).
 def measure_folded_lc_shape(row: sqlite3.Row, level2: dict[str, str]) -> dict[str, Any]:
     raw_status = str(level2.get("shape_status") or "").upper()
     if raw_status:
@@ -453,6 +471,8 @@ def rel_project(path: Path) -> str:
         return str(path)
 
 
+# [de] Sind die Tiefen der einzelnen Transits gleich (stabil) oder schwanken sie (Hinweis auf Systematik oder
+# Doppelstern)?
 def classify_depth_stability_from_single_transits(stats: dict[str, Any]) -> str:
     visible_count = safe_int(stats.get("visible_transit_count"))
     min_ratio = safe_float(stats.get("min_depth_ratio"))
@@ -470,6 +490,7 @@ def classify_depth_stability_from_single_transits(stats: dict[str, Any]) -> str:
     return "STABLE"
 
 
+# [de] Lädt vorhandene Einzeltransit-Messungen (Tabellen und Bilder) aus früheren Detailauswertungen.
 def load_level5_single_transit_data(root: Path = LEVEL5_SINGLE_TRANSIT_ROOT) -> dict[int, dict[str, Any]]:
     """Persist already materialized Level-5 single-transit CSV/PNG outputs."""
     data: dict[int, dict[str, Any]] = {}
@@ -545,6 +566,7 @@ def missing_level5_single_transit_data() -> dict[str, Any]:
     return {"statistics": stats, "events": []}
 
 
+# [de] Liest alle Kandidaten aus der Datenbank.
 def load_candidates(conn: sqlite3.Connection, limit: int | None, tic: int | None) -> list[sqlite3.Row]:
     query = "SELECT * FROM candidates_v2"
     params: list[Any] = []
@@ -575,6 +597,8 @@ def parse_med_gap(summary: str) -> float:
     return safe_float(match.group(1)) if match else float("nan")
 
 
+# [de] Vergleich gerader und ungerader Transits: Sind sie unterschiedlich tief, ist es vermutlich ein
+# Doppelstern mit doppelter Periode.
 def odd_even_result(row: sqlite3.Row, level5: dict[str, str]) -> str:
     # Prefer newer Level5 measurements over older DB flags. With only a few
     # transits, the historical odd/even flag can be too aggressive.
@@ -598,6 +622,8 @@ def odd_even_result(row: sqlite3.Row, level5: dict[str, str]) -> str:
     return "UNKNOWN"
 
 
+# [de] Gibt es bei Phase 0,5 ein Nebenminimum? Dann leuchtet der verdeckte Körper selbst, also eher ein Stern
+# als ein Planet.
 def secondary_eclipse(row: sqlite3.Row, level2: dict[str, str], level5: dict[str, str]) -> str:
     # Level5 is the newest dedicated secondary scan, so let it override older
     # database flags when it exists.
@@ -632,6 +658,7 @@ def transit_shape(level2: dict[str, str], row: sqlite3.Row) -> str:
     return classify_transit_shape_status(measure_folded_lc_shape(row, level2))
 
 
+# [de] Tiefenstabilität aus den Einzeltransits.
 def depth_stability(row: sqlite3.Row, level5: dict[str, str]) -> str:
     if boolish(row["fp_scatter_flag"]):
         return "UNSTABLE"
@@ -652,6 +679,7 @@ def depth_stability(row: sqlite3.Row, level5: dict[str, str]) -> str:
     return "UNKNOWN"
 
 
+# [de] Liegen Transits nahe an Datenlücken (dort entstehen leicht falsche Einbrüche)?
 def data_gap_risk(row: sqlite3.Row) -> str:
     med_gap = parse_med_gap(row["sector_quality_summary"])
     clean = safe_int(row["clean_sector_count"])
@@ -669,6 +697,7 @@ def data_gap_risk(row: sqlite3.Row) -> str:
     return "UNKNOWN"
 
 
+# [de] Liegen Transits nahe am Rand eines TESS-Sektors (Systematik-Risiko)?
 def sector_edge_risk(row: sqlite3.Row, level5: dict[str, str]) -> str:
     visible = safe_int(row["visible_transits"])
     transits = safe_int(row["transit_count"])
@@ -683,6 +712,7 @@ def sector_edge_risk(row: sqlite3.Row, level5: dict[str, str]) -> str:
     return "UNKNOWN"
 
 
+# [de] Könnte die wahre Periode die Hälfte oder das Doppelte sein?
 def period_alias_risk(row: sqlite3.Row) -> str:
     period = safe_float(row["best_period"])
     if not finite(period) or period <= 0:
@@ -698,6 +728,7 @@ def period_alias_risk(row: sqlite3.Row) -> str:
     return "LOW"
 
 
+# [de] Risiko durch Sternrotation oder Flecken, die Einbrüche vortäuschen.
 def rotation_risk(row: sqlite3.Row) -> str:
     notes = str(row["notes"] or "").upper()
     if "ACTIVE" in notes or "ROTATION" in notes:
@@ -707,6 +738,9 @@ def rotation_risk(row: sqlite3.Row) -> str:
     return "UNKNOWN"
 
 
+# [de] Punktevergabe in sieben Bereichen: Transitstabilität (bis 20), SAP/PDCSAP-Übereinstimmung (20),
+# gerade/ungerade (15), Datenfenster (15), Form (10), Sternaktivität (10), Nachbeobachtbarkeit (10). Ein
+# Nebenminimum begrenzt die Nachbeobachtungspunkte.
 def score_components(metrics: dict[str, Any]) -> dict[str, int]:
     n_transits = safe_int(metrics["n_transits"])
     n_sectors = safe_int(metrics["n_sectors"])
@@ -763,6 +797,7 @@ def score_components(metrics: dict[str, Any]) -> dict[str, int]:
     }
 
 
+# [de] Kurzer Text, was eine Gesamtpunktzahl bedeutet.
 def score_interpretation(score: int) -> str:
     if score >= 90:
         return "SPC_STRONG"
@@ -775,6 +810,10 @@ def score_interpretation(score: int) -> str:
     return "FP"
 
 
+# [de] Die Entscheidungsregeln der Matrix, der Reihe nach: neue Suche ohne Signal → gelb; weniger als 3
+# Transits → grau (IGNORE); 3–4 Transits → violett (mehr Daten abwarten); gerade/ungerade auffällig,
+# Nebenminimum oder starke V-Form → rot (FP); SAP/PDCSAP-Widerspruch, instabile Tiefe, Lücken- oder Randrisiko
+# → gelb; erst wenn alles sauber ist und mindestens 5 Transits vorliegen → grün (SPC).
 def decide(metrics: dict[str, Any], components: dict[str, int]) -> tuple[str, str, str, str, str]:
     reasons: list[str] = []
     n_transits = safe_int(metrics["n_transits"])
@@ -846,6 +885,7 @@ def decide(metrics: dict[str, Any], components: dict[str, int]) -> tuple[str, st
     return status, color, extended, interpretation, " ".join(reasons)
 
 
+# [de] Feinere Klasse für die Anzeige (z. B. NATIVE_SIGNAL_REVIEW).
 def extended_class(status: str, interpretation: str, metrics: dict[str, Any]) -> str:
     if metrics.get("reassessment_no_signal"):
         return "SPC_ART"
@@ -870,6 +910,7 @@ def extended_class(status: str, interpretation: str, metrics: dict[str, Any]) ->
     return "IGNORE"
 
 
+# [de] Empfohlener nächster Schritt als Text.
 def next_step(status: str, metrics: dict[str, Any]) -> str:
     if metrics.get("reassessment_no_signal"):
         return "Kein Signal in aktueller Neusuche; Ephemeride und Datenabdeckung manuell pruefen."
@@ -894,6 +935,8 @@ def next_step(status: str, metrics: dict[str, Any]) -> str:
     return "Manuell pruefen."
 
 
+# [de] Stellt die komplette Matrixzeile eines Kandidaten zusammen: Messgrößen, Punkte, Entscheidung,
+# Begründung.
 def build_row(
     row: sqlite3.Row,
     level2: dict[str, str],
@@ -982,6 +1025,7 @@ def build_row(
     return out
 
 
+# [de] Legt die Datenbanktabelle candidate_matrix an bzw. ergänzt fehlende Spalten.
 def ensure_table(conn: sqlite3.Connection) -> None:
     conn.execute(
         """
@@ -1100,6 +1144,7 @@ def ensure_table(conn: sqlite3.Connection) -> None:
             conn.execute(f"ALTER TABLE candidate_matrix ADD COLUMN {column} {column_type}")
 
 
+# [de] Schreibt alle Matrixzeilen in die Datenbank.
 def write_db(conn: sqlite3.Connection, rows: list[dict[str, Any]]) -> None:
     ensure_table(conn)
     fields = [field for field in FIELDS if field != "tic_id"]
@@ -1117,6 +1162,7 @@ def write_db(conn: sqlite3.Connection, rows: list[dict[str, Any]]) -> None:
     conn.commit()
 
 
+# [de] Schreibt die Matrix als CSV.
 def write_csv_output(rows: list[dict[str, Any]]) -> None:
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
     with MATRIX_CSV.open("w", newline="", encoding="utf-8") as handle:
@@ -1125,6 +1171,7 @@ def write_csv_output(rows: list[dict[str, Any]]) -> None:
         writer.writerows(rows)
 
 
+# [de] Schreibt einen lesbaren Bericht als Markdown.
 def write_markdown(rows: list[dict[str, Any]]) -> None:
     counts = Counter(row["status_color"] for row in rows)
     status_counts = Counter(row["status"] for row in rows)
@@ -1171,6 +1218,7 @@ def write_markdown(rows: list[dict[str, Any]]) -> None:
     MATRIX_MD.write_text("\n".join(lines), encoding="utf-8")
 
 
+# [de] Schreibt einen lesbaren Bericht als HTML.
 def write_html(rows: list[dict[str, Any]]) -> None:
     rows_sorted = sorted(rows, key=lambda row: (COLOR_ORDER.get(row["status_color"], 99), -safe_float(row["evidence_score"]), row["tic_id"]))
     style = """
@@ -1231,6 +1279,7 @@ def write_html(rows: list[dict[str, Any]]) -> None:
 COLOR_ORDER = {"GREEN": 0, "YELLOW": 1, "PURPLE": 2, "RED": 3, "GRAY": 4}
 
 
+# [de] Verknüpft Kandidaten mit Farbordnern (optional, mit --no-color-index übersprungen).
 def link_color_index(rows: list[dict[str, Any]]) -> None:
     for folder in COLOR_FOLDERS.values():
         path = COLOR_INDEX_ROOT / folder
@@ -1256,6 +1305,7 @@ def link_color_index(rows: list[dict[str, Any]]) -> None:
         os.symlink(target.resolve(), link, target_is_directory=target.is_dir())
 
 
+# [de] Ablauf: Kandidaten laden, je Kandidat Matrixzeile bauen, Datenbank und Berichte schreiben.
 def main() -> int:
     args = parse_args()
     updated_at = datetime.now().isoformat(timespec="seconds")

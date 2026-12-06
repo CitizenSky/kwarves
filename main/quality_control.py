@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
 """Scientific release gate and monthly QC, independent of the private database."""
+
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Wissenschaftliche Freigabeprüfung (Qualitätskontrolle): läuft vor und nach jeder Neubewertung und vor jeder
+# Veröffentlichung auf GitHub. Sie prüft, ob die Auswertung noch richtig rechnet, unabhängig von der privaten
+# Datenbank: künstliche Transits müssen gefunden werden, bekannte bestätigte Planeten müssen mit unveränderten
+# Originaldaten wiedergefunden werden, und die veröffentlichten Daten müssen in sich stimmig sein. Schlägt
+# etwas fehl, wird nichts veröffentlicht.
+# --------------------------------------------------------------------------------------
 from __future__ import annotations
 import argparse,hashlib,json,sys,subprocess,urllib.parse,urllib.request
 from datetime import datetime,timezone
@@ -12,6 +20,8 @@ from validation_checks import assess_with_checks, checks_for
 SCRIPTS=Path(__file__).resolve().parents[1]
 
 
+# [de] 16 künstliche Lichtkurven mit eingesetzten Transits und Sternschwankung: Das Aufbereiten darf die
+# Transittiefe nicht zerstören, und die Bewertung muss die Transits erkennen.
 def synthetic_checks():
     checks=[];t=np.arange(0,27,1/720)
     for seed in range(16):
@@ -38,6 +48,8 @@ def synthetic_checks():
     return checks
 
 
+# [de] Bestätigte Planeten als Kontrollen: lädt ihre eingefrorenen Original-Lichtkurven (Prüfsumme muss
+# stimmen) und prüft, dass die Bewertung sie wie gespeichert wiederfindet.
 def native_checks(cache):
     products=json.loads((SCRIPTS/'special/audits/confirmed_controls/products.json').read_text())
     controls={c['tic']:c for c in json.loads((SCRIPTS/'dashboard/matrix-calibration-audit.json').read_text())['controls']}
@@ -60,6 +72,7 @@ def native_checks(cache):
     return checks
 
 
+# [de] Zurückgehaltene bestätigte Planeten (nie zum Einstellen benutzt) als unabhängige Probe.
 def holdout_checks(cache):
     controls=json.loads((SCRIPTS/'special/audits/confirmed_controls/holdout_products.json').read_text())
     checks=[]
@@ -77,6 +90,8 @@ def holdout_checks(cache):
     return checks
 
 
+# [de] Prüft die veröffentlichten Daten: gleiche Auswertungsversion für alle, keine doppelten Sterne, Dateien
+# vorhanden, Pflichtfelder gesetzt.
 def data_checks():
     summary=json.loads((SCRIPTS/'dashboard/candidates-summary.json').read_text());candidates=summary['candidates']
     current_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
@@ -133,6 +148,8 @@ def data_checks():
     return checks
 
 
+# [de] Führt die gewählten Prüfungen aus und schreibt das Ergebnis nach dashboard/quality-control-latest.json;
+# bei einem Fehler endet es mit Fehlercode, und die Pipeline veröffentlicht nicht.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--native',action='store_true')
     parser.add_argument('--cache',type=Path,default=Path('/private/tmp/astro-qc-native'))

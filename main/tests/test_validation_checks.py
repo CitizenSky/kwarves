@@ -14,7 +14,10 @@ DASHBOARD = MAIN.parent / 'dashboard'
 def _first_active():
     """A published active candidate with a native transit hypothesis (real file structure)."""
     summary = json.loads((DASHBOARD / 'candidates-summary.json').read_text(encoding='utf-8'))
-    return next(c['tic'] for c in summary['candidates'] if c.get('investigationStatus') == 'ACTIVE' and c.get('color') == 'yellow')
+    # short period: the synthetic records below cover two sectors, which can only rule out rotation for
+    # periods up to about one sector (a long-period star would correctly stay NOT_VALIDATED)
+    return next(c['tic'] for c in summary['candidates'] if c.get('investigationStatus') == 'ACTIVE' and c.get('color') == 'yellow'
+                and 0 < float(c.get('signalPeriodDays') or c.get('period') or 0) < 10)
 
 
 TIC = _first_active()

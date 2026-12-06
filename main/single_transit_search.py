@@ -21,6 +21,16 @@ Input: an inventory JSON (TIC -> list of SPOC FITS paths, as for reassess_v3.py)
 ``--fetch`` to download SPOC light curves from MAST.
 """
 
+# ---- Überblick (deutsch) ------------------------------------------------------------
+# Einzeltransit-Suche: findet einzelne Transits ohne vorher eine Periode zu kennen. Die periodische Suche
+# (BLS) braucht mehrere Transits; Planeten in der HZ von K-Zwergen (80 bis 300 Tage) zeigen in TESS aber oft
+# nur einen oder zwei. Ablauf: (1) Box-Filter über die Zeit, Rauschen je Sektor aus der eigenen Messreihe
+# kalibriert, (2) jedes Ereignis mit einer unabhängigen lokalen Anpassung bestätigen und auf Warnzeichen
+# prüfen (SAP gegen PDCSAP, Datenlücke, korreliertes Rauschen), (3) aus der Dauer und den Lücken ableiten,
+# welche Perioden überhaupt möglich sind, (4) HZ-Gewichte für diese Perioden. Produktiv gilt die Schwelle SNR
+# 7 (Kalibrierung in HZ Deep Search: bei Sternen mit vielen Sektoren zu niedrig).
+# --------------------------------------------------------------------------------------
+
 from __future__ import annotations
 
 import argparse
@@ -77,6 +87,7 @@ METHOD = ("Matched box filter over time with sector-calibrated noise, confirmati
 
 # ---------------------------------------------------------------- physics
 
+# [de] Welche Periode passt zu dieser Transitdauer bei einem zentralen Transit? (Kepler III mit Sterndichte.)
 def period_from_duration(duration: float, rstar: float | None, mstar: float | None) -> float | None:
     """Period [d] of a central (b=0), circular transit with this full duration [d]."""
     if not duration or not rstar or not mstar or rstar <= 0 or mstar <= 0:
@@ -85,6 +96,7 @@ def period_from_duration(duration: float, rstar: float | None, mstar: float | No
     return (duration / scale) ** 3
 
 
+# [de] Planetenradius in Erdradien aus Tiefe und Sternradius.
 def planet_radius(depth: float, rstar: float | None) -> float | None:
     if rstar is None or depth is None or depth <= 0:
         return None
@@ -93,6 +105,7 @@ def planet_radius(depth: float, rstar: float | None) -> float | None:
 
 # ---------------------------------------------------------------- light curves
 
+# [de] Baut aus Zeit- und Flusswerten ein Produkt im Format der Suche (für Tests und HZ Deep Search).
 def products_from_arrays(time: np.ndarray, flux: np.ndarray, sector: int = 0, sap: np.ndarray | None = None) -> dict:
     product = {"time": np.asarray(time, float), "flux": np.asarray(flux, float), "sector": int(sector),
                "product": f"sector_{sector}"}
@@ -101,6 +114,7 @@ def products_from_arrays(time: np.ndarray, flux: np.ndarray, sector: int = 0, sa
     return product
 
 
+# [de] Liest eine Original-SPOC-Lichtkurve und normiert sie je Sektor.
 def load_product(path: str, tic: int) -> dict:
     """Native SPOC product, normalised per sector only.
 
@@ -138,6 +152,8 @@ def _header_number(header, key: str) -> float | None:
     return value if math.isfinite(value) else None
 
 
+# [de] Warnungen für den ganzen Stern, die Einzelereignisse unzuverlässig machen: zu hell (gesättigt) oder
+# Licht vieler Nachbarsterne in der Apertur.
 def star_quality_flags(products: list[dict]) -> list[str]:
     """Star-level warnings that make single events unreliable (saturation, blended aperture)."""
     flags = []
@@ -150,6 +166,7 @@ def star_quality_flags(products: list[dict]) -> list[str]:
     return flags
 
 
+# [de] Lädt alle Original-Lichtkurven eines Sterns, je Sektor nur eine Taktung.
 def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict]]:
     """Native SPOC products, one cadence per sector (same rule as reassess_v3)."""
     products, errors, chosen = [], [], {}
@@ -165,6 +182,7 @@ def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict
     return [value[1] for _, value in sorted(chosen.items())], errors
 
 
+# [de] Lädt SPOC-Lichtkurven direkt von MAST herunter.
 def fetch_spoc_products(tic: int, folder: Path) -> list[str]:
     """Download SPOC light-curve FITS from MAST (no lightkurve dependency)."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -204,6 +222,8 @@ def _robust_sigma(values: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(values - np.median(values))))
 
 
+# [de] Schneller Box-Filter: an jeder Position Tiefe eines Kastens dieser Dauer gegen seine Umgebung, als SNR,
+# kalibriert an der Streuung aller Positionen des Sektors.
 def box_scan(time: np.ndarray, flux: np.ndarray, duration: float) -> dict[str, np.ndarray]:
     """Depth and sector-calibrated SNR of a box of this duration at every centre."""
     cadence = float(np.median(np.diff(time))) if len(time) > 1 else float("nan")
@@ -229,6 +249,7 @@ def box_scan(time: np.ndarray, flux: np.ndarray, duration: float) -> dict[str, n
     return {"center": centers, "depth": depth, "snr": snr}
 
 
+# [de] Wie korreliert ist das Rauschen neben dem Ereignis? Werte über 3 deuten auf Systematik.
 def out_of_transit_red_noise(time: np.ndarray, flux: np.ndarray, center: float, duration: float) -> float | None:
     """Scatter of duration-wide bins next to the event relative to white noise (1 = white).
 
@@ -249,6 +270,8 @@ def out_of_transit_red_noise(time: np.ndarray, flux: np.ndarray, center: float, 
     return float(_robust_sigma(means[full]) / white) if full.sum() >= 10 else float(np.std(means[full]) / white)
 
 
+# [de] Liegt eine Datenlücke dicht neben dem Ereignis? Nach Lücken entstehen oft Rampen, die wie Einbrüche
+# aussehen.
 def near_gap(time: np.ndarray, center: float, duration: float) -> bool:
     """True if a data gap lies within two durations of the event (ramp after the gap)."""
     reach = 2 * duration + CONFIG["gap_days"]
@@ -259,6 +282,7 @@ def near_gap(time: np.ndarray, center: float, duration: float) -> bool:
     return bool(edges.any() or window[0] > center - reach + CONFIG["gap_days"] or window[-1] < center + reach - CONFIG["gap_days"])
 
 
+# [de] Blendet die Transits eines bereits bekannten periodischen Signals aus.
 def mask_signal(product: dict, mask: list[dict] | None) -> dict:
     """Copy of the product without the in-transit points of a known periodic signal."""
     if not mask:
@@ -270,6 +294,9 @@ def mask_signal(product: dict, mask: list[dict] | None) -> dict:
     return {**product, **{key: product[key][keep] for key in ("time", "flux", "sap") if key in product}}
 
 
+# [de] Findet Einzelereignisse: Kandidaten aus dem Box-Filter, je eines lokal angepasst (beste Dauer), mit
+# Kennzeichen für SAP/PDCSAP-Widerspruch, Datenlücke und korreliertes Rauschen. Ereignisse ohne Kennzeichen
+# gelten als sauber.
 def find_events(products: list[dict], mask: list[dict] | None = None) -> list[dict]:
     """Transit-like single events, strongest first, confirmed by an independent local fit."""
     peaks = []
@@ -326,6 +353,7 @@ def find_events(products: list[dict], mask: list[dict] | None = None) -> list[di
 
 # ---------------------------------------------------------------- period constraints
 
+# [de] Liegt ein Zeitpunkt in ausreichend dichten Daten?
 def _covered(products: list[dict], epochs: np.ndarray, duration: float) -> np.ndarray:
     """True where an epoch has at least min_fill of its in-transit points in the data."""
     covered = np.zeros(len(epochs), bool)
@@ -343,6 +371,8 @@ def _data_span(products: list[dict]) -> tuple[float, float]:
     return (min(float(p["time"][0]) for p in products), max(float(p["time"][-1]) for p in products))
 
 
+# [de] Bei einem einzigen Transit: Welche Perioden sind möglich? Nur solche, bei denen kein anderer Transit in
+# vorhandene Daten gefallen wäre.
 def single_transit_periods(products: list[dict], transit: dict) -> np.ndarray:
     """Period grid points allowed by the data: no other epoch may fall on covered data."""
     start, end = _data_span(products)
@@ -366,6 +396,8 @@ def _excluded_by_flat_data(products: list[dict], epoch: float, reference: dict) 
     return False
 
 
+# [de] Bei zwei oder mehr Ereignissen: Perioden P = Abstand / n, bei denen alle anderen vorhergesagten
+# Transits in Lücken oder auf passende Einbrüche fallen.
 def multi_transit_aliases(products: list[dict], events: list[dict]) -> list[dict]:
     """Periods P = spacing / n that put every other epoch on a gap or on a matching dip."""
     first, last = events[0], events[-1]
@@ -389,6 +421,7 @@ def multi_transit_aliases(products: list[dict], events: list[dict]) -> list[dict
     return aliases
 
 
+# [de] Größte Gruppe von Ereignissen mit passender Tiefe und Dauer (vermutlich derselbe Planet).
 def consistent_group(events: list[dict]) -> list[dict]:
     """The largest group of events with matching depth and duration (same planet)."""
     best: list[dict] = []
@@ -404,6 +437,8 @@ def consistent_group(events: list[dict]) -> list[dict]:
 
 # ---------------------------------------------------------------- habitable zone
 
+# [de] Welcher Anteil der möglichen Perioden liegt in der HZ (konservativ, optimistisch)? Gewichtet mit
+# P^(-5/3), weil kürzere Perioden wahrscheinlicher transitieren.
 def hz_weights(periods: Iterable[float], teff: float | None, rstar: float | None, mstar: float | None) -> dict[str, Any]:
     periods = np.asarray(list(periods), float)
     if not len(periods) or not all(v and v > 0 for v in (teff, rstar, mstar)):
@@ -435,6 +470,8 @@ def _intervals(periods: np.ndarray) -> list[list[float]]:
 
 # ---------------------------------------------------------------- per star
 
+# [de] Komplette Suche für einen Stern: Ereignisse finden, Status bestimmen (kein Ereignis, nur Systematik,
+# Einzeltransit, Doppeltransit ...), mögliche Perioden und HZ-Gewichte.
 def search_star(products: list[dict], *, tic: int, teff: float | None = None, rstar: float | None = None,
                 mstar: float | None = None, mask: list[dict] | None = None) -> dict[str, Any]:
     record: dict[str, Any] = {"tic": int(tic), "version": VERSION, "status": "NO_EVENT", "events": [],
@@ -506,6 +543,7 @@ def search_star(products: list[dict], *, tic: int, teff: float | None = None, rs
 
 # ---------------------------------------------------------------- targets and CLI
 
+# [de] Sterne der veröffentlichten Kandidaten mit Sternparametern und ihrem bekannten Signal.
 def dashboard_targets(dashboard: Path) -> list[dict]:
     """Stars of the published candidates with stellar parameters and their known periodic signal."""
     from rv_feasibility import load_stellar_catalogue
@@ -529,6 +567,7 @@ def dashboard_targets(dashboard: Path) -> list[dict]:
     return targets
 
 
+# [de] Kommandozeile: Suche für alle Sterne des Inventars, Ergebnisse speichern.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--inventory", type=Path, help="JSON: TIC -> list of SPOC light-curve FITS paths")
