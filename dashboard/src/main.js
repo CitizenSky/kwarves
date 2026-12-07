@@ -1820,7 +1820,9 @@ document.addEventListener("change", async (event) => {
     showToast(tr("Gespeichert. Für alle sichtbar nach dem Deploy (etwa 5–10 Minuten).", "Saved. Visible to everyone after the deploy (about 5–10 minutes).", "Enregistré. Visible pour tous après le déploiement (environ 5–10 minutes)."));
   } catch (error) {
     if (error.status === 401 || error.status === 403 || error.status === 404) setGithubToken("");
-    showToast(tr(`Nicht gespeichert (${error.message}). Zugangsschlüssel prüfen.`, `Not saved (${error.message}). Check the token.`, `Non enregistré (${error.message}). Vérifiez le jeton.`));
+    showToast(error.status === 409
+      ? tr("Nicht gespeichert: Die Kacheldatei wurde gerade an anderer Stelle geändert. Bitte in einer Minute noch einmal wählen.", "Not saved: the tile file was just changed elsewhere. Please choose again in a minute.", "Non enregistré : le fichier des tuiles vient d’être modifié ailleurs. Réessayez dans une minute.")
+      : tr(`Nicht gespeichert (${error.message}). Zugangsschlüssel prüfen.`, `Not saved (${error.message}). Check the token.`, `Non enregistré (${error.message}). Vérifiez le jeton.`));
   }
   renderManualTiles();
   renderTable();

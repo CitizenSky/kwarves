@@ -23,7 +23,8 @@ const toBase64 = (text) => { const bytes = new TextEncoder().encode(text); let s
 const fromBase64 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), (c) => c.charCodeAt(0)));
 
 async function call(url, options = {}) {
-  const response = await fetch(url, { ...options, headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${githubToken()}`, "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });
+  // no-store: Safari otherwise reuses an old GET response, and the stale file version makes GitHub answer 409
+  const response = await fetch(url, { cache: "no-store", ...options, headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${githubToken()}`, "X-GitHub-Api-Version": "2022-11-28", ...(options.headers || {}) } });
   if (!response.ok) {
     const error = new Error(`GitHub ${response.status}`);
     error.status = response.status;
@@ -32,10 +33,10 @@ async function call(url, options = {}) {
   return response.json();
 }
 
-// Reads the current file, applies the change and commits it; retries once if someone saved in between.
+// Reads the current file, applies the change and commits it; retries up to three times on a conflict (409).
 export async function saveManualTile(tic, tileId) {
-  for (let attempt = 0; attempt < 2; attempt += 1) {
-    const current = await call(`${API}?ref=main`);
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const current = await call(`${API}?ref=main&t=${Date.now()}`);
     const payload = JSON.parse(fromBase64(current.content));
     payload.assignments = payload.assignments || {};
     if (tileId) payload.assignments[String(tic)] = tileId; else delete payload.assignments[String(tic)];
@@ -46,7 +47,8 @@ export async function saveManualTile(tic, tileId) {
         content: toBase64(JSON.stringify(payload, null, 1) + "\n") }) });
       return;
     } catch (error) {
-      if (error.status !== 409 || attempt === 1) throw error;
+      if (error.status !== 409 || attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));  // someone saved in between
     }
   }
 }
