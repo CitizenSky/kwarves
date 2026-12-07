@@ -9,7 +9,9 @@ import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSI
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
-import { githubToken, saveManualTile, setGithubToken } from './logic/githubSave.js';
+import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
+import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
+import { openToken } from './logic/adminAuth.js';
 import { draw2dMap } from './components/starMap2D.js';
 import { init3dMap, update3dData, update3dSelection, resize3d, update3dCameraZoom, map3dUnitsPerPixel } from './components/starMap3D.js';
 import { setupColorFilterControls } from './logic/colorFilterControls.js';
@@ -1621,6 +1623,7 @@ els.adminLoginForm.addEventListener("submit", async (event) => {
   }
   if (valid) {
     setAdminLoggedIn(true);
+    setSessionGithubToken(await openToken(ADMIN_GITHUB_TOKEN, user, pass));  // manual tiles: save without asking
     renderSelected();  // the manual-tile dropdown in the candidate card is admin-only
     els.adminPassInput.value = "";
     els.adminLoginHint.textContent = "";
@@ -1635,6 +1638,7 @@ els.adminLoginForm.addEventListener("submit", async (event) => {
 
 document.getElementById("adminLogout").addEventListener("click", () => {
   setAdminLoggedIn(false);
+  setSessionGithubToken(null);
   renderSelected();
   renderAdmin();
   showToast(t("toast_admin_logout"));
@@ -1793,12 +1797,11 @@ document.addEventListener("change", async (event) => {
   if (!select) return;
   const tic = Number(select.dataset.manualTileTic);
   if (!githubToken()) {
-    const token = window.prompt(tr(
-      "GitHub-Zugangsschlüssel (fein abgestuft, Repository CitizenSky/kwarves, Rechte „Contents: Read and write“). Er bleibt nur in diesem Browser.",
-      "GitHub token (fine-grained, repository CitizenSky/kwarves, permission “Contents: Read and write”). It stays in this browser only.",
-      "Jeton GitHub (à granularité fine, dépôt CitizenSky/kwarves, droit « Contents: Read and write »). Il reste uniquement dans ce navigateur."));
-    if (!token) { renderSelected(); return; }
-    setGithubToken(token);
+    showToast(tr("Speichern noch nicht eingerichtet: einmalig „npm run admin-token“ im Ordner dashboard ausführen, dann neu anmelden.",
+      "Saving is not set up yet: run “npm run admin-token” once in the dashboard folder, then log in again.",
+      "Enregistrement pas encore configuré : lancer une fois « npm run admin-token » dans le dossier dashboard, puis se reconnecter."));
+    renderSelected();
+    return;
   }
   select.disabled = true;
   try {

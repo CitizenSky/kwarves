@@ -7,8 +7,13 @@ const REPO = "CitizenSky/kwarves";
 const FILE = "dashboard/data/manual-tiles.json";
 const API = `https://api.github.com/repos/${REPO}/contents/${FILE}`;
 
+const SESSION_KEY = "kwarves_github_token_session_v1"; // decrypted after the admin login, this tab only
+
 export function githubToken() {
-  try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+  try { return sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
+}
+export function setSessionGithubToken(token) {
+  try { token ? sessionStorage.setItem(SESSION_KEY, token) : sessionStorage.removeItem(SESSION_KEY); } catch { /* private mode */ }
 }
 export function setGithubToken(token) {
   try { token ? localStorage.setItem(TOKEN_KEY, token.trim()) : localStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ }
