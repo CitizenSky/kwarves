@@ -1,4 +1,4 @@
-import { state } from '../state.js';
+import { isAdminLoggedIn, state } from '../state.js';
 import { t, tr, formatMaybe, formatFloat } from '../i18n.js';
 import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, candidateVisualClass, colorClass, publicCandidatePool, publicVisibleCandidates, top20Candidates, reasonTagList, nextCheckList, formatNumber, formatDate, formatSectorList, candidateLabel, isHabitableZoneCandidate } from '../dataLoader.js';
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
@@ -7,6 +7,8 @@ import { checkLabel, localizeText } from '../logic/displayText.js';
 import { daceRvView, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
 import { earthSimilarityView, hzAssessmentLine, hzBorderlineNote, hzDisplayLabel, hzParameterNote, hzPriorityNote, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { isHzBorderline } from '../logic/habitableZone.js';
+import { MANUAL_TILES, isPending, manualTileOf, tileLabel } from '../logic/manualTiles.js';
+
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { worklistRank } from '../logic/worklist.js';
@@ -24,6 +26,19 @@ export function candidateChip(candidate) {
 export function candidateGroupLabel(candidate) {
   if (isSpcPrepCandidate(candidate)) return tr("SPC Prep (gelb)", "SPC Prep (yellow)", "SPC Prep (jaune)");
   return colorName(candidate);
+}
+
+// Manual tile of the candidate: a badge for everybody, the dropdown only in admin mode (saving needs the
+// owner's GitHub token, see logic/githubSave.js).
+function renderManualTileControl(candidate) {
+  const current = manualTileOf(candidate.tic);
+  const tile = MANUAL_TILES.find((t) => t.id === current);
+  const badge = tile ? `<span class="pill manual-tile-pill" style="--tile:${tile.color}">${tileLabel(tile)}${isPending(candidate.tic) ? " · " + tr("wird veröffentlicht", "being published", "en publication") : ""}</span>` : "";
+  if (!isAdminLoggedIn()) return badge ? `<div class="manual-tile-row">${badge}</div>` : "";
+  const options = [`<option value="">${tr("– keine Kachel –", "– no tile –", "– aucune tuile –")}</option>`,
+    ...MANUAL_TILES.map((t) => `<option value="${t.id}"${t.id === current ? " selected" : ""}>${tileLabel(t)}</option>`)].join("");
+  return `<div class="manual-tile-row"><label>${tr("Manuelle Kachel", "Manual tile", "Tuile manuelle")}
+    <select data-manual-tile-tic="${Number(candidate.tic)}">${options}</select></label>${badge}</div>`;
 }
 
 function executiveItems(candidate) {
@@ -523,6 +538,7 @@ export function renderSelected() {
   const gaiaView = gaiaReleaseView(candidate);
   const gaiaHint = gaiaView ? gaiaView.label : "";
   els.selectedCard.innerHTML = `
+    ${renderManualTileControl(candidate)}
     ${detailLoadError ? `
       <div class="notice error-notice">
         <strong>${tr("Detaildaten konnten nicht geladen werden.", "Detail data could not be loaded.", "Les données détaillées n’ont pas pu être chargées.")}</strong>

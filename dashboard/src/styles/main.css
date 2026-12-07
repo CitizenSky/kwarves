@@ -6169,3 +6169,15 @@ tr.darkgreen {
 
 /* HZ Deep Search link in the sidebar: same look as the nav buttons, experimental accent */
 .nav .nav-link-experimental { display: flex; align-items: center; text-decoration: none; border-top: 1px dashed rgba(255, 255, 255, 0.18); margin-top: 6px; }
+
+/* Manual tiles of the project owner (components/manualTilesView.js) */
+.manual-tiles { display: contents; }
+.kpis .card.kpi-manual { font: inherit; color: inherit; text-align: left; cursor: pointer; border-top-color: var(--tile); }
+.kpis .card.kpi-manual .big-number { color: var(--tile); }
+.kpis .card.kpi-manual:hover, .kpis .card.kpi-manual:focus-visible, .kpis .card.kpi-manual.is-open { outline: 2px solid var(--tile); outline-offset: 1px; }
+.kpi-manual-list { grid-column: 1 / -1; max-height: 260px; overflow: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.kpi-manual-list table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kpi-manual-list td, .kpi-manual-list th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.manual-tile-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
+.manual-tile-row select { margin-left: 6px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.manual-tile-pill { border: 1px solid var(--tile); color: var(--tile); background: transparent; }

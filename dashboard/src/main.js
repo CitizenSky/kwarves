@@ -7,6 +7,9 @@ import { applyStaticTexts } from './staticText.js';
 import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
+import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
+import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
+import { githubToken, saveManualTile, setGithubToken } from './logic/githubSave.js';
 import { draw2dMap } from './components/starMap2D.js';
 import { init3dMap, update3dData, update3dSelection, resize3d, update3dCameraZoom, map3dUnitsPerPixel } from './components/starMap3D.js';
 import { setupColorFilterControls } from './logic/colorFilterControls.js';
@@ -168,6 +171,7 @@ export function renderAll() {
   }
   updateMapZoomLabel();
   renderKpis();
+  renderManualTiles();
   renderVisitorKpis();
   renderLabelLegend();
   renderTopCandidates();
@@ -1765,3 +1769,44 @@ setInterval(() => {
   renderTess();
   renderAdmin();
 }, 30000);
+
+
+// ---- Manual tiles (own markings of the project owner) -------------------------------------------------
+loadManualTiles().then(() => { renderManualTiles(); renderSelected(); });
+
+document.addEventListener("click", (event) => {
+  const tile = event.target.closest("[data-manual-tile]");
+  if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
+  const pick = event.target.closest("[data-select-tic]");
+  if (pick) {
+    const candidate = data.candidates.find((item) => item.tic === Number(pick.dataset.selectTic));
+    if (candidate) selectCandidate(candidate, "table");
+  }
+});
+
+// Admin only (the dropdown is rendered only when logged in). Saving needs the owner's GitHub token: it is asked
+// for once and kept in this browser. Visitors have no token and cannot change the published file.
+document.addEventListener("change", async (event) => {
+  const select = event.target.closest("select[data-manual-tile-tic]");
+  if (!select) return;
+  const tic = Number(select.dataset.manualTileTic);
+  if (!githubToken()) {
+    const token = window.prompt(tr(
+      "GitHub-Zugangsschlüssel (fein abgestuft, Repository CitizenSky/kwarves, Rechte „Contents: Read and write“). Er bleibt nur in diesem Browser.",
+      "GitHub token (fine-grained, repository CitizenSky/kwarves, permission “Contents: Read and write”). It stays in this browser only.",
+      "Jeton GitHub (à granularité fine, dépôt CitizenSky/kwarves, droit « Contents: Read and write »). Il reste uniquement dans ce navigateur."));
+    if (!token) { renderSelected(); return; }
+    setGithubToken(token);
+  }
+  select.disabled = true;
+  try {
+    await saveManualTile(tic, select.value || null);
+    setPendingAssignment(tic, select.value || null);
+    showToast(tr("Gespeichert. Für alle sichtbar nach dem Deploy (etwa 5–10 Minuten).", "Saved. Visible to everyone after the deploy (about 5–10 minutes).", "Enregistré. Visible pour tous après le déploiement (environ 5–10 minutes)."));
+  } catch (error) {
+    if (error.status === 401 || error.status === 403 || error.status === 404) setGithubToken("");
+    showToast(tr(`Nicht gespeichert (${error.message}). Zugangsschlüssel prüfen.`, `Not saved (${error.message}). Check the token.`, `Non enregistré (${error.message}). Vérifiez le jeton.`));
+  }
+  renderManualTiles();
+  renderSelected();
+});
