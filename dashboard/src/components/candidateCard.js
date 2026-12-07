@@ -8,6 +8,7 @@ import { daceRvView, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } 
 import { earthSimilarityView, hzAssessmentLine, hzBorderlineNote, hzDisplayLabel, hzParameterNote, hzPriorityNote, hzUncertaintyNote, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { isHzBorderline } from '../logic/habitableZone.js';
 import { MANUAL_TILES, isPending, manualTileOf, tileLabel } from '../logic/manualTiles.js';
+import { githubToken } from '../logic/githubSave.js';
 
 import { singleTransitView } from '../logic/singleTransit.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
@@ -34,7 +35,8 @@ function renderManualTileControl(candidate) {
   const current = manualTileOf(candidate.tic);
   const tile = MANUAL_TILES.find((t) => t.id === current);
   const badge = tile ? `<span class="pill manual-tile-pill" style="--tile:${tile.color}">${tileLabel(tile)}${isPending(candidate.tic) ? " · " + tr("wird veröffentlicht", "being published", "en publication") : ""}</span>` : "";
-  if (!isAdminLoggedIn()) return badge ? `<div class="manual-tile-row">${badge}</div>` : "";
+  // shown in admin mode or in the owner's browser (GitHub token stored there); visitors see only the badge
+  if (!isAdminLoggedIn() && !githubToken()) return badge ? `<div class="manual-tile-row">${badge}</div>` : "";
   const options = [`<option value="">${tr("– keine Kachel –", "– no tile –", "– aucune tuile –")}</option>`,
     ...MANUAL_TILES.map((t) => `<option value="${t.id}"${t.id === current ? " selected" : ""}>${tileLabel(t)}</option>`)].join("");
   return `<div class="manual-tile-row"><label>${tr("Manuelle Kachel", "Manual tile", "Tuile manuelle")}
