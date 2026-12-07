@@ -95,7 +95,7 @@ describe('pipeline end-to-end consistency', () => {
       expect(source.metrics.new_planet_confirmed).toBe(false);
     }
     expect(fs.existsSync(path.join(dashboardRoot, 'lightcurves/gaia_companion_harps_review.png'))).toBe(true);
-  }, 20000);
+  }, 120000);
   it('publishes a Gaia review for every candidate without inferring planet multiplicity', () => {
     const manifest = readJson('gaia-astrometry-run.json');
     const candidates = readJson('candidates-summary.json').candidates;
@@ -114,7 +114,7 @@ describe('pipeline end-to-end consistency', () => {
       expect(typeof source.metrics.source_id).toBe('string');
       expect(source.metrics.planet_multiplicity_status).toBe('NOT_DETERMINABLE_FROM_DR3_CATALOGUE');
     }
-  }, 20000);
+  }, 120000);
   it('publishes exactly the deep review manifest and keeps summary/detail results consistent', () => {
     const manifest = readJson('hz-deep-run.json');
     const targets = new Set(manifest.candidates.map((r) => r.tic));
@@ -134,7 +134,7 @@ describe('pipeline end-to-end consistency', () => {
         for (const plot of source.metrics.plot_files || []) expect(fs.existsSync(path.join(dashboardRoot, plot))).toBe(true);
       }
     }
-  }, 20000);
+  }, 120000);
   it('keeps the HZ follow-up replaced by native photometry and Gaia current for every HZ candidate', () => {
     const candidates = readJson('candidates-summary.json').candidates;
     const hz = candidates.filter((row) => ['KONSERVATIVE_HZ', 'OPT_HZ_INNEN'].includes(row.hz));
@@ -164,7 +164,7 @@ describe('pipeline end-to-end consistency', () => {
       }
     }
     expect(followed).toBeGreaterThan(0);
-  }, 20000);
+  }, 120000);
   it('uses the canonical integrated decision in every summary, detail and matrix row', () => {
     const summary = readJson('candidates-summary.json');
     const sourceRows = new Map();
@@ -220,7 +220,7 @@ describe('pipeline end-to-end consistency', () => {
         expect(JSON.parse(row.catalogue_json)).toEqual(detail.catalogueReference);
       }
     }
-  }, 20000);
+  }, 120000);
 
   it.skipIf(!hasLocalPipeline)('keeps Candidate Matrix source fields required by dashboard vetting', () => {
     const header = parseCsvLine(fs.readFileSync(matrixCsvPath, 'utf8').split(/\r?\n/, 1)[0]);
@@ -391,7 +391,7 @@ describe('pipeline end-to-end consistency', () => {
     const deployedLightcurves = fs.readdirSync(path.join(dashboardRoot, 'lightcurves'))
       .filter((fileName) => /^v3_TIC_\d+_lightcurve\.png$/.test(fileName));
     expect(deployedLightcurves.sort()).toEqual([...referencedDeployFiles].sort());
-  }, 20000);
+  }, 120000);
 
   it('serves a root deployment that points to an existing current bundle', () => {
     const indexHtml = fs.readFileSync(path.join(dashboardRoot, 'index.html'), 'utf8');

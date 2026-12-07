@@ -159,6 +159,8 @@ export const PIPELINE_PHRASES = [
 
 // Texts with a free part that is kept as is ($1, $2, …).
 export const PIPELINE_TEMPLATES = [
+  [/^False Positive: Secondary eclipse detected: ([A-Z_]+)\.$/, ["False Positive: sekundäre Bedeckung erkannt: $1.", "False positive: secondary eclipse detected: $1.", "Faux positif : éclipse secondaire détectée : $1."]],
+  [/^Secondary eclipse detected: ([A-Z_]+)$/, ["Sekundäre Bedeckung erkannt: $1", "Secondary eclipse detected: $1", "Éclipse secondaire détectée : $1"]],
   [/^Zusammengefuehrte Pruefhinweise: (.+?)\.?$/, ["Zusammengeführte Prüfhinweise: $1.", "Integrated review flags: $1.", "Indications de contrôle intégrées : $1."]],
   [/^((?:[A-Z0-9_]+, )*[A-Z0-9_]+) Gesamtbewertung berücksichtigt ausstehende Validierungen; Signalqualität separat ausgewiesen\.$/, ["$1. Gesamtbewertung berücksichtigt ausstehende Validierungen; Signalqualität separat ausgewiesen.", "$1. The overall score accounts for pending validations; signal quality is reported separately.", "$1. L’évaluation globale tient compte des validations en attente ; la qualité du signal est indiquée séparément."]],
   [/^Transit shape: ([A-Z_]+), Depth stability: ([A-Z_]+)$/, ["Transitform: $1, Tiefenstabilität: $2", "Transit shape: $1, depth stability: $2", "Forme du transit : $1, stabilité de la profondeur : $2"]],
