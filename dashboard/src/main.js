@@ -1825,3 +1825,9 @@ document.addEventListener("change", async (event) => {
   renderManualTiles();
   renderSelected();
 });
+
+
+// A reload always starts at the top: the browser would otherwise restore the last position (often the admin
+// area at the bottom of the page).
+try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) { /* old browsers */ }
+window.scrollTo(0, 0);
