@@ -1625,6 +1625,12 @@ els.adminLoginForm.addEventListener("submit", async (event) => {
     setAdminLoggedIn(true);
     setSessionGithubToken(await openToken(ADMIN_GITHUB_TOKEN, user, pass));  // manual tiles: save without asking
     renderSelected();  // the manual-tile dropdown in the candidate card is admin-only
+    // back up after the login at the bottom of the page: to the selected star's light curve (manual-tile
+    // dropdown), otherwise to the top of the page
+    window.requestAnimationFrame(() => {
+      if (state.selected && curveForCandidate(state.selected)) scrollSelectedCandidateIntoView();
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     els.adminPassInput.value = "";
     els.adminLoginHint.textContent = "";
     renderAdmin();
