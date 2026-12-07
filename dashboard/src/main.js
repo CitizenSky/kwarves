@@ -1797,9 +1797,13 @@ document.addEventListener("change", async (event) => {
   if (!select) return;
   const tic = Number(select.dataset.manualTileTic);
   if (!githubToken()) {
-    showToast(tr("Speichern noch nicht eingerichtet: einmalig „npm run admin-token“ im Ordner dashboard ausführen, dann neu anmelden.",
-      "Saving is not set up yet: run “npm run admin-token” once in the dashboard folder, then log in again.",
-      "Enregistrement pas encore configuré : lancer une fois « npm run admin-token » dans le dossier dashboard, puis se reconnecter."));
+    showToast(ADMIN_GITHUB_TOKEN
+      ? tr("Bitte im Admin-Bereich ab- und neu anmelden: erst die Anmeldung entsperrt das Speichern.",
+        "Please log out and in again in the admin area: only the login unlocks saving.",
+        "Veuillez vous déconnecter puis vous reconnecter dans l’espace admin : seule la connexion débloque l’enregistrement.")
+      : tr("Speichern noch nicht eingerichtet: einmalig „npm run admin-token“ im Ordner dashboard ausführen, dann neu anmelden.",
+        "Saving is not set up yet: run “npm run admin-token” once in the dashboard folder, then log in again.",
+        "Enregistrement pas encore configuré : lancer une fois « npm run admin-token » dans le dossier dashboard, puis se reconnecter."));
     renderSelected();
     return;
   }
