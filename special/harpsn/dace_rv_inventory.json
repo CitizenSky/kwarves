@@ -1,10 +1,10 @@
 {
  "schema": 1,
- "generated": "2026-12-03T19:26:50+00:00",
+ "generated": "2026-12-07T16:38:01+00:00",
  "source": "DACE public spectroscopy database (dace.unige.ch), public mode without account",
  "coneArcsec": 60.0,
  "identityArcsec": 10.0,
- "checked": 2049,
+ "checked": 2827,
  "failed": [],
  "rule": "Inventory only. Evidence needs an orbit fit at the transit period and phase.",
  "stars": {
@@ -39,6 +39,57 @@
      "rvScatterMs": 12.67,
      "rvPeakToPeakMs": 24.2,
      "medianRvErrorMs": 2.23
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "1271818": {
+   "tic": 1271818,
+   "daceTarget": "HD30876",
+   "separationArcsec": 1.9,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD30876",
+     "separationArcsec": 1.9,
+     "spectra": {
+      "HARPS15": 22
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 764.9,
+     "firstRjd": 47873.697,
+     "lastRjd": 48638.607,
+     "rvScatterMs": 346.48,
+     "rvPeakToPeakMs": 490.0,
+     "medianRvErrorMs": 300.0
+    },
+    "HARPS": {
+     "rvCount": 22,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 22,
+     "baselineDays": 690.1,
+     "firstRjd": 57739.688,
+     "lastRjd": 58429.783,
+     "rvScatterMs": 4.59,
+     "rvPeakToPeakMs": 17.8,
+     "medianRvErrorMs": 0.4
     }
    },
    "harpsnRvCount": 0,
@@ -107,8 +158,8 @@
      "name": "HD15906",
      "separationArcsec": 3.1,
      "spectra": {
-      "HARPS03": 15,
-      "HARPS15": 4
+      "HARPS15": 4,
+      "HARPS03": 15
      }
     },
     {
@@ -159,6 +210,42 @@
    ],
    "timeseriesError": null
   },
+  "5704218": {
+   "tic": 5704218,
+   "daceTarget": "HIP46933",
+   "separationArcsec": 4.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP46933",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS03": 15
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 15,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 2646.8,
+     "firstRjd": 53017.8,
+     "lastRjd": 55664.636,
+     "rvScatterMs": 10.26,
+     "rvPeakToPeakMs": 35.7,
+     "medianRvErrorMs": 2.87
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "9440485": {
    "tic": 9440485,
    "daceTarget": "HIP62471B",
@@ -169,8 +256,8 @@
      "name": "HIP62471B",
      "separationArcsec": 6.5,
      "spectra": {
-      "HARPS15": 7,
-      "HARPS03": 10
+      "HARPS03": 10,
+      "HARPS15": 7
      }
     }
    ],
@@ -209,8 +296,8 @@
      "name": "HIP62471B",
      "separationArcsec": 5.7,
      "spectra": {
-      "HARPS03": 10,
-      "HARPS15": 7
+      "HARPS15": 7,
+      "HARPS03": 10
      }
     }
    ],
@@ -249,8 +336,8 @@
      "name": "HD112100",
      "separationArcsec": 1.1,
      "spectra": {
-      "HARPS15": 3,
-      "HARPS03": 6
+      "HARPS03": 6,
+      "HARPS15": 3
      }
     }
    ],
@@ -287,8 +374,8 @@
      "name": "HD224432",
      "separationArcsec": 4.5,
      "spectra": {
-      "HARPS03": 2,
-      "HARPS15": 3
+      "HARPS15": 3,
+      "HARPS03": 2
      }
     }
    ],
@@ -377,8 +464,8 @@
      "name": "HD139710",
      "separationArcsec": 3.2,
      "spectra": {
-      "HARPS15": 1,
-      "HARPS03": 7
+      "HARPS03": 7,
+      "HARPS15": 1
      }
     }
    ],
@@ -483,6 +570,42 @@
    ],
    "timeseriesError": null
   },
+  "13536686": {
+   "tic": 13536686,
+   "daceTarget": "BD-092670",
+   "separationArcsec": 1.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-092670",
+     "separationArcsec": 1.7,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 384.9,
+     "firstRjd": 52991.825,
+     "lastRjd": 53376.77,
+     "rvScatterMs": 6.07,
+     "rvPeakToPeakMs": 10.7,
+     "medianRvErrorMs": 3.17
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "14307739": {
    "tic": 14307739,
    "daceTarget": "HD191902",
@@ -493,8 +616,8 @@
      "name": "HD191902",
      "separationArcsec": 4.5,
      "spectra": {
-      "HARPS15": 1,
-      "HARPS03": 2
+      "HARPS03": 2,
+      "HARPS15": 1
      }
     }
    ],
@@ -588,6 +711,64 @@
      "rvScatterMs": 1.64,
      "rvPeakToPeakMs": 2.3,
      "medianRvErrorMs": 1.78
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "14420255": {
+   "tic": 14420255,
+   "daceTarget": "HD192031",
+   "separationArcsec": 6.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD192031",
+     "separationArcsec": 6.7,
+     "spectra": {
+      "HARPS03": 19
+     }
+    },
+    {
+     "name": "BD-155584B",
+     "separationArcsec": 13.9,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 3,
+     "baselineDays": 1120.9,
+     "firstRjd": 47406.595,
+     "lastRjd": 48527.493,
+     "rvScatterMs": 298.38,
+     "rvPeakToPeakMs": 540.0,
+     "medianRvErrorMs": 440.0
+    },
+    "HARPS": {
+     "rvCount": 19,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 19,
+     "baselineDays": 3375.9,
+     "firstRjd": 53150.87,
+     "lastRjd": 56526.735,
+     "rvScatterMs": 1.88,
+     "rvPeakToPeakMs": 7.0,
+     "medianRvErrorMs": 0.92
     }
    },
    "harpsnRvCount": 0,
@@ -792,9 +973,9 @@
      "name": "HD40503",
      "separationArcsec": 2.2,
      "spectra": {
+      "HARPS03": 4,
       "CORALIE07": 6,
-      "CORALIE14": 8,
-      "HARPS03": 4
+      "CORALIE14": 8
      }
     }
    ],
@@ -846,8 +1027,8 @@
      "name": "HIP54446",
      "separationArcsec": 1.5,
      "spectra": {
-      "HARPS03": 6,
-      "HARPS15": 1
+      "HARPS15": 1,
+      "HARPS03": 6
      }
     }
    ],
@@ -988,6 +1169,46 @@
    "flags": [],
    "timeseriesError": null
   },
+  "25594178": {
+   "tic": 25594178,
+   "daceTarget": "HD169178",
+   "separationArcsec": 2.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD169178",
+     "separationArcsec": 2.3,
+     "spectra": {
+      "HARPS15": 14,
+      "HARPS03": 9
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 23,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 14,
+     "baselineDays": 1123.0,
+     "firstRjd": 56794.802,
+     "lastRjd": 57917.753,
+     "rvScatterMs": 64.71,
+     "rvPeakToPeakMs": 197.1,
+     "medianRvErrorMs": 1.47
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
   "26306369": {
    "tic": 26306369,
    "daceTarget": "HIP50267",
@@ -1060,6 +1281,70 @@
    "flags": [],
    "timeseriesError": null
   },
+  "29900813": {
+   "tic": 29900813,
+   "daceTarget": "HD10008",
+   "separationArcsec": 3.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD10008",
+     "separationArcsec": 3.2,
+     "spectra": {
+      "HARPS03": 4
+     }
+    },
+    {
+     "name": "HD010008",
+     "separationArcsec": 3.2,
+     "spectra": {
+      "HARPS03": 11,
+      "HARPS15": 4
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 54,
+     "instruments": [
+      "CORAVEL",
+      "HIRES",
+      "HIRES-POST04"
+     ],
+     "series": 3,
+     "mainSeries": "HIRES-POST04|2021ApJS..255....8R",
+     "mainSeriesCount": 35,
+     "baselineDays": 12194.1,
+     "firstRjd": 46315.64,
+     "lastRjd": 58509.775,
+     "rvScatterMs": 7.8,
+     "rvPeakToPeakMs": 35.0,
+     "medianRvErrorMs": 1.58
+    },
+    "HARPS": {
+     "rvCount": 19,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 15,
+     "baselineDays": 4021.0,
+     "firstRjd": 53314.693,
+     "lastRjd": 57335.671,
+     "rvScatterMs": 4.32,
+     "rvPeakToPeakMs": 16.8,
+     "medianRvErrorMs": 0.7
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
   "30938252": {
    "tic": 30938252,
    "daceTarget": "HD33487",
@@ -1099,6 +1384,44 @@
    "harpsnRvCount": 0,
    "harpsnSpectra": 0,
    "flags": [],
+   "timeseriesError": null
+  },
+  "32086543": {
+   "tic": 32086543,
+   "daceTarget": "BD-173874",
+   "separationArcsec": 2.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "BD-173874",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 6
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 6,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 6,
+     "baselineDays": 30.9,
+     "firstRjd": 53831.774,
+     "lastRjd": 53862.661,
+     "rvScatterMs": 6001.71,
+     "rvPeakToPeakMs": 16155.9,
+     "medianRvErrorMs": 1.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
    "timeseriesError": null
   },
   "33355302": {
@@ -1261,8 +1584,8 @@
      "name": "HIP58608",
      "separationArcsec": 8.0,
      "spectra": {
-      "HARPS03": 6,
-      "HARPS15": 1
+      "HARPS15": 1,
+      "HARPS03": 6
      }
     }
    ],
@@ -1287,6 +1610,102 @@
    "harpsnRvCount": 0,
    "harpsnSpectra": 0,
    "flags": [],
+   "timeseriesError": null
+  },
+  "35055332": {
+   "tic": 35055332,
+   "daceTarget": "HD  85512",
+   "separationArcsec": 10.6,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD  85512",
+     "separationArcsec": 10.6,
+     "spectra": {
+      "ESPRESSO19": 180,
+      "HARPS15": 48
+     }
+    },
+    {
+     "name": "HR85512",
+     "separationArcsec": 10.6,
+     "spectra": {
+      "ESPRESSO18": 13
+     }
+    },
+    {
+     "name": "HD85512",
+     "separationArcsec": 10.6,
+     "spectra": {
+      "ESPRESSO18": 306,
+      "HARPS03": 1059,
+      "HARPS15": 146
+     }
+    },
+    {
+     "name": "HD 85512",
+     "separationArcsec": 10.6,
+     "spectra": {
+      "HARPS15": 29
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 17,
+     "instruments": [
+      "CORAVEL",
+      "HIRES"
+     ],
+     "series": 2,
+     "mainSeries": "HIRES|2017arXiv1702.03571",
+     "mainSeriesCount": 13,
+     "baselineDays": 7655.3,
+     "firstRjd": 47604.655,
+     "lastRjd": 55259.957,
+     "rvScatterMs": 2.4,
+     "rvPeakToPeakMs": 8.6,
+     "medianRvErrorMs": 0.95
+    },
+    "HARPS": {
+     "rvCount": 1278,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1056,
+     "baselineDays": 6955.0,
+     "firstRjd": 52990.815,
+     "lastRjd": 59945.781,
+     "rvScatterMs": 698.66,
+     "rvPeakToPeakMs": 25127.8,
+     "medianRvErrorMs": 0.49
+    },
+    "ESPRESSO": {
+     "rvCount": 498,
+     "instruments": [
+      "ESPRESSO18",
+      "ESPRESSO19"
+     ],
+     "series": 2,
+     "mainSeries": "ESPRESSO18|DRS",
+     "mainSeriesCount": 319,
+     "baselineDays": 1888.8,
+     "firstRjd": 58085.859,
+     "lastRjd": 59974.637,
+     "rvScatterMs": 851.83,
+     "rvPeakToPeakMs": 6644.8,
+     "medianRvErrorMs": 0.26
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW",
+    "LARGE_RV_VARIATION"
+   ],
    "timeseriesError": null
   },
   "35491954": {
@@ -1490,6 +1909,42 @@
    ],
    "timeseriesError": null
   },
+  "38937499": {
+   "tic": 38937499,
+   "daceTarget": "HD3968",
+   "separationArcsec": 2.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD3968",
+     "separationArcsec": 2.6,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53362.559,
+     "lastRjd": 53363.576,
+     "rvScatterMs": 2.35,
+     "rvPeakToPeakMs": 3.3,
+     "medianRvErrorMs": 2.27
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "41117582": {
    "tic": 41117582,
    "daceTarget": "HD153851",
@@ -1686,23 +2141,23 @@
   },
   "46907042": {
    "tic": 46907042,
-   "daceTarget": "HD082558",
+   "daceTarget": "HD82558",
    "separationArcsec": 4.0,
    "identity": "MULTIPLE_TARGETS",
    "targetsInCone": [
-    {
-     "name": "HD082558",
-     "separationArcsec": 4.0,
-     "spectra": {
-      "HARPS15": 8,
-      "HARPS03": 16
-     }
-    },
     {
      "name": "HD82558",
      "separationArcsec": 4.0,
      "spectra": {
       "HARPS03": 8
+     }
+    },
+    {
+     "name": "HD082558",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS03": 16,
+      "HARPS15": 8
      }
     },
     {
@@ -2251,6 +2706,60 @@
    "flags": [],
    "timeseriesError": null
   },
+  "54237857": {
+   "tic": 54237857,
+   "daceTarget": "HD93083",
+   "separationArcsec": 2.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD93083",
+     "separationArcsec": 2.8,
+     "spectra": {
+      "HARPS03": 90,
+      "HARPS15": 53
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 710.1,
+     "firstRjd": 47960.762,
+     "lastRjd": 48670.83,
+     "rvScatterMs": 403.05,
+     "rvPeakToPeakMs": 570.0,
+     "medianRvErrorMs": 300.0
+    },
+    "HARPS": {
+     "rvCount": 157,
+     "instruments": [
+      "HARPS",
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 3,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 90,
+     "baselineDays": 4936.6,
+     "firstRjd": 53017.845,
+     "lastRjd": 57954.471,
+     "rvScatterMs": 18.47,
+     "rvPeakToPeakMs": 72.4,
+     "medianRvErrorMs": 0.55
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "55440009": {
    "tic": 55440009,
    "daceTarget": "BD-070699",
@@ -2261,8 +2770,8 @@
      "name": "BD-070699",
      "separationArcsec": 8.4,
      "spectra": {
-      "HARPS15": 1,
-      "HARPS03": 3
+      "HARPS03": 3,
+      "HARPS15": 1
      }
     }
    ],
@@ -2299,8 +2808,8 @@
      "name": "HIP7228",
      "separationArcsec": 3.7,
      "spectra": {
-      "HARPS03": 8,
-      "HARPS15": 8
+      "HARPS15": 8,
+      "HARPS03": 8
      }
     }
    ],
@@ -2329,24 +2838,24 @@
   },
   "57611256": {
    "tic": 57611256,
-   "daceTarget": "HD100623",
+   "daceTarget": "HD 100623",
    "separationArcsec": 17.0,
    "identity": "OFFSET_TARGET",
    "targetsInCone": [
-    {
-     "name": "HD100623",
-     "separationArcsec": 17.0,
-     "spectra": {
-      "HARPS15": 16,
-      "HARPS03": 6
-     }
-    },
     {
      "name": "HD 100623",
      "separationArcsec": 17.0,
      "spectra": {
       "ESPRESSO19": 154,
       "ESPRESSO18": 29
+     }
+    },
+    {
+     "name": "HD100623",
+     "separationArcsec": 17.0,
+     "spectra": {
+      "HARPS15": 16,
+      "HARPS03": 6
      }
     }
    ],
@@ -2610,8 +3119,8 @@
      "name": "HD119291",
      "separationArcsec": 5.2,
      "spectra": {
-      "HARPS15": 4,
-      "HARPS03": 35
+      "HARPS03": 35,
+      "HARPS15": 4
      }
     }
    ],
@@ -2631,6 +3140,44 @@
      "rvScatterMs": 5.69,
      "rvPeakToPeakMs": 25.0,
      "medianRvErrorMs": 1.86
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "61872895": {
+   "tic": 61872895,
+   "daceTarget": "HIP57688",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP57688",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS15": 1,
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 5156.8,
+     "firstRjd": 53031.894,
+     "lastRjd": 58188.723,
+     "rvScatterMs": 1.8,
+     "rvPeakToPeakMs": 2.5,
+     "medianRvErrorMs": 1.63
     }
    },
    "harpsnRvCount": 0,
@@ -2794,6 +3341,44 @@
    "flags": [],
    "timeseriesError": null
   },
+  "65325369": {
+   "tic": 65325369,
+   "daceTarget": "HD16280",
+   "separationArcsec": 3.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD16280",
+     "separationArcsec": 3.0,
+     "spectra": {
+      "HARPS15": 25,
+      "HARPS03": 51
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 75,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 50,
+     "baselineDays": 6925.0,
+     "firstRjd": 52941.718,
+     "lastRjd": 59866.726,
+     "rvScatterMs": 6.41,
+     "rvPeakToPeakMs": 31.4,
+     "medianRvErrorMs": 1.9
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "65406275": {
    "tic": 65406275,
    "daceTarget": "HIP34785",
@@ -2893,8 +3478,8 @@
      "name": "HD006569",
      "separationArcsec": 2.2,
      "spectra": {
-      "HARPS03": 3,
-      "HARPS15": 8
+      "HARPS15": 8,
+      "HARPS03": 3
      }
     },
     {
@@ -2977,8 +3562,8 @@
      "name": "HD212658",
      "separationArcsec": 3.8,
      "spectra": {
-      "HARPS15": 3,
-      "HARPS03": 9
+      "HARPS03": 9,
+      "HARPS15": 3
      }
     }
    ],
@@ -3030,8 +3615,8 @@
      "name": "HD13513A",
      "separationArcsec": 4.3,
      "spectra": {
-      "HARPS03": 7,
-      "HARPS15": 10
+      "HARPS15": 10,
+      "HARPS03": 7
      }
     }
    ],
@@ -3244,6 +3829,64 @@
    "flags": [],
    "timeseriesError": null
   },
+  "77340449": {
+   "tic": 77340449,
+   "daceTarget": "HIP22059",
+   "separationArcsec": 2.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP22059",
+     "separationArcsec": 2.0,
+     "spectra": {
+      "HARPS03": 11,
+      "CORALIE98": 30,
+      "CORALIE07": 9,
+      "CORALIE14": 30
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 134,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98"
+     ],
+     "series": 3,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 59,
+     "baselineDays": 6943.9,
+     "firstRjd": 51911.735,
+     "lastRjd": 58855.597,
+     "rvScatterMs": 178.91,
+     "rvPeakToPeakMs": 748.8,
+     "medianRvErrorMs": 7.44
+    },
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 1357.2,
+     "firstRjd": 52984.677,
+     "lastRjd": 54341.918,
+     "rvScatterMs": 111.83,
+     "rvPeakToPeakMs": 395.6,
+     "medianRvErrorMs": 1.08
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
   "79841001": {
    "tic": 79841001,
    "daceTarget": "GJ664",
@@ -3311,8 +3954,8 @@
      "name": "HIP14593A",
      "separationArcsec": 28.0,
      "spectra": {
-      "HARPS03": 4,
-      "HARPS15": 7
+      "HARPS15": 7,
+      "HARPS03": 4
      }
     }
    ],
@@ -3340,6 +3983,42 @@
     "ELEVATED_RV_SCATTER",
     "IDENTITY_REVIEW"
    ],
+   "timeseriesError": null
+  },
+  "88479623": {
+   "tic": 88479623,
+   "daceTarget": "HIP14568",
+   "separationArcsec": 5.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP14568",
+     "separationArcsec": 5.2,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 2.0,
+     "firstRjd": 52989.62,
+     "lastRjd": 52991.656,
+     "rvScatterMs": 136.05,
+     "rvPeakToPeakMs": 192.4,
+     "medianRvErrorMs": 190.36
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
    "timeseriesError": null
   },
   "88533834": {
@@ -3446,6 +4125,106 @@
    "harpsnRvCount": 0,
    "harpsnSpectra": 0,
    "flags": [],
+   "timeseriesError": null
+  },
+  "97483813": {
+   "tic": 97483813,
+   "daceTarget": "HD10166",
+   "separationArcsec": 4.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD10166",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 3,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 3,
+     "baselineDays": 2598.9,
+     "firstRjd": 47813.725,
+     "lastRjd": 50412.667,
+     "rvScatterMs": 510.52,
+     "rvPeakToPeakMs": 1020.0,
+     "medianRvErrorMs": 350.0
+    },
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 320.0,
+     "firstRjd": 52990.682,
+     "lastRjd": 53310.704,
+     "rvScatterMs": 1.96,
+     "rvPeakToPeakMs": 2.8,
+     "medianRvErrorMs": 1.53
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "100993643": {
+   "tic": 100993643,
+   "daceTarget": "HIP17157",
+   "separationArcsec": 2.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HIP17157",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS15": 30,
+      "HARPS03": 6
+     }
+    },
+    {
+     "name": "HD817157",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS15": 2,
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 42,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 32,
+     "baselineDays": 6860.2,
+     "firstRjd": 53006.592,
+     "lastRjd": 59866.808,
+     "rvScatterMs": 34.82,
+     "rvPeakToPeakMs": 107.8,
+     "medianRvErrorMs": 1.92
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
    "timeseriesError": null
   },
   "121025936": {
@@ -3616,8 +4395,8 @@
      "name": "HIP70849",
      "separationArcsec": 3.3,
      "spectra": {
-      "HARPS03": 42,
-      "HARPS15": 18
+      "HARPS15": 18,
+      "HARPS03": 42
      }
     }
    ],
@@ -3797,6 +4576,81 @@
    "flags": [],
    "timeseriesError": null
   },
+  "144539611": {
+   "tic": 144539611,
+   "daceTarget": "AK For",
+   "separationArcsec": 3.9,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "AK For",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS15": 5
+     }
+    },
+    {
+     "name": "A032923",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS03": 2
+     }
+    },
+    {
+     "name": "V AK For",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS15": 2
+     }
+    },
+    {
+     "name": "AK_For",
+     "separationArcsec": 3.9,
+     "spectra": {
+      "HARPS15": 6
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 2277.8,
+     "firstRjd": 47813.852,
+     "lastRjd": 50091.687,
+     "rvScatterMs": 38612.91,
+     "rvPeakToPeakMs": 94570.0,
+     "medianRvErrorMs": 530.0
+    },
+    "HARPS": {
+     "rvCount": 10,
+     "instruments": [
+      "HARPS15"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 10,
+     "baselineDays": 278.1,
+     "firstRjd": 59235.587,
+     "lastRjd": 59513.709,
+     "rvScatterMs": 10588.05,
+     "rvPeakToPeakMs": 31895.0,
+     "medianRvErrorMs": 187.91
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW",
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
   "146443052": {
    "tic": 146443052,
    "daceTarget": "HIP23516",
@@ -3924,6 +4778,42 @@
    "flags": [],
    "timeseriesError": null
   },
+  "155885021": {
+   "tic": 155885021,
+   "daceTarget": "HIP40459",
+   "separationArcsec": 4.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP40459",
+     "separationArcsec": 4.8,
+     "spectra": {
+      "HARPS03": 33
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 33,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 33,
+     "baselineDays": 2647.8,
+     "firstRjd": 53016.734,
+     "lastRjd": 55664.522,
+     "rvScatterMs": 6.0,
+     "rvPeakToPeakMs": 23.2,
+     "medianRvErrorMs": 1.87
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "165347984": {
    "tic": 165347984,
    "daceTarget": "HD158233",
@@ -4015,25 +4905,63 @@
    "flags": [],
    "timeseriesError": null
   },
+  "167754523": {
+   "tic": 167754523,
+   "daceTarget": "HIP33392",
+   "separationArcsec": 3.6,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP33392",
+     "separationArcsec": 3.6,
+     "spectra": {
+      "HARPS15": 1,
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 6,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 6102.2,
+     "firstRjd": 53057.637,
+     "lastRjd": 59159.868,
+     "rvScatterMs": 11.91,
+     "rvPeakToPeakMs": 30.5,
+     "medianRvErrorMs": 1.92
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "167756732": {
    "tic": 167756732,
-   "daceTarget": "HD035650",
+   "daceTarget": "HD35650",
    "separationArcsec": 1.1,
    "identity": "MULTIPLE_TARGETS",
    "targetsInCone": [
+    {
+     "name": "HD35650",
+     "separationArcsec": 1.1,
+     "spectra": {
+      "HARPS03": 32
+     }
+    },
     {
      "name": "HD035650",
      "separationArcsec": 1.1,
      "spectra": {
       "HARPS03": 7,
       "HARPS15": 6
-     }
-    },
-    {
-     "name": "HD35650",
-     "separationArcsec": 1.1,
-     "spectra": {
-      "HARPS03": 32
      }
     }
    ],
@@ -4073,9 +5001,9 @@
      "name": "HD18168",
      "separationArcsec": 8.7,
      "spectra": {
+      "CORALIE98": 3,
       "CORALIE07": 3,
-      "CORALIE14": 30,
-      "CORALIE98": 3
+      "CORALIE14": 30
      }
     }
    ],
@@ -4101,6 +5029,44 @@
    "harpsnRvCount": 0,
    "harpsnSpectra": 0,
    "flags": [],
+   "timeseriesError": null
+  },
+  "178861553": {
+   "tic": 178861553,
+   "daceTarget": "HD112776",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD112776",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS03": 3
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 3,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 3,
+     "baselineDays": 8.0,
+     "firstRjd": 53047.879,
+     "lastRjd": 53055.864,
+     "rvScatterMs": 79.98,
+     "rvPeakToPeakMs": 141.8,
+     "medianRvErrorMs": 3.47
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
    "timeseriesError": null
   },
   "180030300": {
@@ -4230,6 +5196,44 @@
    "flags": [],
    "timeseriesError": null
   },
+  "187104072": {
+   "tic": 187104072,
+   "daceTarget": "HD77058",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD77058",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "HARPS03": 11
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 11,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 11,
+     "baselineDays": 494.8,
+     "firstRjd": 53017.767,
+     "lastRjd": 53512.525,
+     "rvScatterMs": 319.51,
+     "rvPeakToPeakMs": 913.3,
+     "medianRvErrorMs": 1.78
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
   "188087957": {
    "tic": 188087957,
    "daceTarget": "HD93380",
@@ -4276,16 +5280,16 @@
      "name": "HD21209A",
      "separationArcsec": 5.8,
      "spectra": {
-      "HARPS15": 23,
-      "HARPS03": 42
+      "HARPS03": 42,
+      "HARPS15": 23
      }
     },
     {
      "name": "HIP15771B",
      "separationArcsec": 20.3,
      "spectra": {
-      "HARPS03": 7,
-      "HARPS15": 7
+      "HARPS15": 7,
+      "HARPS03": 7
      }
     }
    ],
@@ -4339,16 +5343,16 @@
      "name": "HIP15771B",
      "separationArcsec": 5.9,
      "spectra": {
-      "HARPS15": 7,
-      "HARPS03": 7
+      "HARPS03": 7,
+      "HARPS15": 7
      }
     },
     {
      "name": "HD21209A",
      "separationArcsec": 9.2,
      "spectra": {
-      "HARPS03": 42,
-      "HARPS15": 23
+      "HARPS15": 23,
+      "HARPS03": 42
      }
     }
    ],
@@ -4394,23 +5398,23 @@
   },
   "200851505": {
    "tic": 200851505,
-   "daceTarget": "HD22496",
+   "daceTarget": "HD  22496",
    "separationArcsec": 8.1,
    "identity": "MULTIPLE_TARGETS",
    "targetsInCone": [
-    {
-     "name": "HD22496",
-     "separationArcsec": 8.1,
-     "spectra": {
-      "HARPS03": 45
-     }
-    },
     {
      "name": "HD  22496",
      "separationArcsec": 8.1,
      "spectra": {
       "ESPRESSO19": 39,
       "ESPRESSO18": 4
+     }
+    },
+    {
+     "name": "HD22496",
+     "separationArcsec": 8.1,
+     "spectra": {
+      "HARPS03": 45
      }
     }
    ],
@@ -4505,12 +5509,97 @@
    "flags": [],
    "timeseriesError": null
   },
+  "204614039": {
+   "tic": 204614039,
+   "daceTarget": "HIP12961",
+   "separationArcsec": 5.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP12961",
+     "separationArcsec": 5.2,
+     "spectra": {
+      "HARPS03": 48,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 95,
+     "instruments": [
+      "HARPS",
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 3,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 48,
+     "baselineDays": 6541.0,
+     "firstRjd": 52991.634,
+     "lastRjd": 59532.621,
+     "rvScatterMs": 18.33,
+     "rvPeakToPeakMs": 57.7,
+     "medianRvErrorMs": 2.44
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "206327795": {
+   "tic": 206327795,
+   "daceTarget": "HIP116491",
+   "separationArcsec": 2.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP116491",
+     "separationArcsec": 2.1,
+     "spectra": {
+      "HARPS03": 7,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 8,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 5450.1,
+     "firstRjd": 53295.685,
+     "lastRjd": 58745.792,
+     "rvScatterMs": 3.93,
+     "rvPeakToPeakMs": 10.1,
+     "medianRvErrorMs": 1.85
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "206828302": {
    "tic": 206828302,
-   "daceTarget": "HD144628",
+   "daceTarget": "HD 144628",
    "separationArcsec": 5.8,
    "identity": "MULTIPLE_TARGETS",
    "targetsInCone": [
+    {
+     "name": "HD 144628",
+     "separationArcsec": 5.8,
+     "spectra": {
+      "ESPRESSO19": 73,
+      "ESPRESSO18": 3
+     }
+    },
     {
      "name": "HD144628",
      "separationArcsec": 5.8,
@@ -4518,14 +5607,6 @@
       "HARPS03": 268,
       "HARPS15": 188,
       "ESPRESSO18": 16
-     }
-    },
-    {
-     "name": "HD 144628",
-     "separationArcsec": 5.8,
-     "spectra": {
-      "ESPRESSO19": 73,
-      "ESPRESSO18": 3
      }
     }
    ],
@@ -4576,6 +5657,59 @@
      "rvScatterMs": 12.54,
      "rvPeakToPeakMs": 33.6,
      "medianRvErrorMs": 0.37
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
+  "207556694": {
+   "tic": 207556694,
+   "daceTarget": "HD145417",
+   "separationArcsec": 26.4,
+   "identity": "OFFSET_TARGET",
+   "targetsInCone": [
+    {
+     "name": "HD145417",
+     "separationArcsec": 26.4,
+     "spectra": {
+      "HARPS03": 83
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 5,
+     "baselineDays": 3366.7,
+     "firstRjd": 46163.843,
+     "lastRjd": 49530.566,
+     "rvScatterMs": 365.76,
+     "rvPeakToPeakMs": 920.0,
+     "medianRvErrorMs": 310.0
+    },
+    "HARPS": {
+     "rvCount": 83,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 83,
+     "baselineDays": 3744.8,
+     "firstRjd": 53151.808,
+     "lastRjd": 56896.57,
+     "rvScatterMs": 3.93,
+     "rvPeakToPeakMs": 20.5,
+     "medianRvErrorMs": 1.1
     }
    },
    "harpsnRvCount": 0,
@@ -4679,8 +5813,8 @@
      "name": "BD-114672",
      "separationArcsec": 6.0,
      "spectra": {
-      "HARPS15": 5,
-      "HARPS03": 43
+      "HARPS03": 43,
+      "HARPS15": 5
      }
     }
    ],
@@ -4700,6 +5834,44 @@
      "rvScatterMs": 8.55,
      "rvPeakToPeakMs": 33.6,
      "medianRvErrorMs": 1.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "219152539": {
+   "tic": 219152539,
+   "daceTarget": "HD41004",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD41004",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "CORALIE98": 104
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 395,
+     "instruments": [
+      "CORALIE",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE98|DRS",
+     "mainSeriesCount": 208,
+     "baselineDays": 3277.1,
+     "firstRjd": 49732.685,
+     "lastRjd": 53009.774,
+     "rvScatterMs": 29.94,
+     "rvPeakToPeakMs": 134.8,
+     "medianRvErrorMs": 6.93
     }
    },
    "harpsnRvCount": 0,
@@ -4834,6 +6006,95 @@
    "flags": [],
    "timeseriesError": null
   },
+  "231010756": {
+   "tic": 231010756,
+   "daceTarget": "CF_Hyi",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "CF_Hyi",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 2271.8,
+     "firstRjd": 47819.734,
+     "lastRjd": 50091.548,
+     "rvScatterMs": 57623.53,
+     "rvPeakToPeakMs": 116190.0,
+     "medianRvErrorMs": 480.0
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 53988.882,
+     "lastRjd": 53988.882,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.39
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "231701201": {
+   "tic": 231701201,
+   "daceTarget": "HD210507",
+   "separationArcsec": 2.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD210507",
+     "separationArcsec": 2.1,
+     "spectra": {
+      "HARPS15": 7,
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 7,
+     "baselineDays": 5913.0,
+     "firstRjd": 53974.678,
+     "lastRjd": 59887.639,
+     "rvScatterMs": 7.12,
+     "rvPeakToPeakMs": 17.4,
+     "medianRvErrorMs": 2.14
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "231704229": {
    "tic": 231704229,
    "daceTarget": "HD211970",
@@ -4844,8 +6105,8 @@
      "name": "HD211970",
      "separationArcsec": 4.8,
      "spectra": {
-      "HARPS03": 8,
-      "HARPS15": 5
+      "HARPS15": 5,
+      "HARPS03": 8
      }
     }
    ],
@@ -4865,6 +6126,83 @@
      "rvScatterMs": 1.57,
      "rvPeakToPeakMs": 5.3,
      "medianRvErrorMs": 2.33
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "241655722": {
+   "tic": 241655722,
+   "daceTarget": "HD120491",
+   "separationArcsec": 3.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD120491",
+     "separationArcsec": 3.7,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 5,
+     "baselineDays": 2942.9,
+     "firstRjd": 53145.698,
+     "lastRjd": 56088.555,
+     "rvScatterMs": 2.28,
+     "rvPeakToPeakMs": 5.9,
+     "medianRvErrorMs": 2.72
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "241682179": {
+   "tic": 241682179,
+   "daceTarget": "HD120780",
+   "separationArcsec": 9.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD120780",
+     "separationArcsec": 9.5,
+     "spectra": {
+      "CORALIE98": 7,
+      "CORALIE07": 9,
+      "CORALIE14": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 38,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE07|DRS",
+     "mainSeriesCount": 18,
+     "baselineDays": 9515.0,
+     "firstRjd": 47606.849,
+     "lastRjd": 57121.889,
+     "rvScatterMs": 2892.87,
+     "rvPeakToPeakMs": 6540.3,
+     "medianRvErrorMs": 5.02
     }
    },
    "harpsnRvCount": 0,
@@ -4908,6 +6246,81 @@
    "flags": [],
    "timeseriesError": null
   },
+  "244178536": {
+   "tic": 244178536,
+   "daceTarget": "HD2638",
+   "separationArcsec": 4.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD2638",
+     "separationArcsec": 4.0,
+     "spectra": {
+      "HARPS03": 40
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 68,
+     "instruments": [
+      "HARPS",
+      "HARPS03"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 40,
+     "baselineDays": 3680.9,
+     "firstRjd": 52943.618,
+     "lastRjd": 56624.542,
+     "rvScatterMs": 47.99,
+     "rvPeakToPeakMs": 162.0,
+     "medianRvErrorMs": 1.7
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
+  "245937103": {
+   "tic": 245937103,
+   "daceTarget": "HIP21723",
+   "separationArcsec": 1.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP21723",
+     "separationArcsec": 1.7,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 57014.616,
+     "lastRjd": 57014.616,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.01
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "250107647": {
    "tic": 250107647,
    "daceTarget": "BD-035691",
@@ -4944,6 +6357,44 @@
    "flags": [],
    "timeseriesError": null
   },
+  "253139636": {
+   "tic": 253139636,
+   "daceTarget": "HD112646",
+   "separationArcsec": 3.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD112646",
+     "separationArcsec": 3.7,
+     "spectra": {
+      "HARPS15": 6,
+      "HARPS03": 14
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 20,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 14,
+     "baselineDays": 6224.0,
+     "firstRjd": 53047.871,
+     "lastRjd": 59271.846,
+     "rvScatterMs": 2.37,
+     "rvPeakToPeakMs": 8.9,
+     "medianRvErrorMs": 1.97
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "255263370": {
    "tic": 255263370,
    "daceTarget": "HD142709",
@@ -4954,8 +6405,8 @@
      "name": "HD142709",
      "separationArcsec": 5.1,
      "spectra": {
-      "HARPS15": 13,
-      "HARPS03": 39
+      "HARPS03": 39,
+      "HARPS15": 13
      }
     }
    ],
@@ -4999,23 +6450,23 @@
   },
   "257393898": {
    "tic": 257393898,
-   "daceTarget": "HD4628",
+   "daceTarget": "HD   4628",
    "separationArcsec": 21.9,
    "identity": "OFFSET_TARGET",
    "targetsInCone": [
-    {
-     "name": "HD4628",
-     "separationArcsec": 21.9,
-     "spectra": {
-      "HARPS15": 6,
-      "HARPS03": 177
-     }
-    },
     {
      "name": "HD   4628",
      "separationArcsec": 21.9,
      "spectra": {
       "ESPRESSO19": 55
+     }
+    },
+    {
+     "name": "HD4628",
+     "separationArcsec": 21.9,
+     "spectra": {
+      "HARPS03": 177,
+      "HARPS15": 6
      }
     }
    ],
@@ -5212,6 +6663,46 @@
    "flags": [],
    "timeseriesError": null
   },
+  "263605985": {
+   "tic": 263605985,
+   "daceTarget": "HD138799",
+   "separationArcsec": 2.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD138799",
+     "separationArcsec": 2.7,
+     "spectra": {
+      "HARPS15": 28,
+      "HARPS03": 18
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 46,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 28,
+     "baselineDays": 6798.3,
+     "firstRjd": 52854.496,
+     "lastRjd": 59652.824,
+     "rvScatterMs": 1330.11,
+     "rvPeakToPeakMs": 4871.6,
+     "medianRvErrorMs": 1.95
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
   "268804174": {
    "tic": 268804174,
    "daceTarget": "BD-210397",
@@ -5222,8 +6713,8 @@
      "name": "BD-210397",
      "separationArcsec": 6.1,
      "spectra": {
-      "HARPS15": 42,
-      "HARPS03": 65
+      "HARPS03": 65,
+      "HARPS15": 42
      }
     }
    ],
@@ -5267,6 +6758,59 @@
    ],
    "timeseriesError": null
   },
+  "270259954": {
+   "tic": 270259954,
+   "daceTarget": "HD224228",
+   "separationArcsec": 4.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD224228",
+     "separationArcsec": 4.4,
+     "spectra": {
+      "HARPS03": 25,
+      "HARPS15": 10
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 790.7,
+     "firstRjd": 47727.94,
+     "lastRjd": 48518.684,
+     "rvScatterMs": 77.78,
+     "rvPeakToPeakMs": 110.0,
+     "medianRvErrorMs": 350.0
+    },
+    "HARPS": {
+     "rvCount": 35,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 25,
+     "baselineDays": 2815.2,
+     "firstRjd": 55092.767,
+     "lastRjd": 57907.937,
+     "rvScatterMs": 5.36,
+     "rvPeakToPeakMs": 21.3,
+     "medianRvErrorMs": 0.72
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "270576040": {
    "tic": 270576040,
    "daceTarget": "HIP27323",
@@ -5277,8 +6821,8 @@
      "name": "HIP27323",
      "separationArcsec": 5.2,
      "spectra": {
-      "HARPS03": 11,
-      "HARPS15": 2
+      "HARPS15": 2,
+      "HARPS03": 11
      }
     }
    ],
@@ -5409,11 +6953,11 @@
      "name": "HD21749",
      "separationArcsec": 6.9,
      "spectra": {
+      "HARPS03": 55,
+      "HARPS15": 5,
       "CORALIE98": 10,
       "CORALIE07": 4,
-      "HARPS03": 55,
-      "CORALIE14": 1,
-      "HARPS15": 5
+      "CORALIE14": 1
      }
     },
     {
@@ -5594,10 +7138,10 @@
      }
     },
     {
-     "name": "GJ570A",
+     "name": "HD131977",
      "separationArcsec": 32.1,
      "spectra": {
-      "HARPS03": 3
+      "HARPS03": 4
      }
     },
     {
@@ -5608,10 +7152,10 @@
      }
     },
     {
-     "name": "HD131977",
+     "name": "GJ570A",
      "separationArcsec": 32.1,
      "spectra": {
-      "HARPS03": 4
+      "HARPS03": 3
      }
     }
    ],
@@ -5656,6 +7200,53 @@
    ],
    "timeseriesError": null
   },
+  "290716988": {
+   "tic": 290716988,
+   "daceTarget": "HD037572",
+   "separationArcsec": 0.4,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD037572",
+     "separationArcsec": 0.4,
+     "spectra": {
+      "HARPS03": 26,
+      "HARPS15": 10
+     }
+    },
+    {
+     "name": "HD826369",
+     "separationArcsec": 18.7,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 36,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 26,
+     "baselineDays": 2826.1,
+     "firstRjd": 54943.463,
+     "lastRjd": 57769.56,
+     "rvScatterMs": 83.35,
+     "rvPeakToPeakMs": 344.5,
+     "medianRvErrorMs": 1.51
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER"
+   ],
+   "timeseriesError": null
+  },
   "291243756": {
    "tic": 291243756,
    "daceTarget": "HIP115955",
@@ -5666,8 +7257,8 @@
      "name": "HIP115955",
      "separationArcsec": 3.9,
      "spectra": {
-      "HARPS15": 10,
-      "HARPS03": 9
+      "HARPS03": 9,
+      "HARPS15": 10
      }
     }
    ],
@@ -5696,6 +7287,124 @@
    ],
    "timeseriesError": null
   },
+  "294399068": {
+   "tic": 294399068,
+   "daceTarget": "HIP35246",
+   "separationArcsec": 1.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP35246",
+     "separationArcsec": 1.7,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 52.8,
+     "firstRjd": 53005.777,
+     "lastRjd": 53058.58,
+     "rvScatterMs": 1.32,
+     "rvPeakToPeakMs": 1.9,
+     "medianRvErrorMs": 2.55
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "303655974": {
+   "tic": 303655974,
+   "daceTarget": "HD154577",
+   "separationArcsec": 9.5,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "HD154577",
+     "separationArcsec": 9.5,
+     "spectra": {
+      "HARPS03": 584,
+      "ESPRESSO18": 36,
+      "HARPS15": 272,
+      "ESPRESSO19": 1
+     }
+    },
+    {
+     "name": "HD 154577",
+     "separationArcsec": 9.5,
+     "spectra": {
+      "ESPRESSO19": 84,
+      "ESPRESSO18": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 4,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 4,
+     "baselineDays": 1898.7,
+     "firstRjd": 47670.876,
+     "lastRjd": 49569.543,
+     "rvScatterMs": 503.69,
+     "rvPeakToPeakMs": 1080.0,
+     "medianRvErrorMs": 330.0
+    },
+    "HARPS": {
+     "rvCount": 855,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 583,
+     "baselineDays": 4825.9,
+     "firstRjd": 53145.764,
+     "lastRjd": 57971.652,
+     "rvScatterMs": 727.99,
+     "rvPeakToPeakMs": 17888.8,
+     "medianRvErrorMs": 0.57
+    },
+    "ESPRESSO": {
+     "rvCount": 116,
+     "instruments": [
+      "ESPRESSO18",
+      "ESPRESSO19"
+     ],
+     "series": 2,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 85,
+     "baselineDays": 1914.9,
+     "firstRjd": 58303.628,
+     "lastRjd": 60218.523,
+     "rvScatterMs": 531.84,
+     "rvPeakToPeakMs": 4915.8,
+     "medianRvErrorMs": 0.19
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW",
+    "LARGE_RV_VARIATION"
+   ],
+   "timeseriesError": null
+  },
   "322777782": {
    "tic": 322777782,
    "daceTarget": "HIP55119",
@@ -5706,8 +7415,8 @@
      "name": "HIP55119",
      "separationArcsec": 3.5,
      "spectra": {
-      "HARPS03": 6,
-      "HARPS15": 3
+      "HARPS15": 3,
+      "HARPS03": 6
      }
     }
    ],
@@ -5727,6 +7436,42 @@
      "rvScatterMs": 7.84,
      "rvPeakToPeakMs": 21.7,
      "medianRvErrorMs": 2.17
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "324316924": {
+   "tic": 324316924,
+   "daceTarget": "HIP90466",
+   "separationArcsec": 3.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP90466",
+     "separationArcsec": 3.1,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 53580.641,
+     "lastRjd": 53580.641,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.99
     }
    },
    "harpsnRvCount": 0,
@@ -5780,9 +7525,9 @@
      "name": "HD196998",
      "separationArcsec": 13.6,
      "spectra": {
+      "CORALIE98": 4,
       "CORALIE07": 3,
-      "CORALIE14": 16,
-      "CORALIE98": 4
+      "CORALIE14": 16
      }
     }
    ],
@@ -5811,6 +7556,42 @@
    "flags": [
     "IDENTITY_REVIEW"
    ],
+   "timeseriesError": null
+  },
+  "327667965": {
+   "tic": 327667965,
+   "daceTarget": "HD208233",
+   "separationArcsec": 1.5,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD208233",
+     "separationArcsec": 1.5,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 52944.577,
+     "lastRjd": 52944.577,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 208.93
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
    "timeseriesError": null
   },
   "332819192": {
@@ -5915,8 +7696,8 @@
      "name": "HIP73631",
      "separationArcsec": 4.8,
      "spectra": {
-      "HARPS03": 16,
-      "HARPS15": 2
+      "HARPS15": 2,
+      "HARPS03": 16
      }
     }
    ],
@@ -5991,8 +7772,8 @@
      "name": "HD56533",
      "separationArcsec": 10.1,
      "spectra": {
-      "HARPS03": 11,
-      "HARPS15": 19
+      "HARPS15": 19,
+      "HARPS03": 11
      }
     }
    ],
@@ -6021,6 +7802,42 @@
    ],
    "timeseriesError": null
   },
+  "350520348": {
+   "tic": 350520348,
+   "daceTarget": "XZ_Pic",
+   "separationArcsec": 2.0,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "XZ_Pic",
+     "separationArcsec": 2.0,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 54043.732,
+     "lastRjd": 54043.732,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 8.28
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "354518617": {
    "tic": 354518617,
    "daceTarget": "HD274255",
@@ -6031,8 +7848,8 @@
      "name": "HD274255",
      "separationArcsec": 2.4,
      "spectra": {
-      "HARPS03": 5,
-      "HARPS15": 1
+      "HARPS15": 1,
+      "HARPS03": 5
      }
     },
     {
@@ -6068,6 +7885,44 @@
    ],
    "timeseriesError": null
   },
+  "355547281": {
+   "tic": 355547281,
+   "daceTarget": "HD203413",
+   "separationArcsec": 1.7,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD203413",
+     "separationArcsec": 1.7,
+     "spectra": {
+      "HARPS03": 4,
+      "HARPS15": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 5,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 4,
+     "baselineDays": 4738.0,
+     "firstRjd": 53230.726,
+     "lastRjd": 57968.754,
+     "rvScatterMs": 16.64,
+     "rvPeakToPeakMs": 35.5,
+     "medianRvErrorMs": 0.81
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "358289822": {
    "tic": 358289822,
    "daceTarget": "HIP19333",
@@ -6078,8 +7933,8 @@
      "name": "HIP19333",
      "separationArcsec": 2.3,
      "spectra": {
-      "HARPS15": 10,
-      "HARPS03": 16
+      "HARPS03": 16,
+      "HARPS15": 10
      }
     }
    ],
@@ -6170,6 +8025,129 @@
    ],
    "timeseriesError": null
   },
+  "366786018": {
+   "tic": 366786018,
+   "daceTarget": "0305_0880",
+   "separationArcsec": 1.2,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "0305_0880",
+     "separationArcsec": 1.2,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 55269.81,
+     "lastRjd": 55269.81,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 112.73
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "372361075": {
+   "tic": 372361075,
+   "daceTarget": "HD200505",
+   "separationArcsec": 3.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD200505",
+     "separationArcsec": 3.8,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 1829.0,
+     "firstRjd": 47820.542,
+     "lastRjd": 49649.505,
+     "rvScatterMs": 155.56,
+     "rvPeakToPeakMs": 220.0,
+     "medianRvErrorMs": 400.0
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 53218.836,
+     "lastRjd": 53218.836,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.4
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "372897088": {
+   "tic": 372897088,
+   "daceTarget": "HIP20419",
+   "separationArcsec": 1.8,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP20419",
+     "separationArcsec": 1.8,
+     "spectra": {
+      "HARPS03": 1
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 56985.666,
+     "lastRjd": 56985.666,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 1.41
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "374859347": {
    "tic": 374859347,
    "daceTarget": "HD40307",
@@ -6180,11 +8158,11 @@
      "name": "HD40307",
      "separationArcsec": 1.3,
      "spectra": {
+      "HARPS03": 451,
       "HARPS15": 29,
-      "CORALIE98": 22,
-      "CORALIE07": 7,
       "ESPRESSO18": 1150,
-      "HARPS03": 451
+      "CORALIE98": 22,
+      "CORALIE07": 7
      }
     }
    ],
@@ -6374,24 +8352,60 @@
    ],
    "timeseriesError": null
   },
+  "385321596": {
+   "tic": 385321596,
+   "daceTarget": "HIP45096",
+   "separationArcsec": 1.3,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HIP45096",
+     "separationArcsec": 1.3,
+     "spectra": {
+      "HARPS03": 32
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 32,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 32,
+     "baselineDays": 457.7,
+     "firstRjd": 53031.776,
+     "lastRjd": 53489.525,
+     "rvScatterMs": 14.37,
+     "rvPeakToPeakMs": 66.6,
+     "medianRvErrorMs": 2.48
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
   "387609654": {
    "tic": 387609654,
-   "daceTarget": "HD18632",
+   "daceTarget": "HIP13976",
    "separationArcsec": 5.3,
    "identity": "MULTIPLE_TARGETS",
    "targetsInCone": [
-    {
-     "name": "HD18632",
-     "separationArcsec": 5.3,
-     "spectra": {
-      "HARPS03": 6
-     }
-    },
     {
      "name": "HIP13976",
      "separationArcsec": 5.3,
      "spectra": {
       "HARPS03": 4
+     }
+    },
+    {
+     "name": "HD18632",
+     "separationArcsec": 5.3,
+     "spectra": {
+      "HARPS03": 6
      }
     }
    ],
@@ -6438,23 +8452,23 @@
   },
   "389198736": {
    "tic": 389198736,
-   "daceTarget": "HR7703",
+   "daceTarget": "HD 191408",
    "separationArcsec": 26.3,
    "identity": "OFFSET_TARGET",
    "targetsInCone": [
-    {
-     "name": "HR7703",
-     "separationArcsec": 26.3,
-     "spectra": {
-      "HARPS03": 121
-     }
-    },
     {
      "name": "HD 191408",
      "separationArcsec": 26.3,
      "spectra": {
       "ESPRESSO19": 217,
       "ESPRESSO18": 24
+     }
+    },
+    {
+     "name": "HR7703",
+     "separationArcsec": 26.3,
+     "spectra": {
+      "HARPS03": 121
      }
     }
    ],
@@ -6576,6 +8590,103 @@
    "flags": [],
    "timeseriesError": null
   },
+  "403799988": {
+   "tic": 403799988,
+   "daceTarget": "HD103836",
+   "separationArcsec": 6.1,
+   "identity": "MATCHED",
+   "targetsInCone": [
+    {
+     "name": "HD103836",
+     "separationArcsec": 6.1,
+     "spectra": {
+      "HARPS03": 2
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 2,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 2,
+     "baselineDays": 765.0,
+     "firstRjd": 47874.842,
+     "lastRjd": 48639.852,
+     "rvScatterMs": 544.47,
+     "rvPeakToPeakMs": 770.0,
+     "medianRvErrorMs": 420.0
+    },
+    "HARPS": {
+     "rvCount": 2,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 2,
+     "baselineDays": 1.0,
+     "firstRjd": 53362.852,
+     "lastRjd": 53363.806,
+     "rvScatterMs": 1.58,
+     "rvPeakToPeakMs": 2.2,
+     "medianRvErrorMs": 2.0
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [],
+   "timeseriesError": null
+  },
+  "405077613": {
+   "tic": 405077613,
+   "daceTarget": "CD-84-0080",
+   "separationArcsec": 1.0,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "CD-84-0080",
+     "separationArcsec": 1.0,
+     "spectra": {
+      "HARPS03": 8
+     }
+    },
+    {
+     "name": "SERAM-0730-8419",
+     "separationArcsec": 1.0,
+     "spectra": {
+      "HARPS03": 4
+     }
+    }
+   ],
+   "rv": {
+    "HARPS": {
+     "rvCount": 12,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 12,
+     "baselineDays": 20.1,
+     "firstRjd": 54874.577,
+     "lastRjd": 54894.681,
+     "rvScatterMs": 98.92,
+     "rvPeakToPeakMs": 282.1,
+     "medianRvErrorMs": 3.43
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
   "408130762": {
    "tic": 408130762,
    "daceTarget": "HD14635",
@@ -6664,6 +8775,90 @@
    "flags": [],
    "timeseriesError": null
   },
+  "410214984": {
+   "tic": 410214984,
+   "daceTarget": "DS Tuc",
+   "separationArcsec": 4.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "DS Tuc",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "ESPRESSO19": 97
+     }
+    },
+    {
+     "name": "DSTuc",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS15": 111
+     }
+    },
+    {
+     "name": "HD222259",
+     "separationArcsec": 4.2,
+     "spectra": {
+      "HARPS03": 5
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 5,
+     "instruments": [
+      "CORAVEL"
+     ],
+     "series": 1,
+     "mainSeries": "CORAVEL|1979VA.....23..279B",
+     "mainSeriesCount": 5,
+     "baselineDays": 1969.7,
+     "firstRjd": 47675.918,
+     "lastRjd": 49645.573,
+     "rvScatterMs": 264.52,
+     "rvPeakToPeakMs": 560.0,
+     "medianRvErrorMs": 530.0
+    },
+    "HARPS": {
+     "rvCount": 116,
+     "instruments": [
+      "HARPS03",
+      "HARPS15"
+     ],
+     "series": 2,
+     "mainSeries": "HARPS15|DRS",
+     "mainSeriesCount": 111,
+     "baselineDays": 5256.9,
+     "firstRjd": 53500.877,
+     "lastRjd": 58757.742,
+     "rvScatterMs": 116.37,
+     "rvPeakToPeakMs": 614.0,
+     "medianRvErrorMs": 5.69
+    },
+    "ESPRESSO": {
+     "rvCount": 97,
+     "instruments": [
+      "ESPRESSO19"
+     ],
+     "series": 1,
+     "mainSeries": "ESPRESSO19|DRS",
+     "mainSeriesCount": 97,
+     "baselineDays": 0.4,
+     "firstRjd": 58763.485,
+     "lastRjd": 58763.89,
+     "rvScatterMs": 37.39,
+     "rvPeakToPeakMs": 105.2,
+     "medianRvErrorMs": 2.7
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "ELEVATED_RV_SCATTER",
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
   "412778373": {
    "tic": 412778373,
    "daceTarget": "BD-171959",
@@ -6674,8 +8869,8 @@
      "name": "BD-171959",
      "separationArcsec": 1.1,
      "spectra": {
-      "HARPS03": 5,
-      "HARPS15": 2
+      "HARPS15": 2,
+      "HARPS03": 5
      }
     }
    ],
@@ -6757,6 +8952,71 @@
    ],
    "timeseriesError": null
   },
+  "419610509": {
+   "tic": 419610509,
+   "daceTarget": "V390_Pav",
+   "separationArcsec": 2.2,
+   "identity": "MULTIPLE_TARGETS",
+   "targetsInCone": [
+    {
+     "name": "V390_Pav",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "HARPS03": 1
+     }
+    },
+    {
+     "name": "HD202746",
+     "separationArcsec": 2.2,
+     "spectra": {
+      "CORALIE98": 7,
+      "CORALIE07": 6,
+      "CORALIE14": 14
+     }
+    }
+   ],
+   "rv": {
+    "OTHER": {
+     "rvCount": 50,
+     "instruments": [
+      "CORALIE07",
+      "CORALIE14",
+      "CORALIE98",
+      "CORAVEL"
+     ],
+     "series": 4,
+     "mainSeries": "CORALIE14|DRS",
+     "mainSeriesCount": 26,
+     "baselineDays": 8932.7,
+     "firstRjd": 49871.868,
+     "lastRjd": 58804.574,
+     "rvScatterMs": 22622.87,
+     "rvPeakToPeakMs": 62395.3,
+     "medianRvErrorMs": 10.95
+    },
+    "HARPS": {
+     "rvCount": 1,
+     "instruments": [
+      "HARPS03"
+     ],
+     "series": 1,
+     "mainSeries": "HARPS03|DRS",
+     "mainSeriesCount": 1,
+     "baselineDays": 0.0,
+     "firstRjd": 53860.928,
+     "lastRjd": 53860.928,
+     "rvScatterMs": null,
+     "rvPeakToPeakMs": null,
+     "medianRvErrorMs": 130.08
+    }
+   },
+   "harpsnRvCount": 0,
+   "harpsnSpectra": 0,
+   "flags": [
+    "IDENTITY_REVIEW"
+   ],
+   "timeseriesError": null
+  },
   "423437103": {
    "tic": 423437103,
    "daceTarget": "BD-203194",
@@ -6818,8 +9078,8 @@
      "name": "BD-144622",
      "separationArcsec": 3.9,
      "spectra": {
-      "HARPS03": 4,
-      "HARPS15": 3
+      "HARPS15": 3,
+      "HARPS03": 4
      }
     }
    ],
@@ -6999,22 +9259,22 @@
   },
   "1277142190": {
    "tic": 1277142190,
-   "daceTarget": "GJ663B",
+   "daceTarget": "HD155885",
    "separationArcsec": 19.7,
    "identity": "OFFSET_TARGET",
    "targetsInCone": [
-    {
-     "name": "GJ663B",
-     "separationArcsec": 19.7,
-     "spectra": {
-      "HARPS03": 57
-     }
-    },
     {
      "name": "HD155885",
      "separationArcsec": 19.7,
      "spectra": {
       "HARPS03": 4
+     }
+    },
+    {
+     "name": "GJ663B",
+     "separationArcsec": 19.7,
+     "spectra": {
+      "HARPS03": 57
      }
     },
     {
