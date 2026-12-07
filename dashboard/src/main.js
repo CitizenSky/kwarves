@@ -1621,6 +1621,7 @@ els.adminLoginForm.addEventListener("submit", async (event) => {
   }
   if (valid) {
     setAdminLoggedIn(true);
+    renderSelected();  // the manual-tile dropdown in the candidate card is admin-only
     els.adminPassInput.value = "";
     els.adminLoginHint.textContent = "";
     renderAdmin();
@@ -1634,6 +1635,7 @@ els.adminLoginForm.addEventListener("submit", async (event) => {
 
 document.getElementById("adminLogout").addEventListener("click", () => {
   setAdminLoggedIn(false);
+  renderSelected();
   renderAdmin();
   showToast(t("toast_admin_logout"));
 });
