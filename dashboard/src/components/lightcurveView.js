@@ -30,6 +30,8 @@ export function candidateHasCurveSource(candidate) {
   );
 }
 
+let curveLoadToken = 0;
+
 export function curveForCandidate(candidate) {
   if (!candidate) return null;
   return data.lightcurveCandidates.find((item) => item.tic === candidate.tic) ||
@@ -148,7 +150,10 @@ export function renderCurveViewer() {
   }
   els.curveImageWrap.innerHTML = `<div class="notice">${t("loading_curve")}</div>`;
   const tried = [];
+  // only the newest selection may change the image: a slower load of a previously selected star is ignored
+  const token = ++curveLoadToken;
   const tryLoad = (index) => {
+    if (token !== curveLoadToken) return;
     if (index >= sources.length) {
       renderMissingCurve(candidate, tried);
       return;
@@ -160,10 +165,10 @@ export function renderCurveViewer() {
     img.title = tr("Zum Vergrößern anklicken", "Click to enlarge", "Cliquer pour agrandir");
     img.style.cursor = "zoom-in";
     img.addEventListener("click", () => window.open(src, "_blank", "noopener,noreferrer"));
-    img.loading = "lazy";
+    img.loading = "eager";  // main content of the card; a lazy image off screen would hit the timeout
     let settled = false;
     const settle = (ok) => {
-      if (settled) return;
+      if (settled || token !== curveLoadToken) return;
       settled = true;
       clearTimeout(timer);
       if (!ok) {
