@@ -88,14 +88,18 @@ export function ensureMobileSelectionVisible() {
   setSelectedCardCollapsed(false, false);
 }
 
+// After a selection the light curve comes first: scroll to the light-curve card when the candidate has one
+// (always on phones, on wide screens only if it is out of view); otherwise to the candidate card.
 export function scrollSelectedCandidateIntoView() {
-  if (!window.matchMedia("(max-width: 900px)").matches) return;
-  const section = document.getElementById("selectedCardSection");
-  if (!section) return;
+  const mobile = window.matchMedia("(max-width: 900px)").matches;
+  const curve = state.selected && curveForCandidate(state.selected) ? document.querySelector(".curve-detail-card") : null;
+  const target = curve || document.getElementById("selectedCardSection");
+  if (!target) return;
+  const rect = target.getBoundingClientRect();
+  if (!mobile && (!curve || (rect.top >= 0 && rect.bottom <= window.innerHeight))) return;
   const topbar = document.querySelector(".topbar");
-  const offset = (topbar?.getBoundingClientRect().height || 0) + 10;
-  const top = section.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  const offset = (mobile ? topbar?.getBoundingClientRect().height || 0 : 0) + 10;
+  window.scrollTo({ top: Math.max(0, rect.top + window.scrollY - offset), behavior: "smooth" });
 }
 
 export function syncMobileOverviewPlacement() {
