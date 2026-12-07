@@ -6181,3 +6181,5 @@ tr.darkgreen {
 .manual-tile-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; }
 .manual-tile-row select { margin-left: 6px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .manual-tile-pill { border: 1px solid var(--tile); color: var(--tile); background: transparent; }
+#curveManualTile:empty { display: none; }
+#curveManualTile .manual-tile-row { margin: 6px 0 0; width: 100%; }

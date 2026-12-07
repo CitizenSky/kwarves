@@ -537,6 +537,9 @@ export function renderSelected() {
   const assessmentReason = actionModel(candidate).reasonText;
   const gaiaView = gaiaReleaseView(candidate);
   const gaiaHint = gaiaView ? gaiaView.label : "";
+  // the same control also sits in the light-curve card, where the page lands after a selection
+  const curveTile = document.getElementById("curveManualTile");
+  if (curveTile) curveTile.innerHTML = renderManualTileControl(candidate);
   els.selectedCard.innerHTML = `
     ${renderManualTileControl(candidate)}
     ${detailLoadError ? `
