@@ -1784,7 +1784,7 @@ setInterval(() => {
 
 
 // ---- Manual tiles (own markings of the project owner) -------------------------------------------------
-loadManualTiles().then(() => { renderManualTiles(); renderSelected(); });
+loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
 
 document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");
@@ -1823,6 +1823,7 @@ document.addEventListener("change", async (event) => {
     showToast(tr(`Nicht gespeichert (${error.message}). Zugangsschlüssel prüfen.`, `Not saved (${error.message}). Check the token.`, `Non enregistré (${error.message}). Vérifiez le jeton.`));
   }
   renderManualTiles();
+  renderTable();
   renderSelected();
 });
 

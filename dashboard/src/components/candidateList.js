@@ -9,6 +9,7 @@ import { catalogueBadge } from './catalogueStatus.js';
 import { statusHtml, statusText } from '../logic/statusLabels.js';
 import { topWorklist, worklistRank } from '../logic/worklist.js';
 import { singleTransitView } from '../logic/singleTransit.js';
+import { manualTileOf } from '../logic/manualTiles.js';
 import { platoView } from '../logic/plato.js';
 import { earthSimilarityView, earthSimilarityIndex, hzBorderlineNote, hzDisplayLabel, hzUncertaintyNote, isEarthLike, isHzPeriodUncertain } from '../logic/earthSimilarity.js';
 import { hzPriorityScore } from '../logic/habitableZone.js';
@@ -54,6 +55,9 @@ export function filteredCandidates() {
   ensureWorklist();
   const term = els.globalSearch.value.trim().toLowerCase();
   return publicVisibleCandidates().filter((candidate) => {
+    // candidates sorted into a manual tile leave the main list; they stay reachable through their tile
+    // and through the search (a search term shows them again, as before)
+    if (!term && manualTileOf(candidate.tic)) return false;
     const matchesColor = candidateMatchesColorFilter(candidate, state.colorFilter);
     return matchesColor && matchesCandidate(candidate, term);
   });
