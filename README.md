@@ -59,3 +59,25 @@ python3 dashboard/data_branch.py push -m "What changed"   # publish your changes
 ```
 
 `dashboard/auto_update_and_publish.py` and the workflows do both steps themselves.
+
+### Private favorites export
+
+The [favorites workflow](.github/workflows/favorites-sync.yml) reads the existing manual
+`FAVORIT` assignments. It writes one `favorites.json` to the default branch of a
+separate private repository. Manual assignment commits trigger the sync. An hourly
+run also picks up changes to the candidate data and retries failed runs. Existing
+favorites are included on the first successful run. A candidate with missing
+public data keeps its TIC entry and has null fields or empty link lists.
+
+1. Create a private repository such as `CitizenSky/kwarves-favorites`, initialized
+   with a README, and grant the ChatGPT GitHub connection access to it.
+2. In the Kwarves repository's Actions settings, set the variable `FAVORITES_REPO`
+   to the target's `owner/repository`. Set the secret `FAVORITES_TOKEN` to a
+   fine-grained token scoped to the target repository with **Contents: read and
+   write**.
+3. Run **Sync Kwarves favorites** from Actions on `main` to populate the file.
+
+The export includes public dashboard values, structured check statuses, and links
+to public dashboard assets. GFOP notes, attachments, and internal vetting reports
+are excluded. GitHub credentials stay in Actions. To generate a local snapshot
+without GitHub write access, run `python3 dashboard/export_favorites.py --output /tmp/favorites.json`.
