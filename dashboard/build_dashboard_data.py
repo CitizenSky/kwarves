@@ -56,6 +56,36 @@ ARCHIVED_STATUSES = ("COMPLETED_CONFIRMED", "COMPLETED_FALSE_POSITIVE")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.append(str(Path(__file__).resolve().parents[1] / "main"))
 from habitable_zone import HZ_FILTER_CLASSES, hz_assessment  # noqa: E402
+
+PHOTOMETRY_CATALOGUE = Path(__file__).resolve().parents[1] / "special" / "catalogue" / "tic_photometry.json"
+
+
+# [de] Tmag und CDPP je Stern (main/publish_photometry_noise.py), einmal geladen.
+@lru_cache(maxsize=1)
+def photometry_catalogue() -> dict:
+    if not PHOTOMETRY_CATALOGUE.is_file():
+        return {}
+    return json.loads(PHOTOMETRY_CATALOGUE.read_text(encoding="utf-8")).get("stars", {})
+
+
+# [de] Tmag, CDPP und das erwartete SNR: Tiefe / (CDPP_1h / sqrt(Dauer in h)) * sqrt(Zahl der Transits).
+# Liegt das gemessene SNR weit über dem erwarteten, spricht das eher für Systematik als für einen Transit.
+def photometry_noise(tic: int, depth_ppt: object, duration_hours: object, transits: object, snr: object) -> dict:
+    row = photometry_catalogue().get(str(tic)) or {}
+    cdpp = row.get("cdpp1hMedianPpm")
+    record = {"tmag": row.get("tmag"), "cdpp1hPpm": cdpp, "cdpp1hBestPpm": row.get("cdpp1hBestPpm"),
+              "cdppDerived": row.get("cdppDerived"), "crowdsap": row.get("crowdsapMedian"),
+              "snrExpected": None, "snrRatio": None}
+    try:
+        depth_ppm, hours, n = float(depth_ppt) * 1000, float(duration_hours), float(transits)
+    except (TypeError, ValueError):
+        return record
+    if cdpp and depth_ppm > 0 and hours > 0 and n > 0:
+        expected = depth_ppm / (cdpp / math.sqrt(hours)) * math.sqrt(n)
+        record["snrExpected"] = round(expected, 1)
+        measured = safe_float(snr)
+        record["snrRatio"] = round(measured / expected, 2) if measured and expected > 0 else None
+    return record
 from dashboard_decisions import (  # noqa: E402,F401
     _load_pipeline_config,
     _method_flag,
@@ -1470,7 +1500,14 @@ def build_candidate(
                               sectors=safe_int_or_none(sector.get("sector_count")) or len(observed_sectors))
     if hz_status not in HZ_FILTER_CLASSES:
         hz_record["priority"] = None
+    noise = photometry_noise(tic, merged.get("depth") and safe_float(merged.get("depth")) * 1000,
+                             (safe_float(merged.get("duration")) or 0) * 24, matrix_visible_transits or merged.get("transit_count"),
+                             merged.get("transit_snr"))
     return {
+        "photometryNoise": noise,
+        "tmag": noise["tmag"],
+        "cdpp1hPpm": noise["cdpp1hPpm"],
+        "snrExpected": noise["snrExpected"],
         "hzAssessment": hz_record,
         "hzClassRange": hz_record.get("classRange"),
         "hzParameterStatus": hz_record.get("parameterStatus"),
@@ -1822,7 +1859,7 @@ def apply_candidate_ranking(candidates: list[dict[str, Any]], previous_by_tic: d
 def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
     fields = [
         "tic", "status", "color", "colorLabel", "baseColorLabel", "isViolet", "hz",
-        "hzClassRange", "hzParameterStatus", "hzParameterFlags", "hzPriority",
+        "hzClassRange", "hzParameterStatus", "hzParameterFlags", "hzPriority", "tmag", "cdpp1hPpm", "snrExpected",
         "investigationStatus", "researchEligible", "manualVerdict", "signalPeriodDays",
         "distance", "period", "snr", "evidenceScore", "localSignalScore", "candidateAssessment", "multiMethodScore",
         "vvtScore", "vvtStatus", "vvtBlockingIssues", "vvtReviewNotes",

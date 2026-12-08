@@ -61,6 +61,7 @@ def main():
         ['main/publish_reassessment_v3.py','--run-dir',str(args.run_dir)],
         ['main/export_native_lightcurves.py','--run-dir',str(args.run_dir),'--workers',str(args.workers)],
         ['main/refresh_hz_classes.py','--report',str(args.run_dir/'hz_classes.json')],
+        ['main/publish_photometry_noise.py','--inventory',str(inventory),'--workers',str(args.workers)],
         ['main/build_candidate_matrix.py','--no-color-index'],
         ['dashboard/build_dashboard_data.py','--no-auto-update','--offline-cache','--require-complete'],
         ['main/publish_rv_feasibility.py','--refresh-tic'],

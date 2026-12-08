@@ -237,7 +237,9 @@ function periodLine(candidate) {
   const period = Number(candidate.signalPeriodDays ?? candidate.period);
   if (!Number.isFinite(period) || period <= 0) return "";
   const digits = period < 1 ? 3 : period < 10 ? 2 : period < 100 ? 1 : 0;
-  return `<span class="cand-period"><span class="cand-period-label">${tr("Periode", "Period", "Période")}</span> ${period.toFixed(digits)} d</span>`;
+  const tmag = Number.isFinite(Number(candidate.tmag)) && candidate.tmag !== null
+    ? `<span class="cand-period"><span class="cand-period-label">Tmag</span> ${Number(candidate.tmag).toFixed(1)}</span>` : "";
+  return `<span class="cand-period"><span class="cand-period-label">${tr("Periode", "Period", "Période")}</span> ${period.toFixed(digits)} d</span>${tmag}`;
 }
 
 function candidateTablePageSize(total) {

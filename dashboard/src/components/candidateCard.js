@@ -231,6 +231,12 @@ function renderCandidateSummaryHeader(candidate) {
     [tr("Periode", "Period", "Période"), candidate.period ? `${formatFloat(candidate.period, 4)} d` : "-"],
     [tr("Radius", "Radius", "Rayon"), candidate.radius ? `${candidate.radius} R⊕` : "-"],
     ["SNR", candidate.snr ? formatFloat(candidate.snr, 1) : "-"],
+    // expected SNR from the star's own noise (CDPP), transit depth, duration and transit count
+    [tr("SNR erwartet", "SNR expected", "SNR attendu"), Number.isFinite(Number(candidate.snrExpected)) && candidate.snrExpected !== null
+      ? `${formatFloat(candidate.snrExpected, 1)} <small title="${tr("Aus CDPP, Tiefe, Dauer und Zahl der Transits. Liegt das gemessene SNR weit darüber, ist eher Systematik im Spiel.", "From CDPP, depth, duration and number of transits. A measured SNR far above it points to systematics.", "D’après le CDPP, la profondeur, la durée et le nombre de transits. Un SNR mesuré bien plus élevé indique plutôt des systématiques.")}">ⓘ</small>` : "-"],
+    ["Tmag", Number.isFinite(Number(candidate.tmag)) && candidate.tmag !== null ? formatFloat(candidate.tmag, 2) : "-"],
+    [tr("CDPP (1 h)", "CDPP (1 h)", "CDPP (1 h)"), Number.isFinite(Number(candidate.cdpp1hPpm)) && candidate.cdpp1hPpm !== null
+      ? `${formatFloat(candidate.cdpp1hPpm, 0)} ppm${candidate.photometryNoise?.cdppDerived ? ` <small>${tr("(teils aus 2 h)", "(partly from 2 h)", "(en partie depuis 2 h)")}</small>` : ""}` : "-"],
     [tr("Sichtbare Transits", "Visible transits", "Transits visibles"), `${visible}/${total}`],
     [tr("Sektoren", "Sectors", "Secteurs"), candidate.observedSectorCount || "-"]
   ];
