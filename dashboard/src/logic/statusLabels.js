@@ -2,6 +2,11 @@ import { tr } from '../i18n.js';
 
 // Readable names for pipeline status codes. The raw code stays available as tooltip and in the search.
 const LABELS = {
+  COMPLETED: ["Abgeschlossen", "Completed", "Dossier clos"],
+  BLOCKED: ["Freigabe blockiert", "Release blocked", "Validation bloquée"],
+  WAIT_FOR_DATA: ["Wartet auf Daten", "Waiting for data", "En attente de données"],
+  NEEDS_REVIEW: ["Nachprüfung erforderlich", "Review required", "Examen nécessaire"],
+  EXOFOP_READY: ["Bereit für ExoFOP", "Ready for ExoFOP", "Prêt pour ExoFOP"],
   NATIVE_INSUFFICIENT_SIGNAL: ["Signal zu schwach", "Signal too weak", "Signal trop faible"],
   NATIVE_SECONDARY_REVIEW: ["Sekundärer Einbruch prüfen", "Check secondary dip", "Vérifier le creux secondaire"],
   NATIVE_SIGNAL_REVIEW: ["Signal in Prüfung", "Signal under review", "Signal en examen"],
@@ -39,4 +44,22 @@ export function statusHtml(code) {
   if (!code) return "";
   const text = statusText(code);
   return text === code ? String(code) : `<span title="${code}">${text}</span>`;
+}
+
+// Presentation only: matching, scoring and CSS continue using the raw states.
+export function reviewStateText(code) {
+  const key = String(code || '').toLowerCase();
+  if (['pass', 'passed'].includes(key)) return tr('Bestanden', 'Passed', 'Réussi');
+  if (['review', 'warning'].includes(key)) return tr('Prüfbedarf', 'Needs review', 'À examiner');
+  if (['fail', 'failed'].includes(key)) return tr('Nicht bestanden', 'Not passed', 'Non réussi');
+  if (['locked', 'not_run'].includes(key)) return tr('Nicht geprüft', 'Not checked', 'Non vérifié');
+  return code;
+}
+
+export function reviewStateHelp(code) {
+  return ['fail', 'failed'].includes(String(code || '').toLowerCase())
+    ? tr('Prüfkriterien nicht erfüllt oder Daten unzureichend. Das allein schließt einen Planeten nicht aus.',
+         'Check criteria not met or data insufficient. This alone does not rule out a planet.',
+         'Critères du contrôle non remplis ou données insuffisantes. Cela seul n’exclut pas une planète.')
+    : reviewStateText(code);
 }

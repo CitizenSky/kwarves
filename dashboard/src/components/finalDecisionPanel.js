@@ -1,3 +1,4 @@
+import { statusHtml as statusCodeHtml, reviewStateText, reviewStateHelp } from '../logic/statusLabels.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
 import { evaluateVvt } from '../logic/vvtScoring.js';
 import { tr } from '../i18n.js';
@@ -53,7 +54,7 @@ function nextLabels() {
 }
 
 function statusWord(status) {
-  return { passed: tr("bestanden", "passed", "réussi"), warning: tr("Warnung", "warning", "avertissement"), failed: tr("fehlgeschlagen", "failed", "échoué"), not_run: tr("nicht ausgeführt", "not run", "non exécuté") }[status] || status;
+  return reviewStateText(status);
 }
 
 function yesNo(value) {
@@ -109,7 +110,9 @@ function renderHeatmap(checkTree) {
     var status = obj ? obj.status : "not_run";
     html += '<div class="hm-cell" style="background:' + HEATMAP_COLORS[status] + '" title="' + checkLabel(name) + ': ' + statusWord(status) + '">' + checkLabel(name) + '</div>';
   }
-  var legend = '<div class="hm-legend"><span class="hm-dot" style="background:#147a68"></span>ok <span class="hm-dot" style="background:#b88220"></span>' + tr("Warnung", "warn", "avert.") + ' <span class="hm-dot" style="background:#bf3e36"></span>' + tr("Fehler", "fail", "échec") + ' <span class="hm-dot" style="background:#e2e3e5"></span>—</div>';
+  var legend = '<div class="hm-legend">' + ['passed', 'warning', 'failed', 'not_run'].map(function(status) {
+    return '<span title="' + reviewStateHelp(status) + '"><span class="hm-dot" style="background:' + HEATMAP_COLORS[status] + '"></span>' + reviewStateText(status) + '</span>';
+  }).join(' ') + '</div>';
   return '<div class="hm-grid">' + html + '</div>' + legend;
 }
 
@@ -175,7 +178,7 @@ function renderMultiMethodEvidence(candidate) {
   var cleanForExofop = candidate.multiMethodCleanForExofop ?? candidate.multi_method_clean_for_exofop;
   var vvt = candidate.vvtStatus ? candidate : evaluateVvt(candidate);
   var statusRows = [
-    [tr("VVT-Status", "VVT status", "Statut VVT"), vvt.vvtStatus],
+    [tr("VVT-Status", "VVT status", "Statut VVT"), statusCodeHtml(vvt.vvtStatus)],
     [tr("VVT-Blocker", "VVT blockers", "Blocages VVT"), (vvt.vvtBlockingIssues || []).map(localizeText).join(" | ") || "-"],
     [tr("VVT-Hinweise", "VVT notes", "Notes VVT"), (vvt.vvtReviewNotes || []).map(localizeText).join(" | ") || "-"],
     ["Transit", candidate.transitEvidenceStatus || candidate.transit_evidence_status],

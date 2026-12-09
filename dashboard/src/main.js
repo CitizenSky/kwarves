@@ -971,8 +971,8 @@ export function applyLanguageToUi() {
   setLegendText('[data-map-legend-filter="spc-prep"]', t("map_legend_spc_prep"));
   setLegendText('[data-map-legend-filter="red"]', t("map_legend_red"));
   setLegendText('[data-map-legend-filter="needs-data"]', t("map_legend_violet"));
-  setText("#mapPanel .map-note > .legend-item:nth-child(7)", t("map_legend_selected"));
-  setLegendText("#mapPanel .map-note > .legend-item:nth-child(8)", t("map_legend_sun"));
+  setText('[data-map-legend-label="selected"]', t("map_legend_selected"));
+  setLegendText('[data-map-legend-label="sun"]', t("map_legend_sun"));
   setText('[data-map-legend-filter="all"]', t('filter_all'));
   setLegendText('[data-map-legend-filter="violet"]', t('map_legend_hz'));
   setText("#mapPanel .map-side .notice", currentMapNoticeText());

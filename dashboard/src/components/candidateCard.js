@@ -11,7 +11,7 @@ import { MANUAL_TILES, isPending, manualTileOf, tileLabel } from '../logic/manua
 import { githubToken } from '../logic/githubSave.js';
 
 import { singleTransitView } from '../logic/singleTransit.js';
-import { statusHtml, statusText } from '../logic/statusLabels.js';
+import { statusHtml, statusText, reviewStateText, reviewStateHelp } from '../logic/statusLabels.js';
 import { worklistRank } from '../logic/worklist.js';
 import { ffiCheckView } from '../logic/ffiCheck.js';
 import { gaiaReleaseView } from '../logic/gaiaReleases.js';
@@ -396,7 +396,7 @@ function renderOpenPoints(candidate) {
 function progressSummary(candidate) {
   const counts = {};
   vettingSteps(candidate).forEach(([, item]) => { counts[item.status] = (counts[item.status] || 0) + 1; });
-  return ["pass", "review", "fail", "locked"].filter((key) => counts[key]).map((key) => `${counts[key]} ${key.toUpperCase()}`).join(" · ");
+  return ["pass", "review", "fail", "locked"].filter((key) => counts[key]).map((key) => `${counts[key]} ${reviewStateText(key)}`).join(" · ");
 }
 
 function checkFromTree(fd, name) {
@@ -421,7 +421,7 @@ function vettingSteps(candidate) {
     ["SAP vs PDCSAP", { status: progressStatus(candidate.sapPdcsapMatch), reason: candidate.sapPdcsapMatch || "-" }],
     [tr("Aktivität", "Activity", "Activité"), { status: progressStatus(candidate.variabilityStatus || candidate.variability_status || candidate.rotationRisk), reason: candidate.variabilityStatus || candidate.rotationRisk || "-" }],
     [tr("Blend-Prüfung", "Blend check", "Contrôle de blend"), { status: progressStatus(candidate.blendStatus || candidate.blend_status), reason: candidate.blendStatus || candidate.blend_status || "-" }],
-    ["VVT", { status: vvtProgress, reason: `${vvt.vvtStatus || "NEEDS_REVIEW"} · Score ${vvt.vvtScore ?? "-"}/100` }],
+    ["VVT", { status: vvtProgress, reason: `${statusText(vvt.vvtStatus || "NEEDS_REVIEW")} · Score ${vvt.vvtScore ?? "-"}/100` }],
     [tr("ExoFOP-bereit", "ExoFOP ready", "Prêt pour ExoFOP"), { status: vvt.vvtStatus === "EXOFOP_READY" ? "pass" : "locked", reason: vvt.vvtStatus === "EXOFOP_READY" ? tr("VVT bestanden", "VVT cleared", "VVT validé") : (vvt.vvtBlockingIssues || []).map(localizeText).join(" · ") || (mmClean ? tr("Kernprüfungen sauber", "core checks clean", "contrôles principaux sans problème") : tr("durch offene Prüfungen blockiert", "blocked by open checks", "bloqué par des contrôles ouverts")) }]
   ];
   return steps;
@@ -433,12 +433,12 @@ function renderVettingProgressTree(candidate) {
     <section class="vetting-progress-panel">
       <div class="section-title-row">
         <strong>${tr("Vetting-Fortschritt", "Vetting progress tree", "Progression du vetting")}</strong>
-        <span>PASS / REVIEW / FAIL / LOCKED</span>
+        <span>${["pass", "review", "fail", "locked"].map(reviewStateText).join(" / ")}</span>
       </div>
       <div class="vetting-progress-grid">
         ${steps.map(([label, item]) => `
           <article class="vetting-step status-${item.status}">
-            <span>${item.status.toUpperCase()}</span>
+            <span title="${reviewStateHelp(item.status)}" data-review-state="${item.status}">${reviewStateText(item.status)}</span>
             <strong>${label}</strong>
             <p>${item.reason || "-"}</p>
           </article>
