@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import math
 import sqlite3
 import urllib.parse
@@ -177,13 +178,24 @@ def tic_stellar_values(tics: list[int], cache_path: Path | None) -> dict[int, di
     if cache_path and cache_path.is_file():
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
     missing = [tic for tic in tics if "teff_err" not in cache.get(str(tic), {})]
-    for start in range(0, len(missing), 500):
-        chunk = missing[start:start + 500]
+    for start in range(0, len(missing), 200):
+        chunk = missing[start:start + 200]
         request = {"service": "Mast.Catalogs.Filtered.Tic", "format": "json",
                    "params": {"columns": "ID,mass,Vmag,e_Teff,e_rad,e_mass,lumclass", "filters": [{"paramName": "ID", "values": [str(t) for t in chunk]}]}}
         body = urllib.parse.urlencode({"request": json.dumps(request)}).encode()
-        with urllib.request.urlopen(urllib.request.Request(MAST_URL, data=body), timeout=120) as response:
-            rows = json.load(response).get("data", [])
+        rows = None
+        for attempt in range(3):  # MAST is at times unreachable or times out the TLS handshake
+            try:
+                with urllib.request.urlopen(urllib.request.Request(MAST_URL, data=body), timeout=120) as response:
+                    rows = json.load(response).get("data", [])
+                break
+            except (OSError, ValueError) as error:  # URLError, timeouts, broken JSON
+                print(f"MAST TIC query failed ({attempt + 1}/3): {error}", flush=True)
+                time.sleep(10 * (attempt + 1))
+        if rows is None:
+            # these stars stay without TIC values for now (mass estimated and flagged); the next run retries
+            print(f"MAST unreachable: {len(chunk)} stars skipped, retried next run", flush=True)
+            continue
         found = {int(row["ID"]): row for row in rows}
         for tic in chunk:
             row = found.get(tic, {})
