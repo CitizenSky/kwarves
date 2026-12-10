@@ -266,7 +266,7 @@
                 <div class="panel-header">
                   <div>
                     <h2>2D/3D Sternkarte</h2>
-                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
+                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
                   </div>
                   <div class="map-header-actions">
                     <div class="map-header-group">
@@ -287,6 +287,10 @@
                       <div class="map-frame mode-2d" id="mapFrame">
                         <canvas id="starMap2d" aria-label="2D Sternkarte"></canvas>
                         <div id="map3d" aria-label="3D Sternkarte"></div>
+                        <div id="stellarDistanceScale" style="position:absolute;left:14px;bottom:14px;pointer-events:none;color:#fff;background:#0c1416;padding:4px 8px;font-size:12px">
+                          <span></span>
+                          <span aria-hidden="true" style="display:block;height:5px;border:solid currentColor;border-width:0 1px 2px"></span>
+                        </div>
                         <div class="map-zoom-controls" aria-label="Sternkarte Zoom">
                           <button type="button" title="Herauszoomen" data-map-zoom="out">
                             <i data-lucide="minus"></i>
@@ -315,7 +319,7 @@
                     </div>
                     <div class="map-side">
                       <div class="notice">
-                        Vereinfachte Sternkarten-Planungsansicht. Positionen, Winkel und Abstände sind symbolisch und nicht astronomisch maßstabsgetreu.
+                        Sonnensystem im Ursprung. Die 2D-Karte zeigt die XZ-Projektion. Räumliche Abstände berücksichtigen auch die ausgeblendete Y-Koordinate.
                       </div>
                       <div class="map-status">
                         <strong id="mapSelectedTic">-</strong>
@@ -967,3 +971,4 @@
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
+

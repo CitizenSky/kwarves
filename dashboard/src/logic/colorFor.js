@@ -1,5 +1,6 @@
 import { colors } from '../state.js';
-import { t, formatNumber, formatFloat, tr } from '../i18n.js';
+import { t, formatNumber, tr } from '../i18n.js';
+import { stellarPosition } from './starCoordinates.js';
 import { isHabitableZoneCandidate } from './habitableZone.js';
 
 export function matrixText(candidate) {
@@ -117,20 +118,10 @@ export function mapSourceLabel(candidate) {
 }
 
 export function currentMapNoticeText() {
-  const data = window.ASTRO_DASHBOARD_DATA || {};
-  const summary = data.summary || {};
-  const mode = String(summary.mapMode || "");
-  if (mode === "gaia_full") {
-    return t("map_notice_gaia_full", {
-      total: formatNumber(summary.total || data.candidates.length || 0),
-    });
-  }
-  if (mode === "gaia_mixed") {
-    return t("map_notice_gaia_mixed", {
-      gaia: formatNumber(summary.mapAstrometric || 0),
-      fallback: formatNumber(summary.mapFallback || 0),
-      pct: formatFloat(summary.mapCoveragePct, 2, "0"),
-    });
-  }
-  return t("map_notice_symbolic");
+  const candidates = window.ASTRO_DASHBOARD_DATA?.candidates || [];
+  const missing = candidates.filter(candidate => !stellarPosition(candidate)).length;
+  return [
+    t("map_geometry"),
+    missing ? t("map_missing_positions", { count: formatNumber(missing) }) : ""
+  ].filter(Boolean).join(" ");
 }
