@@ -1500,9 +1500,9 @@ def build_candidate(
                               sectors=safe_int_or_none(sector.get("sector_count")) or len(observed_sectors))
     if hz_status not in HZ_FILTER_CLASSES:
         hz_record["priority"] = None
-    noise = photometry_noise(tic, merged.get("depth") and safe_float(merged.get("depth")) * 1000,
-                             (safe_float(merged.get("duration")) or 0) * 24, matrix_visible_transits or merged.get("transit_count"),
-                             merged.get("transit_snr"))
+    # depth and duration as shown in the card (matrix: depth_ppt, duration_hours)
+    noise = photometry_noise(tic, matrix.get("depth_ppt"), matrix.get("duration_hours"),
+                             matrix_visible_transits or merged.get("transit_count"), merged.get("transit_snr"))
     return {
         "photometryNoise": noise,
         "tmag": noise["tmag"],
