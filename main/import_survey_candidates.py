@@ -30,7 +30,7 @@ import os
 import shutil
 import sqlite3
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +43,9 @@ DETECTIONS = SCRIPTS / 'survey' / 'data' / 'detections.json'
 CONTEXT = SCRIPTS / 'survey' / 'data' / 'context_checks.json'
 DB = ROOT / 'database' / 'planet_hunter.db'
 MANIFEST = ROOT / 'level0_lichtjahre_10ly_bis_500' / 'manifest_all_candidates_by_distance.csv'
+# stars without SPOC/TESS-SPOC light curves: not asked at MAST again for NO_SPOC_RECHECK_DAYS
+NO_SPOC = SCRIPTS / 'main' / 'data' / 'survey_import_no_spoc.json'
+NO_SPOC_RECHECK_DAYS = 30
 GAIA_CACHE = SCRIPTS / 'dashboard' / 'gaia_coordinates_cache.csv'
 FITS = ROOT / 'tess_fits' / 'survey'
 BACKUPS = ROOT / 'database' / 'backups'
@@ -213,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--backups', type=Path, default=BACKUPS)
     parser.add_argument('--skip-download', action='store_true', help='light curves are already in --fits')
     parser.add_argument('--workers', type=int, default=4, help='parallel light-curve downloads')
+    parser.add_argument('--max', type=int, default=0, help='at most this many signals per run (strongest first; 0 = all)')
     args = parser.parse_args(argv)
 
     detections = json.loads(args.detections.read_text(encoding='utf-8')).get('detections') or []
@@ -220,6 +224,19 @@ def main(argv: list[str] | None = None) -> int:
     with sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) as conn:
         existing = {int(r[0]) for r in conn.execute('SELECT TIC FROM candidates_v2')}
         chosen, skipped = select(detections, context, existing)
+    # stars known to have no SPOC/TESS-SPOC light curves are skipped until their recheck date
+    no_spoc = json.loads(NO_SPOC.read_text()) if NO_SPOC.is_file() else {}
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=NO_SPOC_RECHECK_DAYS)).isoformat()
+    for item in [c for c in chosen if no_spoc.get(str(c['tic']), '') > cutoff]:
+        chosen.remove(item)
+        skipped.append({'tic': item['tic'], 'reason': 'NO_SPOC_KNOWN'})
+    # cap per run: strongest signals first (CANDIDATE before REVIEW, then SNR); the rest follows next run
+    if args.max and len(chosen) > args.max:
+        chosen.sort(key=lambda c: (c['signal'].get('status') != 'CANDIDATE', -(number(c['signal'].get('snr')) or 0)))
+        for item in chosen[args.max:]:
+            skipped.append({'tic': item['tic'], 'reason': 'NEXT_RUN'})
+        chosen = chosen[:args.max]
+    with sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) as conn:
         insert_rows(conn, chosen)                    # schema check before anything is written
     header, manifest_new = manifest_rows(args.manifest, chosen)
     gaia_new = gaia_rows(args.gaia_cache, chosen)
@@ -258,6 +275,9 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 failed.append({'tic': item['tic'], 'error': f'{type(exc).__name__}: {exc}'})
                 print(f"  TIC {item['tic']}: not taken over ({exc})", flush=True)
+                if 'no SPOC/TESS-SPOC' in str(exc):
+                    no_spoc[str(item['tic'])] = now()
+    NO_SPOC.write_text(json.dumps(no_spoc, indent=0, sort_keys=True) + '\n')
     if not ready:
         print('nothing taken over')
         return 1 if failed else 0
