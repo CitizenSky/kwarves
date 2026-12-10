@@ -9,7 +9,7 @@
 # etwas fehl, wird nichts veröffentlicht.
 # --------------------------------------------------------------------------------------
 from __future__ import annotations
-import argparse,hashlib,json,sys,subprocess,urllib.parse,urllib.request
+import argparse,hashlib,json,sys,subprocess,time,urllib.parse,urllib.request
 from datetime import datetime,timezone
 from pathlib import Path
 import numpy as np
@@ -50,6 +50,17 @@ def synthetic_checks():
 
 # [de] Bestätigte Planeten als Kontrollen: lädt ihre eingefrorenen Original-Lichtkurven (Prüfsumme muss
 # stimmen) und prüft, dass die Bewertung sie wie gespeichert wiederfindet.
+def download(url,path,attempts=4):
+    """Frozen control product from MAST, with retries (MAST times out at times)."""
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(url,timeout=180) as response:path.write_bytes(response.read())
+            return
+        except OSError:
+            if attempt==attempts-1:raise
+            time.sleep(30*(attempt+1))
+
+
 def native_checks(cache):
     products=json.loads((SCRIPTS/'special/audits/confirmed_controls/products.json').read_text())
     controls={c['tic']:c for c in json.loads((SCRIPTS/'dashboard/matrix-calibration-audit.json').read_text())['controls']}
@@ -59,7 +70,7 @@ def native_checks(cache):
         expected=control['native_comparison']['fits_sha256']
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
             url='https://mast.stsci.edu/api/v0.1/Download/file?'+urllib.parse.urlencode({'uri':source['data_uri']})
-            with urllib.request.urlopen(url,timeout=120) as response:path.write_bytes(response.read())
+            download(url,path)
         if hashlib.sha256(path.read_bytes()).hexdigest()!=expected:raise ValueError('Frozen native product changed')
         product=load_product(path,source['tic'])
         # These are regression controls with a local hypothesis, not blind discoveries.
@@ -80,7 +91,7 @@ def holdout_checks(cache):
         path=cache/c['product']
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest()!=c['sha256']:
             url='https://mast.stsci.edu/api/v0.1/Download/file?'+urllib.parse.urlencode({'uri':c['data_uri']})
-            with urllib.request.urlopen(url,timeout=120) as response:path.write_bytes(response.read())
+            download(url,path)
         if hashlib.sha256(path.read_bytes()).hexdigest()!=c['sha256']:raise ValueError('Holdout product changed')
         m=assess([load_product(path,c['tic'])],c['pl_orbper'],c['pl_tranmid']-2457000,c['pl_trandur']/24)
         required=min(2,m['covered_events'])
@@ -152,7 +163,7 @@ def data_checks():
 # bei einem Fehler endet es mit Fehlercode, und die Pipeline veröffentlicht nicht.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--native',action='store_true')
-    parser.add_argument('--cache',type=Path,default=Path('/private/tmp/astro-qc-native'))
+    parser.add_argument('--cache',type=Path,default=SCRIPTS.parent/'cache'/'qc_native')  # persistent: /private/tmp is emptied by macOS
     parser.add_argument('--output',type=Path,default=SCRIPTS/'dashboard/quality-control-latest.json')
     args=parser.parse_args();checks=[];errors=[]
     try:
