@@ -13,36 +13,71 @@ function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(dashboardRoot, relativePath), 'utf8'));
 }
 
+// CSV field splitting with slices: building fields character by character created huge rope strings for the
+// 50 kB JSON columns of 5000+ rows and exhausted the Node heap
 function parseCsvLine(line) {
   const fields = [];
-  let current = '';
-  let inQuotes = false;
-  for (let index = 0; index < line.length; index += 1) {
-    const char = line[index];
-    const next = line[index + 1];
-    if (char === '"' && inQuotes && next === '"') {
-      current += '"';
-      index += 1;
-    } else if (char === '"') {
-      inQuotes = !inQuotes;
-    } else if (char === ',' && !inQuotes) {
-      fields.push(current);
-      current = '';
+  let i = 0;
+  while (i <= line.length) {
+    if (line[i] === '"') {
+      let j = i + 1;
+      let value = '';
+      for (;;) {
+        const quote = line.indexOf('"', j);
+        if (quote < 0) { value += line.slice(j); i = line.length + 1; break; }
+        value += line.slice(j, quote);
+        if (line[quote + 1] === '"') { value += '"'; j = quote + 2; continue; }
+        i = quote + 2;  // skip closing quote and comma
+        break;
+      }
+      fields.push(value);
     } else {
-      current += char;
+      const comma = line.indexOf(',', i);
+      const stop = comma < 0 ? line.length : comma;
+      fields.push(line.slice(i, stop));
+      i = stop + 1;
     }
   }
-  fields.push(current);
   return fields;
 }
 
 function readCandidateMatrixRow(tic) {
-  const lines = fs.readFileSync(matrixCsvPath, 'utf8').trimEnd().split(/\r?\n/);
-  const headers = parseCsvLine(lines[0]);
+  const header = parseCsvLine(fs.readFileSync(matrixCsvPath, 'utf8').split(/\r?\n/, 1)[0]);
+  return matrixRows(header).get(Number(tic)) || null;
+}
+
+// The matrix CSV is large (300 MB with 5000+ candidates): keep only the columns a test compares, so the
+// whole table never sits in memory as objects with every column.
+const MATRIX_COLUMNS = ['tic_id', 'status', 'status_color', 'extended_class', 'evidence_score', 'decision_reason',
+  'analysis_sources_json', 'catalogue_json'];
+
+function matrixRows(columns) {
+  const text = fs.readFileSync(matrixCsvPath, 'utf8');
+  const rows = new Map();
+  let start = text.indexOf('\n');
+  const headers = parseCsvLine(text.slice(0, start).replace(/\r$/, ''));
+  const index = columns.map((name) => headers.indexOf(name));
   const ticIndex = headers.indexOf('tic_id');
-  const line = lines.find((row, index) => index > 0 && parseCsvLine(row)[ticIndex] === String(tic));
-  if (!line) return null;
-  return Object.fromEntries(headers.map((header, index) => [header, parseCsvLine(line)[index]]));
+  while (start >= 0 && start < text.length - 1) {
+    // CSV fields may contain line breaks inside quotes: find the end of the record by balancing quotes
+    let end = start + 1;
+    let quotes = 0;
+    for (;;) {
+      const next = text.indexOf('\n', end);
+      const stop = next < 0 ? text.length : next;
+      for (let i = end; i < stop; i += 1) if (text.charCodeAt(i) === 34) quotes += 1;
+      end = stop;
+      if (quotes % 2 === 0 || next < 0) break;
+      end += 1;
+    }
+    const line = text.slice(start + 1, end).replace(/\r$/, '');
+    if (line) {
+      const values = parseCsvLine(line);
+      rows.set(Number(values[ticIndex]), Object.fromEntries(columns.map((name, i) => [name, values[index[i]]])));
+    }
+    start = end < text.length ? end : -1;
+  }
+  return rows;
 }
 
 function resolveDashboardRelativePath(relativePath) {
@@ -167,17 +202,8 @@ describe('pipeline end-to-end consistency', () => {
   }, 120000);
   it('uses the canonical integrated decision in every summary, detail and matrix row', () => {
     const summary = readJson('candidates-summary.json');
-    const sourceRows = new Map();
-    if (hasLocalPipeline) {
-      const lines = fs.readFileSync(matrixCsvPath, 'utf8').trimEnd().split(/\r?\n/);
-      const headers = parseCsvLine(lines.shift());
-      for (const line of lines) {
-        const values = parseCsvLine(line);
-        const row = Object.fromEntries(headers.map((header, index) => [header, values[index]]));
-        sourceRows.set(Number(row.tic_id), row);
-      }
-      expect(sourceRows.size).toBe(summary.candidates.length);
-    }
+    const sourceRows = hasLocalPipeline ? matrixRows(MATRIX_COLUMNS) : new Map();
+    if (hasLocalPipeline) expect(sourceRows.size).toBe(summary.candidates.length);
     for (const candidate of summary.candidates) {
       const detail = readJson(candidate.detailsPath);
       const analysis = detail.analysisIntegration;
