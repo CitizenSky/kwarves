@@ -2,6 +2,8 @@ import { state, colors, mapZoom, mapPan } from '../state.js';
 import { t, formatNumber } from '../i18n.js';
 import { els, data, selectedMapFocus, candidateMapColor, points2d } from '../dataLoader.js';
 import { filteredMapCandidates } from './candidateList.js';
+import { mapRadius, stellarPosition } from '../logic/starCoordinates.js';
+import { renderDistanceScale } from './starMapScale.js';
 import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
 
 export function setupCanvas(canvas) {
@@ -15,11 +17,16 @@ export function setupCanvas(canvas) {
 }
 
 export function draw2dMap() {
+  if (state.mapMode !== "2d") return;
   const { ctx, width, height } = setupCanvas(els.mapCanvas);
-  const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray");
-  const focus = selectedMapFocus(candidates);
-  const focusBaseX = width / 2 + mapPan.x;
-  const focusBaseY = height / 2 + mapPan.y;
+  if (width <= 0 || height <= 0) return;
+  const candidates = filteredMapCandidates().filter((candidate) => candidate.color !== "gray" && stellarPosition(candidate));
+  const selected = selectedMapFocus(candidates);
+  const focus = selected ? stellarPosition(selected) : { x: 0, z: 0 };
+  const pixelsPerLy = Math.max(1, Math.min(width, height)) * 0.42 * mapZoom / mapRadius(data.candidates);
+  const sunX = width / 2 + mapPan.x - focus.x * pixelsPerLy;
+  const sunY = height / 2 + mapPan.y + focus.z * pixelsPerLy;
+  const scaleLy = renderDistanceScale(pixelsPerLy, width, "2d");
   document.getElementById("visibleCount").textContent = formatNumber(candidates.length);
   points2d.length = 0;
   ctx.clearRect(0, 0, width, height);
@@ -31,40 +38,20 @@ export function draw2dMap() {
 
   ctx.strokeStyle = "rgba(255,255,255,0.08)";
   ctx.lineWidth = 1;
-  for (let r = 70 * mapZoom; r < Math.min(width, height) * 0.9; r += 70 * mapZoom) {
+  const ringStep = scaleLy * pixelsPerLy;
+  const farthestCorner = Math.hypot(Math.max(sunX, width - sunX), Math.max(sunY, height - sunY));
+  const nearestEdge = Math.hypot(Math.max(0, -sunX, sunX - width), Math.max(0, -sunY, sunY - height));
+  for (let r = Math.max(1, Math.ceil(nearestEdge / ringStep)) * ringStep; r < farthestCorner; r += ringStep) {
     ctx.beginPath();
-    ctx.arc(focusBaseX, focusBaseY, r, 0, Math.PI * 2);
+    ctx.arc(sunX, sunY, r, 0, Math.PI * 2);
     ctx.stroke();
   }
 
-  const centerX = focusBaseX;
-  const centerY = focusBaseY;
-  const axisTop = 42;
-  const axisBottom = height - 42;
-  ctx.save();
-  ctx.strokeStyle = "rgba(255,255,255,0.16)";
-  ctx.fillStyle = "rgba(255,255,255,0.54)";
-  ctx.lineWidth = 1;
-  ctx.setLineDash([4, 7]);
-  ctx.beginPath();
-  ctx.moveTo(centerX, axisTop);
-  ctx.lineTo(centerX, axisBottom);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.font = "700 11px Inter, system-ui, sans-serif";
-  ctx.textAlign = "center";
-  ctx.fillText("N", centerX, axisTop - 12);
-  ctx.fillText("S", centerX, axisBottom + 20);
-  ctx.restore();
-
-  var plotted = [];
+  const plotted = [];
   candidates.forEach((candidate) => {
-    const x = focus
-      ? focusBaseX + (candidate.map.x - focus.map.x) * width * 0.42 * mapZoom
-      : focusBaseX + candidate.map.x * width * 0.42 * mapZoom;
-    const y = focus
-      ? focusBaseY + (candidate.map.y - focus.map.y) * height * 0.42 * mapZoom
-      : focusBaseY + candidate.map.y * height * 0.42 * mapZoom;
+    const position = stellarPosition(candidate);
+    const x = sunX + position.x * pixelsPerLy;
+    const y = sunY - position.z * pixelsPerLy;
     if (x < -30 || x > width + 30 || y < -30 || y > height + 30) return;
     const isSelected = state.selected && state.selected.tic === candidate.tic;
     var size = Math.max(0.9, Math.min(2.4, Math.sqrt(candidate.snr || 1) * 0.23 + 0.5));
@@ -123,8 +110,6 @@ export function draw2dMap() {
     points2d.push({ x: p.x, y: p.y, radius: p.size + 8, candidate: p.candidate });
   });
 
-  const sunX = focus ? focusBaseX - focus.map.x * width * 0.42 * mapZoom : centerX;
-  const sunY = focus ? focusBaseY - focus.map.y * height * 0.42 * mapZoom : centerY;
   ctx.beginPath();
   ctx.arc(sunX, sunY, 11, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(244, 201, 109, 0.16)";
@@ -143,3 +128,4 @@ export function draw2dMap() {
   ctx.font = "700 12px Inter, system-ui, sans-serif";
   ctx.fillText(t("chart_legend_map"), 14, 22);
 }
+

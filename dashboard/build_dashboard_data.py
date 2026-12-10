@@ -1876,7 +1876,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
         "transitEvidenceStatus", "ttvStatus", "ttvOcMetrics", "gaiaAstrometryStatus",
         "variabilityStatus", "knownObjectStatus", "blendStatus",
         "rvPriorityStatus", "sciencePriorityStatus", "multiMethodCleanForExofop",
-        "lightcurveImg", "map", "mapSource", "rank",
+        "lightcurveImg", "map", "mapSource", "raDeg", "decDeg", "rank",
     ]
     record = {field: candidate.get(field) for field in fields if field in candidate}
     record["detailsPath"] = f"candidate-details/TIC_{candidate.get('tic')}.json"
@@ -2141,3 +2141,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

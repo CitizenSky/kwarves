@@ -23,12 +23,33 @@ function run(command, args) {
   });
 }
 
+async function writeCandidateSummary() {
+  const summaryPath = new URL('../candidates-summary.json', import.meta.url);
+  const summary = JSON.parse(await readFile(summaryPath, 'utf8'));
+  // Old summaries contain only the rounded Gaia direction. Preserve the catalogue
+  // angles from the matching detail records in the deployment artifact.
+  for (const candidate of summary.candidates) {
+    if ('raDeg' in candidate || 'decDeg' in candidate || candidate.mapSource !== 'gaia_dr3') continue;
+    const detailPath = new URL(`../candidate-details/TIC_${candidate.tic}.json`, import.meta.url);
+    const detail = await readFile(detailPath, 'utf8').then(JSON.parse).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    });
+    if (detail?.tic === candidate.tic && detail.mapSource === candidate.mapSource &&
+        Number.isFinite(detail.raDeg) && Number.isFinite(detail.decDeg)) {
+      candidate.raDeg = detail.raDeg;
+      candidate.decDeg = detail.decDeg;
+    }
+  }
+  await writeFile(distCandidateSummary, JSON.stringify(summary) + '\n');
+}
+
 try {
   const devIndex = await readFile(sourceIndex, 'utf8');
   await writeFile(pagesIndex, devIndex);
   await run('vite', ['build']);
   await mkdir(new URL('../dist', import.meta.url), { recursive: true });
-  await copyFile(new URL('../candidates-summary.json', import.meta.url), distCandidateSummary);
+  await writeCandidateSummary();
   await cp(new URL('../candidate-details', import.meta.url), distCandidateDetails, { recursive: true });
   await copyFile(new URL('../dashboard-notifications.js', import.meta.url), distNotifications);
   for (const file of ['hz-followup-summary.csv', 'hz-followup-run.json', 'hz-deep-summary.csv', 'hz-deep-run.json', 'gaia-astrometry-summary.csv', 'gaia-astrometry-run.json', 'gaia-companion-summary.csv', 'gaia-companion-run.json', 'matrix-calibration-audit.json', 'matrix-calibration-audit.csv']) {
@@ -41,3 +62,4 @@ try {
 } finally {
   await writeFile(pagesIndex, originalIndex);
 }
+

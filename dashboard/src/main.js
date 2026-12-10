@@ -343,6 +343,7 @@ function renderQualityControlStatus() {
 
 export function applyLanguageToUi() {
   applyStaticTexts();
+  resize3d();
   renderQualityControlStatus();
   document.documentElement.lang = state.lang;
   document.title = t("app_title");
@@ -356,7 +357,7 @@ export function applyLanguageToUi() {
       treeSub: "From first color to next action.",
       treeRefresh: "Refresh tree",
       mapTitle: "2D/3D Star Map",
-      mapSub: "Project points: color = status, depth = distance, larger 2D markers = better SNR. Click to select candidates.",
+      mapSub: "Project points: color = status, larger 2D markers = better SNR. Click to select candidates.",
       mapSelected: "Selected candidate (white ring/point)",
       mapObserved: "Observed sectors so far",
       mapNext: "Next observation / recheck",
@@ -463,7 +464,7 @@ export function applyLanguageToUi() {
         treeSub: "De la première couleur à l'action suivante.",
         treeRefresh: "Actualiser l'arbre",
         mapTitle: "Carte Stellaire 2D/3D",
-        mapSub: "Points du projet: couleur = statut, profondeur = distance, grands points 2D = meilleur SNR. Cliquez pour sélectionner un candidat.",
+        mapSub: "Points du projet: couleur = statut, grands points 2D = meilleur SNR. Cliquez pour sélectionner un candidat.",
         mapSelected: "Candidat sélectionné (anneau/point blanc)",
         mapObserved: "Secteurs déjà observés",
         mapNext: "Prochaine observation / revérification",
@@ -569,7 +570,7 @@ export function applyLanguageToUi() {
         treeSub: "Von der ersten Farbe bis zur nächsten Aktion.",
         treeRefresh: "Baum aktualisieren",
         mapTitle: "2D/3D Sternkarte",
-        mapSub: "Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.",
+        mapSub: "Punkte aus dem Projekt: Farbe = Status, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.",
         mapSelected: "Ausgewählter Kandidat (weisser Ring/Punkt)",
         mapObserved: "Bisher beobachtete Sektoren",
         mapNext: "Nächste Beobachtung / Recheck",
@@ -1189,7 +1190,10 @@ document.querySelectorAll("[data-map-mode]").forEach((button) => {
     els.mapFrame.classList.toggle("mode-3d", state.mapMode === "3d");
     if (state.mapMode === "3d") {
       init3dMap();
+      update3dData();
       resize3d();
+    } else {
+      draw2dMap();
     }
   });
 });
@@ -1834,3 +1838,4 @@ document.addEventListener("change", async (event) => {
 // area at the bottom of the page).
 try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) { /* old browsers */ }
 window.scrollTo(0, 0);
+
