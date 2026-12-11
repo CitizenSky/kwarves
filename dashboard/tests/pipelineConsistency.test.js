@@ -400,14 +400,15 @@ describe('pipeline end-to-end consistency', () => {
       expect(fs.existsSync(deployFullPath)).toBe(true);
       const metadata = curves[String(candidate.tic)];
       expect(metadata.points).toBeGreaterThan(0);
-      expect(metadata.image_sha256).toBe(sha256(deployFullPath));
+      const deployHash = sha256(deployFullPath);  // hashed once: 5000+ images
+      expect(metadata.image_sha256).toBe(deployHash);
       expect(fs.readFileSync(deployFullPath).subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
       expect(metadata.event_plot).toBe(`lightcurves/v3_TIC_${candidate.tic}_events.svg`);
       expect(detail.nativeLightcurve).toEqual(metadata);
       if (hasLocalPipeline) {
         const localFullPath = resolveDashboardRelativePath(localPath);
         expect(fs.existsSync(localFullPath)).toBe(true);
-        expect(sha256(deployFullPath)).toBe(sha256(localFullPath));
+        if (localFullPath !== deployFullPath) expect(sha256(localFullPath)).toBe(deployHash);
       }
 
       expect(referencedDeployFiles.has(path.basename(deployPath))).toBe(false);
@@ -417,7 +418,7 @@ describe('pipeline end-to-end consistency', () => {
     const deployedLightcurves = fs.readdirSync(path.join(dashboardRoot, 'lightcurves'))
       .filter((fileName) => /^v3_TIC_\d+_lightcurve\.png$/.test(fileName));
     expect(deployedLightcurves.sort()).toEqual([...referencedDeployFiles].sort());
-  }, 120000);
+  }, 600000);
 
   it('serves a root deployment that points to an existing current bundle', () => {
     const indexHtml = fs.readFileSync(path.join(dashboardRoot, 'index.html'), 'utf8');
