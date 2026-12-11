@@ -1,10 +1,9 @@
 {
  "schema": 1,
  "version": "1.2.0",
- "generated": "2026-12-11T00:15:48+00:00",
+ "generated": "2026-12-11T04:14:01+00:00",
  "progress": {
-  "DONE": 103537,
-  "INVENTORIED": 750,
+  "DONE": 104287,
   "KNOWN": 2049,
   "NO_DATA": 2353
  },
@@ -2636,7 +2635,7 @@
     "priority": 140
    },
    "tic": 241682179,
-   "version": "1.1.0",
+   "version": "1.2.0",
    "sectors": [
     38,
     65,
@@ -2653,8 +2652,8 @@
      "period": 0.736683,
      "epoch": 2334.442446,
      "duration": 0.04,
-     "depth": 0.0006249048205987679,
-     "depthError": 2.0401276238843177e-05,
+     "depth": 0.0006249048205804793,
+     "depthError": 2.0401276240018497e-05,
      "snr": 30.63,
      "blsSnr": 84.42,
      "sde": 16.34,
@@ -2667,6 +2666,15 @@
      "secondary": "SIGNIFICANT_DIP_REVIEW",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 5.20508980640968e-08,
+      "sectors": 5,
+      "permutationP": 0.02298,
+      "permutations": 1000,
+      "offsetArcsec": 9.4,
+      "limitArcsec": 10.7
+     },
      "flags": [
       "SECONDARY_REVIEW"
      ],
@@ -2879,8 +2887,8 @@
      "period": 0.736683,
      "epoch": 2333.946446,
      "duration": 0.04,
-     "depth": 0.0006155477182184945,
-     "depthError": 2.011444900749828e-05,
+     "depth": 0.0006155477182723484,
+     "depthError": 2.0114449008771805e-05,
      "snr": 30.6,
      "blsSnr": 88.6,
      "sde": 16.47,
@@ -2893,6 +2901,15 @@
      "secondary": "SIGNIFICANT_DIP_REVIEW",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 4.350155170614877e-06,
+      "sectors": 5,
+      "permutationP": 0.0979,
+      "permutations": 1000,
+      "offsetArcsec": 8.9,
+      "limitArcsec": 11.1
+     },
      "flags": [
       "SECONDARY_REVIEW"
      ],
@@ -3105,8 +3122,8 @@
      "period": 0.736685,
      "epoch": 2334.438952,
      "duration": 0.0416,
-     "depth": 0.0006145525329568071,
-     "depthError": 2.0027844137351815e-05,
+     "depth": 0.0006145525329167435,
+     "depthError": 2.002784413875201e-05,
      "snr": 30.68,
      "blsSnr": 96.3,
      "sde": 20.16,
@@ -3119,6 +3136,15 @@
      "secondary": "SIGNIFICANT_DIP_REVIEW",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 4.739546623076831e-07,
+      "sectors": 5,
+      "permutationP": 0.0999,
+      "permutations": 1000,
+      "offsetArcsec": 8.8,
+      "limitArcsec": 10.5
+     },
      "flags": [
       "SECONDARY_REVIEW"
      ],
@@ -3335,6 +3361,13 @@
     "leadEvent": null
    },
    "flags": [],
+   "activity": {
+    "rotationDays": 9.2085,
+    "amplitude": 0.000628,
+    "power": 0.035,
+    "noise": 0.0001241,
+    "prewhitened": false
+   },
    "search": {
     "points": 84090,
     "binnedPoints": 16915,
@@ -4577,7 +4610,7 @@
     "priority": 243
    },
    "tic": 271478281,
-   "version": "1.1.0",
+   "version": "1.2.0",
    "sectors": [
     27,
     67,
@@ -4593,8 +4626,8 @@
      "period": 15.341963,
      "epoch": 2037.365685,
      "duration": 0.126,
-     "depth": 0.0007207967235771044,
-     "depthError": 1.5157049871611956e-05,
+     "depth": 0.0007207967222763186,
+     "depthError": 1.5157049872608231e-05,
      "snr": 47.56,
      "blsSnr": 51.97,
      "sde": 12.55,
@@ -4607,6 +4640,15 @@
      "secondary": "NO_SIGNIFICANT_DIP",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 7.365723873666826e-24,
+      "sectors": 4,
+      "permutationP": 0.17283,
+      "permutations": 1000,
+      "offsetArcsec": 25.4,
+      "limitArcsec": 67.9
+     },
      "flags": [],
      "evidenceScore": 92,
      "events": [
@@ -4647,8 +4689,8 @@
      "period": 28.666066,
      "epoch": 2052.696657,
      "duration": 0.1638,
-     "depth": 0.0003133210438301249,
-     "depthError": 2.6065201129887554e-05,
+     "depth": 0.00031332101928928206,
+     "depthError": 2.6065200363709546e-05,
      "snr": 12.02,
      "blsSnr": 17.22,
      "sde": 8.7,
@@ -4661,6 +4703,9 @@
      "secondary": "NO_SIGNIFICANT_DIP",
      "depthStability": "DEPTH_VARIATION_REVIEW",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
      "flags": [
       "DEPTH_VARIATION_REVIEW",
       "ONLY_TWO_TRANSITS"
@@ -4693,6 +4738,13 @@
     "leadEvent": null
    },
    "flags": [],
+   "activity": {
+    "rotationDays": 5.5504,
+    "amplitude": 0.000263,
+    "power": 0.14,
+    "noise": 8.62e-05,
+    "prewhitened": false
+   },
    "search": {
     "points": 61672,
     "binnedPoints": 12443,
@@ -7976,7 +8028,7 @@
     "priority": 430
    },
    "tic": 290348383,
-   "version": "1.1.0",
+   "version": "1.2.0",
    "sectors": [
     13,
     27,
@@ -7995,8 +8047,8 @@
      "period": 6.441,
      "epoch": 1658.791121,
      "duration": 0.0624,
-     "depth": 0.0007887053975057441,
-     "depthError": 1.6439014045317772e-05,
+     "depth": 0.0007887053975076913,
+     "depthError": 1.6439014045364287e-05,
      "snr": 47.98,
      "blsSnr": 49.5,
      "sde": 8.99,
@@ -8009,6 +8061,15 @@
      "secondary": "NO_SIGNIFICANT_DIP",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 0.9913604993790597,
+      "sectors": 7,
+      "permutationP": 0.51349,
+      "permutations": 1000,
+      "offsetArcsec": 5.2,
+      "limitArcsec": 19.5
+     },
      "flags": [],
      "evidenceScore": 100,
      "events": [
@@ -8133,6 +8194,13 @@
     "leadEvent": null
    },
    "flags": [],
+   "activity": {
+    "rotationDays": 12.7663,
+    "amplitude": 0.004448,
+    "power": 0.377,
+    "noise": 0.0003811,
+    "prewhitened": false
+   },
    "search": {
     "points": 110563,
     "binnedPoints": 22349,
@@ -8142,19 +8210,19 @@
     "maxPeriodDays": 399.99,
     "maskedSingleEvents": [
      {
-      "time": 4106.8211,
+      "time": 4106.8208,
       "depth": 0.002052,
       "snr": 80.9,
       "duration": 0.46799999999999997
      },
      {
-      "time": 4140.4929,
+      "time": 4140.4938,
       "depth": 0.002055,
       "snr": 59.9,
       "duration": 0.26
      },
      {
-      "time": 4127.6601,
+      "time": 4127.6586,
       "depth": 0.002182,
       "snr": 49.2,
       "duration": 0.13
@@ -12199,7 +12267,7 @@
     "priority": 544
    },
    "tic": 355547281,
-   "version": "1.1.0",
+   "version": "1.2.0",
    "sectors": [
     27,
     67,
@@ -12219,8 +12287,8 @@
      "period": 141.750956,
      "epoch": 2155.98776,
      "duration": 0.338,
-     "depth": 0.0016026110484449623,
-     "depthError": 0.0002864653012756078,
+     "depth": 0.0016026110611538737,
+     "depthError": 0.00028646530474810107,
      "snr": 5.59,
      "blsSnr": 77.6,
      "sde": 9.51,
@@ -12233,6 +12301,9 @@
      "secondary": "NO_SIGNIFICANT_DIP",
      "depthStability": "INSUFFICIENT_EVENTS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
      "flags": [
       "SIGNAL_NOT_ESTABLISHED"
      ],
@@ -12250,8 +12321,8 @@
      "period": 41.247814,
      "epoch": 2061.350226,
      "duration": 0.35152,
-     "depth": 0.001132853084677816,
-     "depthError": 0.00010157575592025658,
+     "depth": 0.0011328530870869248,
+     "depthError": 0.00010157575605458147,
      "snr": 11.15,
      "blsSnr": 46.95,
      "sde": 7.27,
@@ -12264,6 +12335,15 @@
      "secondary": "NO_SIGNIFICANT_DIP",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 1.7459534222259822e-71,
+      "sectors": 2,
+      "permutationP": 0.04188,
+      "permutations": 954,
+      "offsetArcsec": 37.9,
+      "limitArcsec": 252.6
+     },
      "flags": [],
      "evidenceScore": 84,
      "events": [
@@ -12293,6 +12373,13 @@
     "leadEvent": null
    },
    "flags": [],
+   "activity": {
+    "rotationDays": 14.938,
+    "amplitude": 0.008448,
+    "power": 0.239,
+    "noise": 0.0005787,
+    "prewhitened": false
+   },
    "search": {
     "points": 88027,
     "binnedPoints": 21602,
@@ -17770,7 +17857,7 @@
     "priority": 775
    },
    "tic": 416538823,
-   "version": "1.1.0",
+   "version": "1.2.0",
    "sectors": [
     15,
     22,
@@ -17785,679 +17872,361 @@
    "signals": [
     {
      "status": "REVIEW",
-     "period": 0.667514,
-     "epoch": 1711.53197,
-     "duration": 0.10296,
-     "depth": 0.01954270777662947,
-     "depthError": 0.0004034676793921464,
-     "snr": 48.44,
-     "blsSnr": 114.78,
-     "sde": 13.27,
-     "coveredEvents": 158,
-     "detectedEvents": 113,
-     "planetRadiusEarth": 5.21,
-     "insolationEarth": 247.759,
+     "period": 7.342659,
+     "epoch": 1717.530173,
+     "duration": 0.18,
+     "depth": 0.016256758886346596,
+     "depthError": 0.0015665640897282035,
+     "snr": 10.38,
+     "blsSnr": 50.07,
+     "sde": 7.23,
+     "coveredEvents": 17,
+     "detectedEvents": 5,
+     "planetRadiusEarth": 4.75,
+     "insolationEarth": 10.128,
      "hzZone": "ZU_HEISS",
      "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
      "secondary": "SIGNIFICANT_DIP_REVIEW",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 1.3065503685041033e-273,
+      "sectors": 6,
+      "permutationP": 0.001,
+      "permutations": 1000,
+      "offsetArcsec": 3.2,
+      "limitArcsec": 3.0
+     },
      "flags": [
       "SECONDARY_REVIEW"
      ],
-     "evidenceScore": 90,
+     "evidenceScore": 80,
      "events": [
       {
-       "time": 1711.532,
-       "sector": 15,
-       "snr": 1.8
-      },
-      {
-       "time": 1712.1995,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1712.867,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1713.5345,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1714.202,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1714.8695,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1715.5371,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1716.2046,
-       "sector": 15,
-       "snr": 2.5
-      },
-      {
-       "time": 1716.8721,
+       "time": 1717.5302,
        "sector": 15,
        "snr": 2.0
       },
       {
-       "time": 1717.5396,
+       "time": 1732.2155,
        "sector": 15,
-       "snr": 2.5
+       "snr": 1.9
       },
       {
-       "time": 1718.2071,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1718.8746,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1719.5421,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1720.2096,
-       "sector": 15,
-       "snr": 3.0
-      },
-      {
-       "time": 1720.8772,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1725.5498,
-       "sector": 15,
-       "snr": 3.0
-      },
-      {
-       "time": 1726.2173,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1726.8848,
-       "sector": 15,
-       "snr": 2.4
-      },
-      {
-       "time": 1727.5523,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1728.2198,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1728.8873,
-       "sector": 15,
-       "snr": 2.9
-      },
-      {
-       "time": 1729.5548,
-       "sector": 15,
-       "snr": 2.3
-      },
-      {
-       "time": 1730.2224,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1730.8899,
-       "sector": 15,
-       "snr": 2.9
-      },
-      {
-       "time": 1731.5574,
-       "sector": 15,
-       "snr": 2.9
-      },
-      {
-       "time": 1732.2249,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1732.8924,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1733.5599,
-       "sector": 15,
-       "snr": 2.6
-      },
-      {
-       "time": 1734.2274,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1901.1059,
+       "time": 1901.0967,
        "sector": 22,
-       "snr": 3.7
+       "snr": 3.6
       },
       {
-       "time": 1901.7734,
+       "time": 1908.4393,
        "sector": 22,
-       "snr": 3.8
-      },
-      {
-       "time": 1902.4409,
-       "sector": 22,
-       "snr": 3.9
-      },
-      {
-       "time": 1903.1084,
-       "sector": 22,
-       "snr": 3.5
-      },
-      {
-       "time": 1903.776,
-       "sector": 22,
-       "snr": 3.3
-      },
-      {
-       "time": 1904.4435,
-       "sector": 22,
-       "snr": 4.1
-      },
-      {
-       "time": 1905.111,
-       "sector": 22,
-       "snr": 1.4
-      },
-      {
-       "time": 1905.7785,
-       "sector": 22,
-       "snr": 3.5
-      },
-      {
-       "time": 1906.446,
-       "sector": 22,
-       "snr": 3.5
-      },
-      {
-       "time": 1907.1135,
-       "sector": 22,
-       "snr": 3.5
-      },
-      {
-       "time": 1907.781,
-       "sector": 22,
-       "snr": 2.8
-      }
-     ]
-    },
-    {
-     "status": "REVIEW",
-     "period": 0.667511,
-     "epoch": 1711.53197,
-     "duration": 0.10296,
-     "depth": 0.019821796636174067,
-     "depthError": 0.0003991785180192515,
-     "snr": 49.66,
-     "blsSnr": 88.46,
-     "sde": 15.8,
-     "coveredEvents": 158,
-     "detectedEvents": 113,
-     "planetRadiusEarth": 5.25,
-     "insolationEarth": 247.76,
-     "hzZone": "ZU_HEISS",
-     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
-     "secondary": "SIGNIFICANT_DIP_REVIEW",
-     "depthStability": "CONSISTENT_WITH_ERRORS",
-     "sapPdc": "COMPARISON_AVAILABLE",
-     "flags": [
-      "SECONDARY_REVIEW"
-     ],
-     "evidenceScore": 90,
-     "events": [
-      {
-       "time": 1711.532,
-       "sector": 15,
-       "snr": 1.8
-      },
-      {
-       "time": 1712.1995,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1712.867,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1713.5345,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1714.202,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1714.8695,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1715.537,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1716.2045,
-       "sector": 15,
-       "snr": 2.5
-      },
-      {
-       "time": 1716.8721,
-       "sector": 15,
        "snr": 2.0
       },
       {
-       "time": 1717.5396,
-       "sector": 15,
-       "snr": 2.5
-      },
-      {
-       "time": 1718.2071,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1718.8746,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1719.5421,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1720.2096,
-       "sector": 15,
-       "snr": 3.0
-      },
-      {
-       "time": 1720.8771,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1725.5497,
-       "sector": 15,
-       "snr": 3.0
-      },
-      {
-       "time": 1726.2172,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1726.8847,
-       "sector": 15,
-       "snr": 2.4
-      },
-      {
-       "time": 1727.5522,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1728.2197,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1728.8873,
-       "sector": 15,
-       "snr": 2.9
-      },
-      {
-       "time": 1729.5548,
-       "sector": 15,
+       "time": 1923.1246,
+       "sector": 22,
        "snr": 2.3
       },
       {
-       "time": 1730.2223,
-       "sector": 15,
-       "snr": 2.7
+       "time": 2613.3346,
+       "sector": 48,
+       "snr": 2.1
       },
       {
-       "time": 1730.8898,
-       "sector": 15,
-       "snr": 2.9
+       "time": 2620.6773,
+       "sector": 48,
+       "snr": 2.0
       },
       {
-       "time": 1731.5573,
-       "sector": 15,
-       "snr": 2.9
+       "time": 2628.0199,
+       "sector": 48,
+       "snr": 1.8
       },
       {
-       "time": 1732.2248,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1732.8923,
-       "sector": 15,
-       "snr": 3.2
-      },
-      {
-       "time": 1733.5598,
-       "sector": 15,
-       "snr": 2.6
-      },
-      {
-       "time": 1734.2273,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1901.1051,
-       "sector": 22,
-       "snr": 3.7
-      },
-      {
-       "time": 1901.7726,
-       "sector": 22,
-       "snr": 3.8
-      },
-      {
-       "time": 1902.4401,
-       "sector": 22,
-       "snr": 3.9
-      },
-      {
-       "time": 1903.1076,
-       "sector": 22,
-       "snr": 3.5
-      },
-      {
-       "time": 1903.7751,
-       "sector": 22,
-       "snr": 3.3
-      },
-      {
-       "time": 1904.4426,
-       "sector": 22,
-       "snr": 4.1
-      },
-      {
-       "time": 1905.1101,
-       "sector": 22,
-       "snr": 1.4
-      },
-      {
-       "time": 1905.7776,
-       "sector": 22,
+       "time": 2635.3626,
+       "sector": 48,
        "snr": 3.4
       },
       {
-       "time": 1906.4451,
-       "sector": 22,
+       "time": 2642.7052,
+       "sector": 49,
+       "snr": 1.9
+      },
+      {
+       "time": 2650.0479,
+       "sector": 49,
+       "snr": 3.6
+      },
+      {
+       "time": 2657.3906,
+       "sector": 49,
+       "snr": 2.1
+      },
+      {
+       "time": 3340.2579,
+       "sector": 75,
        "snr": 3.5
       },
       {
-       "time": 1907.1126,
-       "sector": 22,
-       "snr": 3.5
+       "time": 3347.6005,
+       "sector": 75,
+       "snr": 1.2
       },
       {
-       "time": 1907.7802,
-       "sector": 22,
-       "snr": 2.8
+       "time": 3369.6285,
+       "sector": 76,
+       "snr": 4.4
+      },
+      {
+       "time": 3376.9712,
+       "sector": 76,
+       "snr": 2.1
+      },
+      {
+       "time": 3391.6565,
+       "sector": 76,
+       "snr": 2.3
       }
      ]
     },
     {
      "status": "REVIEW",
-     "period": 0.667498,
-     "epoch": 1711.560221,
-     "duration": 0.09152,
-     "depth": 0.018357320264207583,
-     "depthError": 0.0004019328650338286,
-     "snr": 45.67,
-     "blsSnr": 61.04,
-     "sde": 16.85,
-     "coveredEvents": 158,
-     "detectedEvents": 107,
-     "planetRadiusEarth": 5.05,
-     "insolationEarth": 247.767,
+     "period": 7.349036,
+     "epoch": 1715.406173,
+     "duration": 0.18,
+     "depth": 0.01762780934757296,
+     "depthError": 0.0014641230868323175,
+     "snr": 12.04,
+     "blsSnr": 51.22,
+     "sde": 11.22,
+     "coveredEvents": 17,
+     "detectedEvents": 5,
+     "planetRadiusEarth": 4.95,
+     "insolationEarth": 10.116,
      "hzZone": "ZU_HEISS",
      "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
      "secondary": "SIGNIFICANT_DIP_REVIEW",
      "depthStability": "CONSISTENT_WITH_ERRORS",
      "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 7.641050040822245e-240,
+      "sectors": 6,
+      "permutationP": 0.002,
+      "permutations": 1000,
+      "offsetArcsec": 2.5,
+      "limitArcsec": 2.4
+     },
      "flags": [
       "SECONDARY_REVIEW"
      ],
-     "evidenceScore": 90,
+     "evidenceScore": 84,
      "events": [
       {
-       "time": 1711.5602,
+       "time": 1715.4062,
+       "sector": 15,
+       "snr": 1.4
+      },
+      {
+       "time": 1730.1042,
        "sector": 15,
        "snr": 1.8
       },
       {
-       "time": 1712.2277,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1712.8952,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1713.5627,
-       "sector": 15,
-       "snr": 2.6
-      },
-      {
-       "time": 1714.2302,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1714.8977,
-       "sector": 15,
-       "snr": 2.3
-      },
-      {
-       "time": 1715.5652,
-       "sector": 15,
-       "snr": 2.6
-      },
-      {
-       "time": 1716.2327,
-       "sector": 15,
-       "snr": 2.0
-      },
-      {
-       "time": 1716.9002,
-       "sector": 15,
-       "snr": 1.8
-      },
-      {
-       "time": 1717.5677,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1718.2352,
-       "sector": 15,
-       "snr": 2.4
-      },
-      {
-       "time": 1718.9027,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1719.5702,
-       "sector": 15,
-       "snr": 2.4
-      },
-      {
-       "time": 1720.2377,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1720.9052,
-       "sector": 15,
-       "snr": 2.4
-      },
-      {
-       "time": 1725.5777,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1726.2452,
-       "sector": 15,
-       "snr": 2.7
-      },
-      {
-       "time": 1726.9127,
-       "sector": 15,
-       "snr": 1.8
-      },
-      {
-       "time": 1727.5802,
-       "sector": 15,
-       "snr": 2.6
-      },
-      {
-       "time": 1728.2477,
-       "sector": 15,
-       "snr": 2.3
-      },
-      {
-       "time": 1728.9152,
-       "sector": 15,
-       "snr": 2.9
-      },
-      {
-       "time": 1729.5827,
-       "sector": 15,
+       "time": 1906.4811,
+       "sector": 22,
        "snr": 2.2
       },
       {
-       "time": 1730.2502,
-       "sector": 15,
-       "snr": 2.4
+       "time": 1921.1792,
+       "sector": 22,
+       "snr": 1.7
       },
       {
-       "time": 1730.9176,
-       "sector": 15,
-       "snr": 2.8
+       "time": 2611.9886,
+       "sector": 48,
+       "snr": 2.2
       },
       {
-       "time": 1731.5851,
-       "sector": 15,
-       "snr": 2.9
+       "time": 2619.3377,
+       "sector": 48,
+       "snr": 2.0
       },
       {
-       "time": 1732.2526,
-       "sector": 15,
-       "snr": 2.8
+       "time": 2626.6867,
+       "sector": 48,
+       "snr": 3.6
       },
       {
-       "time": 1732.9201,
-       "sector": 15,
-       "snr": 2.8
-      },
-      {
-       "time": 1733.5876,
-       "sector": 15,
-       "snr": 2.3
-      },
-      {
-       "time": 1734.2551,
-       "sector": 15,
+       "time": 2634.0357,
+       "sector": 48,
        "snr": 2.5
       },
       {
-       "time": 1901.1295,
-       "sector": 22,
-       "snr": 3.6
-      },
-      {
-       "time": 1901.797,
-       "sector": 22,
-       "snr": 3.8
-      },
-      {
-       "time": 1902.4645,
-       "sector": 22,
-       "snr": 3.9
-      },
-      {
-       "time": 1903.132,
-       "sector": 22,
-       "snr": 3.6
-      },
-      {
-       "time": 1903.7995,
-       "sector": 22,
-       "snr": 3.4
-      },
-      {
-       "time": 1904.467,
-       "sector": 22,
-       "snr": 3.9
-      },
-      {
-       "time": 1905.1345,
-       "sector": 22,
-       "snr": 2.8
-      },
-      {
-       "time": 1905.802,
-       "sector": 22,
-       "snr": 2.6
-      },
-      {
-       "time": 1906.4695,
-       "sector": 22,
-       "snr": 3.7
-      },
-      {
-       "time": 1907.137,
-       "sector": 22,
+       "time": 2641.3848,
+       "sector": 49,
        "snr": 3.0
       },
       {
-       "time": 1907.8045,
+       "time": 2648.7338,
+       "sector": 49,
+       "snr": 1.8
+      },
+      {
+       "time": 2663.4319,
+       "sector": 49,
+       "snr": 1.7
+      },
+      {
+       "time": 3346.8923,
+       "sector": 75,
+       "snr": 5.1
+      },
+      {
+       "time": 3354.2413,
+       "sector": 75,
+       "snr": 5.7
+      },
+      {
+       "time": 3368.9394,
+       "sector": 76,
+       "snr": 2.1
+      },
+      {
+       "time": 3376.2884,
+       "sector": 76,
+       "snr": 4.1
+      },
+      {
+       "time": 3383.6375,
+       "sector": 76,
+       "snr": 2.6
+      },
+      {
+       "time": 3390.9865,
+       "sector": 76,
+       "snr": 3.4
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 7.342679,
+     "epoch": 1717.51484,
+     "duration": 0.2574,
+     "depth": 0.014260902593537662,
+     "depthError": 0.0015399147484101467,
+     "snr": 9.26,
+     "blsSnr": 49.64,
+     "sde": 10.55,
+     "coveredEvents": 17,
+     "detectedEvents": 3,
+     "planetRadiusEarth": 4.45,
+     "insolationEarth": 10.128,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 1.3325231724287292e-148,
+      "sectors": 6,
+      "permutationP": 0.001,
+      "permutations": 1000,
+      "offsetArcsec": 2.3,
+      "limitArcsec": 2.2
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 78,
+     "events": [
+      {
+       "time": 1717.5148,
+       "sector": 15,
+       "snr": 2.0
+      },
+      {
+       "time": 1732.2002,
+       "sector": 15,
+       "snr": 1.9
+      },
+      {
+       "time": 1901.0818,
        "sector": 22,
+       "snr": 3.1
+      },
+      {
+       "time": 1908.4245,
+       "sector": 22,
+       "snr": 2.0
+      },
+      {
+       "time": 1923.1098,
+       "sector": 22,
+       "snr": 2.2
+      },
+      {
+       "time": 2613.3216,
+       "sector": 48,
+       "snr": 2.1
+      },
+      {
+       "time": 2620.6643,
+       "sector": 48,
+       "snr": 1.9
+      },
+      {
+       "time": 2628.007,
+       "sector": 48,
+       "snr": 1.8
+      },
+      {
+       "time": 2635.3497,
+       "sector": 48,
+       "snr": 3.7
+      },
+      {
+       "time": 2642.6923,
+       "sector": 49,
+       "snr": 1.9
+      },
+      {
+       "time": 2650.035,
+       "sector": 49,
+       "snr": 3.3
+      },
+      {
+       "time": 2657.3777,
+       "sector": 49,
+       "snr": 2.1
+      },
+      {
+       "time": 3340.2468,
+       "sector": 75,
+       "snr": 2.5
+      },
+      {
+       "time": 3347.5895,
+       "sector": 75,
+       "snr": 1.3
+      },
+      {
+       "time": 3369.6175,
+       "sector": 76,
        "snr": 2.7
+      },
+      {
+       "time": 3376.9602,
+       "sector": 76,
+       "snr": 2.0
+      },
+      {
+       "time": 3391.6455,
+       "sector": 76,
+       "snr": 2.2
       }
      ]
     }
@@ -18470,6 +18239,13 @@
     "leadEvent": null
    },
    "flags": [],
+   "activity": {
+    "rotationDays": 0.6675,
+    "amplitude": 0.018534,
+    "power": 0.758,
+    "noise": 0.0037032,
+    "prewhitened": true
+   },
    "search": {
     "points": 78416,
     "binnedPoints": 15796,
@@ -874909,6 +874685,511 @@
   },
   {
    "star": {
+    "tic": 437387485,
+    "ra": 237.444215078651,
+    "dec": -20.6966540570494,
+    "distanceLy": 343.06,
+    "parallaxMas": 9.50723,
+    "tmag": 11.0862,
+    "teff": 4742.0,
+    "logg": 4.57161,
+    "rstar": 0.748035,
+    "mstar": 0.761,
+    "rho": 1.8181,
+    "contratio": 0.6896216,
+    "gaiaDr3": "6241617796501893504",
+    "priority": 37206
+   },
+   "tic": 437387485,
+   "version": "1.2.0",
+   "sectors": [
+    91
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 0.730253,
+     "epoch": 3775.437678,
+     "duration": 0.0416,
+     "depth": 0.1524755883623223,
+     "depthError": 0.00481458160290303,
+     "snr": 31.67,
+     "blsSnr": 107.77,
+     "sde": 13.73,
+     "coveredEvents": 24,
+     "detectedEvents": 24,
+     "planetRadiusEarth": 31.86,
+     "insolationEarth": 1214.182,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW",
+      "TOO_LARGE_FOR_PLANET"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3775.4377,
+       "sector": 91,
+       "snr": 7.3
+      },
+      {
+       "time": 3776.1679,
+       "sector": 91,
+       "snr": 5.5
+      },
+      {
+       "time": 3776.8982,
+       "sector": 91,
+       "snr": 6.7
+      },
+      {
+       "time": 3777.6284,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3778.3587,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3779.0889,
+       "sector": 91,
+       "snr": 6.5
+      },
+      {
+       "time": 3779.8192,
+       "sector": 91,
+       "snr": 5.9
+      },
+      {
+       "time": 3780.5495,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3781.2797,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3782.01,
+       "sector": 91,
+       "snr": 7.6
+      },
+      {
+       "time": 3790.0427,
+       "sector": 91,
+       "snr": 6.4
+      },
+      {
+       "time": 3790.773,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3791.5033,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.2335,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.9638,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3793.694,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3794.4243,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3795.1545,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3795.8848,
+       "sector": 91,
+       "snr": 6.0
+      },
+      {
+       "time": 3796.615,
+       "sector": 91,
+       "snr": 6.6
+      },
+      {
+       "time": 3797.3453,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3798.0755,
+       "sector": 91,
+       "snr": 5.6
+      },
+      {
+       "time": 3798.8058,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3799.536,
+       "sector": 91,
+       "snr": 6.5
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 0.730253,
+     "epoch": 3775.437678,
+     "duration": 0.0416,
+     "depth": 0.1524755883623223,
+     "depthError": 0.00481458160290303,
+     "snr": 31.67,
+     "blsSnr": 113.21,
+     "sde": 16.08,
+     "coveredEvents": 24,
+     "detectedEvents": 24,
+     "planetRadiusEarth": 31.86,
+     "insolationEarth": 1214.182,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW",
+      "TOO_LARGE_FOR_PLANET"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3775.4377,
+       "sector": 91,
+       "snr": 7.3
+      },
+      {
+       "time": 3776.1679,
+       "sector": 91,
+       "snr": 5.5
+      },
+      {
+       "time": 3776.8982,
+       "sector": 91,
+       "snr": 6.7
+      },
+      {
+       "time": 3777.6284,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3778.3587,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3779.0889,
+       "sector": 91,
+       "snr": 6.5
+      },
+      {
+       "time": 3779.8192,
+       "sector": 91,
+       "snr": 5.9
+      },
+      {
+       "time": 3780.5495,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3781.2797,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3782.01,
+       "sector": 91,
+       "snr": 7.6
+      },
+      {
+       "time": 3790.0427,
+       "sector": 91,
+       "snr": 6.4
+      },
+      {
+       "time": 3790.773,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3791.5033,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.2335,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.9638,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3793.694,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3794.4243,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3795.1545,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3795.8848,
+       "sector": 91,
+       "snr": 6.0
+      },
+      {
+       "time": 3796.615,
+       "sector": 91,
+       "snr": 6.6
+      },
+      {
+       "time": 3797.3453,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3798.0755,
+       "sector": 91,
+       "snr": 5.6
+      },
+      {
+       "time": 3798.8058,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3799.536,
+       "sector": 91,
+       "snr": 6.5
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 0.730253,
+     "epoch": 3775.437678,
+     "duration": 0.0416,
+     "depth": 0.1524755883623223,
+     "depthError": 0.00481458160290303,
+     "snr": 31.67,
+     "blsSnr": 55.28,
+     "sde": 11.4,
+     "coveredEvents": 24,
+     "detectedEvents": 24,
+     "planetRadiusEarth": 31.86,
+     "insolationEarth": 1214.182,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW",
+      "TOO_LARGE_FOR_PLANET"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3775.4377,
+       "sector": 91,
+       "snr": 7.3
+      },
+      {
+       "time": 3776.1679,
+       "sector": 91,
+       "snr": 5.5
+      },
+      {
+       "time": 3776.8982,
+       "sector": 91,
+       "snr": 6.7
+      },
+      {
+       "time": 3777.6284,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3778.3587,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3779.0889,
+       "sector": 91,
+       "snr": 6.5
+      },
+      {
+       "time": 3779.8192,
+       "sector": 91,
+       "snr": 5.9
+      },
+      {
+       "time": 3780.5495,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3781.2797,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3782.01,
+       "sector": 91,
+       "snr": 7.6
+      },
+      {
+       "time": 3790.0427,
+       "sector": 91,
+       "snr": 6.4
+      },
+      {
+       "time": 3790.773,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3791.5033,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.2335,
+       "sector": 91,
+       "snr": 6.8
+      },
+      {
+       "time": 3792.9638,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3793.694,
+       "sector": 91,
+       "snr": 5.7
+      },
+      {
+       "time": 3794.4243,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3795.1545,
+       "sector": 91,
+       "snr": 6.9
+      },
+      {
+       "time": 3795.8848,
+       "sector": 91,
+       "snr": 6.0
+      },
+      {
+       "time": 3796.615,
+       "sector": 91,
+       "snr": 6.6
+      },
+      {
+       "time": 3797.3453,
+       "sector": 91,
+       "snr": 6.2
+      },
+      {
+       "time": 3798.0755,
+       "sector": 91,
+       "snr": 5.6
+      },
+      {
+       "time": 3798.8058,
+       "sector": 91,
+       "snr": 6.1
+      },
+      {
+       "time": 3799.536,
+       "sector": 91,
+       "snr": 6.5
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 12.0691,
+    "amplitude": 0.103387,
+    "power": 0.097,
+    "noise": 0.0143928,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 7556,
+    "binnedPoints": 2563,
+    "baselineDays": 24.72,
+    "periods": 6575,
+    "gridThinned": false,
+    "maxPeriodDays": 24.72,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 212351768,
     "ra": 310.353327094331,
     "dec": -26.9790120505142,
@@ -999982,6 +1000263,103 @@
     "maskedSingleEvents": []
    },
    "status": "REVIEW",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 220527301,
+    "ra": 238.462343989657,
+    "dec": -22.0572854580611,
+    "distanceLy": 359.73,
+    "parallaxMas": 9.06661,
+    "tmag": 12.2029,
+    "teff": 3997.0,
+    "logg": 4.56727,
+    "rstar": 0.680753,
+    "mstar": 0.624,
+    "rho": 1.97795,
+    "contratio": 0.8143137,
+    "gaiaDr3": "6240498386287545088",
+    "priority": 42600
+   },
+   "tic": 220527301,
+   "version": "1.2.0",
+   "sectors": [
+    91
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 11.78,
+     "fromDurationDays": 10.0,
+     "allowedRanges": [
+      [
+       11.78,
+       16.78
+      ],
+      [
+       23.56,
+       30.11
+      ]
+     ],
+     "lowDays": 11.78,
+     "highDays": 30.11
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 3798.959796,
+     "durationDays": 0.13,
+     "depth": 0.010366,
+     "depthError": 0.001416,
+     "snr": 7.319309,
+     "filterSnr": 7.176587,
+     "redNoiseFactor": 1.0,
+     "sector": 91,
+     "product": "hlsp_qlp_tess_ffi_s0091-0000000220527301_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 7.160904,
+     "outOfTransitRedNoise": 1.208401,
+     "planetRadiusEarth": 7.561569,
+     "periodFromDurationDays": 10.042101
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 12.0691,
+    "amplitude": 0.01378,
+    "power": 0.568,
+    "noise": 0.0039709,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 7556,
+    "binnedPoints": 2563,
+    "baselineDays": 24.72,
+    "periods": 6575,
+    "gridThinned": false,
+    "maxPeriodDays": 24.72,
+    "maskedSingleEvents": [
+     {
+      "time": 3789.6097,
+      "depth": 0.017853,
+      "snr": 20.4,
+      "duration": 0.252
+     }
+    ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
    "productErrors": [],
    "missingSectors": []
   },
@@ -1226505,6 +1226883,144 @@
   },
   {
    "star": {
+    "tic": 337749223,
+    "ra": 179.523189379088,
+    "dec": 3.66776061074019,
+    "distanceLy": 384.39,
+    "parallaxMas": 8.48496,
+    "tmag": 12.1132,
+    "teff": 4051.46,
+    "logg": 4.5471,
+    "rstar": 0.702311,
+    "mstar": 0.634,
+    "rho": 1.83021,
+    "contratio": 0.00156835536,
+    "gaiaDr3": "3893140742882273280",
+    "priority": 51682
+   },
+   "tic": 337749223,
+   "version": "1.2.0",
+   "sectors": [
+    46,
+    72
+   ],
+   "providers": [
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [
+     "DURATION_INCONSISTENT_WITH_GAPS"
+    ],
+    "period": {
+     "minAllowedDays": 16.21,
+     "fromDurationDays": 0.9,
+     "allowedRanges": [
+      [
+       16.21,
+       16.21
+      ],
+      [
+       22.48,
+       22.53
+      ],
+      [
+       23.24,
+       23.27
+      ],
+      [
+       24.03,
+       24.08
+      ],
+      [
+       24.9,
+       24.93
+      ],
+      [
+       25.81,
+       25.87
+      ],
+      [
+       26.32,
+       26.32
+      ],
+      [
+       26.81,
+       26.87
+      ],
+      [
+       27.34,
+       27.37
+      ],
+      [
+       27.88,
+       27.94
+      ],
+      [
+       28.43,
+       28.53
+      ],
+      [
+       29.06,
+       29.09
+      ]
+     ],
+     "lowDays": 16.21,
+     "highDays": 1000.0
+    },
+    "hz": {
+     "optimistic": 0.292,
+     "conservative": 0.153,
+     "zones": {
+      "ZU_HEISS": 0.672,
+      "OPT_HZ_INNEN": 0.133,
+      "KONSERVATIVE_HZ": 0.153,
+      "OPT_HZ_AUSSEN": 0.006,
+      "ZU_KALT": 0.036
+     }
+    },
+    "leadEvent": {
+     "time": 3263.33432,
+     "durationDays": 0.06,
+     "depth": 0.006535,
+     "depthError": 0.00083,
+     "snr": 7.878507,
+     "filterSnr": 8.356428,
+     "redNoiseFactor": 1.098154,
+     "sector": 72,
+     "product": "hlsp_tess-spoc_tess_phot_0000000337749223-s0072_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 7.8279,
+     "pdcToExpectedDepth": 0.969533,
+     "outOfTransitRedNoise": 0.971989,
+     "planetRadiusEarth": 6.194232,
+     "periodFromDurationDays": 0.913552
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 5.5147,
+    "amplitude": 0.002209,
+    "power": 0.088,
+    "noise": 0.0016335,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 12290,
+    "binnedPoints": 6357,
+    "baselineDays": 732.57,
+    "periods": 240271,
+    "gridThinned": false,
+    "maxPeriodDays": 399.96,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 94381583,
     "ra": 177.334342069016,
     "dec": -49.6875236208923,
@@ -1273500,6 +1274016,160 @@
     32,
     33
    ]
+  },
+  {
+   "star": {
+    "tic": 206124619,
+    "ra": 305.785153179148,
+    "dec": -14.8169793643457,
+    "distanceLy": 388.82,
+    "parallaxMas": 8.38825,
+    "tmag": 11.3348,
+    "teff": 4446.0,
+    "logg": 4.49116,
+    "rstar": 0.784803,
+    "mstar": 0.696,
+    "rho": 1.43988,
+    "contratio": 0.05358706,
+    "gaiaDr3": "6876031504602872832",
+    "priority": 53363
+   },
+   "tic": 206124619,
+   "version": "1.2.0",
+   "sectors": [
+    92
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "CANDIDATE",
+     "period": 1.630783,
+     "epoch": 3804.122764,
+     "duration": 0.026,
+     "depth": 0.005803726155068492,
+     "depthError": 0.00021877638792039953,
+     "snr": 26.53,
+     "blsSnr": 23.55,
+     "sde": 12.51,
+     "coveredEvents": 13,
+     "detectedEvents": 13,
+     "planetRadiusEarth": 6.52,
+     "insolationEarth": 375.503,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [],
+     "evidenceScore": 100,
+     "events": [
+      {
+       "time": 3804.1228,
+       "sector": 92,
+       "snr": 6.2
+      },
+      {
+       "time": 3805.7535,
+       "sector": 92,
+       "snr": 6.5
+      },
+      {
+       "time": 3807.3843,
+       "sector": 92,
+       "snr": 7.5
+      },
+      {
+       "time": 3809.0151,
+       "sector": 92,
+       "snr": 5.7
+      },
+      {
+       "time": 3810.6459,
+       "sector": 92,
+       "snr": 4.9
+      },
+      {
+       "time": 3812.2767,
+       "sector": 92,
+       "snr": 7.0
+      },
+      {
+       "time": 3817.169,
+       "sector": 92,
+       "snr": 6.5
+      },
+      {
+       "time": 3818.7998,
+       "sector": 92,
+       "snr": 7.4
+      },
+      {
+       "time": 3820.4306,
+       "sector": 92,
+       "snr": 9.7
+      },
+      {
+       "time": 3822.0614,
+       "sector": 92,
+       "snr": 9.4
+      },
+      {
+       "time": 3823.6922,
+       "sector": 92,
+       "snr": 7.6
+      },
+      {
+       "time": 3825.3229,
+       "sector": 92,
+       "snr": 8.1
+      },
+      {
+       "time": 3826.9537,
+       "sector": 92,
+       "snr": 8.1
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 15.0,
+    "amplitude": 0.008017,
+    "power": 0.541,
+    "noise": 0.001764,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 9224,
+    "binnedPoints": 3088,
+    "baselineDays": 25.19,
+    "periods": 6716,
+    "gridThinned": false,
+    "maxPeriodDays": 25.18,
+    "maskedSingleEvents": [
+     {
+      "time": 3803.3127,
+      "depth": 0.002751,
+      "snr": 5.8,
+      "duration": 0.09
+     }
+    ]
+   },
+   "status": "CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
   },
   {
    "star": {
@@ -1391181,6 +1391851,141 @@
       "duration": 0.46799999999999997
      }
     ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 318489727,
+    "ra": 111.570643660343,
+    "dec": 5.46328091527636,
+    "distanceLy": 400.9,
+    "parallaxMas": 8.13566,
+    "tmag": 12.0262,
+    "teff": 4010.0,
+    "logg": 4.47364,
+    "rstar": 0.759449,
+    "mstar": 0.626,
+    "rho": 1.42915,
+    "contratio": 0.141971141,
+    "gaiaDr3": "3140046192059108736",
+    "priority": 58244
+   },
+   "tic": 318489727,
+   "version": "1.2.0",
+   "sectors": [
+    7,
+    87
+   ],
+   "providers": [
+    "QLP",
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 15.73,
+     "fromDurationDays": 412.8,
+     "allowedRanges": [
+      [
+       206.48,
+       215.72
+      ],
+      [
+       216.22,
+       216.22
+      ],
+      [
+       218.22,
+       239.55
+      ],
+      [
+       241.21,
+       241.21
+      ],
+      [
+       241.77,
+       241.77
+      ],
+      [
+       242.6,
+       269.72
+      ],
+      [
+       271.27,
+       271.27
+      ],
+      [
+       272.84,
+       308.26
+      ],
+      [
+       310.04,
+       310.04
+      ],
+      [
+       311.83,
+       359.27
+      ],
+      [
+       361.76,
+       361.76
+      ],
+      [
+       363.85,
+       431.46
+      ]
+     ],
+     "lowDays": 206.48,
+     "highDays": 1000.0
+    },
+    "hz": {
+     "optimistic": 0.497,
+     "conservative": 0.409,
+     "zones": {
+      "KONSERVATIVE_HZ": 0.409,
+      "OPT_HZ_AUSSEN": 0.088,
+      "ZU_KALT": 0.503
+     }
+    },
+    "leadEvent": {
+     "time": 1507.620567,
+     "durationDays": 0.5,
+     "depth": 0.004293,
+     "depthError": 0.000248,
+     "snr": 17.303168,
+     "filterSnr": 8.048238,
+     "redNoiseFactor": 1.0,
+     "sector": 7,
+     "product": "hlsp_tess-spoc_tess_phot_0000000318489727-s0007_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 14.267497,
+     "pdcToExpectedDepth": 1.323344,
+     "outOfTransitRedNoise": 1.120913,
+     "planetRadiusEarth": 5.429054,
+     "periodFromDurationDays": 412.826084
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 9.2361,
+    "amplitude": 0.004121,
+    "power": 0.234,
+    "noise": 0.0042845,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 9848,
+    "binnedPoints": 4056,
+    "baselineDays": 2196.91,
+    "periods": 720542,
+    "gridThinned": false,
+    "maxPeriodDays": 400.0,
+    "maskedSingleEvents": []
    },
    "status": "SINGLE_TRANSIT_CANDIDATE",
    "productErrors": [],
@@ -1568045,6 +1568850,194 @@
   },
   {
    "star": {
+    "tic": 35745817,
+    "ra": 40.0440741576656,
+    "dec": -0.795065171418921,
+    "distanceLy": 416.64,
+    "parallaxMas": 7.82824,
+    "tmag": 12.5418,
+    "teff": 3989.0,
+    "logg": 4.64481,
+    "rstar": 0.607588,
+    "mstar": 0.594236,
+    "rho": 2.6493,
+    "contratio": 0.129905254,
+    "gaiaDr3": "2496957272790964096",
+    "priority": 64966
+   },
+   "tic": 35745817,
+   "version": "1.2.0",
+   "sectors": [
+    4,
+    31
+   ],
+   "providers": [
+    "SPOC",
+    "TESS-SPOC"
+   ],
+   "signals": [
+    {
+     "status": "WEAK",
+     "period": 182.681232,
+     "epoch": 1416.696834,
+     "duration": 0.468,
+     "depth": 0.02145190407409934,
+     "depthError": 0.0021483693857263296,
+     "snr": 9.99,
+     "blsSnr": 30.55,
+     "sde": 11.92,
+     "coveredEvents": 2,
+     "detectedEvents": 2,
+     "planetRadiusEarth": 9.71,
+     "insolationEarth": 0.3,
+     "hzZone": "KONSERVATIVE_HZ",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
+     "flags": [
+      "ONLY_TWO_TRANSITS"
+     ],
+     "evidenceScore": 76,
+     "events": [
+      {
+       "time": 1416.6968,
+       "sector": 4,
+       "snr": 8.1
+      },
+      {
+       "time": 2147.4218,
+       "sector": 31,
+       "snr": 5.8
+      }
+     ]
+    },
+    {
+     "status": "WEAK",
+     "period": 243.604679,
+     "epoch": 1414.428834,
+     "duration": 0.468,
+     "depth": 0.02190940581211375,
+     "depthError": 0.002616417935069964,
+     "snr": 8.37,
+     "blsSnr": 29.42,
+     "sde": 11.55,
+     "coveredEvents": 2,
+     "detectedEvents": 2,
+     "planetRadiusEarth": 9.81,
+     "insolationEarth": 0.204,
+     "hzZone": "ZU_KALT",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "INSUFFICIENT_COVERAGE",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
+     "flags": [
+      "ONLY_TWO_TRANSITS"
+     ],
+     "evidenceScore": 68,
+     "events": [
+      {
+       "time": 1414.4288,
+       "sector": 4,
+       "snr": 5.8
+      },
+      {
+       "time": 2145.2429,
+       "sector": 31,
+       "snr": 6.1
+      }
+     ]
+    },
+    {
+     "status": "CANDIDATE",
+     "period": 17.39636,
+     "epoch": 1416.743454,
+     "duration": 0.36036,
+     "depth": 0.015269063741463204,
+     "depthError": 0.0016253150725818982,
+     "snr": 9.39,
+     "blsSnr": 29.23,
+     "sde": 11.12,
+     "coveredEvents": 4,
+     "detectedEvents": 4,
+     "planetRadiusEarth": 8.19,
+     "insolationEarth": 6.901,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 0.4571365202550022,
+      "sectors": 2,
+      "permutationP": 0.91708,
+      "permutations": 1000,
+      "offsetArcsec": 0.2,
+      "limitArcsec": 6.3
+     },
+     "flags": [],
+     "evidenceScore": 80,
+     "events": [
+      {
+       "time": 1416.7435,
+       "sector": 4,
+       "snr": 5.6
+      },
+      {
+       "time": 1434.1398,
+       "sector": 4,
+       "snr": 3.3
+      },
+      {
+       "time": 2147.3906,
+       "sector": 31,
+       "snr": 5.3
+      },
+      {
+       "time": 2164.7869,
+       "sector": 31,
+       "snr": 5.0
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 2.2011,
+    "amplitude": 0.012272,
+    "power": 0.621,
+    "noise": 0.0023692,
+    "prewhitened": true
+   },
+   "search": {
+    "points": 17050,
+    "binnedPoints": 4144,
+    "baselineDays": 758.93,
+    "periods": 248917,
+    "gridThinned": false,
+    "maxPeriodDays": 399.98,
+    "maskedSingleEvents": []
+   },
+   "status": "CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 36818024,
     "ra": 150.927748158236,
     "dec": -45.7670091082914,
@@ -1705325,6 +1706318,291 @@
     "maskedSingleEvents": []
    },
    "status": "CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 85686673,
+    "ra": 260.987211499101,
+    "dec": -27.1355498095226,
+    "distanceLy": 428.45,
+    "parallaxMas": 7.61252,
+    "tmag": 11.9573,
+    "teff": 4340.0,
+    "logg": 4.59341,
+    "rstar": 0.688565,
+    "mstar": 0.678,
+    "rho": 2.0768,
+    "contratio": 1.080591,
+    "gaiaDr3": "4108094922588125952",
+    "priority": 70342
+   },
+   "tic": 85686673,
+   "version": "1.2.0",
+   "sectors": [
+    91,
+    92
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 0.561028,
+     "epoch": 3775.764814,
+     "duration": 0.0832,
+     "depth": 0.003105616664634368,
+     "depthError": 0.00024017452002901438,
+     "snr": 12.93,
+     "blsSnr": 13.81,
+     "sde": 7.75,
+     "coveredEvents": 69,
+     "detectedEvents": 7,
+     "planetRadiusEarth": 4.19,
+     "insolationEarth": 1107.979,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 85,
+     "events": [
+      {
+       "time": 3775.7648,
+       "sector": 91,
+       "snr": -0.1
+      },
+      {
+       "time": 3776.3258,
+       "sector": 91,
+       "snr": -0.1
+      },
+      {
+       "time": 3776.8869,
+       "sector": 91,
+       "snr": -0.0
+      },
+      {
+       "time": 3777.4479,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3778.0089,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3778.57,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3779.131,
+       "sector": 91,
+       "snr": 1.4
+      },
+      {
+       "time": 3779.692,
+       "sector": 91,
+       "snr": -0.3
+      },
+      {
+       "time": 3780.253,
+       "sector": 91,
+       "snr": 3.3
+      },
+      {
+       "time": 3780.8141,
+       "sector": 91,
+       "snr": 2.0
+      },
+      {
+       "time": 3781.3751,
+       "sector": 91,
+       "snr": 3.2
+      },
+      {
+       "time": 3781.9361,
+       "sector": 91,
+       "snr": 4.5
+      },
+      {
+       "time": 3789.7905,
+       "sector": 91,
+       "snr": 3.5
+      },
+      {
+       "time": 3790.3515,
+       "sector": 91,
+       "snr": 2.1
+      },
+      {
+       "time": 3790.9126,
+       "sector": 91,
+       "snr": 0.2
+      },
+      {
+       "time": 3791.4736,
+       "sector": 91,
+       "snr": 1.0
+      },
+      {
+       "time": 3792.0346,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3792.5956,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3793.1567,
+       "sector": 91,
+       "snr": 1.2
+      },
+      {
+       "time": 3793.7177,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3794.2787,
+       "sector": 91,
+       "snr": 0.3
+      },
+      {
+       "time": 3794.8398,
+       "sector": 91,
+       "snr": 1.4
+      },
+      {
+       "time": 3795.4008,
+       "sector": 91,
+       "snr": 1.2
+      },
+      {
+       "time": 3795.9618,
+       "sector": 91,
+       "snr": 1.5
+      },
+      {
+       "time": 3796.5228,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3797.0839,
+       "sector": 91,
+       "snr": 1.6
+      },
+      {
+       "time": 3797.6449,
+       "sector": 91,
+       "snr": 3.9
+      },
+      {
+       "time": 3798.2059,
+       "sector": 91,
+       "snr": 3.5
+      },
+      {
+       "time": 3798.767,
+       "sector": 91,
+       "snr": 1.1
+      },
+      {
+       "time": 3799.328,
+       "sector": 91,
+       "snr": 0.4
+      },
+      {
+       "time": 3799.889,
+       "sector": 91,
+       "snr": 1.5
+      },
+      {
+       "time": 3800.45,
+       "sector": 91,
+       "snr": -1.3
+      },
+      {
+       "time": 3803.2552,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3803.8162,
+       "sector": 92,
+       "snr": 2.0
+      },
+      {
+       "time": 3804.3772,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3804.9383,
+       "sector": 92,
+       "snr": 1.7
+      },
+      {
+       "time": 3805.4993,
+       "sector": 92,
+       "snr": 1.4
+      },
+      {
+       "time": 3806.0603,
+       "sector": 92,
+       "snr": 1.2
+      },
+      {
+       "time": 3806.6213,
+       "sector": 92,
+       "snr": 0.1
+      },
+      {
+       "time": 3807.1824,
+       "sector": 92,
+       "snr": 2.0
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 11.6841,
+    "amplitude": 0.028249,
+    "power": 0.349,
+    "noise": 0.0051503,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 16070,
+    "binnedPoints": 5430,
+    "baselineDays": 52.87,
+    "periods": 15273,
+    "gridThinned": false,
+    "maxPeriodDays": 52.85,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
    "productErrors": [],
    "missingSectors": []
   },
@@ -1860698,6 +1861976,108 @@
   },
   {
    "star": {
+    "tic": 250111093,
+    "ra": 355.8974866523,
+    "dec": -1.29805251933336,
+    "distanceLy": 441.46,
+    "parallaxMas": 7.38819,
+    "tmag": 12.8545,
+    "teff": 4028.0,
+    "logg": 4.71565,
+    "rstar": 0.576604,
+    "mstar": 0.63,
+    "rho": 3.2863,
+    "contratio": 0.0118162781,
+    "gaiaDr3": "2640230578557406592",
+    "priority": 76557
+   },
+   "tic": 250111093,
+   "version": "1.2.0",
+   "sectors": [
+    70
+   ],
+   "providers": [
+    "SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 8.11,
+     "fromDurationDays": 44.3,
+     "allowedRanges": [
+      [
+       22.17,
+       132.85
+      ]
+     ],
+     "lowDays": 22.17,
+     "highDays": 132.85
+    },
+    "hz": {
+     "optimistic": 0.218,
+     "conservative": 0.097,
+     "zones": {
+      "ZU_HEISS": 0.781,
+      "OPT_HZ_INNEN": 0.121,
+      "KONSERVATIVE_HZ": 0.097
+     }
+    },
+    "leadEvent": {
+     "time": 3211.21869,
+     "durationDays": 0.18,
+     "depth": 0.009509,
+     "depthError": 0.000591,
+     "snr": 16.088284,
+     "filterSnr": 15.102596,
+     "redNoiseFactor": 1.020277,
+     "sector": 70,
+     "product": "tess2023263165758-s0070-0000000250111093-0265-s_lc.fits",
+     "flags": [],
+     "sapSnr": 16.63327,
+     "pdcToExpectedDepth": 0.978163,
+     "outOfTransitRedNoise": 0.998429,
+     "planetRadiusEarth": 6.134427,
+     "periodFromDurationDays": 44.289802
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 12.0082,
+    "amplitude": 0.002927,
+    "power": 0.222,
+    "noise": 0.0014683,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 14057,
+    "binnedPoints": 2814,
+    "baselineDays": 24.1,
+    "periods": 6388,
+    "gridThinned": false,
+    "maxPeriodDays": 24.08,
+    "maskedSingleEvents": [
+     {
+      "time": 3211.2131,
+      "depth": 0.007487,
+      "snr": 15.4,
+      "duration": 0.18
+     },
+     {
+      "time": 3228.9251,
+      "depth": 0.001944,
+      "snr": 4.0,
+      "duration": 0.18
+     }
+    ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 241414407,
     "ra": 205.342413295267,
     "dec": -48.1784041622677,
@@ -1884134,6 +1885514,96 @@
     47,
     48
    ]
+  },
+  {
+   "star": {
+    "tic": 2767099,
+    "ra": 210.837693467957,
+    "dec": -8.48706264444605,
+    "distanceLy": 443.51,
+    "parallaxMas": 7.35402,
+    "tmag": 12.1936,
+    "teff": 4154.0,
+    "logg": 4.54203,
+    "rstar": 0.715282,
+    "mstar": 0.65,
+    "rho": 1.77615,
+    "contratio": 0.000307595823,
+    "gaiaDr3": "3615966024866507904",
+    "priority": 77572
+   },
+   "tic": 2767099,
+   "version": "1.2.0",
+   "sectors": [
+    91
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 7.2,
+     "fromDurationDays": 9.0,
+     "allowedRanges": [
+      [
+       7.2,
+       7.56
+      ],
+      [
+       13.54,
+       27.02
+      ]
+     ],
+     "lowDays": 7.2,
+     "highDays": 27.02
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 3788.879251,
+     "durationDays": 0.13,
+     "depth": 0.005704,
+     "depthError": 0.000766,
+     "snr": 7.447456,
+     "filterSnr": 10.01139,
+     "redNoiseFactor": 1.0,
+     "sector": 91,
+     "product": "hlsp_qlp_tess_ffi_s0091-0000000002767099_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 7.547121,
+     "outOfTransitRedNoise": 2.941259,
+     "planetRadiusEarth": 5.893814,
+     "periodFromDurationDays": 9.017583
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 8.051,
+    "amplitude": 0.005063,
+    "power": 0.33,
+    "noise": 0.0014686,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 6998,
+    "binnedPoints": 2353,
+    "baselineDays": 24.34,
+    "periods": 6461,
+    "gridThinned": false,
+    "maxPeriodDays": 24.32,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
   },
   {
    "star": {
@@ -2015286,6 +2016756,146 @@
   },
   {
    "star": {
+    "tic": 97399543,
+    "ra": 32.5346118225213,
+    "dec": 13.2981184702433,
+    "distanceLy": 452.57,
+    "parallaxMas": 7.20673,
+    "tmag": 11.8467,
+    "teff": 3950.0,
+    "logg": 4.2566,
+    "rstar": 0.966434,
+    "mstar": 0.615,
+    "rho": 0.681331,
+    "contratio": 0.00372107746,
+    "gaiaDr3": "74122721688548480",
+    "priority": 82236
+   },
+   "tic": 97399543,
+   "version": "1.2.0",
+   "sectors": [
+    42,
+    43,
+    70,
+    71
+   ],
+   "providers": [
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [
+     "DURATION_INCONSISTENT_WITH_GAPS"
+    ],
+    "period": {
+     "minAllowedDays": 13.59,
+     "fromDurationDays": 3.5,
+     "allowedRanges": [
+      [
+       13.59,
+       13.59
+      ],
+      [
+       13.81,
+       13.83
+      ],
+      [
+       14.07,
+       14.08
+      ],
+      [
+       14.34,
+       14.34
+      ],
+      [
+       26.62,
+       26.68
+      ],
+      [
+       27.12,
+       27.18
+      ],
+      [
+       27.62,
+       27.68
+      ],
+      [
+       28.13,
+       28.17
+      ],
+      [
+       28.69,
+       28.76
+      ],
+      [
+       29.84,
+       29.91
+      ],
+      [
+       31.06,
+       31.14
+      ],
+      [
+       31.6,
+       31.6
+      ]
+     ],
+     "lowDays": 13.59,
+     "highDays": 1000.0
+    },
+    "hz": {
+     "optimistic": 0.251,
+     "conservative": 0.135,
+     "zones": {
+      "ZU_HEISS": 0.722,
+      "OPT_HZ_INNEN": 0.11,
+      "KONSERVATIVE_HZ": 0.135,
+      "OPT_HZ_AUSSEN": 0.006,
+      "ZU_KALT": 0.028
+     }
+    },
+    "leadEvent": {
+     "time": 2487.766529,
+     "durationDays": 0.13,
+     "depth": 0.007405,
+     "depthError": 0.000543,
+     "snr": 13.632875,
+     "filterSnr": 21.874731,
+     "redNoiseFactor": 1.685019,
+     "sector": 43,
+     "product": "hlsp_tess-spoc_tess_phot_0000000097399543-s0043_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 15.246028,
+     "pdcToExpectedDepth": 0.959469,
+     "outOfTransitRedNoise": 1.086818,
+     "planetRadiusEarth": 9.072897,
+     "periodFromDurationDays": 3.459133
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 11.9873,
+    "amplitude": 0.001512,
+    "power": 0.03,
+    "noise": 0.0006858,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 23495,
+    "binnedPoints": 11424,
+    "baselineDays": 811.7,
+    "periods": 266222,
+    "gridThinned": false,
+    "maxPeriodDays": 399.96,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 135939981,
     "ra": 230.281429800599,
     "dec": -53.065844602985,
@@ -2071008,6 +2072618,144 @@
   },
   {
    "star": {
+    "tic": 347123569,
+    "ra": 62.6947424272741,
+    "dec": 41.5571345985406,
+    "distanceLy": 456.81,
+    "parallaxMas": 7.13992,
+    "tmag": 12.1619,
+    "teff": 4126.99,
+    "logg": 4.48099,
+    "rstar": 0.76499,
+    "mstar": 0.646,
+    "rho": 1.44299,
+    "contratio": 0.555936635,
+    "gaiaDr3": "228867919468621184",
+    "priority": 84431
+   },
+   "tic": 347123569,
+   "version": "1.2.0",
+   "sectors": [
+    59,
+    86
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 14.02,
+     "fromDurationDays": 7.3,
+     "allowedRanges": [
+      [
+       14.02,
+       14.05
+      ],
+      [
+       14.3,
+       14.31
+      ],
+      [
+       14.58,
+       14.61
+      ],
+      [
+       14.87,
+       14.9
+      ],
+      [
+       15.18,
+       15.21
+      ],
+      [
+       15.5,
+       15.53
+      ],
+      [
+       15.84,
+       15.87
+      ],
+      [
+       16.95,
+       16.99
+      ],
+      [
+       17.35,
+       17.39
+      ],
+      [
+       17.77,
+       17.81
+      ],
+      [
+       18.23,
+       18.25
+      ],
+      [
+       18.69,
+       18.72
+      ]
+     ],
+     "lowDays": 14.02,
+     "highDays": 21.49
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 3653.214233,
+     "durationDays": 0.13,
+     "depth": 0.031869,
+     "depthError": 0.00238,
+     "snr": 13.391457,
+     "filterSnr": 20.159062,
+     "redNoiseFactor": 1.324081,
+     "sector": 86,
+     "product": "hlsp_qlp_tess_ffi_s0086-0000000347123569_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 13.272523,
+     "outOfTransitRedNoise": 1.41459,
+     "planetRadiusEarth": 14.899363,
+     "periodFromDurationDays": 7.326118
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 13.024,
+    "amplitude": 0.039517,
+    "power": 0.486,
+    "noise": 0.0062239,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 16510,
+    "binnedPoints": 5577,
+    "baselineDays": 751.39,
+    "periods": 246444,
+    "gridThinned": false,
+    "maxPeriodDays": 399.98,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [
+    {
+     "sector": 19,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    19
+   ]
+  },
+  {
+   "star": {
     "tic": 82327893,
     "ra": 123.792120993407,
     "dec": 21.4043484505888,
@@ -2082831,6 +2084579,137 @@
     "periods": 605226,
     "gridThinned": false,
     "maxPeriodDays": 400.0,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 258989467,
+    "ra": 334.507319366095,
+    "dec": 22.0880019909137,
+    "distanceLy": 457.63,
+    "parallaxMas": 7.12711,
+    "tmag": 12.5264,
+    "teff": 4176.0,
+    "logg": 4.66363,
+    "rstar": 0.623272,
+    "mstar": 0.653,
+    "rho": 2.697,
+    "contratio": 0.139646769,
+    "gaiaDr3": "1781928398644082432",
+    "priority": 84821
+   },
+   "tic": 258989467,
+   "version": "1.2.0",
+   "sectors": [
+    56,
+    83
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 16.36,
+     "fromDurationDays": 13.7,
+     "allowedRanges": [
+      [
+       16.36,
+       16.36
+      ],
+      [
+       16.74,
+       16.74
+      ],
+      [
+       27.15,
+       27.18
+      ],
+      [
+       27.68,
+       27.68
+      ],
+      [
+       28.17,
+       28.26
+      ],
+      [
+       28.79,
+       28.79
+      ],
+      [
+       29.29,
+       29.46
+      ],
+      [
+       29.7,
+       29.7
+      ],
+      [
+       30.53,
+       30.74
+      ],
+      [
+       30.99,
+       30.99
+      ],
+      [
+       31.86,
+       32.12
+      ],
+      [
+       32.72,
+       32.72
+      ]
+     ],
+     "lowDays": 16.36,
+     "highDays": 41.05
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 2852.128294,
+     "durationDays": 0.13,
+     "depth": 0.005793,
+     "depthError": 0.000715,
+     "snr": 8.106757,
+     "filterSnr": 8.253407,
+     "redNoiseFactor": 1.050507,
+     "sector": 56,
+     "product": "hlsp_qlp_tess_ffi_s0056-0000000258989467_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 8.024707,
+     "outOfTransitRedNoise": 2.174795,
+     "planetRadiusEarth": 5.175463,
+     "periodFromDurationDays": 13.692698
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 9.8571,
+    "amplitude": 0.003749,
+    "power": 0.214,
+    "noise": 0.001602,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 20996,
+    "binnedPoints": 7024,
+    "baselineDays": 759.0,
+    "periods": 248939,
+    "gridThinned": false,
+    "maxPeriodDays": 399.99,
     "maskedSingleEvents": []
    },
    "status": "SINGLE_TRANSIT_CANDIDATE",
@@ -2170610,6 +2172489,743 @@
   },
   {
    "star": {
+    "tic": 99562567,
+    "ra": 320.643122629697,
+    "dec": -20.4305130652291,
+    "distanceLy": 464.07,
+    "parallaxMas": 7.02809,
+    "tmag": 12.1352,
+    "teff": 4248.0,
+    "logg": 4.5421,
+    "rstar": 0.72288,
+    "mstar": 0.664,
+    "rho": 1.7578,
+    "contratio": 0.034837883,
+    "gaiaDr3": "6829582670243884800",
+    "priority": 88253
+   },
+   "tic": 99562567,
+   "version": "1.2.0",
+   "sectors": [
+    92
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 0.577764,
+     "epoch": 3803.263583,
+     "duration": 0.04,
+     "depth": 0.016032439322220676,
+     "depthError": 0.0008778811151457647,
+     "snr": 18.26,
+     "blsSnr": 53.43,
+     "sde": 12.78,
+     "coveredEvents": 40,
+     "detectedEvents": 8,
+     "planetRadiusEarth": 9.98,
+     "insolationEarth": 1092.88,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3803.2636,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3803.8413,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3804.4191,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3804.9969,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3805.5746,
+       "sector": 92,
+       "snr": 3.1
+      },
+      {
+       "time": 3806.1524,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3806.7302,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3807.3079,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3807.8857,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3808.4635,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3809.0412,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3810.1968,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3810.7745,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3811.3523,
+       "sector": 92,
+       "snr": 3.1
+      },
+      {
+       "time": 3811.93,
+       "sector": 92,
+       "snr": 2.3
+      },
+      {
+       "time": 3812.5078,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3813.0856,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3813.6633,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3814.2411,
+       "sector": 92,
+       "snr": 3.3
+      },
+      {
+       "time": 3814.8189,
+       "sector": 92,
+       "snr": 4.4
+      },
+      {
+       "time": 3817.1299,
+       "sector": 92,
+       "snr": 4.4
+      },
+      {
+       "time": 3817.7077,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3818.2855,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3818.8632,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3819.441,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3820.0187,
+       "sector": 92,
+       "snr": 3.2
+      },
+      {
+       "time": 3820.5965,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3821.1743,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3821.752,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3822.3298,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3823.4853,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3824.0631,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3824.6409,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3825.2186,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3825.7964,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3826.3741,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3826.9519,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3827.5297,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3828.1074,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3828.6852,
+       "sector": 92,
+       "snr": 3.9
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 0.577764,
+     "epoch": 3803.455583,
+     "duration": 0.04,
+     "depth": 0.015926007996379343,
+     "depthError": 0.0008908590552633119,
+     "snr": 17.88,
+     "blsSnr": 58.59,
+     "sde": 13.3,
+     "coveredEvents": 39,
+     "detectedEvents": 8,
+     "planetRadiusEarth": 9.95,
+     "insolationEarth": 1092.88,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3803.4556,
+       "sector": 92,
+       "snr": 3.6
+      },
+      {
+       "time": 3804.0333,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3804.6111,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3805.1889,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3805.7666,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3806.3444,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3806.9222,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3807.4999,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3808.0777,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3808.6555,
+       "sector": 92,
+       "snr": 3.5
+      },
+      {
+       "time": 3809.2332,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3809.811,
+       "sector": 92,
+       "snr": 4.5
+      },
+      {
+       "time": 3810.3888,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3810.9665,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3811.5443,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3812.122,
+       "sector": 92,
+       "snr": 3.1
+      },
+      {
+       "time": 3812.6998,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3813.2776,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3813.8553,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3814.4331,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3817.3219,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3817.8997,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3818.4775,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3819.0552,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3819.633,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3820.2107,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3820.7885,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3821.3663,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3821.944,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3822.5218,
+       "sector": 92,
+       "snr": 3.2
+      },
+      {
+       "time": 3823.6773,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3824.2551,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3824.8329,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3825.4106,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3825.9884,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3826.5661,
+       "sector": 92,
+       "snr": 3.1
+      },
+      {
+       "time": 3827.1439,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3827.7217,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3828.2994,
+       "sector": 92,
+       "snr": 3.0
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 0.577772,
+     "epoch": 3803.265032,
+     "duration": 0.0416,
+     "depth": 0.015654204073833163,
+     "depthError": 0.000880826300067571,
+     "snr": 17.77,
+     "blsSnr": 64.23,
+     "sde": 13.33,
+     "coveredEvents": 40,
+     "detectedEvents": 5,
+     "planetRadiusEarth": 9.87,
+     "insolationEarth": 1092.861,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 90,
+     "events": [
+      {
+       "time": 3803.265,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3803.8428,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3804.4206,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3804.9983,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3805.5761,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3806.1539,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3806.7317,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3807.3094,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3807.8872,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3808.465,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3809.0428,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3810.1983,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3810.7761,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3811.3538,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3811.9316,
+       "sector": 92,
+       "snr": 2.2
+      },
+      {
+       "time": 3812.5094,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3813.0872,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3813.6649,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3814.2427,
+       "sector": 92,
+       "snr": 3.1
+      },
+      {
+       "time": 3814.8205,
+       "sector": 92,
+       "snr": 4.1
+      },
+      {
+       "time": 3817.1316,
+       "sector": 92,
+       "snr": 4.2
+      },
+      {
+       "time": 3817.7093,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3818.2871,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3818.8649,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3819.4426,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3820.0204,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3820.5982,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3821.176,
+       "sector": 92,
+       "snr": 3.0
+      },
+      {
+       "time": 3821.7537,
+       "sector": 92,
+       "snr": 2.9
+      },
+      {
+       "time": 3822.3315,
+       "sector": 92,
+       "snr": 2.7
+      },
+      {
+       "time": 3823.487,
+       "sector": 92,
+       "snr": 2.5
+      },
+      {
+       "time": 3824.0648,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3824.6426,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3825.2204,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3825.7981,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3826.3759,
+       "sector": 92,
+       "snr": 2.4
+      },
+      {
+       "time": 3826.9537,
+       "sector": 92,
+       "snr": 2.8
+      },
+      {
+       "time": 3827.5315,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3828.1092,
+       "sector": 92,
+       "snr": 2.6
+      },
+      {
+       "time": 3828.687,
+       "sector": 92,
+       "snr": 3.8
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 12.1748,
+    "amplitude": 0.020789,
+    "power": 0.183,
+    "noise": 0.0035659,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 9942,
+    "binnedPoints": 3344,
+    "baselineDays": 25.87,
+    "periods": 6920,
+    "gridThinned": false,
+    "maxPeriodDays": 25.86,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 179361004,
     "ra": 211.750757387181,
     "dec": -39.3182378787306,
@@ -2224951,6 +2227567,104 @@
       "duration": 0.252
      }
     ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 414912991,
+    "ra": 291.194134227295,
+    "dec": -3.81315212028274,
+    "distanceLy": 467.93,
+    "parallaxMas": 6.97015,
+    "tmag": 12.5126,
+    "teff": 3940.0,
+    "logg": 4.59111,
+    "rstar": 0.672849,
+    "mstar": 0.64399,
+    "rho": 2.1141,
+    "contratio": 0.495399058,
+    "gaiaDr3": "4211973207705634432",
+    "priority": 90324
+   },
+   "tic": 414912991,
+   "version": "1.2.0",
+   "sectors": [
+    81
+   ],
+   "providers": [
+    "SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "MULTI_TRANSIT",
+    "flags": [
+     "BLENDED_APERTURE"
+    ],
+    "period": {
+     "fromDurationDays": 3.6,
+     "spacingDays": 17.925,
+     "aliases": [
+      {
+       "n": 3,
+       "periodDays": 5.975,
+       "insolationEarth": 31.739,
+       "hzZone": "ZU_HEISS"
+      }
+     ],
+     "eventTimes": [
+      3510.1432,
+      3522.0607,
+      3528.0682
+     ],
+     "lowDays": 5.975,
+     "highDays": 5.975
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 3528.068214,
+     "durationDays": 0.09,
+     "depth": 0.013267,
+     "depthError": 0.000959,
+     "snr": 13.831707,
+     "filterSnr": 11.897533,
+     "redNoiseFactor": 1.278603,
+     "sector": 81,
+     "product": "tess2024196212429-s0081-0000000414912991-0276-s_lc.fits",
+     "flags": [],
+     "sapSnr": 13.238571,
+     "pdcToExpectedDepth": 1.012037,
+     "outOfTransitRedNoise": 1.254554,
+     "planetRadiusEarth": 8.455444,
+     "periodFromDurationDays": 3.561496
+    }
+   },
+   "flags": [
+    "BLENDED_APERTURE"
+   ],
+   "activity": {
+    "rotationDays": 4.6079,
+    "amplitude": 0.003225,
+    "power": 0.063,
+    "noise": 0.0015115,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 14791,
+    "binnedPoints": 2970,
+    "baselineDays": 26.62,
+    "periods": 7146,
+    "gridThinned": false,
+    "maxPeriodDays": 26.59,
+    "maskedSingleEvents": []
    },
    "status": "SINGLE_TRANSIT_CANDIDATE",
    "productErrors": [],
@@ -2338470,6 +2341184,211 @@
   },
   {
    "star": {
+    "tic": 60401731,
+    "ra": 319.750102189057,
+    "dec": 11.959479102343,
+    "distanceLy": 475.8,
+    "parallaxMas": 6.85494,
+    "tmag": 12.2584,
+    "teff": 3968.0,
+    "logg": 4.3824,
+    "rstar": 0.838845,
+    "mstar": 0.619,
+    "rho": 1.04869,
+    "contratio": 0.0110721691,
+    "gaiaDr3": "1746492311402144896",
+    "priority": 94581
+   },
+   "tic": 60401731,
+   "version": "1.2.0",
+   "sectors": [
+    55,
+    82
+   ],
+   "providers": [
+    "QLP",
+    "TESS-SPOC"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 14.899819,
+     "epoch": 2800.353396,
+     "duration": 0.36036,
+     "depth": 0.005322701706207246,
+     "depthError": 0.0005625182470778691,
+     "snr": 9.46,
+     "blsSnr": 17.35,
+     "sde": 11.86,
+     "coveredEvents": 3,
+     "detectedEvents": 3,
+     "planetRadiusEarth": 6.68,
+     "insolationEarth": 15.409,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 0.9014509982586589,
+      "sectors": 1,
+      "permutationP": 0.97569,
+      "permutations": 616,
+      "offsetArcsec": 0.2,
+      "limitArcsec": 35.5
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 70,
+     "events": [
+      {
+       "time": 2800.3534,
+       "sector": 55,
+       "snr": 5.1
+      },
+      {
+       "time": 2815.2532,
+       "sector": 55,
+       "snr": 7.0
+      },
+      {
+       "time": 3545.3443,
+       "sector": 82,
+       "snr": 4.5
+      }
+     ]
+    },
+    {
+     "status": "CANDIDATE",
+     "period": 16.812329,
+     "epoch": 2813.457396,
+     "duration": 0.36036,
+     "depth": 0.005387914574257918,
+     "depthError": 0.0005460953041732055,
+     "snr": 9.87,
+     "blsSnr": 17.29,
+     "sde": 12.16,
+     "coveredEvents": 3,
+     "detectedEvents": 3,
+     "planetRadiusEarth": 6.72,
+     "insolationEarth": 13.117,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 0.0013043754205511796,
+      "sectors": 1,
+      "permutationP": 0.3973,
+      "permutations": 666,
+      "offsetArcsec": 2.2,
+      "limitArcsec": 35.0
+     },
+     "flags": [],
+     "evidenceScore": 81,
+     "events": [
+      {
+       "time": 2813.4574,
+       "sector": 55,
+       "snr": 6.3
+      },
+      {
+       "time": 3536.3875,
+       "sector": 82,
+       "snr": 4.9
+      },
+      {
+       "time": 3553.1999,
+       "sector": 82,
+       "snr": 5.8
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 14.900106,
+     "epoch": 2800.353396,
+     "duration": 0.36036,
+     "depth": 0.005342678913189992,
+     "depthError": 0.0005621950466468481,
+     "snr": 9.5,
+     "blsSnr": 14.61,
+     "sde": 9.71,
+     "coveredEvents": 3,
+     "detectedEvents": 3,
+     "planetRadiusEarth": 6.69,
+     "insolationEarth": 15.408,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_SIGNIFICANT_SHIFT",
+      "pValue": 0.9014509982586589,
+      "sectors": 1,
+      "permutationP": 0.97893,
+      "permutations": 616,
+      "offsetArcsec": 0.2,
+      "limitArcsec": 35.4
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 71,
+     "events": [
+      {
+       "time": 2800.3534,
+       "sector": 55,
+       "snr": 5.1
+      },
+      {
+       "time": 2815.2535,
+       "sector": 55,
+       "snr": 7.0
+      },
+      {
+       "time": 3545.3587,
+       "sector": 82,
+       "snr": 4.6
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 1.8586,
+    "amplitude": 0.004244,
+    "power": 0.361,
+    "noise": 0.0012888,
+    "prewhitened": true
+   },
+   "search": {
+    "points": 11935,
+    "binnedPoints": 5634,
+    "baselineDays": 761.63,
+    "periods": 249802,
+    "gridThinned": false,
+    "maxPeriodDays": 399.98,
+    "maskedSingleEvents": []
+   },
+   "status": "CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 29706981,
     "ra": 288.137978004298,
     "dec": 33.4631833432445,
@@ -2357057,6 +2359976,248 @@
    "status": "CANDIDATE",
    "productErrors": [],
    "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 323453497,
+    "ra": 314.626389200353,
+    "dec": 14.4730111592761,
+    "distanceLy": 476.99,
+    "parallaxMas": 6.83773,
+    "tmag": 12.1948,
+    "teff": 4402.0,
+    "logg": 4.63543,
+    "rstar": 0.661348,
+    "mstar": 0.689,
+    "rho": 2.38193,
+    "contratio": 0.403042376,
+    "gaiaDr3": "1761666804521104768",
+    "priority": 95250
+   },
+   "tic": 323453497,
+   "version": "1.2.0",
+   "sectors": [
+    82
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 0.761818,
+     "epoch": 3533.633257,
+     "duration": 0.09152,
+     "depth": 0.006218975384981387,
+     "depthError": 0.00048283657591204066,
+     "snr": 12.88,
+     "blsSnr": 33.08,
+     "sde": 7.05,
+     "coveredEvents": 30,
+     "detectedEvents": 16,
+     "planetRadiusEarth": 5.69,
+     "insolationEarth": 711.75,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "DEPTH_VARIATION_REVIEW",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW",
+      "DEPTH_VARIATION_REVIEW"
+     ],
+     "evidenceScore": 78,
+     "events": [
+      {
+       "time": 3533.6333,
+       "sector": 82,
+       "snr": 2.2
+      },
+      {
+       "time": 3534.3951,
+       "sector": 82,
+       "snr": 2.9
+      },
+      {
+       "time": 3535.1569,
+       "sector": 82,
+       "snr": 2.8
+      },
+      {
+       "time": 3535.9187,
+       "sector": 82,
+       "snr": 3.8
+      },
+      {
+       "time": 3536.6805,
+       "sector": 82,
+       "snr": 2.8
+      },
+      {
+       "time": 3537.4423,
+       "sector": 82,
+       "snr": 3.6
+      },
+      {
+       "time": 3538.2042,
+       "sector": 82,
+       "snr": 3.1
+      },
+      {
+       "time": 3538.966,
+       "sector": 82,
+       "snr": 3.5
+      },
+      {
+       "time": 3539.7278,
+       "sector": 82,
+       "snr": 1.6
+      },
+      {
+       "time": 3540.4896,
+       "sector": 82,
+       "snr": 2.8
+      },
+      {
+       "time": 3541.2514,
+       "sector": 82,
+       "snr": 3.3
+      },
+      {
+       "time": 3542.0133,
+       "sector": 82,
+       "snr": 4.9
+      },
+      {
+       "time": 3542.7751,
+       "sector": 82,
+       "snr": 0.1
+      },
+      {
+       "time": 3545.0605,
+       "sector": 82,
+       "snr": -0.8
+      },
+      {
+       "time": 3545.8223,
+       "sector": 82,
+       "snr": 3.1
+      },
+      {
+       "time": 3546.5842,
+       "sector": 82,
+       "snr": 2.9
+      },
+      {
+       "time": 3547.346,
+       "sector": 82,
+       "snr": 3.2
+      },
+      {
+       "time": 3548.1078,
+       "sector": 82,
+       "snr": 3.2
+      },
+      {
+       "time": 3548.8696,
+       "sector": 82,
+       "snr": 4.9
+      },
+      {
+       "time": 3549.6314,
+       "sector": 82,
+       "snr": 3.5
+      },
+      {
+       "time": 3550.3933,
+       "sector": 82,
+       "snr": 2.9
+      },
+      {
+       "time": 3551.1551,
+       "sector": 82,
+       "snr": 3.2
+      },
+      {
+       "time": 3551.9169,
+       "sector": 82,
+       "snr": 2.6
+      },
+      {
+       "time": 3552.6787,
+       "sector": 82,
+       "snr": 2.4
+      },
+      {
+       "time": 3553.4405,
+       "sector": 82,
+       "snr": 2.9
+      },
+      {
+       "time": 3554.2023,
+       "sector": 82,
+       "snr": 3.2
+      },
+      {
+       "time": 3554.9642,
+       "sector": 82,
+       "snr": 5.5
+      },
+      {
+       "time": 3555.726,
+       "sector": 82,
+       "snr": 3.0
+      },
+      {
+       "time": 3556.4878,
+       "sector": 82,
+       "snr": 3.4
+      },
+      {
+       "time": 3557.2496,
+       "sector": 82,
+       "snr": 3.2
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 0.3806,
+    "amplitude": 0.043113,
+    "power": 0.897,
+    "noise": 0.0122431,
+    "prewhitened": true
+   },
+   "search": {
+    "points": 9477,
+    "binnedPoints": 3172,
+    "baselineDays": 25.32,
+    "periods": 6756,
+    "gridThinned": false,
+    "maxPeriodDays": 25.32,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [
+    {
+     "sector": 55,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    55
+   ]
   },
   {
    "star": {
@@ -2463231,6 +2466392,176 @@
   },
   {
    "star": {
+    "tic": 22945279,
+    "ra": 39.8688315567597,
+    "dec": 25.4312240681952,
+    "distanceLy": 483.84,
+    "parallaxMas": 6.74098,
+    "tmag": 12.5436,
+    "teff": 3963.02,
+    "logg": 4.38481,
+    "rstar": 0.835838,
+    "mstar": 0.618,
+    "rho": 1.05833,
+    "contratio": 0.000108006359,
+    "gaiaDr3": "126165149652047360",
+    "priority": 99148
+   },
+   "tic": 22945279,
+   "version": "1.2.0",
+   "sectors": [
+    18,
+    42,
+    43,
+    44,
+    58,
+    70,
+    71,
+    85
+   ],
+   "providers": [
+    "QLP",
+    "TESS-SPOC"
+   ],
+   "signals": [
+    {
+     "status": "WEAK",
+     "period": 207.782618,
+     "epoch": 1961.942586,
+     "duration": 0.3276,
+     "depth": null,
+     "depthError": null,
+     "snr": 0.0,
+     "blsSnr": 14.94,
+     "sde": 10.24,
+     "coveredEvents": 0,
+     "detectedEvents": 0,
+     "planetRadiusEarth": null,
+     "insolationEarth": 0.454,
+     "hzZone": "KONSERVATIVE_HZ",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "INSUFFICIENT_EVENTS",
+     "sapPdc": "NOT_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
+     "flags": [
+      "SIGNAL_NOT_ESTABLISHED",
+      "SAP_PDCSAP_NOT_AVAILABLE"
+     ],
+     "evidenceScore": 32,
+     "events": []
+    }
+   ],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 38.44,
+     "fromDurationDays": 38.2,
+     "allowedRanges": [
+      [
+       38.44,
+       38.44
+      ],
+      [
+       49.18,
+       49.18
+      ],
+      [
+       50.67,
+       50.67
+      ],
+      [
+       51.68,
+       51.74
+      ],
+      [
+       53.06,
+       53.06
+      ],
+      [
+       63.21,
+       63.21
+      ],
+      [
+       64.46,
+       64.46
+      ],
+      [
+       66.96,
+       67.04
+      ],
+      [
+       67.58,
+       67.58
+      ],
+      [
+       68.12,
+       68.83
+      ],
+      [
+       69.15,
+       69.15
+      ],
+      [
+       70.93,
+       70.93
+      ]
+     ],
+     "lowDays": 38.44,
+     "highDays": 114.51
+    },
+    "hz": {
+     "optimistic": 0.491,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 0.509,
+      "OPT_HZ_INNEN": 0.491
+     }
+    },
+    "leadEvent": {
+     "time": 2510.191693,
+     "durationDays": 0.25,
+     "depth": 0.004083,
+     "depthError": 0.000438,
+     "snr": 9.331982,
+     "filterSnr": 10.689129,
+     "redNoiseFactor": 1.064982,
+     "sector": 44,
+     "product": "hlsp_tess-spoc_tess_phot_0000000022945279-s0044_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 11.263445,
+     "pdcToExpectedDepth": 0.891147,
+     "outOfTransitRedNoise": 0.543535,
+     "planetRadiusEarth": 5.826813,
+     "periodFromDurationDays": 38.21385
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 13.7483,
+    "amplitude": 0.003237,
+    "power": 0.079,
+    "noise": 0.0014779,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 45911,
+    "binnedPoints": 21929,
+    "baselineDays": 1845.31,
+    "periods": 605222,
+    "gridThinned": false,
+    "maxPeriodDays": 400.0,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 9551444,
     "ra": 308.736329547454,
     "dec": -10.8251058772128,
@@ -2544697,6 +2548028,144 @@
   },
   {
    "star": {
+    "tic": 311240137,
+    "ra": 75.9689708907456,
+    "dec": 14.7842273924461,
+    "distanceLy": 489.06,
+    "parallaxMas": 6.66906,
+    "tmag": 12.2586,
+    "teff": 3938.0,
+    "logg": 4.30816,
+    "rstar": 0.909251,
+    "mstar": 0.613,
+    "rho": 0.815472,
+    "contratio": 0.02997773,
+    "gaiaDr3": "3392913972159066112",
+    "priority": 102162
+   },
+   "tic": 311240137,
+   "version": "1.2.0",
+   "sectors": [
+    5,
+    32,
+    43,
+    44,
+    71,
+    98
+   ],
+   "providers": [
+    "QLP",
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 36.79,
+     "fromDurationDays": 80.8,
+     "allowedRanges": [
+      [
+       49.07,
+       49.12
+      ],
+      [
+       49.98,
+       49.98
+      ],
+      [
+       53.49,
+       53.49
+      ],
+      [
+       57.12,
+       57.12
+      ],
+      [
+       58.99,
+       59.06
+      ],
+      [
+       60.23,
+       60.37
+      ],
+      [
+       62.49,
+       62.49
+      ],
+      [
+       64.24,
+       64.39
+      ],
+      [
+       66.88,
+       66.88
+      ],
+      [
+       67.5,
+       67.5
+      ],
+      [
+       68.12,
+       68.12
+      ],
+      [
+       69.95,
+       70.03
+      ]
+     ],
+     "lowDays": 49.07,
+     "highDays": 241.21
+    },
+    "hz": {
+     "optimistic": 0.614,
+     "conservative": 0.403,
+     "zones": {
+      "ZU_HEISS": 0.385,
+      "OPT_HZ_INNEN": 0.211,
+      "KONSERVATIVE_HZ": 0.403
+     }
+    },
+    "leadEvent": {
+     "time": 3235.853417,
+     "durationDays": 0.35,
+     "depth": 0.003339,
+     "depthError": 0.000446,
+     "snr": 7.482029,
+     "filterSnr": 7.903235,
+     "redNoiseFactor": 1.184155,
+     "sector": 71,
+     "product": "hlsp_qlp_tess_ffi_s0071-0000000311240137_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 7.701416,
+     "outOfTransitRedNoise": 1.378825,
+     "planetRadiusEarth": 5.732173,
+     "periodFromDurationDays": 80.796374
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 14.6626,
+    "amplitude": 0.005669,
+    "power": 0.117,
+    "noise": 0.0020194,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 32702,
+    "binnedPoints": 18536,
+    "baselineDays": 2607.84,
+    "periods": 855317,
+    "gridThinned": false,
+    "maxPeriodDays": 399.99,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
     "tic": 78233973,
     "ra": 148.688522673438,
     "dec": -1.93885827590068,
@@ -2623184,6 +2626653,532 @@
   },
   {
    "star": {
+    "tic": 203278387,
+    "ra": 195.465952820041,
+    "dec": -6.73101561020927,
+    "distanceLy": 494.09,
+    "parallaxMas": 6.6012,
+    "tmag": 11.9899,
+    "teff": 4568.0,
+    "logg": 4.60098,
+    "rstar": 0.703898,
+    "mstar": 0.721,
+    "rho": 2.06732,
+    "contratio": 0.7587025,
+    "gaiaDr3": "3629229124394786048",
+    "priority": 105119
+   },
+   "tic": 203278387,
+   "version": "1.2.0",
+   "sectors": [
+    91
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "WEAK",
+     "period": 0.596263,
+     "epoch": 3775.87007,
+     "duration": 0.064,
+     "depth": 0.029541189173144754,
+     "depthError": 0.0023508554315669087,
+     "snr": 12.57,
+     "blsSnr": 28.32,
+     "sde": 7.48,
+     "coveredEvents": 25,
+     "detectedEvents": 2,
+     "planetRadiusEarth": 13.2,
+     "insolationEarth": 1257.569,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
+     "flags": [
+      "SECONDARY_REVIEW",
+      "ONLY_TWO_TRANSITS"
+     ],
+     "evidenceScore": 80,
+     "events": [
+      {
+       "time": 3775.8701,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3776.4663,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3777.0626,
+       "sector": 91,
+       "snr": 3.1
+      },
+      {
+       "time": 3777.6589,
+       "sector": 91,
+       "snr": 3.1
+      },
+      {
+       "time": 3778.2551,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3787.1991,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3787.7953,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3788.3916,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3788.9879,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3789.5841,
+       "sector": 91,
+       "snr": 2.9
+      },
+      {
+       "time": 3790.1804,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3790.7766,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3791.3729,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3791.9692,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3792.5654,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3793.1617,
+       "sector": 91,
+       "snr": 2.0
+      },
+      {
+       "time": 3793.758,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3794.3542,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3794.9505,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3795.5467,
+       "sector": 91,
+       "snr": 2.1
+      },
+      {
+       "time": 3796.7393,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3797.3355,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3797.9318,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3798.5281,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3799.1243,
+       "sector": 91,
+       "snr": 1.9
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 0.596015,
+     "epoch": 3775.58207,
+     "duration": 0.064,
+     "depth": 0.02962353580942795,
+     "depthError": 0.0023766617327000824,
+     "snr": 12.46,
+     "blsSnr": 32.48,
+     "sde": 7.23,
+     "coveredEvents": 25,
+     "detectedEvents": 3,
+     "planetRadiusEarth": 13.21,
+     "insolationEarth": 1258.267,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 84,
+     "events": [
+      {
+       "time": 3775.5821,
+       "sector": 91,
+       "snr": 3.3
+      },
+      {
+       "time": 3776.1781,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3776.7741,
+       "sector": 91,
+       "snr": 2.9
+      },
+      {
+       "time": 3777.3701,
+       "sector": 91,
+       "snr": 3.1
+      },
+      {
+       "time": 3777.9661,
+       "sector": 91,
+       "snr": 3.0
+      },
+      {
+       "time": 3786.9063,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3787.5024,
+       "sector": 91,
+       "snr": 1.5
+      },
+      {
+       "time": 3788.0984,
+       "sector": 91,
+       "snr": 2.9
+      },
+      {
+       "time": 3788.6944,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3789.8864,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3790.4824,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3791.0784,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3791.6745,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3792.2705,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3792.8665,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3793.4625,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3794.0585,
+       "sector": 91,
+       "snr": 2.1
+      },
+      {
+       "time": 3794.6545,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3795.2506,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3795.8466,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3796.4426,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3797.0386,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3797.6346,
+       "sector": 91,
+       "snr": 2.0
+      },
+      {
+       "time": 3798.2306,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3798.8266,
+       "sector": 91,
+       "snr": 2.1
+      }
+     ]
+    },
+    {
+     "status": "WEAK",
+     "period": 0.595955,
+     "epoch": 3775.87871,
+     "duration": 0.06656,
+     "depth": 0.028500241131886397,
+     "depthError": 0.0023206153035291843,
+     "snr": 12.28,
+     "blsSnr": 28.56,
+     "sde": 7.99,
+     "coveredEvents": 25,
+     "detectedEvents": 1,
+     "planetRadiusEarth": 12.96,
+     "insolationEarth": 1258.435,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NOT_TESTED"
+     },
+     "flags": [
+      "SIGNAL_NOT_ESTABLISHED",
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 72,
+     "events": [
+      {
+       "time": 3775.8787,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3776.4747,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3777.0706,
+       "sector": 91,
+       "snr": 3.0
+      },
+      {
+       "time": 3777.6666,
+       "sector": 91,
+       "snr": 3.1
+      },
+      {
+       "time": 3778.2625,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3787.2019,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3787.7978,
+       "sector": 91,
+       "snr": 2.8
+      },
+      {
+       "time": 3788.3938,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3788.9897,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3789.5857,
+       "sector": 91,
+       "snr": 2.9
+      },
+      {
+       "time": 3790.1816,
+       "sector": 91,
+       "snr": 2.6
+      },
+      {
+       "time": 3790.7776,
+       "sector": 91,
+       "snr": 2.7
+      },
+      {
+       "time": 3791.3735,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3791.9695,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3792.5655,
+       "sector": 91,
+       "snr": 2.5
+      },
+      {
+       "time": 3793.1614,
+       "sector": 91,
+       "snr": 1.9
+      },
+      {
+       "time": 3793.7574,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3794.3533,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3794.9493,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3795.5452,
+       "sector": 91,
+       "snr": 2.0
+      },
+      {
+       "time": 3796.7371,
+       "sector": 91,
+       "snr": 2.2
+      },
+      {
+       "time": 3797.3331,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3797.929,
+       "sector": 91,
+       "snr": 2.4
+      },
+      {
+       "time": 3798.525,
+       "sector": 91,
+       "snr": 2.3
+      },
+      {
+       "time": 3799.121,
+       "sector": 91,
+       "snr": 1.7
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 13.3341,
+    "amplitude": 0.059668,
+    "power": 0.437,
+    "noise": 0.0125336,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 6694,
+    "binnedPoints": 2235,
+    "baselineDays": 24.02,
+    "periods": 6365,
+    "gridThinned": false,
+    "maxPeriodDays": 24.01,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [
+    {
+     "sector": 46,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    46
+   ]
+  },
+  {
+   "star": {
     "tic": 388037789,
     "ra": 317.340399588457,
     "dec": 71.0277803152048,
@@ -2630983,6 +2634978,133 @@
   },
   {
    "star": {
+    "tic": 65587819,
+    "ra": 113.908365110922,
+    "dec": -2.86852861215383,
+    "distanceLy": 494.58,
+    "parallaxMas": 6.59464,
+    "tmag": 12.4299,
+    "teff": 4137.0,
+    "logg": 4.53137,
+    "rstar": 0.722993,
+    "mstar": 0.648,
+    "rho": 1.71464,
+    "contratio": 0.251636446,
+    "gaiaDr3": "3060866515753113984",
+    "priority": 105412
+   },
+   "tic": 65587819,
+   "version": "1.2.0",
+   "sectors": [
+    88
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [],
+    "period": {
+     "minAllowedDays": 11.99,
+     "fromDurationDays": 23.1,
+     "allowedRanges": [
+      [
+       11.99,
+       12.22
+      ],
+      [
+       15.69,
+       69.31
+      ]
+     ],
+     "lowDays": 11.99,
+     "highDays": 69.31
+    },
+    "hz": {
+     "optimistic": 0,
+     "conservative": 0.0,
+     "zones": {
+      "ZU_HEISS": 1.0
+     }
+    },
+    "leadEvent": {
+     "time": 3709.000596,
+     "durationDays": 0.18,
+     "depth": 0.064233,
+     "depthError": 0.001769,
+     "snr": 36.30198,
+     "filterSnr": 63.701469,
+     "redNoiseFactor": 2.206944,
+     "sector": 88,
+     "product": "hlsp_qlp_tess_ffi_s0088-0000000065587819_tess_v01_llc.fits",
+     "flags": [],
+     "sapSnr": 36.083573,
+     "outOfTransitRedNoise": 1.011088,
+     "planetRadiusEarth": 19.991208,
+     "periodFromDurationDays": 23.108347
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 15.0,
+    "amplitude": 0.015346,
+    "power": 0.24,
+    "noise": 0.0030701,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 9693,
+    "binnedPoints": 3276,
+    "baselineDays": 23.49,
+    "periods": 6206,
+    "gridThinned": false,
+    "maxPeriodDays": 23.48,
+    "maskedSingleEvents": [
+     {
+      "time": 3708.988,
+      "depth": 0.059202,
+      "snr": 80.1,
+      "duration": 0.18
+     },
+     {
+      "time": 3715.162,
+      "depth": 0.022379,
+      "snr": 30.9,
+      "duration": 0.18
+     },
+     {
+      "time": 3711.832,
+      "depth": 0.006441,
+      "snr": 10.4,
+      "duration": 0.252
+     },
+     {
+      "time": 3703.768,
+      "depth": 0.005873,
+      "snr": 7.3,
+      "duration": 0.18
+     }
+    ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [
+    {
+     "sector": 7,
+     "error": "unknown light-curve format"
+    },
+    {
+     "sector": 34,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    7,
+    34
+   ]
+  },
+  {
+   "star": {
     "tic": 269746924,
     "ra": 356.698703154132,
     "dec": 26.3053294400669,
@@ -2637799,6 +2641921,166 @@
     9,
     36
    ]
+  },
+  {
+   "star": {
+    "tic": 115018213,
+    "ra": 201.805750974005,
+    "dec": -0.769370636383717,
+    "distanceLy": 495.18,
+    "parallaxMas": 6.58667,
+    "tmag": 13.1493,
+    "teff": 3907.0,
+    "logg": 4.67755,
+    "rstar": 0.569064,
+    "mstar": 0.562083,
+    "rho": 3.05012,
+    "contratio": 0.00359528977,
+    "gaiaDr3": "3638761065573794816",
+    "priority": 105768
+   },
+   "tic": 115018213,
+   "version": "1.2.0",
+   "sectors": [
+    23,
+    46,
+    50,
+    91
+   ],
+   "providers": [
+    "QLP",
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "SINGLE_TRANSIT",
+    "flags": [
+     "DURATION_INCONSISTENT_WITH_GAPS"
+    ],
+    "period": {
+     "minAllowedDays": 21.22,
+     "fromDurationDays": 5.1,
+     "allowedRanges": [
+      [
+       21.22,
+       21.22
+      ],
+      [
+       21.27,
+       21.27
+      ],
+      [
+       21.61,
+       21.66
+      ],
+      [
+       21.94,
+       21.96
+      ],
+      [
+       22.37,
+       22.48
+      ],
+      [
+       24.14,
+       24.28
+      ],
+      [
+       26.81,
+       26.84
+      ],
+      [
+       27.27,
+       27.34
+      ],
+      [
+       27.43,
+       27.43
+      ],
+      [
+       27.94,
+       27.97
+      ],
+      [
+       29.94,
+       30.04
+      ],
+      [
+       30.32,
+       30.36
+      ]
+     ],
+     "lowDays": 21.22,
+     "highDays": 1000.0
+    },
+    "hz": {
+     "optimistic": 0.442,
+     "conservative": 0.269,
+     "zones": {
+      "ZU_HEISS": 0.469,
+      "OPT_HZ_INNEN": 0.157,
+      "KONSERVATIVE_HZ": 0.269,
+      "OPT_HZ_AUSSEN": 0.016,
+      "ZU_KALT": 0.089
+     }
+    },
+    "leadEvent": {
+     "time": 2572.316487,
+     "durationDays": 0.09,
+     "depth": 0.014298,
+     "depthError": 0.001879,
+     "snr": 7.610884,
+     "filterSnr": 10.275939,
+     "redNoiseFactor": 1.335391,
+     "sector": 46,
+     "product": "hlsp_tess-spoc_tess_phot_0000000115018213-s0046_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 7.613939,
+     "pdcToExpectedDepth": 1.028662,
+     "outOfTransitRedNoise": 0.836082,
+     "planetRadiusEarth": 7.423632,
+     "periodFromDurationDays": 5.138345
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 14.511,
+    "amplitude": 0.007506,
+    "power": 0.115,
+    "noise": 0.0035079,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 13006,
+    "binnedPoints": 8545,
+    "baselineDays": 1869.53,
+    "periods": 613168,
+    "gridThinned": false,
+    "maxPeriodDays": 400.0,
+    "maskedSingleEvents": [
+     {
+      "time": 3788.5264,
+      "depth": 0.011768,
+      "snr": 29.4,
+      "duration": 0.44200000000000006
+     },
+     {
+      "time": 3787.2491,
+      "depth": 0.010401,
+      "snr": 16.9,
+      "duration": 0.18
+     },
+     {
+      "time": 3798.0219,
+      "depth": 0.005439,
+      "snr": 13.7,
+      "duration": 0.44200000000000006
+     }
+    ]
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
   },
   {
    "star": {
@@ -2647173,6 +2651455,257 @@
    "status": "CANDIDATE",
    "productErrors": [],
    "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 93832681,
+    "ra": 130.415280956947,
+    "dec": -52.9927859848599,
+    "distanceLy": 495.78,
+    "parallaxMas": 6.57871,
+    "tmag": 12.0168,
+    "teff": 4172.0,
+    "logg": 4.33784,
+    "rstar": 0.904836,
+    "mstar": 0.65,
+    "rho": 0.877412,
+    "contratio": 0.6826792,
+    "gaiaDr3": "5318501334573605504",
+    "priority": 106117
+   },
+   "tic": 93832681,
+   "version": "1.2.0",
+   "sectors": [
+    62,
+    63,
+    89
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 16.009964,
+     "epoch": 2990.381913,
+     "duration": 0.36036,
+     "depth": 0.030813443318218406,
+     "depthError": 0.0025833952025526652,
+     "snr": 11.93,
+     "blsSnr": 41.61,
+     "sde": 11.5,
+     "coveredEvents": 6,
+     "detectedEvents": 6,
+     "planetRadiusEarth": 17.32,
+     "insolationEarth": 19.269,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 75,
+     "events": [
+      {
+       "time": 2990.3819,
+       "sector": 62,
+       "snr": 5.1
+      },
+      {
+       "time": 3006.3919,
+       "sector": 62,
+       "snr": 4.3
+      },
+      {
+       "time": 3022.4018,
+       "sector": 63,
+       "snr": 4.6
+      },
+      {
+       "time": 3038.4118,
+       "sector": 63,
+       "snr": 4.2
+      },
+      {
+       "time": 3726.8402,
+       "sector": 89,
+       "snr": 3.3
+      },
+      {
+       "time": 3742.8502,
+       "sector": 89,
+       "snr": 7.6
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 16.068852,
+     "epoch": 2990.316393,
+     "duration": 0.36036,
+     "depth": 0.03079941964957843,
+     "depthError": 0.002724614458447338,
+     "snr": 11.3,
+     "blsSnr": 36.07,
+     "sde": 9.84,
+     "coveredEvents": 6,
+     "detectedEvents": 6,
+     "planetRadiusEarth": 17.32,
+     "insolationEarth": 19.175,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 74,
+     "events": [
+      {
+       "time": 2990.3164,
+       "sector": 62,
+       "snr": 4.5
+      },
+      {
+       "time": 3006.3852,
+       "sector": 62,
+       "snr": 4.2
+      },
+      {
+       "time": 3022.4541,
+       "sector": 63,
+       "snr": 4.3
+      },
+      {
+       "time": 3038.5229,
+       "sector": 63,
+       "snr": 5.1
+      },
+      {
+       "time": 3729.4836,
+       "sector": 89,
+       "snr": 5.6
+      },
+      {
+       "time": 3745.5524,
+       "sector": 89,
+       "snr": 5.0
+      }
+     ]
+    },
+    {
+     "status": "REVIEW",
+     "period": 16.010456,
+     "epoch": 2990.381913,
+     "duration": 0.36036,
+     "depth": 0.03055010490609812,
+     "depthError": 0.0026022947235162523,
+     "snr": 11.74,
+     "blsSnr": 37.18,
+     "sde": 10.14,
+     "coveredEvents": 6,
+     "detectedEvents": 6,
+     "planetRadiusEarth": 17.25,
+     "insolationEarth": 19.269,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+     "secondary": "SIGNIFICANT_DIP_REVIEW",
+     "depthStability": "CONSISTENT_WITH_ERRORS",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "SECONDARY_REVIEW"
+     ],
+     "evidenceScore": 75,
+     "events": [
+      {
+       "time": 2990.3819,
+       "sector": 62,
+       "snr": 5.1
+      },
+      {
+       "time": 3006.3924,
+       "sector": 62,
+       "snr": 4.3
+      },
+      {
+       "time": 3022.4028,
+       "sector": 63,
+       "snr": 4.6
+      },
+      {
+       "time": 3038.4133,
+       "sector": 63,
+       "snr": 4.1
+      },
+      {
+       "time": 3726.8629,
+       "sector": 89,
+       "snr": 3.5
+      },
+      {
+       "time": 3742.8733,
+       "sector": 89,
+       "snr": 7.3
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 2.6799,
+    "amplitude": 0.037252,
+    "power": 0.561,
+    "noise": 0.0074392,
+    "prewhitened": true
+   },
+   "search": {
+    "points": 31330,
+    "binnedPoints": 10560,
+    "baselineDays": 757.65,
+    "periods": 248496,
+    "gridThinned": false,
+    "maxPeriodDays": 399.97,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [
+    {
+     "sector": 8,
+     "error": "unknown light-curve format"
+    },
+    {
+     "sector": 35,
+     "error": "unknown light-curve format"
+    },
+    {
+     "sector": 36,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    8,
+    35,
+    36
+   ]
   },
   {
    "star": {
@@ -2707035,6 +2711568,264 @@
   },
   {
    "star": {
+    "tic": 296474521,
+    "ra": 238.053441563921,
+    "dec": -41.7317510694447,
+    "distanceLy": 499.22,
+    "parallaxMas": 6.53327,
+    "tmag": 12.0734,
+    "teff": 4265.0,
+    "logg": 4.42301,
+    "rstar": 0.832846,
+    "mstar": 0.67,
+    "rho": 1.15979,
+    "contratio": 0.313670874,
+    "gaiaDr3": "5995655155604694400",
+    "priority": 108201
+   },
+   "tic": 296474521,
+   "version": "1.2.0",
+   "sectors": [
+    65,
+    103
+   ],
+   "providers": [
+    "QLP"
+   ],
+   "signals": [
+    {
+     "status": "REVIEW",
+     "period": 1.2675,
+     "epoch": 3069.411972,
+     "duration": 0.0416,
+     "depth": 0.02638726619421694,
+     "depthError": 0.00022895716736056915,
+     "snr": 115.25,
+     "blsSnr": 122.79,
+     "sde": 12.31,
+     "coveredEvents": 33,
+     "detectedEvents": 33,
+     "planetRadiusEarth": 14.76,
+     "insolationEarth": 514.012,
+     "hzZone": "ZU_HEISS",
+     "oddEven": "SIGNIFICANT_DIFFERENCE_REVIEW",
+     "secondary": "NO_SIGNIFICANT_DIP",
+     "depthStability": "DEPTH_VARIATION_REVIEW",
+     "sapPdc": "COMPARISON_AVAILABLE",
+     "centroid": {
+      "status": "NO_CENTROIDS"
+     },
+     "flags": [
+      "ODD_EVEN_REVIEW",
+      "DEPTH_VARIATION_REVIEW"
+     ],
+     "evidenceScore": 78,
+     "events": [
+      {
+       "time": 3069.412,
+       "sector": 65,
+       "snr": 11.6
+      },
+      {
+       "time": 3070.6795,
+       "sector": 65,
+       "snr": 23.4
+      },
+      {
+       "time": 3071.947,
+       "sector": 65,
+       "snr": 12.1
+      },
+      {
+       "time": 3073.2145,
+       "sector": 65,
+       "snr": 22.0
+      },
+      {
+       "time": 3074.482,
+       "sector": 65,
+       "snr": 8.9
+      },
+      {
+       "time": 3075.7495,
+       "sector": 65,
+       "snr": 21.7
+      },
+      {
+       "time": 3077.017,
+       "sector": 65,
+       "snr": 11.1
+      },
+      {
+       "time": 3078.2845,
+       "sector": 65,
+       "snr": 23.3
+      },
+      {
+       "time": 3079.552,
+       "sector": 65,
+       "snr": 8.6
+      },
+      {
+       "time": 3080.8195,
+       "sector": 65,
+       "snr": 19.6
+      },
+      {
+       "time": 3084.622,
+       "sector": 65,
+       "snr": 9.4
+      },
+      {
+       "time": 3085.8895,
+       "sector": 65,
+       "snr": 20.9
+      },
+      {
+       "time": 3087.157,
+       "sector": 65,
+       "snr": 8.2
+      },
+      {
+       "time": 3088.4245,
+       "sector": 65,
+       "snr": 18.7
+      },
+      {
+       "time": 3090.9595,
+       "sector": 65,
+       "snr": 24.8
+      },
+      {
+       "time": 3092.227,
+       "sector": 65,
+       "snr": 11.3
+      },
+      {
+       "time": 3093.4945,
+       "sector": 65,
+       "snr": 18.9
+      },
+      {
+       "time": 4153.1248,
+       "sector": 103,
+       "snr": 23.5
+      },
+      {
+       "time": 4154.3923,
+       "sector": 103,
+       "snr": 16.9
+      },
+      {
+       "time": 4155.6598,
+       "sector": 103,
+       "snr": 32.9
+      },
+      {
+       "time": 4156.9273,
+       "sector": 103,
+       "snr": 17.3
+      },
+      {
+       "time": 4158.1948,
+       "sector": 103,
+       "snr": 27.6
+      },
+      {
+       "time": 4159.4623,
+       "sector": 103,
+       "snr": 20.0
+      },
+      {
+       "time": 4160.7298,
+       "sector": 103,
+       "snr": 34.5
+      },
+      {
+       "time": 4161.9973,
+       "sector": 103,
+       "snr": 18.7
+      },
+      {
+       "time": 4163.2648,
+       "sector": 103,
+       "snr": 27.5
+      },
+      {
+       "time": 4167.0673,
+       "sector": 103,
+       "snr": 10.4
+      },
+      {
+       "time": 4168.3348,
+       "sector": 103,
+       "snr": 35.5
+      },
+      {
+       "time": 4169.6023,
+       "sector": 103,
+       "snr": 19.5
+      },
+      {
+       "time": 4173.4048,
+       "sector": 103,
+       "snr": 31.5
+      },
+      {
+       "time": 4174.6723,
+       "sector": 103,
+       "snr": 23.2
+      },
+      {
+       "time": 4175.9398,
+       "sector": 103,
+       "snr": 32.2
+      },
+      {
+       "time": 4177.2073,
+       "sector": 103,
+       "snr": 13.1
+      }
+     ]
+    }
+   ],
+   "singleTransit": {
+    "status": "NO_EVENT",
+    "flags": [],
+    "period": null,
+    "hz": null,
+    "leadEvent": null
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 2.5385,
+    "amplitude": 0.023155,
+    "power": 0.231,
+    "noise": 0.0042401,
+    "prewhitened": true
+   },
+   "search": {
+    "points": 18471,
+    "binnedPoints": 6276,
+    "baselineDays": 1108.59,
+    "periods": 363595,
+    "gridThinned": false,
+    "maxPeriodDays": 399.98,
+    "maskedSingleEvents": []
+   },
+   "status": "REVIEW",
+   "productErrors": [
+    {
+     "sector": 12,
+     "error": "unknown light-curve format"
+    }
+   ],
+   "missingSectors": [
+    12
+   ]
+  },
+  {
+   "star": {
     "tic": 469004421,
     "ra": 144.013416846969,
     "dec": -50.193606186338,
@@ -2709977,6 +2714768,94 @@
     "maskedSingleEvents": []
    },
    "status": "CANDIDATE",
+   "productErrors": [],
+   "missingSectors": []
+  },
+  {
+   "star": {
+    "tic": 344716969,
+    "ra": 15.8030269758162,
+    "dec": 2.75074848019819,
+    "distanceLy": 499.44,
+    "parallaxMas": 6.53047,
+    "tmag": 12.6317,
+    "teff": 4151.25,
+    "logg": 4.60394,
+    "rstar": 0.666072,
+    "mstar": 0.65,
+    "rho": 2.19963,
+    "contratio": 0.00267802319,
+    "gaiaDr3": "2539362928013542400",
+    "priority": 108349
+   },
+   "tic": 344716969,
+   "version": "1.2.0",
+   "sectors": [
+    42,
+    43,
+    70
+   ],
+   "providers": [
+    "TESS-SPOC"
+   ],
+   "signals": [],
+   "singleTransit": {
+    "status": "DUO_TRANSIT",
+    "flags": [
+     "NO_CONSISTENT_PERIOD"
+    ],
+    "period": {
+     "fromDurationDays": 29.6,
+     "spacingDays": 11.655,
+     "aliases": [],
+     "eventTimes": [
+      2477.7375,
+      2489.3925
+     ],
+     "lowDays": null,
+     "highDays": null
+    },
+    "hz": {
+     "optimistic": null,
+     "conservative": null,
+     "zones": {}
+    },
+    "leadEvent": {
+     "time": 2477.737503,
+     "durationDays": 0.18,
+     "depth": 0.003869,
+     "depthError": 0.000447,
+     "snr": 8.650598,
+     "filterSnr": 7.66919,
+     "redNoiseFactor": 1.0,
+     "sector": 43,
+     "product": "hlsp_tess-spoc_tess_phot_0000000344716969-s0043_tess_v1_lc.fits",
+     "flags": [],
+     "sapSnr": 7.939982,
+     "pdcToExpectedDepth": 1.018017,
+     "outOfTransitRedNoise": 0.687328,
+     "planetRadiusEarth": 4.520131,
+     "periodFromDurationDays": 29.644625
+    }
+   },
+   "flags": [],
+   "activity": {
+    "rotationDays": 3.0585,
+    "amplitude": 0.002121,
+    "power": 0.008,
+    "noise": 0.0017371,
+    "prewhitened": false
+   },
+   "search": {
+    "points": 14322,
+    "binnedPoints": 8345,
+    "baselineDays": 785.28,
+    "periods": 257559,
+    "gridThinned": false,
+    "maxPeriodDays": 399.98,
+    "maskedSingleEvents": []
+   },
+   "status": "SINGLE_TRANSIT_CANDIDATE",
    "productErrors": [],
    "missingSectors": []
   },
