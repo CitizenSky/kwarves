@@ -1,0 +1,41 @@
+name: Sync Kwarves favorites
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - dashboard/data/manual-tiles.json
+      - dashboard/candidates-summary.json
+      - dashboard/export_favorites.py
+      - .github/workflows/favorites-sync.yml
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kwarves-favorites
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /dashboard/export_favorites.py
+            /dashboard/candidates-summary.json
+            /dashboard/data/manual-tiles.json
+      - name: Export to private repository
+        env:
+          FAVORITES_REPO: ${{ vars.FAVORITES_REPO }}
+          FAVORITES_TOKEN: ${{ secrets.FAVORITES_TOKEN }}
+        run: python3 dashboard/export_favorites.py
