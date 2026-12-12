@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-11T15:27:49+00:00",
+ "generated": "2026-12-12T09:51:41+00:00",
  "errors": [
   {
    "service": "catalog:eclipsingBinaries",
@@ -548178,11 +548178,11 @@
   "sources": {
    "knownPlanets": {
     "status": "OK",
-    "checkedAtUtc": "2026-12-11T15:21:17+00:00"
+    "checkedAtUtc": "2026-12-12T09:45:09+00:00"
    },
    "tois": {
     "status": "OK",
-    "checkedAtUtc": "2026-12-11T15:21:18+00:00"
+    "checkedAtUtc": "2026-12-12T09:45:11+00:00"
    },
    "eclipsingBinaries": {
     "status": "NEVER_CHECKED",
@@ -548192,13 +548192,6 @@
   "stars": {
    "283722336": {
     "knownPlanets": [
-     {
-      "name": "HD 219134 b",
-      "periodDays": 3.092926,
-      "epochBtjd": 1694.81665,
-      "radiusEarth": 1.554,
-      "facility": "Roque de los Muchachos Observatory"
-     },
      {
       "name": "HD 219134 c",
       "periodDays": 6.76458,
@@ -548221,18 +548214,25 @@
       "facility": "Multiple Observatories"
      },
      {
-      "name": "HD 219134 g",
-      "periodDays": 94.2,
-      "epochBtjd": null,
-      "radiusEarth": 3.28,
-      "facility": "Multiple Observatories"
-     },
-     {
       "name": "HD 219134 h",
       "periodDays": 2247.0,
       "epochBtjd": -239.0,
       "radiusEarth": 12.7,
       "facility": "Roque de los Muchachos Observatory"
+     },
+     {
+      "name": "HD 219134 b",
+      "periodDays": 3.092926,
+      "epochBtjd": 1694.81665,
+      "radiusEarth": 1.554,
+      "facility": "Roque de los Muchachos Observatory"
+     },
+     {
+      "name": "HD 219134 g",
+      "periodDays": 94.2,
+      "epochBtjd": null,
+      "radiusEarth": 3.28,
+      "facility": "Multiple Observatories"
      }
     ],
     "tois": [
@@ -548259,13 +548259,6 @@
    "332064670": {
     "knownPlanets": [
      {
-      "name": "55 Cnc b",
-      "periodDays": 14.651552,
-      "epochBtjd": -1504.405,
-      "radiusEarth": 13.9,
-      "facility": "Lick Observatory"
-     },
-     {
       "name": "55 Cnc c",
       "periodDays": 44.3936,
       "epochBtjd": -1508.77,
@@ -548273,10 +548266,17 @@
       "facility": "McDonald Observatory"
      },
      {
-      "name": "55 Cnc d",
-      "periodDays": 4799.0,
-      "epochBtjd": -5482.2,
-      "radiusEarth": 13.0,
+      "name": "55 Cnc f",
+      "periodDays": 260.58,
+      "epochBtjd": -1763.6,
+      "radiusEarth": 7.59,
+      "facility": "Multiple Observatories"
+     },
+     {
+      "name": "55 Cnc b",
+      "periodDays": 14.651552,
+      "epochBtjd": -1504.405,
+      "radiusEarth": 13.9,
       "facility": "Lick Observatory"
      },
      {
@@ -548287,11 +548287,11 @@
       "facility": "McDonald Observatory"
      },
      {
-      "name": "55 Cnc f",
-      "periodDays": 260.58,
-      "epochBtjd": -1763.6,
-      "radiusEarth": 7.59,
-      "facility": "Multiple Observatories"
+      "name": "55 Cnc d",
+      "periodDays": 4799.0,
+      "epochBtjd": -5482.2,
+      "radiusEarth": 13.0,
+      "facility": "Lick Observatory"
      }
     ],
     "tois": [
@@ -548307,17 +548307,17 @@
    "397362481": {
     "knownPlanets": [
      {
-      "name": "HD 101581 c",
-      "periodDays": 6.20401,
-      "epochBtjd": 3017.114,
-      "radiusEarth": 0.99,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "HD 101581 b",
       "periodDays": 4.46569,
       "epochBtjd": 3014.8496,
       "radiusEarth": 0.956,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "HD 101581 c",
+      "periodDays": 6.20401,
+      "epochBtjd": 3017.114,
+      "radiusEarth": 0.99,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -548452,6 +548452,20 @@
    "87216634": {
     "knownPlanets": [
      {
+      "name": "TOI-5789 d",
+      "periodDays": 29.65,
+      "epochBtjd": 3347.48,
+      "radiusEarth": 1.91,
+      "facility": "Multiple Observatories"
+     },
+     {
+      "name": "TOI-5789 b",
+      "periodDays": 2.76369,
+      "epochBtjd": 3358.054,
+      "radiusEarth": 1.26,
+      "facility": "Multiple Observatories"
+     },
+     {
       "name": "TOI-5789 c",
       "periodDays": 12.927748,
       "epochBtjd": 3151.15868,
@@ -548463,20 +548477,6 @@
       "periodDays": 62.98,
       "epochBtjd": 3359.05,
       "radiusEarth": 3.43,
-      "facility": "Multiple Observatories"
-     },
-     {
-      "name": "TOI-5789 b",
-      "periodDays": 2.76369,
-      "epochBtjd": 3358.054,
-      "radiusEarth": 1.26,
-      "facility": "Multiple Observatories"
-     },
-     {
-      "name": "TOI-5789 d",
-      "periodDays": 29.65,
-      "epochBtjd": 3347.48,
-      "radiusEarth": 1.91,
       "facility": "Multiple Observatories"
      }
     ],
@@ -548795,17 +548795,17 @@
    "54237857": {
     "knownPlanets": [
      {
-      "name": "GJ 1137 c",
-      "periodDays": 9.6412,
-      "epochBtjd": 951.49,
-      "radiusEarth": 2.11,
-      "facility": "La Silla Observatory"
-     },
-     {
       "name": "HD 93083 b",
       "periodDays": 144.72,
       "epochBtjd": 852.24,
       "radiusEarth": 14.3,
+      "facility": "La Silla Observatory"
+     },
+     {
+      "name": "GJ 1137 c",
+      "periodDays": 9.6412,
+      "epochBtjd": 951.49,
+      "radiusEarth": 2.11,
       "facility": "La Silla Observatory"
      }
     ],
@@ -548834,10 +548834,10 @@
    "301289516": {
     "knownPlanets": [
      {
-      "name": "GJ 9827 b",
-      "periodDays": 1.208974,
-      "epochBtjd": 738.8259,
-      "radiusEarth": 1.44,
+      "name": "GJ 9827 d",
+      "periodDays": 6.20183,
+      "epochBtjd": 3265.10196,
+      "radiusEarth": 1.98,
       "facility": "K2"
      },
      {
@@ -548848,10 +548848,10 @@
       "facility": "K2"
      },
      {
-      "name": "GJ 9827 d",
-      "periodDays": 6.20183,
-      "epochBtjd": 3265.10196,
-      "radiusEarth": 1.98,
+      "name": "GJ 9827 b",
+      "periodDays": 1.208974,
+      "epochBtjd": 738.8259,
+      "radiusEarth": 1.44,
       "facility": "K2"
      }
     ],
@@ -548970,17 +548970,17 @@
    "347332255": {
     "knownPlanets": [
      {
+      "name": "HD 110067 g",
+      "periodDays": 54.76992,
+      "epochBtjd": 2656.0921,
+      "radiusEarth": 2.607,
+      "facility": "Multiple Observatories"
+     },
+     {
       "name": "HD 110067 b",
       "periodDays": 9.113678,
       "epochBtjd": 2640.15797,
       "radiusEarth": 2.2,
-      "facility": "Multiple Observatories"
-     },
-     {
-      "name": "HD 110067 c",
-      "periodDays": 13.673694,
-      "epochBtjd": 2657.45704,
-      "radiusEarth": 2.388,
       "facility": "Multiple Observatories"
      },
      {
@@ -549005,10 +549005,10 @@
       "facility": "Multiple Observatories"
      },
      {
-      "name": "HD 110067 g",
-      "periodDays": 54.76992,
-      "epochBtjd": 2656.0921,
-      "radiusEarth": 2.607,
+      "name": "HD 110067 c",
+      "periodDays": 13.673694,
+      "epochBtjd": 2657.45704,
+      "radiusEarth": 2.388,
       "facility": "Multiple Observatories"
      }
     ],
@@ -549068,10 +549068,10 @@
    "31374837": {
     "knownPlanets": [
      {
-      "name": "TOI-431 b",
-      "periodDays": 0.490047,
-      "epochBtjd": 1627.538,
-      "radiusEarth": 1.28,
+      "name": "TOI-431 d",
+      "periodDays": 12.46103,
+      "epochBtjd": 1627.5453,
+      "radiusEarth": 3.29,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -549082,10 +549082,10 @@
       "facility": "La Silla Observatory"
      },
      {
-      "name": "TOI-431 d",
-      "periodDays": 12.46103,
-      "epochBtjd": 1627.5453,
-      "radiusEarth": 3.29,
+      "name": "TOI-431 b",
+      "periodDays": 0.490047,
+      "epochBtjd": 1627.538,
+      "radiusEarth": 1.28,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -549400,10 +549400,10 @@
    "425997655": {
     "knownPlanets": [
      {
-      "name": "HD 23472 c",
-      "periodDays": 29.79749,
-      "epochBtjd": 1370.1037,
-      "radiusEarth": 1.87,
+      "name": "HD 23472 e",
+      "periodDays": 7.90754,
+      "epochBtjd": 1354.5659,
+      "radiusEarth": 0.818,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -549414,13 +549414,6 @@
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
-      "name": "HD 23472 d",
-      "periodDays": 3.97664,
-      "epochBtjd": 1357.8398,
-      "radiusEarth": 0.75,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "HD 23472 f",
       "periodDays": 12.1621839,
       "epochBtjd": 1360.0754,
@@ -549428,10 +549421,17 @@
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
-      "name": "HD 23472 e",
-      "periodDays": 7.90754,
-      "epochBtjd": 1354.5659,
-      "radiusEarth": 0.818,
+      "name": "HD 23472 c",
+      "periodDays": 29.79749,
+      "epochBtjd": 1370.1037,
+      "radiusEarth": 1.87,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "HD 23472 d",
+      "periodDays": 3.97664,
+      "epochBtjd": 1357.8398,
+      "radiusEarth": 0.75,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -549786,10 +549786,10 @@
    "27491137": {
     "knownPlanets": [
      {
-      "name": "TOI-2076 b",
-      "periodDays": 10.35504,
-      "epochBtjd": 1805.85425,
-      "radiusEarth": 2.59,
+      "name": "TOI-2076 e",
+      "periodDays": 3.0223753,
+      "epochBtjd": 1740.21306,
+      "radiusEarth": 1.301,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -549800,17 +549800,17 @@
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
+      "name": "TOI-2076 b",
+      "periodDays": 10.35504,
+      "epochBtjd": 1805.85425,
+      "radiusEarth": 2.59,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
       "name": "TOI-2076 d",
       "periodDays": 35.12803,
       "epochBtjd": 1837.9363,
       "radiusEarth": 3.27,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
-      "name": "TOI-2076 e",
-      "periodDays": 3.0223753,
-      "epochBtjd": 1740.21306,
-      "radiusEarth": 1.301,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -550029,13 +550029,6 @@
    "173103335": {
     "knownPlanets": [
      {
-      "name": "K2-3 b",
-      "periodDays": 10.0546535,
-      "epochBtjd": 165.32947,
-      "radiusEarth": 2.078,
-      "facility": "K2"
-     },
-     {
       "name": "K2-3 c",
       "periodDays": 24.646729,
       "epochBtjd": 329.85688,
@@ -550047,6 +550040,13 @@
       "periodDays": 44.55603,
       "epochBtjd": 271.78796,
       "radiusEarth": 1.458,
+      "facility": "K2"
+     },
+     {
+      "name": "K2-3 b",
+      "periodDays": 10.0546535,
+      "epochBtjd": 165.32947,
+      "radiusEarth": 2.078,
       "facility": "K2"
      }
     ],
@@ -550205,17 +550205,17 @@
    "121490076": {
     "knownPlanets": [
      {
-      "name": "HIP 113103 b",
-      "periodDays": 7.610303,
-      "epochBtjd": 1325.5966,
-      "radiusEarth": 1.829,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "HIP 113103 c",
       "periodDays": 14.245648,
       "epochBtjd": 1337.0559,
       "radiusEarth": 2.4,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "HIP 113103 b",
+      "periodDays": 7.610303,
+      "epochBtjd": 1325.5966,
+      "radiusEarth": 1.829,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -550226,6 +550226,13 @@
       "periodDays": 14.2456603,
       "epochBtjd": 3160.49592,
       "radiusEarth": 3.68209
+     },
+     {
+      "toi": "6726.02",
+      "disposition": null,
+      "periodDays": 7.6103039,
+      "epochBtjd": 4247.9546,
+      "radiusEarth": 1.7060944
      }
     ]
    },
@@ -550359,13 +550366,6 @@
       "facility": "K2"
      },
      {
-      "name": "HD 3167 c",
-      "periodDays": 29.846511,
-      "epochBtjd": 1499.29808,
-      "radiusEarth": 2.983,
-      "facility": "K2"
-     },
-     {
       "name": "HD 3167 d",
       "periodDays": 8.3967,
       "epochBtjd": 745.09,
@@ -550378,6 +550378,13 @@
       "epochBtjd": 735.9,
       "radiusEarth": 3.97,
       "facility": "CHaracterising ExOPlanets Satellite (CHEOPS)"
+     },
+     {
+      "name": "HD 3167 c",
+      "periodDays": 29.846511,
+      "epochBtjd": 1499.29808,
+      "radiusEarth": 2.983,
+      "facility": "K2"
      }
     ],
     "tois": []
@@ -550389,18 +550396,18 @@
    "134200185": {
     "knownPlanets": [
      {
+      "name": "TOI-500 e",
+      "periodDays": 61.3,
+      "epochBtjd": 1865.82,
+      "radiusEarth": 3.99,
+      "facility": "La Silla Observatory"
+     },
+     {
       "name": "TOI-500 b",
       "periodDays": 0.548177,
       "epochBtjd": 1468.3905,
       "radiusEarth": 1.166,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
-      "name": "TOI-500 c",
-      "periodDays": 6.6356,
-      "epochBtjd": 1561.96,
-      "radiusEarth": 2.09,
-      "facility": "La Silla Observatory"
      },
      {
       "name": "TOI-500 d",
@@ -550410,10 +550417,10 @@
       "facility": "La Silla Observatory"
      },
      {
-      "name": "TOI-500 e",
-      "periodDays": 61.3,
-      "epochBtjd": 1865.82,
-      "radiusEarth": 3.99,
+      "name": "TOI-500 c",
+      "periodDays": 6.6356,
+      "epochBtjd": 1561.96,
+      "radiusEarth": 2.09,
       "facility": "La Silla Observatory"
      }
     ],
@@ -551543,17 +551550,17 @@
    "254113311": {
     "knownPlanets": [
      {
-      "name": "TOI-1130 b",
-      "periodDays": 4.074554,
-      "epochBtjd": 1658.74627,
-      "radiusEarth": 3.66,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1130 c",
       "periodDays": 8.3501898,
       "epochBtjd": 1841.6013,
       "radiusEarth": 13.0,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-1130 b",
+      "periodDays": 4.074554,
+      "epochBtjd": 1658.74627,
+      "radiusEarth": 3.66,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -551613,17 +551620,17 @@
    "150151262": {
     "knownPlanets": [
      {
-      "name": "TOI-712 b",
-      "periodDays": 9.531361,
-      "epochBtjd": 1757.26886,
-      "radiusEarth": 2.049,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-712 c",
       "periodDays": 51.69906,
       "epochBtjd": 1946.39598,
       "radiusEarth": 2.701,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-712 b",
+      "periodDays": 9.531361,
+      "epochBtjd": 1757.26886,
+      "radiusEarth": 2.049,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -551728,17 +551735,17 @@
    "150030205": {
     "knownPlanets": [
      {
-      "name": "TOI-286 b",
-      "periodDays": 4.5117244,
-      "epochBtjd": 3186.64911,
-      "radiusEarth": 1.42,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-286 c",
       "periodDays": 39.361826,
       "epochBtjd": 3155.0251,
       "radiusEarth": 1.88,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-286 b",
+      "periodDays": 4.5117244,
+      "epochBtjd": 3186.64911,
+      "radiusEarth": 1.42,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -551762,13 +551769,6 @@
    "18310799": {
     "knownPlanets": [
      {
-      "name": "K2-136 b",
-      "periodDays": 7.97525,
-      "epochBtjd": 1679.083,
-      "radiusEarth": 1.014,
-      "facility": "K2"
-     },
-     {
       "name": "K2-136 d",
       "periodDays": 25.575,
       "epochBtjd": 1675.936,
@@ -551780,6 +551780,13 @@
       "periodDays": 17.30723,
       "epochBtjd": 1678.0792,
       "radiusEarth": 3.0,
+      "facility": "K2"
+     },
+     {
+      "name": "K2-136 b",
+      "periodDays": 7.97525,
+      "epochBtjd": 1679.083,
+      "radiusEarth": 1.014,
       "facility": "K2"
      }
     ],
@@ -552388,10 +552395,24 @@
    "251848941": {
     "knownPlanets": [
      {
+      "name": "TOI-178 e",
+      "periodDays": 9.96318,
+      "epochBtjd": 1751.4658,
+      "radiusEarth": 2.301,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
       "name": "TOI-178 b",
       "periodDays": 1.9145601,
       "epochBtjd": 1931.1793,
       "radiusEarth": 1.2,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-178 g",
+      "periodDays": 20.71663,
+      "epochBtjd": 1748.0302,
+      "radiusEarth": 2.939,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -552409,25 +552430,11 @@
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
-      "name": "TOI-178 e",
-      "periodDays": 9.96318,
-      "epochBtjd": 1751.4658,
-      "radiusEarth": 2.301,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-178 f",
       "periodDays": 15.23335,
       "epochBtjd": 1745.7178,
       "radiusEarth": 2.417,
       "facility": "Multiple Observatories"
-     },
-     {
-      "name": "TOI-178 g",
-      "periodDays": 20.71663,
-      "epochBtjd": 1748.0302,
-      "radiusEarth": 2.939,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
     "tois": [
@@ -552465,6 +552472,13 @@
       "periodDays": 15.2321843,
       "epochBtjd": 1364.91498,
       "radiusEarth": 2.6196767
+     },
+     {
+      "toi": "178.06",
+      "disposition": null,
+      "periodDays": 1.9145644,
+      "epochBtjd": 4261.20495,
+      "radiusEarth": 1.0851358
      }
     ]
    },
@@ -553405,6 +553419,13 @@
    "33692729": {
     "knownPlanets": [
      {
+      "name": "TOI-469.01",
+      "periodDays": 13.6308205,
+      "epochBtjd": 1474.56927,
+      "radiusEarth": 3.41,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
       "name": "HIP 29442 c",
       "periodDays": 3.5379559,
       "epochBtjd": 1471.36,
@@ -553417,13 +553438,6 @@
       "epochBtjd": 1472.9865,
       "radiusEarth": 1.538,
       "facility": "Paranal Observatory"
-     },
-     {
-      "name": "TOI-469.01",
-      "periodDays": 13.6308205,
-      "epochBtjd": 1474.56927,
-      "radiusEarth": 3.41,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
     "tois": [
@@ -554399,17 +554413,17 @@
    "355867695": {
     "knownPlanets": [
      {
-      "name": "TOI-1260 b",
-      "periodDays": 3.127463,
-      "epochBtjd": 2065.56427,
-      "radiusEarth": 2.41,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1260 c",
       "periodDays": 7.493134,
       "epochBtjd": 2068.2705,
       "radiusEarth": 2.76,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-1260 b",
+      "periodDays": 3.127463,
+      "epochBtjd": 2065.56427,
+      "radiusEarth": 2.41,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -555134,17 +555148,10 @@
    "374180079": {
     "knownPlanets": [
      {
-      "name": "K2-266 b",
-      "periodDays": 0.658524,
-      "epochBtjd": 949.6747,
-      "radiusEarth": 3.3,
-      "facility": "K2"
-     },
-     {
-      "name": "K2-266 d",
-      "periodDays": 14.697,
-      "epochBtjd": 944.8393,
-      "radiusEarth": 2.93,
+      "name": "K2-266 e",
+      "periodDays": 19.482,
+      "epochBtjd": 938.541,
+      "radiusEarth": 2.73,
       "facility": "K2"
      },
      {
@@ -555155,10 +555162,17 @@
       "facility": "K2"
      },
      {
-      "name": "K2-266 e",
-      "periodDays": 19.482,
-      "epochBtjd": 938.541,
-      "radiusEarth": 2.73,
+      "name": "K2-266 d",
+      "periodDays": 14.697,
+      "epochBtjd": 944.8393,
+      "radiusEarth": 2.93,
+      "facility": "K2"
+     },
+     {
+      "name": "K2-266 b",
+      "periodDays": 0.658524,
+      "epochBtjd": 949.6747,
+      "radiusEarth": 3.3,
       "facility": "K2"
      }
     ],
@@ -556019,18 +556033,18 @@
     ],
     "tois": [
      {
-      "toi": "2345.02",
-      "disposition": "CP",
-      "periodDays": 42.1289893,
-      "epochBtjd": 2120.29967,
-      "radiusEarth": 2.3404732
-     },
-     {
       "toi": "2345.01",
       "disposition": "CP",
       "periodDays": 1.0526157,
       "epochBtjd": 2116.73158,
       "radiusEarth": 1.4203085
+     },
+     {
+      "toi": "2345.02",
+      "disposition": "CP",
+      "periodDays": 42.1289893,
+      "epochBtjd": 2120.29967,
+      "radiusEarth": 2.3404732
      }
     ]
    },
@@ -560904,17 +560918,17 @@
    "233602827": {
     "knownPlanets": [
      {
-      "name": "TOI-1749 b",
-      "periodDays": 2.38839,
-      "epochBtjd": 1684.35991,
-      "radiusEarth": 1.39,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1749 d",
       "periodDays": 9.0497,
       "epochBtjd": 1688.77888,
       "radiusEarth": 2.52,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-1749 b",
+      "periodDays": 2.38839,
+      "epochBtjd": 1684.35991,
+      "radiusEarth": 1.39,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
@@ -561232,18 +561246,18 @@
    "350293646": {
     "knownPlanets": [
      {
-      "name": "WASP-84 b",
-      "periodDays": 8.52349648,
-      "epochBtjd": 956.71194,
-      "radiusEarth": 10.72,
-      "facility": "SuperWASP"
-     },
-     {
       "name": "WASP-84 c",
       "periodDays": 1.4468849,
       "epochBtjd": 952.4543,
       "radiusEarth": 1.95,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "WASP-84 b",
+      "periodDays": 8.52349648,
+      "epochBtjd": 956.71194,
+      "radiusEarth": 10.72,
+      "facility": "SuperWASP"
      }
     ],
     "tois": [
@@ -563576,6 +563590,13 @@
    "123357864": {
     "knownPlanets": [
      {
+      "name": "Kepler-102 d",
+      "periodDays": 10.311767,
+      "epochBtjd": -2032.90872,
+      "radiusEarth": 1.154,
+      "facility": "Kepler"
+     },
+     {
       "name": "Kepler-102 c",
       "periodDays": 7.071392,
       "epochBtjd": -2027.0254,
@@ -563583,17 +563604,10 @@
       "facility": "Kepler"
      },
      {
-      "name": "Kepler-102 b",
-      "periodDays": 5.286965,
-      "epochBtjd": -2031.1304,
-      "radiusEarth": 0.46,
-      "facility": "Kepler"
-     },
-     {
-      "name": "Kepler-102 d",
-      "periodDays": 10.311767,
-      "epochBtjd": -2032.90872,
-      "radiusEarth": 1.154,
+      "name": "Kepler-102 f",
+      "periodDays": 27.453592,
+      "epochBtjd": -2021.9724,
+      "radiusEarth": 0.861,
       "facility": "Kepler"
      },
      {
@@ -563604,10 +563618,10 @@
       "facility": "Kepler"
      },
      {
-      "name": "Kepler-102 f",
-      "periodDays": 27.453592,
-      "epochBtjd": -2021.9724,
-      "radiusEarth": 0.861,
+      "name": "Kepler-102 b",
+      "periodDays": 5.286965,
+      "epochBtjd": -2031.1304,
+      "radiusEarth": 0.46,
       "facility": "Kepler"
      }
     ],
@@ -564455,13 +564469,6 @@
     "knownPlanets": [],
     "tois": [
      {
-      "toi": "7580.01",
-      "disposition": "PC",
-      "periodDays": 19.5099226,
-      "epochBtjd": 3668.36113,
-      "radiusEarth": 3.6560908
-     },
-     {
       "toi": "7580.02",
       "disposition": "PC",
       "periodDays": 5.9284809,
@@ -564474,6 +564481,13 @@
       "periodDays": 12.2971298,
       "epochBtjd": 3668.35186,
       "radiusEarth": 2.9948527
+     },
+     {
+      "toi": "7580.01",
+      "disposition": "PC",
+      "periodDays": 19.5099226,
+      "epochBtjd": 3668.36113,
+      "radiusEarth": 3.6560908
      }
     ]
    },
@@ -564656,13 +564670,6 @@
    "135043332": {
     "knownPlanets": [
      {
-      "name": "K2-198 d",
-      "periodDays": 7.4500177,
-      "epochBtjd": 213.5759,
-      "radiusEarth": 2.438,
-      "facility": "K2"
-     },
-     {
       "name": "K2-198 c",
       "periodDays": 3.3596055,
       "epochBtjd": 215.032,
@@ -564674,6 +564681,13 @@
       "periodDays": 17.0428683,
       "epochBtjd": 204.5687,
       "radiusEarth": 4.189,
+      "facility": "K2"
+     },
+     {
+      "name": "K2-198 d",
+      "periodDays": 7.4500177,
+      "epochBtjd": 213.5759,
+      "radiusEarth": 2.438,
       "facility": "K2"
      }
     ],
@@ -565650,17 +565664,17 @@
    "198153540": {
     "knownPlanets": [
      {
-      "name": "TOI-1798.01",
-      "periodDays": 8.021522331,
-      "epochBtjd": 2688.1359,
-      "radiusEarth": 2.448,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1798.02",
       "periodDays": 0.437811822,
       "epochBtjd": 2691.3135,
       "radiusEarth": 1.464,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-1798.01",
+      "periodDays": 8.021522331,
+      "epochBtjd": 2688.1359,
+      "radiusEarth": 2.448,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -568141,17 +568155,17 @@
    "144401492": {
     "knownPlanets": [
      {
-      "name": "TOI-1803 b",
-      "periodDays": 6.293287,
-      "epochBtjd": 1904.6237,
-      "radiusEarth": 2.99,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1803 c",
       "periodDays": 12.885779,
       "epochBtjd": 1911.6747,
       "radiusEarth": 4.29,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-1803 b",
+      "periodDays": 6.293287,
+      "epochBtjd": 1904.6237,
+      "radiusEarth": 2.99,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -569231,18 +569245,18 @@
    "306955329": {
     "knownPlanets": [
      {
-      "name": "TOI-1472 b",
-      "periodDays": 6.36338574,
-      "epochBtjd": 2694.66385,
-      "radiusEarth": 4.058,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-1472 c",
       "periodDays": 15.5381747,
       "epochBtjd": 2689.93567,
       "radiusEarth": 3.334,
       "facility": "Multiple Observatories"
+     },
+     {
+      "name": "TOI-1472 b",
+      "periodDays": 6.36338574,
+      "epochBtjd": 2694.66385,
+      "radiusEarth": 4.058,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
     "tois": [
@@ -569694,11 +569708,11 @@
    "127530399": {
     "knownPlanets": [
      {
-      "name": "WASP-132 d",
-      "periodDays": 1816.6,
-      "epochBtjd": -1948.5,
-      "radiusEarth": 12.8,
-      "facility": "Multiple Observatories"
+      "name": "WASP-132 b",
+      "periodDays": 7.1335164,
+      "epochBtjd": 2337.60808,
+      "radiusEarth": 10.09929161,
+      "facility": "SuperWASP-South"
      },
      {
       "name": "WASP-132 c",
@@ -569708,11 +569722,11 @@
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      },
      {
-      "name": "WASP-132 b",
-      "periodDays": 7.1335164,
-      "epochBtjd": 2337.60808,
-      "radiusEarth": 10.09929161,
-      "facility": "SuperWASP-South"
+      "name": "WASP-132 d",
+      "periodDays": 1816.6,
+      "epochBtjd": -1948.5,
+      "radiusEarth": 12.8,
+      "facility": "Multiple Observatories"
      }
     ],
     "tois": [
@@ -575648,17 +575662,17 @@
    "122617317": {
     "knownPlanets": [
      {
-      "name": "TOI-4311 c",
-      "periodDays": 15.070425,
-      "epochBtjd": 1394.7242,
-      "radiusEarth": 2.47,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-4311 b",
       "periodDays": 0.9902738,
       "epochBtjd": 1382.6409,
       "radiusEarth": 1.376,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-4311 c",
+      "periodDays": 15.070425,
+      "epochBtjd": 1394.7242,
+      "radiusEarth": 2.47,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
@@ -586151,17 +586165,17 @@
    "146520535": {
     "knownPlanets": [
      {
-      "name": "TOI-942 b",
-      "periodDays": 4.32421,
-      "epochBtjd": 1441.579,
-      "radiusEarth": 3.89,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     },
-     {
       "name": "TOI-942 c",
       "periodDays": 10.156272,
       "epochBtjd": 1447.0563,
       "radiusEarth": 4.67,
+      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
+     },
+     {
+      "name": "TOI-942 b",
+      "periodDays": 4.32421,
+      "epochBtjd": 1441.579,
+      "radiusEarth": 3.89,
       "facility": "Transiting Exoplanet Survey Satellite (TESS)"
      }
     ],
