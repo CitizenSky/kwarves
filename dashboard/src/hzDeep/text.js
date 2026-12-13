@@ -34,6 +34,10 @@ export const TEXT = {
   kpcdNote: ["Gemeinsamer Test aller vorhergesagten Transits: Tiefe, Dauer aus der Sterndichte, Lücken. S ist für diesen Stern noch nicht kalibriert.",
     "Joint test of all predicted transits: depth, duration from stellar density, gaps. S is not yet calibrated for this star.",
     "Test conjoint de tous les transits prédits : profondeur, durée selon la densité stellaire, lacunes. S n’est pas encore calibré pour cette étoile."],
+  strReview: ["Einzeltransit-Neubewertung der HZ-Kandidaten (nach Venner et al. 2026)", "Single-transit review of the HZ candidates (after Venner et al. 2026)", "Réévaluation des transits isolés des candidats ZH (d’après Venner et al. 2026)"],
+  strNote: ["Zusätzliche, unabhängige Analyseebene; die bisherige Bewertung bleibt unverändert. Schwelle je Stern aus Kontroll-Lichtkurven ohne Transit, SNR mit rotem Rauschen, Periode aus Dauer und Sterndichte als Verteilung (16–84 %). Keine Bestätigung aus einem Einzelereignis.",
+    "Additional, independent analysis layer; the previous assessment is unchanged. Threshold per star from control light curves without transits, SNR with red noise, period from duration and stellar density as a distribution (16–84 %). No confirmation from a single event.",
+    "Niveau d’analyse supplémentaire et indépendant ; l’évaluation précédente reste inchangée. Seuil par étoile à partir de courbes de contrôle sans transit, SNR avec bruit rouge, période déduite de la durée et de la densité stellaire sous forme de distribution (16–84 %). Aucune confirmation à partir d’un événement isolé."],
   lightcurve: ["Lichtkurve und Einzeltransits", "Light curve and single transits", "Courbe de lumière et transits individuels"],
 };
 // table labels
@@ -52,12 +56,23 @@ export const LABEL = {
   Methode: ["Methode", "Method", "Méthode"], Gesamt: ["Gesamt", "All", "Total"], Schwellwert: ["Schwelle", "Threshold", "Seuil"],
   Faktor: ["Faktor", "Factor", "Facteur"], "in Daten": ["Transits in Daten", "transits in data", "transits dans les données"],
   "Tiefen je Transit": ["Tiefen je Transit (ppm)", "depth per transit (ppm)", "profondeur par transit (ppm)"],
+  Bisher: ["Bisher", "Previous", "Précédent"], Neu: ["Neu", "New", "Nouveau"], Dauer: ["Dauer", "Duration", "Durée"],
+  Tiefe: ["Tiefe", "Depth", "Profondeur"], "SNR rot / Schwelle": ["SNR rot / Schwelle", "SNR red / threshold", "SNR rouge / seuil"],
+  "Rp min": ["Nachweisgrenze", "Detection limit", "Limite de détection"], Periode: ["Periode (16–84 %)", "Period (16–84 %)", "Période (16–84 %)"],
+  Kennzeichen: ["Kennzeichen", "Flags", "Indicateurs"], Alle: ["Alle", "All", "Tous"],
   Masse: ["Masse", "Mass", "Masse"], Astrometrie: ["Astrometrie", "Astrometry", "Astrométrie"],
   "periodic search": ["periodische Suche", "periodic search", "recherche périodique"],
   "single events": ["Einzelereignisse", "single events", "événements isolés"],
   validation: ["Validierung", "validation", "validation"],
   "correlated noise": ["korreliertes Rauschen", "correlated noise", "bruit corrélé"],
   "physical coherence of single events": ["physikalische Kohärenz von Einzelereignissen", "physical coherence of single events", "cohérence physique des événements isolés"],
+};
+export const STR_CLASS = {
+  PERIODIC_CANDIDATE: ["periodischer Kandidat", "periodic candidate", "candidat périodique"],
+  SINGLE_TRANSIT_CANDIDATE: ["Einzeltransit-Kandidat", "single-transit candidate", "candidat à transit isolé"],
+  LONG_PERIOD_HINT: ["Hinweis auf lange Periode", "long-period hint", "indice de longue période"],
+  INSUFFICIENT_DATA: ["Datenqualität unzureichend", "insufficient data quality", "qualité de données insuffisante"],
+  NO_SIGNAL: ["kein Signal", "no signal", "aucun signal"],
 };
 export const STATUS = {
   MEASURABLE: ["messbar", "measurable", "mesurable"],

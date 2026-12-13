@@ -30,3 +30,6 @@ table.hzd-table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .hzd-card img { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .hzd-small { color: var(--muted); font-size: 13px; }
 [hidden] { display: none !important; }
+.hzd-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.hzd-chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.hzd-chip.is-on { background: var(--violet-soft); border-color: var(--violet); color: var(--violet); font-weight: 700; }

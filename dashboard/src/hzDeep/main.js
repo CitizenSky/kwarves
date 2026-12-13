@@ -2,7 +2,7 @@
 // access to production state. Locked with a password as a privacy screen only.
 import { verifyAdminLogin } from '../logic/adminAuth.js';
 import { HZ_DEEP_CREDENTIAL } from './credential.js';
-import { LABEL, STATUS, TEXT } from './text.js';
+import { LABEL, STATUS, STR_CLASS, TEXT } from './text.js';
 
 const LANGUAGE_KEY = "kwarves_ui_language_v1"; // shared with the main dashboard (src/state.js)
 const UNLOCK_KEY = "kwarves_hz_deep_unlocked_v1";
@@ -82,6 +82,7 @@ function render() {
   applyStaticText();
   if (!payload) return;
   document.getElementById("hzdTargets").innerHTML = payload.targets.map(renderTarget).join("");
+  renderStrReview(payload.strReview);
   document.getElementById("hzdCompare").innerHTML = renderCompare(payload.compare);
   document.getElementById("hzdCalibration").innerHTML = renderCalibration(payload.calibration);
   document.getElementById("hzdMethods").innerHTML = `<table class="hzd-table"><tbody>${payload.methods
@@ -118,6 +119,42 @@ function renderCompare(compare) {
   }).join("");
 }
 
+let strFilter = "SINGLE_TRANSIT_CANDIDATE";
+const strClass = (key) => (STR_CLASS[key] || [key, key, key])[LANGS.indexOf(lang)] ?? key;
+
+// Single-transit review table (special/hz_deep_search/single_transit_review.py): previous vs new assessment.
+function renderStrReview(review) {
+  const filter = document.getElementById("hzdStrFilter");
+  const out = document.getElementById("hzdStr");
+  if (!review || !filter || !out) return;
+  const classes = ["SINGLE_TRANSIT_CANDIDATE", "LONG_PERIOD_HINT", "PERIODIC_CANDIDATE", "NO_SIGNAL", "INSUFFICIENT_DATA"];
+  filter.innerHTML = [...classes, "ALL"].map((c) => `<button type="button" class="hzd-chip${c === strFilter ? " is-on" : ""}" data-str="${c}">
+    ${c === "ALL" ? label("Alle") : strClass(c)} (${c === "ALL" ? review.stars.length : review.counts[c] || 0})</button>`).join("");
+  const rows = review.stars.filter((s) => strFilter === "ALL" || s.class === strFilter)
+    .map((s) => ({ s, e: (s.events || []).find((e) => !e.flags.length) || (s.events || [])[0] }))
+    .sort((a, b) => ((b.e?.snrRed || 0) / (b.s.threshold || 1)) - ((a.e?.snrRed || 0) / (a.s.threshold || 1)));
+  out.innerHTML = `<div style="overflow-x:auto"><table class="hzd-table"><thead><tr><th>TIC</th><th>${label("Bisher")}</th><th>${label("Neu")}</th>
+    <th>${label("Dauer")}</th><th>${label("Tiefe")}</th><th>${label("SNR rot / Schwelle")}</th><th>CDPP 1 h</th><th>Rp</th>
+    <th>${label("Periode")}</th><th>${label("Rp min")}</th><th>${label("Kennzeichen")}</th></tr></thead><tbody>${rows.map(({ s, e }) => {
+      const p = s.production || {};
+      const per = e?.period?.status === "DISTRIBUTION" ? `${num(e.period.p16, 0)}–${num(e.period.p84, 0)} d` : "–";
+      return `<tr><td>${esc(s.tic)}</td><td>${esc(p.matrixStatus)} · ${num(p.evidence, 0)} · ${esc(p.singleTransitStatus)}</td>
+        <td><strong>${strClass(s.class)}</strong></td><td>${e ? num(e.durationDays * 24, 1) + " h" : "–"}</td>
+        <td>${e ? `${num(e.depthPpm, 0)} ± ${num(e.depthErrorPpm, 0)} ppm` : "–"}</td>
+        <td>${e ? `${num(e.snrRed, 1)} / ${num(s.threshold, 1)}` : `– / ${num(s.threshold, 1)}`}</td>
+        <td>${s.cdpp1hPpm ? num(s.cdpp1hPpm, 0) + " ppm" : "–"}</td>
+        <td>${e?.radiusEarth ? `${num(e.radiusEarth, 1)} ± ${num(e.radiusErrorEarth, 1)} R⊕` : "–"}</td>
+        <td>${per}</td><td>${s.rpMinEarth ? num(s.rpMinEarth, 1) + " R⊕" : "–"}</td><td>${esc((e?.flags || []).join(", ") || "–")}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+}
+
+document.addEventListener("click", (event) => {
+  const chip = event.target.closest("[data-str]");
+  if (!chip || !payload) return;
+  strFilter = chip.dataset.str;
+  renderStrReview(payload.strReview);
+});
+
 async function unlock() {
   document.getElementById("hzdLock").hidden = true;
   document.getElementById("hzdContent").hidden = false;
@@ -127,6 +164,7 @@ async function unlock() {
   for (const target of payload.targets) {
     payload.kpcd[target.tic] = await fetch(`./hz-deep-search/kpcd_TIC_${target.tic}.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   }
+  payload.strReview = await fetch(`./hz-deep-search/single_transit_review.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   payload.compare = await fetch(`./hz-deep-search/compare.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   payload.calibration = await fetch(`./hz-deep-search/calibration.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   render();

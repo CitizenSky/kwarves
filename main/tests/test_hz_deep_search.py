@@ -112,3 +112,53 @@ class KpcdTest(unittest.TestCase):
         self.assertGreater(best["statistic"], 7)
         null = kpcd.search(t, rng.normal(1, 1e-3, len(t)), rstar, mstar, (140.0, 350.0))
         self.assertLess(null["statistic"], best["statistic"] - 3)
+
+
+class SingleTransitReviewTest(unittest.TestCase):
+    def setUp(self):
+        import numpy as np
+        from hz_deep_search import kpcd, single_transit_review as str_
+        self.np, self.kpcd, self.str = np, kpcd, str_
+
+    def synthetic(self, depth=900e-6, period=300.0, rstar=0.72, mstar=0.75, mid=40.0):
+        np = self.np
+        rng = np.random.default_rng(7)
+        t = np.concatenate([np.arange(s, s + 26, 2 / 1440) for s in (0, 30, 400, 430)])
+        f = rng.normal(1, 3e-4, len(t))
+        duration = float(self.kpcd.durations_for(period, rstar, mstar)[0])
+        f[np.abs(t - mid) < duration / 2] -= depth
+        return self.kpcd.LightCurve(t, f), duration
+
+    def test_hz_durations_cover_inner_to_outer_edge(self):
+        d = self.str.hz_durations(0.72, 0.75, 120.0, 330.0)
+        self.assertEqual(len(d), self.str.PARAMS["duration_grid"])
+        self.assertTrue(all(a < b for a, b in zip(d, d[1:])))
+        self.assertGreater(d[-1] * 24, 8)  # HZ transits of K dwarfs last many hours
+
+    def test_single_event_found_and_period_is_a_distribution(self):
+        lc, duration = self.synthetic()
+        events = self.str.find_events(lc, self.str.hz_durations(0.72, 0.75, 120.0, 330.0))
+        clean = [e for e in events if not e["flags"]]
+        self.assertTrue(clean and abs(clean[0]["time"] - 40.0) < duration)
+        self.assertGreater(clean[0]["snrRed"], 10)
+        p = self.str.period_distribution(clean[0], lc, 0.72, 0.75, None, self.np.random.default_rng(1))
+        self.assertEqual(p["status"], "DISTRIBUTION")
+        self.assertLess(p["p16"], p["p50"])
+        self.assertLess(p["p50"], p["p84"])
+        self.assertLess(p["p16"], 300.0 * 1.5)  # the true period lies within a broad, honest range
+        self.assertGreater(p["p84"], 300.0 * 0.5)
+
+    def test_clustered_dips_are_flagged(self):
+        np = self.np
+        lc, duration = self.synthetic()
+        f = lc.f.copy()
+        for mid in (44.0, 47.0):
+            f[np.abs(lc.t - mid) < duration / 2] -= 900e-6
+        lc2 = self.kpcd.LightCurve(lc.t, f)
+        events = self.str.find_events(lc2, self.str.hz_durations(0.72, 0.75, 120.0, 330.0))
+        self.assertTrue(any("CLUSTERED" in e["flags"] for e in events))
+
+    def test_consistent_pair(self):
+        a = {"durationDays": 0.4, "depthPpm": 500, "depthErrorPpm": 60}
+        self.assertTrue(self.str.consistent_pair([a, {**a, "depthPpm": 560}]))
+        self.assertFalse(self.str.consistent_pair([a, {**a, "depthPpm": 900}]))
