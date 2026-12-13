@@ -768,7 +768,7 @@ export const projectLevels = [
     details: [
       "Gaia/TIC-Grunddaten sammeln und Distanzklassen nach Lichtjahren bilden.",
       "Sternfilter nach Temperatur, Radius, Helligkeit und RUWE anwenden.",
-      "K-, G- und M-Sterne getrennt strukturieren.",
+      "Nur K-Zwerge (3900–5300 K) auswählen.",
       "Ordnerstruktur und Farblogik für grün, gelb, rot und HZ/violett erzeugen."
     ]
   },
@@ -909,7 +909,7 @@ export const projectFlowStepsI18n = {
 export const projectLevelsI18n = {
   de: projectLevels,
   en: [
-    { name: "Level 0 - Color Trees and Distance Filters", text: "Gaia and TIC base data define the first controlled target set before any transit signal is interpreted.", details: ["Collect Gaia/TIC base data and group distances in light-years.", "Filter stars by temperature, radius, brightness, and RUWE.", "Structure K, G, and M stars separately.", "Create the folder tree and color logic for green, yellow, red, and HZ/purple."] },
+    { name: "Level 0 - Color Trees and Distance Filters", text: "Gaia and TIC base data define the first controlled target set before any transit signal is interpreted.", details: ["Collect Gaia/TIC base data and group distances in light-years.", "Filter stars by temperature, radius, brightness, and RUWE.", "Select K dwarfs only (3900–5300 K).", "Create the folder tree and color logic for green, yellow, red, and HZ/purple."] },
     { name: "Level 1 - Raw Candidates", text: "TESS light curves are converted into measurable raw candidates with systematic transit searches and first quality plots.", details: ["Load TESS light curves and compare SAP with PDCSAP.", "Run BLS/TLS transit searches.", "Calculate period, depth, duration, and SNR.", "Generate first folded plots and reference plots."] },
     { name: "Level 2 - Planetary Plausibility", text: "Raw signals are checked against basic planetary expectations and transit geometry before they move deeper into the pipeline.", details: ["Check transit shape, especially U-shape versus V-shape.", "Require a minimum number of visible transits.", "Estimate radius from depth and stellar radius.", "Run the habitable-zone check and assign SPC / SPC_ART / uncertain."] },
     { name: "Level 3 - External Check", text: "Candidates are crossmatched against external catalogs and neighboring sources to identify known objects and contamination risks.", details: ["Crossmatch ExoFOP, TOI, and SIMBAD.", "Recognize known planets or eclipsing binaries.", "Inspect Gaia neighboring stars and possible blend sources.", "Separate unknown candidates from cataloged cases."] },
@@ -919,7 +919,7 @@ export const projectLevelsI18n = {
     { name: "Dashboard + Candidate Matrix", text: "The dashboard exposes the provisional state and explains why a candidate is followed, rechecked, paused, or deprioritized.", details: ["Show candidate status, evidence score, transit count, SNR, radius, and HZ status.", "Expose recheck signal, next action, and data-window risks.", "Mark results as provisional and incomplete.", "Make pipeline decisions transparent instead of listing light-curve dips."] }
   ],
   fr: [
-    { name: "Niveau 0 - Arbres couleur et filtres de distance", text: "Les données Gaia et TIC définissent un premier ensemble cible contrôle avant toute interprétation de transit.", details: ["Collecter les données Gaia/TIC et classer les distances en années-lumière.", "Filtrer par température, rayon, luminosité et RUWE.", "Structurer séparément les étoiles K, G et M.", "Créer l'arborescence et la logique couleur vert, jaune, rouge et HZ/violet."] },
+    { name: "Niveau 0 - Arbres couleur et filtres de distance", text: "Les données Gaia et TIC définissent un premier ensemble cible contrôle avant toute interprétation de transit.", details: ["Collecter les données Gaia/TIC et classer les distances en années-lumière.", "Filtrer par température, rayon, luminosité et RUWE.", "Sélectionner uniquement les naines K (3900–5300 K).", "Créer l'arborescence et la logique couleur vert, jaune, rouge et HZ/violet."] },
     { name: "Niveau 1 - Candidats bruts", text: "Les courbes TESS sont transformées en candidats mesurables par recherches de transit et premiers graphiques de qualité.", details: ["Charger les courbes TESS et comparer SAP avec PDCSAP.", "Lancer les recherches BLS/TLS.", "Calculer période, profondeur, durée et SNR.", "Produire les premiers graphiques plies et de référence."] },
     { name: "Niveau 2 - Plausibilité planétaire", text: "Les signaux bruts sont confrontés aux attentes planétaires simples et à la géométrie de transit.", details: ["Vérifier la forme du transit, surtout U-shape vs V-shape.", "Exiger un nombre minimal de transits visibles.", "Estimer le rayon avec profondeur et rayon stellaire.", "Vérifier la zone habitable et assigner SPC / SPC_ART / incertain."] },
     { name: "Niveau 3 - Vérification externe", text: "Les candidats sont croisés avec des catalogues externes et les sources voisines pour identifier objets connus et contaminations.", details: ["Croiser ExoFOP, TOI et SIMBAD.", "Reconnaître planètes connues ou binaires à éclipses.", "Vérifier les étoiles voisines Gaia et les sources de blend.", "Séparer les candidats inconnus des cas catalogues."] },

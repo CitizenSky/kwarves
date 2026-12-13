@@ -10,7 +10,7 @@ const de = {
       icon: "database",
       title: "1. Zielauswahl und Sternkatalog",
       summary: "Gaia- und TIC-Daten bilden die kontrollierte Ausgangsmenge für die Transit-Suche.",
-      checks: ["TIC-/Gaia-Import", "Temperatur, Radius, logg und TESS-Helligkeit", "Entfernung bis 500 Lichtjahre", "K-, G- und M-Zwerg-Auswahl"],
+      checks: ["TIC-/Gaia-Import", "Temperatur, Radius, logg und TESS-Helligkeit", "Entfernung bis 500 Lichtjahre", "Nur K-Zwerge (3900–5300 K)"],
       outputs: ["rohdaten", "kstars_active", "candidates_v2"]
     },
     {
@@ -95,7 +95,7 @@ const en = {
   checksLabel: "Checks and capabilities",
   outputsLabel: "Outputs",
   areas: [
-    ["targets", "database", "1. Target selection and stellar catalog", "Gaia and TIC data define the controlled input set for the transit search.", ["TIC/Gaia import", "Temperature, radius, logg, and TESS magnitude", "Distance up to 500 light-years", "K-, G-, and M-dwarf selection"], ["rohdaten", "kstars_active", "candidates_v2"]],
+    ["targets", "database", "1. Target selection and stellar catalog", "Gaia and TIC data define the controlled input set for the transit search.", ["TIC/Gaia import", "Temperature, radius, logg, and TESS magnitude", "Distance up to 500 light-years", "K dwarfs only (3900–5300 K)"], ["rohdaten", "kstars_active", "candidates_v2"]],
     ["lightcurves", "activity", "2. TESS light curves and transit search", "TESS sectors are checked, light curves prepared, and periodic signals searched with BLS/TLS.", ["SAP/PDCSAP comparison", "Sector stitching and outlier removal", "BLS and specialist TLS search", "Period, T0, duration, depth, SNR, and visible transits"], ["Light-curve CSV", "Raw, folded, and combined PNG", "Transit ephemeris"]],
     ["hz", "sun-medium", "3. Habitable zone", "Insolation and period boundaries follow Kopparapu 2014 from the Teff, stellar radius and TIC mass of each star, without flat period limits.", ["Luminosity, stellar mass and orbital distance", "HZ boundaries in AU and days with 1σ uncertainty", "HZ filter: KONSERVATIVE_HZ and OPT_HZ_INNEN", "OPT_HZ_AUSSEN is reviewed separately; ZU_HEISS and ZU_KALT are excluded", "Missing or uncertain stellar parameters are flagged", "Priority: late K dwarfs with many TESS sectors"], ["hz_status", "HZ priority", "HZ review"]],
     ["vetting", "shield-check", "4. Transit plausibility and false positives", "Independent checks separate planet-like signals from EBs, activity, and data artifacts.", ["Odd/even and secondary eclipse", "U/V shape and shape SNR", "Baseline and out-of-transit scatter", "SAP/PDCSAP, rotation, aliases, gaps, and sector edges"], ["transit_shape", "FP/artifact flags", "folded_lc_quality", "shape_blocking_issues"]],
@@ -115,7 +115,7 @@ const fr = {
   checksLabel: "Contrôles et fonctions",
   outputsLabel: "Résultats",
   areas: [
-    ["targets", "database", "1. Sélection des cibles et catalogue stellaire", "Les données Gaia et TIC définissent l'ensemble contrôlé pour la recherche de transits.", ["Import TIC/Gaia", "Température, rayon, logg et magnitude TESS", "Distance jusqu'à 500 années-lumière", "Sélection des naines K, G et M"], ["rohdaten", "kstars_active", "candidates_v2"]],
+    ["targets", "database", "1. Sélection des cibles et catalogue stellaire", "Les données Gaia et TIC définissent l'ensemble contrôlé pour la recherche de transits.", ["Import TIC/Gaia", "Température, rayon, logg et magnitude TESS", "Distance jusqu'à 500 années-lumière", "Naines K uniquement (3900–5300 K)"], ["rohdaten", "kstars_active", "candidates_v2"]],
     ["lightcurves", "activity", "2. Courbes TESS et recherche de transits", "Les secteurs TESS sont vérifiés, les courbes préparées et les signaux périodiques recherchés par BLS/TLS.", ["Comparaison SAP/PDCSAP", "Assemblage des secteurs et suppression des valeurs aberrantes", "Recherche BLS et TLS spécialisée", "Période, T0, durée, profondeur, SNR et transits visibles"], ["CSV de courbe", "PNG brut, plié et combiné", "Éphéméride de transit"]],
     ["hz", "sun-medium", "3. Zone habitable", "Les limites d'insolation et de période suivent Kopparapu 2014 à partir de la Teff, du rayon et de la masse TIC de chaque étoile, sans limite de période forfaitaire.", ["Luminosité, masse stellaire et distance orbitale", "Limites HZ en AU et jours avec incertitude 1σ", "Filtre HZ : KONSERVATIVE_HZ et OPT_HZ_INNEN", "OPT_HZ_AUSSEN est vérifiée à part ; ZU_HEISS et ZU_KALT sont exclus", "Les paramètres stellaires manquants ou incertains sont signalés", "Priorité : naines K tardives avec beaucoup de secteurs TESS"], ["hz_status", "Priorité HZ", "Revue HZ"]],
     ["vetting", "shield-check", "4. Plausibilité et faux positifs", "Des contrôles indépendants séparent les signaux planétaires des binaires, de l'activité et des artefacts.", ["Odd/even et éclipse secondaire", "Forme U/V et SNR de forme", "Baseline et dispersion hors transit", "SAP/PDCSAP, rotation, alias, lacunes et bords de secteur"], ["transit_shape", "Flags FP/artefact", "folded_lc_quality", "shape_blocking_issues"]],

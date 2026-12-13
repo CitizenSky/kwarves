@@ -711,7 +711,7 @@ export function applyLanguageToUi() {
       methodNotice: "Gaia provides stellar parameters and distance. TESS provides light curves and sector windows. BLS/TLS searches for periodic transit signals. The overall score includes signal screening and completed validation; it is not a planet probability. SPC means strong planet candidate; SPC_ART means strong candidate with artifact or systematics concern.",
       methodSteps: [
         ["Gaia DR3", "Stellar parameters, distance, and astrometry."],
-        ["K-dwarf filter", "Structure nearby K, G, and M stars."],
+        ["K-dwarf filter", "Select nearby K dwarfs only (3900–5300 K)."],
         ["TESS sectors", "Check light curves and observing windows."],
         ["BLS/TLS search", "Search for periodic transit signals."],
         ["Overall score", "Rate signal screening and completed validation."],
@@ -761,7 +761,7 @@ export function applyLanguageToUi() {
         methodNotice: "Gaia fournit les paramètres stellaires et la distance. TESS fournit les courbes de lumière et les fenêtres de secteurs. BLS/TLS cherche des signaux de transit périodiques. Le score global inclut le signal et les validations terminées; ce n'est pas une probabilité planétaire. SPC signifie candidat planétaire fort; SPC_ART signifie candidat fort avec suspicion d'artefact ou de systématique.",
         methodSteps: [
           ["Gaia DR3", "Paramètres stellaires, distance et astrométrie."],
-          ["Filtre naines K", "Structurer les étoiles K, G et M proches."],
+          ["Filtre naines K", "Sélectionner uniquement les naines K proches (3900–5300 K)."],
           ["Secteurs TESS", "Vérifier courbes de lumière et fenêtres d'observation."],
           ["Recherche BLS/TLS", "Chercher des signaux de transit périodiques."],
           ["Score global", "Évaluer le signal et les validations terminées."],
@@ -810,7 +810,7 @@ export function applyLanguageToUi() {
         methodNotice: "Gaia liefert Sternparameter und Distanz. TESS liefert Lichtkurven und Sektorfenster. BLS/TLS sucht periodische Transit-Signale. Die Gesamtbewertung berücksichtigt Signalprüfung und abgeschlossene Validierungen; sie ist keine Planetenwahrscheinlichkeit. SPC bedeutet starker Planetenkandidat; SPC_ART bedeutet starker Kandidat mit Artefakt- oder Systematikverdacht.",
         methodSteps: [
           ["Gaia DR3", "Sternparameter, Distanz und Astrometrie."],
-          ["K-Zwerg Filter", "Nahe K-, G- und M-Sterne strukturieren."],
+          ["K-Zwerg Filter", "Nur nahe K-Zwerge (3900–5300 K) auswählen."],
           ["TESS-Sektoren", "Lichtkurven und Datenfenster prüfen."],
           ["BLS/TLS-Suche", "Periodische Transit-Signale suchen."],
           ["Gesamtbewertung", "Signal und abgeschlossene Validierungen bewerten."],
