@@ -1,5 +1,7 @@
 # HZ Deep Search – Forschungskonzept
 
+Laufende Arbeitsschritte: `special/hz_deep_search/ARBEITSPROTOKOLL.md`.
+
 Stand 2026-12-06 · experimenteller Modus `HZ_DEEP_SEARCH` · Arbeitstitel des eigenen Verfahrens: **KPCD**
 (Kwarves Physical Coherence Detection).
 
@@ -169,6 +171,11 @@ Periodenauflösung von HZ-TOIs [6] ist vor Schritt 5 zu lesen.
    Folgerung: KPCD lohnt sich bei langen Datenreihen mit vielen Lücken, BLS bei mittleren, die Einzeltransit-Suche
    bei wenigen Sektoren. Ziel für Stufe 2: Verfahren je Stern nach Datenlage kombinieren, mit gemeinsamer,
    je Stern kalibrierter Fehlalarmrate.
+5d. ✅ Einzeltransit-Neubewertung aller 471 HZ-Kandidaten nach Venner et al. 2026 (`SINGLE_TRANSIT_REVIEW.md`):
+   14 Einzeltransit-Kandidaten bei ≈ 11 erwarteten Zufallstreffern, Prüfliste mit 5 Kandidaten.
+5e. ✅ Pixel- und Schwerpunktprüfung der 5 (`PIXEL_CENTROID_REVIEW.md`): alle SYSTEMATIC_SUSPECT, die Ereignisse
+   liegen neben Momentum-Dump-Lücken mit Ausrichtungssprung.
+5f. ✅ Lückenfilter `NEAR_SHORT_GAP` in der Neubewertung; Neuauszählung siehe `ARBEITSPROTOKOLL.md`.
 6. KPCD Stufe 2: Hypothesenvergleich, Pixelzuordnung, GP, TDV.
 7. Kalibrierung, dann Anwendung auf die 199 HZ-Kandidaten; Ergebnisse nur auf der Unterseite.
 
