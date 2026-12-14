@@ -82,6 +82,37 @@ class PixelCentroidReviewTest(unittest.TestCase):
             self.assertIn(main["verdict"], self.pcr.STAR_ORDER)
 
 
+class ShortGapFilterTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
+        import single_transit_review as st
+        import gap_recount as gr
+        self.st, self.gr = st, gr
+
+    def test_momentum_dump_gap_next_to_event_is_flagged(self):
+        import numpy as np
+        t = np.arange(0, 10, 1 / 144)                       # 10-min cadence
+        t = t[(t < 5.0) | (t > 5.2)]                         # 4.8-h gap
+        self.assertTrue(self.st.near_short_gap(t, 4.75, 0.4))   # event ends 0.05 d before the gap
+        self.assertTrue(self.st.near_short_gap(t, 5.5, 0.4))
+        self.assertFalse(self.st.near_short_gap(t, 3.0, 0.4))
+        self.assertFalse(self.st.near_short_gap(np.arange(0, 10, 1 / 144), 4.75, 0.4))
+
+    def test_single_dropped_cadences_are_no_gap(self):
+        import numpy as np
+        t = np.arange(0, 10, 1 / 144)
+        t = np.delete(t, [700, 701, 702])                    # 40 min missing
+        self.assertFalse(self.st.near_short_gap(t, t[700], 0.4))
+
+    def test_recount_rule_matches_review_rule(self):
+        gaps = [[5.0, 5.2]]
+        for mid in (4.4, 4.75, 5.5, 5.95, 6.1):
+            import numpy as np
+            t = np.arange(0, 10, 1 / 144)
+            t = t[(t < 5.0) | (t > 5.2)]
+            self.assertEqual(self.gr.touches_gap(gaps, mid, 0.4), self.st.near_short_gap(t, mid, 0.4), mid)
+
+
 if __name__ == "__main__":
     unittest.main()
 

@@ -72,7 +72,24 @@ PARAMS = {  # all documented in SINGLE_TRANSIT_REVIEW.md; not taken over from th
     "controls": 3,
     "cluster_days": 10.0,        # strong dips closer than this cannot be transits of one long-period planet
     "hint_fraction": 0.85,       # a single event counts as a hint from 85 % of the star's threshold on
+    "gap_min_hours": 1.0,        # data gaps from this length on (momentum dumps, downlinks) count as gaps
+    "gap_margin_days": 0.3,      # an event whose window (duration/2 + margin) touches such a gap is flagged
 }
+
+
+def near_short_gap(t: np.ndarray, mid: float, duration: float) -> bool:
+    """True if a data gap >= gap_min_hours lies within duration/2 + gap_margin_days of the event centre.
+
+    Segments split only at gaps > 2 d, so the segment-edge test misses momentum-dump gaps of a few hours; the pixel
+    review (PIXEL_CENTROID_REVIEW.md) found all five single-transit candidates 1.8-6 h next to such gaps."""
+    reach = duration / 2 + PARAMS["gap_margin_days"]
+    lo, hi = np.searchsorted(t, [mid - reach, mid + reach])
+    local = t[max(lo - 1, 0):min(hi + 1, len(t))]
+    if len(local) < 2:
+        return True
+    gaps = np.diff(local) > PARAMS["gap_min_hours"] / 24
+    starts, stops = local[:-1][gaps], local[1:][gaps]
+    return bool(np.any((stops >= mid - reach) & (starts <= mid + reach)))
 
 
 def hz_durations(rstar: float, mstar: float, p_lo: float, p_hi: float) -> np.ndarray:
@@ -111,7 +128,8 @@ def find_events(lc: kpcd.LightCurve, durations: np.ndarray) -> list[dict]:
                        "depthErrorPpm": round(m[1] * 1e6, 1), "snrRed": round(m[0] / m[1], 2),
                        "beta": round(lc.beta_for(seg, duration), 2), "flankSnr": round(flank_snr, 2),
                        "flags": [f for f, bad in (("FLANK_DIP", flank_snr > PARAMS["flank_max_snr"]),
-                                                  ("NEAR_DATA_GAP", near_gap)) if bad]})
+                                                  ("NEAR_DATA_GAP", near_gap),
+                                                  ("NEAR_SHORT_GAP", near_short_gap(lc.t, mid, duration))) if bad]})
     # several strong dips within a few days cannot be one long-period planet: systematics or activity
     for e in events:
         if any(o is not e and abs(o["time"] - e["time"]) < PARAMS["cluster_days"] and o["snrRed"] >= PARAMS["snr_hint"]
