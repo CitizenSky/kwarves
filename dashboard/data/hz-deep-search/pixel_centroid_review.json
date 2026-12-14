@@ -1,0 +1,8304 @@
+{
+ "mode": "HZ_DEEP_SEARCH",
+ "experimental": true,
+ "schema": 1,
+ "generatedAt": "2026-12-14T23:20:28Z",
+ "basis": "single_transit_review.json, check list of 5 HZ single-transit candidates",
+ "parameters": {
+  "cutoutPx": 17,
+  "fitRadiusPx": 5.0,
+  "deltaTmag": 8.0,
+  "eventSnrMin": 6.0,
+  "qualityMask": 175,
+  "psf": "pixel-integrated Gaussian, width fitted per event"
+ },
+ "stars": [
+  {
+   "tic": 149912916,
+   "star": {
+    "tmag": 10.7599,
+    "teff": 4083.0,
+    "radius": 0.7381,
+    "contratio": 0.2,
+    "gaia": "1049024016629754240"
+   },
+   "reviewClass": "SINGLE_TRANSIT_CANDIDATE",
+   "reviewThreshold": 9.67,
+   "neighboursInScene": 36,
+   "events": [
+    {
+     "time": 3319.1391,
+     "durationHours": 10.12,
+     "reviewSnrRed": 10.82,
+     "reviewDepthPpm": 1330.8,
+     "sector": 74,
+     "camera": 1,
+     "ccd": 1,
+     "coreCadences": 125,
+     "controlWindows": 82,
+     "flags": [
+      "MOMENTUM_DUMP_NEAR_EVENT",
+      "QUALITY_FLAGS_IN_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE",
+      "OTHER_STARS_DIP"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 7101.56,
+      "dx": -0.037,
+      "dy": -0.048,
+      "sigma": 0.709,
+      "background": 126.352
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 3819.1941,
+       "errorPpm": 624.4868,
+       "snr": 6.1157,
+       "targetFluxFraction": 0.8695,
+       "controlFalseAlarmFraction": 0.0976
+      },
+      "r1.5": {
+       "depthPpm": -1667.0799,
+       "errorPpm": 576.0237,
+       "snr": -2.8941,
+       "targetFluxFraction": 0.8858,
+       "controlFalseAlarmFraction": 0.8537
+      },
+      "r2": {
+       "depthPpm": 19.1541,
+       "errorPpm": 377.6519,
+       "snr": 0.0507,
+       "targetFluxFraction": 0.8028,
+       "controlFalseAlarmFraction": 0.4512
+      },
+      "r2.5": {
+       "depthPpm": -1234.1972,
+       "errorPpm": 374.192,
+       "snr": -3.2983,
+       "targetFluxFraction": 0.7692,
+       "controlFalseAlarmFraction": 0.8293
+      }
+     },
+     "ffiSnr": -2.8941,
+     "differenceFit": {
+      "x": 7.5068,
+      "y": 7.5065,
+      "targetX": 8.3271,
+      "targetY": 8.1219,
+      "offsetPixels": 1.0255,
+      "offsetArcsec": 21.5345,
+      "offsetSigma": 7.6918,
+      "positionErrorPixels": [
+       0.1165,
+       0.1986
+      ],
+      "halves": [
+       [
+        7.5328,
+        7.4584
+       ],
+       [
+        7.5928,
+        7.6452
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0143,
+       0.015
+      ],
+      "error": [
+       0.0012,
+       0.002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 2.5401,
+      "y": 1.2132
+     },
+     "gap": {
+      "nearestEdgeHours": 2.8709,
+      "gapsHours": [
+       5.2223
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": -259.0253,
+      "snr": -0.5553,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 1.1206,
+      "chi2WithJitter": 0.0381,
+      "jitterShare": 0.966
+     },
+     "gapMatched": {
+      "n": 2,
+      "eventDepthR25Ppm": -1234.1972,
+      "eventJitterDepthPpm": -259.0253,
+      "controls": [
+       {
+        "time": 3325.7295,
+        "depthR25Ppm": -947.9802,
+        "jitterDepthPpm": -1076.4099
+       },
+       {
+        "time": 3332.8291,
+        "depthR25Ppm": -1374.9929,
+        "jitterDepthPpm": -1538.5033
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 1.0
+     },
+     "otherStars": [
+      {
+       "tic": 149912911,
+       "tmag": 13.0981,
+       "depthPpm": 6873.027,
+       "snr": 4.0385
+      }
+     ],
+     "sources": [
+      {
+       "tic": 149912916,
+       "target": true,
+       "tmag": 10.7599,
+       "sepArcsec": 0.0,
+       "x": 8.33,
+       "y": 8.12,
+       "amplitude": -53.7999,
+       "chi2": 1.1949,
+       "requiredDepth": -0.0076,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        -0.0006,
+        0.0012
+       ],
+       "centroidZ": 14.1534
+      },
+      {
+       "tic": 149912917,
+       "target": false,
+       "tmag": 16.8236,
+       "sepArcsec": 54.2,
+       "x": 6.64,
+       "y": 6.0,
+       "amplitude": -33.4396,
+       "chi2": 1.2519,
+       "requiredDepth": -1.2543,
+       "deltaChi2": 0.057,
+       "expectedCentroidShift": [
+        0.0006,
+        0.0007
+       ],
+       "centroidZ": 13.4608
+      },
+      {
+       "tic": 841126495,
+       "target": false,
+       "tmag": 17.0941,
+       "sepArcsec": 29.8,
+       "x": 9.73,
+       "y": 7.83,
+       "amplitude": 23.4559,
+       "chi2": 1.272,
+       "requiredDepth": 1.1287,
+       "deltaChi2": 0.0771,
+       "expectedCentroidShift": [
+        0.0022,
+        -0.0005
+       ],
+       "centroidZ": 12.6475
+      },
+      {
+       "tic": 149912913,
+       "target": false,
+       "tmag": 11.9963,
+       "sepArcsec": 29.7,
+       "x": 7.57,
+       "y": 9.39,
+       "amplitude": -14.4178,
+       "chi2": 1.2835,
+       "requiredDepth": -0.0063,
+       "deltaChi2": 0.0886,
+       "expectedCentroidShift": [
+        0.0005,
+        -0.001
+       ],
+       "centroidZ": 13.9448
+      },
+      {
+       "tic": 149912915,
+       "target": false,
+       "tmag": 18.4905,
+       "sepArcsec": 53.5,
+       "x": 9.9,
+       "y": 10.26,
+       "amplitude": 10.0427,
+       "chi2": 1.2863,
+       "requiredDepth": 1.7488,
+       "deltaChi2": 0.0914,
+       "expectedCentroidShift": [
+        0.0003,
+        0.0004
+       ],
+       "centroidZ": 13.7299
+      },
+      {
+       "tic": 149912912,
+       "target": false,
+       "tmag": 16.0791,
+       "sepArcsec": 73.6,
+       "x": 9.32,
+       "y": 11.59,
+       "amplitude": -9.3741,
+       "chi2": 1.2867,
+       "requiredDepth": -0.1771,
+       "deltaChi2": 0.0917,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0001
+       ],
+       "centroidZ": 14.066
+      },
+      {
+       "tic": 149912911,
+       "target": false,
+       "tmag": 13.0981,
+       "sepArcsec": 79.2,
+       "x": 9.26,
+       "y": 11.89,
+       "amplitude": -9.2188,
+       "chi2": 1.2868,
+       "requiredDepth": -0.0112,
+       "deltaChi2": 0.0919,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 14.0458
+      },
+      {
+       "tic": 149912919,
+       "target": false,
+       "tmag": 15.5619,
+       "sepArcsec": 105.6,
+       "x": 6.7,
+       "y": 3.22,
+       "amplitude": -16.9085,
+       "chi2": 1.2871,
+       "requiredDepth": -0.1984,
+       "deltaChi2": 0.0922,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 14.0317
+      },
+      {
+       "tic": 149912914,
+       "target": false,
+       "tmag": 16.77,
+       "sepArcsec": 129.2,
+       "x": 2.97,
+       "y": 4.46,
+       "amplitude": -197.7935,
+       "chi2": 1.2871,
+       "requiredDepth": -7.0615,
+       "deltaChi2": 0.0922,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 14.0317
+      },
+      {
+       "tic": 149912908,
+       "target": false,
+       "tmag": 16.8424,
+       "sepArcsec": 118.8,
+       "x": 5.57,
+       "y": 13.23,
+       "amplitude": -44.1278,
+       "chi2": 1.2875,
+       "requiredDepth": -1.6841,
+       "deltaChi2": 0.0926,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 14.0317
+      },
+      {
+       "tic": 841126499,
+       "target": false,
+       "tmag": 18.6201,
+       "sepArcsec": 126.9,
+       "x": 13.68,
+       "y": 11.45,
+       "amplitude": -115.8713,
+       "chi2": 1.2881,
+       "requiredDepth": -22.7354,
+       "deltaChi2": 0.0932,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 14.0317
+      },
+      {
+       "tic": 841126490,
+       "target": false,
+       "tmag": 18.0124,
+       "sepArcsec": 121.4,
+       "x": 8.19,
+       "y": 14.02,
+       "amplitude": -15.2422,
+       "chi2": 1.2886,
+       "requiredDepth": -1.7088,
+       "deltaChi2": 0.0937,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 14.0317
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": true,
+     "spoc2min": null,
+     "robustSnr": -3.2983,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: MOMENTUM_DUMP_NEAR_EVENT, ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE, OTHER_STARS_DIP",
+     "figure": "data/hz-deep-search/pixel/TIC_149912916_3319.14.png"
+    },
+    {
+     "time": 2605.9934,
+     "durationHours": 6.1,
+     "reviewSnrRed": 6.35,
+     "reviewDepthPpm": 1004.4,
+     "sector": 47,
+     "camera": 2,
+     "ccd": 1,
+     "coreCadences": 29,
+     "controlWindows": 90,
+     "flags": [],
+     "pixelVerdict": "NOT_DETECTED_IN_FFI",
+     "scene": {
+      "scale": 7395.824,
+      "dx": -0.099,
+      "dy": 0.006,
+      "sigma": 0.766,
+      "background": 69.624
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 317.1866,
+       "errorPpm": 258.9449,
+       "snr": 1.2249,
+       "targetFluxFraction": 0.8949,
+       "controlFalseAlarmFraction": 0.1222
+      },
+      "r1.5": {
+       "depthPpm": 99.2711,
+       "errorPpm": 198.1037,
+       "snr": 0.5011,
+       "targetFluxFraction": 0.8652,
+       "controlFalseAlarmFraction": 0.3667
+      },
+      "r2": {
+       "depthPpm": 33.8241,
+       "errorPpm": 180.2757,
+       "snr": 0.1876,
+       "targetFluxFraction": 0.8265,
+       "controlFalseAlarmFraction": 0.4556
+      },
+      "r2.5": {
+       "depthPpm": 28.2276,
+       "errorPpm": 179.0874,
+       "snr": 0.1576,
+       "targetFluxFraction": 0.7837,
+       "controlFalseAlarmFraction": 0.4778
+      }
+     },
+     "ffiSnr": 0.5011,
+     "differenceFit": {
+      "x": 11.9202,
+      "y": 9.5923,
+      "targetX": 8.2472,
+      "targetY": 8.2959,
+      "offsetPixels": 3.895,
+      "offsetArcsec": 81.796,
+      "offsetSigma": 3.5101,
+      "positionErrorPixels": [
+       1.0802,
+       1.4893
+      ],
+      "halves": [
+       [
+        7.9653,
+        8.3621
+       ],
+       [
+        11.7855,
+        9.5906
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0001,
+       -0.0
+      ],
+      "error": [
+       0.0002,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": -0.0347,
+      "y": 0.7852
+     },
+     "gap": null,
+     "jitterCorrected": {
+      "depthPpm": 190.2149,
+      "snr": 0.641,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 31.9472,
+      "chi2WithJitter": 31.7339,
+      "jitterShare": 0.0067
+     },
+     "gapMatched": null,
+     "otherStars": [
+      {
+       "tic": 149912911,
+       "tmag": 13.0981,
+       "depthPpm": -40.7345,
+       "snr": -0.0588
+      }
+     ],
+     "sources": [
+      {
+       "tic": 149912913,
+       "target": false,
+       "tmag": 11.9963,
+       "sepArcsec": 29.7,
+       "x": 7.46,
+       "y": 9.57,
+       "amplitude": -1.014,
+       "chi2": 37.7251,
+       "requiredDepth": -0.0004,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0001
+       ],
+       "centroidZ": 0.2994
+      },
+      {
+       "tic": 149912916,
+       "target": true,
+       "tmag": 10.7599,
+       "sepArcsec": 0.0,
+       "x": 8.25,
+       "y": 8.3,
+       "amplitude": 1.2356,
+       "chi2": 37.8927,
+       "requiredDepth": 0.0002,
+       "deltaChi2": 0.1676,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 0.2987
+      },
+      {
+       "tic": 149912915,
+       "target": false,
+       "tmag": 18.4905,
+       "sepArcsec": 53.5,
+       "x": 9.89,
+       "y": 10.6,
+       "amplitude": 0.4282,
+       "chi2": 37.9105,
+       "requiredDepth": 0.0716,
+       "deltaChi2": 0.1854,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 0.3553
+      },
+      {
+       "tic": 149912917,
+       "target": false,
+       "tmag": 16.8236,
+       "sepArcsec": 54.2,
+       "x": 6.5,
+       "y": 5.99,
+       "amplitude": -0.1635,
+       "chi2": 37.9664,
+       "requiredDepth": -0.0059,
+       "deltaChi2": 0.2413,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 0.3704
+      },
+      {
+       "tic": 841126490,
+       "target": false,
+       "tmag": 18.0124,
+       "sepArcsec": 121.4,
+       "x": 8.11,
+       "y": 14.43,
+       "amplitude": -0.9392,
+       "chi2": 38.2684,
+       "requiredDepth": -0.1011,
+       "deltaChi2": 0.5433,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 0.3786
+      },
+      {
+       "tic": 149912919,
+       "target": false,
+       "tmag": 15.5619,
+       "sepArcsec": 105.6,
+       "x": 6.57,
+       "y": 3.1,
+       "amplitude": -0.2585,
+       "chi2": 38.3034,
+       "requiredDepth": -0.0029,
+       "deltaChi2": 0.5783,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 0.3786
+      },
+      {
+       "tic": 149912911,
+       "target": false,
+       "tmag": 13.0981,
+       "sepArcsec": 79.2,
+       "x": 9.21,
+       "y": 12.27,
+       "amplitude": -0.0798,
+       "chi2": 38.341,
+       "requiredDepth": -0.0001,
+       "deltaChi2": 0.6159,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 0.3786
+      },
+      {
+       "tic": 149912908,
+       "target": false,
+       "tmag": 16.8424,
+       "sepArcsec": 118.8,
+       "x": 5.38,
+       "y": 13.47,
+       "amplitude": 0.0209,
+       "chi2": 38.3477,
+       "requiredDepth": 0.0008,
+       "deltaChi2": 0.6226,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 0.3786
+      },
+      {
+       "tic": 841126495,
+       "target": false,
+       "tmag": 17.0941,
+       "sepArcsec": 29.8,
+       "x": 9.7,
+       "y": 8.06,
+       "amplitude": -0.0375,
+       "chi2": 38.3503,
+       "requiredDepth": -0.0017,
+       "deltaChi2": 0.6252,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 0.4031
+      },
+      {
+       "tic": 149912912,
+       "target": false,
+       "tmag": 16.0791,
+       "sepArcsec": 73.6,
+       "x": 9.28,
+       "y": 11.96,
+       "amplitude": 0.0301,
+       "chi2": 38.3504,
+       "requiredDepth": 0.0005,
+       "deltaChi2": 0.6253,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 0.3785
+      }
+     ],
+     "neighboursNotExcluded": [
+      149912915,
+      149912912,
+      149912908
+     ],
+     "main": false,
+     "spoc2min": null,
+     "robustSnr": 0.1576,
+     "verdict": "NOT_DETECTED_IN_FFI",
+     "reason": "no dip >= 3 sigma in large-aperture photometry",
+     "figure": "data/hz-deep-search/pixel/TIC_149912916_2605.99.png"
+    }
+   ],
+   "mainVerdict": "SYSTEMATIC_SUSPECT"
+  },
+  {
+   "tic": 191402176,
+   "star": {
+    "tmag": 9.8745,
+    "teff": 4987.0,
+    "radius": 0.7946,
+    "contratio": 0.1068,
+    "gaia": "5621441149078347776"
+   },
+   "reviewClass": "SINGLE_TRANSIT_CANDIDATE",
+   "reviewThreshold": 9.54,
+   "neighboursInScene": 408,
+   "events": [
+    {
+     "time": 2995.2501,
+     "durationHours": 11.69,
+     "reviewSnrRed": 9.83,
+     "reviewDepthPpm": 700.4,
+     "sector": 62,
+     "camera": 2,
+     "ccd": 1,
+     "coreCadences": 149,
+     "controlWindows": 73,
+     "flags": [
+      "MOMENTUM_DUMP_NEAR_EVENT",
+      "QUALITY_FLAGS_IN_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 14286.907,
+      "dx": -0.023,
+      "dy": 0.016,
+      "sigma": 0.691,
+      "background": 169.078
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": -2924.4681,
+       "errorPpm": 615.5774,
+       "snr": -4.7508,
+       "targetFluxFraction": 0.9539,
+       "controlFalseAlarmFraction": 0.9315
+      },
+      "r1.5": {
+       "depthPpm": -495.9685,
+       "errorPpm": 256.6794,
+       "snr": -1.9322,
+       "targetFluxFraction": 0.9462,
+       "controlFalseAlarmFraction": 0.9178
+      },
+      "r2": {
+       "depthPpm": 177.7689,
+       "errorPpm": 249.9481,
+       "snr": 0.7112,
+       "targetFluxFraction": 0.9086,
+       "controlFalseAlarmFraction": 0.2192
+      },
+      "r2.5": {
+       "depthPpm": 490.497,
+       "errorPpm": 262.4328,
+       "snr": 1.869,
+       "targetFluxFraction": 0.8586,
+       "controlFalseAlarmFraction": 0.0548
+      }
+     },
+     "ffiSnr": -1.9322,
+     "differenceFit": {
+      "x": 3.2416,
+      "y": 7.2189,
+      "targetX": 8.2416,
+      "targetY": 9.0185,
+      "offsetPixels": 5.314,
+      "offsetArcsec": 111.5941,
+      "offsetSigma": 2.1689,
+      "positionErrorPixels": [
+       2.8588,
+       1.403
+      ],
+      "halves": [
+       [
+        3.2416,
+        7.1583
+       ],
+       [
+        7.2686,
+        8.2768
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       -0.0041,
+       -0.0039
+      ],
+      "error": [
+       0.0002,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": -3.4408,
+      "y": -1.6579
+     },
+     "gap": {
+      "nearestEdgeHours": 3.5548,
+      "gapsHours": [
+       5.2222
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": -1482.7217,
+      "snr": -3.5478,
+      "shiftPx": [
+       -0.0,
+       -0.0
+      ],
+      "chi2PsfOnly": 380.2043,
+      "chi2WithJitter": 78.9951,
+      "jitterShare": 0.7922
+     },
+     "gapMatched": {
+      "n": 2,
+      "eventDepthR25Ppm": 490.497,
+      "eventJitterDepthPpm": -1482.7217,
+      "controls": [
+       {
+        "time": 3001.2917,
+        "depthR25Ppm": 620.2476,
+        "jitterDepthPpm": -1863.8351
+       },
+       {
+        "time": 3007.9028,
+        "depthR25Ppm": -403.2002,
+        "jitterDepthPpm": -4444.0676
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 1.0
+     },
+     "otherStars": [
+      {
+       "tic": 191456982,
+       "tmag": 11.6015,
+       "depthPpm": -1103.827,
+       "snr": -0.9736
+      }
+     ],
+     "sources": [
+      {
+       "tic": 191402185,
+       "target": false,
+       "tmag": 15.7255,
+       "sepArcsec": 16.2,
+       "x": 7.9,
+       "y": 8.31,
+       "amplitude": 63.9312,
+       "chi2": 333.1013,
+       "requiredDepth": 0.9799,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        -0.0014,
+        -0.002
+       ],
+       "centroidZ": 18.7628
+      },
+      {
+       "tic": 191456927,
+       "target": false,
+       "tmag": 17.6772,
+       "sepArcsec": 34.1,
+       "x": 9.11,
+       "y": 10.46,
+       "amplitude": -28.2287,
+       "chi2": 338.6217,
+       "requiredDepth": -2.6112,
+       "deltaChi2": 5.5204,
+       "expectedCentroidShift": [
+        -0.0003,
+        -0.0008
+       ],
+       "centroidZ": 26.7805
+      },
+      {
+       "tic": 191456907,
+       "target": false,
+       "tmag": 12.0416,
+       "sepArcsec": 35.8,
+       "x": 9.98,
+       "y": 9.51,
+       "amplitude": -28.5409,
+       "chi2": 345.2338,
+       "requiredDepth": -0.0147,
+       "deltaChi2": 12.1326,
+       "expectedCentroidShift": [
+        -0.001,
+        -0.0001
+       ],
+       "centroidZ": 24.9997
+      },
+      {
+       "tic": 191402141,
+       "target": false,
+       "tmag": 16.4618,
+       "sepArcsec": 59.7,
+       "x": 5.87,
+       "y": 10.45,
+       "amplitude": 7.0565,
+       "chi2": 350.1096,
+       "requiredDepth": 0.2131,
+       "deltaChi2": 17.0083,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0
+       ],
+       "centroidZ": 30.0264
+      },
+      {
+       "tic": 191402192,
+       "target": false,
+       "tmag": 15.6395,
+       "sepArcsec": 38.0,
+       "x": 7.47,
+       "y": 7.33,
+       "amplitude": 20.4086,
+       "chi2": 355.0905,
+       "requiredDepth": 0.289,
+       "deltaChi2": 21.9892,
+       "expectedCentroidShift": [
+        -0.0004,
+        -0.0005
+       ],
+       "centroidZ": 27.3389
+      },
+      {
+       "tic": 191402159,
+       "target": false,
+       "tmag": 16.8358,
+       "sepArcsec": 62.6,
+       "x": 5.34,
+       "y": 8.68,
+       "amplitude": 6.4033,
+       "chi2": 356.8791,
+       "requiredDepth": 0.2729,
+       "deltaChi2": 23.7778,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.0898
+      },
+      {
+       "tic": 191456905,
+       "target": false,
+       "tmag": 14.1923,
+       "sepArcsec": 28.0,
+       "x": 9.69,
+       "y": 9.06,
+       "amplitude": -28.5269,
+       "chi2": 359.5603,
+       "requiredDepth": -0.1065,
+       "deltaChi2": 26.459,
+       "expectedCentroidShift": [
+        -0.0012,
+        0.0
+       ],
+       "centroidZ": 24.1901
+      },
+      {
+       "tic": 191456931,
+       "target": false,
+       "tmag": 17.4417,
+       "sepArcsec": 39.6,
+       "x": 8.76,
+       "y": 10.88,
+       "amplitude": -16.6773,
+       "chi2": 360.0559,
+       "requiredDepth": -1.2418,
+       "deltaChi2": 26.9546,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0006
+       ],
+       "centroidZ": 28.8346
+      },
+      {
+       "tic": 191402166,
+       "target": false,
+       "tmag": 17.5434,
+       "sepArcsec": 58.2,
+       "x": 5.65,
+       "y": 8.16,
+       "amplitude": 7.2026,
+       "chi2": 360.0576,
+       "requiredDepth": 0.589,
+       "deltaChi2": 26.9563,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 29.8799
+      },
+      {
+       "tic": 826118409,
+       "target": false,
+       "tmag": 16.3501,
+       "sepArcsec": 52.6,
+       "x": 10.63,
+       "y": 10.09,
+       "amplitude": -11.2372,
+       "chi2": 361.0708,
+       "requiredDepth": -0.3062,
+       "deltaChi2": 27.9695,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 29.6447
+      },
+      {
+       "tic": 191456914,
+       "target": false,
+       "tmag": 16.3501,
+       "sepArcsec": 52.7,
+       "x": 10.63,
+       "y": 10.09,
+       "amplitude": -11.2372,
+       "chi2": 361.0708,
+       "requiredDepth": -0.3062,
+       "deltaChi2": 27.9695,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 29.6447
+      },
+      {
+       "tic": 191456911,
+       "target": false,
+       "tmag": 16.9611,
+       "sepArcsec": 52.7,
+       "x": 10.68,
+       "y": 9.99,
+       "amplitude": -10.7692,
+       "chi2": 363.3558,
+       "requiredDepth": -0.5151,
+       "deltaChi2": 30.2545,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 29.6217
+      },
+      {
+       "tic": 191402143,
+       "target": false,
+       "tmag": 16.0629,
+       "sepArcsec": 52.1,
+       "x": 6.52,
+       "y": 10.72,
+       "amplitude": 7.1669,
+       "chi2": 363.4369,
+       "requiredDepth": 0.1499,
+       "deltaChi2": 30.3357,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 29.9226
+      },
+      {
+       "tic": 191402131,
+       "target": false,
+       "tmag": 16.6021,
+       "sepArcsec": 73.5,
+       "x": 5.36,
+       "y": 10.9,
+       "amplitude": 4.5788,
+       "chi2": 364.6075,
+       "requiredDepth": 0.1573,
+       "deltaChi2": 31.5063,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2095
+      },
+      {
+       "tic": 191402127,
+       "target": false,
+       "tmag": 14.6333,
+       "sepArcsec": 80.8,
+       "x": 4.84,
+       "y": 10.68,
+       "amplitude": 3.9258,
+       "chi2": 367.1984,
+       "requiredDepth": 0.022,
+       "deltaChi2": 34.0971,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2249
+      },
+      {
+       "tic": 191402140,
+       "target": false,
+       "tmag": 14.627,
+       "sepArcsec": 52.9,
+       "x": 6.64,
+       "y": 10.88,
+       "amplitude": 6.9303,
+       "chi2": 367.2304,
+       "requiredDepth": 0.0386,
+       "deltaChi2": 34.1291,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 30.0163
+      },
+      {
+       "tic": 191456988,
+       "target": false,
+       "tmag": 17.0711,
+       "sepArcsec": 93.3,
+       "x": 8.16,
+       "y": 13.58,
+       "amplitude": -18.7804,
+       "chi2": 367.3273,
+       "requiredDepth": -0.994,
+       "deltaChi2": 34.226,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2266
+      },
+      {
+       "tic": 191456958,
+       "target": false,
+       "tmag": 16.4824,
+       "sepArcsec": 74.7,
+       "x": 8.79,
+       "y": 12.58,
+       "amplitude": -7.7686,
+       "chi2": 367.607,
+       "requiredDepth": -0.2391,
+       "deltaChi2": 34.5057,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2009
+      },
+      {
+       "tic": 191402197,
+       "target": false,
+       "tmag": 16.467,
+       "sepArcsec": 54.9,
+       "x": 6.81,
+       "y": 6.77,
+       "amplitude": 7.9649,
+       "chi2": 369.091,
+       "requiredDepth": 0.2417,
+       "deltaChi2": 35.9897,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0001
+       ],
+       "centroidZ": 29.8312
+      },
+      {
+       "tic": 191456944,
+       "target": false,
+       "tmag": 16.9471,
+       "sepArcsec": 56.2,
+       "x": 8.65,
+       "y": 11.72,
+       "amplitude": -7.6574,
+       "chi2": 371.0935,
+       "requiredDepth": -0.3616,
+       "deltaChi2": 37.9922,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0001
+       ],
+       "centroidZ": 30.0004
+      },
+      {
+       "tic": 191402139,
+       "target": false,
+       "tmag": 16.6542,
+       "sepArcsec": 55.3,
+       "x": 6.87,
+       "y": 11.23,
+       "amplitude": 7.5781,
+       "chi2": 371.944,
+       "requiredDepth": 0.2732,
+       "deltaChi2": 38.8428,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 30.1926
+      },
+      {
+       "tic": 191402160,
+       "target": false,
+       "tmag": 17.4492,
+       "sepArcsec": 66.9,
+       "x": 5.16,
+       "y": 8.41,
+       "amplitude": 4.1713,
+       "chi2": 371.9514,
+       "requiredDepth": 0.3128,
+       "deltaChi2": 38.8501,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.1772
+      },
+      {
+       "tic": 191402106,
+       "target": false,
+       "tmag": 17.436,
+       "sepArcsec": 92.5,
+       "x": 5.2,
+       "y": 12.16,
+       "amplitude": 7.4338,
+       "chi2": 373.7167,
+       "requiredDepth": 0.5506,
+       "deltaChi2": 40.6154,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2285
+      },
+      {
+       "tic": 191402184,
+       "target": false,
+       "tmag": 17.1802,
+       "sepArcsec": 8.6,
+       "x": 8.69,
+       "y": 8.76,
+       "amplitude": -34.6658,
+       "chi2": 373.7403,
+       "requiredDepth": -2.0288,
+       "deltaChi2": 40.639,
+       "expectedCentroidShift": [
+        -0.0006,
+        0.0005
+       ],
+       "centroidZ": 28.2908
+      },
+      {
+       "tic": 826118407,
+       "target": false,
+       "tmag": 17.82,
+       "sepArcsec": 53.5,
+       "x": 10.84,
+       "y": 9.61,
+       "amplitude": -7.6071,
+       "chi2": 374.272,
+       "requiredDepth": -0.8026,
+       "deltaChi2": 41.1707,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 29.7
+      },
+      {
+       "tic": 191457001,
+       "target": false,
+       "tmag": 15.6681,
+       "sepArcsec": 116.9,
+       "x": 8.65,
+       "y": 14.71,
+       "amplitude": -43.7131,
+       "chi2": 375.2163,
+       "requiredDepth": -0.6355,
+       "deltaChi2": 42.115,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402100,
+       "target": false,
+       "tmag": 17.8461,
+       "sepArcsec": 97.3,
+       "x": 5.08,
+       "y": 12.38,
+       "amplitude": 8.3214,
+       "chi2": 375.7099,
+       "requiredDepth": 0.8993,
+       "deltaChi2": 42.6086,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2288
+      },
+      {
+       "tic": 191456954,
+       "target": false,
+       "tmag": 15.6014,
+       "sepArcsec": 63.7,
+       "x": 8.2,
+       "y": 12.1,
+       "amplitude": -8.8932,
+       "chi2": 375.7501,
+       "requiredDepth": -0.1216,
+       "deltaChi2": 42.6488,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0001
+       ],
+       "centroidZ": 30.0644
+      },
+      {
+       "tic": 191402164,
+       "target": false,
+       "tmag": 17.2387,
+       "sepArcsec": 16.3,
+       "x": 7.7,
+       "y": 9.43,
+       "amplitude": 18.1601,
+       "chi2": 376.2032,
+       "requiredDepth": 1.1217,
+       "deltaChi2": 43.1019,
+       "expectedCentroidShift": [
+        -0.0006,
+        0.0004
+       ],
+       "centroidZ": 28.2045
+      },
+      {
+       "tic": 191457004,
+       "target": false,
+       "tmag": 17.5434,
+       "sepArcsec": 127.8,
+       "x": 9.23,
+       "y": 15.19,
+       "amplitude": -223.9372,
+       "chi2": 376.8802,
+       "requiredDepth": -18.3125,
+       "deltaChi2": 43.7789,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402112,
+       "target": false,
+       "tmag": 16.9058,
+       "sepArcsec": 92.8,
+       "x": 4.82,
+       "y": 11.75,
+       "amplitude": 4.466,
+       "chi2": 377.4455,
+       "requiredDepth": 0.203,
+       "deltaChi2": 44.3442,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2286
+      },
+      {
+       "tic": 191456885,
+       "target": false,
+       "tmag": 14.9319,
+       "sepArcsec": 108.1,
+       "x": 13.48,
+       "y": 9.81,
+       "amplitude": 5.2351,
+       "chi2": 377.4729,
+       "requiredDepth": 0.0386,
+       "deltaChi2": 44.3716,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402090,
+       "target": false,
+       "tmag": 13.5515,
+       "sepArcsec": 105.0,
+       "x": 5.38,
+       "y": 13.13,
+       "amplitude": 10.5504,
+       "chi2": 378.2117,
+       "requiredDepth": 0.0218,
+       "deltaChi2": 45.1105,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456878,
+       "target": false,
+       "tmag": 16.5474,
+       "sepArcsec": 120.3,
+       "x": 14.13,
+       "y": 9.19,
+       "amplitude": 12.2781,
+       "chi2": 378.3811,
+       "requiredDepth": 0.4012,
+       "deltaChi2": 45.2798,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456999,
+       "target": false,
+       "tmag": 16.2524,
+       "sepArcsec": 103.9,
+       "x": 7.78,
+       "y": 14.04,
+       "amplitude": -16.9731,
+       "chi2": 378.586,
+       "requiredDepth": -0.4227,
+       "deltaChi2": 45.4847,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2288
+      },
+      {
+       "tic": 191457006,
+       "target": false,
+       "tmag": 16.9328,
+       "sepArcsec": 115.9,
+       "x": 8.12,
+       "y": 14.66,
+       "amplitude": -25.5061,
+       "chi2": 378.8072,
+       "requiredDepth": -1.1886,
+       "deltaChi2": 45.7059,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456887,
+       "target": false,
+       "tmag": 13.1645,
+       "sepArcsec": 124.8,
+       "x": 14.2,
+       "y": 10.36,
+       "amplitude": 17.6803,
+       "chi2": 379.0327,
+       "requiredDepth": 0.0256,
+       "deltaChi2": 45.9314,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456891,
+       "target": false,
+       "tmag": 14.2678,
+       "sepArcsec": 108.3,
+       "x": 13.41,
+       "y": 10.23,
+       "amplitude": 5.0187,
+       "chi2": 379.2807,
+       "requiredDepth": 0.0201,
+       "deltaChi2": 46.1795,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402115,
+       "target": false,
+       "tmag": 17.3636,
+       "sepArcsec": 94.9,
+       "x": 4.52,
+       "y": 11.48,
+       "amplitude": 3.1656,
+       "chi2": 379.5319,
+       "requiredDepth": 0.2194,
+       "deltaChi2": 46.4307,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2288
+      },
+      {
+       "tic": 191456980,
+       "target": false,
+       "tmag": 17.3512,
+       "sepArcsec": 101.4,
+       "x": 9.28,
+       "y": 13.87,
+       "amplitude": -9.9879,
+       "chi2": 379.5733,
+       "requiredDepth": -0.6843,
+       "deltaChi2": 46.472,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2289
+      },
+      {
+       "tic": 191456993,
+       "target": false,
+       "tmag": 14.5267,
+       "sepArcsec": 92.8,
+       "x": 7.72,
+       "y": 13.48,
+       "amplitude": -14.6934,
+       "chi2": 379.6451,
+       "requiredDepth": -0.0747,
+       "deltaChi2": 46.5439,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2262
+      },
+      {
+       "tic": 191402093,
+       "target": false,
+       "tmag": 17.6232,
+       "sepArcsec": 107.0,
+       "x": 4.62,
+       "y": 12.55,
+       "amplitude": 9.7139,
+       "chi2": 379.688,
+       "requiredDepth": 0.8549,
+       "deltaChi2": 46.5867,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456962,
+       "target": false,
+       "tmag": 16.3888,
+       "sepArcsec": 86.7,
+       "x": 9.4,
+       "y": 13.11,
+       "amplitude": -4.592,
+       "chi2": 379.7431,
+       "requiredDepth": -0.1297,
+       "deltaChi2": 46.6418,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2281
+      },
+      {
+       "tic": 191457002,
+       "target": false,
+       "tmag": 13.5767,
+       "sepArcsec": 101.3,
+       "x": 6.42,
+       "y": 13.53,
+       "amplitude": 10.2224,
+       "chi2": 380.1086,
+       "requiredDepth": 0.0217,
+       "deltaChi2": 47.0073,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2292
+      },
+      {
+       "tic": 191457012,
+       "target": false,
+       "tmag": 17.8113,
+       "sepArcsec": 128.6,
+       "x": 8.47,
+       "y": 15.29,
+       "amplitude": -83.946,
+       "chi2": 380.2327,
+       "requiredDepth": -8.7858,
+       "deltaChi2": 47.1314,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402088,
+       "target": false,
+       "tmag": 17.5212,
+       "sepArcsec": 113.0,
+       "x": 4.2,
+       "y": 12.53,
+       "amplitude": 11.7281,
+       "chi2": 381.3386,
+       "requiredDepth": 0.9397,
+       "deltaChi2": 48.2373,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402171,
+       "target": false,
+       "tmag": 12.3959,
+       "sepArcsec": 133.6,
+       "x": 2.51,
+       "y": 6.17,
+       "amplitude": -19.643,
+       "chi2": 382.0199,
+       "requiredDepth": -0.014,
+       "deltaChi2": 48.9186,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402145,
+       "target": false,
+       "tmag": 16.8862,
+       "sepArcsec": 46.5,
+       "x": 7.37,
+       "y": 11.02,
+       "amplitude": 5.8843,
+       "chi2": 382.2773,
+       "requiredDepth": 0.2627,
+       "deltaChi2": 49.176,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0002
+       ],
+       "centroidZ": 30.3131
+      },
+      {
+       "tic": 191457026,
+       "target": false,
+       "tmag": 16.3779,
+       "sepArcsec": 130.2,
+       "x": 7.32,
+       "y": 15.28,
+       "amplitude": -85.8409,
+       "chi2": 382.3376,
+       "requiredDepth": -2.3995,
+       "deltaChi2": 49.2363,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402183,
+       "target": false,
+       "tmag": 17.4424,
+       "sepArcsec": 119.5,
+       "x": 3.39,
+       "y": 5.94,
+       "amplitude": -5.193,
+       "chi2": 382.3753,
+       "requiredDepth": -0.3869,
+       "deltaChi2": 49.274,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402068,
+       "target": false,
+       "tmag": 17.4723,
+       "sepArcsec": 131.1,
+       "x": 5.17,
+       "y": 14.51,
+       "amplitude": 82.8679,
+       "chi2": 382.8214,
+       "requiredDepth": 6.347,
+       "deltaChi2": 49.7201,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402080,
+       "target": false,
+       "tmag": 16.7394,
+       "sepArcsec": 125.3,
+       "x": 3.63,
+       "y": 12.77,
+       "amplitude": 31.7028,
+       "chi2": 382.8445,
+       "requiredDepth": 1.2363,
+       "deltaChi2": 49.7432,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402167,
+       "target": false,
+       "tmag": 15.2008,
+       "sepArcsec": 94.4,
+       "x": 4.11,
+       "y": 7.24,
+       "amplitude": -1.2771,
+       "chi2": 383.1506,
+       "requiredDepth": -0.0121,
+       "deltaChi2": 50.0493,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402190,
+       "target": false,
+       "tmag": 16.6779,
+       "sepArcsec": 131.4,
+       "x": 3.16,
+       "y": 5.23,
+       "amplitude": -34.8352,
+       "chi2": 383.2949,
+       "requiredDepth": -1.2836,
+       "deltaChi2": 50.1937,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402151,
+       "target": false,
+       "tmag": 17.6201,
+       "sepArcsec": 126.7,
+       "x": 2.31,
+       "y": 7.99,
+       "amplitude": -21.1145,
+       "chi2": 383.556,
+       "requiredDepth": -1.853,
+       "deltaChi2": 50.4547,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402095,
+       "target": false,
+       "tmag": 16.7778,
+       "sepArcsec": 114.6,
+       "x": 3.74,
+       "y": 12.03,
+       "amplitude": 5.0587,
+       "chi2": 383.8936,
+       "requiredDepth": 0.2044,
+       "deltaChi2": 50.7923,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456982,
+       "target": false,
+       "tmag": 11.6015,
+       "sepArcsec": 84.6,
+       "x": 7.66,
+       "y": 13.07,
+       "amplitude": -9.4244,
+       "chi2": 384.0981,
+       "requiredDepth": -0.0032,
+       "deltaChi2": 50.9969,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2191
+      },
+      {
+       "tic": 191456960,
+       "target": false,
+       "tmag": 14.0452,
+       "sepArcsec": 64.2,
+       "x": 7.44,
+       "y": 11.99,
+       "amplitude": 7.564,
+       "chi2": 384.2989,
+       "requiredDepth": 0.0247,
+       "deltaChi2": 51.1976,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0001
+       ],
+       "centroidZ": 30.3495
+      },
+      {
+       "tic": 191402108,
+       "target": false,
+       "tmag": 16.7305,
+       "sepArcsec": 118.2,
+       "x": 2.98,
+       "y": 10.89,
+       "amplitude": 4.3493,
+       "chi2": 384.3818,
+       "requiredDepth": 0.1682,
+       "deltaChi2": 51.2805,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456923,
+       "target": false,
+       "tmag": 17.4842,
+       "sepArcsec": 79.4,
+       "x": 11.4,
+       "y": 11.33,
+       "amplitude": -1.7808,
+       "chi2": 384.7427,
+       "requiredDepth": -0.1379,
+       "deltaChi2": 51.6414,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2284
+      },
+      {
+       "tic": 191402081,
+       "target": false,
+       "tmag": 16.1112,
+       "sepArcsec": 129.3,
+       "x": 3.19,
+       "y": 12.48,
+       "amplitude": 21.2058,
+       "chi2": 384.7533,
+       "requiredDepth": 0.4637,
+       "deltaChi2": 51.652,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456876,
+       "target": false,
+       "tmag": 16.4383,
+       "sepArcsec": 97.8,
+       "x": 13.01,
+       "y": 8.5,
+       "amplitude": 1.7843,
+       "chi2": 384.7624,
+       "requiredDepth": 0.0527,
+       "deltaChi2": 51.6612,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402168,
+       "target": false,
+       "tmag": 16.2025,
+       "sepArcsec": 71.9,
+       "x": 5.08,
+       "y": 7.76,
+       "amplitude": 1.5562,
+       "chi2": 385.0987,
+       "requiredDepth": 0.037,
+       "deltaChi2": 51.9974,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2177
+      },
+      {
+       "tic": 191402097,
+       "target": false,
+       "tmag": 16.6505,
+       "sepArcsec": 133.7,
+       "x": 2.29,
+       "y": 11.13,
+       "amplitude": 21.7529,
+       "chi2": 385.1512,
+       "requiredDepth": 0.7816,
+       "deltaChi2": 52.0499,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402079,
+       "target": false,
+       "tmag": 15.2538,
+       "sepArcsec": 137.1,
+       "x": 2.6,
+       "y": 12.24,
+       "amplitude": 32.2926,
+       "chi2": 385.5594,
+       "requiredDepth": 0.3205,
+       "deltaChi2": 52.4581,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402214,
+       "target": false,
+       "tmag": 15.5085,
+       "sepArcsec": 48.4,
+       "x": 9.14,
+       "y": 6.75,
+       "amplitude": 2.4059,
+       "chi2": 385.6477,
+       "requiredDepth": 0.0302,
+       "deltaChi2": 52.5464,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2302
+      },
+      {
+       "tic": 191402122,
+       "target": false,
+       "tmag": 17.2018,
+       "sepArcsec": 116.2,
+       "x": 2.8,
+       "y": 9.68,
+       "amplitude": 5.741,
+       "chi2": 385.6731,
+       "requiredDepth": 0.3427,
+       "deltaChi2": 52.5718,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402119,
+       "target": false,
+       "tmag": 16.1255,
+       "sepArcsec": 131.1,
+       "x": 2.07,
+       "y": 9.77,
+       "amplitude": 42.7162,
+       "chi2": 385.8413,
+       "requiredDepth": 0.9464,
+       "deltaChi2": 52.7401,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402195,
+       "target": false,
+       "tmag": 17.4654,
+       "sepArcsec": 125.8,
+       "x": 3.6,
+       "y": 5.09,
+       "amplitude": -12.3718,
+       "chi2": 385.9718,
+       "requiredDepth": -0.9416,
+       "deltaChi2": 52.8705,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 826125006,
+       "target": false,
+       "tmag": 16.95,
+       "sepArcsec": 109.0,
+       "x": 9.73,
+       "y": 14.15,
+       "amplitude": -6.2712,
+       "chi2": 386.1003,
+       "requiredDepth": -0.2969,
+       "deltaChi2": 52.999,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456901,
+       "target": false,
+       "tmag": 16.441,
+       "sepArcsec": 67.1,
+       "x": 11.46,
+       "y": 9.76,
+       "amplitude": -1.4768,
+       "chi2": 386.111,
+       "requiredDepth": -0.0437,
+       "deltaChi2": 53.0097,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2065
+      },
+      {
+       "tic": 191402227,
+       "target": false,
+       "tmag": 16.0028,
+       "sepArcsec": 73.8,
+       "x": 7.79,
+       "y": 5.39,
+       "amplitude": 1.0366,
+       "chi2": 386.2903,
+       "requiredDepth": 0.0205,
+       "deltaChi2": 53.1891,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2286
+      },
+      {
+       "tic": 191456976,
+       "target": false,
+       "tmag": 14.8307,
+       "sepArcsec": 107.5,
+       "x": 9.77,
+       "y": 14.06,
+       "amplitude": -4.7638,
+       "chi2": 386.3861,
+       "requiredDepth": -0.032,
+       "deltaChi2": 53.2848,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402201,
+       "target": false,
+       "tmag": 15.9058,
+       "sepArcsec": 28.4,
+       "x": 9.16,
+       "y": 7.86,
+       "amplitude": 4.0924,
+       "chi2": 386.4849,
+       "requiredDepth": 0.0741,
+       "deltaChi2": 53.3837,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0001
+       ],
+       "centroidZ": 30.4116
+      },
+      {
+       "tic": 191456941,
+       "target": false,
+       "tmag": 17.7818,
+       "sepArcsec": 82.6,
+       "x": 10.39,
+       "y": 12.47,
+       "amplitude": -1.1988,
+       "chi2": 386.5878,
+       "requiredDepth": -0.1221,
+       "deltaChi2": 53.4866,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2288
+      },
+      {
+       "tic": 191402176,
+       "target": true,
+       "tmag": 9.8745,
+       "sepArcsec": 0.0,
+       "x": 8.24,
+       "y": 9.02,
+       "amplitude": -8.742,
+       "chi2": 386.8711,
+       "requiredDepth": -0.0006,
+       "deltaChi2": 53.7698,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.4822
+      },
+      {
+       "tic": 191402216,
+       "target": false,
+       "tmag": 16.8004,
+       "sepArcsec": 88.1,
+       "x": 6.31,
+       "y": 5.16,
+       "amplitude": 0.6374,
+       "chi2": 387.2031,
+       "requiredDepth": 0.0263,
+       "deltaChi2": 54.1018,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2289
+      },
+      {
+       "tic": 191402193,
+       "target": false,
+       "tmag": 15.6143,
+       "sepArcsec": 104.2,
+       "x": 4.52,
+       "y": 5.62,
+       "amplitude": -0.8041,
+       "chi2": 387.2375,
+       "requiredDepth": -0.0111,
+       "deltaChi2": 54.1362,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402230,
+       "target": false,
+       "tmag": 17.399,
+       "sepArcsec": 86.3,
+       "x": 7.65,
+       "y": 4.79,
+       "amplitude": 0.5617,
+       "chi2": 387.2632,
+       "requiredDepth": 0.0402,
+       "deltaChi2": 54.1619,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402124,
+       "target": false,
+       "tmag": 16.8815,
+       "sepArcsec": 127.8,
+       "x": 2.2,
+       "y": 9.31,
+       "amplitude": 11.3361,
+       "chi2": 387.3084,
+       "requiredDepth": 0.5039,
+       "deltaChi2": 54.2072,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402169,
+       "target": false,
+       "tmag": 16.9089,
+       "sepArcsec": 10.7,
+       "x": 8.0,
+       "y": 9.36,
+       "amplitude": 4.3343,
+       "chi2": 387.3193,
+       "requiredDepth": 0.1976,
+       "deltaChi2": 54.2181,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 30.0009
+      },
+      {
+       "tic": 191402198,
+       "target": false,
+       "tmag": 16.8362,
+       "sepArcsec": 85.8,
+       "x": 5.46,
+       "y": 5.92,
+       "amplitude": 0.5153,
+       "chi2": 387.3493,
+       "requiredDepth": 0.022,
+       "deltaChi2": 54.248,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.2287
+      },
+      {
+       "tic": 191456883,
+       "target": false,
+       "tmag": 17.7843,
+       "sepArcsec": 58.8,
+       "x": 11.0,
+       "y": 8.02,
+       "amplitude": -0.5006,
+       "chi2": 387.4313,
+       "requiredDepth": -0.0511,
+       "deltaChi2": 54.3301,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2137
+      },
+      {
+       "tic": 191457015,
+       "target": false,
+       "tmag": 15.6186,
+       "sepArcsec": 116.6,
+       "x": 6.89,
+       "y": 14.49,
+       "amplitude": -7.8985,
+       "chi2": 387.4558,
+       "requiredDepth": -0.1097,
+       "deltaChi2": 54.3545,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456882,
+       "target": false,
+       "tmag": 16.5536,
+       "sepArcsec": 56.9,
+       "x": 10.84,
+       "y": 7.88,
+       "amplitude": -0.4527,
+       "chi2": 387.485,
+       "requiredDepth": -0.0149,
+       "deltaChi2": 54.3837,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2151
+      },
+      {
+       "tic": 191456842,
+       "target": false,
+       "tmag": 16.5221,
+       "sepArcsec": 102.9,
+       "x": 12.08,
+       "y": 5.71,
+       "amplitude": -0.4492,
+       "chi2": 387.5013,
+       "requiredDepth": -0.0143,
+       "deltaChi2": 54.4,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402224,
+       "target": false,
+       "tmag": 17.401,
+       "sepArcsec": 99.6,
+       "x": 6.06,
+       "y": 4.65,
+       "amplitude": 0.3964,
+       "chi2": 387.537,
+       "requiredDepth": 0.0284,
+       "deltaChi2": 54.4357,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456959,
+       "target": false,
+       "tmag": 17.62,
+       "sepArcsec": 118.5,
+       "x": 11.2,
+       "y": 14.03,
+       "amplitude": 1.2477,
+       "chi2": 387.5686,
+       "requiredDepth": 0.1095,
+       "deltaChi2": 54.4673,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456850,
+       "target": false,
+       "tmag": 16.6636,
+       "sepArcsec": 109.9,
+       "x": 13.05,
+       "y": 6.57,
+       "amplitude": -0.7329,
+       "chi2": 387.5716,
+       "requiredDepth": -0.0267,
+       "deltaChi2": 54.4703,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 826118497,
+       "target": false,
+       "tmag": 17.6108,
+       "sepArcsec": 132.1,
+       "x": 5.47,
+       "y": 3.16,
+       "amplitude": 7.9277,
+       "chi2": 387.5872,
+       "requiredDepth": 0.6898,
+       "deltaChi2": 54.4859,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456851,
+       "target": false,
+       "tmag": 15.8373,
+       "sepArcsec": 95.9,
+       "x": 11.79,
+       "y": 5.9,
+       "amplitude": -0.2572,
+       "chi2": 387.5919,
+       "requiredDepth": -0.0044,
+       "deltaChi2": 54.4906,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456838,
+       "target": false,
+       "tmag": 15.6154,
+       "sepArcsec": 106.2,
+       "x": 11.31,
+       "y": 4.76,
+       "amplitude": 0.3059,
+       "chi2": 387.6025,
+       "requiredDepth": 0.0042,
+       "deltaChi2": 54.5012,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402257,
+       "target": false,
+       "tmag": 17.6298,
+       "sepArcsec": 99.6,
+       "x": 10.57,
+       "y": 4.66,
+       "amplitude": 0.2394,
+       "chi2": 387.6046,
+       "requiredDepth": 0.0212,
+       "deltaChi2": 54.5033,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456828,
+       "target": false,
+       "tmag": 16.7369,
+       "sepArcsec": 120.4,
+       "x": 12.34,
+       "y": 4.74,
+       "amplitude": -0.9618,
+       "chi2": 387.6057,
+       "requiredDepth": -0.0374,
+       "deltaChi2": 54.5045,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456845,
+       "target": false,
+       "tmag": 17.757,
+       "sepArcsec": 95.0,
+       "x": 11.21,
+       "y": 5.37,
+       "amplitude": 0.2266,
+       "chi2": 387.6079,
+       "requiredDepth": 0.0226,
+       "deltaChi2": 54.5067,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456950,
+       "target": false,
+       "tmag": 13.1589,
+       "sepArcsec": 130.3,
+       "x": 12.18,
+       "y": 14.07,
+       "amplitude": 3.4118,
+       "chi2": 387.6082,
+       "requiredDepth": 0.0049,
+       "deltaChi2": 54.507,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456956,
+       "target": false,
+       "tmag": 15.1578,
+       "sepArcsec": 97.7,
+       "x": 10.3,
+       "y": 13.35,
+       "amplitude": -0.3646,
+       "chi2": 387.612,
+       "requiredDepth": -0.0033,
+       "deltaChi2": 54.5107,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402263,
+       "target": false,
+       "tmag": 16.8733,
+       "sepArcsec": 107.7,
+       "x": 10.51,
+       "y": 4.19,
+       "amplitude": 0.3179,
+       "chi2": 387.6245,
+       "requiredDepth": 0.014,
+       "deltaChi2": 54.5232,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456875,
+       "target": false,
+       "tmag": 17.2766,
+       "sepArcsec": 62.9,
+       "x": 10.81,
+       "y": 7.23,
+       "amplitude": -0.1999,
+       "chi2": 387.6263,
+       "requiredDepth": -0.0128,
+       "deltaChi2": 54.525,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.2277
+      },
+      {
+       "tic": 191456929,
+       "target": false,
+       "tmag": 15.5213,
+       "sepArcsec": 111.2,
+       "x": 12.49,
+       "y": 12.3,
+       "amplitude": -0.2764,
+       "chi2": 387.6353,
+       "requiredDepth": -0.0035,
+       "deltaChi2": 54.534,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456984,
+       "target": false,
+       "tmag": 17.6514,
+       "sepArcsec": 123.6,
+       "x": 10.45,
+       "y": 14.67,
+       "amplitude": 2.9887,
+       "chi2": 387.6366,
+       "requiredDepth": 0.27,
+       "deltaChi2": 54.5353,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456945,
+       "target": false,
+       "tmag": 17.7392,
+       "sepArcsec": 121.5,
+       "x": 12.05,
+       "y": 13.62,
+       "amplitude": 0.8347,
+       "chi2": 387.6407,
+       "requiredDepth": 0.0817,
+       "deltaChi2": 54.5394,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402233,
+       "target": false,
+       "tmag": 17.5493,
+       "sepArcsec": 108.6,
+       "x": 6.59,
+       "y": 3.93,
+       "amplitude": 0.4128,
+       "chi2": 387.6438,
+       "requiredDepth": 0.0339,
+       "deltaChi2": 54.5425,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402243,
+       "target": false,
+       "tmag": 17.0877,
+       "sepArcsec": 85.1,
+       "x": 9.74,
+       "y": 5.06,
+       "amplitude": 0.0867,
+       "chi2": 387.6542,
+       "requiredDepth": 0.0047,
+       "deltaChi2": 54.553,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456844,
+       "target": false,
+       "tmag": 17.4852,
+       "sepArcsec": 116.3,
+       "x": 13.39,
+       "y": 6.58,
+       "amplitude": -0.4548,
+       "chi2": 387.6563,
+       "requiredDepth": -0.0352,
+       "deltaChi2": 54.555,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191402256,
+       "target": false,
+       "tmag": 17.7646,
+       "sepArcsec": 131.4,
+       "x": 6.91,
+       "y": 2.67,
+       "amplitude": 11.4375,
+       "chi2": 387.6589,
+       "requiredDepth": 1.1467,
+       "deltaChi2": 54.5577,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456829,
+       "target": false,
+       "tmag": 16.2459,
+       "sepArcsec": 119.1,
+       "x": 12.15,
+       "y": 4.66,
+       "amplitude": -0.287,
+       "chi2": 387.6593,
+       "requiredDepth": -0.0071,
+       "deltaChi2": 54.558,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456951,
+       "target": false,
+       "tmag": 15.9565,
+       "sepArcsec": 97.5,
+       "x": 10.59,
+       "y": 13.2,
+       "amplitude": -0.0785,
+       "chi2": 387.6637,
+       "requiredDepth": -0.0015,
+       "deltaChi2": 54.5624,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456925,
+       "target": false,
+       "tmag": 17.487,
+       "sepArcsec": 126.5,
+       "x": 13.27,
+       "y": 12.66,
+       "amplitude": -0.3533,
+       "chi2": 387.6646,
+       "requiredDepth": -0.0274,
+       "deltaChi2": 54.5634,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      },
+      {
+       "tic": 191456939,
+       "target": false,
+       "tmag": 17.5495,
+       "sepArcsec": 121.6,
+       "x": 12.35,
+       "y": 13.36,
+       "amplitude": 0.2231,
+       "chi2": 387.6652,
+       "requiredDepth": 0.0183,
+       "deltaChi2": 54.5639,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 30.229
+      }
+     ],
+     "neighboursNotExcluded": [
+      191402185
+     ],
+     "main": true,
+     "spoc2min": null,
+     "robustSnr": 1.869,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: MOMENTUM_DUMP_NEAR_EVENT, ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE",
+     "figure": "data/hz-deep-search/pixel/TIC_191402176_2995.25.png"
+    },
+    {
+     "time": 2266.0226,
+     "durationHours": 9.11,
+     "reviewSnrRed": 6.3,
+     "reviewDepthPpm": 710.9,
+     "sector": 35,
+     "camera": 2,
+     "ccd": 2,
+     "coreCadences": 34,
+     "controlWindows": 60,
+     "flags": [
+      "ADJACENT_TO_GAP",
+      "POINTING_SHIFT"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 15299.06,
+      "dx": -0.131,
+      "dy": 0.226,
+      "sigma": 0.78,
+      "background": 148.395
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": -1364.5735,
+       "errorPpm": 209.801,
+       "snr": -6.5041,
+       "targetFluxFraction": 0.9568,
+       "controlFalseAlarmFraction": 0.9833
+      },
+      "r1.5": {
+       "depthPpm": -37721.1527,
+       "errorPpm": 182.8317,
+       "snr": -206.3162,
+       "targetFluxFraction": 0.95,
+       "controlFalseAlarmFraction": 1.0
+      },
+      "r2": {
+       "depthPpm": 11048.3493,
+       "errorPpm": 204.1861,
+       "snr": 54.1092,
+       "targetFluxFraction": 0.9024,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2.5": {
+       "depthPpm": 12061.3891,
+       "errorPpm": 197.8216,
+       "snr": 60.971,
+       "targetFluxFraction": 0.8715,
+       "controlFalseAlarmFraction": 0.0
+      }
+     },
+     "ffiSnr": -206.3162,
+     "differenceFit": {
+      "x": 9.326,
+      "y": 7.5684,
+      "targetX": 8.4468,
+      "targetY": 8.7347,
+      "offsetPixels": 1.4605,
+      "offsetArcsec": 30.6714,
+      "offsetSigma": 359.1535,
+      "positionErrorPixels": [
+       0.0043,
+       0.004
+      ],
+      "halves": [
+       [
+        9.3273,
+        7.5678
+       ],
+       [
+        9.3215,
+        7.5741
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0804,
+       -0.1496
+      ],
+      "error": [
+       0.0001,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 46.832,
+      "y": -166.1431
+     },
+     "gap": {
+      "nearestEdgeHours": 1.97,
+      "gapsHours": [
+       6.6667
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": 73569.5368,
+      "snr": 370.781,
+      "shiftPx": [
+       0.0,
+       -0.0
+      ],
+      "chi2PsfOnly": 4244829.8412,
+      "chi2WithJitter": 719799.1687,
+      "jitterShare": 0.8304
+     },
+     "gapMatched": null,
+     "otherStars": [
+      {
+       "tic": 191456982,
+       "tmag": 11.6015,
+       "depthPpm": -18035.1219,
+       "snr": -29.1182
+      }
+     ],
+     "sources": [
+      {
+       "tic": 191402201,
+       "target": false,
+       "tmag": 15.9058,
+       "sepArcsec": 28.4,
+       "x": 9.33,
+       "y": 7.53,
+       "amplitude": 1591.68,
+       "chi2": 2313761.8421,
+       "requiredDepth": 26.8974,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0413,
+        -0.0671
+       ],
+       "centroidZ": 641.632
+      },
+      {
+       "tic": 191402184,
+       "target": false,
+       "tmag": 17.1802,
+       "sepArcsec": 8.6,
+       "x": 8.88,
+       "y": 8.46,
+       "amplitude": 2565.4872,
+       "chi2": 2835281.3236,
+       "requiredDepth": 140.212,
+       "deltaChi2": 521519.4815,
+       "expectedCentroidShift": [
+        0.0513,
+        -0.043
+       ],
+       "centroidZ": 719.2311
+      },
+      {
+       "tic": 191402185,
+       "target": false,
+       "tmag": 15.7255,
+       "sepArcsec": 16.2,
+       "x": 8.08,
+       "y": 8.04,
+       "amplitude": 1581.7605,
+       "chi2": 3641112.6176,
+       "requiredDepth": 22.64,
+       "deltaChi2": 1327350.7754,
+       "expectedCentroidShift": [
+        -0.0335,
+        -0.0555
+       ],
+       "centroidZ": 1277.1801
+      },
+      {
+       "tic": 191456905,
+       "target": false,
+       "tmag": 14.1923,
+       "sepArcsec": 28.0,
+       "x": 9.89,
+       "y": 8.73,
+       "amplitude": 1124.419,
+       "chi2": 3706002.8498,
+       "requiredDepth": 3.9209,
+       "deltaChi2": 1392241.0076,
+       "expectedCentroidShift": [
+        0.0484,
+        -0.0042
+       ],
+       "centroidZ": 952.3351
+      },
+      {
+       "tic": 191402214,
+       "target": false,
+       "tmag": 15.5085,
+       "sepArcsec": 48.4,
+       "x": 9.29,
+       "y": 6.4,
+       "amplitude": 425.3547,
+       "chi2": 3988479.3321,
+       "requiredDepth": 4.9852,
+       "deltaChi2": 1674717.4899,
+       "expectedCentroidShift": [
+        0.0027,
+        -0.0114
+       ],
+       "centroidZ": 1152.8096
+      },
+      {
+       "tic": 191402164,
+       "target": false,
+       "tmag": 17.2387,
+       "sepArcsec": 16.3,
+       "x": 7.9,
+       "y": 9.18,
+       "amplitude": -956.6114,
+       "chi2": 4029906.2063,
+       "requiredDepth": -55.1761,
+       "deltaChi2": 1716144.3642,
+       "expectedCentroidShift": [
+        0.028,
+        -0.019
+       ],
+       "centroidZ": 960.6058
+      },
+      {
+       "tic": 191402192,
+       "target": false,
+       "tmag": 15.6395,
+       "sepArcsec": 38.0,
+       "x": 7.62,
+       "y": 7.05,
+       "amplitude": 536.5162,
+       "chi2": 4068026.1196,
+       "requiredDepth": 7.0944,
+       "deltaChi2": 1754264.2775,
+       "expectedCentroidShift": [
+        -0.0093,
+        -0.0208
+       ],
+       "centroidZ": 1197.3498
+      },
+      {
+       "tic": 191456882,
+       "target": false,
+       "tmag": 16.5536,
+       "sepArcsec": 56.9,
+       "x": 11.02,
+       "y": 7.47,
+       "amplitude": 292.2041,
+       "chi2": 4094214.2727,
+       "requiredDepth": 8.9673,
+       "deltaChi2": 1780452.4306,
+       "expectedCentroidShift": [
+        0.0031,
+        -0.0015
+       ],
+       "centroidZ": 1196.0593
+      },
+      {
+       "tic": 191456883,
+       "target": false,
+       "tmag": 17.7843,
+       "sepArcsec": 58.8,
+       "x": 11.18,
+       "y": 7.62,
+       "amplitude": 256.9097,
+       "chi2": 4133481.4212,
+       "requiredDepth": 24.4926,
+       "deltaChi2": 1819719.579,
+       "expectedCentroidShift": [
+        0.0024,
+        -0.001
+       ],
+       "centroidZ": 1203.2271
+      },
+      {
+       "tic": 191402169,
+       "target": false,
+       "tmag": 16.9089,
+       "sepArcsec": 10.7,
+       "x": 8.21,
+       "y": 9.1,
+       "amplitude": -865.9993,
+       "chi2": 4191984.6628,
+       "requiredDepth": -36.8649,
+       "deltaChi2": 1878222.8207,
+       "expectedCentroidShift": [
+        0.0142,
+        -0.0144
+       ],
+       "centroidZ": 1064.6141
+      },
+      {
+       "tic": 191402145,
+       "target": false,
+       "tmag": 16.8862,
+       "sepArcsec": 46.5,
+       "x": 7.61,
+       "y": 10.81,
+       "amplitude": -312.795,
+       "chi2": 4269992.2345,
+       "requiredDepth": -13.0399,
+       "deltaChi2": 1956230.3924,
+       "expectedCentroidShift": [
+        0.0048,
+        -0.0069
+       ],
+       "centroidZ": 1159.9538
+      },
+      {
+       "tic": 191456875,
+       "target": false,
+       "tmag": 17.2766,
+       "sepArcsec": 62.9,
+       "x": 10.98,
+       "y": 6.81,
+       "amplitude": 188.0009,
+       "chi2": 4272312.9643,
+       "requiredDepth": 11.2288,
+       "deltaChi2": 1958551.1222,
+       "expectedCentroidShift": [
+        0.0009,
+        -0.0007
+       ],
+       "centroidZ": 1214.5951
+      },
+      {
+       "tic": 191402176,
+       "target": true,
+       "tmag": 9.8745,
+       "sepArcsec": 0.0,
+       "x": 8.45,
+       "y": 8.73,
+       "amplitude": 820.47,
+       "chi2": 4286728.183,
+       "requiredDepth": 0.0536,
+       "deltaChi2": 1972966.3409,
+       "expectedCentroidShift": [
+        -0.004,
+        -0.0004
+       ],
+       "centroidZ": 1248.5815
+      },
+      {
+       "tic": 191402143,
+       "target": false,
+       "tmag": 16.0629,
+       "sepArcsec": 52.1,
+       "x": 6.75,
+       "y": 10.53,
+       "amplitude": -253.344,
+       "chi2": 4289849.8323,
+       "requiredDepth": -4.9477,
+       "deltaChi2": 1976087.9902,
+       "expectedCentroidShift": [
+        0.0058,
+        -0.0051
+       ],
+       "centroidZ": 1162.3413
+      },
+      {
+       "tic": 191402140,
+       "target": false,
+       "tmag": 14.627,
+       "sepArcsec": 52.9,
+       "x": 6.87,
+       "y": 10.7,
+       "amplitude": -247.4262,
+       "chi2": 4297869.8519,
+       "requiredDepth": -1.2876,
+       "deltaChi2": 1984108.0097,
+       "expectedCentroidShift": [
+        0.0049,
+        -0.0046
+       ],
+       "centroidZ": 1169.8218
+      },
+      {
+       "tic": 191456927,
+       "target": false,
+       "tmag": 17.6772,
+       "sepArcsec": 34.1,
+       "x": 9.34,
+       "y": 10.17,
+       "amplitude": -269.1984,
+       "chi2": 4314792.6884,
+       "requiredDepth": -23.2535,
+       "deltaChi2": 2001030.8463,
+       "expectedCentroidShift": [
+        -0.0032,
+        -0.0063
+       ],
+       "centroidZ": 1215.8856
+      },
+      {
+       "tic": 191456907,
+       "target": false,
+       "tmag": 12.0416,
+       "sepArcsec": 35.8,
+       "x": 10.2,
+       "y": 9.17,
+       "amplitude": 320.6526,
+       "chi2": 4323917.7898,
+       "requiredDepth": 0.1542,
+       "deltaChi2": 2010155.9476,
+       "expectedCentroidShift": [
+        0.0104,
+        0.0013
+       ],
+       "centroidZ": 1164.1172
+      },
+      {
+       "tic": 191402139,
+       "target": false,
+       "tmag": 16.6542,
+       "sepArcsec": 55.3,
+       "x": 7.11,
+       "y": 11.04,
+       "amplitude": -213.8698,
+       "chi2": 4332907.9933,
+       "requiredDepth": -7.2005,
+       "deltaChi2": 2019146.1511,
+       "expectedCentroidShift": [
+        0.0027,
+        -0.003
+       ],
+       "centroidZ": 1191.7977
+      },
+      {
+       "tic": 826118407,
+       "target": false,
+       "tmag": 17.82,
+       "sepArcsec": 53.5,
+       "x": 11.06,
+       "y": 9.23,
+       "amplitude": 188.4249,
+       "chi2": 4342777.8878,
+       "requiredDepth": 18.5641,
+       "deltaChi2": 2029016.0457,
+       "expectedCentroidShift": [
+        0.0024,
+        0.0001
+       ],
+       "centroidZ": 1208.429
+      },
+      {
+       "tic": 191456931,
+       "target": false,
+       "tmag": 17.4417,
+       "sepArcsec": 39.6,
+       "x": 9.0,
+       "y": 10.6,
+       "amplitude": -185.4798,
+       "chi2": 4345957.2806,
+       "requiredDepth": -12.8977,
+       "deltaChi2": 2032195.4384,
+       "expectedCentroidShift": [
+        -0.0007,
+        -0.0042
+       ],
+       "centroidZ": 1208.8312
+      },
+      {
+       "tic": 191402197,
+       "target": false,
+       "tmag": 16.467,
+       "sepArcsec": 54.9,
+       "x": 6.95,
+       "y": 6.51,
+       "amplitude": 142.7128,
+       "chi2": 4349430.0873,
+       "requiredDepth": 4.0439,
+       "deltaChi2": 2035668.2451,
+       "expectedCentroidShift": [
+        -0.0011,
+        -0.0019
+       ],
+       "centroidZ": 1221.9172
+      },
+      {
+       "tic": 191402141,
+       "target": false,
+       "tmag": 16.4618,
+       "sepArcsec": 59.7,
+       "x": 6.09,
+       "y": 10.29,
+       "amplitude": -154.7656,
+       "chi2": 4352195.5012,
+       "requiredDepth": -4.3645,
+       "deltaChi2": 2038433.6591,
+       "expectedCentroidShift": [
+        0.0024,
+        -0.0017
+       ],
+       "centroidZ": 1199.6334
+      },
+      {
+       "tic": 191456958,
+       "target": false,
+       "tmag": 16.4824,
+       "sepArcsec": 74.7,
+       "x": 9.08,
+       "y": 12.33,
+       "amplitude": 151.3918,
+       "chi2": 4369034.8265,
+       "requiredDepth": 4.3511,
+       "deltaChi2": 2055272.9843,
+       "expectedCentroidShift": [
+        0.0,
+        0.0001
+       ],
+       "centroidZ": 1223.7793
+      },
+      {
+       "tic": 191457015,
+       "target": false,
+       "tmag": 15.6186,
+       "sepArcsec": 116.6,
+       "x": 7.21,
+       "y": 14.35,
+       "amplitude": -1231.0248,
+       "chi2": 4378302.7346,
+       "requiredDepth": -15.9677,
+       "deltaChi2": 2064540.8925,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4726
+      },
+      {
+       "tic": 191402227,
+       "target": false,
+       "tmag": 16.0028,
+       "sepArcsec": 73.8,
+       "x": 7.9,
+       "y": 5.08,
+       "amplitude": 81.0965,
+       "chi2": 4379897.1673,
+       "requiredDepth": 1.4985,
+       "deltaChi2": 2066135.3251,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0002
+       ],
+       "centroidZ": 1222.7357
+      },
+      {
+       "tic": 191457026,
+       "target": false,
+       "tmag": 16.3779,
+       "sepArcsec": 130.2,
+       "x": 7.66,
+       "y": 15.13,
+       "amplitude": -10025.4911,
+       "chi2": 4380931.4434,
+       "requiredDepth": -261.6983,
+       "deltaChi2": 2067169.6012,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191456901,
+       "target": false,
+       "tmag": 16.441,
+       "sepArcsec": 67.1,
+       "x": 11.69,
+       "y": 9.36,
+       "amplitude": 77.037,
+       "chi2": 4385795.1769,
+       "requiredDepth": 2.1313,
+       "deltaChi2": 2072033.3348,
+       "expectedCentroidShift": [
+        0.0002,
+        0.0
+       ],
+       "centroidZ": 1221.9217
+      },
+      {
+       "tic": 191402131,
+       "target": false,
+       "tmag": 16.6021,
+       "sepArcsec": 73.5,
+       "x": 5.59,
+       "y": 10.76,
+       "amplitude": -79.7739,
+       "chi2": 4388796.0766,
+       "requiredDepth": -2.56,
+       "deltaChi2": 2075034.2345,
+       "expectedCentroidShift": [
+        0.0003,
+        -0.0003
+       ],
+       "centroidZ": 1220.1984
+      },
+      {
+       "tic": 191456962,
+       "target": false,
+       "tmag": 16.3888,
+       "sepArcsec": 86.7,
+       "x": 9.7,
+       "y": 12.84,
+       "amplitude": 64.475,
+       "chi2": 4390507.2849,
+       "requiredDepth": 1.7,
+       "deltaChi2": 2076745.4428,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4809
+      },
+      {
+       "tic": 191456954,
+       "target": false,
+       "tmag": 15.6014,
+       "sepArcsec": 63.7,
+       "x": 8.47,
+       "y": 11.87,
+       "amplitude": 121.0671,
+       "chi2": 4392103.6566,
+       "requiredDepth": 1.5457,
+       "deltaChi2": 2078341.8145,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0003
+       ],
+       "centroidZ": 1225.3784
+      },
+      {
+       "tic": 191457002,
+       "target": false,
+       "tmag": 13.5767,
+       "sepArcsec": 101.3,
+       "x": 6.72,
+       "y": 13.39,
+       "amplitude": -187.8332,
+       "chi2": 4392749.0205,
+       "requiredDepth": -0.3715,
+       "deltaChi2": 2078987.1784,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4626
+      },
+      {
+       "tic": 191402068,
+       "target": false,
+       "tmag": 17.4723,
+       "sepArcsec": 131.1,
+       "x": 5.49,
+       "y": 14.44,
+       "amplitude": -769.6928,
+       "chi2": 4396156.6831,
+       "requiredDepth": -55.0519,
+       "deltaChi2": 2082394.841,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191456956,
+       "target": false,
+       "tmag": 15.1578,
+       "sepArcsec": 97.7,
+       "x": 10.61,
+       "y": 13.06,
+       "amplitude": 52.2965,
+       "chi2": 4396309.2846,
+       "requiredDepth": 0.4437,
+       "deltaChi2": 2082547.4424,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4733
+      },
+      {
+       "tic": 191456951,
+       "target": false,
+       "tmag": 15.9565,
+       "sepArcsec": 97.5,
+       "x": 10.9,
+       "y": 12.89,
+       "amplitude": 55.064,
+       "chi2": 4396752.3742,
+       "requiredDepth": 0.975,
+       "deltaChi2": 2082990.532,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4733
+      },
+      {
+       "tic": 191456980,
+       "target": false,
+       "tmag": 17.3512,
+       "sepArcsec": 101.4,
+       "x": 9.6,
+       "y": 13.62,
+       "amplitude": 73.0968,
+       "chi2": 4396809.9724,
+       "requiredDepth": 4.6764,
+       "deltaChi2": 2083048.1302,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4732
+      },
+      {
+       "tic": 191456876,
+       "target": false,
+       "tmag": 16.4383,
+       "sepArcsec": 97.8,
+       "x": 13.21,
+       "y": 8.02,
+       "amplitude": 47.358,
+       "chi2": 4396992.6169,
+       "requiredDepth": 1.3069,
+       "deltaChi2": 2083230.7748,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4669
+      },
+      {
+       "tic": 191456976,
+       "target": false,
+       "tmag": 14.8307,
+       "sepArcsec": 107.5,
+       "x": 10.09,
+       "y": 13.8,
+       "amplitude": 72.7194,
+       "chi2": 4397781.9428,
+       "requiredDepth": 0.4565,
+       "deltaChi2": 2084020.1006,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 826125006,
+       "target": false,
+       "tmag": 16.95,
+       "sepArcsec": 109.0,
+       "x": 10.06,
+       "y": 13.88,
+       "amplitude": 79.8961,
+       "chi2": 4397999.6014,
+       "requiredDepth": 3.5323,
+       "deltaChi2": 2084237.7592,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456887,
+       "target": false,
+       "tmag": 13.1645,
+       "sepArcsec": 124.8,
+       "x": 14.45,
+       "y": 9.86,
+       "amplitude": -244.0125,
+       "chi2": 4398635.1939,
+       "requiredDepth": -0.3302,
+       "deltaChi2": 2084873.3518,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456988,
+       "target": false,
+       "tmag": 17.0711,
+       "sepArcsec": 93.3,
+       "x": 8.46,
+       "y": 13.37,
+       "amplitude": 144.6975,
+       "chi2": 4399016.0095,
+       "requiredDepth": 7.1521,
+       "deltaChi2": 2085254.1673,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4796
+      },
+      {
+       "tic": 191456984,
+       "target": false,
+       "tmag": 17.6514,
+       "sepArcsec": 123.6,
+       "x": 10.79,
+       "y": 14.39,
+       "amplitude": 197.8006,
+       "chi2": 4399058.6809,
+       "requiredDepth": 16.6849,
+       "deltaChi2": 2085296.8388,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402230,
+       "target": false,
+       "tmag": 17.399,
+       "sepArcsec": 86.3,
+       "x": 7.74,
+       "y": 4.47,
+       "amplitude": 39.2156,
+       "chi2": 4399189.2418,
+       "requiredDepth": 2.6218,
+       "deltaChi2": 2085427.3996,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4305
+      },
+      {
+       "tic": 191402127,
+       "target": false,
+       "tmag": 14.6333,
+       "sepArcsec": 80.8,
+       "x": 5.06,
+       "y": 10.56,
+       "amplitude": -42.8752,
+       "chi2": 4399737.3582,
+       "requiredDepth": -0.2244,
+       "deltaChi2": 2085975.5161,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0
+       ],
+       "centroidZ": 1222.8737
+      },
+      {
+       "tic": 191456945,
+       "target": false,
+       "tmag": 17.7392,
+       "sepArcsec": 121.5,
+       "x": 12.37,
+       "y": 13.26,
+       "amplitude": 154.5125,
+       "chi2": 4399923.8993,
+       "requiredDepth": 14.1312,
+       "deltaChi2": 2086162.0571,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456959,
+       "target": false,
+       "tmag": 17.62,
+       "sepArcsec": 118.5,
+       "x": 11.53,
+       "y": 13.71,
+       "amplitude": 99.1828,
+       "chi2": 4400208.6551,
+       "requiredDepth": 8.1278,
+       "deltaChi2": 2086446.8129,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456950,
+       "target": false,
+       "tmag": 13.1589,
+       "sepArcsec": 130.3,
+       "x": 12.51,
+       "y": 13.71,
+       "amplitude": 349.3395,
+       "chi2": 4400250.9243,
+       "requiredDepth": 0.4703,
+       "deltaChi2": 2086489.0822,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191457004,
+       "target": false,
+       "tmag": 17.5434,
+       "sepArcsec": 127.8,
+       "x": 9.57,
+       "y": 14.97,
+       "amplitude": 743.2779,
+       "chi2": 4400293.0982,
+       "requiredDepth": 56.7605,
+       "deltaChi2": 2086531.2561,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456941,
+       "target": false,
+       "tmag": 17.7818,
+       "sepArcsec": 82.6,
+       "x": 10.68,
+       "y": 12.15,
+       "amplitude": 44.1348,
+       "chi2": 4400559.1318,
+       "requiredDepth": 4.1979,
+       "deltaChi2": 2086797.2896,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4791
+      },
+      {
+       "tic": 191456939,
+       "target": false,
+       "tmag": 17.5495,
+       "sepArcsec": 121.6,
+       "x": 12.67,
+       "y": 12.98,
+       "amplitude": 134.4591,
+       "chi2": 4401172.5761,
+       "requiredDepth": 10.3258,
+       "deltaChi2": 2087410.734,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456891,
+       "target": false,
+       "tmag": 14.2678,
+       "sepArcsec": 108.3,
+       "x": 13.66,
+       "y": 9.76,
+       "amplitude": -56.0655,
+       "chi2": 4401425.9363,
+       "requiredDepth": -0.2096,
+       "deltaChi2": 2087664.0942,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4733
+      },
+      {
+       "tic": 191457001,
+       "target": false,
+       "tmag": 15.6681,
+       "sepArcsec": 116.9,
+       "x": 8.99,
+       "y": 14.5,
+       "amplitude": 302.9163,
+       "chi2": 4402231.9194,
+       "requiredDepth": 4.1124,
+       "deltaChi2": 2088470.0772,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402159,
+       "target": false,
+       "tmag": 16.8358,
+       "sepArcsec": 62.6,
+       "x": 5.52,
+       "y": 8.52,
+       "amplitude": -31.8313,
+       "chi2": 4402846.193,
+       "requiredDepth": -1.2668,
+       "deltaChi2": 2089084.3508,
+       "expectedCentroidShift": [
+        0.0003,
+        0.0
+       ],
+       "centroidZ": 1221.7665
+      },
+      {
+       "tic": 191402243,
+       "target": false,
+       "tmag": 17.0877,
+       "sepArcsec": 85.1,
+       "x": 9.85,
+       "y": 4.66,
+       "amplitude": 22.215,
+       "chi2": 4403316.3944,
+       "requiredDepth": 1.115,
+       "deltaChi2": 2089554.5523,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4291
+      },
+      {
+       "tic": 191402216,
+       "target": false,
+       "tmag": 16.8004,
+       "sepArcsec": 88.1,
+       "x": 6.41,
+       "y": 4.9,
+       "amplitude": 22.8257,
+       "chi2": 4403351.4966,
+       "requiredDepth": 0.8793,
+       "deltaChi2": 2089589.6545,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4633
+      },
+      {
+       "tic": 191402198,
+       "target": false,
+       "tmag": 16.8362,
+       "sepArcsec": 85.8,
+       "x": 5.57,
+       "y": 5.71,
+       "amplitude": 23.0922,
+       "chi2": 4403436.169,
+       "requiredDepth": 0.9193,
+       "deltaChi2": 2089674.3269,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4777
+      },
+      {
+       "tic": 191456982,
+       "target": false,
+       "tmag": 11.6015,
+       "sepArcsec": 84.6,
+       "x": 7.95,
+       "y": 12.87,
+       "amplitude": 99.5034,
+       "chi2": 4403467.8157,
+       "requiredDepth": 0.0319,
+       "deltaChi2": 2089705.9736,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.5381
+      },
+      {
+       "tic": 191456911,
+       "target": false,
+       "tmag": 16.9611,
+       "sepArcsec": 52.7,
+       "x": 10.91,
+       "y": 9.62,
+       "amplitude": 36.0328,
+       "chi2": 4404018.2933,
+       "requiredDepth": 1.6094,
+       "deltaChi2": 2090256.4512,
+       "expectedCentroidShift": [
+        0.0004,
+        0.0001
+       ],
+       "centroidZ": 1221.1358
+      },
+      {
+       "tic": 191456960,
+       "target": false,
+       "tmag": 14.0452,
+       "sepArcsec": 64.2,
+       "x": 7.7,
+       "y": 11.79,
+       "amplitude": -52.7194,
+       "chi2": 4404166.248,
+       "requiredDepth": -0.1605,
+       "deltaChi2": 2090404.4059,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0002
+       ],
+       "centroidZ": 1221.9007
+      },
+      {
+       "tic": 191456929,
+       "target": false,
+       "tmag": 15.5213,
+       "sepArcsec": 111.2,
+       "x": 12.78,
+       "y": 11.91,
+       "amplitude": 44.2056,
+       "chi2": 4404437.099,
+       "requiredDepth": 0.5242,
+       "deltaChi2": 2090675.2569,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191457012,
+       "target": false,
+       "tmag": 17.8113,
+       "sepArcsec": 128.6,
+       "x": 8.81,
+       "y": 15.1,
+       "amplitude": 1146.5432,
+       "chi2": 4404527.6397,
+       "requiredDepth": 112.0587,
+       "deltaChi2": 2090765.7975,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456925,
+       "target": false,
+       "tmag": 17.487,
+       "sepArcsec": 126.5,
+       "x": 13.58,
+       "y": 12.23,
+       "amplitude": 183.9344,
+       "chi2": 4404555.5584,
+       "requiredDepth": 13.3352,
+       "deltaChi2": 2090793.7163,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402090,
+       "target": false,
+       "tmag": 13.5515,
+       "sepArcsec": 105.0,
+       "x": 5.67,
+       "y": 13.03,
+       "amplitude": -46.3723,
+       "chi2": 4404590.9831,
+       "requiredDepth": -0.0896,
+       "deltaChi2": 2090829.1409,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4693
+      },
+      {
+       "tic": 191402193,
+       "target": false,
+       "tmag": 15.6143,
+       "sepArcsec": 104.2,
+       "x": 4.62,
+       "y": 5.44,
+       "amplitude": 29.719,
+       "chi2": 4404714.9344,
+       "requiredDepth": 0.384,
+       "deltaChi2": 2090953.0923,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4733
+      },
+      {
+       "tic": 191402233,
+       "target": false,
+       "tmag": 17.5493,
+       "sepArcsec": 108.6,
+       "x": 6.66,
+       "y": 3.64,
+       "amplitude": 24.3277,
+       "chi2": 4404785.9701,
+       "requiredDepth": 1.8679,
+       "deltaChi2": 2091024.1279,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4728
+      },
+      {
+       "tic": 191402115,
+       "target": false,
+       "tmag": 17.3636,
+       "sepArcsec": 94.9,
+       "x": 4.75,
+       "y": 11.39,
+       "amplitude": -23.5204,
+       "chi2": 4404809.9016,
+       "requiredDepth": -1.522,
+       "deltaChi2": 2091048.0595,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4368
+      },
+      {
+       "tic": 191402224,
+       "target": false,
+       "tmag": 17.401,
+       "sepArcsec": 99.6,
+       "x": 6.15,
+       "y": 4.39,
+       "amplitude": 20.3224,
+       "chi2": 4404848.7347,
+       "requiredDepth": 1.3612,
+       "deltaChi2": 2091086.8926,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4722
+      },
+      {
+       "tic": 191456885,
+       "target": false,
+       "tmag": 14.9319,
+       "sepArcsec": 108.1,
+       "x": 13.72,
+       "y": 9.33,
+       "amplitude": -30.2393,
+       "chi2": 4404982.533,
+       "requiredDepth": -0.2084,
+       "deltaChi2": 2091220.6909,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4731
+      },
+      {
+       "tic": 191402160,
+       "target": false,
+       "tmag": 17.4492,
+       "sepArcsec": 66.9,
+       "x": 5.33,
+       "y": 8.25,
+       "amplitude": -18.0818,
+       "chi2": 4405046.165,
+       "requiredDepth": -1.2661,
+       "deltaChi2": 2091284.3229,
+       "expectedCentroidShift": [
+        0.0001,
+        0.0
+       ],
+       "centroidZ": 1222.9373
+      },
+      {
+       "tic": 191402112,
+       "target": false,
+       "tmag": 16.9058,
+       "sepArcsec": 92.8,
+       "x": 5.07,
+       "y": 11.65,
+       "amplitude": -21.9117,
+       "chi2": 4405169.8806,
+       "requiredDepth": -0.9301,
+       "deltaChi2": 2091408.0385,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4237
+      },
+      {
+       "tic": 191456999,
+       "target": false,
+       "tmag": 16.2524,
+       "sepArcsec": 103.9,
+       "x": 8.09,
+       "y": 13.86,
+       "amplitude": -125.2078,
+       "chi2": 4405191.4789,
+       "requiredDepth": -2.9116,
+       "deltaChi2": 2091429.6368,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4724
+      },
+      {
+       "tic": 191402195,
+       "target": false,
+       "tmag": 17.4654,
+       "sepArcsec": 125.8,
+       "x": 3.68,
+       "y": 4.94,
+       "amplitude": 145.1848,
+       "chi2": 4405274.1281,
+       "requiredDepth": 10.3185,
+       "deltaChi2": 2091512.2859,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402166,
+       "target": false,
+       "tmag": 17.5434,
+       "sepArcsec": 58.2,
+       "x": 5.82,
+       "y": 7.97,
+       "amplitude": -18.9758,
+       "chi2": 4405329.3154,
+       "requiredDepth": -1.4491,
+       "deltaChi2": 2091567.4732,
+       "expectedCentroidShift": [
+        0.0002,
+        0.0001
+       ],
+       "centroidZ": 1222.2385
+      },
+      {
+       "tic": 191456828,
+       "target": false,
+       "tmag": 16.7369,
+       "sepArcsec": 120.4,
+       "x": 12.45,
+       "y": 4.23,
+       "amplitude": -92.7741,
+       "chi2": 4405488.245,
+       "requiredDepth": -3.3707,
+       "deltaChi2": 2091726.4028,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456829,
+       "target": false,
+       "tmag": 16.2459,
+       "sepArcsec": 119.1,
+       "x": 12.26,
+       "y": 4.16,
+       "amplitude": -70.2552,
+       "chi2": 4405530.1879,
+       "requiredDepth": -1.624,
+       "deltaChi2": 2091768.3458,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456944,
+       "target": false,
+       "tmag": 16.9471,
+       "sepArcsec": 56.2,
+       "x": 8.91,
+       "y": 11.47,
+       "amplitude": 17.2269,
+       "chi2": 4405825.263,
+       "requiredDepth": 0.7596,
+       "deltaChi2": 2092063.4208,
+       "expectedCentroidShift": [
+        0.0,
+        0.0001
+       ],
+       "centroidZ": 1223.9343
+      },
+      {
+       "tic": 191402190,
+       "target": false,
+       "tmag": 16.6779,
+       "sepArcsec": 131.4,
+       "x": 3.24,
+       "y": 5.1,
+       "amplitude": 202.406,
+       "chi2": 4405830.1867,
+       "requiredDepth": 6.965,
+       "deltaChi2": 2092068.3446,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456838,
+       "target": false,
+       "tmag": 15.6154,
+       "sepArcsec": 106.2,
+       "x": 11.42,
+       "y": 4.29,
+       "amplitude": -14.0134,
+       "chi2": 4405998.0095,
+       "requiredDepth": -0.1812,
+       "deltaChi2": 2092236.1673,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4731
+      },
+      {
+       "tic": 191456923,
+       "target": false,
+       "tmag": 17.4842,
+       "sepArcsec": 79.4,
+       "x": 11.67,
+       "y": 10.96,
+       "amplitude": -8.5761,
+       "chi2": 4406099.2534,
+       "requiredDepth": -0.6202,
+       "deltaChi2": 2092337.4112,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4811
+      },
+      {
+       "tic": 191456850,
+       "target": false,
+       "tmag": 16.6636,
+       "sepArcsec": 109.9,
+       "x": 13.21,
+       "y": 6.06,
+       "amplitude": 17.6089,
+       "chi2": 4406103.3665,
+       "requiredDepth": 0.598,
+       "deltaChi2": 2092341.5244,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4728
+      },
+      {
+       "tic": 191402151,
+       "target": false,
+       "tmag": 17.6201,
+       "sepArcsec": 126.7,
+       "x": 2.46,
+       "y": 7.93,
+       "amplitude": -54.6436,
+       "chi2": 4406107.0222,
+       "requiredDepth": -4.4783,
+       "deltaChi2": 2092345.1801,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402171,
+       "target": false,
+       "tmag": 12.3959,
+       "sepArcsec": 133.6,
+       "x": 2.61,
+       "y": 6.08,
+       "amplitude": -103.9336,
+       "chi2": 4406116.8058,
+       "requiredDepth": -0.0693,
+       "deltaChi2": 2092354.9636,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402106,
+       "target": false,
+       "tmag": 17.436,
+       "sepArcsec": 92.5,
+       "x": 5.46,
+       "y": 12.05,
+       "amplitude": -9.6032,
+       "chi2": 4406167.6283,
+       "requiredDepth": -0.6643,
+       "deltaChi2": 2092405.7861,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4536
+      },
+      {
+       "tic": 191456844,
+       "target": false,
+       "tmag": 17.4852,
+       "sepArcsec": 116.3,
+       "x": 13.55,
+       "y": 6.06,
+       "amplitude": 19.4751,
+       "chi2": 4406189.7194,
+       "requiredDepth": 1.4096,
+       "deltaChi2": 2092427.8772,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191402119,
+       "target": false,
+       "tmag": 16.1255,
+       "sepArcsec": 131.1,
+       "x": 2.26,
+       "y": 9.75,
+       "amplitude": 60.2897,
+       "chi2": 4406190.7873,
+       "requiredDepth": 1.2473,
+       "deltaChi2": 2092428.9451,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402183,
+       "target": false,
+       "tmag": 17.4424,
+       "sepArcsec": 119.5,
+       "x": 3.49,
+       "y": 5.81,
+       "amplitude": 24.5709,
+       "chi2": 4406237.6882,
+       "requiredDepth": 1.7097,
+       "deltaChi2": 2092475.846,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456842,
+       "target": false,
+       "tmag": 16.5221,
+       "sepArcsec": 102.9,
+       "x": 12.22,
+       "y": 5.23,
+       "amplitude": -9.9729,
+       "chi2": 4406242.8791,
+       "requiredDepth": -0.2973,
+       "deltaChi2": 2092481.0369,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4732
+      },
+      {
+       "tic": 191402122,
+       "target": false,
+       "tmag": 17.2018,
+       "sepArcsec": 116.2,
+       "x": 2.99,
+       "y": 9.63,
+       "amplitude": 11.4316,
+       "chi2": 4406250.4502,
+       "requiredDepth": 0.6373,
+       "deltaChi2": 2092488.608,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402124,
+       "target": false,
+       "tmag": 16.8815,
+       "sepArcsec": 127.8,
+       "x": 2.38,
+       "y": 9.28,
+       "amplitude": 34.4941,
+       "chi2": 4406255.198,
+       "requiredDepth": 1.4318,
+       "deltaChi2": 2092493.3558,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402097,
+       "target": false,
+       "tmag": 16.6505,
+       "sepArcsec": 133.7,
+       "x": 2.51,
+       "y": 11.13,
+       "amplitude": 31.2701,
+       "chi2": 4406278.4508,
+       "requiredDepth": 1.0492,
+       "deltaChi2": 2092516.6087,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456878,
+       "target": false,
+       "tmag": 16.5474,
+       "sepArcsec": 120.3,
+       "x": 14.36,
+       "y": 8.67,
+       "amplitude": 18.4286,
+       "chi2": 4406289.9231,
+       "requiredDepth": 0.5623,
+       "deltaChi2": 2092528.081,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191456993,
+       "target": false,
+       "tmag": 14.5267,
+       "sepArcsec": 92.8,
+       "x": 8.02,
+       "y": 13.29,
+       "amplitude": 19.3392,
+       "chi2": 4406296.865,
+       "requiredDepth": 0.0918,
+       "deltaChi2": 2092535.0229,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4747
+      },
+      {
+       "tic": 191456845,
+       "target": false,
+       "tmag": 17.757,
+       "sepArcsec": 95.0,
+       "x": 11.33,
+       "y": 4.91,
+       "amplitude": -4.0155,
+       "chi2": 4406300.199,
+       "requiredDepth": -0.3733,
+       "deltaChi2": 2092538.3568,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4737
+      },
+      {
+       "tic": 191457006,
+       "target": false,
+       "tmag": 16.9328,
+       "sepArcsec": 115.9,
+       "x": 8.45,
+       "y": 14.47,
+       "amplitude": 59.342,
+       "chi2": 4406311.894,
+       "requiredDepth": 2.5824,
+       "deltaChi2": 2092550.0519,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402100,
+       "target": false,
+       "tmag": 17.8461,
+       "sepArcsec": 97.3,
+       "x": 5.34,
+       "y": 12.28,
+       "amplitude": -5.5655,
+       "chi2": 4406315.7724,
+       "requiredDepth": -0.5617,
+       "deltaChi2": 2092553.9303,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4688
+      },
+      {
+       "tic": 191402167,
+       "target": false,
+       "tmag": 15.2008,
+       "sepArcsec": 94.4,
+       "x": 4.25,
+       "y": 7.1,
+       "amplitude": -4.0797,
+       "chi2": 4406325.6119,
+       "requiredDepth": -0.036,
+       "deltaChi2": 2092563.7698,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4719
+      },
+      {
+       "tic": 191402095,
+       "target": false,
+       "tmag": 16.7778,
+       "sepArcsec": 114.6,
+       "x": 3.99,
+       "y": 11.98,
+       "amplitude": -6.1922,
+       "chi2": 4406339.0235,
+       "requiredDepth": -0.2336,
+       "deltaChi2": 2092577.1813,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4728
+      },
+      {
+       "tic": 191402108,
+       "target": false,
+       "tmag": 16.7305,
+       "sepArcsec": 118.2,
+       "x": 3.2,
+       "y": 10.85,
+       "amplitude": 4.9653,
+       "chi2": 4406343.3098,
+       "requiredDepth": 0.1793,
+       "deltaChi2": 2092581.4677,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402093,
+       "target": false,
+       "tmag": 17.6232,
+       "sepArcsec": 107.0,
+       "x": 4.88,
+       "y": 12.47,
+       "amplitude": -5.0659,
+       "chi2": 4406344.3775,
+       "requiredDepth": -0.4164,
+       "deltaChi2": 2092582.5354,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4724
+      },
+      {
+       "tic": 191402168,
+       "target": false,
+       "tmag": 16.2025,
+       "sepArcsec": 71.9,
+       "x": 5.23,
+       "y": 7.59,
+       "amplitude": -2.2712,
+       "chi2": 4406352.0158,
+       "requiredDepth": -0.0504,
+       "deltaChi2": 2092590.1736,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.444
+      },
+      {
+       "tic": 191402088,
+       "target": false,
+       "tmag": 17.5212,
+       "sepArcsec": 113.0,
+       "x": 4.46,
+       "y": 12.47,
+       "amplitude": -4.7659,
+       "chi2": 4406356.935,
+       "requiredDepth": -0.3566,
+       "deltaChi2": 2092595.0928,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4728
+      },
+      {
+       "tic": 191402081,
+       "target": false,
+       "tmag": 16.1112,
+       "sepArcsec": 129.3,
+       "x": 3.44,
+       "y": 12.46,
+       "amplitude": 12.6598,
+       "chi2": 4406357.9241,
+       "requiredDepth": 0.2585,
+       "deltaChi2": 2092596.0819,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      },
+      {
+       "tic": 191402263,
+       "target": false,
+       "tmag": 16.8733,
+       "sepArcsec": 107.7,
+       "x": 10.6,
+       "y": 3.75,
+       "amplitude": 1.3548,
+       "chi2": 4406367.37,
+       "requiredDepth": 0.0558,
+       "deltaChi2": 2092605.5278,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 826118409,
+       "target": false,
+       "tmag": 16.3501,
+       "sepArcsec": 52.6,
+       "x": 10.86,
+       "y": 9.73,
+       "amplitude": 1.112,
+       "chi2": 4406369.4552,
+       "requiredDepth": 0.0283,
+       "deltaChi2": 2092607.613,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4069
+      },
+      {
+       "tic": 191456914,
+       "target": false,
+       "tmag": 16.3501,
+       "sepArcsec": 52.7,
+       "x": 10.86,
+       "y": 9.73,
+       "amplitude": 1.112,
+       "chi2": 4406369.4552,
+       "requiredDepth": 0.0283,
+       "deltaChi2": 2092607.613,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 1223.4069
+      },
+      {
+       "tic": 191402257,
+       "target": false,
+       "tmag": 17.6298,
+       "sepArcsec": 99.6,
+       "x": 10.68,
+       "y": 4.23,
+       "amplitude": 0.5707,
+       "chi2": 4406370.4799,
+       "requiredDepth": 0.0472,
+       "deltaChi2": 2092608.6377,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191456851,
+       "target": false,
+       "tmag": 15.8373,
+       "sepArcsec": 95.9,
+       "x": 11.93,
+       "y": 5.43,
+       "amplitude": 0.5181,
+       "chi2": 4406371.1033,
+       "requiredDepth": 0.0082,
+       "deltaChi2": 2092609.2611,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 1223.4729
+      },
+      {
+       "tic": 191402080,
+       "target": false,
+       "tmag": 16.7394,
+       "sepArcsec": 125.3,
+       "x": 3.89,
+       "y": 12.73,
+       "amplitude": 1.0896,
+       "chi2": 4406371.6349,
+       "requiredDepth": 0.0397,
+       "deltaChi2": 2092609.7928,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 1223.473
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": false,
+     "spoc2min": null,
+     "robustSnr": 60.971,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: ADJACENT_TO_GAP, POINTING_SHIFT",
+     "figure": "data/hz-deep-search/pixel/TIC_191402176_2266.02.png"
+    }
+   ],
+   "mainVerdict": "SYSTEMATIC_SUSPECT"
+  },
+  {
+   "tic": 20704268,
+   "star": {
+    "tmag": 9.879,
+    "teff": 4800.0,
+    "radius": 0.6883,
+    "contratio": 0.0682,
+    "gaia": "437251280170280064"
+   },
+   "reviewClass": "SINGLE_TRANSIT_CANDIDATE",
+   "reviewThreshold": 7.41,
+   "neighboursInScene": 179,
+   "events": [
+    {
+     "time": 1791.6438,
+     "durationHours": 9.43,
+     "reviewSnrRed": 7.77,
+     "reviewDepthPpm": 791.1,
+     "sector": 18,
+     "camera": 1,
+     "ccd": 1,
+     "coreCadences": 15,
+     "controlWindows": 75,
+     "flags": [
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE",
+      "POINTING_SHIFT",
+      "OTHER_STARS_DIP",
+      "SPOC_CENTROID_SHIFT"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 16197.58,
+      "dx": 0.06,
+      "dy": -0.202,
+      "sigma": 0.729,
+      "background": 143.231
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 35212.2838,
+       "errorPpm": 1137.2957,
+       "snr": 30.9614,
+       "targetFluxFraction": 0.9809,
+       "controlFalseAlarmFraction": 0.0267
+      },
+      "r1.5": {
+       "depthPpm": -20317.1818,
+       "errorPpm": 828.6598,
+       "snr": -24.5181,
+       "targetFluxFraction": 0.9707,
+       "controlFalseAlarmFraction": 0.9733
+      },
+      "r2": {
+       "depthPpm": -6648.3571,
+       "errorPpm": 343.1553,
+       "snr": -19.3742,
+       "targetFluxFraction": 0.9318,
+       "controlFalseAlarmFraction": 0.9733
+      },
+      "r2.5": {
+       "depthPpm": -14465.7152,
+       "errorPpm": 260.7654,
+       "snr": -55.4741,
+       "targetFluxFraction": 0.91,
+       "controlFalseAlarmFraction": 0.9733
+      }
+     },
+     "ffiSnr": -24.5181,
+     "differenceFit": {
+      "x": 8.5228,
+      "y": 6.1043,
+      "targetX": 8.3035,
+      "targetY": 8.2416,
+      "offsetPixels": 2.1485,
+      "offsetArcsec": 45.1188,
+      "offsetSigma": 31.9895,
+      "positionErrorPixels": [
+       0.0537,
+       0.0674
+      ],
+      "halves": [
+       [
+        8.547,
+        6.0342
+       ],
+       [
+        8.4849,
+        6.0454
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0083,
+       0.1326
+      ],
+      "error": [
+       0.0003,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 25.7379,
+      "y": 122.2287
+     },
+     "gap": {
+      "nearestEdgeHours": 6.072,
+      "gapsHours": [
+       7.0002
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": -9792.0008,
+      "snr": -49.8472,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 425931.0556,
+      "chi2WithJitter": 32410.6245,
+      "jitterShare": 0.9239
+     },
+     "gapMatched": {
+      "n": 1,
+      "eventDepthR25Ppm": -14465.7152,
+      "eventJitterDepthPpm": -9792.0008,
+      "controls": [
+       {
+        "time": 1803.7273,
+        "depthR25Ppm": -50.3379,
+        "jitterDepthPpm": 224.8363
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 0.0
+     },
+     "otherStars": [
+      {
+       "tic": 20704292,
+       "tmag": 12.177,
+       "depthPpm": 9553.4161,
+       "snr": 10.08
+      }
+     ],
+     "sources": [
+      {
+       "tic": 20704263,
+       "target": false,
+       "tmag": 16.3427,
+       "sepArcsec": 27.7,
+       "x": 7.57,
+       "y": 7.13,
+       "amplitude": -603.4407,
+       "chi2": 327804.6475,
+       "requiredDepth": -14.3438,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0169,
+        0.0236
+       ],
+       "centroidZ": 505.5184
+      },
+      {
+       "tic": 644471314,
+       "target": false,
+       "tmag": 17.5661,
+       "sepArcsec": 24.1,
+       "x": 9.46,
+       "y": 7.58,
+       "amplitude": -415.9663,
+       "chi2": 414287.9386,
+       "requiredDepth": -30.5104,
+       "deltaChi2": 86483.2912,
+       "expectedCentroidShift": [
+        -0.0144,
+        0.0081
+       ],
+       "centroidZ": 581.0717
+      },
+      {
+       "tic": 20704283,
+       "target": false,
+       "tmag": 13.4585,
+       "sepArcsec": 62.6,
+       "x": 7.7,
+       "y": 11.28,
+       "amplitude": 198.9275,
+       "chi2": 421117.9458,
+       "requiredDepth": 0.3319,
+       "deltaChi2": 93313.2983,
+       "expectedCentroidShift": [
+        -0.0002,
+        0.0017
+       ],
+       "centroidZ": 607.2262
+      },
+      {
+       "tic": 644471309,
+       "target": false,
+       "tmag": 17.2452,
+       "sepArcsec": 80.6,
+       "x": 6.66,
+       "y": 11.82,
+       "amplitude": 148.0704,
+       "chi2": 425388.3237,
+       "requiredDepth": 8.0816,
+       "deltaChi2": 97583.6762,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0001
+       ],
+       "centroidZ": 614.5869
+      },
+      {
+       "tic": 20704285,
+       "target": false,
+       "tmag": 15.7604,
+       "sepArcsec": 80.7,
+       "x": 6.77,
+       "y": 11.88,
+       "amplitude": 139.3669,
+       "chi2": 426112.5634,
+       "requiredDepth": 1.9376,
+       "deltaChi2": 98307.916,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0001
+       ],
+       "centroidZ": 614.5959
+      },
+      {
+       "tic": 644471308,
+       "target": false,
+       "tmag": 14.4762,
+       "sepArcsec": 39.2,
+       "x": 8.24,
+       "y": 10.18,
+       "amplitude": 383.7842,
+       "chi2": 427486.4645,
+       "requiredDepth": 1.635,
+       "deltaChi2": 99681.8171,
+       "expectedCentroidShift": [
+        0.0003,
+        0.0179
+       ],
+       "centroidZ": 532.1022
+      },
+      {
+       "tic": 20704279,
+       "target": false,
+       "tmag": 14.4762,
+       "sepArcsec": 39.6,
+       "x": 8.24,
+       "y": 10.18,
+       "amplitude": 383.7842,
+       "chi2": 427486.4645,
+       "requiredDepth": 1.635,
+       "deltaChi2": 99681.8171,
+       "expectedCentroidShift": [
+        0.0003,
+        0.0179
+       ],
+       "centroidZ": 532.1022
+      },
+      {
+       "tic": 644471307,
+       "target": false,
+       "tmag": 14.5834,
+       "sepArcsec": 40.1,
+       "x": 8.18,
+       "y": 10.21,
+       "amplitude": 366.3449,
+       "chi2": 428290.5667,
+       "requiredDepth": 1.7227,
+       "deltaChi2": 100485.9192,
+       "expectedCentroidShift": [
+        -0.0002,
+        0.0164
+       ],
+       "centroidZ": 538.8118
+      },
+      {
+       "tic": 20704268,
+       "target": true,
+       "tmag": 9.879,
+       "sepArcsec": 0.0,
+       "x": 8.3,
+       "y": 8.24,
+       "amplitude": -1360.385,
+       "chi2": 433269.0113,
+       "requiredDepth": -0.084,
+       "deltaChi2": 105464.3638,
+       "expectedCentroidShift": [
+        0.002,
+        0.0051
+       ],
+       "centroidZ": 590.8503
+      },
+      {
+       "tic": 20704260,
+       "target": false,
+       "tmag": 15.6348,
+       "sepArcsec": 52.3,
+       "x": 9.82,
+       "y": 5.97,
+       "amplitude": -97.5034,
+       "chi2": 436245.2811,
+       "requiredDepth": -1.2075,
+       "deltaChi2": 108440.6336,
+       "expectedCentroidShift": [
+        -0.0003,
+        0.0006
+       ],
+       "centroidZ": 612.2773
+      },
+      {
+       "tic": 644471311,
+       "target": false,
+       "tmag": 17.6011,
+       "sepArcsec": 25.8,
+       "x": 7.87,
+       "y": 9.35,
+       "amplitude": 542.8715,
+       "chi2": 438392.8247,
+       "requiredDepth": 41.1232,
+       "deltaChi2": 110588.1772,
+       "expectedCentroidShift": [
+        -0.0082,
+        0.0221
+       ],
+       "centroidZ": 514.2756
+      },
+      {
+       "tic": 20704276,
+       "target": false,
+       "tmag": 13.1191,
+       "sepArcsec": 29.5,
+       "x": 9.36,
+       "y": 9.38,
+       "amplitude": 425.2708,
+       "chi2": 440005.4428,
+       "requiredDepth": 0.5191,
+       "deltaChi2": 112200.7953,
+       "expectedCentroidShift": [
+        0.0151,
+        0.0156
+       ],
+       "centroidZ": 542.3342
+      },
+      {
+       "tic": 644471310,
+       "target": false,
+       "tmag": 17.6615,
+       "sepArcsec": 78.6,
+       "x": 11.85,
+       "y": 10.09,
+       "amplitude": -158.6077,
+       "chi2": 441956.6264,
+       "requiredDepth": -12.7021,
+       "deltaChi2": 114151.9789,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0
+       ],
+       "centroidZ": 615.1023
+      },
+      {
+       "tic": 20704267,
+       "target": false,
+       "tmag": 16.7436,
+       "sepArcsec": 110.1,
+       "x": 3.34,
+       "y": 9.81,
+       "amplitude": -134.8169,
+       "chi2": 449910.667,
+       "requiredDepth": -4.6359,
+       "deltaChi2": 122106.0195,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704291,
+       "target": false,
+       "tmag": 17.2915,
+       "sepArcsec": 123.4,
+       "x": 4.88,
+       "y": 13.19,
+       "amplitude": 1117.2807,
+       "chi2": 450006.7444,
+       "requiredDepth": 63.6374,
+       "deltaChi2": 122202.0969,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704286,
+       "target": false,
+       "tmag": 16.9987,
+       "sepArcsec": 56.5,
+       "x": 9.53,
+       "y": 10.86,
+       "amplitude": 94.5291,
+       "chi2": 450335.493,
+       "requiredDepth": 4.1115,
+       "deltaChi2": 122530.8455,
+       "expectedCentroidShift": [
+        0.0006,
+        0.0014
+       ],
+       "centroidZ": 608.4347
+      },
+      {
+       "tic": 20704272,
+       "target": false,
+       "tmag": 13.7295,
+       "sepArcsec": 112.3,
+       "x": 3.71,
+       "y": 10.98,
+       "amplitude": -239.9854,
+       "chi2": 451079.6527,
+       "requiredDepth": -0.514,
+       "deltaChi2": 123275.0052,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 644471248,
+       "target": false,
+       "tmag": 17.7627,
+       "sepArcsec": 104.6,
+       "x": 6.53,
+       "y": 13.09,
+       "amplitude": 84.3173,
+       "chi2": 451628.5963,
+       "requiredDepth": 7.4122,
+       "deltaChi2": 123823.9489,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8882
+      },
+      {
+       "tic": 20704288,
+       "target": false,
+       "tmag": 17.2722,
+       "sepArcsec": 60.7,
+       "x": 9.64,
+       "y": 11.04,
+       "amplitude": 77.4259,
+       "chi2": 451901.7549,
+       "requiredDepth": 4.3323,
+       "deltaChi2": 124097.1074,
+       "expectedCentroidShift": [
+        0.0003,
+        0.0007
+       ],
+       "centroidZ": 611.4143
+      },
+      {
+       "tic": 20704281,
+       "target": false,
+       "tmag": 17.5511,
+       "sepArcsec": 126.0,
+       "x": 3.87,
+       "y": 12.4,
+       "amplitude": 2510.9001,
+       "chi2": 452259.3013,
+       "requiredDepth": 181.6433,
+       "deltaChi2": 124454.6538,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704278,
+       "target": false,
+       "tmag": 16.4135,
+       "sepArcsec": 76.8,
+       "x": 12.18,
+       "y": 8.71,
+       "amplitude": -51.2139,
+       "chi2": 453862.7348,
+       "requiredDepth": -1.2994,
+       "deltaChi2": 126058.0874,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 614.9262
+      },
+      {
+       "tic": 20704294,
+       "target": false,
+       "tmag": 15.0725,
+       "sepArcsec": 106.4,
+       "x": 7.09,
+       "y": 13.39,
+       "amplitude": 61.0014,
+       "chi2": 454683.35,
+       "requiredDepth": 0.4501,
+       "deltaChi2": 126878.7025,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8886
+      },
+      {
+       "tic": 20704297,
+       "target": false,
+       "tmag": 16.7251,
+       "sepArcsec": 109.0,
+       "x": 7.66,
+       "y": 13.67,
+       "amplitude": 68.0659,
+       "chi2": 455712.0226,
+       "requiredDepth": 2.301,
+       "deltaChi2": 127907.3752,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8888
+      },
+      {
+       "tic": 20704264,
+       "target": false,
+       "tmag": 16.6607,
+       "sepArcsec": 97.9,
+       "x": 3.71,
+       "y": 8.6,
+       "amplitude": -45.8854,
+       "chi2": 455827.9591,
+       "requiredDepth": -1.4619,
+       "deltaChi2": 128023.3117,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704292,
+       "target": false,
+       "tmag": 12.177,
+       "sepArcsec": 94.2,
+       "x": 12.22,
+       "y": 10.99,
+       "amplitude": -131.5626,
+       "chi2": 455936.8753,
+       "requiredDepth": -0.0674,
+       "deltaChi2": 128132.2278,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8952
+      },
+      {
+       "tic": 20704298,
+       "target": false,
+       "tmag": 17.2099,
+       "sepArcsec": 96.6,
+       "x": 9.97,
+       "y": 12.87,
+       "amplitude": 61.0982,
+       "chi2": 456262.1356,
+       "requiredDepth": 3.228,
+       "deltaChi2": 128457.4882,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.8845
+      },
+      {
+       "tic": 20704274,
+       "target": false,
+       "tmag": 12.1569,
+       "sepArcsec": 72.1,
+       "x": 5.78,
+       "y": 10.57,
+       "amplitude": -64.0624,
+       "chi2": 456924.3631,
+       "requiredDepth": -0.0322,
+       "deltaChi2": 129119.7157,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0001
+       ],
+       "centroidZ": 615.1191
+      },
+      {
+       "tic": 644471363,
+       "target": false,
+       "tmag": 17.863,
+       "sepArcsec": 102.2,
+       "x": 4.41,
+       "y": 11.18,
+       "amplitude": -113.3787,
+       "chi2": 456963.0642,
+       "requiredDepth": -10.9315,
+       "deltaChi2": 129158.4167,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8894
+      },
+      {
+       "tic": 644471442,
+       "target": false,
+       "tmag": 17.8391,
+       "sepArcsec": 72.9,
+       "x": 6.25,
+       "y": 5.27,
+       "amplitude": -22.0882,
+       "chi2": 457626.1484,
+       "requiredDepth": -2.0833,
+       "deltaChi2": 129821.5009,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.7515
+      },
+      {
+       "tic": 20704299,
+       "target": false,
+       "tmag": 15.7691,
+       "sepArcsec": 127.5,
+       "x": 13.34,
+       "y": 12.26,
+       "amplitude": 1652.7962,
+       "chi2": 458270.2334,
+       "requiredDepth": 23.1638,
+       "deltaChi2": 130465.586,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 644471365,
+       "target": false,
+       "tmag": 17.6666,
+       "sepArcsec": 134.1,
+       "x": 3.11,
+       "y": 12.05,
+       "amplitude": -1598.2135,
+       "chi2": 458626.041,
+       "requiredDepth": -128.5952,
+       "deltaChi2": 130821.3935,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704277,
+       "target": false,
+       "tmag": 17.3163,
+       "sepArcsec": 99.5,
+       "x": 13.3,
+       "y": 8.16,
+       "amplitude": -20.8145,
+       "chi2": 458635.4177,
+       "requiredDepth": -1.2129,
+       "deltaChi2": 130830.7702,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704282,
+       "target": false,
+       "tmag": 17.3951,
+       "sepArcsec": 57.0,
+       "x": 10.43,
+       "y": 10.27,
+       "amplitude": 26.1853,
+       "chi2": 458725.6999,
+       "requiredDepth": 1.6408,
+       "deltaChi2": 130921.0525,
+       "expectedCentroidShift": [
+        0.0002,
+        0.0002
+       ],
+       "centroidZ": 613.9137
+      },
+      {
+       "tic": 20704273,
+       "target": false,
+       "tmag": 16.7148,
+       "sepArcsec": 98.9,
+       "x": 13.26,
+       "y": 7.8,
+       "amplitude": -13.4195,
+       "chi2": 459001.5737,
+       "requiredDepth": -0.4494,
+       "deltaChi2": 131196.9262,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704255,
+       "target": false,
+       "tmag": 16.2267,
+       "sepArcsec": 116.2,
+       "x": 2.84,
+       "y": 7.46,
+       "amplitude": -23.7881,
+       "chi2": 459197.6951,
+       "requiredDepth": -0.5081,
+       "deltaChi2": 131393.0477,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704262,
+       "target": false,
+       "tmag": 14.3678,
+       "sepArcsec": 92.0,
+       "x": 11.99,
+       "y": 5.37,
+       "amplitude": 6.9664,
+       "chi2": 459212.6483,
+       "requiredDepth": 0.0269,
+       "deltaChi2": 131408.0009,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      },
+      {
+       "tic": 20704289,
+       "target": false,
+       "tmag": 16.3544,
+       "sepArcsec": 67.9,
+       "x": 10.83,
+       "y": 10.63,
+       "amplitude": 6.0368,
+       "chi2": 459267.3003,
+       "requiredDepth": 0.145,
+       "deltaChi2": 131462.6528,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.8306
+      },
+      {
+       "tic": 20704252,
+       "target": false,
+       "tmag": 16.7157,
+       "sepArcsec": 85.1,
+       "x": 4.84,
+       "y": 6.05,
+       "amplitude": -2.5563,
+       "chi2": 459278.969,
+       "requiredDepth": -0.0857,
+       "deltaChi2": 131474.3215,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 614.8862
+      },
+      {
+       "tic": 20704246,
+       "target": false,
+       "tmag": 15.8211,
+       "sepArcsec": 128.3,
+       "x": 2.76,
+       "y": 5.45,
+       "amplitude": 9.8158,
+       "chi2": 459295.9571,
+       "requiredDepth": 0.1443,
+       "deltaChi2": 131491.3096,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 614.8889
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": true,
+     "spoc2min": {
+      "sector": 18,
+      "status": "MEASURED",
+      "controlWindows": 67,
+      "sap": {
+       "depthPpm": 2402.5405,
+       "errorPpm": 281.253,
+       "snr": 8.5423,
+       "gapMatchedDepthsPpm": [
+        99.6244
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.0
+      },
+      "pdcsap": {
+       "depthPpm": 793.8773,
+       "errorPpm": 148.0028,
+       "snr": 5.3639,
+       "gapMatchedDepthsPpm": [
+        -338.6633
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.0
+      },
+      "centroidColumn": {
+       "shiftPx": -0.0036,
+       "z": -12.4986
+      },
+      "centroidRow": {
+       "shiftPx": 0.1204,
+       "z": 668.3656
+      }
+     },
+     "robustSnr": 8.5423,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE, POINTING_SHIFT, OTHER_STARS_DIP, SPOC_CENTROID_SHIFT",
+     "figure": "data/hz-deep-search/pixel/TIC_20704268_1791.64.png"
+    }
+   ],
+   "mainVerdict": "SYSTEMATIC_SUSPECT"
+  },
+  {
+   "tic": 229707225,
+   "star": {
+    "tmag": 9.8983,
+    "teff": 4524.0,
+    "radius": 0.7243,
+    "contratio": 0.0053,
+    "gaia": "2259422629017852544"
+   },
+   "reviewClass": "SINGLE_TRANSIT_CANDIDATE",
+   "reviewThreshold": 14.63,
+   "neighboursInScene": 67,
+   "events": [
+    {
+     "time": 2672.1721,
+     "durationHours": 10.17,
+     "reviewSnrRed": 14.86,
+     "reviewDepthPpm": 1241.3,
+     "sector": 50,
+     "camera": 4,
+     "ccd": 4,
+     "coreCadences": 36,
+     "controlWindows": 71,
+     "flags": [
+      "MOMENTUM_DUMP_NEAR_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE",
+      "SPOC_CENTROID_SHIFT"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 14321.647,
+      "dx": 0.069,
+      "dy": 0.046,
+      "sigma": 0.475,
+      "background": 194.323
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 6533.2408,
+       "errorPpm": 309.7339,
+       "snr": 21.0931,
+       "targetFluxFraction": 0.9989,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r1.5": {
+       "depthPpm": 286.4411,
+       "errorPpm": 147.4368,
+       "snr": 1.9428,
+       "targetFluxFraction": 0.9963,
+       "controlFalseAlarmFraction": 0.0563
+      },
+      "r2": {
+       "depthPpm": 555.8568,
+       "errorPpm": 179.0315,
+       "snr": 3.1048,
+       "targetFluxFraction": 0.9953,
+       "controlFalseAlarmFraction": 0.0141
+      },
+      "r2.5": {
+       "depthPpm": 172.0872,
+       "errorPpm": 164.8003,
+       "snr": 1.0442,
+       "targetFluxFraction": 0.9912,
+       "controlFalseAlarmFraction": 0.1268
+      }
+     },
+     "ffiSnr": 1.9428,
+     "differenceFit": {
+      "x": 8.9033,
+      "y": 8.9625,
+      "targetX": 9.0054,
+      "targetY": 8.0161,
+      "offsetPixels": 0.9518,
+      "offsetArcsec": 19.9882,
+      "offsetSigma": 1.1347,
+      "positionErrorPixels": [
+       0.2433,
+       0.8976
+      ],
+      "halves": [
+       [
+        8.9027,
+        8.9362
+       ],
+       [
+        8.9183,
+        8.9733
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       -0.004,
+       0.0129
+      ],
+      "error": [
+       0.0002,
+       0.0001
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 0.7871,
+      "y": 3.5988
+     },
+     "gap": {
+      "nearestEdgeHours": 1.7728,
+      "gapsHours": [
+       4.4999
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": 2459.498,
+      "snr": 9.2044,
+      "shiftPx": [
+       -0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 219.7792,
+      "chi2WithJitter": 8.7206,
+      "jitterShare": 0.9603
+     },
+     "gapMatched": {
+      "n": 5,
+      "eventDepthR25Ppm": 172.0872,
+      "eventJitterDepthPpm": 2459.498,
+      "controls": [
+       {
+        "time": 2666.9222,
+        "depthR25Ppm": 428.2393,
+        "jitterDepthPpm": 370.195
+       },
+       {
+        "time": 2667.2486,
+        "depthR25Ppm": -427.3071,
+        "jitterDepthPpm": 55.333
+       },
+       {
+        "time": 2678.3248,
+        "depthR25Ppm": -645.9734,
+        "jitterDepthPpm": -53.8715
+       },
+       {
+        "time": 2680.4081,
+        "depthR25Ppm": -1150.9223,
+        "jitterDepthPpm": -106.1015
+       },
+       {
+        "time": 2680.8803,
+        "depthR25Ppm": 123.1889,
+        "jitterDepthPpm": -185.5865
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 0.0
+     },
+     "otherStars": [],
+     "sources": [
+      {
+       "tic": 229707223,
+       "target": false,
+       "tmag": 17.2683,
+       "sepArcsec": 33.4,
+       "x": 9.12,
+       "y": 6.51,
+       "amplitude": -141.462,
+       "chi2": 178.5909,
+       "requiredDepth": -8.7629,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        -0.0005,
+        0.0049
+       ],
+       "centroidZ": 59.8488
+      },
+      {
+       "tic": 229707227,
+       "target": false,
+       "tmag": 15.6656,
+       "sepArcsec": 30.7,
+       "x": 8.18,
+       "y": 9.32,
+       "amplitude": 45.3775,
+       "chi2": 269.8641,
+       "requiredDepth": 0.6423,
+       "deltaChi2": 91.2732,
+       "expectedCentroidShift": [
+        -0.0014,
+        0.0023
+       ],
+       "centroidZ": 77.8513
+      },
+      {
+       "tic": 229707219,
+       "target": false,
+       "tmag": 16.3675,
+       "sepArcsec": 53.9,
+       "x": 10.11,
+       "y": 5.8,
+       "amplitude": -38.2609,
+       "chi2": 273.3128,
+       "requiredDepth": -1.0338,
+       "deltaChi2": 94.7219,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 93.9514
+      },
+      {
+       "tic": 229707209,
+       "target": false,
+       "tmag": 13.8194,
+       "sepArcsec": 76.9,
+       "x": 12.61,
+       "y": 8.11,
+       "amplitude": -26.0688,
+       "chi2": 277.6013,
+       "requiredDepth": -0.0674,
+       "deltaChi2": 99.0104,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 95.0967
+      },
+      {
+       "tic": 229707233,
+       "target": false,
+       "tmag": 16.1725,
+       "sepArcsec": 81.1,
+       "x": 6.65,
+       "y": 11.21,
+       "amplitude": -22.9888,
+       "chi2": 278.5853,
+       "requiredDepth": -0.519,
+       "deltaChi2": 99.9944,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 95.116
+      },
+      {
+       "tic": 229707215,
+       "target": false,
+       "tmag": 16.6949,
+       "sepArcsec": 86.3,
+       "x": 11.88,
+       "y": 10.96,
+       "amplitude": -19.0501,
+       "chi2": 279.0804,
+       "requiredDepth": -0.6959,
+       "deltaChi2": 100.4895,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707211,
+       "target": false,
+       "tmag": 14.6516,
+       "sepArcsec": 67.5,
+       "x": 12.11,
+       "y": 8.69,
+       "amplitude": -18.1924,
+       "chi2": 279.3746,
+       "requiredDepth": -0.1012,
+       "deltaChi2": 100.7836,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0
+       ],
+       "centroidZ": 95.0503
+      },
+      {
+       "tic": 229710148,
+       "target": false,
+       "tmag": 16.4782,
+       "sepArcsec": 90.3,
+       "x": 5.02,
+       "y": 6.42,
+       "amplitude": -18.5158,
+       "chi2": 279.5354,
+       "requiredDepth": -0.554,
+       "deltaChi2": 100.9445,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229710160,
+       "target": false,
+       "tmag": 16.7811,
+       "sepArcsec": 121.0,
+       "x": 7.74,
+       "y": 2.46,
+       "amplitude": -864.5801,
+       "chi2": 279.6952,
+       "requiredDepth": -34.1926,
+       "deltaChi2": 101.1043,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229710161,
+       "target": false,
+       "tmag": 17.1043,
+       "sepArcsec": 116.5,
+       "x": 8.17,
+       "y": 2.61,
+       "amplitude": -391.0677,
+       "chi2": 279.7327,
+       "requiredDepth": -20.8285,
+       "deltaChi2": 101.1418,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707206,
+       "target": false,
+       "tmag": 16.6172,
+       "sepArcsec": 108.8,
+       "x": 14.01,
+       "y": 9.11,
+       "amplitude": -67.5908,
+       "chi2": 279.7499,
+       "requiredDepth": -2.2986,
+       "deltaChi2": 101.159,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229710168,
+       "target": false,
+       "tmag": 17.1292,
+       "sepArcsec": 113.2,
+       "x": 12.99,
+       "y": 4.53,
+       "amplitude": -94.4886,
+       "chi2": 280.0505,
+       "requiredDepth": -5.1493,
+       "deltaChi2": 101.4596,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707210,
+       "target": false,
+       "tmag": 17.4195,
+       "sepArcsec": 126.3,
+       "x": 13.06,
+       "y": 12.47,
+       "amplitude": -115.4776,
+       "chi2": 280.1986,
+       "requiredDepth": -8.2221,
+       "deltaChi2": 101.6077,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707217,
+       "target": false,
+       "tmag": 16.3563,
+       "sepArcsec": 130.8,
+       "x": 12.08,
+       "y": 13.46,
+       "amplitude": -425.5212,
+       "chi2": 280.3868,
+       "requiredDepth": -11.3796,
+       "deltaChi2": 101.7958,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707208,
+       "target": false,
+       "tmag": 17.0035,
+       "sepArcsec": 120.4,
+       "x": 13.57,
+       "y": 11.44,
+       "amplitude": -28.2191,
+       "chi2": 280.3969,
+       "requiredDepth": -1.3697,
+       "deltaChi2": 101.8059,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229710147,
+       "target": false,
+       "tmag": 14.7753,
+       "sepArcsec": 107.3,
+       "x": 4.67,
+       "y": 5.4,
+       "amplitude": -26.1015,
+       "chi2": 280.477,
+       "requiredDepth": -0.1627,
+       "deltaChi2": 101.8861,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707228,
+       "target": false,
+       "tmag": 15.6945,
+       "sepArcsec": 124.7,
+       "x": 9.09,
+       "y": 14.01,
+       "amplitude": -60.9933,
+       "chi2": 280.5554,
+       "requiredDepth": -0.8867,
+       "deltaChi2": 101.9645,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707204,
+       "target": false,
+       "tmag": 14.5104,
+       "sepArcsec": 133.9,
+       "x": 15.3,
+       "y": 8.0,
+       "amplitude": -167.2683,
+       "chi2": 280.7152,
+       "requiredDepth": -0.8171,
+       "deltaChi2": 102.1242,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 95.1159
+      },
+      {
+       "tic": 229707225,
+       "target": true,
+       "tmag": 9.8983,
+       "sepArcsec": 0.0,
+       "x": 9.01,
+       "y": 8.02,
+       "amplitude": 6.9152,
+       "chi2": 281.0893,
+       "requiredDepth": 0.0005,
+       "deltaChi2": 102.4983,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 95.1259
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": true,
+     "spoc2min": {
+      "sector": 50,
+      "status": "MEASURED",
+      "controlWindows": 46,
+      "sap": {
+       "depthPpm": 286.264,
+       "errorPpm": 141.2655,
+       "snr": 2.0264,
+       "gapMatchedDepthsPpm": [
+        -146.7622
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.0
+      },
+      "pdcsap": {
+       "depthPpm": 1348.4798,
+       "errorPpm": 204.8219,
+       "snr": 6.5837,
+       "gapMatchedDepthsPpm": [
+        -310.7945
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.0
+      },
+      "centroidColumn": {
+       "shiftPx": -0.0041,
+       "z": -18.7821
+      },
+      "centroidRow": {
+       "shiftPx": 0.0145,
+       "z": 128.4206
+      }
+     },
+     "robustSnr": 2.0264,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: MOMENTUM_DUMP_NEAR_EVENT, ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE, SPOC_CENTROID_SHIFT",
+     "figure": "data/hz-deep-search/pixel/TIC_229707225_2672.17.png"
+    },
+    {
+     "time": 3543.7537,
+     "durationHours": 2.9,
+     "reviewSnrRed": 10.31,
+     "reviewDepthPpm": 2402.0,
+     "sector": 82,
+     "camera": 4,
+     "ccd": 2,
+     "coreCadences": 42,
+     "controlWindows": 85,
+     "flags": [
+      "POINTING_SHIFT"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 14817.874,
+      "dx": 0.037,
+      "dy": 0.012,
+      "sigma": 0.596,
+      "background": 209.219
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 12630.8759,
+       "errorPpm": 297.3457,
+       "snr": 42.4788,
+       "targetFluxFraction": 0.9996,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r1.5": {
+       "depthPpm": 656.1735,
+       "errorPpm": 210.2957,
+       "snr": 3.1202,
+       "targetFluxFraction": 0.9973,
+       "controlFalseAlarmFraction": 0.0118
+      },
+      "r2": {
+       "depthPpm": -766.3932,
+       "errorPpm": 146.077,
+       "snr": -5.2465,
+       "targetFluxFraction": 0.9938,
+       "controlFalseAlarmFraction": 1.0
+      },
+      "r2.5": {
+       "depthPpm": -148.726,
+       "errorPpm": 154.046,
+       "snr": -0.9655,
+       "targetFluxFraction": 0.9918,
+       "controlFalseAlarmFraction": 0.8118
+      }
+     },
+     "ffiSnr": 3.1202,
+     "differenceFit": {
+      "x": 8.0114,
+      "y": 8.0638,
+      "targetX": 8.8808,
+      "targetY": 8.5057,
+      "offsetPixels": 0.9753,
+      "offsetArcsec": 20.4805,
+      "offsetSigma": 30.0035,
+      "positionErrorPixels": [
+       0.0327,
+       0.0318
+      ],
+      "halves": [
+       [
+        7.5324,
+        7.4242
+       ],
+       [
+        7.5553,
+        7.6432
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0177,
+       0.0046
+      ],
+      "error": [
+       0.0002,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 9.639,
+      "y": 9.4144
+     },
+     "gap": null,
+     "jitterCorrected": {
+      "depthPpm": 381.3848,
+      "snr": 2.2005,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 4069.9898,
+      "chi2WithJitter": 528.5054,
+      "jitterShare": 0.8701
+     },
+     "gapMatched": null,
+     "otherStars": [],
+     "sources": [
+      {
+       "tic": 229707227,
+       "target": false,
+       "tmag": 15.6656,
+       "sepArcsec": 30.7,
+       "x": 7.34,
+       "y": 8.75,
+       "amplitude": -216.7981,
+       "chi2": 34068.3803,
+       "requiredDepth": -2.9661,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0171,
+        -0.0022
+       ],
+       "centroidZ": 41.0765
+      },
+      {
+       "tic": 229707211,
+       "target": false,
+       "tmag": 14.6516,
+       "sepArcsec": 67.5,
+       "x": 10.4,
+       "y": 11.3,
+       "amplitude": -135.1142,
+       "chi2": 36180.7732,
+       "requiredDepth": -0.7265,
+       "deltaChi2": 2112.3929,
+       "expectedCentroidShift": [
+        -0.0005,
+        -0.0007
+       ],
+       "centroidZ": 116.73
+      },
+      {
+       "tic": 229707233,
+       "target": false,
+       "tmag": 16.1725,
+       "sepArcsec": 81.1,
+       "x": 4.9,
+       "y": 8.84,
+       "amplitude": -136.355,
+       "chi2": 36220.0823,
+       "requiredDepth": -2.9755,
+       "deltaChi2": 2151.702,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0
+       ],
+       "centroidZ": 112.5456
+      },
+      {
+       "tic": 229707215,
+       "target": false,
+       "tmag": 16.6949,
+       "sepArcsec": 86.3,
+       "x": 8.52,
+       "y": 12.63,
+       "amplitude": -124.9432,
+       "chi2": 36353.9685,
+       "requiredDepth": -4.4113,
+       "deltaChi2": 2285.5882,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8599
+      },
+      {
+       "tic": 229710148,
+       "target": false,
+       "tmag": 16.4782,
+       "sepArcsec": 90.3,
+       "x": 7.46,
+       "y": 4.44,
+       "amplitude": -123.8738,
+       "chi2": 36395.1971,
+       "requiredDepth": -3.5822,
+       "deltaChi2": 2326.8169,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 112.8517
+      },
+      {
+       "tic": 229707209,
+       "target": false,
+       "tmag": 13.8194,
+       "sepArcsec": 76.9,
+       "x": 11.17,
+       "y": 11.3,
+       "amplitude": -124.081,
+       "chi2": 36415.9591,
+       "requiredDepth": -0.31,
+       "deltaChi2": 2347.5788,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0001
+       ],
+       "centroidZ": 113.7282
+      },
+      {
+       "tic": 229707219,
+       "target": false,
+       "tmag": 16.3675,
+       "sepArcsec": 53.9,
+       "x": 11.28,
+       "y": 7.87,
+       "amplitude": -97.1452,
+       "chi2": 36983.1664,
+       "requiredDepth": -2.537,
+       "deltaChi2": 2914.7861,
+       "expectedCentroidShift": [
+        -0.0007,
+        0.0004
+       ],
+       "centroidZ": 116.4541
+      },
+      {
+       "tic": 229710160,
+       "target": false,
+       "tmag": 16.7811,
+       "sepArcsec": 121.0,
+       "x": 12.26,
+       "y": 3.88,
+       "amplitude": -343.0756,
+       "chi2": 37229.5738,
+       "requiredDepth": -13.1137,
+       "deltaChi2": 3161.1935,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 112.8592
+      },
+      {
+       "tic": 229707225,
+       "target": true,
+       "tmag": 9.8983,
+       "sepArcsec": 0.0,
+       "x": 8.88,
+       "y": 8.51,
+       "amplitude": -245.3431,
+       "chi2": 37275.4546,
+       "requiredDepth": -0.0166,
+       "deltaChi2": 3207.0743,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0
+       ],
+       "centroidZ": 113.2017
+      },
+      {
+       "tic": 229707206,
+       "target": false,
+       "tmag": 16.6172,
+       "sepArcsec": 108.8,
+       "x": 11.34,
+       "y": 13.01,
+       "amplitude": -102.0165,
+       "chi2": 37301.3538,
+       "requiredDepth": -3.3531,
+       "deltaChi2": 3232.9735,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8592
+      },
+      {
+       "tic": 229710147,
+       "target": false,
+       "tmag": 14.7753,
+       "sepArcsec": 107.3,
+       "x": 8.01,
+       "y": 3.49,
+       "amplitude": -126.9255,
+       "chi2": 37354.1567,
+       "requiredDepth": -0.7648,
+       "deltaChi2": 3285.7764,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229707210,
+       "target": false,
+       "tmag": 17.4195,
+       "sepArcsec": 126.3,
+       "x": 8.16,
+       "y": 14.52,
+       "amplitude": -1242.0041,
+       "chi2": 37410.2377,
+       "requiredDepth": -85.4707,
+       "deltaChi2": 3341.8574,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229710161,
+       "target": false,
+       "tmag": 17.1043,
+       "sepArcsec": 116.5,
+       "x": 12.42,
+       "y": 4.3,
+       "amplitude": -173.318,
+       "chi2": 37467.4725,
+       "requiredDepth": -8.9219,
+       "deltaChi2": 3399.0923,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 112.8592
+      },
+      {
+       "tic": 229710168,
+       "target": false,
+       "tmag": 17.1292,
+       "sepArcsec": 113.2,
+       "x": 14.14,
+       "y": 9.22,
+       "amplitude": -369.9415,
+       "chi2": 37497.2939,
+       "requiredDepth": -19.4853,
+       "deltaChi2": 3428.9137,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229707208,
+       "target": false,
+       "tmag": 17.0035,
+       "sepArcsec": 120.4,
+       "x": 9.28,
+       "y": 14.23,
+       "amplitude": -500.7091,
+       "chi2": 37500.885,
+       "requiredDepth": -23.4898,
+       "deltaChi2": 3432.5047,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229707228,
+       "target": false,
+       "tmag": 15.6945,
+       "sepArcsec": 124.7,
+       "x": 4.38,
+       "y": 12.54,
+       "amplitude": -1595.2533,
+       "chi2": 37521.9661,
+       "requiredDepth": -22.4142,
+       "deltaChi2": 3453.5859,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229707223,
+       "target": false,
+       "tmag": 17.2683,
+       "sepArcsec": 33.4,
+       "x": 10.09,
+       "y": 7.6,
+       "amplitude": -95.3343,
+       "chi2": 37627.5821,
+       "requiredDepth": -5.7077,
+       "deltaChi2": 3559.2018,
+       "expectedCentroidShift": [
+        -0.0042,
+        0.004
+       ],
+       "centroidZ": 135.7116
+      },
+      {
+       "tic": 229707217,
+       "target": false,
+       "tmag": 16.3563,
+       "sepArcsec": 130.8,
+       "x": 6.76,
+       "y": 14.44,
+       "amplitude": -795.1526,
+       "chi2": 37780.6624,
+       "requiredDepth": -20.5525,
+       "deltaChi2": 3712.2821,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      },
+      {
+       "tic": 229707204,
+       "target": false,
+       "tmag": 14.5104,
+       "sepArcsec": 133.9,
+       "x": 13.03,
+       "y": 13.26,
+       "amplitude": -1536.5761,
+       "chi2": 37784.3221,
+       "requiredDepth": -7.2545,
+       "deltaChi2": 3715.9419,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 112.8591
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": false,
+     "spoc2min": null,
+     "robustSnr": -0.9655,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: POINTING_SHIFT",
+     "figure": "data/hz-deep-search/pixel/TIC_229707225_3543.75.png"
+    },
+    {
+     "time": 3616.6391,
+     "durationHours": 7.91,
+     "reviewSnrRed": 8.19,
+     "reviewDepthPpm": 1166.1,
+     "sector": 85,
+     "camera": 4,
+     "ccd": 2,
+     "coreCadences": 56,
+     "controlWindows": 82,
+     "flags": [
+      "QUALITY_FLAGS_IN_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE",
+      "SPOC_CENTROID_SHIFT"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 15198.766,
+      "dx": -0.019,
+      "dy": -0.091,
+      "sigma": 0.625,
+      "background": 150.749
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 2295.0013,
+       "errorPpm": 205.6665,
+       "snr": 11.1588,
+       "targetFluxFraction": 0.9988,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r1.5": {
+       "depthPpm": 2295.0013,
+       "errorPpm": 205.6665,
+       "snr": 11.1588,
+       "targetFluxFraction": 0.9988,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2": {
+       "depthPpm": 479.7395,
+       "errorPpm": 135.5667,
+       "snr": 3.5388,
+       "targetFluxFraction": 0.9948,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2.5": {
+       "depthPpm": 285.5535,
+       "errorPpm": 133.8025,
+       "snr": 2.1341,
+       "targetFluxFraction": 0.9925,
+       "controlFalseAlarmFraction": 0.0244
+      }
+     },
+     "ffiSnr": 11.1588,
+     "differenceFit": {
+      "x": 8.9612,
+      "y": 8.6137,
+      "targetX": 8.4594,
+      "targetY": 8.5595,
+      "offsetPixels": 0.5047,
+      "offsetArcsec": 10.5996,
+      "offsetSigma": 4.0916,
+      "positionErrorPixels": [
+       0.123,
+       0.1696
+      ],
+      "halves": [
+       [
+        8.9542,
+        8.387
+       ],
+       [
+        8.9091,
+        8.8236
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0005,
+       -0.0004
+      ],
+      "error": [
+       0.0001,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": -0.6201,
+      "y": 0.7685
+     },
+     "gap": {
+      "nearestEdgeHours": 1.6225,
+      "gapsHours": [
+       0.2778,
+       0.2778,
+       0.3333,
+       0.2778,
+       0.7778,
+       0.2778,
+       5.2778
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": 2078.5511,
+      "snr": 9.3814,
+      "shiftPx": [
+       0.0,
+       -0.0
+      ],
+      "chi2PsfOnly": 28.4083,
+      "chi2WithJitter": 25.2206,
+      "jitterShare": 0.1122
+     },
+     "gapMatched": {
+      "n": 2,
+      "eventDepthR25Ppm": 285.5535,
+      "eventJitterDepthPpm": 2078.5511,
+      "controls": [
+       {
+        "time": 3623.5188,
+        "depthR25Ppm": -422.7254,
+        "jitterDepthPpm": -411.8289
+       },
+       {
+        "time": 3630.0397,
+        "depthR25Ppm": -107.7923,
+        "jitterDepthPpm": -1041.7508
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 0.0
+     },
+     "otherStars": [],
+     "sources": [
+      {
+       "tic": 229707225,
+       "target": true,
+       "tmag": 9.8983,
+       "sepArcsec": 0.0,
+       "x": 8.46,
+       "y": 8.56,
+       "amplitude": 41.3859,
+       "chi2": 44.4688,
+       "requiredDepth": 0.0027,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8367
+      },
+      {
+       "tic": 229707227,
+       "target": false,
+       "tmag": 15.6656,
+       "sepArcsec": 30.7,
+       "x": 8.33,
+       "y": 10.12,
+       "amplitude": -14.2711,
+       "chi2": 51.8506,
+       "requiredDepth": -0.1904,
+       "deltaChi2": 7.3818,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0007
+       ],
+       "centroidZ": 4.4933
+      },
+      {
+       "tic": 229707211,
+       "target": false,
+       "tmag": 14.6516,
+       "sepArcsec": 67.5,
+       "x": 11.53,
+       "y": 7.73,
+       "amplitude": 12.4355,
+       "chi2": 53.0674,
+       "requiredDepth": 0.0652,
+       "deltaChi2": 8.5986,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 4.5386
+      },
+      {
+       "tic": 229707209,
+       "target": false,
+       "tmag": 13.8194,
+       "sepArcsec": 76.9,
+       "x": 11.72,
+       "y": 6.98,
+       "amplitude": 12.3609,
+       "chi2": 53.5323,
+       "requiredDepth": 0.0301,
+       "deltaChi2": 9.0635,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 4.7926
+      },
+      {
+       "tic": 229707233,
+       "target": false,
+       "tmag": 16.1725,
+       "sepArcsec": 81.1,
+       "x": 7.83,
+       "y": 12.52,
+       "amplitude": 10.8614,
+       "chi2": 54.0293,
+       "requiredDepth": 0.2311,
+       "deltaChi2": 9.5605,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 4.8469
+      },
+      {
+       "tic": 229707215,
+       "target": false,
+       "tmag": 16.6949,
+       "sepArcsec": 86.3,
+       "x": 12.38,
+       "y": 9.87,
+       "amplitude": 10.1153,
+       "chi2": 54.2073,
+       "requiredDepth": 0.3482,
+       "deltaChi2": 9.7385,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 4.8427
+      },
+      {
+       "tic": 229710148,
+       "target": false,
+       "tmag": 16.4782,
+       "sepArcsec": 90.3,
+       "x": 4.17,
+       "y": 9.0,
+       "amplitude": 10.0317,
+       "chi2": 54.2167,
+       "requiredDepth": 0.2828,
+       "deltaChi2": 9.7479,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 4.8456
+      },
+      {
+       "tic": 229707206,
+       "target": false,
+       "tmag": 16.6172,
+       "sepArcsec": 108.8,
+       "x": 13.42,
+       "y": 7.21,
+       "amplitude": 10.1932,
+       "chi2": 54.9104,
+       "requiredDepth": 0.3266,
+       "deltaChi2": 10.4416,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229710147,
+       "target": false,
+       "tmag": 14.7753,
+       "sepArcsec": 107.3,
+       "x": 3.39,
+       "y": 8.25,
+       "amplitude": 12.9528,
+       "chi2": 54.9152,
+       "requiredDepth": 0.0761,
+       "deltaChi2": 10.4464,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229710161,
+       "target": false,
+       "tmag": 17.1043,
+       "sepArcsec": 116.5,
+       "x": 5.22,
+       "y": 4.13,
+       "amplitude": 17.4563,
+       "chi2": 55.1446,
+       "requiredDepth": 0.8761,
+       "deltaChi2": 10.6759,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229707208,
+       "target": false,
+       "tmag": 17.0035,
+       "sepArcsec": 120.4,
+       "x": 14.11,
+       "y": 9.5,
+       "amplitude": 26.5077,
+       "chi2": 55.1518,
+       "requiredDepth": 1.2124,
+       "deltaChi2": 10.6831,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229707217,
+       "target": false,
+       "tmag": 16.3563,
+       "sepArcsec": 130.8,
+       "x": 13.71,
+       "y": 12.0,
+       "amplitude": 165.7785,
+       "chi2": 55.2275,
+       "requiredDepth": 4.1775,
+       "deltaChi2": 10.7587,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229707228,
+       "target": false,
+       "tmag": 15.6945,
+       "sepArcsec": 124.7,
+       "x": 11.3,
+       "y": 13.88,
+       "amplitude": 97.3835,
+       "chi2": 55.3381,
+       "requiredDepth": 1.334,
+       "deltaChi2": 10.8694,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229710168,
+       "target": false,
+       "tmag": 17.1292,
+       "sepArcsec": 113.2,
+       "x": 10.4,
+       "y": 3.6,
+       "amplitude": 9.4904,
+       "chi2": 55.4305,
+       "requiredDepth": 0.4873,
+       "deltaChi2": 10.9618,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229710160,
+       "target": false,
+       "tmag": 16.7811,
+       "sepArcsec": 121.0,
+       "x": 4.77,
+       "y": 4.2,
+       "amplitude": 14.2675,
+       "chi2": 55.4391,
+       "requiredDepth": 0.5317,
+       "deltaChi2": 10.9703,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229707204,
+       "target": false,
+       "tmag": 14.5104,
+       "sepArcsec": 133.9,
+       "x": 14.06,
+       "y": 5.63,
+       "amplitude": 148.9986,
+       "chi2": 55.4894,
+       "requiredDepth": 0.6858,
+       "deltaChi2": 11.0206,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 4.8451
+      },
+      {
+       "tic": 229707219,
+       "target": false,
+       "tmag": 16.3675,
+       "sepArcsec": 53.9,
+       "x": 8.42,
+       "y": 6.07,
+       "amplitude": 5.9962,
+       "chi2": 55.493,
+       "requiredDepth": 0.1527,
+       "deltaChi2": 11.0242,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0001
+       ],
+       "centroidZ": 4.5474
+      },
+      {
+       "tic": 229707223,
+       "target": false,
+       "tmag": 17.2683,
+       "sepArcsec": 33.4,
+       "x": 7.86,
+       "y": 7.17,
+       "amplitude": 7.1422,
+       "chi2": 55.5079,
+       "requiredDepth": 0.4169,
+       "deltaChi2": 11.0391,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0004
+       ],
+       "centroidZ": 5.319
+      },
+      {
+       "tic": 229707210,
+       "target": false,
+       "tmag": 17.4195,
+       "sepArcsec": 126.3,
+       "x": 14.12,
+       "y": 10.66,
+       "amplitude": 34.8054,
+       "chi2": 55.532,
+       "requiredDepth": 2.3352,
+       "deltaChi2": 11.0632,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 4.8451
+      }
+     ],
+     "neighboursNotExcluded": [
+      229707211
+     ],
+     "main": false,
+     "spoc2min": {
+      "sector": 85,
+      "status": "MEASURED",
+      "controlWindows": 64,
+      "sap": {
+       "depthPpm": 275.3559,
+       "errorPpm": 159.0885,
+       "snr": 1.7308,
+       "gapMatchedDepthsPpm": [
+        -362.9669,
+        -235.1801
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.5
+      },
+      "pdcsap": {
+       "depthPpm": 1294.7266,
+       "errorPpm": 208.636,
+       "snr": 6.2057,
+       "gapMatchedDepthsPpm": [
+        -997.3947,
+        -190.2233
+       ],
+       "gapMatchedFractionAtLeastAsLarge": 0.0
+      },
+      "centroidColumn": {
+       "shiftPx": 0.0006,
+       "z": 5.3361
+      },
+      "centroidRow": {
+       "shiftPx": -0.0,
+       "z": -0.2529
+      }
+     },
+     "robustSnr": 2.1341,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE, SPOC_CENTROID_SHIFT",
+     "figure": "data/hz-deep-search/pixel/TIC_229707225_3616.64.png"
+    }
+   ],
+   "mainVerdict": "SYSTEMATIC_SUSPECT"
+  },
+  {
+   "tic": 315809345,
+   "star": {
+    "tmag": 10.5016,
+    "teff": 4900.0,
+    "radius": 0.7768,
+    "contratio": 0.0034,
+    "gaia": "2278715037996398848"
+   },
+   "reviewClass": "SINGLE_TRANSIT_CANDIDATE",
+   "reviewThreshold": 13.54,
+   "neighboursInScene": 72,
+   "events": [
+    {
+     "time": 3629.6374,
+     "durationHours": 11.33,
+     "reviewSnrRed": 13.7,
+     "reviewDepthPpm": 1853.8,
+     "sector": 85,
+     "camera": 3,
+     "ccd": 3,
+     "coreCadences": 132,
+     "controlWindows": 72,
+     "flags": [
+      "MOMENTUM_DUMP_NEAR_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE",
+      "POINTING_SHIFT",
+      "OTHER_STARS_DIP"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 9575.206,
+      "dx": 0.094,
+      "dy": 0.045,
+      "sigma": 0.714,
+      "background": 195.579
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 11435.9418,
+       "errorPpm": 287.2363,
+       "snr": 39.8137,
+       "targetFluxFraction": 0.9991,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r1.5": {
+       "depthPpm": 1904.7021,
+       "errorPpm": 185.5577,
+       "snr": 10.2647,
+       "targetFluxFraction": 0.9987,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2": {
+       "depthPpm": 137.5906,
+       "errorPpm": 203.7371,
+       "snr": 0.6753,
+       "targetFluxFraction": 0.9952,
+       "controlFalseAlarmFraction": 0.2917
+      },
+      "r2.5": {
+       "depthPpm": -590.6808,
+       "errorPpm": 194.1719,
+       "snr": -3.0421,
+       "targetFluxFraction": 0.988,
+       "controlFalseAlarmFraction": 0.9861
+      }
+     },
+     "ffiSnr": 10.2647,
+     "differenceFit": {
+      "x": 8.725,
+      "y": 8.8955,
+      "targetX": 8.0858,
+      "targetY": 8.1729,
+      "offsetPixels": 0.9648,
+      "offsetArcsec": 20.2605,
+      "offsetSigma": 74.6356,
+      "positionErrorPixels": [
+       0.0135,
+       0.0125
+      ],
+      "halves": [
+       [
+        8.7383,
+        8.8959
+       ],
+       [
+        8.7085,
+        8.8947
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.014,
+       0.0153
+      ],
+      "error": [
+       0.0001,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 33.2215,
+      "y": -12.6113
+     },
+     "gap": {
+      "nearestEdgeHours": 2.7806,
+      "gapsHours": [
+       5.2778
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": 2342.5991,
+      "snr": 18.0983,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 5093.5586,
+      "chi2WithJitter": 659.9749,
+      "jitterShare": 0.8704
+     },
+     "gapMatched": {
+      "n": 2,
+      "eventDepthR25Ppm": -590.6808,
+      "eventJitterDepthPpm": 2342.5991,
+      "controls": [
+       {
+        "time": 3616.8665,
+        "depthR25Ppm": 225.1328,
+        "jitterDepthPpm": 549.2403
+       },
+       {
+        "time": 3623.1165,
+        "depthR25Ppm": 547.3053,
+        "jitterDepthPpm": -1076.848
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 0.0
+     },
+     "otherStars": [
+      {
+       "tic": 315809354,
+       "tmag": 12.6043,
+       "depthPpm": 2399.6694,
+       "snr": 5.17
+      }
+     ],
+     "sources": [
+      {
+       "tic": 315809347,
+       "target": false,
+       "tmag": 18.1599,
+       "sepArcsec": 21.0,
+       "x": 9.19,
+       "y": 7.76,
+       "amplitude": 145.072,
+       "chi2": 15167.1635,
+       "requiredDepth": 17.5289,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0111,
+        -0.0039
+       ],
+       "centroidZ": 89.5472
+      },
+      {
+       "tic": 315809354,
+       "target": false,
+       "tmag": 12.6043,
+       "sepArcsec": 70.9,
+       "x": 11.51,
+       "y": 7.11,
+       "amplitude": 126.9168,
+       "chi2": 15558.2202,
+       "requiredDepth": 0.0919,
+       "deltaChi2": 391.0567,
+       "expectedCentroidShift": [
+        0.0006,
+        -0.0001
+       ],
+       "centroidZ": 117.4417
+      },
+      {
+       "tic": 315809341,
+       "target": false,
+       "tmag": 7.866,
+       "sepArcsec": 134.6,
+       "x": 7.59,
+       "y": 14.53,
+       "amplitude": -2865.7812,
+       "chi2": 15577.7131,
+       "requiredDepth": -0.0264,
+       "deltaChi2": 410.5496,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315809351,
+       "target": false,
+       "tmag": 18.2774,
+       "sepArcsec": 46.8,
+       "x": 10.3,
+       "y": 7.2,
+       "amplitude": 97.5471,
+       "chi2": 15649.3349,
+       "requiredDepth": 13.1337,
+       "deltaChi2": 482.1714,
+       "expectedCentroidShift": [
+        0.004,
+        -0.0011
+       ],
+       "centroidZ": 102.6087
+      },
+      {
+       "tic": 315809345,
+       "target": true,
+       "tmag": 10.5016,
+       "sepArcsec": 0.0,
+       "x": 8.09,
+       "y": 8.17,
+       "amplitude": 209.0,
+       "chi2": 15675.1155,
+       "requiredDepth": 0.0218,
+       "deltaChi2": 507.952,
+       "expectedCentroidShift": [
+        -0.0002,
+        0.0
+       ],
+       "centroidZ": 121.2942
+      },
+      {
+       "tic": 315809352,
+       "target": false,
+       "tmag": 17.3936,
+       "sepArcsec": 50.0,
+       "x": 10.33,
+       "y": 6.9,
+       "amplitude": 91.8902,
+       "chi2": 15789.0688,
+       "requiredDepth": 5.4818,
+       "deltaChi2": 621.9053,
+       "expectedCentroidShift": [
+        0.0024,
+        -0.0009
+       ],
+       "centroidZ": 109.6234
+      },
+      {
+       "tic": 315809344,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 55.6,
+       "x": 7.2,
+       "y": 5.55,
+       "amplitude": 80.8263,
+       "chi2": 15849.7291,
+       "requiredDepth": 7.8221,
+       "deltaChi2": 682.5655,
+       "expectedCentroidShift": [
+        -0.0004,
+        -0.0008
+       ],
+       "centroidZ": 125.0251
+      },
+      {
+       "tic": 1981648411,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 56.0,
+       "x": 7.2,
+       "y": 5.55,
+       "amplitude": 80.8263,
+       "chi2": 15849.7291,
+       "requiredDepth": 7.8221,
+       "deltaChi2": 682.5655,
+       "expectedCentroidShift": [
+        -0.0004,
+        -0.0008
+       ],
+       "centroidZ": 125.0251
+      },
+      {
+       "tic": 315809355,
+       "target": false,
+       "tmag": 15.3021,
+       "sepArcsec": 102.6,
+       "x": 13.13,
+       "y": 8.64,
+       "amplitude": 85.9626,
+       "chi2": 15874.5734,
+       "requiredDepth": 0.7471,
+       "deltaChi2": 707.4098,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4327
+      },
+      {
+       "tic": 315776925,
+       "target": false,
+       "tmag": 18.4816,
+       "sepArcsec": 99.5,
+       "x": 5.53,
+       "y": 4.06,
+       "amplitude": 86.8748,
+       "chi2": 16040.5049,
+       "requiredDepth": 14.1171,
+       "deltaChi2": 873.3414,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4392
+      },
+      {
+       "tic": 315776916,
+       "target": false,
+       "tmag": 17.8139,
+       "sepArcsec": 101.8,
+       "x": 11.01,
+       "y": 4.05,
+       "amplitude": 130.4526,
+       "chi2": 16138.0246,
+       "requiredDepth": 11.4611,
+       "deltaChi2": 970.8611,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4367
+      },
+      {
+       "tic": 315809335,
+       "target": false,
+       "tmag": 16.7173,
+       "sepArcsec": 126.1,
+       "x": 2.58,
+       "y": 10.19,
+       "amplitude": 380.7472,
+       "chi2": 16188.3274,
+       "requiredDepth": 12.1834,
+       "deltaChi2": 1021.1638,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315809342,
+       "target": false,
+       "tmag": 17.042,
+       "sepArcsec": 126.0,
+       "x": 6.62,
+       "y": 2.17,
+       "amplitude": 1112.1017,
+       "chi2": 16211.6342,
+       "requiredDepth": 47.9906,
+       "deltaChi2": 1044.4707,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315776913,
+       "target": false,
+       "tmag": 16.4942,
+       "sepArcsec": 98.4,
+       "x": 11.44,
+       "y": 4.62,
+       "amplitude": 93.2436,
+       "chi2": 16281.9995,
+       "requiredDepth": 2.4295,
+       "deltaChi2": 1114.8359,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4362
+      },
+      {
+       "tic": 315809358,
+       "target": false,
+       "tmag": 17.5718,
+       "sepArcsec": 122.7,
+       "x": 14.01,
+       "y": 6.96,
+       "amplitude": 391.485,
+       "chi2": 16380.1648,
+       "requiredDepth": 27.5199,
+       "deltaChi2": 1213.0013,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315809350,
+       "target": false,
+       "tmag": 18.482,
+       "sepArcsec": 120.8,
+       "x": 10.41,
+       "y": 13.5,
+       "amplitude": 343.1835,
+       "chi2": 16438.1042,
+       "requiredDepth": 55.7877,
+       "deltaChi2": 1270.9406,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315776927,
+       "target": false,
+       "tmag": 17.8066,
+       "sepArcsec": 132.0,
+       "x": 5.2,
+       "y": 2.42,
+       "amplitude": 781.8431,
+       "chi2": 16457.1047,
+       "requiredDepth": 68.2294,
+       "deltaChi2": 1289.9412,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315809340,
+       "target": false,
+       "tmag": 18.0813,
+       "sepArcsec": 92.7,
+       "x": 7.18,
+       "y": 12.39,
+       "amplitude": -98.1265,
+       "chi2": 16502.2319,
+       "requiredDepth": -11.0285,
+       "deltaChi2": 1335.0684,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4896
+      },
+      {
+       "tic": 315776914,
+       "target": false,
+       "tmag": 17.2829,
+       "sepArcsec": 129.4,
+       "x": 11.24,
+       "y": 2.65,
+       "amplitude": 1007.6763,
+       "chi2": 16503.8889,
+       "requiredDepth": 54.2866,
+       "deltaChi2": 1336.7254,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 120.4368
+      },
+      {
+       "tic": 315809348,
+       "target": false,
+       "tmag": 16.2681,
+       "sepArcsec": 132.4,
+       "x": 9.86,
+       "y": 14.37,
+       "amplitude": 374.0692,
+       "chi2": 16757.7475,
+       "requiredDepth": 7.9141,
+       "deltaChi2": 1590.5839,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 120.4368
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": true,
+     "spoc2min": null,
+     "robustSnr": -3.0421,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: MOMENTUM_DUMP_NEAR_EVENT, ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE, POINTING_SHIFT, OTHER_STARS_DIP",
+     "figure": "data/hz-deep-search/pixel/TIC_315809345_3629.64.png"
+    },
+    {
+     "time": 3465.5248,
+     "durationHours": 11.33,
+     "reviewSnrRed": 6.95,
+     "reviewDepthPpm": 1233.7,
+     "sector": 79,
+     "camera": 3,
+     "ccd": 3,
+     "coreCadences": 114,
+     "controlWindows": 81,
+     "flags": [
+      "MOMENTUM_DUMP_NEAR_EVENT",
+      "ADJACENT_TO_GAP",
+      "GAP_CONTROLS_AS_LARGE"
+     ],
+     "pixelVerdict": "SYSTEMATIC_SUSPECT",
+     "scene": {
+      "scale": 11504.483,
+      "dx": 0.09,
+      "dy": 0.05,
+      "sigma": 0.978,
+      "background": 149.532
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": 907.032,
+       "errorPpm": 249.9803,
+       "snr": 3.6284,
+       "targetFluxFraction": 0.998,
+       "controlFalseAlarmFraction": 0.0247
+      },
+      "r1.5": {
+       "depthPpm": 3294.6302,
+       "errorPpm": 235.6486,
+       "snr": 13.9811,
+       "targetFluxFraction": 0.9982,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2": {
+       "depthPpm": 1386.9932,
+       "errorPpm": 197.2872,
+       "snr": 7.0303,
+       "targetFluxFraction": 0.9927,
+       "controlFalseAlarmFraction": 0.0
+      },
+      "r2.5": {
+       "depthPpm": 734.5232,
+       "errorPpm": 260.014,
+       "snr": 2.8249,
+       "targetFluxFraction": 0.9841,
+       "controlFalseAlarmFraction": 0.0
+      }
+     },
+     "ffiSnr": 13.9811,
+     "differenceFit": {
+      "x": 6.889,
+      "y": 3.5122,
+      "targetX": 8.6839,
+      "targetY": 8.5122,
+      "offsetPixels": 5.3124,
+      "offsetArcsec": 111.5609,
+      "offsetSigma": 5.9868,
+      "positionErrorPixels": [
+       1.0974,
+       0.8682
+      ],
+      "halves": [
+       [
+        7.1675,
+        4.068
+       ],
+       [
+        6.8878,
+        3.5122
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       0.0101,
+       0.0217
+      ],
+      "error": [
+       0.0002,
+       0.0003
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": 1.0317,
+      "y": 0.7222
+     },
+     "gap": {
+      "nearestEdgeHours": 1.7506,
+      "gapsHours": [
+       5.2778
+      ]
+     },
+     "jitterCorrected": {
+      "depthPpm": -3495.7865,
+      "snr": -15.5984,
+      "shiftPx": [
+       0.0,
+       0.0
+      ],
+      "chi2PsfOnly": 744.523,
+      "chi2WithJitter": 123.7224,
+      "jitterShare": 0.8338
+     },
+     "gapMatched": {
+      "n": 2,
+      "eventDepthR25Ppm": 734.5232,
+      "eventJitterDepthPpm": -3495.7865,
+      "controls": [
+       {
+        "time": 3459.0849,
+        "depthR25Ppm": -270.239,
+        "jitterDepthPpm": 3390.9032
+       },
+       {
+        "time": 3473.0364,
+        "depthR25Ppm": -398.8082,
+        "jitterDepthPpm": 1943.4677
+       }
+      ],
+      "fractionR25AtLeastAsLarge": 1.0,
+      "fractionJitterAtLeastAsLarge": 0.0
+     },
+     "otherStars": [
+      {
+       "tic": 315809354,
+       "tmag": 12.6043,
+       "depthPpm": 519.0203,
+       "snr": 0.7911
+      },
+      {
+       "tic": 315809341,
+       "tmag": 7.866,
+       "depthPpm": -2328.3594,
+       "snr": -21.1287
+      }
+     ],
+     "sources": [
+      {
+       "tic": 315809340,
+       "target": false,
+       "tmag": 18.0813,
+       "sepArcsec": 92.7,
+       "x": 7.57,
+       "y": 4.08,
+       "amplitude": 397.0819,
+       "chi2": 521.239,
+       "requiredDepth": 37.1444,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        -0.0001,
+        -0.0002
+       ],
+       "centroidZ": 94.6224
+      },
+      {
+       "tic": 315809350,
+       "target": false,
+       "tmag": 18.482,
+       "sepArcsec": 120.8,
+       "x": 4.14,
+       "y": 4.51,
+       "amplitude": 508.1388,
+       "chi2": 766.7557,
+       "requiredDepth": 68.7504,
+       "deltaChi2": 245.5167,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 93.8308
+      },
+      {
+       "tic": 315809345,
+       "target": true,
+       "tmag": 10.5016,
+       "sepArcsec": 0.0,
+       "x": 8.68,
+       "y": 8.51,
+       "amplitude": -83.6132,
+       "chi2": 770.3516,
+       "requiredDepth": -0.0073,
+       "deltaChi2": 249.1126,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 93.7479
+      },
+      {
+       "tic": 315809344,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 55.6,
+       "x": 10.69,
+       "y": 10.59,
+       "amplitude": 51.45,
+       "chi2": 780.9321,
+       "requiredDepth": 4.1442,
+       "deltaChi2": 259.6931,
+       "expectedCentroidShift": [
+        0.0011,
+        0.0011
+       ],
+       "centroidZ": 87.9876
+      },
+      {
+       "tic": 1981648411,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 56.0,
+       "x": 10.69,
+       "y": 10.59,
+       "amplitude": 51.45,
+       "chi2": 780.9321,
+       "requiredDepth": 4.1442,
+       "deltaChi2": 259.6931,
+       "expectedCentroidShift": [
+        0.0011,
+        0.0011
+       ],
+       "centroidZ": 87.9876
+      },
+      {
+       "tic": 315809355,
+       "target": false,
+       "tmag": 15.3021,
+       "sepArcsec": 102.6,
+       "x": 3.9,
+       "y": 10.38,
+       "amplitude": -29.868,
+       "chi2": 785.8406,
+       "requiredDepth": -0.216,
+       "deltaChi2": 264.6016,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 93.8227
+      },
+      {
+       "tic": 315809358,
+       "target": false,
+       "tmag": 17.5718,
+       "sepArcsec": 122.7,
+       "x": 3.88,
+       "y": 12.38,
+       "amplitude": -112.0311,
+       "chi2": 786.2758,
+       "requiredDepth": -6.5547,
+       "deltaChi2": 265.0368,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 93.8266
+      },
+      {
+       "tic": 315809354,
+       "target": false,
+       "tmag": 12.6043,
+       "sepArcsec": 70.9,
+       "x": 6.07,
+       "y": 11.09,
+       "amplitude": -15.4379,
+       "chi2": 786.65,
+       "requiredDepth": -0.0093,
+       "deltaChi2": 265.411,
+       "expectedCentroidShift": [
+        0.0001,
+        -0.0
+       ],
+       "centroidZ": 93.8861
+      },
+      {
+       "tic": 315809352,
+       "target": false,
+       "tmag": 17.3936,
+       "sepArcsec": 50.0,
+       "x": 7.24,
+       "y": 10.75,
+       "amplitude": 15.153,
+       "chi2": 786.7377,
+       "requiredDepth": 0.7524,
+       "deltaChi2": 265.4987,
+       "expectedCentroidShift": [
+        -0.0002,
+        0.0003
+       ],
+       "centroidZ": 93.1659
+      },
+      {
+       "tic": 315776913,
+       "target": false,
+       "tmag": 16.4942,
+       "sepArcsec": 98.4,
+       "x": 7.28,
+       "y": 13.42,
+       "amplitude": 15.0649,
+       "chi2": 787.0377,
+       "requiredDepth": 0.3267,
+       "deltaChi2": 265.7987,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 93.823
+      },
+      {
+       "tic": 315776916,
+       "target": false,
+       "tmag": 17.8139,
+       "sepArcsec": 101.8,
+       "x": 7.93,
+       "y": 13.77,
+       "amplitude": 12.0064,
+       "chi2": 787.2094,
+       "requiredDepth": 0.8779,
+       "deltaChi2": 265.9704,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 93.8251
+      },
+      {
+       "tic": 315809347,
+       "target": false,
+       "tmag": 18.1599,
+       "sepArcsec": 21.0,
+       "x": 7.87,
+       "y": 9.41,
+       "amplitude": 6.3694,
+       "chi2": 787.2373,
+       "requiredDepth": 0.6405,
+       "deltaChi2": 265.9983,
+       "expectedCentroidShift": [
+        -0.0002,
+        0.0002
+       ],
+       "centroidZ": 93.4582
+      },
+      {
+       "tic": 315809335,
+       "target": false,
+       "tmag": 16.7173,
+       "sepArcsec": 126.1,
+       "x": 12.74,
+       "y": 4.06,
+       "amplitude": 15.6409,
+       "chi2": 787.2847,
+       "requiredDepth": 0.4166,
+       "deltaChi2": 266.0457,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 93.8266
+      },
+      {
+       "tic": 315809351,
+       "target": false,
+       "tmag": 18.2774,
+       "sepArcsec": 46.8,
+       "x": 7.12,
+       "y": 10.45,
+       "amplitude": 3.7323,
+       "chi2": 787.3031,
+       "requiredDepth": 0.4182,
+       "deltaChi2": 266.0641,
+       "expectedCentroidShift": [
+        -0.0001,
+        0.0001
+       ],
+       "centroidZ": 93.6763
+      },
+      {
+       "tic": 315776925,
+       "target": false,
+       "tmag": 18.4816,
+       "sepArcsec": 99.5,
+       "x": 12.89,
+       "y": 11.25,
+       "amplitude": 3.8248,
+       "chi2": 787.3217,
+       "requiredDepth": 0.5173,
+       "deltaChi2": 266.0827,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 93.8224
+      },
+      {
+       "tic": 315809342,
+       "target": false,
+       "tmag": 17.042,
+       "sepArcsec": 126.0,
+       "x": 12.76,
+       "y": 13.54,
+       "amplitude": 9.9405,
+       "chi2": 787.3394,
+       "requiredDepth": 0.357,
+       "deltaChi2": 266.1004,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 93.8265
+      }
+     ],
+     "neighboursNotExcluded": [],
+     "main": false,
+     "spoc2min": null,
+     "robustSnr": 2.8249,
+     "verdict": "SYSTEMATIC_SUSPECT",
+     "reason": "event next to data gap / pointing change: MOMENTUM_DUMP_NEAR_EVENT, ADJACENT_TO_GAP, GAP_CONTROLS_AS_LARGE",
+     "figure": "data/hz-deep-search/pixel/TIC_315809345_3465.52.png"
+    },
+    {
+     "time": 2868.0654,
+     "durationHours": 6.88,
+     "reviewSnrRed": 6.61,
+     "reviewDepthPpm": 902.1,
+     "sector": 57,
+     "camera": 3,
+     "ccd": 3,
+     "coreCadences": 99,
+     "controlWindows": 81,
+     "flags": [],
+     "pixelVerdict": "NOT_DETECTED_IN_FFI",
+     "scene": {
+      "scale": 9383.418,
+      "dx": 0.068,
+      "dy": 0.023,
+      "sigma": 0.789,
+      "background": 149.229
+     },
+     "apertures": {
+      "r1": {
+       "depthPpm": -417.5308,
+       "errorPpm": 183.1137,
+       "snr": -2.2802,
+       "targetFluxFraction": 0.9997,
+       "controlFalseAlarmFraction": 0.963
+      },
+      "r1.5": {
+       "depthPpm": 86.4548,
+       "errorPpm": 112.1793,
+       "snr": 0.7707,
+       "targetFluxFraction": 0.9991,
+       "controlFalseAlarmFraction": 0.2346
+      },
+      "r2": {
+       "depthPpm": 109.4617,
+       "errorPpm": 96.2263,
+       "snr": 1.1375,
+       "targetFluxFraction": 0.9987,
+       "controlFalseAlarmFraction": 0.1605
+      },
+      "r2.5": {
+       "depthPpm": 113.8915,
+       "errorPpm": 104.5697,
+       "snr": 1.0891,
+       "targetFluxFraction": 0.9918,
+       "controlFalseAlarmFraction": 0.1728
+      }
+     },
+     "ffiSnr": 0.7707,
+     "differenceFit": {
+      "x": 7.1586,
+      "y": 7.9844,
+      "targetX": 7.9995,
+      "targetY": 8.5654,
+      "offsetPixels": 1.0222,
+      "offsetArcsec": 21.4657,
+      "offsetSigma": 6.8755,
+      "positionErrorPixels": [
+       0.1459,
+       0.155
+      ],
+      "halves": [
+       [
+        10.3059,
+        8.2661
+       ],
+       [
+        7.1544,
+        7.9617
+       ]
+      ]
+     },
+     "centroidShift": {
+      "measured": [
+       -0.0008,
+       -0.0009
+      ],
+      "error": [
+       0.0001,
+       0.0002
+      ]
+     },
+     "background": {
+      "z": null
+     },
+     "pointingZ": {
+      "x": -2.6412,
+      "y": -1.7081
+     },
+     "gap": null,
+     "jitterCorrected": {
+      "depthPpm": 167.4685,
+      "snr": 1.3303,
+      "shiftPx": [
+       -0.0,
+       -0.0
+      ],
+      "chi2PsfOnly": 232.375,
+      "chi2WithJitter": 167.6965,
+      "jitterShare": 0.2783
+     },
+     "gapMatched": null,
+     "otherStars": [
+      {
+       "tic": 315809354,
+       "tmag": 12.6043,
+       "depthPpm": -392.2789,
+       "snr": -0.6822
+      }
+     ],
+     "sources": [
+      {
+       "tic": 315809352,
+       "target": false,
+       "tmag": 17.3936,
+       "sepArcsec": 50.0,
+       "x": 10.75,
+       "y": 8.38,
+       "amplitude": 1.9221,
+       "chi2": 228.8585,
+       "requiredDepth": 0.117,
+       "deltaChi2": 0.0,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0843
+      },
+      {
+       "tic": 315809351,
+       "target": false,
+       "tmag": 18.2774,
+       "sepArcsec": 46.8,
+       "x": 10.59,
+       "y": 8.66,
+       "amplitude": 1.6907,
+       "chi2": 231.4728,
+       "requiredDepth": 0.2323,
+       "deltaChi2": 2.6142,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 7.1128
+      },
+      {
+       "tic": 315809335,
+       "target": false,
+       "tmag": 16.7173,
+       "sepArcsec": 126.1,
+       "x": 1.66,
+       "y": 7.98,
+       "amplitude": 49.7243,
+       "chi2": 233.6058,
+       "requiredDepth": 1.6236,
+       "deltaChi2": 4.7472,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315809355,
+       "target": false,
+       "tmag": 15.3021,
+       "sepArcsec": 102.6,
+       "x": 12.82,
+       "y": 11.3,
+       "amplitude": -2.4179,
+       "chi2": 234.8774,
+       "requiredDepth": -0.0214,
+       "deltaChi2": 6.0188,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315776913,
+       "target": false,
+       "tmag": 16.4942,
+       "sepArcsec": 98.4,
+       "x": 12.78,
+       "y": 6.74,
+       "amplitude": 1.3169,
+       "chi2": 235.2624,
+       "requiredDepth": 0.035,
+       "deltaChi2": 6.4038,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315776916,
+       "target": false,
+       "tmag": 17.8139,
+       "sepArcsec": 101.8,
+       "x": 12.59,
+       "y": 6.01,
+       "amplitude": 1.0624,
+       "chi2": 235.7167,
+       "requiredDepth": 0.0952,
+       "deltaChi2": 6.8581,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315809350,
+       "target": false,
+       "tmag": 18.482,
+       "sepArcsec": 120.8,
+       "x": 8.12,
+       "y": 14.64,
+       "amplitude": 8.3812,
+       "chi2": 235.8087,
+       "requiredDepth": 1.3903,
+       "deltaChi2": 6.9501,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315809347,
+       "target": false,
+       "tmag": 18.1599,
+       "sepArcsec": 21.0,
+       "x": 9.26,
+       "y": 8.68,
+       "amplitude": -0.9806,
+       "chi2": 236.6495,
+       "requiredDepth": -0.1209,
+       "deltaChi2": 7.7909,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 6.7341
+      },
+      {
+       "tic": 315809344,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 55.6,
+       "x": 8.17,
+       "y": 5.7,
+       "amplitude": -0.3797,
+       "chi2": 236.8717,
+       "requiredDepth": -0.0375,
+       "deltaChi2": 8.0132,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 7.0518
+      },
+      {
+       "tic": 1981648411,
+       "target": false,
+       "tmag": 17.9189,
+       "sepArcsec": 56.0,
+       "x": 8.17,
+       "y": 5.7,
+       "amplitude": -0.3797,
+       "chi2": 236.8717,
+       "requiredDepth": -0.0375,
+       "deltaChi2": 8.0132,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 7.0518
+      },
+      {
+       "tic": 315809345,
+       "target": true,
+       "tmag": 10.5016,
+       "sepArcsec": 0.0,
+       "x": 8.0,
+       "y": 8.57,
+       "amplitude": 1.5048,
+       "chi2": 236.9053,
+       "requiredDepth": 0.0002,
+       "deltaChi2": 8.0467,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 7.0243
+      },
+      {
+       "tic": 315776925,
+       "target": false,
+       "tmag": 18.4816,
+       "sepArcsec": 99.5,
+       "x": 7.12,
+       "y": 3.53,
+       "amplitude": -0.5583,
+       "chi2": 237.1706,
+       "requiredDepth": -0.0926,
+       "deltaChi2": 8.3121,
+       "expectedCentroidShift": [
+        0.0,
+        0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315809354,
+       "target": false,
+       "tmag": 12.6043,
+       "sepArcsec": 70.9,
+       "x": 11.84,
+       "y": 9.12,
+       "amplitude": -0.4921,
+       "chi2": 237.2992,
+       "requiredDepth": -0.0004,
+       "deltaChi2": 8.4407,
+       "expectedCentroidShift": [
+        -0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0243
+      },
+      {
+       "tic": 315809340,
+       "target": false,
+       "tmag": 18.0813,
+       "sepArcsec": 92.7,
+       "x": 5.34,
+       "y": 12.14,
+       "amplitude": -0.5259,
+       "chi2": 237.4474,
+       "requiredDepth": -0.0603,
+       "deltaChi2": 8.5889,
+       "expectedCentroidShift": [
+        0.0,
+        -0.0
+       ],
+       "centroidZ": 7.0249
+      },
+      {
+       "tic": 315809342,
+       "target": false,
+       "tmag": 17.042,
+       "sepArcsec": 126.0,
+       "x": 8.98,
+       "y": 2.25,
+       "amplitude": -2.3146,
+       "chi2": 237.451,
+       "requiredDepth": -0.1019,
+       "deltaChi2": 8.5925,
+       "expectedCentroidShift": [
+        -0.0,
+        0.0
+       ],
+       "centroidZ": 7.0249
+      }
+     ],
+     "neighboursNotExcluded": [
+      315809351,
+      315809352,
+      315776913,
+      315776916
+     ],
+     "main": false,
+     "spoc2min": null,
+     "robustSnr": 1.0891,
+     "verdict": "NOT_DETECTED_IN_FFI",
+     "reason": "no dip >= 3 sigma in large-aperture photometry",
+     "figure": "data/hz-deep-search/pixel/TIC_315809345_2868.07.png"
+    }
+   ],
+   "mainVerdict": "SYSTEMATIC_SUSPECT"
+  }
+ ]
+}

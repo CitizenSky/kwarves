@@ -44,6 +44,44 @@ class HzDeepSearchSeparationTest(unittest.TestCase):
         self.assertAlmostEqual(five["rvSemiAmplitudeMs"], 0.64, delta=0.05)
 
 
+class PixelCentroidReviewTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
+        import pixel_centroid_review as pcr
+        self.pcr = pcr
+
+    def test_psf_is_normalised_and_centred(self):
+        import numpy as np
+        img = self.pcr.psf((21, 21), 10.3, 9.6, 0.9)
+        self.assertAlmostEqual(float(img.sum()), 1.0, places=4)
+        yy, xx = np.indices(img.shape)
+        self.assertAlmostEqual(float((img * xx).sum()), 10.3, places=2)
+        self.assertAlmostEqual(float((img * yy).sum()), 9.6, places=2)
+
+    def test_box_fit_recovers_depth_on_curved_baseline(self):
+        import numpy as np
+        t = np.linspace(-1, 1, 400)
+        inside = np.abs(t) <= 0.15
+        series = 1 + 0.002 * t - 0.001 * t * t - 8e-4 * inside
+        self.assertAlmostEqual(float(self.pcr.box_fit(t, series[:, None], inside)[0]), 8e-4, places=6)
+
+    def test_gap_or_pointing_overrides_a_large_aperture_dip(self):
+        res = {"flags": ["ADJACENT_TO_GAP"], "apertures": {"r2.5": {"snr": 9.0}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "SYSTEMATIC_SUSPECT")
+        res = {"flags": [], "apertures": {"r2.5": {"snr": 1.2}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "NOT_DETECTED_IN_FFI")
+        res = {"flags": [], "apertures": {"r2.5": {"snr": 6.0}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "ON_TARGET_COMPATIBLE")
+
+    def test_published_result_covers_the_check_list(self):
+        payload = json.loads((SCRIPTS / "dashboard" / "data" / "hz-deep-search" / "pixel_centroid_review.json").read_text())
+        self.assertTrue(payload["experimental"])
+        self.assertEqual(sorted(s["tic"] for s in payload["stars"]), sorted(self.pcr.CHECKLIST))
+        for star in payload["stars"]:
+            main = next(e for e in star["events"] if e.get("main"))
+            self.assertIn(main["verdict"], self.pcr.STAR_ORDER)
+
+
 if __name__ == "__main__":
     unittest.main()
 

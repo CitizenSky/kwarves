@@ -85,3 +85,11 @@ Verteilung), stößt aber an die TESS-Präzision: erdgroße HZ-Planeten sind mit
 bei 2–3 R⊕ bleiben Einzelereignisse statistisch an der Rauschgrenze. Wert der Analyse: ehrliche Nachweisgrenzen je
 Stern, Abwertung von Signalen unter dem eigenen Rauschniveau und eine kurze Prüfliste für Pixel-/Zentroid-Prüfung
 und neue TESS-Sektoren. Keine Integration in die Hauptbewertung ohne diese Prüfungen.
+
+## 7. Pixel- und Schwerpunktprüfung der Prüfliste (2026-12-14)
+
+Details: `PIXEL_CENTROID_REVIEW.md`. Alle fünf Kandidaten (149912916, 191402176, 20704268, 229707225, 315809345)
+sind **SYSTEMATIC_SUSPECT**. Ihre Hauptereignisse liegen 1,8–6 h neben Datenlücken bzw. Momentum-Dumps mit
+Ausrichtungssprung. Die Differenzbilder zeigen Dipole, die Tiefe hängt stark von der Apertur ab, und in der
+Großapertur bzw. SPOC-SAP bleibt kein Einbruch ≥ 3σ. Die Prüfliste enthält damit keinen tragfähigen Kandidaten.
+Offene Erweiterung: Ereignisse an Lücken in dieser Neubewertung ausschließen.
