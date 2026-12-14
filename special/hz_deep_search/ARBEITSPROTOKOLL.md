@@ -66,4 +66,40 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Tests:** `ShortGapFilterTest` (Lücke neben Ereignis erkannt, einzelne fehlende Aufnahmen keine Lücke, Regel im
   Auszählskript identisch mit der im Review).
 - **Commit:** `Single-transit review: flag events next to short data gaps (momentum dumps); approximate recount script`.
-- **Ergebnis:** folgt nach Abschluss der Auszählung.
+- **Ergebnis:** siehe nächster Eintrag.
+
+## 2026-12-15 · Näherungsweise Neuauszählung mit Lückenfilter
+
+- **Ziel:** Abschätzen, wie sich der Lückenfilter auf die Klassen der 471 HZ-Kandidaten auswirkt, ohne die lokale
+  Datenbank.
+- **Vorgehen:** `gap_recount.py` erstellt eine Lückentabelle aus je einer SPOC-2-min-Lichtkurve pro Sektor
+  (109 Sektoren, 300 Lücken ≥ 1 h; Median 5,2 h). Die Regel ist dieselbe wie `NEAR_SHORT_GAP`; sie wird auf die
+  1922 gespeicherten Ereignisse angewendet.
+- **Infrastruktur:** Die MAST-Abfragen waren zu langsam (~1 min/Sektor, häufige Verbindungsabbrüche). Auf Wunsch
+  wurde `archive.stsci.edu` für die Umgebung freigeschaltet (Download-Listen je Sektor). Danach dauerte der Lauf
+  5 Minuten.
+- **Kontrolle der Anreicherung:** Ein zufälliger Zeitpunkt in den Daten liegt zu 12 % an einer Lücke. Bei den
+  Ereignissen sind es 29 % (SNR < 5), 44 % (5–7), 56 % (7–10) und 55 % (≥ 10). Je stärker das Signal, desto öfter
+  liegt es an einer Lücke; die stärksten Signale sind überwiegend Lückenartefakte. Der Filter ist damit begründet.
+  Er kostet aber auch etwa 12 % echter Ereignisse, die zufällig neben einer Lücke liegen.
+- **Ergebnis:** 765 von 1922 Ereignissen liegen an Lücken.
+
+  | Klasse | vorher | nachher |
+  |---|---|---|
+  | PERIODIC_CANDIDATE | 9 | 9 (unverändert, stammt aus der Produktion) |
+  | SINGLE_TRANSIT_CANDIDATE | 14 | **5** |
+  | LONG_PERIOD_HINT | 105 | **43** |
+  | NO_SIGNAL | 73 | 91 |
+  | INSUFFICIENT_DATA | 270 | 323 |
+
+  Entfallen sind alle 5 pixelgeprüften Kandidaten sowie 307850255, 31137039, 58542531 und 170105959.
+  Übrig bleiben 357527549, 229669447, 422210466, 369266096 und 328010476. Sie liegen alle knapp an ihrer Schwelle
+  (SNR 7,0–7,7 bei Schwelle 7,0; 8,33 bei 8,32; 10,8 bei 10,1) und haben 3–5 R⊕, also Sub-Neptune bis
+  Neptungröße. Ihre Nachweisgrenzen liegen bei 2,8–5,5 R⊕, und 369266096 hat weitere starke, gehäufte Einbrüche
+  (unruhiger Stern). Kein einzelner Kandidat ist überzeugend.
+- **Einschränkungen:** Die Schwellen je Stern sind unverändert (Kontroll-Lichtkurven nicht neu gerechnet), es
+  zählen nur die 5 gespeicherten Ereignisse je Stern, und Lücken unter 1 h (einzelne Momentum-Dump-Aufnahmen) werden
+  nicht erfasst. Die exakte Zahl liefert erst ein neuer lokaler Lauf von `single_transit_review.py`.
+- **Dateien:** `gap_recount.py`, `dashboard/data/hz-deep-search/gap_recount.json`,
+  `dashboard/data/hz-deep-search/tess_gaps.json`, `SINGLE_TRANSIT_REVIEW.md` (Abschnitt 8).
+- **Nächste Schritte (offen):** exakter lokaler Lauf; Pixelprüfung der 5 verbliebenen Kandidaten.

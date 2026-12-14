@@ -93,3 +93,12 @@ sind **SYSTEMATIC_SUSPECT**. Ihre Hauptereignisse liegen 1,8–6 h neben Datenl�
 Ausrichtungssprung. Die Differenzbilder zeigen Dipole, die Tiefe hängt stark von der Apertur ab, und in der
 Großapertur bzw. SPOC-SAP bleibt kein Einbruch ≥ 3σ. Die Prüfliste enthält damit keinen tragfähigen Kandidaten.
 Offene Erweiterung: Ereignisse an Lücken in dieser Neubewertung ausschließen.
+
+## 8. Neuauszählung mit Lückenfilter (2026-12-15, näherungsweise)
+
+Neues Kennzeichen `NEAR_SHORT_GAP`: Eine Lücke ≥ 1 h innerhalb von Dauer/2 + 0,3 d schließt ein Ereignis aus.
+Näherungsweise angewendet auf die gespeicherten Ergebnisse (`gap_recount.py`, Lücken aus SPOC-Daten je Sektor).
+Starke Ereignisse liegen 4,5-mal so oft an Lücken wie zufällige Zeitpunkte (55–56 % gegen 12 %).
+Ergebnis: Einzeltransit-Kandidaten 14 → 5 (357527549, 229669447, 422210466, 369266096, 328010476; alle knapp an
+der Schwelle, 3–5 R⊕). Hinweise auf lange Perioden 105 → 43, NO_SIGNAL 73 → 91, INSUFFICIENT_DATA 270 → 323.
+Exakte Zahlen nach einem neuen lokalen Lauf. Details: `ARBEITSPROTOKOLL.md`.

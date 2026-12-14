@@ -1,0 +1,804 @@
+{
+ "mode": "HZ_DEEP_SEARCH",
+ "experimental": true,
+ "approximate": true,
+ "enrichment": {
+  "randomTimesNearGap": 0.124,
+  "bySnr": [
+   {
+    "snrFrom": 0,
+    "snrTo": 5,
+    "events": 951,
+    "nearGap": 0.288
+   },
+   {
+    "snrFrom": 5,
+    "snrTo": 7,
+    "events": 419,
+    "nearGap": 0.444
+   },
+   {
+    "snrFrom": 7,
+    "snrTo": 10,
+    "events": 312,
+    "nearGap": 0.561
+   },
+   {
+    "snrFrom": 10,
+    "snrTo": null,
+    "events": 235,
+    "nearGap": 0.545
+   }
+  ]
+ },
+ "generatedAt": "2026-12-14T23:57:41+00:00",
+ "rule": {
+  "gap_min_hours": 1.0,
+  "gap_margin_days": 0.3
+ },
+ "eventsTotal": 1922,
+ "eventsNearGap": 765,
+ "eventsWithoutGapTable": 0,
+ "countsBefore": {
+  "NO_SIGNAL": 73,
+  "INSUFFICIENT_DATA": 270,
+  "LONG_PERIOD_HINT": 105,
+  "SINGLE_TRANSIT_CANDIDATE": 14,
+  "PERIODIC_CANDIDATE": 9
+ },
+ "countsAfter": {
+  "NO_SIGNAL": 91,
+  "INSUFFICIENT_DATA": 323,
+  "LONG_PERIOD_HINT": 43,
+  "PERIODIC_CANDIDATE": 9,
+  "SINGLE_TRANSIT_CANDIDATE": 5
+ },
+ "singleTransitRemaining": [
+  357527549,
+  229669447,
+  422210466,
+  369266096,
+  328010476
+ ],
+ "changed": [
+  {
+   "tic": 17924694,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2838.2281,
+    2852.5718,
+    3545.4209,
+    3545.7619
+   ]
+  },
+  {
+   "tic": 237306300,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    3313.0527,
+    3437.4641
+   ]
+  },
+  {
+   "tic": 232620850,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2889.7748,
+    3486.3669,
+    3630.0999
+   ]
+  },
+  {
+   "tic": 377292963,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2671.9752,
+    3312.8881,
+    3318.9548
+   ]
+  },
+  {
+   "tic": 288524497,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2943.5748,
+    3333.0816,
+    3354.058,
+    3629.5153
+   ]
+  },
+  {
+   "tic": 311233561,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2838.3767,
+    2889.3565
+   ]
+  },
+  {
+   "tic": 229707225,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2672.1721,
+    3577.7615,
+    3578.0913,
+    3616.6391
+   ]
+  },
+  {
+   "tic": 235682056,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2867.0531,
+    2896.4199,
+    3374.0312,
+    3388.327,
+    3623.1637
+   ]
+  },
+  {
+   "tic": 160438364,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2956.5312,
+    3292.077
+   ]
+  },
+  {
+   "tic": 149303310,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2969.2834,
+    3033.6514,
+    3926.9694
+   ]
+  },
+  {
+   "tic": 230132258,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3292.5389,
+    3359.9948,
+    3583.8673
+   ]
+  },
+  {
+   "tic": 229705174,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2672.2162,
+    3313.8967,
+    3584.572,
+    3616.6193
+   ]
+  },
+  {
+   "tic": 230083084,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2744.4508,
+    2838.432,
+    2867.5068,
+    3298.8714,
+    3486.8232
+   ]
+  },
+  {
+   "tic": 376871934,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3373.9778,
+    3437.93
+   ]
+  },
+  {
+   "tic": 233943166,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3552.0636,
+    3578.3084
+   ]
+  },
+  {
+   "tic": 441732126,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2832.0735,
+    2930.6022,
+    3571.6326
+   ]
+  },
+  {
+   "tic": 233725865,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2866.9271,
+    3546.1516
+   ]
+  },
+  {
+   "tic": 149303312,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    4003.0375,
+    4024.2557
+   ]
+  },
+  {
+   "tic": 235709903,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3319.5665,
+    3493.7219,
+    3630.1165
+   ]
+  },
+  {
+   "tic": 270491910,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3319.5982,
+    3353.8336,
+    3486.6928,
+    3493.1823
+   ]
+  },
+  {
+   "tic": 140636189,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    3021.2593,
+    3669.3788,
+    3887.9909,
+    3900.8717,
+    3914.1055
+   ]
+  },
+  {
+   "tic": 232607090,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2831.6688,
+    2889.7482,
+    3623.1487,
+    3630.1129
+   ]
+  },
+  {
+   "tic": 299943923,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2265.9935,
+    3007.0638,
+    3669.3496,
+    3768.1643,
+    3926.9663
+   ]
+  },
+  {
+   "tic": 470085893,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.4948,
+    2889.7503,
+    2916.6216,
+    3465.9748,
+    3623.4891
+   ]
+  },
+  {
+   "tic": 467331893,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2930.493,
+    3292.0773,
+    3617.2371,
+    3623.5102,
+    3629.6614
+   ]
+  },
+  {
+   "tic": 280070817,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.2151,
+    3388.6396,
+    3564.7492
+   ]
+  },
+  {
+   "tic": 198204954,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.4238
+   ]
+  },
+  {
+   "tic": 353807040,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3590.5974
+   ]
+  },
+  {
+   "tic": 231810586,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2981.7075,
+    3054.7403,
+    3967.3559
+   ]
+  },
+  {
+   "tic": 237097979,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2889.7904,
+    3473.4121,
+    3533.9609
+   ]
+  },
+  {
+   "tic": 349157651,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3007.4802,
+    3850.2825,
+    3900.7564,
+    3926.9794
+   ]
+  },
+  {
+   "tic": 387758786,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.4031,
+    3564.7687,
+    3629.6356
+   ]
+  },
+  {
+   "tic": 150032983,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3711.343,
+    3740.1857,
+    3888.4969
+   ]
+  },
+  {
+   "tic": 320502459,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.5055,
+    3318.8254,
+    3388.244,
+    3388.6759
+   ]
+  },
+  {
+   "tic": 229775402,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3525.889
+   ]
+  },
+  {
+   "tic": 232615300,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3486.3558,
+    3493.2634,
+    3629.7075
+   ]
+  },
+  {
+   "tic": 280699328,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3105.4518,
+    3112.2786,
+    3133.0551,
+    3147.599
+   ]
+  },
+  {
+   "tic": 366592696,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.592,
+    3437.5338,
+    3597.1065,
+    3629.6771,
+    3650.1944
+   ]
+  },
+  {
+   "tic": 207396766,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3545.0457,
+    3623.0115
+   ]
+  },
+  {
+   "tic": 55745991,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3054.7631
+   ]
+  },
+  {
+   "tic": 424388719,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.4031,
+    3493.6391,
+    3590.6166
+   ]
+  },
+  {
+   "tic": 149912916,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "LONG_PERIOD_HINT",
+   "gapEvents": [
+    3319.1391
+   ]
+  },
+  {
+   "tic": 338433089,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.5481,
+    2896.0433
+   ]
+  },
+  {
+   "tic": 191402176,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2266.0226,
+    2995.2501,
+    3007.909
+   ]
+  },
+  {
+   "tic": 219815508,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.0804,
+    2943.5644,
+    3493.1994
+   ]
+  },
+  {
+   "tic": 160395623,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3291.7807,
+    3368.2066,
+    3459.1098,
+    3577.7682
+   ]
+  },
+  {
+   "tic": 272358084,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2969.6079,
+    3711.7296,
+    3739.9807,
+    3830.8323
+   ]
+  },
+  {
+   "tic": 219794282,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.0508,
+    3325.8179,
+    3559.4657,
+    3597.6594
+   ]
+  },
+  {
+   "tic": 307850255,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2266.54
+   ]
+  },
+  {
+   "tic": 232615938,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2867.5334,
+    3388.3716,
+    3499.8234
+   ]
+  },
+  {
+   "tic": 236765401,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2672.4821,
+    2874.5754,
+    2889.156
+   ]
+  },
+  {
+   "tic": 610481,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    4009.7006,
+    4017.1374,
+    4024.0044,
+    4038.5514
+   ]
+  },
+  {
+   "tic": 13099953,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.432,
+    2867.7613
+   ]
+  },
+  {
+   "tic": 20704268,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    1791.6438,
+    2889.311
+   ]
+  },
+  {
+   "tic": 31137039,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3041.5445,
+    3041.6946
+   ]
+  },
+  {
+   "tic": 34309649,
+   "before": "INSUFFICIENT_DATA",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    1438.3352
+   ]
+  },
+  {
+   "tic": 58542531,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1816.399,
+    1840.8847,
+    3240.4425,
+    3253.3238
+   ]
+  },
+  {
+   "tic": 165602000,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    3367.7198,
+    3381.6326,
+    3388.6264
+   ]
+  },
+  {
+   "tic": 436248822,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3266.1822,
+    3279.0264
+   ]
+  },
+  {
+   "tic": 237235316,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.404,
+    2672.1693,
+    3545.4249,
+    3629.6934
+   ]
+  },
+  {
+   "tic": 279088442,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2982.0682,
+    3007.8585,
+    3015.161,
+    3083.1806,
+    3119.2772
+   ]
+  },
+  {
+   "tic": 170105959,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    1491.8709
+   ]
+  },
+  {
+   "tic": 374170940,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3076.457,
+    3104.8101,
+    3118.9794,
+    3133.0821
+   ]
+  },
+  {
+   "tic": 244178536,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    3209.1492,
+    3228.0681
+   ]
+  },
+  {
+   "tic": 416689347,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2838.7691,
+    2845.6963,
+    3353.4972,
+    3545.3484
+   ]
+  },
+  {
+   "tic": 198161957,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2391.0518,
+    3486.8071,
+    3500.3145
+   ]
+  },
+  {
+   "tic": 470150601,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3465.5051,
+    3623.4903,
+    3629.6111,
+    3649.4785
+   ]
+  },
+  {
+   "tic": 315809345,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2866.8636,
+    3299.1801,
+    3465.5248,
+    3629.6374
+   ]
+  },
+  {
+   "tic": 235934066,
+   "before": "LONG_PERIOD_HINT",
+   "after": "NO_SIGNAL",
+   "gapEvents": [
+    2944.016,
+    3292.0865,
+    3326.2571,
+    3445.7562,
+    3513.2682
+   ]
+  },
+  {
+   "tic": 397132679,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3649.3523
+   ]
+  },
+  {
+   "tic": 288241123,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    1791.0688,
+    2930.2941,
+    3353.9284,
+    3438.0381
+   ]
+  },
+  {
+   "tic": 156887755,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2969.6429,
+    3669.3423,
+    3683.7729,
+    4024.6804,
+    4038.8783
+   ]
+  },
+  {
+   "tic": 193828838,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3319.6191,
+    3459.5327,
+    3473.393,
+    3493.7274
+   ]
+  }
+ ]
+}

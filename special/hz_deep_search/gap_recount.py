@@ -30,6 +30,7 @@ import single_transit_review as st  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[2] / "dashboard" / "data" / "hz-deep-search"
 QUALITY_MASK = 1 | 2 | 4 | 8 | 32 | 128
+BULK = "https://archive.stsci.edu/missions/tess/download_scripts/sector"
 
 
 def sector_times(sector: int, cache: Path) -> np.ndarray | None:
@@ -37,6 +38,19 @@ def sector_times(sector: int, cache: Path) -> np.ndarray | None:
     from astroquery.mast import Observations
     from astropy.io import fits
     path = cache / f"sector_{sector:04d}_lc.fits"
+    if not path.exists():
+        # fast path: the sector's bulk download list names every 2-min light curve; take the first
+        import re
+        from urllib.request import urlopen
+        try:
+            with urlopen(f"{BULK}/tesscurl_sector_{sector}_lc.sh", timeout=60) as r:
+                head = r.read(4000).decode()
+            url = re.search(r"(https://\S+_lc\.fits)", head)
+            if url:
+                with urlopen(url[1], timeout=120) as r:
+                    path.write_bytes(r.read())
+        except Exception as exc:
+            print(f"sector {sector}: bulk list failed ({exc}), falling back to a MAST query", flush=True)
     if not path.exists():
         obs = Observations.query_criteria(obs_collection="TESS", dataproduct_type="timeseries", provenance_name="SPOC",
                                           sequence_number=sector, t_exptime=120)
@@ -138,7 +152,21 @@ def main(argv=None) -> int:
         rows.append({"tic": s["tic"], "before": s["class"], "after": new, "gapEvents": sorted(flagged)})
     changed = [r for r in rows if r["before"] != r["after"]]
     remaining = [r["tic"] for r in rows if r["after"] == "SINGLE_TRANSIT_CANDIDATE"]
-    payload = {"mode": "HZ_DEEP_SEARCH", "experimental": True, "approximate": True,
+    # enrichment: how often would a random time inside the data touch a gap, compared with events by SNR?
+    rng = np.random.default_rng(1)
+    events = [e for s in stars for e in s.get("events", [])]
+    base = []
+    while len(base) < 5000:
+        a, b, _ = spans[rng.integers(len(spans))]
+        t = rng.uniform(a, b)
+        if not any(g0 < t < g1 for g0, g1 in all_gaps):
+            base.append(touches_gap(all_gaps, t, events[rng.integers(len(events))]["durationDays"]))
+    enrichment = {"randomTimesNearGap": round(float(np.mean(base)), 3), "bySnr": []}
+    for lo, hi in ((0, 5), (5, 7), (7, 10), (10, None)):
+        sel = [e for e in events if e["snrRed"] >= lo and (hi is None or e["snrRed"] < hi)]
+        enrichment["bySnr"].append({"snrFrom": lo, "snrTo": hi, "events": len(sel), "nearGap": round(float(np.mean(
+            [touches_gap(all_gaps, e["time"], e["durationDays"]) for e in sel])), 3) if sel else None})
+    payload = {"mode": "HZ_DEEP_SEARCH", "experimental": True, "approximate": True, "enrichment": enrichment,
                "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "rule": {k: st.PARAMS[k] for k in ("gap_min_hours", "gap_margin_days")},
                "eventsTotal": len(times), "eventsNearGap": sum(len(r["gapEvents"]) for r in rows),
