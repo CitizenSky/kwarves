@@ -171,6 +171,21 @@ export function top20Candidates() {
     .slice(0, 5);
 }
 
+// Ranking inside one tile: every tile (KPI or manual) ranks only its own candidates, never across tiles.
+// Same order as the overall worklist (follow-up strength, evidence, HZ, status, distance); ranking aid, not evidence.
+export function tileTopCandidates(rows, limit = 20) {
+  return [...(rows || [])]
+    .sort((a, b) => (
+      (followupRank(a) - followupRank(b))
+      || (Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
+      || (hzPriority(a) - hzPriority(b))
+      || (statusPriority(a) - statusPriority(b))
+      || (Number(a.distance || 0) - Number(b.distance || 0))
+      || (Number(a.tic || 0) - Number(b.tic || 0))
+    ))
+    .slice(0, limit);
+}
+
 export function followupCandidates() {
   return [...activeResearchCandidates(data.candidates || [])]
     .filter((candidate) => (

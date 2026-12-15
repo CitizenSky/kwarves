@@ -354,3 +354,27 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Nächste Schritte (offen):** Pixelprüfung der 4 Kandidaten ohne gleichzeitigen Einbruch (zuerst 255745149) und
   von 170105959; prüfen, ob die Rampen-Ereignisse mit einem Abstandskriterium zum Datenbeginn (z. B. 1,5 d)
   systematisch erfasst werden können.
+
+## 2026-12-15 · Dashboard: Tier-Liste statt Kacheln, Projekteinleitung
+
+- **Ziel (Vorgabe Koni):** Die Kacheln werden komplett neu als Tier-Liste gebaut (Reihen S–D wie bei TierMaker).
+  Jede Kachel bekommt eine eigene Top 20, gerankt nur innerhalb der Kachel. Dazu kommt oben im Dashboard eine
+  kurze Einleitung: worum es geht, wie es funktioniert, was das Ziel ist.
+- **Vorgehen:** Die fünf Kennzahl-Kacheln (Kandidaten, SPC, Recheck, SPC-Vorbereitung, HZ) und die vier eigenen
+  Kacheln (Favorit, Beobachten, Eigene Prüfung, Eigene Zweifel) sind jetzt Reiter über einer Tier-Liste
+  (`dashboard/src/components/tierList.js`). Jeder Reiter zeigt seine Anzahl, rankt nur seine eigenen Kandidaten
+  (`tileTopCandidates` in `logic/candidateScoring.js`: Follow-up-Stärke, Evidenz, HZ, Status, Distanz) und
+  verteilt die Top 20 auf feste Stufen: S = starke Nachbeobachtung, SPC/grün oder Evidenz ≥ 70; A = 60–69;
+  B = 50–59; C = 40–49; D unter 40. Die Stufen bedeuten in jedem Reiter dasselbe. Ein Klick auf einen Kandidaten
+  wählt ihn aus. Die Archivkacheln (bestätigt, Fehlalarm) bleiben unverändert. Die Einleitung steht über dem
+  2×2-Raster, in Deutsch, Englisch und Französisch (`staticText.js`, Schlüssel `intro_*`).
+- **Ergebnis:** Im Browser geprüft (Build mit Vorschau): Reiterwechsel, Auswahl per Klick und Sprachwechsel der
+  Einleitung funktionieren, es gibt keine JS-Fehler. Im Reiter „Kandidaten“ liegen alle 20 in S, weil die besten
+  Kandidaten insgesamt Evidenz ≥ 70 haben. Im HZ-Reiter verteilen sie sich auf S, A und B. Die Rangfolge hilft nur
+  bei der Reihenfolge der Prüfung und ist kein Beleg. Evidenz, Score, Matrix und Datenbank bleiben unverändert.
+- **Dateien:** `dashboard/src/components/tierList.js` (neu), `dashboard/src/components/manualTilesView.js`,
+  `dashboard/src/logic/candidateScoring.js`, `dashboard/src/main.js`, `dashboard/src/staticText.js`,
+  `dashboard/index.src.html`, `dashboard/src/styles/main.css`, Test `tileTopCandidates` in
+  `dashboard/tests/candidateScoring.test.js`. Vitest: 234 bestanden, 3 fehlgeschlagen. Diese 3
+  (`pipelineConsistency`, `habitableZone`, hängen an den Daten) schlagen auch ohne die Änderung fehl.
+- **Commit:** noch offen.
