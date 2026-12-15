@@ -5,10 +5,10 @@
 import { tr } from '../i18n.js';
 
 export const MANUAL_TILES = [
-  { id: "FAVORIT", label: ["Favorit", "Favourite", "Favori"], note: ["besonders interessant", "particularly interesting", "particulièrement intéressant"], color: "#b88220" },
-  { id: "BEOBACHTEN", label: ["Beobachten", "Watch", "À surveiller"], note: ["neue Sektoren abwarten", "wait for new sectors", "attendre de nouveaux secteurs"], color: "#315dba" },
-  { id: "EIGENE_PRUEFUNG", label: ["Eigene Prüfung", "Own review", "Vérification propre"], note: ["Prüfung läuft", "review in progress", "vérification en cours"], color: "#6956c5" },
-  { id: "EIGENE_ZWEIFEL", label: ["Eigene Zweifel", "Own doubts", "Doutes propres"], note: ["vermutlich kein Planet", "probably not a planet", "probablement pas une planète"], color: "#bf3e36" },
+  { id: "FAVORIT", label: ["Favoriten", "Favourites", "Favoris"], note: ["besonders interessant", "particularly interesting", "particulièrement intéressant"], color: "#b88220" },
+  { id: "BEOBACHTEN", label: ["Warten auf neue Daten", "Waiting for new data", "En attente de données"], note: ["neue TESS-Sektoren abwarten", "wait for new TESS sectors", "attendre de nouveaux secteurs TESS"], color: "#315dba" },
+  { id: "EIGENE_PRUEFUNG", label: ["In eigener Prüfung", "Under own review", "En vérification propre"], note: ["Prüfung läuft", "review in progress", "vérification en cours"], color: "#6956c5" },
+  { id: "EIGENE_ZWEIFEL", label: ["Eher kein Planet", "Probably not a planet", "Probablement pas une planète"], note: ["eigene Zweifel", "own doubts", "doutes propres"], color: "#bf3e36" },
 ];
 const PENDING_KEY = "kwarves_manual_tiles_pending_v1"; // own changes until the deploy has published them
 
