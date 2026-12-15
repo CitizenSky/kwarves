@@ -3,41 +3,38 @@
  "experimental": true,
  "approximate": true,
  "enrichment": {
-  "randomTimesNearGap": 0.124,
+  "randomTimesNearGap": 0.134,
   "bySnr": [
    {
     "snrFrom": 0,
     "snrTo": 5,
     "events": 951,
-    "nearGap": 0.288
+    "nearGap": 0.285
    },
    {
     "snrFrom": 5,
     "snrTo": 7,
     "events": 419,
-    "nearGap": 0.444
+    "nearGap": 0.501
    },
    {
     "snrFrom": 7,
     "snrTo": 10,
     "events": 312,
-    "nearGap": 0.561
+    "nearGap": 0.612
    },
    {
     "snrFrom": 10,
     "snrTo": null,
     "events": 235,
-    "nearGap": 0.545
+    "nearGap": 0.591
    }
   ]
  },
- "generatedAt": "2026-12-14T23:57:41+00:00",
- "rule": {
-  "gap_min_hours": 1.0,
-  "gap_margin_days": 0.3
- },
+ "generatedAt": "2026-12-15T00:10:12+00:00",
+ "rule": "single_transit_search.near_gap: gap > 0.1 d within 2 x duration + 0.1 d",
  "eventsTotal": 1922,
- "eventsNearGap": 765,
+ "eventsNearGap": 813,
  "eventsWithoutGapTable": 0,
  "countsBefore": {
   "NO_SIGNAL": 73,
@@ -48,15 +45,14 @@
  },
  "countsAfter": {
   "NO_SIGNAL": 91,
-  "INSUFFICIENT_DATA": 323,
-  "LONG_PERIOD_HINT": 43,
+  "INSUFFICIENT_DATA": 326,
+  "LONG_PERIOD_HINT": 41,
   "PERIODIC_CANDIDATE": 9,
-  "SINGLE_TRANSIT_CANDIDATE": 5
+  "SINGLE_TRANSIT_CANDIDATE": 4
  },
  "singleTransitRemaining": [
   357527549,
   229669447,
-  422210466,
   369266096,
   328010476
  ],
@@ -78,6 +74,7 @@
    "after": "NO_SIGNAL",
    "gapEvents": [
     3313.0527,
+    3435.1517,
     3437.4641
    ]
   },
@@ -87,18 +84,9 @@
    "after": "NO_SIGNAL",
    "gapEvents": [
     2889.7748,
+    3464.9466,
     3486.3669,
     3630.0999
-   ]
-  },
-  {
-   "tic": 377292963,
-   "before": "LONG_PERIOD_HINT",
-   "after": "INSUFFICIENT_DATA",
-   "gapEvents": [
-    2671.9752,
-    3312.8881,
-    3318.9548
    ]
   },
   {
@@ -118,7 +106,9 @@
    "after": "NO_SIGNAL",
    "gapEvents": [
     2838.3767,
-    2889.3565
+    2889.3565,
+    2902.8616,
+    2904.2467
    ]
   },
   {
@@ -150,7 +140,9 @@
    "after": "NO_SIGNAL",
    "gapEvents": [
     2956.5312,
-    3292.077
+    3292.077,
+    3472.625,
+    3473.8597
    ]
   },
   {
@@ -171,6 +163,16 @@
     3292.5389,
     3359.9948,
     3583.8673
+   ]
+  },
+  {
+   "tic": 326210387,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2955.6325,
+    3292.5425,
+    3325.7402
    ]
   },
   {
@@ -201,7 +203,9 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
+    2868.03,
     3373.9778,
+    3380.7563,
     3437.93
    ]
   },
@@ -221,7 +225,9 @@
    "gapEvents": [
     2832.0735,
     2930.6022,
-    3571.6326
+    3571.6326,
+    3577.2525,
+    3578.683
    ]
   },
   {
@@ -230,6 +236,7 @@
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
     2866.9271,
+    2955.5537,
     3546.1516
    ]
   },
@@ -282,6 +289,7 @@
    "gapEvents": [
     2831.6688,
     2889.7482,
+    3389.1684,
     3623.1487,
     3630.1129
    ]
@@ -337,7 +345,8 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
-    1791.4238
+    1791.4238,
+    3571.1594
    ]
   },
   {
@@ -345,6 +354,7 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
+    2955.5175,
     3590.5974
    ]
   },
@@ -386,7 +396,18 @@
    "gapEvents": [
     1791.4031,
     3564.7687,
+    3577.144,
+    3578.6359,
     3629.6356
+   ]
+  },
+  {
+   "tic": 232617398,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3466.457,
+    3558.6148
    ]
   },
   {
@@ -394,6 +415,8 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
+    2994.3713,
+    2995.7668,
     3711.343,
     3740.1857,
     3888.4969
@@ -440,6 +463,17 @@
    ]
   },
   {
+   "tic": 159508433,
+   "before": "LONG_PERIOD_HINT",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    3298.5776,
+    3298.8981,
+    3465.5356,
+    3546.1412
+   ]
+  },
+  {
    "tic": 366592696,
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
@@ -465,7 +499,8 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
-    3054.7631
+    3054.7631,
+    3076.9674
    ]
   },
   {
@@ -491,6 +526,7 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
+    1791.8987,
     2867.5481,
     2896.0433
    ]
@@ -557,13 +593,22 @@
    ]
   },
   {
+   "tic": 422210466,
+   "before": "SINGLE_TRANSIT_CANDIDATE",
+   "after": "INSUFFICIENT_DATA",
+   "gapEvents": [
+    2360.0299
+   ]
+  },
+  {
    "tic": 232615938,
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
     2867.5334,
     3388.3716,
-    3499.8234
+    3499.8234,
+    3546.2072
    ]
   },
   {
@@ -583,7 +628,6 @@
    "gapEvents": [
     4009.7006,
     4017.1374,
-    4024.0044,
     4038.5514
    ]
   },
@@ -618,17 +662,13 @@
    "tic": 34309649,
    "before": "INSUFFICIENT_DATA",
    "after": "NO_SIGNAL",
-   "gapEvents": [
-    1438.3352
-   ]
+   "gapEvents": []
   },
   {
    "tic": 58542531,
    "before": "SINGLE_TRANSIT_CANDIDATE",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
-    1816.399,
-    1840.8847,
     3240.4425,
     3253.3238
    ]
@@ -680,7 +720,8 @@
    "before": "SINGLE_TRANSIT_CANDIDATE",
    "after": "NO_SIGNAL",
    "gapEvents": [
-    1491.8709
+    1491.8709,
+    1492.1413
    ]
   },
   {
@@ -763,6 +804,8 @@
    "before": "LONG_PERIOD_HINT",
    "after": "INSUFFICIENT_DATA",
    "gapEvents": [
+    2929.6615,
+    2931.0549,
     3649.3523
    ]
   },

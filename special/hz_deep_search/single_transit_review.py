@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "main"))
 from hz_deep_search import MODE, calibration as cal, kpcd  # noqa: E402
 from habitable_zone import hz_periods  # noqa: E402
-from single_transit_search import box_scan  # noqa: E402
+from single_transit_search import box_scan, near_gap  # noqa: E402
 from stellar_mass import tic_uncertainties  # noqa: E402
 
 SCRIPTS = Path(__file__).resolve().parents[2]
@@ -72,24 +72,7 @@ PARAMS = {  # all documented in SINGLE_TRANSIT_REVIEW.md; not taken over from th
     "controls": 3,
     "cluster_days": 10.0,        # strong dips closer than this cannot be transits of one long-period planet
     "hint_fraction": 0.85,       # a single event counts as a hint from 85 % of the star's threshold on
-    "gap_min_hours": 1.0,        # data gaps from this length on (momentum dumps, downlinks) count as gaps
-    "gap_margin_days": 0.3,      # an event whose window (duration/2 + margin) touches such a gap is flagged
 }
-
-
-def near_short_gap(t: np.ndarray, mid: float, duration: float) -> bool:
-    """True if a data gap >= gap_min_hours lies within duration/2 + gap_margin_days of the event centre.
-
-    Segments split only at gaps > 2 d, so the segment-edge test misses momentum-dump gaps of a few hours; the pixel
-    review (PIXEL_CENTROID_REVIEW.md) found all five single-transit candidates 1.8-6 h next to such gaps."""
-    reach = duration / 2 + PARAMS["gap_margin_days"]
-    lo, hi = np.searchsorted(t, [mid - reach, mid + reach])
-    local = t[max(lo - 1, 0):min(hi + 1, len(t))]
-    if len(local) < 2:
-        return True
-    gaps = np.diff(local) > PARAMS["gap_min_hours"] / 24
-    starts, stops = local[:-1][gaps], local[1:][gaps]
-    return bool(np.any((stops >= mid - reach) & (starts <= mid + reach)))
 
 
 def hz_durations(rstar: float, mstar: float, p_lo: float, p_hi: float) -> np.ndarray:
@@ -123,13 +106,15 @@ def find_events(lc: kpcd.LightCurve, durations: np.ndarray) -> list[dict]:
         flank_snr = max((f[0] / f[1] for f in flanks if f and f[1] > 0), default=0.0)
         seg = int(lc.seg_of[np.searchsorted(lc.t, mid).clip(0, len(lc.t) - 1)])
         segment = lc.segs[seg]
-        near_gap = min(abs(mid - lc.t[segment.start]), abs(lc.t[segment.stop - 1] - mid)) < 1.5 * duration
+        # segment edge (gap > 2 d) or the production gap test of single_transit_search.near_gap: a gap
+        # > 0.1 d within two durations (momentum dumps, downlinks); see PIXEL_CENTROID_REVIEW.md
+        gap = (min(abs(mid - lc.t[segment.start]), abs(lc.t[segment.stop - 1] - mid)) < 1.5 * duration
+               or near_gap(lc.t, mid, duration))
         events.append({"time": round(mid, 4), "durationDays": round(duration, 4), "depthPpm": round(m[0] * 1e6, 1),
                        "depthErrorPpm": round(m[1] * 1e6, 1), "snrRed": round(m[0] / m[1], 2),
                        "beta": round(lc.beta_for(seg, duration), 2), "flankSnr": round(flank_snr, 2),
                        "flags": [f for f, bad in (("FLANK_DIP", flank_snr > PARAMS["flank_max_snr"]),
-                                                  ("NEAR_DATA_GAP", near_gap),
-                                                  ("NEAR_SHORT_GAP", near_short_gap(lc.t, mid, duration))) if bad]})
+                                                  ("NEAR_DATA_GAP", gap)) if bad]})
     # several strong dips within a few days cannot be one long-period planet: systematics or activity
     for e in events:
         if any(o is not e and abs(o["time"] - e["time"]) < PARAMS["cluster_days"] and o["snrRed"] >= PARAMS["snr_hint"]

@@ -130,3 +130,35 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Offener Vorschlag: `single_transit_review.py` sollte die produktive `near_gap`-Prüfung direkt übernehmen,
   statt eine eigene zu pflegen.
 - **Dateien:** `survey_gap_check.py`, `dashboard/data/hz-deep-search/survey_gap_check.json`.
+
+## 2026-12-15 · Produktive Lückenprüfung übernommen
+
+- **Ziel:** Eine einzige Lückenregel für Produktion und HZ Deep Search, statt einer eigenen Regel.
+- **Änderung:** `single_transit_review.py` importiert jetzt `near_gap` aus `main/single_transit_search.py`.
+  Die Regel: eine Lücke > 0,1 d innerhalb von 2 × Dauer + 0,1 d um die Ereignismitte, oder Daten, die in diesem
+  Fenster beginnen bzw. enden. Das Kennzeichen heißt wie in der Produktion `NEAR_DATA_GAP` und umfasst weiterhin
+  die Segmentgrenzen. Die eigene Regel `NEAR_SHORT_GAP` und ihre Parameter (`gap_min_hours`, `gap_margin_days`)
+  sind entfernt. `gap_recount.py` und `survey_gap_check.py` werten dieselbe Regel auf der Lückentabelle aus.
+- **Tests:** `ProductionGapRuleTest`. Das Review nutzt nachweislich die produktive Funktion, und die Tabellenregel
+  stimmt an 200 simulierten Lichtkurven mit der produktiven Funktion überein (Abweichung höchstens innerhalb einer
+  Aufnahme an der 0,1-d-Grenze).
+- **Neu gerechnet, HZ-Review (näherungsweise):** 813 von 1 922 Ereignissen liegen an Lücken. Zufällig wären es
+  13 %; bei den Ereignissen sind es 29 % (SNR < 5), 50 % (5–7), 61 % (7–10) und 59 % (≥ 10).
+
+  | Klasse | vorher | eigene Regel | produktive Regel |
+  |---|---|---|---|
+  | SINGLE_TRANSIT_CANDIDATE | 14 | 5 | **4** |
+  | LONG_PERIOD_HINT | 105 | 43 | **41** |
+  | NO_SIGNAL | 73 | 91 | 91 |
+  | INSUFFICIENT_DATA | 270 | 323 | 326 |
+  | PERIODIC_CANDIDATE | 9 | 9 | 9 |
+
+  Verbleibend: 357527549, 229669447, 369266096 und 328010476. TIC 422210466 entfällt mit der breiteren
+  produktiven Regel.
+- **Neu gerechnet, Survey:** 195 von 2 996 Kandidaten (6,5 %) liegen an Lücken, zufällig erwartet wären 286,6
+  (9,6 %). Bei starken Signalen sind es deutlich weniger (SNR ≥ 10: 2–3 % statt 9–10 %). In der konservativen HZ
+  stehen 56 Kandidaten an Lücken bei 55 erwarteten; der frühere leichte Überschuss ist verschwunden. Der
+  Restanteil an Lücken entsteht, weil die Tabelle aus 2-min-Daten stammt und die Suche mit den eigenen
+  Lichtkurven jedes Sterns läuft.
+- **Folgerung:** Produktion und HZ Deep Search prüfen Lücken jetzt gleich. Die exakten Zahlen des HZ-Review liefert
+  ein lokaler Lauf: `python3 special/hz_deep_search/single_transit_review.py --controls 40`.

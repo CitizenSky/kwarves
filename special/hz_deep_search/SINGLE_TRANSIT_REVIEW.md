@@ -102,3 +102,8 @@ Starke Ereignisse liegen 4,5-mal so oft an Lücken wie zufällige Zeitpunkte (55
 Ergebnis: Einzeltransit-Kandidaten 14 → 5 (357527549, 229669447, 422210466, 369266096, 328010476; alle knapp an
 der Schwelle, 3–5 R⊕). Hinweise auf lange Perioden 105 → 43, NO_SIGNAL 73 → 91, INSUFFICIENT_DATA 270 → 323.
 Exakte Zahlen nach einem neuen lokalen Lauf. Details: `ARBEITSPROTOKOLL.md`.
+
+**Nachtrag (2026-12-15):** Statt der eigenen Regel `NEAR_SHORT_GAP` gilt jetzt die produktive Prüfung
+`single_transit_search.near_gap` (Lücke > 0,1 d innerhalb von 2 × Dauer + 0,1 d), als `NEAR_DATA_GAP`.
+Neu gerechnet: Einzeltransit-Kandidaten 14 → **4** (357527549, 229669447, 369266096, 328010476), Hinweise auf
+lange Perioden 105 → 41, NO_SIGNAL 73 → 91, INSUFFICIENT_DATA 270 → 326.

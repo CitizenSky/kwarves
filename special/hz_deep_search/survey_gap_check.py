@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gap check of the K-dwarf survey single-transit candidates (dashboard/survey-detections.json).
 
-Applies the NEAR_SHORT_GAP rule of single_transit_review.py (gap >= 1 h within duration/2 + 0.3 d of the event
-centre) to the lead event of every SINGLE_TRANSIT_CANDIDATE, and to both events of duo transits. Gaps come from
+Applies the production gap rule (main/single_transit_search.near_gap: gap > 0.1 d within 2 x duration + 0.1 d
+of the event centre) to the lead event of every SINGLE_TRANSIT_CANDIDATE, and to both events of duo transits. Gaps come from
 tess_gaps.json (spacecraft-wide, from SPOC 2-min data per sector; build with gap_recount.py).
 
 Chance level per candidate: random times inside the same sector, same duration. The expected number of
@@ -15,7 +15,7 @@ Experimental: the survey results are not changed; output goes to dashboard/data/
 from __future__ import annotations
 
 # ---- Überblick (deutsch) ------------------------------------------------------------
-# Lückenprüfung der 2996 Einzeltransit-Kandidaten des K-Zwerg-Survey: dieselbe Regel wie NEAR_SHORT_GAP,
+# Lückenprüfung der 2996 Einzeltransit-Kandidaten des K-Zwerg-Survey: die produktive Regel near_gap,
 # Lücken aus tess_gaps.json, Zufallsbasis je Kandidat im selben Sektor mit gleicher Dauer. Survey unverändert.
 # --------------------------------------------------------------------------------------
 
@@ -111,7 +111,7 @@ def main(argv=None) -> int:
                "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                "source": {"file": "dashboard/survey-detections.json", "publishedAtUtc": survey.get("publishedAtUtc"),
                           "surveyVersion": survey.get("surveyVersion")},
-               "rule": "NEAR_SHORT_GAP: gap >= 1 h within duration/2 + 0.3 d (lead event; duo: either event)",
+               "rule": "single_transit_search.near_gap: gap > 0.1 d within 2 x duration + 0.1 d (lead event; duo: either event)",
                "candidates": len(cands), "withoutGapTable": missing, "overall": summary(rows),
                "bySnr": by_snr, "byType": by_type, "byHz": by_hz,
                "hzRemaining": hz_left, "flagCounts": dict(Counter(f for r in rows for f in r["flags"])),

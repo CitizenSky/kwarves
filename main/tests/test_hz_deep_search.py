@@ -82,36 +82,48 @@ class PixelCentroidReviewTest(unittest.TestCase):
             self.assertIn(main["verdict"], self.pcr.STAR_ORDER)
 
 
-class ShortGapFilterTest(unittest.TestCase):
+class ProductionGapRuleTest(unittest.TestCase):
+    """The HZ review and the recount scripts use the production gap test (single_transit_search.near_gap)."""
+
     def setUp(self):
         sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
-        import single_transit_review as st
+        sys.path.insert(0, str(SCRIPTS / "main"))
         import gap_recount as gr
-        self.st, self.gr = st, gr
+        import single_transit_review as st
+        from single_transit_search import near_gap
+        self.gr, self.st, self.near_gap = gr, st, near_gap
 
-    def test_momentum_dump_gap_next_to_event_is_flagged(self):
-        import numpy as np
-        t = np.arange(0, 10, 1 / 144)                       # 10-min cadence
-        t = t[(t < 5.0) | (t > 5.2)]                         # 4.8-h gap
-        self.assertTrue(self.st.near_short_gap(t, 4.75, 0.4))   # event ends 0.05 d before the gap
-        self.assertTrue(self.st.near_short_gap(t, 5.5, 0.4))
-        self.assertFalse(self.st.near_short_gap(t, 3.0, 0.4))
-        self.assertFalse(self.st.near_short_gap(np.arange(0, 10, 1 / 144), 4.75, 0.4))
+    def test_review_uses_the_production_function(self):
+        self.assertIs(self.st.near_gap, self.near_gap)
 
-    def test_single_dropped_cadences_are_no_gap(self):
+    def test_momentum_dump_gap_next_to_event(self):
         import numpy as np
         t = np.arange(0, 10, 1 / 144)
-        t = np.delete(t, [700, 701, 702])                    # 40 min missing
-        self.assertFalse(self.st.near_short_gap(t, t[700], 0.4))
+        t = t[(t < 5.0) | (t > 5.2)]                         # 4.8-h gap
+        self.assertTrue(self.near_gap(t, 4.75, 0.4))
+        self.assertTrue(self.near_gap(t, 5.5, 0.4))
+        self.assertFalse(self.near_gap(t, 3.0, 0.4))
 
-    def test_recount_rule_matches_review_rule(self):
-        gaps = [[5.0, 5.2]]
-        for mid in (4.4, 4.75, 5.5, 5.95, 6.1):
-            import numpy as np
-            t = np.arange(0, 10, 1 / 144)
-            t = t[(t < 5.0) | (t > 5.2)]
-            self.assertEqual(self.gr.touches_gap(gaps, mid, 0.4), self.st.near_short_gap(t, mid, 0.4), mid)
-
+    def test_gap_table_rule_matches_production_on_light_curves(self):
+        import numpy as np
+        rng = np.random.default_rng(3)
+        for _ in range(200):
+            t = np.arange(0, 20, 1 / 144)
+            cuts = []
+            for _ in range(rng.integers(0, 4)):
+                a = rng.uniform(1, 19)
+                cuts.append((a, a + rng.uniform(0.02, 0.4)))
+            for a, b in cuts:
+                t = t[(t < a) | (t > b)]
+            idx = np.where(np.diff(t) > 1 / 24)[0]
+            table = [[t[0] - 1, t[0]]] + [[t[i], t[i + 1]] for i in idx] + [[t[-1], t[-1] + 1]]
+            mid, dur = rng.uniform(1, 19), rng.uniform(0.1, 0.5)
+            # the two may differ only within one cadence of the 0.1-d limit
+            prod, table_rule = self.near_gap(t, mid, dur), self.gr.touches_gap(table, mid, dur)
+            if prod != table_rule:
+                reach = 2 * dur + 0.1
+                lengths = [min(b, mid + reach) - max(a, mid - reach) for a, b in table]
+                self.assertLess(min(abs(x - 0.1) for x in lengths), 2 / 144)
 
 if __name__ == "__main__":
     unittest.main()

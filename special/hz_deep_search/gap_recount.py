@@ -2,7 +2,7 @@
 """Approximate recount of the single-transit review with the short-gap filter, from the stored review results.
 
 The exact recount reruns single_transit_review.py (needs the local database and light curves). This script applies
-the same rule (single_transit_review.near_short_gap) to the stored events, with spacecraft-wide data gaps taken from
+the production gap rule (main/single_transit_search.near_gap, used by single_transit_review.py) to the stored events, with spacecraft-wide data gaps taken from
 one SPOC 2-min light curve per sector (cadences without attitude tweak, safe mode, coarse/earth point, momentum dump
 or manual exclude flags). Thresholds stay as stored (control light curves are not rerun), and only the five stored
 events per star are seen.
@@ -26,10 +26,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "main"))
 import single_transit_review as st  # noqa: E402
 
 DATA = Path(__file__).resolve().parents[2] / "dashboard" / "data" / "hz-deep-search"
 QUALITY_MASK = 1 | 2 | 4 | 8 | 32 | 128
+TABLE_GAP_HOURS = 1.0   # gaps stored in tess_gaps.json; the rule itself uses the production gap_days
 BULK = "https://archive.stsci.edu/missions/tess/download_scripts/sector"
 
 
@@ -87,7 +89,7 @@ def gap_table(sectors: list[int], cache: Path) -> dict[int, list[list[float]]]:
         if t is None or len(t) < 100:
             continue
         t = np.sort(t)
-        i = np.where(np.diff(t) > st.PARAMS["gap_min_hours"] / 24)[0]
+        i = np.where(np.diff(t) > TABLE_GAP_HOURS / 24)[0]
         # sector start and end count as gap edges as well
         out[s] = [[float(t[0]) - 1.0, float(t[0])]] + [[float(t[k]), float(t[k + 1])] for k in i] + \
                  [[float(t[-1]), float(t[-1]) + 1.0]]
@@ -96,8 +98,12 @@ def gap_table(sectors: list[int], cache: Path) -> dict[int, list[list[float]]]:
 
 
 def touches_gap(gaps: list[list[float]], mid: float, duration: float) -> bool:
-    reach = duration / 2 + st.PARAMS["gap_margin_days"]
-    return any(b >= mid - reach and a <= mid + reach for a, b in gaps)
+    """single_transit_search.near_gap on a gap table: an uncovered stretch longer than gap_days inside
+    mid +- (2 duration + gap_days); sector start and end are in the table as gaps."""
+    from single_transit_search import CONFIG
+    reach = 2 * duration + CONFIG["gap_days"]
+    lo, hi = mid - reach, mid + reach
+    return any(min(b, hi) - max(a, lo) > CONFIG["gap_days"] for a, b in gaps)
 
 
 def reclassify(star: dict, flagged: set[float]) -> str:
@@ -168,7 +174,7 @@ def main(argv=None) -> int:
             [touches_gap(all_gaps, e["time"], e["durationDays"]) for e in sel])), 3) if sel else None})
     payload = {"mode": "HZ_DEEP_SEARCH", "experimental": True, "approximate": True, "enrichment": enrichment,
                "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "rule": {k: st.PARAMS[k] for k in ("gap_min_hours", "gap_margin_days")},
+               "rule": "single_transit_search.near_gap: gap > 0.1 d within 2 x duration + 0.1 d",
                "eventsTotal": len(times), "eventsNearGap": sum(len(r["gapEvents"]) for r in rows),
                "eventsWithoutGapTable": missing, "countsBefore": before, "countsAfter": after,
                "singleTransitRemaining": remaining, "changed": changed}
