@@ -450,3 +450,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Vitest: 234 bestanden, die 3 bekannten datenabhängigen Fehler. Beim Matrixlauf auf dem Mac wendet
   `merge_candidate_analyses` die Entscheidungen auch auf die Datenbank an.
 - **Commit:** `Manual verdicts: three HZ S-tier candidates archived as false positives`.
+
+## 2026-12-15 · Fehler beim Veröffentlichen der Fehlalarme behoben
+
+- **Befund:** Nach dem Merge von #59 und #58 schlug die Veröffentlichung fehl. Der Test `pipelineConsistency`
+  bemängelte, dass in der Übersicht der drei neuen Fehlalarme `analysisReviewRequired` noch `true` stand, in den
+  Detaildateien `false`. Ursache: `main/manual_verdicts.py` setzt das Feld in der Detaildatei, übernahm es aber
+  nicht in die Übersicht (`SUMMARY_FIELDS`). Bei den 45 älteren Einträgen fiel das nicht auf, weil der Matrixlauf
+  dort schon `false` gesetzt hatte. Lokal war der Test nicht aussagekräftig: Er schlug schon vorher fehl, weil der
+  lokale Ordner `dashboard/candidate-details` noch den nie veröffentlichten Lauf vom 11.12. enthielt.
+- **Änderung:** `analysisReviewRequired` in `SUMMARY_FIELDS` aufgenommen, Entscheidungen neu angewandt.
+- **Ergebnis:** Mit dem veröffentlichten Datenstand (`main` und `dashboard-data`) bestehen alle Dashboard-Tests:
+  236 bestanden, keiner fehlgeschlagen. Die bisher „bekannten“ 3 Fehler kamen nur vom alten lokalen Datenstand.
+- **Lokaler Datenstand:** Die lokalen Ordner `dashboard/candidate-details` und `dashboard/lightcurves` (Lauf vom
+  11.12., nie veröffentlicht) sind nach `/Volumes/Astro/backups/dashboard-data-local-20261211run` gesichert und
+  per `data_branch.py pull` auf den veröffentlichten Stand gebracht. Danach wurde die Neubewertung mit den
+  Survey-Sternen neu gestartet (`reports/reassessment_v3/20261215_125143`). Der erste Startversuch war an der
+  Qualitätsprüfung vor Beginn gescheitert (371 Abweichungen zwischen Übersicht und Detaildateien).
+- **Commit:** `Manual verdicts: carry analysisReviewRequired into the summary`.
