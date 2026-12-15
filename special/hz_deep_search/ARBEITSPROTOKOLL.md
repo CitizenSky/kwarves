@@ -103,3 +103,30 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `gap_recount.py`, `dashboard/data/hz-deep-search/gap_recount.json`,
   `dashboard/data/hz-deep-search/tess_gaps.json`, `SINGLE_TRANSIT_REVIEW.md` (Abschnitt 8).
 - **Nächste Schritte (offen):** exakter lokaler Lauf; Pixelprüfung der 5 verbliebenen Kandidaten.
+
+## 2026-12-15 · Stand K-Zwerg-Survey und Lückenprüfung seiner Einzeltransit-Kandidaten
+
+- **Stand Survey (GitHub-Workflow „K-dwarf survey“):** Am 11.12. (Lauf 00:38–04:25 UTC) vollständig
+  abgeschlossen. 108 689 Ziele: 104 287 durchsucht, 2 353 ohne TESS-Daten, 2 049 übersprungen (schon in der
+  Matrix). Alle Entfernungsbereiche 0–500 Lj komplett. Seitdem laufen nur noch Kontrollläufe mit leerer
+  Warteschlange, alle erfolgreich.
+- **Ziel der Prüfung:** Klären, ob unter den 2 996 Einzeltransit-Kandidaten des Survey ebenfalls viele
+  Lückenartefakte stecken.
+- **Vorgehen:** `survey_gap_check.py` wendet die Regel `NEAR_SHORT_GAP` auf das Hauptereignis jedes Kandidaten an,
+  bei Duo-Transits auf beide Ereignisse. Die Lücken stammen aus `tess_gaps.json`. Die Zufallsbasis wird je
+  Kandidat bestimmt (zufällige Zeitpunkte im selben Sektor, gleiche Dauer). Die Survey-Daten bleiben unverändert.
+- **Ergebnis:** Es gibt **keine Häufung an Lücken.** 252 von 2 996 Kandidaten (8,4 %) liegen an einer Lücke, zufällig
+  erwartet wären 319,5 (10,7 %). Es sind also signifikant *weniger* als zufällig (p ≈ 5 · 10⁻⁵). Bei starken
+  Signalen ist der Mangel am deutlichsten: SNR 10–20 4,4 % statt 10,3 %, SNR ≥ 20 1,8 % statt 10,3 %.
+  Einziger leichter Überschuss: konservative HZ mit 73 statt 61 erwarteten (p = 0,07, nicht signifikant).
+- **Erklärung:** Die produktive Einzeltransit-Suche (`main/single_transit_search.py`, `near_gap`) kennzeichnet
+  Ereignisse schon heute als `NEAR_DATA_GAP`, wenn eine Lücke > 2,4 h innerhalb von zwei Transitdauern liegt. Das
+  ist strenger als unsere neue Regel. Die Lückenartefakte betrafen nur die eigene Suche der HZ-Deep-Search-Ebene
+  (`single_transit_review.py`). Sie hatte die Ereignisse mit dem Box-Filter selbst gesucht und Lücken nur an
+  Segmentgrenzen (> 2 d) geprüft. Passend dazu hatte die Produktion die 5 pixelgeprüften Sterne bereits als
+  SYSTEMATICS_ONLY (3) bzw. NO_EVENT (2) geführt.
+- **Folgerung:** Für den Survey ist kein Lückenfilter nötig. Er würde nur ~8 % der Kandidaten zufällig entfernen.
+  600 Kandidaten in HZ-Klassen liegen nicht an Lücken (Liste `hzRemaining` in der JSON-Datei).
+  Offener Vorschlag: `single_transit_review.py` sollte die produktive `near_gap`-Prüfung direkt übernehmen,
+  statt eine eigene zu pflegen.
+- **Dateien:** `survey_gap_check.py`, `dashboard/data/hz-deep-search/survey_gap_check.json`.
