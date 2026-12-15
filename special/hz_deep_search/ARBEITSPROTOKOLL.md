@@ -378,3 +378,22 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `dashboard/tests/candidateScoring.test.js`. Vitest: 234 bestanden, 3 fehlgeschlagen. Diese 3
   (`pipelineConsistency`, `habitableZone`, hängen an den Daten) schlagen auch ohne die Änderung fehl.
 - **Commit:** noch offen.
+
+## 2026-12-15 · Dashboard: kürzere Einleitung, Reiter klarer benannt
+
+- **Ziel (Vorgabe Koni):** Die Einleitung wird kürzer und nennt alle Methoden, nicht nur Transits. Die Reiter oben
+  bekommen logischere Namen; „HZ“ bleibt.
+- **Vorgehen:** Die Einleitung hat drei kurze Spalten: Projekt, Methoden, Ziel. Methoden: Transits in
+  TESS-Lichtkurven (auch Einzeltransits), Sternwackeln aus Gaia- und Hipparcos-Astrometrie, Radialgeschwindigkeiten
+  aus öffentlichen Archiven (HARPS, ESPRESSO). Die Reiter stehen jetzt in zwei Gruppen:
+  - **„Prüfstand (Pipeline)“**, in der Reihenfolge des Ablaufs: Alle Kandidaten → Nachprüfung nötig → Vor
+    Nachbeobachtung → Alle Prüfungen bestanden → in der HZ.
+  - **„Eigene Markierung“:** Favoriten, Warten auf neue Daten, In eigener Prüfung, Eher kein Planet.
+
+  Die interne Zuordnung der eigenen Kacheln (IDs in `manual-tiles.json`) bleibt gleich. Übersetzungen gibt es in
+  DE, EN und FR.
+- **Ergebnis:** Im Browser geprüft, keine JS-Fehler. Vitest wie zuvor: 234 bestanden, 3 fehlgeschlagen, alle drei
+  datenabhängig.
+- **Dateien:** `dashboard/index.src.html`, `dashboard/src/staticText.js`, `dashboard/src/i18n.js`,
+  `dashboard/src/logic/manualTiles.js`, `dashboard/src/styles/main.css`.
+- **Commit:** `Dashboard: shorter introduction with all methods, clearer tab names`.
