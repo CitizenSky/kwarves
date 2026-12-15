@@ -29,6 +29,7 @@ const STATIC_TEXT = {
   sort_esi_title: ["Erdähnlichkeitsindex aus Radius und Einstrahlung (Erde = 1). Rangfolge, keine Evidenz.", "Earth Similarity Index from radius and insolation (Earth = 1). Ranking, not evidence.", "Indice de similarité terrestre à partir du rayon et de l’insolation (Terre = 1). Classement, pas une preuve."],
   tier_group_pipeline: ["Prüfstand (Pipeline)", "Check status (pipeline)", "État de vérification (pipeline)"],
   tier_group_own: ["Eigene Markierung", "Own marking", "Marquage propre"],
+  intro_wip: ["Diese Seite ist im Aufbau – mit Änderungen ist zu rechnen.", "This page is under construction – changes are to be expected.", "Cette page est en construction – des modifications sont à prévoir."],
   intro_title: ["Worum es geht", "What this is about", "De quoi il s’agit"],
   intro_what_head: ["Das Projekt", "The project", "Le projet"],
   intro_what: ["Unabhängiges Privatprojekt: Suche nach Planeten um nahe Sterne, vor allem K-Zwerge, in öffentlichen Daten.", "Independent private project: a search for planets around nearby stars, mainly K dwarfs, in public data.", "Projet privé indépendant : recherche de planètes autour d’étoiles proches, surtout des naines K, dans des données publiques."],

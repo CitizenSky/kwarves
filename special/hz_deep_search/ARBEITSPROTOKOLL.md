@@ -415,6 +415,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Ergebnis:** Im Browser geprüft: „Top 5 von N“, die Auswahl per Klick funktioniert, keine JS-Fehler.
 - **Commit:** `Dashboard: narrower tier list with Top 5 per tab`.
 
+## 2026-12-15 · Dashboard: Hinweis „im Aufbau“
+
+- **Ziel (Vorgabe Koni):** In der Einleitung soll stehen, dass die Seite im Aufbau ist und mit Änderungen zu
+  rechnen ist.
+- **Vorgehen:** Hinweis unter „Worum es geht“ (`intro_wip` in `dashboard/src/staticText.js`, DE/EN/FR), mit einem
+  dezenten orangen Rahmen (`dashboard/src/styles/main.css`).
+- **Ergebnis:** Im Browser geprüft, keine JS-Fehler.
+- **Commit:** `Dashboard: under-construction notice in the introduction`.
+
 ## 2026-12-15 · Drei HZ-Kandidaten der Stufe S als Fehlalarm archiviert
 
 - **Ziel (Vorgabe Koni):** Die drei S-Kandidaten im HZ-Reiter der Tier-Liste sind Fehlalarme und werden
