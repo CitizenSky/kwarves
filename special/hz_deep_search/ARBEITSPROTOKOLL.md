@@ -162,3 +162,51 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Lichtkurven jedes Sterns läuft.
 - **Folgerung:** Produktion und HZ Deep Search prüfen Lücken jetzt gleich. Die exakten Zahlen des HZ-Review liefert
   ein lokaler Lauf: `python3 special/hz_deep_search/single_transit_review.py --controls 40`.
+
+## 2026-12-15 · Exakter lokaler Lauf der Einzeltransit-Neubewertung (produktive Lückenregel)
+
+- **Ziel:** Die Näherung aus `gap_recount.py` durch einen vollständigen Lauf mit Datenbank und Lichtkurven ersetzen.
+- **Vorgehen:** Auf dem Mac, Branch `hz-review-rerun` (Stand `main` = `a76efd4`):
+  `/Users/koni/miniforge3/envs/tess/bin/python special/hz_deep_search/single_transit_review.py --controls 40`
+  (6 Worker, etwa 10 min). Die Lückenprüfung nutzt `single_transit_search.near_gap` (Kennzeichen `NEAR_DATA_GAP`),
+  auch in den Kontroll-Lichtkurven. Die Schwellen je Stern sind also neu gerechnet, und die Ereignissuche lief
+  komplett neu.
+- **Reproduzierbarkeit:** Ein früherer lokaler Lauf mit demselben Code (15.12., 00:26 UTC, nicht committet) ergab
+  für alle 471 Sterne exakt dieselben Ergebnisse.
+- **Ergebnis:**
+
+  | Klasse | vorher (13.12.) | Näherung, produktive Regel | **exakter Lauf** |
+  |---|---|---|---|
+  | SINGLE_TRANSIT_CANDIDATE | 14 | 4 | **13** |
+  | LONG_PERIOD_HINT | 105 | 41 | **43** |
+  | NO_SIGNAL | 73 | 91 | **87** |
+  | INSUFFICIENT_DATA | 270 | 326 | **319** |
+  | PERIODIC_CANDIDATE | 9 | 9 | **9** |
+
+  842 Ereignisse tragen `NEAR_DATA_GAP`. Die Näherung trifft Hinweise, NO_SIGNAL und INSUFFICIENT_DATA gut,
+  unterschätzt aber die Einzeltransit-Kandidaten deutlich (4 statt 13).
+- **Warum mehr Einzeltransit-Kandidaten als genähert:** Die Kontroll-Lichtkurven enthielten bisher selbst
+  Lückenartefakte. Ohne sie sinkt die Schwelle bei 117 Sternen, um bis zu 16 SNR-Einheiten (z. B. TIC 320525700:
+  28,9 → 12,7). Dadurch steigen 8 frühere Hinweise auf lange Perioden zu Kandidaten auf: 326210387, 320525700,
+  255745149, 353807040, 160160793, 370039529, 312986327 und 237914943. Die Näherung hielt die Schwellen fest und
+  konnte diesen Effekt nicht abbilden.
+- **Übergänge gegenüber 13.12.:** Von den 14 alten Kandidaten bleiben 5 (357527549, 369266096, 328010476, 31137039,
+  170105959). 6 fallen auf INSUFFICIENT_DATA, 2 auf NO_SIGNAL und 1 auf LONG_PERIOD_HINT; darunter sind alle
+  5 pixelgeprüften. TIC 229669447 aus der Näherung ist im exakten Lauf kein Kandidat. Dafür bleiben 31137039 und
+  170105959, die die Näherung (2-min-Lückentabelle statt eigener Lichtkurve) aussortiert hatte.
+- **Auffälligkeit, gemeinsame Zeitpunkte:** 4 der 13 Kandidaten haben ihr entscheidendes Ereignis zu nur zwei
+  Zeitpunkten:
+  - BTJD ≈ 2955,5 (Sektor 60): 353807040 und 326210387, dazu 3 weitere Sterne mit gekennzeichneten Ereignissen.
+    Das liegt 0,4–0,6 d nach dem Ende der 121-h-Lücke in der Sektormitte.
+  - BTJD ≈ 2581,2 (Sektor 47): 160160793 und 312986327. Das liegt 1,4 d nach einer 24-h-Lücke.
+
+  Gleichzeitige Einbrüche bei verschiedenen Sternen sprechen für eine Systematik des Raumfahrzeugs (Rampe nach
+  dem Wiedereinsetzen der Daten) und gegen Planeten. `near_gap` erfasst sie nicht, weil ihr Fenster nur
+  2 × Dauer + 0,1 d umfasst.
+- **Einschätzung:** Die 13 Kandidaten liegen überwiegend knapp über ihrer Schwelle (7 mit Schwelle 7,0 und SNR
+  7,0–9,8). Sie haben 2,6–5,2 R⊕ und Nachweisgrenzen von 2,0–3,9 R⊕. Ausnahme ist TIC 320525700 mit SNR 25,6 bei
+  Schwelle 12,7 und 4,9 R⊕. Kein Kandidat ist bestätigt.
+- **Dateien:** `dashboard/data/hz-deep-search/single_transit_review.json` (neu erzeugt).
+- **Commit:** `HZ review: exact local rerun with production gap rule (13 single-transit candidates)`.
+- **Nächste Schritte (offen):** Prüfung auf gleichzeitige Einbrüche bei mehreren Sternen (Ereigniszeiten über alle
+  Sterne eines Sektors); Pixelprüfung der verbleibenden Kandidaten, zuerst TIC 320525700.
