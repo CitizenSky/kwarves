@@ -482,3 +482,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   305466446. Alle drei bleiben im Fehlalarm-Archiv.
 - **Live geprüft:** Der Hinweis „im Aufbau“ ist online, die Fehlalarm-Kachel zählt 50, die drei sind archiviert.
 - **Commit:** `Dashboard: goal says fully automated; TIC 42096782 to own doubts`.
+
+## 2026-12-16 · Tier-Liste: nach Evidenz, je Stufe die besten 5
+
+- **Ziel (Vorgabe Koni):** Die Kandidaten werden nur nach Evidenz in die Tier-Liste einsortiert. Alle Kandidaten
+  anzuzeigen wäre zu viel; gezeigt werden je Stufe die besten 5.
+- **Änderung (`dashboard/src/components/tierList.js`):** Die Stufe ergibt sich nur aus der Evidenz (S ≥ 70, A 60–69,
+  B 50–59, C 40–49, D < 40). Die Abkürzung über „starke Nachbeobachtung“, SPC oder grün nach S entfällt. Pro Stufe
+  erscheinen die 5 Kandidaten mit der höchsten Evidenz (bei Gleichstand der nähere Stern zuerst). Unter dem
+  Buchstaben steht die Anzahl aller Kandidaten der Stufe. Die Evidenz wird mit einer Nachkommastelle gezeigt, damit
+  z. B. 49,8 nicht als „50“ in Stufe C erscheint.
+- **Ergebnis:** Im Browser geprüft: Reiter „Alle Kandidaten“ S 25, A 675, B 1.292, C 927, D 2.649; HZ-Reiter S 0,
+  A 1, B 43, C 89, D 335. Keine JS-Fehler. Build und alle 236 Dashboard-Tests bestehen (mit `main` und
+  `dashboard-data`).
+- **Commit:** `Dashboard: tier list by evidence only, best 5 per tier`.

@@ -1,14 +1,11 @@
 // Tier list in place of the KPI tiles: one tab per tile (KPI subsets and the four manual tiles of the owner).
-// Each tab ranks only its own candidates (tileTopCandidates) and places its Top 5 into the tiers S–D.
-// The tiers are fixed thresholds on the existing evidence and follow-up fields, so a tier means the same in
-// every tab. Ordering aid, not evidence: evidence, colour and status of the pipeline stay unchanged.
+// Each tab sorts its own candidates by evidence, places them into the tiers S–D and shows the Top 5 per tier.
+// The tiers are fixed thresholds on the evidence score, so a tier means the same in every tab. Ordering aid, not evidence: evidence, colour and status of the pipeline stay unchanged.
 import { data, isSpcPrepCandidate, isHabitableZoneCandidate } from '../dataLoader.js';
 import { tr, formatNumber } from '../i18n.js';
-import { tileTopCandidates } from '../logic/candidateScoring.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { MANUAL_TILES, assignments, tileLabel } from '../logic/manualTiles.js';
 
-const TOP_LIMIT = 5;
 
 // KPI tabs: same subsets as the counts in candidateList.renderKpis
 export const KPI_TABS = {
@@ -19,8 +16,10 @@ export const KPI_TABS = {
   violet: (c) => isHabitableZoneCandidate(c),
 };
 
+export const PER_TIER = 5;
+
 export const TIERS = [
-  { id: "S", color: "#ff7f7f", note: ["starke Nachbeobachtung, SPC oder Evidenz ≥ 70", "strong follow-up, SPC or evidence ≥ 70", "suivi fort, SPC ou preuve ≥ 70"] },
+  { id: "S", color: "#ff7f7f", note: ["Evidenz ≥ 70", "evidence ≥ 70", "preuve ≥ 70"] },
   { id: "A", color: "#ffbf7f", note: ["Evidenz 60–69", "evidence 60–69", "preuve 60–69"] },
   { id: "B", color: "#ffdf7f", note: ["Evidenz 50–59", "evidence 50–59", "preuve 50–59"] },
   { id: "C", color: "#ffff7f", note: ["Evidenz 40–49", "evidence 40–49", "preuve 40–49"] },
@@ -29,7 +28,7 @@ export const TIERS = [
 
 export function tierOf(candidate) {
   const evidence = Number(candidate?.evidenceScore || 0);
-  if (candidate?.followupStrength === "STRONG" || candidate?.color === "green" || isSpcPrepCandidate(candidate) || evidence >= 70) return "S";
+  if (evidence >= 70) return "S";
   if (evidence >= 60) return "A";
   if (evidence >= 50) return "B";
   if (evidence >= 40) return "C";
@@ -49,7 +48,7 @@ function rowsOf(tab) {
 }
 
 function chip(candidate, rank) {
-  const evidence = candidate.evidenceScore != null ? `E ${Number(candidate.evidenceScore).toFixed(0)}` : "E –";
+  const evidence = candidate.evidenceScore != null ? `E ${Number(candidate.evidenceScore).toFixed(1)}` : "E –";
   const hz = candidate.hz !== undefined && isHabitableZoneCandidate(candidate) ? " · HZ" : "";
   return `<button class="tier-chip" type="button" data-select-tic="${Number(candidate.tic)}" title="${tr("Rang", "Rank", "Rang")} ${rank}">
       <span class="tier-chip-rank">${rank}</span><strong>TIC ${Number(candidate.tic)}</strong><span class="tier-chip-meta">${evidence}${hz}</span></button>`;
@@ -72,18 +71,21 @@ export function renderTierList() {
   const board = document.getElementById("tierBoard");
   if (!board) return;
   const rows = rowsOf(activeTab);
-  const top = tileTopCandidates(rows, TOP_LIMIT);
+  // all candidates of the tab, by evidence (ties: distance, then TIC)
+  const top = [...rows].sort((a, b) => (Number(b.evidenceScore || 0) - Number(a.evidenceScore || 0))
+    || (Number(a.distance || 0) - Number(b.distance || 0)) || (Number(a.tic || 0) - Number(b.tic || 0)));
   const byTier = new Map(TIERS.map((tier) => [tier.id, []]));
-  top.forEach((candidate, index) => byTier.get(tierOf(candidate)).push(chip(candidate, index + 1)));
+  top.forEach((candidate) => byTier.get(tierOf(candidate)).push(candidate));
   const caption = tr(
-    `Top ${top.length} von ${formatNumber(rows.length)} – gerankt nur innerhalb dieses Reiters. Tier = feste Schwellen auf Evidenz und Nachbeobachtung. Hilfe zur Reihenfolge, kein Beleg.`,
-    `Top ${top.length} of ${formatNumber(rows.length)} – ranked within this tab only. Tier = fixed thresholds on evidence and follow-up. Ordering aid, not evidence.`,
-    `Top ${top.length} sur ${formatNumber(rows.length)} – classé dans cet onglet uniquement. Tier = seuils fixes sur la preuve et le suivi. Aide au tri, pas une preuve.`
+    `${formatNumber(rows.length)} Kandidaten in diesem Reiter, nach Evidenz eingestuft; je Stufe die besten 5, die Zahl unter dem Buchstaben ist die Anzahl der Stufe. Hilfe zur Reihenfolge, kein Beleg.`,
+    `${formatNumber(rows.length)} candidates in this tab, tiered by evidence; the best 5 per tier, the number under the letter is the tier's count. Ordering aid, not evidence.`,
+    `${formatNumber(rows.length)} candidats dans cet onglet, classés par preuve ; les 5 meilleurs par tier, le nombre sous la lettre est l’effectif du tier. Aide au tri, pas une preuve.`
   );
   board.innerHTML = `<p class="tier-caption">${caption}</p>` + TIERS.map((tier) => {
-    const chips = byTier.get(tier.id);
+    const members = byTier.get(tier.id);
+    const chips = members.slice(0, PER_TIER).map((candidate, index) => chip(candidate, index + 1));
     return `<div class="tier-row">
-        <div class="tier-label" style="--tier:${tier.color}" title="${tr(...tier.note)}"><strong>${tier.id}</strong></div>
+        <div class="tier-label" style="--tier:${tier.color}" title="${tr(...tier.note)}"><strong>${tier.id}</strong><span class="tier-count">${formatNumber(members.length)}</span></div>
         <div class="tier-items">${chips.length ? chips.join("") : `<span class="tier-empty">${tr(...tier.note)}</span>`}</div>
       </div>`;
   }).join("");
