@@ -67,7 +67,7 @@ def read_product(path: str) -> dict | None:
         one, source = cdpp["0_5"] / math.sqrt(2), "FROM_0_5H"
     return {"sector": h0.get("SECTOR"), "tmag": _number(h0.get("TESSMAG")), "cdpp1h": one, "cdppSource": source,
             "cdpp0_5h": cdpp["0_5"], "cdpp2h": cdpp["2_0"], "crowdsap": _number(h1.get("CROWDSAP")),
-            "product": "TESS-SPOC" if "hlsp_tess-spoc" in path else "SPOC"}
+            "product": "QLP" if "hlsp_qlp" in path else "TESS-SPOC" if "hlsp_tess-spoc" in path else "SPOC"}
 
 
 # [de] Fasst alle Sektoren eines Sterns zusammen: Tmag, typisches (Median) und bestes CDPP, Quelle.

@@ -14,10 +14,11 @@ from candidate_lifecycle import active_targets
 
 SCRIPTS=Path(__file__).resolve().parents[1];ROOT=SCRIPTS.parent
 
-# [de] Liest die TIC-Nummer aus dem Dateinamen einer Original-Lichtkurve (SPOC oder TESS-SPOC).
+# [de] Liest die TIC-Nummer aus dem Dateinamen einer Original-Lichtkurve (SPOC, TESS-SPOC oder QLP).
 def product_tic(name):
-    """TIC of an original light curve: SPOC (...-s0006-0000000029629659-...) or TESS-SPOC HLSP (..._0000000029629659-s0033_...)."""
-    match=re.search(r's\d{4}-(\d{16})-',name) or re.search(r'(\d{16})-s\d{4}',name)
+    """TIC of an original light curve: SPOC (...-s0006-0000000029629659-...), TESS-SPOC HLSP (..._0000000029629659-s0033_...)
+    or QLP HLSP (hlsp_qlp_tess_ffi_s0056-0000000029629659_tess_v01_llc.fits)."""
+    match=re.search(r's\d{4}-(\d{16})-',name) or re.search(r'(\d{16})-s\d{4}',name) or re.search(r'_s\d{4}-(\d{16})_',name)
     return int(match[1]) if match else None
 
 

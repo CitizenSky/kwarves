@@ -268,3 +268,23 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Auswahl und Datenbankzeile wie bei periodischen Signalen); 124 Survey-/Kandidatentests bestehen.
 - **Ausführen (Mac):** Import, dann `main/run_project_reassessment.py`, dann `dashboard/auto_update_and_publish.py`.
 - **Dateien:** `main/import_survey_candidates.py`, `main/tests/test_import_survey_candidates.py`.
+
+## 2026-12-15 · QLP-Lichtkurven in der Neubewertung
+
+- **Ziel (Vorgabe Koni):** Auch die Survey-Funde, die nur QLP-Lichtkurven haben (1.420 von 4.305), laufen durch
+  die Matrix. Fallen sie wegen anderer Kriterien heraus, ist das in Ordnung.
+- **Änderung:** Die Lesefunktionen der Neubewertung (`main/reassess_v3.load_product`) und der
+  Einzeltransit-Suche (`main/single_transit_search.load_product`) akzeptieren QLP: dessen systematikbereinigter
+  Fluss `SYS_RM_FLUX` nimmt den Platz von PDCSAP ein (wie im Survey), `SAP_FLUX` bleibt der Vergleich. Je Sektor
+  haben SPOC und TESS-SPOC Vorrang vor QLP (`product_rank`). `run_project_reassessment.product_tic` erkennt
+  QLP-Dateinamen; der Import lädt QLP mit (`PROVIDERS`); die Liste der Sterne ohne Lichtkurven heißt jetzt
+  `main/data/survey_import_no_lightcurves.json`, damit die alte Liste QLP-Sterne nicht weiter sperrt.
+- **Gleiche Bewertung:** `photometry_v3.py` (Messung, Punkte) ist unverändert, ebenso Matrix und QC. Für alle
+  bisherigen Kandidaten ändert sich nichts (SPOC bleibt je Sektor die erste Wahl), eine komplette Neubewertung
+  ist nicht nötig. QLP-Fluss ist nicht um Nachbarsternlicht korrigiert; solche Sterne tragen den Hinweis
+  `QLP_FLUX_NOT_DILUTION_CORRECTED` (Tiefen können zu flach sein).
+- **Tests:** 2 neue Tests (QLP lesen, SPOC-Vorrang je Sektor, QLP-Stern mit der gemeinsamen Bewertung gemessen);
+  der Importtest schreibt nicht mehr in die Repo-Datei. Alle Tests in `main/tests`: 217 bestanden, dieselben
+  12 Fehlschläge wie vorher (brauchen lokale Datenbank bzw. `dashboard/candidate-details`).
+- **Dateien:** `main/reassess_v3.py`, `main/single_transit_search.py`, `main/run_project_reassessment.py`,
+  `main/import_survey_candidates.py`, `main/publish_photometry_noise.py`, `main/tests/test_import_survey_candidates.py`.

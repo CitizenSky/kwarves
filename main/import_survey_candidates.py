@@ -9,7 +9,8 @@ Taken over: the strongest periodic signal (CANDIDATE, else REVIEW) of a survey s
     NEW or a new period at a known system (OTHER_SIGNAL_KNOWN); known planets, TOIs and known
     false positives stay out,
   - the star is not in the matrix yet and no manual verdict marks this signal,
-  - SPOC or TESS-SPOC light curves exist (the native reassessment reads only those).
+  - SPOC, TESS-SPOC or QLP light curves exist (the native reassessment reads these; QLP's systematics-removed
+    flux takes the place of PDCSAP, and SPOC/TESS-SPOC are preferred where a sector has both).
 Single, duo and multi transits (no periodic signal) take the same route: they enter with the period
 hypothesis of the survey's single-transit analysis (single_transit_period) and are then measured, scored
 and classified exactly like every other candidate. Nothing downstream treats them differently; a lone
@@ -46,15 +47,16 @@ DETECTIONS = SCRIPTS / 'survey' / 'data' / 'detections.json'
 CONTEXT = SCRIPTS / 'survey' / 'data' / 'context_checks.json'
 DB = ROOT / 'database' / 'planet_hunter.db'
 MANIFEST = ROOT / 'level0_lichtjahre_10ly_bis_500' / 'manifest_all_candidates_by_distance.csv'
-# stars without SPOC/TESS-SPOC light curves: not asked at MAST again for NO_SPOC_RECHECK_DAYS
-NO_SPOC = SCRIPTS / 'main' / 'data' / 'survey_import_no_spoc.json'
+# stars without SPOC/TESS-SPOC/QLP light curves: not asked at MAST again for NO_SPOC_RECHECK_DAYS
+# (new file name: the old survey_import_no_spoc.json listed QLP-only stars, which are taken over now)
+NO_SPOC = SCRIPTS / 'main' / 'data' / 'survey_import_no_lightcurves.json'
 NO_SPOC_RECHECK_DAYS = 30
 GAIA_CACHE = SCRIPTS / 'dashboard' / 'gaia_coordinates_cache.csv'
 FITS = ROOT / 'tess_fits' / 'survey'
 BACKUPS = ROOT / 'database' / 'backups'
 IMPORTABLE = ('NEW', 'OTHER_SIGNAL_KNOWN')
 SIGNALS = {'CANDIDATE': 0, 'REVIEW': 1}
-PROVIDERS = ('SPOC', 'TESS-SPOC')
+PROVIDERS = ('SPOC', 'TESS-SPOC', 'QLP')
 SPC_CLASS = 'SURVEY_IMPORT'
 
 
@@ -271,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
     with sqlite3.connect(f'file:{args.db}?mode=ro', uri=True) as conn:
         existing = {int(r[0]) for r in conn.execute('SELECT TIC FROM candidates_v2')}
         chosen, skipped = select(detections, context, existing)
-    # stars known to have no SPOC/TESS-SPOC light curves are skipped until their recheck date
+    # stars known to have no readable light curves are skipped until their recheck date
     no_spoc = json.loads(NO_SPOC.read_text()) if NO_SPOC.is_file() else {}
     cutoff = (datetime.now(timezone.utc) - timedelta(days=NO_SPOC_RECHECK_DAYS)).isoformat()
     for item in [c for c in chosen if no_spoc.get(str(c['tic']), '') > cutoff]:
@@ -308,7 +310,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             files = [] if args.skip_download else download_originals(item, args.fits)
             if not args.skip_download and not files:
-                raise RuntimeError('no SPOC/TESS-SPOC light curves')
+                raise RuntimeError('no SPOC/TESS-SPOC/QLP light curves')
             return item, None
         except Exception as exc:                     # the star is retried next time
             return item, exc
@@ -322,7 +324,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 failed.append({'tic': item['tic'], 'error': f'{type(exc).__name__}: {exc}'})
                 print(f"  TIC {item['tic']}: not taken over ({exc})", flush=True)
-                if 'no SPOC/TESS-SPOC' in str(exc):
+                if 'no SPOC/TESS-SPOC/QLP' in str(exc):
                     no_spoc[str(item['tic'])] = now()
     NO_SPOC.write_text(json.dumps(no_spoc, indent=0, sort_keys=True) + '\n')
     if not ready:

@@ -24,18 +24,34 @@ def save(path,value):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(clean(value),ensure_ascii=False,indent=2,allow_nan=False));tmp.replace(path)
 
 
+# [de] QLP-Lichtkurven (MIT Quick-Look Pipeline, aus Vollbildern) haben kein PDCSAP; ihr systematikbereinigter
+# Fluss SYS_RM_FLUX nimmt dessen Platz ein, wie im Survey. SAP_FLUX bleibt der Vergleich.
+def native_flux_column(names):
+    """PDCSAP_FLUX (SPOC, TESS-SPOC) or SYS_RM_FLUX (QLP, systematics-removed, not detrended)."""
+    return 'PDCSAP_FLUX' if 'PDCSAP_FLUX' in names else 'SYS_RM_FLUX' if 'SYS_RM_FLUX' in names else None
+
+
+def provider(name):
+    return 'QLP' if '_qlp_' in name else 'TESS-SPOC' if 'tess-spoc' in name else 'SPOC'
+
+
+def product_rank(product):
+    """Per sector: SPOC/TESS-SPOC before QLP, then the cadence closest to 120 s."""
+    return (product.get('provider')=='QLP',abs(np.log(max(product['cadence_seconds'],1)/120)))
+
+
 def load_product(path,tic):
     with fits.open(path,memmap=False) as h:
         if int(h[0].header.get('TICID',-1))!=tic:raise ValueError('Original FITS TIC mismatch')
-        d=h[1].data;names=set(d.names)
-        if not {'TIME','PDCSAP_FLUX','SAP_FLUX','QUALITY'}<=names:raise ValueError('Native SPOC columns unavailable')
-        t=np.array(d['TIME'],dtype=float);pdc=np.array(d['PDCSAP_FLUX'],dtype=float);sap=np.array(d['SAP_FLUX'],dtype=float)
+        d=h[1].data;names=set(d.names);column=native_flux_column(names)
+        if column is None or not {'TIME','SAP_FLUX','QUALITY'}<=names:raise ValueError('Native SPOC columns unavailable')
+        t=np.array(d['TIME'],dtype=float);pdc=np.array(d[column],dtype=float);sap=np.array(d['SAP_FLUX'],dtype=float)
         mask=np.isfinite(t)&np.isfinite(pdc)&np.isfinite(sap)&(d['QUALITY']==0)&(pdc>0)&(sap>0)
         t,pdc,sap=t[mask],pdc[mask],sap[mask]
         time,flux=prepare(t,pdc);st,sf=prepare(t,sap)
         if not np.array_equal(time,st):raise ValueError('SAP/PDC sampling differs')
         result={'time':time,'flux':flux,'sap':sf,'sector':int(h[0].header['SECTOR']),
-                'product':Path(path).name,'crowdsap':h[1].header.get('CROWDSAP'),
+                'product':Path(path).name,'provider':provider(Path(path).name),'crowdsap':h[1].header.get('CROWDSAP'),
                 'cadence_seconds':float(np.median(np.diff(time))*86400)}
     return result
 
@@ -58,7 +74,7 @@ def worker(target,run_path,manifest_hash):
     # One cadence/reduction per sector avoids counting the same photons twice.
     chosen={}
     for p in products:
-        key=p['sector'];rank=abs(np.log(max(p['cadence_seconds'],1)/120))
+        key=p['sector'];rank=product_rank(p)
         if key not in chosen or rank<chosen[key][0]:chosen[key]=(rank,p)
     products=[value[1] for _,value in sorted(chosen.items())]
     result=assess(products,target['best_period'],target['transit_time'],target['duration'])
@@ -73,6 +89,8 @@ def worker(target,run_path,manifest_hash):
             'cadence_seconds':p['cadence_seconds'],'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'native_path':str(path)})
     result['products']=provenance;result['product_errors']=errors
     if errors:result['review_flags'].append('PARTIAL_NATIVE_PRODUCT_COVERAGE')
+    # QLP flux is not corrected for the light of neighbour stars: depths can be too shallow.
+    if any(p.get('provider')=='QLP' for p in products):result['review_flags'].append('QLP_FLUX_NOT_DILUTION_CORRECTED')
     record={'TIC':target['TIC'],'candidate_id':target['id'],'input_gaia_id':target['gaia_id'],
             'input_period':target['best_period'],'input_epoch':target['transit_time'],
             'fingerprint':fingerprint,'manifest_sha256':manifest_hash,'status':'COMPLETE','version':VERSION,

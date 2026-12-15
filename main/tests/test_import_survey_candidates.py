@@ -51,9 +51,12 @@ class ImportSurveyCandidates(unittest.TestCase):
                      '--backups', str(root / 'backups'), '--skip-download']
         self.verdict = mock.patch.object(manual_verdicts, 'find', lambda tic, period: {'verdict': 'FALSE_POSITIVE'} if tic == 6 else None)
         self.verdict.start()
+        self.no_lightcurves = mock.patch.object(M, 'NO_SPOC', root / 'no_lightcurves.json')   # never the repo file
+        self.no_lightcurves.start()
 
     def tearDown(self):
         self.verdict.stop()
+        self.no_lightcurves.stop()
         self.tmp.cleanup()
 
     def run_import(self, *extra):
@@ -161,6 +164,7 @@ class ReassessmentInventory(unittest.TestCase):
     def test_spoc_and_tess_spoc_names(self):
         self.assertEqual(R.product_tic('tess2018319095959-s0006-0000000029629659-0126-s_lc.fits'), 29629659)
         self.assertEqual(R.product_tic('hlsp_tess-spoc_tess_phot_0000000029629659-s0033_tess_v1_lc.fits'), 29629659)
+        self.assertEqual(R.product_tic('hlsp_qlp_tess_ffi_s0056-0000000029629659_tess_v01_llc.fits'), 29629659)
         self.assertIsNone(R.product_tic('notes.fits'))
 
     def test_targets_come_from_the_matrix(self):
@@ -174,3 +178,50 @@ class ReassessmentInventory(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def write_lc(path, tic, sector, flux_column, cadence_days, dip=0.0):
+    import numpy as np
+    from astropy.io import fits
+    t = np.arange(2000.0, 2025.0, cadence_days)
+    rng = np.random.default_rng(sector)
+    flux = 1000 * (1 + rng.normal(0, 3e-4, len(t)))
+    flux[np.abs(t - 2010.3) < 0.09] *= 1 - dip
+    columns = [fits.Column(name='TIME', format='D', array=t), fits.Column(name='SAP_FLUX', format='E', array=flux * 1.01),
+               fits.Column(name=flux_column, format='E', array=flux), fits.Column(name='QUALITY', format='J', array=np.zeros(len(t), int))]
+    primary = fits.PrimaryHDU()
+    primary.header['TICID'], primary.header['SECTOR'], primary.header['TESSMAG'] = tic, sector, 10.0
+    fits.HDUList([primary, fits.BinTableHDU.from_columns(columns)]).writeto(path)
+    return str(path)
+
+
+class QlpLightCurvesTakeTheSameRoute(unittest.TestCase):
+    """QLP has no PDCSAP: its systematics-removed flux takes that place, SPOC/TESS-SPOC win per sector."""
+
+    def test_qlp_is_read_and_spoc_wins_in_the_same_sector(self):
+        import reassess_v3 as V
+        import single_transit_search as S
+        with tempfile.TemporaryDirectory() as tmp:
+            qlp = write_lc(Path(tmp) / 'hlsp_qlp_tess_ffi_s0056-0000000000000042_tess_v01_llc.fits', 42, 56, 'SYS_RM_FLUX', 200 / 86400, 1.2e-3)
+            spoc = write_lc(Path(tmp) / 'tess2022-s0056-0000000000000042-0247-s_lc.fits', 42, 56, 'PDCSAP_FLUX', 120 / 86400, 1.2e-3)
+            only = write_lc(Path(tmp) / 'hlsp_qlp_tess_ffi_s0057-0000000000000042_tess_v01_llc.fits', 42, 57, 'SYS_RM_FLUX', 200 / 86400)
+            product = V.load_product(qlp, 42)
+            self.assertEqual((product['provider'], product['sector']), ('QLP', 56))
+            self.assertEqual(V.load_product(spoc, 42)['provider'], 'SPOC')
+            products, errors = S.load_products([qlp, spoc, only], 42)
+            self.assertEqual(errors, [])
+            self.assertEqual([(p['sector'], p['provider']) for p in products], [(56, 'SPOC'), (57, 'QLP')])
+            unknown = write_lc(Path(tmp) / 'other_s0058-0000000000000042_llc.fits', 42, 58, 'KSPSAP_FLUX', 200 / 86400)
+            with self.assertRaises(ValueError):
+                V.load_product(unknown, 42)
+
+    def test_a_qlp_only_star_is_measured_by_the_shared_assessment(self):
+        import reassess_v3 as V
+        from photometry_v3 import assess
+        with tempfile.TemporaryDirectory() as tmp:
+            qlp = write_lc(Path(tmp) / 'hlsp_qlp_tess_ffi_s0056-0000000000000042_tess_v01_llc.fits', 42, 56, 'SYS_RM_FLUX', 200 / 86400, 1.5e-3)
+            m = assess([V.load_product(qlp, 42)], 30.0, 2010.3, 0.18)
+        self.assertEqual((m['covered_events'], m['detected_events']), (1, 1))
+        self.assertGreater(m['diagnostic_snr'], 7)
+        self.assertIn('SIGNAL_NOT_ESTABLISHED', m['review_flags'])     # one event: same rule as every candidate
+        self.assertEqual(m['sap_pdc_status'], 'COMPARISON_AVAILABLE')
