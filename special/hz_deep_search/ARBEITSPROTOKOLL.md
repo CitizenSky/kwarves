@@ -241,3 +241,30 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Auffälligkeiten:** `build_dashboard_data.py` in der Repo-Wurzel ist vermutlich eine veraltete Kopie von
   `dashboard/build_dashboard_data.py` (nicht geprüft). `survey-detections.json` hat keine Dashboard-Seite.
 - **Dateien:** nur dieses Protokoll.
+
+## 2026-12-15 · Survey-Einzeltransits laufen über dieselbe Matrix wie alle Kandidaten
+
+- **Ziel (Vorgabe Koni):** Alle 4.594 Survey-Funde sollen wie jeder andere Stern durch Neubewertung, Matrix,
+  Evidenzpunkte und Freigabeprüfung laufen und dann im Dashboard stehen. Keine Ausnahmen, keine Sonderklasse.
+- **Befund:** `main/import_survey_candidates.py` übernahm nur periodische Signale (1.348). Einzel-, Duo- und
+  Multi-Transits (2.966) blieben draußen, weil die Neubewertung (`reassess_v3` → `photometry_v3.assess`) eine
+  Periode als Hypothese braucht.
+- **Änderung (nur im Import, Bewertung unverändert):** Einzeltransits bekommen die Periode, die die
+  Einzeltransit-Analyse des Survey als mit den Daten verträglich ausweist (`single_transit_period`):
+  - Einzeltransit: die erlaubte Periode, die der Erwartung aus der Transitdauer am nächsten liegt,
+  - Duo/Multi: der Alias, der dieser Erwartung am nächsten liegt,
+  - Ereignisse ohne gemeinsame Periode (232): die Periode aus der Transitdauer.
+  Danach läuft alles unverändert: gleiche Messung, gleiche Punkte, gleiche Matrixregeln, gleiche QC. Notizen
+  `SURVEY_SINGLE_TRANSIT` / `SURVEY_FLAG_PERIOD_HYPOTHESIS` halten fest, dass die Periode eine Hypothese ist.
+  Test mit synthetischer Lichtkurve: ein Einzelereignis ergibt mit der gemeinsamen Bewertung
+  `SIGNAL_NOT_ESTABLISHED`, also nach der gemeinsamen Matrixregel NEEDS_MORE_DATA (violett).
+- **Auswahl auf den echten Survey-Daten:** 4.305 Funde werden übernommen (331 Kandidaten, 1.017 Review,
+  2.647 Einzel-, 177 Duo-, 133 Multi-Transits). 289 bleiben nach derselben Regel wie bisher draußen, weil sie
+  schon in Katalogen stehen (136 Planeten, 115 TOIs, 38 bekannte Fehlalarme).
+- **Grenze:** Nur 2.885 der 4.305 haben SPOC- oder TESS-SPOC-Lichtkurven. Die Neubewertung liest nur diese;
+  1.420 Sterne (nur QLP) überspringt der Import nach der bestehenden Regel (`NO_SPOC_KNOWN`, Neuprüfung nach
+  30 Tagen). Das betrifft periodische Funde genauso (nur 312 der 1.348 haben SPOC/TESS-SPOC).
+- **Tests:** `main/tests/test_import_survey_candidates.py` um 3 Tests erweitert (Periodenhypothese Einzel/Duo,
+  Auswahl und Datenbankzeile wie bei periodischen Signalen); 124 Survey-/Kandidatentests bestehen.
+- **Ausführen (Mac):** Import, dann `main/run_project_reassessment.py`, dann `dashboard/auto_update_and_publish.py`.
+- **Dateien:** `main/import_survey_candidates.py`, `main/tests/test_import_survey_candidates.py`.

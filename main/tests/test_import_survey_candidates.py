@@ -99,7 +99,7 @@ class ImportSurveyCandidates(unittest.TestCase):
         chosen, skipped = M.select(detections, context, {9})
         reasons = {s['tic']: s['reason'] for s in skipped}
         self.assertEqual([c['tic'] for c in chosen], [1, 2])
-        self.assertEqual(reasons, {3: 'CATALOGUE_KNOWN_PLANET', 4: 'SINGLE_TRANSIT_ONLY', 9: 'ALREADY_IN_MATRIX',
+        self.assertEqual(reasons, {3: 'CATALOGUE_KNOWN_PLANET', 4: 'NO_PERIOD_HYPOTHESIS', 9: 'ALREADY_IN_MATRIX',
                                    5: 'CATALOGUE_NOT_CHECKED', 6: 'MANUAL_VERDICT'})
 
     def test_a_required_column_the_survey_cannot_fill_stops_before_writing(self):
@@ -111,6 +111,50 @@ class ImportSurveyCandidates(unittest.TestCase):
         self.assertIn('level0_folder', str(error.exception))
         self.assertFalse((Path(self.tmp.name) / 'backups').exists())
         self.assertEqual(len(list(csv.DictReader(self.manifest.open()))), 1)
+
+
+def single(tic, status='SINGLE_TRANSIT', **period):
+    return {'tic': tic, 'version': '1.2.0', 'sectors': [92], 'flags': [], 'signals': [],
+            'star': {**STAR, 'tic': tic, 'gaiaDr3': 1000 + tic},
+            'singleTransit': {'status': status, 'flags': [], 'period': period,
+                              'leadEvent': {'time': 3804.24, 'durationDays': 0.18, 'depth': 6.8e-4, 'snr': 8.3,
+                                            'planetRadiusEarth': 2.2}}}
+
+
+class SingleTransitsTakeTheSameRoute(unittest.TestCase):
+    def test_period_hypothesis_single_transit(self):
+        info = {'fromDurationDays': 19.3, 'allowedRanges': [[12.18, 12.81], [18.69, 18.93], [24.36, 57.78]]}
+        self.assertEqual(M.single_transit_period({'period': info}), 18.93)      # nearest allowed to 19.3 d
+        info['fromDurationDays'] = 30.0
+        self.assertEqual(M.single_transit_period({'period': info}), 30.0)       # inside an allowed range
+        info['fromDurationDays'] = 400.0
+        self.assertEqual(M.single_transit_period({'period': info}), 57.78)
+
+    def test_period_hypothesis_duo_transit(self):
+        info = {'fromDurationDays': 250.0, 'aliases': [{'n': 1, 'periodDays': 723.96}, {'n': 3, 'periodDays': 241.32},
+                                                       {'n': 4, 'periodDays': 180.99}]}
+        self.assertEqual(M.single_transit_period({'period': info}), 241.32)
+        info['aliases'] = []                                                       # NO_CONSISTENT_PERIOD
+        info['eventTimes'] = [1958.25, 2716.69, 3423.06]
+        self.assertEqual(M.single_transit_period({'period': info}), 250.0)
+
+    def test_single_transit_is_selected_and_written_like_a_periodic_signal(self):
+        detections = [single(7, fromDurationDays=19.3, allowedRanges=[[18.69, 18.93]]),
+                      single(8, 'DUO_TRANSIT', fromDurationDays=20.0, aliases=[{'n': 1, 'periodDays': 40.0}, {'n': 2, 'periodDays': 20.0}],
+                             eventTimes=[3784.24, 3804.24]),
+                      single(10)]                                                  # no period information
+        context = {'catalogs': {'stars': {'7': checked(), '8': checked(), '10': checked()}}}
+        with mock.patch.object(manual_verdicts, 'find', lambda tic, period: None):
+            chosen, skipped = M.select(detections, context, set())
+        self.assertEqual([c['tic'] for c in chosen], [7, 8])
+        self.assertEqual(skipped, [{'tic': 10, 'reason': 'NO_PERIOD_HYPOTHESIS'}])
+        self.assertEqual((chosen[0]['signal']['period'], chosen[1]['signal']['period']), (18.93, 20.0))
+        self.assertEqual(chosen[1]['signal']['detectedEvents'], 2)
+        row = M.row_values(chosen[0])
+        self.assertEqual((row['best_period'], row['transit_time'], row['duration'], row['status'], row['spc_class']),
+                         (18.93, 3804.24, 0.18, 'RECHECK', 'SURVEY_IMPORT'))
+        self.assertIn('SURVEY_SINGLE_TRANSIT', row['notes'])
+        self.assertIn('SURVEY_FLAG_PERIOD_HYPOTHESIS', row['notes'])
 
 
 class ReassessmentInventory(unittest.TestCase):
