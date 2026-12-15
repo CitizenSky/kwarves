@@ -125,6 +125,40 @@ class ProductionGapRuleTest(unittest.TestCase):
                 lengths = [min(b, mid + reach) - max(a, mid - reach) for a, b in table]
                 self.assertLess(min(abs(x - 0.1) for x in lengths), 2 / 144)
 
+class CoincidenceCheckTest(unittest.TestCase):
+    """Simultaneous dips in other stars: grouping, statistics and verdict levels."""
+
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
+        sys.path.insert(0, str(SCRIPTS / "main"))
+        import coincidence_check as cc
+        self.cc = cc
+
+    def test_catalogue_groups_need_two_stars(self):
+        stars = [{"tic": 1, "events": [{"time": 100.0, "snrRed": 8, "flags": []}, {"time": 100.1, "snrRed": 5, "flags": []}]},
+                 {"tic": 2, "events": [{"time": 100.2, "snrRed": 6, "flags": []}, {"time": 150.0, "snrRed": 6, "flags": []}]}]
+        groups = self.cc.catalogue_groups(stars, 0.3)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(groups[0]["stars"], 2)
+
+    def test_epoch_stats_and_p_value(self):
+        stats = self.cc.epoch_stats([0.1, 3.5, 6.0, 12.0, -1.0])
+        self.assertEqual((stats["n"], stats["dipped"], stats["strong"]), (5, 3, 2))
+        self.assertAlmostEqual(self.cc.p_value(2, [0] * 59), 1 / 60, places=4)
+        self.assertAlmostEqual(self.cc.p_value(0, [0] * 59), 1.0)
+
+    def test_verdict_levels(self):
+        v = self.cc.verdict
+        self.assertEqual(v(3, 0.01, 9000.0), "COMMON_MODE")
+        self.assertEqual(v(3, 0.2, 9000.0), "SHARED_SEVERAL")
+        self.assertEqual(v(1, 0.02, 30.0), "SHARED_NEIGHBOUR")
+        self.assertEqual(v(1, 0.02, None), "SHARED_ONE")
+        self.assertEqual(v(0, 1.0, None), "STAR_ONLY")
+
+    def test_separation(self):
+        self.assertAlmostEqual(self.cc.separation_arcsec((10.0, 0.0), (10.0, 1.0)), 3600.0, places=3)
+
+
 if __name__ == "__main__":
     unittest.main()
 
