@@ -405,4 +405,4 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   weniger Innenabstand. Inhalt und Logik bleiben gleich.
 - **Ergebnis:** Im Browser geprüft: Der HZ-Reiter braucht etwa 470 statt 780 Pixel Höhe, es gibt keine JS-Fehler.
 - **Dateien:** `dashboard/src/styles/main.css`.
-- **Commit:** `Dashboard: compact tier list`.
+- **Commit:** `Dashboard: compact tier list`. Nachtrag: In der Einleitung steht jetzt „Unabhängiges Privatprojekt“ (EN „Independent private project“, FR „Projet privé indépendant“), Commit `Dashboard: introduction calls Kwarves an independent private project`.
