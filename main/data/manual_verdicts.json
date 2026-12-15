@@ -1123,6 +1123,78 @@
     "peak_to_peak_ppt": 51.62,
     "source": "reports/kurzperioden_2026-12-05/pruefung.py (native TESS light curve, Lomb-Scargle 0.5-24 /d)"
    }
+  },
+  {
+   "tic": 229788204,
+   "periodDays": 93.834527,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "ECLIPSING_BINARY_LIKELY",
+   "decidedAt": "2026-12-15",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Der Einbruch ist V-förmig und rund 51 ppt (5 %) tief, gerade und ungerade Ereignisse unterscheiden sich um 4,2σ, dazu Zentroid- oder Hintergrundbefunde. Wahrscheinlich ein Bedeckungsdoppelstern oder ein Fremdsignal.",
+   "textEn": "Own review by the project owner: not a planet. The dip is V-shaped and about 51 ppt (5 %) deep, odd and even events differ by 4.2σ, with centroid or background findings. Probably an eclipsing binary or a signal from another source.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le creux est en V et profond d’environ 51 ppt (5 %), les événements pairs et impairs diffèrent de 4,2σ, avec des indices de centroïde ou de fond. Probablement une binaire à éclipses ou un signal d’une autre source.",
+   "evidence": {
+    "mean_depth_ppt": 51.43,
+    "odd_even_sigma": -4.2,
+    "usable_events": 6,
+    "sectors": [
+     15,
+     22,
+     26,
+     53,
+     57,
+     74
+    ],
+    "source": "dashboard/data/hz-lightcurve-review-2026-12-10.md"
+   }
+  },
+  {
+   "tic": 305466446,
+   "periodDays": 128.698869,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "ECLIPSING_BINARY_LIKELY",
+   "decidedAt": "2026-12-15",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Die vier Ereignisse sind sehr unterschiedlich tief (31, 45, 40 und 7 ppt), gerade und ungerade Ereignisse unterscheiden sich um 61,5σ, und in der Gesamtfaltung erscheinen weitere tiefe Einbrüche. Wahrscheinlich ein Bedeckungsdoppelstern mit anderer Periode.",
+   "textEn": "Own review by the project owner: not a planet. The four events differ strongly in depth (31, 45, 40 and 7 ppt), odd and even events differ by 61.5σ, and the full fold shows further deep dips. Probably an eclipsing binary with a different period.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Les quatre événements ont des profondeurs très différentes (31, 45, 40 et 7 ppt), les événements pairs et impairs diffèrent de 61,5σ, et le repliement complet montre d’autres creux profonds. Probablement une binaire à éclipses d’une autre période.",
+   "evidence": {
+    "event_depths_ppt": [
+     31.23,
+     44.59,
+     40.11,
+     7.07
+    ],
+    "odd_even_sigma": -61.5,
+    "reduced_chi2_depths": 4691.34,
+    "sectors": [
+     15,
+     24,
+     57,
+     76
+    ],
+    "source": "dashboard/data/hz-lightcurve-review-2026-12-10.md"
+   }
+  },
+  {
+   "tic": 42096782,
+   "periodDays": 102.858564,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-15",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Es gibt nur ein einziges Ereignis (Sektor 40), getragen von wenigen Messpunkten; die Form ist nicht aufgelöst, dazu ein Zentroid- oder Hintergrundbefund.",
+   "textEn": "Own review by the project owner: not a planet. There is only a single event (sector 40), carried by a few data points; the shape is not resolved, with a centroid or background finding.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Il n’y a qu’un seul événement (secteur 40), porté par peu de points ; la forme n’est pas résolue, avec un indice de centroïde ou de fond.",
+   "evidence": {
+    "usable_events": 1,
+    "sectors": [
+     40
+    ],
+    "depth_ppt": 8.8,
+    "source": "dashboard/data/hz-lightcurve-review-2026-12-10.md"
+   }
   }
  ]
 }

@@ -423,3 +423,30 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   dezenten orangen Rahmen (`dashboard/src/styles/main.css`).
 - **Ergebnis:** Im Browser geprüft, keine JS-Fehler.
 - **Commit:** `Dashboard: under-construction notice in the introduction`.
+
+## 2026-12-15 · Drei HZ-Kandidaten der Stufe S als Fehlalarm archiviert
+
+- **Ziel (Vorgabe Koni):** Die drei S-Kandidaten im HZ-Reiter der Tier-Liste sind Fehlalarme und werden
+  aussortiert.
+- **Vorgehen:** Drei Einträge in `main/data/manual_verdicts.json` (`decidedBy` „Projektprüfung“, 15.12.2026). Die
+  Begründungen stammen aus der Lichtkurven-Prüfung vom 10.12. (`dashboard/data/hz-lightcurve-review-2026-12-10.md`):
+
+  | TIC | Periode | Ursache | Befund |
+  |---|---|---|---|
+  | 229788204 | 93,83 d | ECLIPSING_BINARY_LIKELY | V-förmig, rund 51 ppt tief, gerade/ungerade 4,2σ, Zentroid- oder Hintergrundbefunde |
+  | 305466446 | 128,70 d | ECLIPSING_BINARY_LIKELY | Ereignistiefen 31/45/40/7 ppt, gerade/ungerade 61,5σ, weitere tiefe Einbrüche (Periodenalias) |
+  | 42096782 | 102,86 d | SIGNAL_NOT_ESTABLISHED | nur ein Ereignis (Sektor 40), wenige Messpunkte, Form nicht aufgelöst, Zentroid- oder Hintergrundbefund |
+
+  Angewandt mit `main/manual_verdicts.py` auf `dashboard/candidates-summary.json`. Die Texte stehen in DE, EN
+  und FR in `dashboard/src/logic/pipelineText.js`; „bzw.“ ist vermieden, weil die Übersetzung die Texte an Punkten
+  in Sätze trennt.
+
+  Auf dem Daten-Branch `dashboard-data` sind nur die drei Detaildateien veröffentlicht (Commit `2273128434e9`, auf
+  dem damaligen Stand des Branchs). Der lokale Ordner `dashboard/candidate-details` weicht in 6.463 Dateien vom
+  Stand des letzten `pull` ab. Deshalb wurde `data_branch.py push` nicht verwendet, damit diese Änderungen nicht
+  ungeprüft mitgehen.
+- **Ergebnis:** Die drei sind COMPLETED_FALSE_POSITIVE mit Evidenz 0 und stehen im Fehlalarm-Archiv (jetzt 50).
+  Der HZ-Reiter zählt 468 statt 471; S ist dort leer, A enthält TIC 229608594. Die Messwerte bleiben erhalten.
+  Vitest: 234 bestanden, die 3 bekannten datenabhängigen Fehler. Beim Matrixlauf auf dem Mac wendet
+  `merge_candidate_analyses` die Entscheidungen auch auf die Datenbank an.
+- **Commit:** `Manual verdicts: three HZ S-tier candidates archived as false positives`.
