@@ -1,0 +1,164 @@
+# HZ Deep Search – Arbeitsprotokoll
+
+Fortlaufendes Protokoll aller Arbeitsschritte (neueste unten). Zu jedem Schritt stehen hier Ziel, Vorgehen, Ergebnis,
+Dateien und Commit. Ausführliche Berichte liegen in den verlinkten Dateien. Die Produktion (Datenbank, Matrix,
+Score, `candidates-summary.json`) bleibt in allen Schritten unverändert.
+
+Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_DEEP_SEARCH_CONCEPT.md`, Abschnitt 9.
+
+---
+
+## 2026-12-13 · Einzeltransit-Neubewertung nach Venner et al. 2026
+
+- **Ziel:** Alle 471 aktiven HZ-Kandidaten mit der Methode aus Venner et al. 2026 (ApJL, arXiv:2601.19870,
+  HD 137010 b) auf einzelne Transits prüfen.
+- **Vorgehen:** Transitdauern aus der Sterndichte (Kepler III, b = 0–0,9), SNR mit rotem Rauschen, Schwelle je Stern
+  aus 40 Kontroll-Lichtkurven, Periode als Verteilung, Nachweisgrenze je Stern.
+- **Ergebnis:** 9 periodische Kandidaten über der eigenen Kontrollschwelle, 14 Einzeltransit-Kandidaten (bei ≈ 11
+  erwarteten Zufallstreffern), 105 Hinweise auf lange Perioden, 73 ohne Signal, 270 mit unzureichenden Daten.
+  Auf der Prüfliste standen 5 Kandidaten, die physikalisch zur HZ passen: TIC 149912916, 191402176, 20704268,
+  229707225, 315809345.
+- **Dateien:** `single_transit_review.py`, `SINGLE_TRANSIT_REVIEW.md`,
+  `dashboard/data/hz-deep-search/single_transit_review.json`.
+- **Commit:** `9966ccf`.
+
+## 2026-12-14 · Pixel- und Schwerpunktprüfung der 5 Prüflisten-Kandidaten
+
+- **Ziel:** Klären, ob die Einbrüche der 5 Kandidaten vom Zielstern stammen, von einem Nachbarstern oder vom
+  Instrument.
+- **Vorgehen:** TESS-FFI-Ausschnitte (TESScut, 17 × 17 px) und, wo vorhanden, SPOC-2-min-Lichtkurven des Sektors.
+  Geprüft wurden Szenenmodell mit allen TIC-Sternen, Differenzbild, Quellentest, Schwerpunktverschiebung, Tiefe
+  gegen Apertur, Systematiktests (Lücken, Momentum-Dumps, Ausrichtung, andere Sterne, Hintergrund) und
+  lückengleiche Kontrollen. Die Fehler stammen aus Kontrollfenstern desselben Sektors. Untersucht wurden
+  11 Ereignisse.
+- **Verlauf:** Der erste Lauf lieferte widersprüchliche Werte (FFI-SNR −29). Die Ursache war ein Ereignis am
+  Sektorbeginn mit Helligkeitsrampe. Daraufhin kamen Rand-, Lücken- und Ausrichtungstests, die SPOC-Gegenprobe,
+  ein Zittermodell und die lückengleichen Kontrollen dazu. Das Zittermodell erwies sich an Lücken als instabil.
+  Das Urteil stützt sich deshalb auf die zitterunempfindliche Großapertur (FFI r = 2,5 px, SPOC-SAP).
+- **Ergebnis:** Alle 5 sind **SYSTEMATIC_SUSPECT**. Die Hauptereignisse liegen 1,8–6 h neben 4,5–7 h langen
+  Datenlücken (Momentum-Dumps, Sektorbeginn), und der Schwerpunkt springt dort. Die Differenzbilder zeigen Dipole,
+  die Tiefe hängt von der Apertur ab, und in der Großapertur bleibt kein Einbruch ≥ 3σ. Bei TIC 229707225 steht der
+  Einbruch nur in PDCSAP, nicht in SAP. Die zwei Nebenereignisse fern von Lücken sind in den FFI nicht vorhanden.
+- **Bedeutung:** Die 5 Kandidaten sind sehr wahrscheinlich Messartefakte (Ausrichtungsänderung nach
+  Momentum-Dumps) und keine Planeten. Die Neubewertung hat eine Schwachstelle: Ereignisse an kurzen Datenlücken
+  werden nicht aussortiert.
+- **Dateien:** `pixel_centroid_review.py`, `PIXEL_CENTROID_REVIEW.md`, `SINGLE_TRANSIT_REVIEW.md` (Abschnitt 7),
+  `dashboard/data/hz-deep-search/pixel_centroid_review.json`, `dashboard/data/hz-deep-search/pixel/` (11 Abbildungen),
+  Tests in `main/tests/test_hz_deep_search.py`.
+- **Commit:** `HZ Deep Search: pixel and centroid review of the five single-transit candidates`.
+
+## 2026-12-14 · Lückenfilter in der Einzeltransit-Neubewertung
+
+- **Ziel:** Ereignisse an kurzen Datenlücken künftig automatisch kennzeichnen und von der Bewertung ausschließen.
+- **Befund:** Der bestehende Test `NEAR_DATA_GAP` prüft nur Segmentgrenzen. Segmente werden aber erst bei Lücken
+  über 2 Tagen getrennt, daher fielen die 4–7-h-Lücken der Momentum-Dumps durch.
+- **Änderung:** Neues Kennzeichen `NEAR_SHORT_GAP` in `single_transit_review.py`. Es greift bei einer Lücke ≥ 1 h
+  innerhalb von Dauer/2 + 0,3 d um die Ereignismitte (Parameter `gap_min_hours`, `gap_margin_days`).
+  Gekennzeichnete Ereignisse zählen nicht mehr als „sauber“. Das gilt auch in den Kontroll-Lichtkurven, die
+  Schwelle je Stern bleibt also fair.
+- **Exakte Neuauszählung:** Sie braucht einen neuen Lauf von `single_transit_review.py` mit der lokalen Datenbank
+  und den Lichtkurven (nur auf dem Projektrechner verfügbar):
+  `python3 special/hz_deep_search/single_transit_review.py --controls 40`.
+- **Näherungsweise Neuauszählung (in Arbeit):** `gap_recount.py` wendet dieselbe Regel auf die gespeicherten
+  Ergebnisse an. Die Lücken je Sektor stammen aus einer SPOC-2-min-Lichtkurve; sie gelten für das ganze
+  Raumfahrzeug. Einschränkungen: Schwellen unverändert, nur die 5 gespeicherten Ereignisse je Stern.
+  Ausgabe: `gap_recount.json`, `tess_gaps.json`.
+- **Tests:** `ShortGapFilterTest` (Lücke neben Ereignis erkannt, einzelne fehlende Aufnahmen keine Lücke, Regel im
+  Auszählskript identisch mit der im Review).
+- **Commit:** `Single-transit review: flag events next to short data gaps (momentum dumps); approximate recount script`.
+- **Ergebnis:** siehe nächster Eintrag.
+
+## 2026-12-15 · Näherungsweise Neuauszählung mit Lückenfilter
+
+- **Ziel:** Abschätzen, wie sich der Lückenfilter auf die Klassen der 471 HZ-Kandidaten auswirkt, ohne die lokale
+  Datenbank.
+- **Vorgehen:** `gap_recount.py` erstellt eine Lückentabelle aus je einer SPOC-2-min-Lichtkurve pro Sektor
+  (109 Sektoren, 300 Lücken ≥ 1 h; Median 5,2 h). Die Regel ist dieselbe wie `NEAR_SHORT_GAP`; sie wird auf die
+  1922 gespeicherten Ereignisse angewendet.
+- **Infrastruktur:** Die MAST-Abfragen waren zu langsam (~1 min/Sektor, häufige Verbindungsabbrüche). Auf Wunsch
+  wurde `archive.stsci.edu` für die Umgebung freigeschaltet (Download-Listen je Sektor). Danach dauerte der Lauf
+  5 Minuten.
+- **Kontrolle der Anreicherung:** Ein zufälliger Zeitpunkt in den Daten liegt zu 12 % an einer Lücke. Bei den
+  Ereignissen sind es 29 % (SNR < 5), 44 % (5–7), 56 % (7–10) und 55 % (≥ 10). Je stärker das Signal, desto öfter
+  liegt es an einer Lücke; die stärksten Signale sind überwiegend Lückenartefakte. Der Filter ist damit begründet.
+  Er kostet aber auch etwa 12 % echter Ereignisse, die zufällig neben einer Lücke liegen.
+- **Ergebnis:** 765 von 1922 Ereignissen liegen an Lücken.
+
+  | Klasse | vorher | nachher |
+  |---|---|---|
+  | PERIODIC_CANDIDATE | 9 | 9 (unverändert, stammt aus der Produktion) |
+  | SINGLE_TRANSIT_CANDIDATE | 14 | **5** |
+  | LONG_PERIOD_HINT | 105 | **43** |
+  | NO_SIGNAL | 73 | 91 |
+  | INSUFFICIENT_DATA | 270 | 323 |
+
+  Entfallen sind alle 5 pixelgeprüften Kandidaten sowie 307850255, 31137039, 58542531 und 170105959.
+  Übrig bleiben 357527549, 229669447, 422210466, 369266096 und 328010476. Sie liegen alle knapp an ihrer Schwelle
+  (SNR 7,0–7,7 bei Schwelle 7,0; 8,33 bei 8,32; 10,8 bei 10,1) und haben 3–5 R⊕, also Sub-Neptune bis
+  Neptungröße. Ihre Nachweisgrenzen liegen bei 2,8–5,5 R⊕, und 369266096 hat weitere starke, gehäufte Einbrüche
+  (unruhiger Stern). Kein einzelner Kandidat ist überzeugend.
+- **Einschränkungen:** Die Schwellen je Stern sind unverändert (Kontroll-Lichtkurven nicht neu gerechnet), es
+  zählen nur die 5 gespeicherten Ereignisse je Stern, und Lücken unter 1 h (einzelne Momentum-Dump-Aufnahmen) werden
+  nicht erfasst. Die exakte Zahl liefert erst ein neuer lokaler Lauf von `single_transit_review.py`.
+- **Dateien:** `gap_recount.py`, `dashboard/data/hz-deep-search/gap_recount.json`,
+  `dashboard/data/hz-deep-search/tess_gaps.json`, `SINGLE_TRANSIT_REVIEW.md` (Abschnitt 8).
+- **Nächste Schritte (offen):** exakter lokaler Lauf; Pixelprüfung der 5 verbliebenen Kandidaten.
+
+## 2026-12-15 · Stand K-Zwerg-Survey und Lückenprüfung seiner Einzeltransit-Kandidaten
+
+- **Stand Survey (GitHub-Workflow „K-dwarf survey“):** Am 11.12. (Lauf 00:38–04:25 UTC) vollständig
+  abgeschlossen. 108 689 Ziele: 104 287 durchsucht, 2 353 ohne TESS-Daten, 2 049 übersprungen (schon in der
+  Matrix). Alle Entfernungsbereiche 0–500 Lj komplett. Seitdem laufen nur noch Kontrollläufe mit leerer
+  Warteschlange, alle erfolgreich.
+- **Ziel der Prüfung:** Klären, ob unter den 2 996 Einzeltransit-Kandidaten des Survey ebenfalls viele
+  Lückenartefakte stecken.
+- **Vorgehen:** `survey_gap_check.py` wendet die Regel `NEAR_SHORT_GAP` auf das Hauptereignis jedes Kandidaten an,
+  bei Duo-Transits auf beide Ereignisse. Die Lücken stammen aus `tess_gaps.json`. Die Zufallsbasis wird je
+  Kandidat bestimmt (zufällige Zeitpunkte im selben Sektor, gleiche Dauer). Die Survey-Daten bleiben unverändert.
+- **Ergebnis:** Es gibt **keine Häufung an Lücken.** 252 von 2 996 Kandidaten (8,4 %) liegen an einer Lücke, zufällig
+  erwartet wären 319,5 (10,7 %). Es sind also signifikant *weniger* als zufällig (p ≈ 5 · 10⁻⁵). Bei starken
+  Signalen ist der Mangel am deutlichsten: SNR 10–20 4,4 % statt 10,3 %, SNR ≥ 20 1,8 % statt 10,3 %.
+  Einziger leichter Überschuss: konservative HZ mit 73 statt 61 erwarteten (p = 0,07, nicht signifikant).
+- **Erklärung:** Die produktive Einzeltransit-Suche (`main/single_transit_search.py`, `near_gap`) kennzeichnet
+  Ereignisse schon heute als `NEAR_DATA_GAP`, wenn eine Lücke > 2,4 h innerhalb von zwei Transitdauern liegt. Das
+  ist strenger als unsere neue Regel. Die Lückenartefakte betrafen nur die eigene Suche der HZ-Deep-Search-Ebene
+  (`single_transit_review.py`). Sie hatte die Ereignisse mit dem Box-Filter selbst gesucht und Lücken nur an
+  Segmentgrenzen (> 2 d) geprüft. Passend dazu hatte die Produktion die 5 pixelgeprüften Sterne bereits als
+  SYSTEMATICS_ONLY (3) bzw. NO_EVENT (2) geführt.
+- **Folgerung:** Für den Survey ist kein Lückenfilter nötig. Er würde nur ~8 % der Kandidaten zufällig entfernen.
+  600 Kandidaten in HZ-Klassen liegen nicht an Lücken (Liste `hzRemaining` in der JSON-Datei).
+  Offener Vorschlag: `single_transit_review.py` sollte die produktive `near_gap`-Prüfung direkt übernehmen,
+  statt eine eigene zu pflegen.
+- **Dateien:** `survey_gap_check.py`, `dashboard/data/hz-deep-search/survey_gap_check.json`.
+
+## 2026-12-15 · Produktive Lückenprüfung übernommen
+
+- **Ziel:** Eine einzige Lückenregel für Produktion und HZ Deep Search, statt einer eigenen Regel.
+- **Änderung:** `single_transit_review.py` importiert jetzt `near_gap` aus `main/single_transit_search.py`.
+  Die Regel: eine Lücke > 0,1 d innerhalb von 2 × Dauer + 0,1 d um die Ereignismitte, oder Daten, die in diesem
+  Fenster beginnen bzw. enden. Das Kennzeichen heißt wie in der Produktion `NEAR_DATA_GAP` und umfasst weiterhin
+  die Segmentgrenzen. Die eigene Regel `NEAR_SHORT_GAP` und ihre Parameter (`gap_min_hours`, `gap_margin_days`)
+  sind entfernt. `gap_recount.py` und `survey_gap_check.py` werten dieselbe Regel auf der Lückentabelle aus.
+- **Tests:** `ProductionGapRuleTest`. Das Review nutzt nachweislich die produktive Funktion, und die Tabellenregel
+  stimmt an 200 simulierten Lichtkurven mit der produktiven Funktion überein (Abweichung höchstens innerhalb einer
+  Aufnahme an der 0,1-d-Grenze).
+- **Neu gerechnet, HZ-Review (näherungsweise):** 813 von 1 922 Ereignissen liegen an Lücken. Zufällig wären es
+  13 %; bei den Ereignissen sind es 29 % (SNR < 5), 50 % (5–7), 61 % (7–10) und 59 % (≥ 10).
+
+  | Klasse | vorher | eigene Regel | produktive Regel |
+  |---|---|---|---|
+  | SINGLE_TRANSIT_CANDIDATE | 14 | 5 | **4** |
+  | LONG_PERIOD_HINT | 105 | 43 | **41** |
+  | NO_SIGNAL | 73 | 91 | 91 |
+  | INSUFFICIENT_DATA | 270 | 323 | 326 |
+  | PERIODIC_CANDIDATE | 9 | 9 | 9 |
+
+  Verbleibend: 357527549, 229669447, 369266096 und 328010476. TIC 422210466 entfällt mit der breiteren
+  produktiven Regel.
+- **Neu gerechnet, Survey:** 195 von 2 996 Kandidaten (6,5 %) liegen an Lücken, zufällig erwartet wären 286,6
+  (9,6 %). Bei starken Signalen sind es deutlich weniger (SNR ≥ 10: 2–3 % statt 9–10 %). In der konservativen HZ
+  stehen 56 Kandidaten an Lücken bei 55 erwarteten; der frühere leichte Überschuss ist verschwunden. Der
+  Restanteil an Lücken entsteht, weil die Tabelle aus 2-min-Daten stammt und die Suche mit den eigenen
+  Lichtkurven jedes Sterns läuft.
+- **Folgerung:** Produktion und HZ Deep Search prüfen Lücken jetzt gleich. Die exakten Zahlen des HZ-Review liefert
+  ein lokaler Lauf: `python3 special/hz_deep_search/single_transit_review.py --controls 40`.

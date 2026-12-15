@@ -44,6 +44,87 @@ class HzDeepSearchSeparationTest(unittest.TestCase):
         self.assertAlmostEqual(five["rvSemiAmplitudeMs"], 0.64, delta=0.05)
 
 
+class PixelCentroidReviewTest(unittest.TestCase):
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
+        import pixel_centroid_review as pcr
+        self.pcr = pcr
+
+    def test_psf_is_normalised_and_centred(self):
+        import numpy as np
+        img = self.pcr.psf((21, 21), 10.3, 9.6, 0.9)
+        self.assertAlmostEqual(float(img.sum()), 1.0, places=4)
+        yy, xx = np.indices(img.shape)
+        self.assertAlmostEqual(float((img * xx).sum()), 10.3, places=2)
+        self.assertAlmostEqual(float((img * yy).sum()), 9.6, places=2)
+
+    def test_box_fit_recovers_depth_on_curved_baseline(self):
+        import numpy as np
+        t = np.linspace(-1, 1, 400)
+        inside = np.abs(t) <= 0.15
+        series = 1 + 0.002 * t - 0.001 * t * t - 8e-4 * inside
+        self.assertAlmostEqual(float(self.pcr.box_fit(t, series[:, None], inside)[0]), 8e-4, places=6)
+
+    def test_gap_or_pointing_overrides_a_large_aperture_dip(self):
+        res = {"flags": ["ADJACENT_TO_GAP"], "apertures": {"r2.5": {"snr": 9.0}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "SYSTEMATIC_SUSPECT")
+        res = {"flags": [], "apertures": {"r2.5": {"snr": 1.2}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "NOT_DETECTED_IN_FFI")
+        res = {"flags": [], "apertures": {"r2.5": {"snr": 6.0}}, "pixelVerdict": "ON_TARGET_COMPATIBLE"}
+        self.assertEqual(self.pcr.final_verdict(res)["verdict"], "ON_TARGET_COMPATIBLE")
+
+    def test_published_result_covers_the_check_list(self):
+        payload = json.loads((SCRIPTS / "dashboard" / "data" / "hz-deep-search" / "pixel_centroid_review.json").read_text())
+        self.assertTrue(payload["experimental"])
+        self.assertEqual(sorted(s["tic"] for s in payload["stars"]), sorted(self.pcr.CHECKLIST))
+        for star in payload["stars"]:
+            main = next(e for e in star["events"] if e.get("main"))
+            self.assertIn(main["verdict"], self.pcr.STAR_ORDER)
+
+
+class ProductionGapRuleTest(unittest.TestCase):
+    """The HZ review and the recount scripts use the production gap test (single_transit_search.near_gap)."""
+
+    def setUp(self):
+        sys.path.insert(0, str(SCRIPTS / "special" / "hz_deep_search"))
+        sys.path.insert(0, str(SCRIPTS / "main"))
+        import gap_recount as gr
+        import single_transit_review as st
+        from single_transit_search import near_gap
+        self.gr, self.st, self.near_gap = gr, st, near_gap
+
+    def test_review_uses_the_production_function(self):
+        self.assertIs(self.st.near_gap, self.near_gap)
+
+    def test_momentum_dump_gap_next_to_event(self):
+        import numpy as np
+        t = np.arange(0, 10, 1 / 144)
+        t = t[(t < 5.0) | (t > 5.2)]                         # 4.8-h gap
+        self.assertTrue(self.near_gap(t, 4.75, 0.4))
+        self.assertTrue(self.near_gap(t, 5.5, 0.4))
+        self.assertFalse(self.near_gap(t, 3.0, 0.4))
+
+    def test_gap_table_rule_matches_production_on_light_curves(self):
+        import numpy as np
+        rng = np.random.default_rng(3)
+        for _ in range(200):
+            t = np.arange(0, 20, 1 / 144)
+            cuts = []
+            for _ in range(rng.integers(0, 4)):
+                a = rng.uniform(1, 19)
+                cuts.append((a, a + rng.uniform(0.02, 0.4)))
+            for a, b in cuts:
+                t = t[(t < a) | (t > b)]
+            idx = np.where(np.diff(t) > 1 / 24)[0]
+            table = [[t[0] - 1, t[0]]] + [[t[i], t[i + 1]] for i in idx] + [[t[-1], t[-1] + 1]]
+            mid, dur = rng.uniform(1, 19), rng.uniform(0.1, 0.5)
+            # the two may differ only within one cadence of the 0.1-d limit
+            prod, table_rule = self.near_gap(t, mid, dur), self.gr.touches_gap(table, mid, dur)
+            if prod != table_rule:
+                reach = 2 * dur + 0.1
+                lengths = [min(b, mid + reach) - max(a, mid - reach) for a, b in table]
+                self.assertLess(min(abs(x - 0.1) for x in lengths), 2 / 144)
+
 if __name__ == "__main__":
     unittest.main()
 

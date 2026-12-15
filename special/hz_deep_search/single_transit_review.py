@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "main"))
 from hz_deep_search import MODE, calibration as cal, kpcd  # noqa: E402
 from habitable_zone import hz_periods  # noqa: E402
-from single_transit_search import box_scan  # noqa: E402
+from single_transit_search import box_scan, near_gap  # noqa: E402
 from stellar_mass import tic_uncertainties  # noqa: E402
 
 SCRIPTS = Path(__file__).resolve().parents[2]
@@ -106,12 +106,15 @@ def find_events(lc: kpcd.LightCurve, durations: np.ndarray) -> list[dict]:
         flank_snr = max((f[0] / f[1] for f in flanks if f and f[1] > 0), default=0.0)
         seg = int(lc.seg_of[np.searchsorted(lc.t, mid).clip(0, len(lc.t) - 1)])
         segment = lc.segs[seg]
-        near_gap = min(abs(mid - lc.t[segment.start]), abs(lc.t[segment.stop - 1] - mid)) < 1.5 * duration
+        # segment edge (gap > 2 d) or the production gap test of single_transit_search.near_gap: a gap
+        # > 0.1 d within two durations (momentum dumps, downlinks); see PIXEL_CENTROID_REVIEW.md
+        gap = (min(abs(mid - lc.t[segment.start]), abs(lc.t[segment.stop - 1] - mid)) < 1.5 * duration
+               or near_gap(lc.t, mid, duration))
         events.append({"time": round(mid, 4), "durationDays": round(duration, 4), "depthPpm": round(m[0] * 1e6, 1),
                        "depthErrorPpm": round(m[1] * 1e6, 1), "snrRed": round(m[0] / m[1], 2),
                        "beta": round(lc.beta_for(seg, duration), 2), "flankSnr": round(flank_snr, 2),
                        "flags": [f for f, bad in (("FLANK_DIP", flank_snr > PARAMS["flank_max_snr"]),
-                                                  ("NEAR_DATA_GAP", near_gap)) if bad]})
+                                                  ("NEAR_DATA_GAP", gap)) if bad]})
     # several strong dips within a few days cannot be one long-period planet: systematics or activity
     for e in events:
         if any(o is not e and abs(o["time"] - e["time"]) < PARAMS["cluster_days"] and o["snrRed"] >= PARAMS["snr_hint"]

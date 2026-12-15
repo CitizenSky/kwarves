@@ -85,3 +85,25 @@ Verteilung), stößt aber an die TESS-Präzision: erdgroße HZ-Planeten sind mit
 bei 2–3 R⊕ bleiben Einzelereignisse statistisch an der Rauschgrenze. Wert der Analyse: ehrliche Nachweisgrenzen je
 Stern, Abwertung von Signalen unter dem eigenen Rauschniveau und eine kurze Prüfliste für Pixel-/Zentroid-Prüfung
 und neue TESS-Sektoren. Keine Integration in die Hauptbewertung ohne diese Prüfungen.
+
+## 7. Pixel- und Schwerpunktprüfung der Prüfliste (2026-12-14)
+
+Details: `PIXEL_CENTROID_REVIEW.md`. Alle fünf Kandidaten (149912916, 191402176, 20704268, 229707225, 315809345)
+sind **SYSTEMATIC_SUSPECT**. Ihre Hauptereignisse liegen 1,8–6 h neben Datenlücken bzw. Momentum-Dumps mit
+Ausrichtungssprung. Die Differenzbilder zeigen Dipole, die Tiefe hängt stark von der Apertur ab, und in der
+Großapertur bzw. SPOC-SAP bleibt kein Einbruch ≥ 3σ. Die Prüfliste enthält damit keinen tragfähigen Kandidaten.
+Offene Erweiterung: Ereignisse an Lücken in dieser Neubewertung ausschließen.
+
+## 8. Neuauszählung mit Lückenfilter (2026-12-15, näherungsweise)
+
+Neues Kennzeichen `NEAR_SHORT_GAP`: Eine Lücke ≥ 1 h innerhalb von Dauer/2 + 0,3 d schließt ein Ereignis aus.
+Näherungsweise angewendet auf die gespeicherten Ergebnisse (`gap_recount.py`, Lücken aus SPOC-Daten je Sektor).
+Starke Ereignisse liegen 4,5-mal so oft an Lücken wie zufällige Zeitpunkte (55–56 % gegen 12 %).
+Ergebnis: Einzeltransit-Kandidaten 14 → 5 (357527549, 229669447, 422210466, 369266096, 328010476; alle knapp an
+der Schwelle, 3–5 R⊕). Hinweise auf lange Perioden 105 → 43, NO_SIGNAL 73 → 91, INSUFFICIENT_DATA 270 → 323.
+Exakte Zahlen nach einem neuen lokalen Lauf. Details: `ARBEITSPROTOKOLL.md`.
+
+**Nachtrag (2026-12-15):** Statt der eigenen Regel `NEAR_SHORT_GAP` gilt jetzt die produktive Prüfung
+`single_transit_search.near_gap` (Lücke > 0,1 d innerhalb von 2 × Dauer + 0,1 d), als `NEAR_DATA_GAP`.
+Neu gerechnet: Einzeltransit-Kandidaten 14 → **4** (357527549, 229669447, 369266096, 328010476), Hinweise auf
+lange Perioden 105 → 41, NO_SIGNAL 73 → 91, INSUFFICIENT_DATA 270 → 326.
