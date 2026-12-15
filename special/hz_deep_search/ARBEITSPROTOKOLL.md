@@ -406,3 +406,11 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Ergebnis:** Im Browser geprüft: Der HZ-Reiter braucht etwa 470 statt 780 Pixel Höhe, es gibt keine JS-Fehler.
 - **Dateien:** `dashboard/src/styles/main.css`.
 - **Commit:** `Dashboard: compact tier list`. Nachtrag: In der Einleitung steht jetzt „Unabhängiges Privatprojekt“ (EN „Independent private project“, FR „Projet privé indépendant“), Commit `Dashboard: introduction calls Kwarves an independent private project`.
+
+## 2026-12-15 · Dashboard: Tier-Liste schmaler, nur Top 5
+
+- **Ziel (Vorgabe Koni):** Die Tier-Liste soll schmaler sein und je Reiter nur die Top 5 zeigen.
+- **Vorgehen:** `TOP_LIMIT` in `dashboard/src/components/tierList.js` von 20 auf 5 gesetzt. Die Tier-Liste ist
+  höchstens 440 px breit (`dashboard/src/styles/main.css`). Die Rangfolge innerhalb der Reiter bleibt gleich.
+- **Ergebnis:** Im Browser geprüft: „Top 5 von N“, die Auswahl per Klick funktioniert, keine JS-Fehler.
+- **Commit:** `Dashboard: narrower tier list with Top 5 per tab`.

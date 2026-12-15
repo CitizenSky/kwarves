@@ -6249,3 +6249,6 @@ tr.darkgreen {
 .tier-chip { gap: 4px; padding: 1px 6px; font-size: 11px; border-radius: 4px; }
 .tier-chip-rank { min-width: 14px; height: 14px; font-size: 9px; }
 @media (max-width: 520px) { .tier-row { grid-template-columns: 28px 1fr; } }
+
+/* narrower tier list (Top 5 per tab) */
+.kpis .tier-list { justify-self: start; width: 100%; max-width: 440px; }
