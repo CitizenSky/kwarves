@@ -48,6 +48,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from earth_similarity import hz_zone, insolation  # noqa: E402
 from photometry_v3 import event, prepare  # noqa: E402
+from reassess_v3 import native_flux_column, product_rank, provider  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "special" / "single_transits" / "single_transit_results.json"
@@ -126,10 +127,11 @@ def load_product(path: str, tic: int) -> dict:
         if int(hdul[0].header.get("TICID", -1)) != tic:
             raise ValueError("Original FITS TIC mismatch")
         data = hdul[1].data
-        if not {"TIME", "PDCSAP_FLUX", "SAP_FLUX", "QUALITY"} <= set(data.names):
+        column = native_flux_column(set(data.names))
+        if column is None or not {"TIME", "SAP_FLUX", "QUALITY"} <= set(data.names):
             raise ValueError("Native SPOC columns unavailable")
         time = np.array(data["TIME"], float)
-        pdc = np.array(data["PDCSAP_FLUX"], float)
+        pdc = np.array(data[column], float)
         sap = np.array(data["SAP_FLUX"], float)
         keep = np.isfinite(time) & np.isfinite(pdc) & np.isfinite(sap) & (data["QUALITY"] == 0) & (pdc > 0) & (sap > 0)
         time, pdc, sap = time[keep], pdc[keep], sap[keep]
@@ -139,7 +141,8 @@ def load_product(path: str, tic: int) -> dict:
         sigma = _robust_sigma(pdc)
         keep = pdc - np.median(pdc) < 5 * sigma if np.isfinite(sigma) else np.ones(len(pdc), bool)
         return {"time": time[keep], "flux": pdc[keep], "sap": sap[keep], "sector": int(hdul[0].header["SECTOR"]),
-                "product": Path(path).name, "cadence_seconds": float(np.median(np.diff(time)) * 86400),
+                "product": Path(path).name, "provider": provider(Path(path).name),
+                "cadence_seconds": float(np.median(np.diff(time)) * 86400),
                 "crowdsap": _header_number(hdul[1].header, "CROWDSAP"),
                 "tessmag": _header_number(hdul[0].header, "TESSMAG")}
 
@@ -168,7 +171,7 @@ def star_quality_flags(products: list[dict]) -> list[str]:
 
 # [de] Lädt alle Original-Lichtkurven eines Sterns, je Sektor nur eine Taktung.
 def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict]]:
-    """Native SPOC products, one cadence per sector (same rule as reassess_v3)."""
+    """Native products (SPOC, TESS-SPOC, QLP), one per sector (same rule as reassess_v3)."""
     products, errors, chosen = [], [], {}
     for path in paths:
         try:
@@ -176,7 +179,7 @@ def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict
         except Exception as exc:  # unreadable or foreign products are reported, not fatal
             errors.append({"product": Path(path).name, "error": str(exc)})
     for product in products:
-        rank = abs(math.log(max(product["cadence_seconds"], 1) / 120))
+        rank = product_rank(product)
         if product["sector"] not in chosen or rank < chosen[product["sector"]][0]:
             chosen[product["sector"]] = (rank, product)
     return [value[1] for _, value in sorted(chosen.items())], errors

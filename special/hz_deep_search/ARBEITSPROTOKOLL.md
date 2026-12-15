@@ -162,3 +162,195 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Lichtkurven jedes Sterns läuft.
 - **Folgerung:** Produktion und HZ Deep Search prüfen Lücken jetzt gleich. Die exakten Zahlen des HZ-Review liefert
   ein lokaler Lauf: `python3 special/hz_deep_search/single_transit_review.py --controls 40`.
+
+## 2026-12-15 · Exakter lokaler Lauf der Einzeltransit-Neubewertung (produktive Lückenregel)
+
+- **Ziel:** Die Näherung aus `gap_recount.py` durch einen vollständigen Lauf mit Datenbank und Lichtkurven ersetzen.
+- **Vorgehen:** Auf dem Mac, Branch `hz-review-rerun` (Stand `main` = `a76efd4`):
+  `/Users/koni/miniforge3/envs/tess/bin/python special/hz_deep_search/single_transit_review.py --controls 40`
+  (6 Worker, etwa 10 min). Die Lückenprüfung nutzt `single_transit_search.near_gap` (Kennzeichen `NEAR_DATA_GAP`),
+  auch in den Kontroll-Lichtkurven. Die Schwellen je Stern sind also neu gerechnet, und die Ereignissuche lief
+  komplett neu.
+- **Reproduzierbarkeit:** Ein früherer lokaler Lauf mit demselben Code (15.12., 00:26 UTC, nicht committet) ergab
+  für alle 471 Sterne exakt dieselben Ergebnisse.
+- **Ergebnis:**
+
+  | Klasse | vorher (13.12.) | Näherung, produktive Regel | **exakter Lauf** |
+  |---|---|---|---|
+  | SINGLE_TRANSIT_CANDIDATE | 14 | 4 | **13** |
+  | LONG_PERIOD_HINT | 105 | 41 | **43** |
+  | NO_SIGNAL | 73 | 91 | **87** |
+  | INSUFFICIENT_DATA | 270 | 326 | **319** |
+  | PERIODIC_CANDIDATE | 9 | 9 | **9** |
+
+  842 Ereignisse tragen `NEAR_DATA_GAP`. Die Näherung trifft Hinweise, NO_SIGNAL und INSUFFICIENT_DATA gut,
+  unterschätzt aber die Einzeltransit-Kandidaten deutlich (4 statt 13).
+- **Warum mehr Einzeltransit-Kandidaten als genähert:** Die Kontroll-Lichtkurven enthielten bisher selbst
+  Lückenartefakte. Ohne sie sinkt die Schwelle bei 117 Sternen, um bis zu 16 SNR-Einheiten (z. B. TIC 320525700:
+  28,9 → 12,7). Dadurch steigen 8 frühere Hinweise auf lange Perioden zu Kandidaten auf: 326210387, 320525700,
+  255745149, 353807040, 160160793, 370039529, 312986327 und 237914943. Die Näherung hielt die Schwellen fest und
+  konnte diesen Effekt nicht abbilden.
+- **Übergänge gegenüber 13.12.:** Von den 14 alten Kandidaten bleiben 5 (357527549, 369266096, 328010476, 31137039,
+  170105959). 6 fallen auf INSUFFICIENT_DATA, 2 auf NO_SIGNAL und 1 auf LONG_PERIOD_HINT; darunter sind alle
+  5 pixelgeprüften. TIC 229669447 aus der Näherung ist im exakten Lauf kein Kandidat. Dafür bleiben 31137039 und
+  170105959, die die Näherung (2-min-Lückentabelle statt eigener Lichtkurve) aussortiert hatte.
+- **Auffälligkeit, gemeinsame Zeitpunkte:** 4 der 13 Kandidaten haben ihr entscheidendes Ereignis zu nur zwei
+  Zeitpunkten:
+  - BTJD ≈ 2955,5 (Sektor 60): 353807040 und 326210387, dazu 3 weitere Sterne mit gekennzeichneten Ereignissen.
+    Das liegt 0,4–0,6 d nach dem Ende der 121-h-Lücke in der Sektormitte.
+  - BTJD ≈ 2581,2 (Sektor 47): 160160793 und 312986327. Das liegt 1,4 d nach einer 24-h-Lücke.
+
+  Gleichzeitige Einbrüche bei verschiedenen Sternen sprechen für eine Systematik des Raumfahrzeugs (Rampe nach
+  dem Wiedereinsetzen der Daten) und gegen Planeten. `near_gap` erfasst sie nicht, weil ihr Fenster nur
+  2 × Dauer + 0,1 d umfasst.
+- **Einschätzung:** Die 13 Kandidaten liegen überwiegend knapp über ihrer Schwelle (7 mit Schwelle 7,0 und SNR
+  7,0–9,8). Sie haben 2,6–5,2 R⊕ und Nachweisgrenzen von 2,0–3,9 R⊕. Ausnahme ist TIC 320525700 mit SNR 25,6 bei
+  Schwelle 12,7 und 4,9 R⊕. Kein Kandidat ist bestätigt.
+- **Dateien:** `dashboard/data/hz-deep-search/single_transit_review.json` (neu erzeugt).
+- **Commit:** `HZ review: exact local rerun with production gap rule (13 single-transit candidates)`.
+- **Nächste Schritte (offen):** Prüfung auf gleichzeitige Einbrüche bei mehreren Sternen (Ereigniszeiten über alle
+  Sterne eines Sektors); Pixelprüfung der verbleibenden Kandidaten, zuerst TIC 320525700.
+
+## 2026-12-15 · Projekt-Workflow als Whiteboard und Bestandsstatistik
+
+- **Ziel:** Das gesamte Projekt als Workflow-Diagramm darstellen; Statistik, was das Dashboard zeigt.
+- **Ergebnis Diagramm:** Whiteboard „Kwarves – Projekt-Workflow“ (claude.ai-Artefakt, privat): Datenquellen →
+  K-Zwerg-Survey (GitHub Actions) → lokale Pipeline (Mac) → Prüfung & Veröffentlichung; darunter die HZ Deep Search
+  mit den exakten Zahlen des lokalen Laufs (13 Einzeltransits, 43 Hinweise, 842 Ereignisse an Lücken).
+- **Ergebnis Statistik (Stand `main`, `candidates-summary.json` vom 11.12., `survey-detections.json` vom 14.12.):**
+  - Survey: 108.689 K-Zwerge; 104.287 durchsucht, 2.353 ohne Daten, 2.049 bereits bekannt übersprungen.
+    4.594 Detektionen (2.996 Einzeltransit-Kandidaten, 1.020 Review, 578 Kandidaten), rund 99.700 durchsuchte
+    Sterne ohne Detektion. **Korrektur:** `survey-detections.json` wird veröffentlicht, aber von keiner
+    Dashboard-Seite gelesen; Survey-Funde erscheinen erst nach `main/import_survey_candidates.py --apply` (Mac)
+    in der Kandidatenmatrix.
+  - Kandidatenmatrix: 5.626 Sterne (3.198 NEEDS_MORE_DATA, 2.373 SPC_ART, 47 FP, 8 bestätigt), 0 grün;
+    483 in einer HZ (292 konservativ, 179 optimistisch innen, 12 außen).
+- **Dateien:** nur dieses Protokoll. **Commit:** `Work log: workflow whiteboard and dashboard statistics`.
+
+## 2026-12-15 · Workflow-Whiteboard: alle Skripte, Datenbanken und Dashboard-Anzeige
+
+- **Ziel:** Gesamtüberblick über das Projekt: jedes Python-Skript mit Aufgabe und Grund, alle Datenspeicher und
+  was das Dashboard zeigt.
+- **Vorgehen:** Alle 107 Python-Skripte im Repo (ohne Tests) mit ihren Docstrings erfasst und 9 Arbeitsbereichen
+  zugeordnet: Datenquellen und TESS-Beobachtung (8), K-Zwerg-Survey (12), frühere Suche und Level-System (19),
+  Neubewertung und Entscheidung (17), Physik und Sternparameter (10), Archiv-Zusatzprüfungen (12),
+  HZ-Follow-up und HZ Deep Search (14), Dashboard-Bau (7), Ordner und Plots (8). Dazu Tabellen für
+  Datenbanken und Speicher (`planet_hunter.db` mit Tabellen, `survey.db`, Branches, JSON-Dateien), GitHub-Actions-
+  Workflows und die Bereiche der Dashboard-Seite mit ihren Quellen.
+- **Ergebnis:** Whiteboard „Kwarves – Projekt-Workflow“ neu aufgebaut (12 Bereiche mit Pfeilen für den Datenfluss).
+- **Auffälligkeiten:** `build_dashboard_data.py` in der Repo-Wurzel ist vermutlich eine veraltete Kopie von
+  `dashboard/build_dashboard_data.py` (nicht geprüft). `survey-detections.json` hat keine Dashboard-Seite.
+- **Dateien:** nur dieses Protokoll.
+
+## 2026-12-15 · Survey-Einzeltransits laufen über dieselbe Matrix wie alle Kandidaten
+
+- **Ziel (Vorgabe Koni):** Alle 4.594 Survey-Funde sollen wie jeder andere Stern durch Neubewertung, Matrix,
+  Evidenzpunkte und Freigabeprüfung laufen und dann im Dashboard stehen. Keine Ausnahmen, keine Sonderklasse.
+- **Befund:** `main/import_survey_candidates.py` übernahm nur periodische Signale (1.348). Einzel-, Duo- und
+  Multi-Transits (2.966) blieben draußen, weil die Neubewertung (`reassess_v3` → `photometry_v3.assess`) eine
+  Periode als Hypothese braucht.
+- **Änderung (nur im Import, Bewertung unverändert):** Einzeltransits bekommen die Periode, die die
+  Einzeltransit-Analyse des Survey als mit den Daten verträglich ausweist (`single_transit_period`):
+  - Einzeltransit: die erlaubte Periode, die der Erwartung aus der Transitdauer am nächsten liegt,
+  - Duo/Multi: der Alias, der dieser Erwartung am nächsten liegt,
+  - Ereignisse ohne gemeinsame Periode (232): die Periode aus der Transitdauer.
+  Danach läuft alles unverändert: gleiche Messung, gleiche Punkte, gleiche Matrixregeln, gleiche QC. Notizen
+  `SURVEY_SINGLE_TRANSIT` / `SURVEY_FLAG_PERIOD_HYPOTHESIS` halten fest, dass die Periode eine Hypothese ist.
+  Test mit synthetischer Lichtkurve: ein Einzelereignis ergibt mit der gemeinsamen Bewertung
+  `SIGNAL_NOT_ESTABLISHED`, also nach der gemeinsamen Matrixregel NEEDS_MORE_DATA (violett).
+- **Auswahl auf den echten Survey-Daten:** 4.305 Funde werden übernommen (331 Kandidaten, 1.017 Review,
+  2.647 Einzel-, 177 Duo-, 133 Multi-Transits). 289 bleiben nach derselben Regel wie bisher draußen, weil sie
+  schon in Katalogen stehen (136 Planeten, 115 TOIs, 38 bekannte Fehlalarme).
+- **Grenze:** Nur 2.885 der 4.305 haben SPOC- oder TESS-SPOC-Lichtkurven. Die Neubewertung liest nur diese;
+  1.420 Sterne (nur QLP) überspringt der Import nach der bestehenden Regel (`NO_SPOC_KNOWN`, Neuprüfung nach
+  30 Tagen). Das betrifft periodische Funde genauso (nur 312 der 1.348 haben SPOC/TESS-SPOC).
+- **Tests:** `main/tests/test_import_survey_candidates.py` um 3 Tests erweitert (Periodenhypothese Einzel/Duo,
+  Auswahl und Datenbankzeile wie bei periodischen Signalen); 124 Survey-/Kandidatentests bestehen.
+- **Ausführen (Mac):** Import, dann `main/run_project_reassessment.py`, dann `dashboard/auto_update_and_publish.py`.
+- **Dateien:** `main/import_survey_candidates.py`, `main/tests/test_import_survey_candidates.py`.
+
+## 2026-12-15 · QLP-Lichtkurven in der Neubewertung
+
+- **Ziel (Vorgabe Koni):** Auch die Survey-Funde, die nur QLP-Lichtkurven haben (1.420 von 4.305), laufen durch
+  die Matrix. Fallen sie wegen anderer Kriterien heraus, ist das in Ordnung.
+- **Änderung:** Die Lesefunktionen der Neubewertung (`main/reassess_v3.load_product`) und der
+  Einzeltransit-Suche (`main/single_transit_search.load_product`) akzeptieren QLP: dessen systematikbereinigter
+  Fluss `SYS_RM_FLUX` nimmt den Platz von PDCSAP ein (wie im Survey), `SAP_FLUX` bleibt der Vergleich. Je Sektor
+  haben SPOC und TESS-SPOC Vorrang vor QLP (`product_rank`). `run_project_reassessment.product_tic` erkennt
+  QLP-Dateinamen; der Import lädt QLP mit (`PROVIDERS`); die Liste der Sterne ohne Lichtkurven heißt jetzt
+  `main/data/survey_import_no_lightcurves.json`, damit die alte Liste QLP-Sterne nicht weiter sperrt.
+- **Gleiche Bewertung:** `photometry_v3.py` (Messung, Punkte) ist unverändert, ebenso Matrix und QC. Für alle
+  bisherigen Kandidaten ändert sich nichts (SPOC bleibt je Sektor die erste Wahl), eine komplette Neubewertung
+  ist nicht nötig. QLP-Fluss ist nicht um Nachbarsternlicht korrigiert; solche Sterne tragen den Hinweis
+  `QLP_FLUX_NOT_DILUTION_CORRECTED` (Tiefen können zu flach sein).
+- **Tests:** 2 neue Tests (QLP lesen, SPOC-Vorrang je Sektor, QLP-Stern mit der gemeinsamen Bewertung gemessen);
+  der Importtest schreibt nicht mehr in die Repo-Datei. Alle Tests in `main/tests`: 217 bestanden, dieselben
+  12 Fehlschläge wie vorher (brauchen lokale Datenbank bzw. `dashboard/candidate-details`).
+- **Dateien:** `main/reassess_v3.py`, `main/single_transit_search.py`, `main/run_project_reassessment.py`,
+  `main/import_survey_candidates.py`, `main/publish_photometry_noise.py`, `main/tests/test_import_survey_candidates.py`.
+
+## 2026-12-15 · Prüfung auf gleichzeitige Einbrüche bei mehreren Sternen
+
+- **Ziel:** Klären, ob die Einbrüche der 13 Einzeltransit-Kandidaten auch bei anderen Sternen zur selben Zeit
+  auftreten. Ein echter Transit gehört zu genau einem Stern. Ein gleichzeitiger Einbruch bei mehreren, weit
+  auseinanderliegenden Sternen kommt vom Raumfahrzeug.
+- **Vorgehen:** `coincidence_check.py` (lokal, mit Datenbank und Lichtkurven, etwa 35 s):
+  1. Ereigniskatalog: alle gespeicherten Ereignisse der 471 Sterne, nach Zeit gruppiert (±0,3 d).
+  2. Lichtkurven: Für jedes saubere Ereignis (keine Kennzeichen, SNR ≥ 5) der Einzeltransit-Kandidaten und
+     Hinweise (99 Zeitpunkte) werden alle anderen 470 Sterne mit Daten zu diesem Zeitpunkt gemessen, mit derselben
+     Fenstermessung (`kpcd.LightCurve.measure`) und derselben Dauer. Zum Vergleich dienen je 60
+     Kontrollzeitpunkte, um 1–12 d verschoben, im selben Sektor und für alle Sterne gleich.
+  3. Urteil nach der Zahl anderer Sterne mit einem starken Einbruch (SNR ≥ 5):
+     - **COMMON_MODE:** ≥ 2 Sterne, und das ist seltener als an den Kontrollzeitpunkten (p < 0,05).
+     - **SHARED_SEVERAL:** ≥ 2 Sterne, aber an Kontrollzeitpunkten desselben Sektors kommt das ähnlich oft vor.
+     - **SHARED_ONE:** genau 1 Stern.
+     - **STAR_ONLY:** kein anderer Stern.
+
+     Bei mitbetroffenen Sternen wird der Himmelsabstand aus dem öffentlichen TIC (MAST) berechnet. Liegt er unter
+     120″, kommt dieselbe Quelle in Frage (SHARED_NEIGHBOUR).
+- **Ereigniskatalog:** Es gibt 332 Gruppen mit ≥ 2 Sternen. Die größten umfassen 31, 30 und 22 Sterne (BTJD 2867,2,
+  1791,4 und 3292,2). Ihre Ereignisse tragen fast alle schon `NEAR_DATA_GAP`; der Lückenfilter fängt diese
+  Systematiken also bereits ab.
+- **Ergebnis für die 13 Kandidaten (entscheidendes Ereignis):**
+
+  | TIC | Urteil | Sektor | Lage | andere Sterne mit SNR ≥ 5 |
+  |---|---|---|---|---|
+  | 160160793 | COMMON_MODE | 47 | 1,35 d nach 24-h-Lücke | 7 von 96 (bis 13,6σ), p = 0,019 |
+  | 312986327 | COMMON_MODE | 47 | 1,47 d nach 24-h-Lücke | 9 von 102 (bis 10,8σ), p = 0,017 |
+  | 369266096 | COMMON_MODE | 27 | 5,6 d nach 25-h-Lücke | 5 von 48 (bis 8,5σ), p = 0,018 |
+  | 353807040 | SHARED_SEVERAL | 60 | 0,47 d nach 121-h-Lücke | 3 von 118, darunter 312986327 (12,7σ), 326210387 |
+  | 326210387 | SHARED_SEVERAL | 60 | 0,58 d nach 121-h-Lücke | 3 von 118, darunter 353807040 (11,8σ), 312986327 |
+  | 320525700 | SHARED_SEVERAL | 74 | 0,66 d nach 5,2-h-Lücke | 2 von 123: 356976911 (13,1σ), 160395623 (6,8σ) |
+  | 170105959 | SHARED_ONE | 6 | 0,82 d nach 24-h-Lücke | 176870369 (10,4σ); an Kontrollzeitpunkten nie |
+  | 328010476 | SHARED_ONE | 70 | 1,1 d nach 5,2-h-Lücke | 56626987 (6,0σ), nur 12 Sterne mit Daten |
+  | 357527549 | SHARED_ONE | 80 | 2,3 d nach 5,2-h-Lücke | 68340481 (5,4σ); an 29 % der Kontrollzeitpunkte ähnlich |
+  | 255745149 | STAR_ONLY | 2 | 10,4 d nach Lücke | keiner (41 Sterne mit Daten) |
+  | 370039529 | STAR_ONLY | 68 | 2,8 d nach Lücke | keiner (30) |
+  | 31137039 | STAR_ONLY | 63 | 7,2 d nach Lücke | keiner (35) |
+  | 237914943 | STAR_ONLY | 2 | 12,0 d nach Lücke | keiner (35) |
+
+  Alle mitbetroffenen Sterne liegen 5,6° bis 82° entfernt. Ein Nachbarstern als gemeinsame Quelle scheidet damit aus.
+- **Hinweise auf lange Perioden (76 Zeitpunkte):** 15 COMMON_MODE, 7 SHARED_SEVERAL, 13 SHARED_ONE, 40 STAR_ONLY,
+  1 nicht prüfbar.
+- **Bedeutung:**
+  - **Systematiken:** Die 6 Kandidaten mit COMMON_MODE bzw. SHARED_SEVERAL (160160793, 312986327, 369266096,
+    353807040, 326210387, 320525700) sind sehr wahrscheinlich Systematiken. Bis auf 369266096 liegen sie
+    0,5–1,5 d nach dem Wiedereinsetzen der Daten, also außerhalb des Fensters von `near_gap`. Das gilt auch für den
+    stärksten Kandidaten TIC 320525700.
+  - **Unklar:** Die 3 Fälle mit SHARED_ONE. Am deutlichsten ist 170105959 mit einem 10σ-Einbruch eines weit
+    entfernten Sterns zur selben Zeit, an den Kontrollzeitpunkten kam so etwas nie vor.
+  - **Nicht widerlegt:** Bei 4 Kandidaten bricht kein anderer Stern ein: 255745149, 370039529, 31137039 und
+    237914943. Diese 4 liegen auch weit von Lücken entfernt; außer 255745149 (13,1 bei Schwelle 12,3) liegen sie
+    aber nur knapp über der Schwelle 7,0. Bestätigt ist keiner.
+- **Einschränkung:** Gemessen werden nur die 471 HZ-Sterne der eigenen Liste, nicht alle Sterne im Feld. Je Sektor
+  haben nur 12–123 davon Daten zu einem Zeitpunkt. STAR_ONLY heißt deshalb nur, dass unter diesen Sternen kein
+  gleichzeitiger Einbruch zu sehen ist.
+- **Folgerung für die Methode:** Rampen nach dem Wiedereinsetzen der Daten (bis etwa 1,5 d) sind eine zweite
+  Fehlerquelle neben den Lücken selbst. Ein Gleichzeitigkeitstest über viele Sterne wäre als fester Bestandteil des
+  Reviews sinnvoll.
+- **Dateien:** `coincidence_check.py`, `dashboard/data/hz-deep-search/coincidence_check.json`, Tests
+  `CoincidenceCheckTest` in `main/tests/test_hz_deep_search.py` (alle 23 Tests bestanden).
+- **Commit:** `HZ review: coincidence check of single-transit events across stars`.
+- **Nächste Schritte (offen):** Pixelprüfung der 4 Kandidaten ohne gleichzeitigen Einbruch (zuerst 255745149) und
+  von 170105959; prüfen, ob die Rampen-Ereignisse mit einem Abstandskriterium zum Datenbeginn (z. B. 1,5 d)
+  systematisch erfasst werden können.
