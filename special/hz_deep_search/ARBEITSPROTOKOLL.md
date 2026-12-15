@@ -397,3 +397,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `dashboard/index.src.html`, `dashboard/src/staticText.js`, `dashboard/src/i18n.js`,
   `dashboard/src/logic/manualTiles.js`, `dashboard/src/styles/main.css`.
 - **Commit:** `Dashboard: shorter introduction with all methods, clearer tab names`.
+
+## 2026-12-15 · Dashboard: Tier-Liste kompakter
+
+- **Ziel (Vorgabe Koni):** Die Tier-Liste soll kleiner werden.
+- **Vorgehen:** Nur CSS geändert: Reiter, Stufen-Reihen, Stufenbuchstaben und Kandidaten-Karten sind kleiner, mit
+  weniger Innenabstand. Inhalt und Logik bleiben gleich.
+- **Ergebnis:** Im Browser geprüft: Der HZ-Reiter braucht etwa 470 statt 780 Pixel Höhe, es gibt keine JS-Fehler.
+- **Dateien:** `dashboard/src/styles/main.css`.
+- **Commit:** `Dashboard: compact tier list`.
