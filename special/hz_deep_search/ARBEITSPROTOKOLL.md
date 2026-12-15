@@ -210,3 +210,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Commit:** `HZ review: exact local rerun with production gap rule (13 single-transit candidates)`.
 - **Nächste Schritte (offen):** Prüfung auf gleichzeitige Einbrüche bei mehreren Sternen (Ereigniszeiten über alle
   Sterne eines Sektors); Pixelprüfung der verbleibenden Kandidaten, zuerst TIC 320525700.
+
+## 2026-12-15 · Projekt-Workflow als Whiteboard und Bestandsstatistik
+
+- **Ziel:** Das gesamte Projekt als Workflow-Diagramm darstellen; Statistik, was das Dashboard zeigt.
+- **Ergebnis Diagramm:** Whiteboard „Kwarves – Projekt-Workflow“ (claude.ai-Artefakt, privat): Datenquellen →
+  K-Zwerg-Survey (GitHub Actions) → lokale Pipeline (Mac) → Prüfung & Veröffentlichung; darunter die HZ Deep Search
+  mit den exakten Zahlen des lokalen Laufs (13 Einzeltransits, 43 Hinweise, 842 Ereignisse an Lücken).
+- **Ergebnis Statistik (Stand `main`, `candidates-summary.json` vom 11.12., `survey-detections.json` vom 14.12.):**
+  - Survey: 108.689 K-Zwerge; 104.287 durchsucht, 2.353 ohne Daten, 2.049 bereits bekannt übersprungen.
+    Davon 4.594 Detektionen im Dashboard (2.996 Einzeltransit-Kandidaten, 1.020 Review, 578 Kandidaten), also
+    rund 99.700 durchsuchte Sterne ohne Detektion.
+  - Kandidatenmatrix: 5.626 Sterne (3.198 NEEDS_MORE_DATA, 2.373 SPC_ART, 47 FP, 8 bestätigt), 0 grün;
+    483 in einer HZ (292 konservativ, 179 optimistisch innen, 12 außen).
+- **Dateien:** nur dieses Protokoll. **Commit:** `Work log: workflow whiteboard and dashboard statistics`.
