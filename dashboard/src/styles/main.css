@@ -6188,3 +6188,40 @@ tr.darkgreen {
 #curveManualTile { padding: 10px 12px 12px; }
 #curveManualTile .manual-tile-row { margin: 0; font-size: 15px; }
 #curveManualTile select { font-size: 15px; padding: 6px 8px; }
+
+/* Tier list in place of the KPI tiles (components/tierList.js), TierMaker-style rows S–D */
+.kpis .tier-list { grid-column: 1 / -1; display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.tier-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tier-tabs-manual { display: contents; }
+.tier-tab { display: grid; gap: 2px; min-width: 92px; padding: 6px 10px; border: 1px solid var(--line); border-top: 3px solid var(--tile, var(--line)); border-radius: 8px; background: var(--surface); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.tier-tab strong { font-size: 18px; line-height: 1.1; }
+.tier-tab .metric-line, .tier-tab > span { font-size: 12px; color: var(--muted); }
+.tier-tab .metric-line svg { width: 13px; height: 13px; vertical-align: -2px; }
+.tier-tab .kpi-note { max-width: 150px; }
+.tier-tab:hover, .tier-tab:focus-visible { outline: 2px solid var(--tile, var(--line)); outline-offset: 1px; }
+.tier-tab.is-active { background: var(--ink); color: var(--surface); }
+.tier-tab.is-active .metric-line, .tier-tab.is-active > span, .tier-tab.is-active .kpi-note { color: inherit; opacity: 0.85; }
+.tier-tab[data-tier-tab="green"] { --tile: var(--green); }
+.tier-tab[data-tier-tab="yellow"] { --tile: var(--yellow); }
+.tier-tab[data-tier-tab="spcPrep"] { --tile: var(--spc-prep); }
+.tier-tab[data-tier-tab="violet"] { --tile: var(--violet); }
+.tier-caption { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.tier-board { display: grid; gap: 3px; }
+.tier-row { display: grid; grid-template-columns: 54px 1fr; min-height: 52px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tier-label { display: grid; place-items: center; background: var(--tier); color: #1a1a1a; font-size: 22px; }
+.tier-items { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px; background: rgba(127, 127, 127, 0.06); }
+.tier-empty { font-size: 12px; color: var(--muted); font-style: italic; padding-left: 4px; }
+.tier-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: inherit; font-size: 12px; color: inherit; cursor: pointer; }
+.tier-chip:hover, .tier-chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
+.tier-chip-rank { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--ink); color: var(--surface); font-size: 10px; font-weight: 800; }
+.tier-chip-meta { color: var(--muted); }
+@media (max-width: 520px) { .tier-tab { min-width: 0; flex: 1 1 30%; } .tier-row { grid-template-columns: 40px 1fr; } }
+
+/* Short project introduction at the top of the dashboard */
+.project-intro { margin: 0 0 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.project-intro h2 { margin: 0 0 8px; font-size: 16px; }
+.project-intro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.project-intro h3 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+.project-intro p { margin: 0; font-size: 13px; line-height: 1.5; }
+@media (max-width: 900px) { .project-intro-grid { grid-template-columns: 1fr; gap: 10px; } }
+.tier-tab.is-active strong { color: var(--surface); }

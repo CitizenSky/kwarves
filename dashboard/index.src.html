@@ -103,6 +103,15 @@
             </div>
             <span class="date" id="dashboardDateLabel">Heute</span>
           </div>
+          <!-- B) Short project introduction (texts in staticText.js, intro_*) -->
+          <section class="project-intro" aria-labelledby="introTitle">
+            <h2 id="introTitle" data-i18n="intro_title">Worum es geht</h2>
+            <div class="project-intro-grid">
+              <div><h3 data-i18n="intro_what_head">Das Projekt</h3><p data-i18n="intro_what">CitizenSky/Kwarves ist ein unabhängiges Bürgerwissenschafts-Projekt. Es durchsucht öffentliche Daten des NASA-Satelliten TESS nach Planeten um nahe Sterne, vor allem um kühle K-Zwerge. Sternparameter kommen aus Gaia DR3 und dem TESS-Eingabekatalog (TIC).</p></div>
+              <div><h3 data-i18n="intro_how_head">So funktioniert es</h3><p data-i18n="intro_how">Zieht ein Planet vor seinem Stern vorbei, wird der Stern regelmäßig ein wenig dunkler (Transit). Die Pipeline sucht solche Einbrüche in den Lichtkurven und prüft jedes Signal: Transitform, Herkunft (Nachbarstern?), Sternaktivität und Wiederholung in mehreren Sektoren. Daraus entsteht eine Evidenz von 0 bis 100 und eine Farbe. Neue TESS-Sektoren und Gaia-Daten werden laufend nachgeladen.</p></div>
+              <div><h3 data-i18n="intro_goal_head">Das Ziel</h3><p data-i18n="intro_goal">Kleine Planeten in der habitablen Zone naher Sterne finden und die stärksten Kandidaten so gut prüfen, dass sich eine professionelle Nachbeobachtung lohnt. Kandidaten sind keine bestätigten Planeten; die Evidenz ist eine Rangfolge, keine Wahrscheinlichkeit.</p></div>
+            </div>
+          </section>
           <div class="mobile-overview-mount" id="mobileOverviewMount" hidden></div>
 
           <!-- C) 2x2 Quad Layout -->
@@ -182,27 +191,35 @@
             <div class="quad-cell">
               <!-- KPIs -->
               <div class="kpis" aria-label="Kennzahlen">
-                <article class="card">
-                  <p class="big-number" id="kpiTotal">...</p>
-                  <span class="metric-line">Kandidaten</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiGreen">...</p>
-                  <span class="metric-line">SPC</span>
-                  <span class="kpi-note" id="kpiGreenNote"></span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiYellow">...</p>
-                  <span class="metric-line">Recheck</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiSpcPrep">...</p>
-                  <span class="metric-line">SPC Prep</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiViolet">...</p>
-                  <span class="metric-line">echte HZ</span>
-                </article>
+                <!-- tier list in place of the KPI tiles (components/tierList.js): one tab per tile, Top 20 per tab in tiers S–D -->
+                <section class="tier-list" aria-label="Tier-Liste">
+                  <div class="tier-tabs" role="tablist">
+                    <button class="tier-tab" type="button" role="tab" data-tier-tab="total" aria-selected="false">
+                      <strong id="kpiTotal">...</strong>
+                      <span class="metric-line">Kandidaten</span>
+                    </button>
+                    <button class="tier-tab" type="button" role="tab" data-tier-tab="green" aria-selected="false">
+                      <strong id="kpiGreen">...</strong>
+                      <span class="metric-line">SPC</span>
+                      <span class="kpi-note" id="kpiGreenNote"></span>
+                    </button>
+                    <button class="tier-tab" type="button" role="tab" data-tier-tab="yellow" aria-selected="false">
+                      <strong id="kpiYellow">...</strong>
+                      <span class="metric-line">Recheck</span>
+                    </button>
+                    <button class="tier-tab" type="button" role="tab" data-tier-tab="spcPrep" aria-selected="false">
+                      <strong id="kpiSpcPrep">...</strong>
+                      <span class="metric-line">SPC Prep</span>
+                    </button>
+                    <button class="tier-tab" type="button" role="tab" data-tier-tab="violet" aria-selected="false">
+                      <strong id="kpiViolet">...</strong>
+                      <span class="metric-line">echte HZ</span>
+                    </button>
+                    <!-- four own tiles of the project owner (logic/manualTiles.js) as tabs, filled by components/tierList.js -->
+                    <div class="tier-tabs-manual" id="manualTiles"></div>
+                  </div>
+                  <div class="tier-board" id="tierBoard" role="tabpanel"></div>
+                </section>
                 <button class="card kpi-archive" type="button" id="kpiArchiveCard" aria-controls="completedPlanetsArchive" aria-expanded="false">
                   <p class="big-number" id="kpiArchive">...</p>
                   <span class="metric-line">Bestätigt (Archiv)</span>
@@ -223,8 +240,6 @@
                     <p class="mini" data-i18n="fp_archive_note">0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="fp_archive_th_reason">Begründung</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="falsePositiveRows"></tbody></table></div>
                   </details>
-                <!-- four own tiles of the project owner (logic/manualTiles.js), filled by components/manualTilesView.js -->
-                <div class="manual-tiles" id="manualTiles"></div>
               </div>
               <div class="selected-card-section" id="selectedCardSection">
                 <div class="selected-card-head">

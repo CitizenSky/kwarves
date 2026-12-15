@@ -135,3 +135,19 @@ describe('exofopReadiness with catalogue matches', () => {
     expect(exofopReadiness(makeCandidate({ ...base, catalogueStatus: 'HOST_ONLY' }))).toBe('NOT_READY');
   });
 });
+
+describe('tileTopCandidates', async () => {
+  const { tileTopCandidates } = await import('../src/logic/candidateScoring.js');
+  it('ranks only the rows of one tile and caps at 20', () => {
+    const rows = Array.from({ length: 25 }, (_, i) => makeCandidate({ tic: i + 1, evidenceScore: i }));
+    const top = tileTopCandidates(rows);
+    expect(top).toHaveLength(20);
+    expect(top[0].tic).toBe(25);
+    expect(top[19].tic).toBe(6);
+  });
+  it('returns fewer when the tile holds fewer and does not mutate the input', () => {
+    const rows = [makeCandidate({ tic: 1, evidenceScore: 10 }), makeCandidate({ tic: 2, evidenceScore: 90 })];
+    expect(tileTopCandidates(rows).map((c) => c.tic)).toEqual([2, 1]);
+    expect(rows[0].tic).toBe(1);
+  });
+});

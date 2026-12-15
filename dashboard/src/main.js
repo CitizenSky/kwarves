@@ -8,6 +8,7 @@ import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
+import { selectTierTab } from './components/tierList.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
 import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
@@ -944,7 +945,7 @@ export function applyLanguageToUi() {
    ["kpiSpcPrep", "kpi_spc_prep_sub", "list-checks"], ["kpiViolet", "kpi_violet_sub", "sun-medium"],
    ["kpiArchive", "kpi_archive_sub", "badge-check"]]
     .forEach(([id, key, icon]) => {
-      const line = document.getElementById(id)?.closest(".card")?.querySelector(".metric-line");
+      const line = document.getElementById(id)?.closest(".card, .tier-tab")?.querySelector(".metric-line");
       if (line) line.innerHTML = `<i data-lucide="${icon}"></i> ${t(key)}`;
     });
   const fpLine = document.getElementById("kpiFpArchive")?.closest(".card")?.querySelector(".metric-line");
@@ -1793,6 +1794,8 @@ loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelecte
 document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");
   if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
+  const tierTab = event.target.closest("[data-tier-tab]");
+  if (tierTab) { selectTierTab(tierTab.dataset.tierTab); return; }
   const pick = event.target.closest("[data-select-tic]");
   if (pick) {
     const candidate = data.candidates.find((item) => item.tic === Number(pick.dataset.selectTic));
