@@ -116,7 +116,8 @@ def apply_detail(detail: dict, verdict: dict) -> dict:
 
 SUMMARY_FIELDS = ('status', 'matrixStatus', 'matrixColor', 'matrixClass', 'color', 'colorLabel', 'baseColorLabel',
                   'displayLabels', 'candidateFlags', 'decisionReason', 'nextStep', 'manualVerdict', 'evidenceScore',
-                  'investigationStatus', 'researchEligible', 'candidateAssessment', 'vvtStatus', 'nextChecks')
+                  'investigationStatus', 'researchEligible', 'candidateAssessment', 'vvtStatus', 'nextChecks',
+                  'analysisReviewRequired')
 
 
 # [de] Zählt die Farben (grün, gelb, rot) in der Übersicht neu, damit Kacheln und Baumansicht stimmen.
