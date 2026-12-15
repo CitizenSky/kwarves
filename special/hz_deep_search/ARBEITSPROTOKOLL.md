@@ -468,3 +468,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Survey-Sternen neu gestartet (`reports/reassessment_v3/20261215_125143`). Der erste Startversuch war an der
   Qualitätsprüfung vor Beginn gescheitert (371 Abweichungen zwischen Übersicht und Detaildateien).
 - **Commit:** `Manual verdicts: carry analysisReviewRequired into the summary`.
+
+## 2026-12-16 · Platte voll, `reports` auf „Astro“, Ziel „voll automatisiert“, TIC 42096782
+
+- **Interne Platte voll:** Die neu gestartete Neubewertung (`20261215_125143`) brach ab, als die interne Platte
+  voll lief (442 MB frei). Das Projekt belegte dort rund 130 GB: `reports` 52 GB (Laufordner der Neubewertung je
+  3–10 GB), `tess_fits` 43 GB, `lightcurves` 14 GB, `database` 10 GB.
+- **Änderung:** `reports` nach `/Volumes/Astro/reports` verschoben, am alten Ort ein Symlink. Die interne Platte hat
+  wieder 53 GB frei. Danach wurde die Neubewertung neu gestartet (`reports/reassessment_v3/20261216_003227`), jetzt
+  mit allen Ausgaben auf „Astro“.
+- **Einleitung:** Das Ziel heißt jetzt „… voll automatisiert von neuen Daten bis zur Bewertung“ (DE/EN/FR).
+- **Eigene Kacheln:** TIC 42096782 steht jetzt unter „Eher kein Planet“ (`EIGENE_ZWEIFEL`), wie TIC 229788204 und
+  305466446. Alle drei bleiben im Fehlalarm-Archiv.
+- **Live geprüft:** Der Hinweis „im Aufbau“ ist online, die Fehlalarm-Kachel zählt 50, die drei sind archiviert.
+- **Commit:** `Dashboard: goal says fully automated; TIC 42096782 to own doubts`.
