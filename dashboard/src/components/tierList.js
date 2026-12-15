@@ -1,5 +1,5 @@
 // Tier list in place of the KPI tiles: one tab per tile (KPI subsets and the four manual tiles of the owner).
-// Each tab ranks only its own candidates (tileTopCandidates) and places its Top 20 into the tiers S–D.
+// Each tab ranks only its own candidates (tileTopCandidates) and places its Top 5 into the tiers S–D.
 // The tiers are fixed thresholds on the existing evidence and follow-up fields, so a tier means the same in
 // every tab. Ordering aid, not evidence: evidence, colour and status of the pipeline stay unchanged.
 import { data, isSpcPrepCandidate, isHabitableZoneCandidate } from '../dataLoader.js';
@@ -8,7 +8,7 @@ import { tileTopCandidates } from '../logic/candidateScoring.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { MANUAL_TILES, assignments, tileLabel } from '../logic/manualTiles.js';
 
-const TOP_LIMIT = 20;
+const TOP_LIMIT = 5;
 
 // KPI tabs: same subsets as the counts in candidateList.renderKpis
 export const KPI_TABS = {

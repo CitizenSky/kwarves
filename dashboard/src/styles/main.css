@@ -6231,3 +6231,24 @@ tr.darkgreen {
 .tier-tab-group { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
 .tier-tab-group-label { flex-basis: 100%; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .tier-tab .kpi-note { display: none; }
+
+/* compact tier list: smaller tabs, rows and chips */
+.kpis .tier-list { gap: 6px; padding: 8px; }
+.tier-tabs { gap: 5px; }
+.tier-tab-group { gap: 4px; }
+.tier-tab { min-width: 0; padding: 3px 8px; gap: 0; border-top-width: 2px; }
+.tier-tab strong { font-size: 14px; }
+.tier-tab .metric-line, .tier-tab > span { font-size: 11px; }
+.tier-tab-group-label { font-size: 10px; }
+.tier-caption { font-size: 11px; }
+.tier-board { gap: 2px; }
+.tier-row { grid-template-columns: 34px 1fr; min-height: 30px; border-radius: 4px; }
+.tier-label { font-size: 15px; }
+.tier-items { gap: 3px; padding: 3px; }
+.tier-empty { font-size: 11px; }
+.tier-chip { gap: 4px; padding: 1px 6px; font-size: 11px; border-radius: 4px; }
+.tier-chip-rank { min-width: 14px; height: 14px; font-size: 9px; }
+@media (max-width: 520px) { .tier-row { grid-template-columns: 28px 1fr; } }
+
+/* narrower tier list (Top 5 per tab) */
+.kpis .tier-list { justify-self: start; width: 100%; max-width: 440px; }
