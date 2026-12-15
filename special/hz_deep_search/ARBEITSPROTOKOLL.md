@@ -288,3 +288,69 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   12 Fehlschläge wie vorher (brauchen lokale Datenbank bzw. `dashboard/candidate-details`).
 - **Dateien:** `main/reassess_v3.py`, `main/single_transit_search.py`, `main/run_project_reassessment.py`,
   `main/import_survey_candidates.py`, `main/publish_photometry_noise.py`, `main/tests/test_import_survey_candidates.py`.
+
+## 2026-12-15 · Prüfung auf gleichzeitige Einbrüche bei mehreren Sternen
+
+- **Ziel:** Klären, ob die Einbrüche der 13 Einzeltransit-Kandidaten auch bei anderen Sternen zur selben Zeit
+  auftreten. Ein echter Transit gehört zu genau einem Stern. Ein gleichzeitiger Einbruch bei mehreren, weit
+  auseinanderliegenden Sternen kommt vom Raumfahrzeug.
+- **Vorgehen:** `coincidence_check.py` (lokal, mit Datenbank und Lichtkurven, etwa 35 s):
+  1. Ereigniskatalog: alle gespeicherten Ereignisse der 471 Sterne, nach Zeit gruppiert (±0,3 d).
+  2. Lichtkurven: Für jedes saubere Ereignis (keine Kennzeichen, SNR ≥ 5) der Einzeltransit-Kandidaten und
+     Hinweise (99 Zeitpunkte) werden alle anderen 470 Sterne mit Daten zu diesem Zeitpunkt gemessen, mit derselben
+     Fenstermessung (`kpcd.LightCurve.measure`) und derselben Dauer. Zum Vergleich dienen je 60
+     Kontrollzeitpunkte, um 1–12 d verschoben, im selben Sektor und für alle Sterne gleich.
+  3. Urteil nach der Zahl anderer Sterne mit einem starken Einbruch (SNR ≥ 5):
+     - **COMMON_MODE:** ≥ 2 Sterne, und das ist seltener als an den Kontrollzeitpunkten (p < 0,05).
+     - **SHARED_SEVERAL:** ≥ 2 Sterne, aber an Kontrollzeitpunkten desselben Sektors kommt das ähnlich oft vor.
+     - **SHARED_ONE:** genau 1 Stern.
+     - **STAR_ONLY:** kein anderer Stern.
+
+     Bei mitbetroffenen Sternen wird der Himmelsabstand aus dem öffentlichen TIC (MAST) berechnet. Liegt er unter
+     120″, kommt dieselbe Quelle in Frage (SHARED_NEIGHBOUR).
+- **Ereigniskatalog:** Es gibt 332 Gruppen mit ≥ 2 Sternen. Die größten umfassen 31, 30 und 22 Sterne (BTJD 2867,2,
+  1791,4 und 3292,2). Ihre Ereignisse tragen fast alle schon `NEAR_DATA_GAP`; der Lückenfilter fängt diese
+  Systematiken also bereits ab.
+- **Ergebnis für die 13 Kandidaten (entscheidendes Ereignis):**
+
+  | TIC | Urteil | Sektor | Lage | andere Sterne mit SNR ≥ 5 |
+  |---|---|---|---|---|
+  | 160160793 | COMMON_MODE | 47 | 1,35 d nach 24-h-Lücke | 7 von 96 (bis 13,6σ), p = 0,019 |
+  | 312986327 | COMMON_MODE | 47 | 1,47 d nach 24-h-Lücke | 9 von 102 (bis 10,8σ), p = 0,017 |
+  | 369266096 | COMMON_MODE | 27 | 5,6 d nach 25-h-Lücke | 5 von 48 (bis 8,5σ), p = 0,018 |
+  | 353807040 | SHARED_SEVERAL | 60 | 0,47 d nach 121-h-Lücke | 3 von 118, darunter 312986327 (12,7σ), 326210387 |
+  | 326210387 | SHARED_SEVERAL | 60 | 0,58 d nach 121-h-Lücke | 3 von 118, darunter 353807040 (11,8σ), 312986327 |
+  | 320525700 | SHARED_SEVERAL | 74 | 0,66 d nach 5,2-h-Lücke | 2 von 123: 356976911 (13,1σ), 160395623 (6,8σ) |
+  | 170105959 | SHARED_ONE | 6 | 0,82 d nach 24-h-Lücke | 176870369 (10,4σ); an Kontrollzeitpunkten nie |
+  | 328010476 | SHARED_ONE | 70 | 1,1 d nach 5,2-h-Lücke | 56626987 (6,0σ), nur 12 Sterne mit Daten |
+  | 357527549 | SHARED_ONE | 80 | 2,3 d nach 5,2-h-Lücke | 68340481 (5,4σ); an 29 % der Kontrollzeitpunkte ähnlich |
+  | 255745149 | STAR_ONLY | 2 | 10,4 d nach Lücke | keiner (41 Sterne mit Daten) |
+  | 370039529 | STAR_ONLY | 68 | 2,8 d nach Lücke | keiner (30) |
+  | 31137039 | STAR_ONLY | 63 | 7,2 d nach Lücke | keiner (35) |
+  | 237914943 | STAR_ONLY | 2 | 12,0 d nach Lücke | keiner (35) |
+
+  Alle mitbetroffenen Sterne liegen 5,6° bis 82° entfernt. Ein Nachbarstern als gemeinsame Quelle scheidet damit aus.
+- **Hinweise auf lange Perioden (76 Zeitpunkte):** 15 COMMON_MODE, 7 SHARED_SEVERAL, 13 SHARED_ONE, 40 STAR_ONLY,
+  1 nicht prüfbar.
+- **Bedeutung:**
+  - **Systematiken:** Die 6 Kandidaten mit COMMON_MODE bzw. SHARED_SEVERAL (160160793, 312986327, 369266096,
+    353807040, 326210387, 320525700) sind sehr wahrscheinlich Systematiken. Bis auf 369266096 liegen sie
+    0,5–1,5 d nach dem Wiedereinsetzen der Daten, also außerhalb des Fensters von `near_gap`. Das gilt auch für den
+    stärksten Kandidaten TIC 320525700.
+  - **Unklar:** Die 3 Fälle mit SHARED_ONE. Am deutlichsten ist 170105959 mit einem 10σ-Einbruch eines weit
+    entfernten Sterns zur selben Zeit, an den Kontrollzeitpunkten kam so etwas nie vor.
+  - **Nicht widerlegt:** Bei 4 Kandidaten bricht kein anderer Stern ein: 255745149, 370039529, 31137039 und
+    237914943. Diese 4 liegen auch weit von Lücken entfernt; außer 255745149 (13,1 bei Schwelle 12,3) liegen sie
+    aber nur knapp über der Schwelle 7,0. Bestätigt ist keiner.
+- **Einschränkung:** Gemessen werden nur die 471 HZ-Sterne der eigenen Liste, nicht alle Sterne im Feld. Je Sektor
+  haben nur 12–123 davon Daten zu einem Zeitpunkt. STAR_ONLY heißt deshalb nur, dass unter diesen Sternen kein
+  gleichzeitiger Einbruch zu sehen ist.
+- **Folgerung für die Methode:** Rampen nach dem Wiedereinsetzen der Daten (bis etwa 1,5 d) sind eine zweite
+  Fehlerquelle neben den Lücken selbst. Ein Gleichzeitigkeitstest über viele Sterne wäre als fester Bestandteil des
+  Reviews sinnvoll.
+- **Dateien:** `coincidence_check.py`, `dashboard/data/hz-deep-search/coincidence_check.json`, Tests
+  `CoincidenceCheckTest` in `main/tests/test_hz_deep_search.py` (alle 23 Tests bestanden).
+- **Commit:** `HZ review: coincidence check of single-transit events across stars`.
+- **Nächste Schritte (offen):** Pixelprüfung der 4 Kandidaten ohne gleichzeitigen Einbruch (zuerst 255745149) und
+  von 170105959; prüfen, ob die Rampen-Ereignisse mit einem Abstandskriterium zum Datenbeginn (z. B. 1,5 d)
+  systematisch erfasst werden können.
