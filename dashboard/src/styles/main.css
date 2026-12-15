@@ -6255,3 +6255,7 @@ tr.darkgreen {
 
 /* under-construction notice in the introduction */
 .project-intro .project-intro-wip { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border: 1px solid #c98a1b; border-radius: 6px; background: rgba(201, 138, 27, 0.12); color: inherit; font-size: 12px; font-weight: 700; }
+
+/* Top 5 per tier: count of the whole tier under the letter */
+.tier-label { grid-auto-flow: row; align-content: center; gap: 0; }
+.tier-count { font-size: 9px; font-weight: 700; line-height: 1; }
