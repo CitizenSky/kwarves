@@ -219,8 +219,25 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   mit den exakten Zahlen des lokalen Laufs (13 Einzeltransits, 43 Hinweise, 842 Ereignisse an Lücken).
 - **Ergebnis Statistik (Stand `main`, `candidates-summary.json` vom 11.12., `survey-detections.json` vom 14.12.):**
   - Survey: 108.689 K-Zwerge; 104.287 durchsucht, 2.353 ohne Daten, 2.049 bereits bekannt übersprungen.
-    Davon 4.594 Detektionen im Dashboard (2.996 Einzeltransit-Kandidaten, 1.020 Review, 578 Kandidaten), also
-    rund 99.700 durchsuchte Sterne ohne Detektion.
+    4.594 Detektionen (2.996 Einzeltransit-Kandidaten, 1.020 Review, 578 Kandidaten), rund 99.700 durchsuchte
+    Sterne ohne Detektion. **Korrektur:** `survey-detections.json` wird veröffentlicht, aber von keiner
+    Dashboard-Seite gelesen; Survey-Funde erscheinen erst nach `main/import_survey_candidates.py --apply` (Mac)
+    in der Kandidatenmatrix.
   - Kandidatenmatrix: 5.626 Sterne (3.198 NEEDS_MORE_DATA, 2.373 SPC_ART, 47 FP, 8 bestätigt), 0 grün;
     483 in einer HZ (292 konservativ, 179 optimistisch innen, 12 außen).
 - **Dateien:** nur dieses Protokoll. **Commit:** `Work log: workflow whiteboard and dashboard statistics`.
+
+## 2026-12-15 · Workflow-Whiteboard: alle Skripte, Datenbanken und Dashboard-Anzeige
+
+- **Ziel:** Gesamtüberblick über das Projekt: jedes Python-Skript mit Aufgabe und Grund, alle Datenspeicher und
+  was das Dashboard zeigt.
+- **Vorgehen:** Alle 107 Python-Skripte im Repo (ohne Tests) mit ihren Docstrings erfasst und 9 Arbeitsbereichen
+  zugeordnet: Datenquellen und TESS-Beobachtung (8), K-Zwerg-Survey (12), frühere Suche und Level-System (19),
+  Neubewertung und Entscheidung (17), Physik und Sternparameter (10), Archiv-Zusatzprüfungen (12),
+  HZ-Follow-up und HZ Deep Search (14), Dashboard-Bau (7), Ordner und Plots (8). Dazu Tabellen für
+  Datenbanken und Speicher (`planet_hunter.db` mit Tabellen, `survey.db`, Branches, JSON-Dateien), GitHub-Actions-
+  Workflows und die Bereiche der Dashboard-Seite mit ihren Quellen.
+- **Ergebnis:** Whiteboard „Kwarves – Projekt-Workflow“ neu aufgebaut (12 Bereiche mit Pfeilen für den Datenfluss).
+- **Auffälligkeiten:** `build_dashboard_data.py` in der Repo-Wurzel ist vermutlich eine veraltete Kopie von
+  `dashboard/build_dashboard_data.py` (nicht geprüft). `survey-detections.json` hat keine Dashboard-Seite.
+- **Dateien:** nur dieses Protokoll.
