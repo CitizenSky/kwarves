@@ -496,3 +496,31 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   A 1, B 43, C 89, D 335. Keine JS-Fehler. Build und alle 236 Dashboard-Tests bestehen (mit `main` und
   `dashboard-data`).
 - **Commit:** `Dashboard: tier list by evidence only, best 5 per tier`.
+
+## 2026-12-16 · Automatik der Pipeline repariert: Platzhalter, doppelte Survey-Einträge
+
+- **Ausgangslage:** Die Mac-Pipeline (`bin/kwarves_pipeline.sh`, launchd stündlich) übernimmt neue Survey-Funde,
+  bewertet neu und veröffentlicht. Seit dem 14.12. war jede Etappe gescheitert: „Astro“ fehlte, die Inventur hing,
+  die Platte war voll, `git pull` scheiterte. Survey-Sterne kamen deshalb nie ins Dashboard. Mein manueller
+  Neubewertungslauf in der Nacht überschnitt sich mit einer Etappe; deren Aufräumschritt löschte ihn.
+- **Fehler 1, Zeitwache:** Seit `reports` auf „Astro“ liegt, findet das von launchd gestartete zsh dort per
+  Platzhalter (`reassessment_v3/*/`) nichts, vermutlich wegen der macOS-Freigabe für externe Volumes. Die
+  15-Minuten-Wache hielt die Inventur für hängend und beendete einen gesunden Lauf. **Fix** in
+  `bin/kwarves_pipeline.sh` (Sicherung `.bak-2026-12-16`): Der Laufordner wird vorher festgelegt und mit
+  `--run-dir` übergeben; im Modus „fortsetzen“ sucht Python den neuesten Lauf. Die Etappe um 05:28 lief damit
+  durch die Wache.
+- **Fehler 2, doppelte Einträge:** Dieselbe Etappe scheiterte in `reassess_v3`: 13 Ziele mit
+  `reassessment.json.tmp` fehlt. Ursache: 1.076 Survey-Sterne standen zweimal mit identischer Periode in
+  `candidates_v2` (Einträge vom 15.12., 02:36 und später 02:47/04:59/06:19/08:12). Beide Kopien schrieben
+  gleichzeitig in denselben Ordner `TIC_<tic>`. Der Import prüfte vorhandene Sterne nur vor den Downloads (bis zu
+  einer Stunde), sodass ein zweiter Import (vermutlich parallel von Hand) dieselben Sterne eintragen konnte.
+  - **Datenbank bereinigt** (Freigabe Koni): je Stern den ältesten Eintrag behalten, 1.076 Kopien gelöscht. Jetzt
+    9.330 Einträge für 9.330 Sterne, `integrity_check` ok. Sicherung vorher:
+    `/Volumes/Astro/backups/db/planet_hunter_2026-12-16_vor_duplikat_bereinigung.db`. Manifest und Gaia-Cache
+    hatten keine Duplikate. Die Pipeline-Sperre war währenddessen gesetzt.
+  - **Import abgesichert:** `import_survey_candidates.py` prüft direkt vor dem Eintragen, in einer gesperrten
+    Schreibtransaktion, noch einmal, ob der Stern schon drin ist (`not_yet_present`), und trägt jeden Stern nur
+    einmal ein. Test `NoDuplicateRows`; alle 10 Import-Tests bestehen.
+- **Merke:** Keine Neubewertung von Hand starten, solange die Automatik läuft; Änderungen am Code nur in separaten
+  Arbeitskopien, weil die Pipeline im Repo-Ordner arbeitet.
+- **Commit:** `Survey import: re-check present stars inside the write transaction`.

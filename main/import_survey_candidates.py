@@ -184,6 +184,19 @@ def row_values(item: dict) -> dict[str, Any]:
     return {k: v for k, v in values.items() if v is not None}
 
 
+def not_yet_present(conn: sqlite3.Connection, items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(stars still missing from candidates_v2, stars already there); also one row per star within items."""
+    present = {int(r[0]) for r in conn.execute('SELECT TIC FROM candidates_v2')}
+    keep, late = [], []
+    for item in items:
+        if int(item['tic']) in present:
+            late.append(item)
+        else:
+            present.add(int(item['tic']))
+            keep.append(item)
+    return keep, late
+
+
 def insert_rows(conn: sqlite3.Connection, items: list[dict]) -> list[tuple[str, dict]]:
     """Insert statements for candidates_v2. Raises before writing when a required column has no value."""
     columns = conn.execute('PRAGMA table_info(candidates_v2)').fetchall()
@@ -331,9 +344,18 @@ def main(argv: list[str] | None = None) -> int:
         print('nothing taken over')
         return 1 if failed else 0
     with sqlite3.connect(args.db, timeout=60) as conn:
+        # re-check inside the write transaction: the downloads take up to an hour, and another import may have
+        # taken the same stars meanwhile (2026-12-15: 1,076 stars ended up twice in candidates_v2)
+        conn.execute('BEGIN IMMEDIATE')
+        ready, late = not_yet_present(conn, ready)
+        for item in late:
+            skipped.append({'tic': item['tic'], 'reason': 'ALREADY_IN_MATRIX'})
         for sql, values in insert_rows(conn, ready):
             conn.execute(sql, values)
         conn.commit()
+    if not ready:
+        print('nothing taken over: all stars were taken over meanwhile')
+        return 0
     _, manifest_new = manifest_rows(args.manifest, ready)
     with args.manifest.open('a', newline='', encoding='utf-8') as handle:
         csv.DictWriter(handle, fieldnames=header).writerows(manifest_new)
