@@ -524,3 +524,32 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Merke:** Keine Neubewertung von Hand starten, solange die Automatik läuft; Änderungen am Code nur in separaten
   Arbeitskopien, weil die Pipeline im Repo-Ordner arbeitet.
 - **Commit:** `Survey import: re-check present stars inside the write transaction`.
+
+## 2026-12-16 · Survey-Import abgeschlossen; Pipeline-Abbruch in der Einzeltransit-Suche behoben
+
+- **Survey-Import:** Die letzten 601 Signale wurden in zwei Etappen übernommen (500 und 101; Schleife mit
+  `--apply --max 500`, Abbruch bei einem anderen laufenden Import oder unter 8 GB freiem Platz). Damit sind alle
+  **4 194** Survey-Signale aus dem Probelauf vom 15.12. in `candidates_v2`, ohne Duplikate (9 931 Einträge für
+  9 931 Sterne). Die Pipeline-Etappe lief zeitgleich; 84 Sterne meiner Etappe hat sie übernommen, und der
+  `.part`-Download-Konflikt kostete dank `not_yet_present` keine Sterne. Am 15.12. hatte meine manuelle
+  Import-Schleife parallel zur Pipeline zu den 1 076 Duplikaten beigetragen (siehe Eintrag oben).
+- **Pipeline-Etappe 16.12. (Lauf `20261216_200200`):** Stufen 1–11 PASS, Abbruch in Stufe 12
+  `single_transit_search.py` bei Stern 2 392/9 512 mit `IndexError`; nichts veröffentlicht.
+  - **Ursache:** TIC 90668946 hat eine QLP-Lichtkurve für Sektor 85, in der alle Aufnahmen als fehlerhaft markiert
+    sind. `load_product` lieferte eine leere Lichtkurve, `_data_span` griff auf `time[0]` zu.
+  - **Fix:** `load_products` meldet solche Sektoren in `productErrors` („no usable cadences after quality
+    filtering“) statt sie zu durchsuchen; `_data_span` übergeht leere Lichtkurven. TIC 90668946 ergibt jetzt
+    SINGLE_TRANSIT (1 Ereignis). Zwei neue Tests in `test_candidate_long_period_search.py`; sie scheitern ohne den
+    Fix.
+  - **Vorab-Lauf:** Stufe 12 mit dem Fix über die übrigen 7 121 Sterne (6 parallele Prozesse, Ausgabe nur ins
+    Scratchpad, ca. 45 min): alle ohne Absturz. Betroffen sind 4 Sterne mit je einem leeren Sektor (90668946,
+    95372084, 350522850, 431481290); ohne den Fix wäre der Lauf also noch dreimal abgebrochen.
+- **Tests auf dem Mac:** `python -m unittest discover -s main/tests -p "test_*.py"`: 263 Tests, alle bestanden,
+  12 übersprungen (fehlende Pakete `pandas`, `tabulate`, `gaiasupdate`, `tess-point` in der Umgebung `tess`;
+  `pytest` ist dort nicht installiert).
+- **Offen:** PR „Single-transit search: skip sectors without usable cadences“ mergen, dann eine Etappe der
+  Pipeline anstoßen (startet sonst nur bei neuen Survey-Funden). Erst danach sind die Survey-Sterne im Dashboard.
+  Nebenbefund: `sektorliste_nachtragen.py` meldete in dieser Etappe 3 405 Fehlschläge bei 170 Nachträgen
+  (nicht untersucht).
+- **Dateien:** `main/single_transit_search.py`, `main/tests/test_candidate_long_period_search.py`.
+- **Commit:** `Single-transit search: skip sectors without usable cadences`.
