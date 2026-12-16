@@ -524,3 +524,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Merke:** Keine Neubewertung von Hand starten, solange die Automatik läuft; Änderungen am Code nur in separaten
   Arbeitskopien, weil die Pipeline im Repo-Ordner arbeitet.
 - **Commit:** `Survey import: re-check present stars inside the write transaction`.
+
+## 2026-12-16 · Einzeltransit-Suche: leere Lichtkurven überspringen
+
+- **Befund:** Die Etappe von 09:20 hing bis etwa 19:20 im Aufräumschritt, weil „Astro“ nicht antwortete; danach lief
+  sie weiter. Neubewertung, Matrix und Dashboard-Daten bestanden. Sie brach aber in Stufe 12
+  (`single_transit_search.py`) bei Stern 2.392 von 9.512 ab: `IndexError` in `_data_span`, weil eine Lichtkurve
+  keine gültigen Messpunkte hatte (vermutlich ein abgebrochener Download).
+- **Parallele Import-Schleife:** Eine zweite Claude-Sitzung (`09fbc510…`) ließ seit etwa 19:20 eine Schleife aus
+  `import_survey_candidates.py --apply --max 500` laufen, gleichzeitig mit der Etappe. Mit Freigabe von Koni
+  beendet. Danach 9.931 Einträge für 9.931 Sterne, `quick_check` ok.
+- **Änderung:** `load_products` behandelt eine Lichtkurve ohne Messpunkte wie eine unlesbare: als Fehler vermerkt,
+  nicht verwendet. Für alle anderen Sterne ändert sich nichts. Test
+  `main/tests/test_single_transit_empty_products.py`.
+- **Commit:** `Single-transit search: skip light curves without valid data points`.

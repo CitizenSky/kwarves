@@ -175,9 +175,14 @@ def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict
     products, errors, chosen = [], [], {}
     for path in paths:
         try:
-            products.append(load_product(path, tic))
+            product = load_product(path, tic)
         except Exception as exc:  # unreadable or foreign products are reported, not fatal
             errors.append({"product": Path(path).name, "error": str(exc)})
+            continue
+        if not len(product["time"]):  # e.g. a truncated download: reported like an unreadable product
+            errors.append({"product": Path(path).name, "error": "no valid data points"})
+            continue
+        products.append(product)
     for product in products:
         rank = product_rank(product)
         if product["sector"] not in chosen or rank < chosen[product["sector"]][0]:
