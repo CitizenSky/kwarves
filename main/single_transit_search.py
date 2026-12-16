@@ -175,9 +175,15 @@ def load_products(paths: Iterable[str], tic: int) -> tuple[list[dict], list[dict
     products, errors, chosen = [], [], {}
     for path in paths:
         try:
-            products.append(load_product(path, tic))
+            product = load_product(path, tic)
         except Exception as exc:  # unreadable or foreign products are reported, not fatal
             errors.append({"product": Path(path).name, "error": str(exc)})
+            continue
+        # a sector whose cadences are all flagged (seen with QLP, e.g. TIC 90668946 sector 85) has no data to search
+        if len(product["time"]) < 2:
+            errors.append({"product": Path(path).name, "error": "no usable cadences after quality filtering"})
+            continue
+        products.append(product)
     for product in products:
         rank = product_rank(product)
         if product["sector"] not in chosen or rank < chosen[product["sector"]][0]:
@@ -371,7 +377,8 @@ def _covered(products: list[dict], epochs: np.ndarray, duration: float) -> np.nd
 
 
 def _data_span(products: list[dict]) -> tuple[float, float]:
-    return (min(float(p["time"][0]) for p in products), max(float(p["time"][-1]) for p in products))
+    filled = [p for p in products if len(p["time"])]
+    return (min(float(p["time"][0]) for p in filled), max(float(p["time"][-1]) for p in filled))
 
 
 # [de] Bei einem einzigen Transit: Welche Perioden sind möglich? Nur solche, bei denen kein anderer Transit in

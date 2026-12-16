@@ -94,6 +94,24 @@ class SingleTransitSearchTest(unittest.TestCase):
         periods = [alias["periodDays"] for alias in record["period"]["aliases"]]
         self.assertTrue(any(abs(p - 180.5) < 0.2 for p in periods), periods)
 
+    def test_empty_product_does_not_stop_the_search(self):
+        # a sector with no usable cadences (QLP, TIC 90668946 sector 85) once crashed the period window
+        empty = {**self.product(1100, 5), "time": np.array([]), "flux": np.array([]), "sap": np.array([])}
+        record = sts.search_star([self.product(1000, 1, [1010.3]), self.product(1027, 2), empty], tic=4, **self.STAR)
+        self.assertEqual(record["status"], "SINGLE_TRANSIT")
+
+    def test_load_products_reports_empty_sectors(self):
+        full = {**self.product(1000, 1), "cadence_seconds": 120.0}
+        empty = {**full, "sector": 2, "time": np.array([])}
+        original = sts.load_product
+        sts.load_product = lambda path, tic: full if path == "a.fits" else empty
+        try:
+            products, errors = sts.load_products(["a.fits", "b.fits"], 1)
+        finally:
+            sts.load_product = original
+        self.assertEqual([p["sector"] for p in products], [1])
+        self.assertEqual(errors, [{"product": "b.fits", "error": "no usable cadences after quality filtering"}])
+
     def test_pure_noise_has_no_event(self):
         record = sts.search_star([self.product(1000, 1), self.product(1027, 2)], tic=3, **self.STAR)
         self.assertEqual(record["status"], "NO_EVENT")
