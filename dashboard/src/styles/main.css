@@ -6261,7 +6261,12 @@ tr.darkgreen {
 .tier-count { font-size: 9px; font-weight: 700; line-height: 1; }
 
 /* admin test view "long & small" (components/adminLongSmall.js) */
-.admin-long-small { display: grid; gap: 8px; margin: 10px 0; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; max-width: 640px; }
+.admin-long-small { display: grid; gap: 8px; margin: 10px 0; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; width: 100%; max-width: 640px; min-width: 0; box-sizing: border-box; overflow-wrap: anywhere; }
+.admin-long-small > * { min-width: 0; }
+.admin-long-small .tier-chip { max-width: 100%; flex-wrap: wrap; }
+.ls-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.ls-list li { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.ls-text { display: grid; gap: 1px; min-width: 0; }
 .admin-long-small h3 { margin: 0; font-size: 14px; }
 .admin-long-small .mini { margin: 0; }
 .ls-checklist { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
@@ -6269,7 +6274,7 @@ tr.darkgreen {
 .ls-checklist table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .ls-checklist td, .ls-checklist th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; }
 .ls-mark { font-weight: 800; width: 18px; text-align: center; }
-.ls-ok .ls-mark { color: #1f8a4c; }
-.ls-fail .ls-mark { color: #b3261e; }
-.ls-warn .ls-mark { color: #c98a1b; }
+.ls-excluded .ls-mark { color: #1f8a4c; }
+.ls-refuted .ls-mark { color: #b3261e; }
+.ls-partial .ls-mark { color: #c98a1b; }
 .ls-open .ls-mark { color: var(--muted); }

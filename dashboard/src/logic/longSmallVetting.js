@@ -1,11 +1,16 @@
 // Admin test view: long-period, small candidates judged like HD 137010 b (Venner et al. 2026, ApJL 997, L38).
-// A single transit cannot be validated statistically; instead each classical false-positive scenario is
-// checked with whatever method can exclude it, and methods beyond the light curve weigh more.
+// The paper does not score points. A single transit cannot be validated statistically; instead every classical
+// false-positive scenario must be excluded with the method that can exclude it (Sect. 3.3). Only when all are
+// excluded does the signal count as a planet candidate. This view follows that logic per scenario:
+//   excluded  - the paper's evidence for this scenario is present
+//   partial   - part of that evidence is present (e.g. astrometry but no radial velocities)
+//   open      - not measured; missing data is no evidence against a planet
+//   refuted   - a measurement speaks for the false positive
 // Ordering aid for the owner only, not evidence: evidence, colour and status of the pipeline stay unchanged.
-// A check without data is "open" and costs nothing (missing data is no evidence against a planet).
 
 export const LONG_PERIOD_DAYS = 50;
 export const SMALL_RADIUS_EARTH = 2.0;
+const RUWE_LIMIT = 1.4;
 
 export function radiusOf(candidate) {
   for (const source of [candidate?.singleTransitSearch, candidate?.earthSimilarity]) {
@@ -26,19 +31,24 @@ export function isLongAndSmall(candidate) {
   return long && radius !== null && radius <= SMALL_RADIUS_EARTH;
 }
 
-// [weight, label de/en/fr, what it excludes]; hard checks send a failed candidate straight to tier D
-export const CHECKS = {
-  rv: { weight: 3, hard: true, label: ["Radialgeschwindigkeit stabil", "Radial velocity stable", "Vitesse radiale stable"], scenario: ["Doppelstern auf dem Stern", "eclipsing binary on target", "binaire à éclipses sur la cible"] },
-  gaia: { weight: 3, hard: true, label: ["Gaia: kein Begleiter", "Gaia: no companion", "Gaia : pas de compagnon"], scenario: ["Doppelstern auf dem Stern, gebundener Begleiter", "on-target binary, bound companion", "binaire sur la cible, compagnon lié"] },
-  blend: { weight: 3, hard: true, label: ["Lichtschwerpunkt bleibt", "Centroid stays put", "Centroïde stable"], scenario: ["Doppelstern im Hintergrund", "background eclipsing binary", "binaire d’arrière-plan"] },
-  secondary: { weight: 2, hard: true, label: ["Kein Sekundäreinbruch", "No secondary eclipse", "Pas d’éclipse secondaire"], scenario: ["Doppelstern", "eclipsing binary", "binaire à éclipses"] },
-  oddeven: { weight: 2, hard: true, label: ["Gerade/ungerade gleich tief", "Odd/even equal depth", "Pair/impair même profondeur"], scenario: ["Doppelstern mit doppelter Periode", "binary at twice the period", "binaire à période double"] },
-  shape: { weight: 2, hard: true, label: ["U-Form statt V-Form", "U shape, not V", "Forme en U, pas en V"], scenario: ["Doppelstern im Hintergrund oder Dreifachsystem", "background binary or hierarchical triple", "binaire d’arrière-plan ou triple"] },
-  systematics: { weight: 2, hard: true, label: ["Keine Datenlücke/Systematik", "No data gap or systematics", "Pas de lacune ni de systématique"], scenario: ["Instrumenteneffekt", "instrumental effect", "effet instrumental"] },
-  known: { weight: 2, hard: true, label: ["Kein bekannter Doppelstern", "No known binary", "Pas de binaire connue"], scenario: ["bekannter Fehlalarm", "known false positive", "faux positif connu"] },
-  depth: { weight: 1, hard: false, label: ["Tiefe konsistent", "Depth consistent", "Profondeur cohérente"], scenario: ["schwankende Tiefe", "varying depth", "profondeur variable"] },
-  followup: { weight: 1, hard: false, label: ["Nachbeobachtbar (hell)", "Follow-up feasible (bright)", "Suivi possible (brillant)"], scenario: ["", "", ""] },
-  lightcurve: { weight: 1, hard: false, label: ["Lichtkurve stützt Signal", "Light curve supports signal", "Courbe de lumière soutient le signal"], scenario: ["", "", ""] },
+// the four scenarios of Venner et al. 2026, Sect. 3.3 (plus instrumental systematics, Sect. 2.1)
+export const SCENARIOS = {
+  onTargetBinary: {
+    label: ["Doppelstern auf dem Stern", "Eclipsing binary on target", "Binaire à éclipses sur la cible"],
+    paper: ["Radialgeschwindigkeit und Astrometrie stabil (kein Rückstoß von km/s)", "radial velocity and astrometry stable (no km/s reflex)", "vitesse radiale et astrométrie stables (pas de réflexe en km/s)"],
+  },
+  backgroundBinary: {
+    label: ["Doppelstern im Hintergrund", "Nearby or background binary", "Binaire proche ou d’arrière-plan"],
+    paper: ["Lichtschwerpunkt bleibt; Bildgebung schließt helle Nachbarn aus (Gl. 3); U-Form", "centroid stays put; imaging excludes bright neighbours (Eq. 3); U shape", "centroïde stable ; l’imagerie exclut les voisins brillants (éq. 3) ; forme en U"],
+  },
+  hierarchicalTriple: {
+    label: ["Gebundenes Dreifachsystem", "Hierarchical triple", "Système triple hiérarchique"],
+    paper: ["Transitform (Gl. 4) plus Begleitergrenzen aus RV, Astrometrie und Bildgebung", "transit shape (Eq. 4) plus companion limits from RV, astrometry and imaging", "forme du transit (éq. 4) et limites de compagnon (VR, astrométrie, imagerie)"],
+  },
+  systematics: {
+    label: ["Instrumenteneffekt / Systematik", "Instrumental systematics", "Systématique instrumentale"],
+    paper: ["kein Zusammenhang mit Datenlücken, Lagekorrekturen, Rotation oder Umlauf", "no link to data gaps, pointing corrections, rotation or orbit", "aucun lien avec lacunes, corrections de pointage, rotation ou orbite"],
+  },
 };
 
 function bestRvSeries(candidate) {
@@ -46,56 +56,94 @@ function bestRvSeries(candidate) {
   return series.sort((a, b) => Number(b.rvCount || 0) - Number(a.rvCount || 0))[0] || null;
 }
 
-// "ok" (scenario excluded), "fail" (speaks against a planet), "warn" (doubt), "open" (not measured)
-export function evaluateChecks(candidate, detail = {}) {
+// measurements used by the scenarios: "ok", "fail", "doubt" (neither, e.g. elevated RUWE without an orbit) or
+// null (not measured), each with a short reason
+export function measurements(candidate, detail = {}) {
   const metrics = detail?.analysisIntegration?.sources?.native_v3?.metrics || {};
+  const gaia = detail?.analysisIntegration?.sources?.gaia_dr3?.metrics || {};
+  const validations = detail?.candidateAssessment?.validations || {};
   const flags = (detail?.singleTransitSearch || candidate?.singleTransitSearch || {}).flags || [];
-  const result = {};
+  const release = candidate?.gaiaReleaseComparison || {};
+  const m = {};
 
   const rv = bestRvSeries(candidate);
   const scatter = Number(rv?.rvScatterMs);
-  result.rv = !rv || Number(rv.rvCount || 0) < 5 || !Number.isFinite(scatter) ? "open"
-    : scatter < 100 ? "ok" : scatter > 1000 ? "fail" : "warn";
+  m.rv = !rv || Number(rv.rvCount || 0) < 5 || !Number.isFinite(scatter) ? null
+    : scatter < 100 ? { state: "ok", note: `${rv.rvCount} RV, ${scatter.toFixed(1)} m/s` }
+      : scatter > 1000 ? { state: "fail", note: `RV-Streuung ${scatter.toFixed(0)} m/s` } : null;
 
-  const gaia = candidate?.gaiaReleaseComparison || {};
-  result.gaia = gaia.companionIndicated || gaia.gaiaEclipsingBinary ? "fail"
-    : (gaia.dr4Status === "NO_STRONG_CATALOGUE_INDICATOR" || candidate?.gaiaAstrometryStatus === "NO_STRONG_CATALOGUE_INDICATOR") ? "ok" : "open";
-
-  const blend = metrics.blend_check;
-  result.blend = flags.includes("BLENDED_APERTURE") ? "warn"
-    : (!blend || blend === "NOT_RECOMPUTED") ? "open" : ["PASS", "NO_SHIFT", "CLEAN"].includes(blend) ? "ok" : "fail";
+  const nss = Object.values(gaia.nss_rows || {}).some((n) => Number(n) > 0);
+  const ruwe = Number(gaia.ruwe);
+  m.astrometry = (nss || Number(gaia.non_single_star) > 0 || release.companionIndicated || release.gaiaEclipsingBinary)
+    ? { state: "fail", note: nss ? "Gaia-Bahnlösung" : "Gaia: Begleiter/Doppelstern" }
+    : Number.isFinite(ruwe) ? (ruwe < RUWE_LIMIT ? { state: "ok", note: `RUWE ${ruwe.toFixed(2)}, keine Bahnlösung` } : { state: "doubt", note: `RUWE ${ruwe.toFixed(2)} erhöht (Zweifel, keine Bahnlösung)` })
+      : null;
 
   const secondary = metrics.secondary_status;
-  result.secondary = secondary === "NO_SIGNIFICANT_DIP" ? "ok" : (!secondary || /INSUFFICIENT/.test(secondary)) ? "open" : "fail";
+  m.secondary = secondary === "NO_SIGNIFICANT_DIP" ? { state: "ok", note: "kein Sekundäreinbruch" }
+    : secondary && !/INSUFFICIENT/.test(secondary) ? { state: "fail", note: "Sekundäreinbruch" } : null;
 
   const oddEven = metrics.odd_even_status;
-  result.oddeven = (!oddEven || /INSUFFICIENT/.test(oddEven)) ? "open" : /CONSISTENT/.test(oddEven) ? "ok" : "fail";
+  m.oddEven = !oddEven || /INSUFFICIENT/.test(oddEven) ? null
+    : /SIGNIFICANT_DIFFERENCE/.test(oddEven) ? { state: "fail", note: "gerade/ungerade verschieden" } : { state: "ok", note: "gerade/ungerade gleich" };
+
+  m.known = candidate?.knownObjectStatus === "KNOWN_FP_OR_EB" ? { state: "fail", note: "bekannter Doppelstern/Fehlalarm" } : null;
+
+  const centroid = validations.source_localization?.status;
+  m.centroid = centroid === "PASS" ? { state: "ok", note: "Lichtschwerpunkt bleibt" }
+    : centroid === "FAILED" ? { state: "fail", note: "Lichtschwerpunkt wandert" } : null;
 
   const shape = detail?.transitShape;
-  result.shape = shape === "U_SHAPE" ? "ok" : shape === "V_SHAPE" ? "fail" : "open";
+  m.shape = shape === "U_SHAPE" ? { state: "ok", note: "U-Form" } : shape === "V_SHAPE" ? { state: "fail", note: "V-Form" } : null;
 
   const gap = detail?.dataGapRisk;
-  result.systematics = (flags.includes("NEAR_DATA_GAP") || candidate?.singleTransitSearchStatus === "SYSTEMATICS_ONLY") ? "fail"
-    : gap === "LOW" ? "ok" : gap === "HIGH" ? "warn" : "open";
+  m.gaps = (flags.includes("NEAR_DATA_GAP") || candidate?.singleTransitSearchStatus === "SYSTEMATICS_ONLY")
+    ? { state: "fail", note: "an Datenlücke bzw. nur Systematik" }
+    : gap === "LOW" ? { state: "ok", note: "keine Datenlücke" } : null;
 
-  const known = candidate?.knownObjectStatus;
-  result.known = known === "NO_KNOWN_MATCH" ? "ok" : known === "KNOWN_FP_OR_EB" ? "fail" : "open";
-
-  const depth = metrics.depth_status;
-  result.depth = depth === "CONSISTENT_WITH_ERRORS" ? "ok" : depth === "DEPTH_VARIATION_REVIEW" ? "warn" : "open";
-
-  result.followup = (Number(candidate?.tmag ?? 99) <= 10 || candidate?.rvFeasibilityStatus === "GREEN") ? "ok" : "open";
-  result.lightcurve = ["SUPPORTS", "PARTIAL_SUPPORT"].includes(candidate?.transitEvidenceStatus) ? "ok" : "open";
-  return result;
+  const activity = validations.activity_systematics?.status;
+  m.activity = activity === "PASS" ? { state: "ok", note: "Periode ≠ Rotation/TESS-Umlauf" }
+    : activity === "FAILED" ? { state: "fail", note: "Periode passt zu Rotation/TESS-Umlauf" } : null;
+  return m;
 }
 
-export const TIER_POINTS = { S: 11, A: 9, B: 7, C: 5 };
+// refuting: measurements whose failure refutes the scenario; required: [measurement, what it is] pairs the paper
+// needs to exclude it (null = not available in our data); partialFrom: measurements that support it in part
+function scenario(refuting, required, partialFrom) {
+  const fail = refuting.find((x) => x?.state === "fail");
+  if (fail) return { state: "refuted", basis: [fail.note], missing: [] };
+  const missing = required.filter(([x]) => x?.state !== "ok").map(([, what]) => what);
+  if (!missing.length) return { state: "excluded", basis: required.map(([x]) => x.note), missing: [] };
+  const partial = partialFrom.filter((x) => x?.state === "ok");
+  return { state: partial.length ? "partial" : "open", basis: partial.map((x) => x.note), missing };
+}
 
-export function scoreChecks(checks) {
-  const points = Object.entries(checks).reduce((sum, [name, state]) => sum + (state === "ok" ? CHECKS[name].weight : 0), 0);
-  const hardFails = Object.entries(checks).filter(([name, state]) => state === "fail" && CHECKS[name].hard).map(([name]) => name);
-  const maxPoints = Object.values(CHECKS).reduce((sum, check) => sum + check.weight, 0);
-  let tier = "D";
-  if (!hardFails.length) tier = points >= TIER_POINTS.S ? "S" : points >= TIER_POINTS.A ? "A" : points >= TIER_POINTS.B ? "B" : points >= TIER_POINTS.C ? "C" : "D";
-  return { points, maxPoints, hardFails, tier };
+export function evaluateScenarios(candidate, detail = {}) {
+  const m = measurements(candidate, detail);
+  return {
+    // RV is the paper's decisive test; clean astrometry alone is partial evidence
+    onTargetBinary: scenario([m.rv, m.astrometry, m.secondary, m.oddEven, m.known],
+      [[m.rv, "Radialgeschwindigkeiten (Rückstoß im km/s-Bereich)"]], [m.astrometry, m.secondary, m.oddEven]),
+    // centroid plus imaging contrast (Eq. 3) and U shape; neighbour photometry or imaging is not in the data yet
+    backgroundBinary: scenario([m.centroid, m.shape],
+      [[m.centroid, "Lichtschwerpunkt"], [m.shape, "Transitform (U/V)"], [null, "Bildgebung bzw. Helligkeit der Nachbarsterne (Gl. 3)"]],
+      [m.centroid, m.shape]),
+    // transit shape (Eq. 4) plus companion limits from astrometry and radial velocity
+    hierarchicalTriple: scenario([m.shape, m.astrometry],
+      [[m.shape, "Transitform: Dauer mit/ohne Ein- und Austritt (Gl. 4)"], [m.astrometry, "Astrometrie ohne Begleiter"], [m.rv, "Radialgeschwindigkeiten"]],
+      [m.astrometry, m.rv]),
+    systematics: scenario([m.gaps, m.activity],
+      [[m.gaps, "Datenlücken-Prüfung"], [m.activity, "Rotation/TESS-Umlauf-Prüfung"]], [m.gaps, m.activity]),
+  };
+}
+
+// paper: a planet candidate needs every scenario excluded; partial evidence counts half for the ordering
+export function tierOf(scenarios) {
+  const states = Object.values(scenarios).map((s) => s.state);
+  const excluded = states.filter((s) => s === "excluded").length;
+  const partial = states.filter((s) => s === "partial").length;
+  const refuted = states.includes("refuted");
+  const score = excluded + partial / 2;
+  const tier = refuted ? "D" : excluded === states.length ? "S" : score >= 3 ? "A" : score >= 2 ? "B" : score >= 1 ? "C" : "D";
+  return { tier, excluded, partial, refuted, score };
 }
