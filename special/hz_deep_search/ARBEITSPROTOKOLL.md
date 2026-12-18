@@ -783,3 +783,30 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   stehen je Gruppe in einer Zeile, jede Stufe zeigt ihre 5 Kandidaten in einer Zeile. Die Einleitung ist auf eine
   lesbare Zeilenlänge begrenzt. Handy und kleinere Fenster unverändert (iPhone-Breite geprüft, kein Überlauf).
 - **Commit:** `Dashboard: tier list and intro on large screens`.
+
+## 2026-12-18/19 · Erste Veröffentlichung mit allen Survey-Sternen
+
+- **Fortsetzung repariert:** Eine Fortsetzung (`kwarves_pipeline.sh fortsetzen`, gestartet 21:01 von außerhalb dieser
+  Sitzung) brach ab mit „refusing to publish with 4629 failed TICs“. Ursache: Der Schritt „Code aktualisieren“ legt
+  per `git stash` die Reste des letzten Laufs beiseite – im Modus „fortsetzen“ sind das aber genau die Ergebnisse, mit
+  denen weitergearbeitet wird (Übersicht und Lichtkurvenliste fielen auf 5.626 Sterne zurück). **Fix** in
+  `bin/kwarves_pipeline.sh` (Sicherung `.bak-2026-12-18`): Im Modus „fortsetzen“ werden die beiseitegelegten Dateien
+  nach dem `git pull` wiederhergestellt (`git stash pop`). Die Ergebnisse des Laufs von 13:50 aus dem Stash
+  zurückgeholt (Konflikt in `survey-detections.json`: neuere Version von `main` genommen), Sperre bis zum Neustart
+  gehalten, Fortsetzung um 22:42 neu gestartet.
+- **Ergebnis der Fortsetzung:** Zusatzanalysen fertig 23:35, alle Dashboard-Tests bestanden (105 s, ohne den
+  Timeout aus #73), Daten-Branch veröffentlicht (19.313 Dateien). Der Push nach `main` scheiterte an einem Konflikt
+  in `dashboard/survey-detections.json`: Der Survey-Workflow hatte zwischendurch einen neueren Stand nach `main`
+  geschrieben.
+- **Von Hand abgeschlossen (Sperre gesetzt):** Commit auf `origin/main` umgesetzt, bei `survey-detections.json` die
+  Version der Pipeline behalten (gehört zu den 9.931 Datensätzen); alle 245 Dashboard-Tests mit diesem Stand
+  bestanden (`npm test`; `npx vitest run` allein reicht bei 9.931 Sternen wegen 4 GB Node-Speicher nicht); nach
+  `main` gepusht, `logs/survey_etappe_stand.txt` auf den verarbeiteten Survey-Stand `9a62f9a7` gesetzt, Sperre frei.
+- **Live (19.12., 00:00):** 9.931 Sterne (vorher 5.626), 9.855 aktive Kandidaten, 1.036 in der HZ (vorher 468),
+  34 mit Evidenz ≥ 70 (vorher 25), 68 Fehlalarme (vorher 50, darunter TIC 407544108), 8 bestätigte Planeten.
+- **Offen:**
+  - `dashboard/candidates-summary.json` ist 67,6 MB groß; GitHub warnt ab 50 MB und lehnt ab 100 MB ab. Bei
+    weiterem Wachstum aufteilen oder auf den Daten-Branch verlegen.
+  - Konflikte an `survey-detections.json` können wieder auftreten, wenn der Survey-Workflow während einer Etappe
+    veröffentlicht; die Pipeline könnte diese Datei beim Rebase automatisch in ihrer eigenen Version behalten.
+  - Die nächste Etappe verarbeitet den neueren Survey-Stand von `main`.
