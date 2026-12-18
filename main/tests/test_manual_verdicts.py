@@ -69,6 +69,25 @@ class ManualVerdicts(unittest.TestCase):
             self.assertTrue(verdict['textDe'] and verdict['textEn'])
             self.assertIsNotNone(M.find(verdict['tic'], verdict['periodDays']))
 
+class CompanionReviewAfterArchiving(unittest.TestCase):
+    """Archived false positives leave the Gaia companion review, with the totals recounted (2026-12-18)."""
+
+    def test_drops_archived_rows_and_recounts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            rows = [{'tic': 1, 'category': 'A', 'priority': 'X', 'harps_measurements': 5, 'mass_model_count': 1},
+                    {'tic': 2, 'category': 'A', 'priority': 'Y', 'harps_measurements': 0, 'mass_model_count': 0},
+                    {'tic': 3, 'category': 'B', 'priority': 'X', 'harps_measurements': 2, 'mass_model_count': 1}]
+            (d / 'gaia-companion-run.json').write_text(json.dumps({'targets': 3, 'candidates': rows}))
+            (d / 'gaia-companion-summary.csv').write_text('tic,category\n1,A,extra\n2,A\n3,B\n')
+            self.assertEqual(M.drop_archived_from_companion_review(d, {1}), 1)
+            run = json.loads((d / 'gaia-companion-run.json').read_text())
+            self.assertEqual([r['tic'] for r in run['candidates']], [2, 3])
+            self.assertEqual((run['targets'], run['categories'], run['harps_measurements'], run['harps_matched_targets'], run['mass_models_available']),
+                             (2, {'A': 1, 'B': 1}, 2, 1, 1))
+            self.assertEqual((d / 'gaia-companion-summary.csv').read_text(), 'tic,category\n2,A\n3,B\n')
+            self.assertEqual(M.drop_archived_from_companion_review(d, {1}), 0)
+
 
 if __name__ == '__main__':
     unittest.main()
