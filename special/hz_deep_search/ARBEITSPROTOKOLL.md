@@ -774,3 +774,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Änderung:** `dashboard/tests/setup.js` gibt nach jedem Test eine Makrotask-Runde frei
   (`afterEach(() => new Promise((r) => setImmediate(r)))`). Alle 244 Tests bestehen, auch mit den 9.931 Sternen.
 - **Commit:** `Tests: yield to the event loop after each test (vitest RPC timeout)`.
+
+## 2026-12-18 · Dashboard: Darstellung auf großen Monitoren
+
+- **Befund (Koni, Foto vom Ultrawide-Monitor):** Die Tier-Liste war auf 440 px begrenzt und ließ in der breiten Spalte
+  viel Leerraum; die Reiter brachen in drei Zeilen um; die Einleitung lief über die ganze Breite (2.300 px).
+- **Änderung (`dashboard/src/styles/main.css`, nur ab 1.200 px Breite):** Die Tier-Liste füllt ihre Spalte, die Reiter
+  stehen je Gruppe in einer Zeile, jede Stufe zeigt ihre 5 Kandidaten in einer Zeile. Die Einleitung ist auf eine
+  lesbare Zeilenlänge begrenzt. Handy und kleinere Fenster unverändert (iPhone-Breite geprüft, kein Überlauf).
+- **Commit:** `Dashboard: tier list and intro on large screens`.
