@@ -290,6 +290,31 @@ def near_gap(time: np.ndarray, center: float, duration: float) -> bool:
     return bool(edges.any() or window[0] > center - reach + CONFIG["gap_days"] or window[-1] < center + reach - CONFIG["gap_days"])
 
 
+# [de] Prüft für ein periodisches Signal jedes Ereignis mit Daten auf Nähe zu einer Datenlücke (dieselbe Regel
+# `near_gap` wie bei Einzeltransits). Liegen alle Ereignisse an Lücken, ist das Signal sehr wahrscheinlich Systematik
+# (Beispiel TIC 407544108, 18.12.2026). Ändert keine Evidenz.
+def periodic_event_gaps(products: list[dict], signal: dict | None) -> dict | None:
+    """Covered epochs of a periodic signal and how many of them lie near a data gap."""
+    if not signal or not products:
+        return None
+    period, epoch, duration = float(signal["period"]), float(signal["epoch"]), float(signal["duration"])
+    events = []
+    for product in products:
+        time = np.asarray(product["time"], float)
+        time = time[np.isfinite(time)]
+        if len(time) < 2:
+            continue
+        for n in range(int(np.floor((time.min() - epoch) / period)), int(np.ceil((time.max() - epoch) / period)) + 1):
+            center = epoch + n * period
+            if np.sum(np.abs(time - center) < duration / 2) < 5:  # the event needs data in transit
+                continue
+            events.append({"epoch": n, "time": round(center, 5), "sector": product.get("sector"),
+                           "nearGap": near_gap(time, center, duration)})
+    events.sort(key=lambda e: e["time"])
+    return {"signal": signal, "coveredEvents": len(events), "nearGapEvents": sum(e["nearGap"] for e in events),
+            "events": events}
+
+
 # [de] Blendet die Transits eines bereits bekannten periodischen Signals aus.
 def mask_signal(product: dict, mask: list[dict] | None) -> dict:
     """Copy of the product without the in-transit points of a known periodic signal."""
@@ -570,8 +595,10 @@ def dashboard_targets(dashboard: Path) -> list[dict]:
                 and all(native.get(key) for key in ("period", "epoch", "duration"))):
             mask = [{"period": float(native["period"]), "epoch": float(native["epoch"]),
                      "duration": float(native["duration"])}]
+        signal = ({"period": float(native["period"]), "epoch": float(native["epoch"]), "duration": float(native["duration"])}
+                  if all(native.get(key) for key in ("period", "epoch", "duration")) else None)
         targets.append({"tic": tic, "teff": detail.get("teff"), "rstar": detail.get("starRadius"),
-                        "mstar": catalogue.get(tic, {}).get("mstar"), "mask": mask})
+                        "mstar": catalogue.get(tic, {}).get("mstar"), "mask": mask, "signal": signal})
     return targets
 
 
@@ -605,12 +632,15 @@ def main(argv: list[str] | None = None) -> int:
         names = sorted(Path(path).name for path in paths)
         old = results.get(tic)
         if old and old.get("version") == VERSION and old.get("productNames") == names and old.get("maskedSignal") == target.get("mask"):
+            if target.get("signal") and (old.get("periodicEventGaps") or {}).get("signal") != target["signal"]:
+                old["periodicEventGaps"] = periodic_event_gaps(load_products(paths, tic)[0], target["signal"])
             print(f"{number}/{len(targets)} TIC {tic}: unchanged ({old['status']})", flush=True)
             continue
         products, errors = load_products(paths, tic)
         record = search_star(products, tic=tic, teff=target.get("teff"), rstar=target.get("rstar"),
                              mstar=target.get("mstar"), mask=target.get("mask"))
         record["maskedSignal"] = target.get("mask")
+        record["periodicEventGaps"] = periodic_event_gaps(products, target.get("signal"))
         record["productErrors"] = errors
         record["productNames"] = names
         results[tic] = record

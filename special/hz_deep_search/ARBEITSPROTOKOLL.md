@@ -693,3 +693,30 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   den Kandidaten, und „Analyse“ öffnet den Analyse-Baum. Keine JS-Fehler; alle 242 Dashboard-Tests bestehen.
 - **Offen:** Die Suche findet nur aktive Kandidaten, nicht die archivierten Fehlalarme und bestätigten Planeten.
 - **Commit:** `Dashboard: search button in the nav; analysis button opens its panel`.
+
+## 2026-12-18 · Pipeline: Ereignisse periodischer Signale auf Datenlücken prüfen
+
+- **Ziel (Vorgabe Koni):** Lücke im Verfahren schließen, die TIC 407544108 sichtbar gemacht hat. Die Einzelereignisse
+  periodischer Kandidaten wurden nie mit `near_gap` geprüft (`dataGapRisk` bewertet nur die Faltung).
+- **Änderung:**
+  - `main/single_transit_search.py`: neue Funktion `periodic_event_gaps`. Für jede Epoche des periodischen Signals mit
+    Daten im Transitfenster (≥ 5 Punkte) prüft sie mit der produktiven `near_gap`, ob das Ereignis an einer Lücke
+    liegt. Ergebnis `periodicEventGaps` (`coveredEvents`, `nearGapEvents`, Ereignisliste) im Datensatz der
+    Einzeltransit-Suche.
+  - Unveränderte Sterne werden nicht neu durchsucht; das Ergebnis wird für sie einmal pro Signal nachgerechnet (nur
+    Lichtkurven laden). Die nächste Etappe dauert in Stufe 12 deshalb einmalig länger.
+  - `main/publish_single_transits.py`: `periodicEventGaps` (Anzahl abgedeckt/an Lücke) in Übersicht und Detail.
+  - Admin-Ansicht „Lang & klein“: Liegen alle Ereignisse an Lücken, ist das Szenario Systematik widerlegt; bei
+    mindestens der Hälfte gilt es als Zweifel, sonst als bestanden.
+  - Keine Evidenzpunkte, keine Änderung der Matrix.
+- **Geprüft an echten Daten:**
+
+  | TIC | Ereignisse an einer Lücke |
+  |---|---|
+  | 407544108 | 3 von 3 |
+  | 460172517 (P = 1,3 d) | 3 von 67 |
+  | 229608594 (HZ, Stufe A) | 2 von 4 |
+
+  Tests: `main/tests/test_periodic_event_gaps.py` (3) und 2 neue Fälle in
+  `dashboard/tests/longSmallVetting.test.js`; alle 244 Dashboard-Tests bestehen.
+- **Commit:** `Single-transit search: check events of the periodic signal for data gaps`.

@@ -50,3 +50,14 @@ describe('elevated RUWE', () => {
     expect(s.hierarchicalTriple.state).toBe('open');
   });
 });
+
+describe('events of the periodic signal near data gaps', () => {
+  const withGaps = (covered, nearGap) => ({ ...base, singleTransitSearch: { ...base.singleTransitSearch, periodicEventGaps: { coveredEvents: covered, nearGapEvents: nearGap } } });
+  it('refutes the systematics scenario when every event sits at a gap (TIC 407544108)', () => {
+    expect(evaluateScenarios(withGaps(3, 3), detail({ dataGapRisk: 'LOW' })).systematics.state).toBe('refuted');
+  });
+  it('keeps half or more at gaps as a doubt and fewer as passed', () => {
+    expect(evaluateScenarios(withGaps(4, 2), detail()).systematics.state).toBe('open');
+    expect(evaluateScenarios(withGaps(67, 3), detail()).systematics.state).toBe('partial');
+  });
+});

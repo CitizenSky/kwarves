@@ -43,6 +43,9 @@ def compact(record: dict[str, Any]) -> dict[str, Any]:
         "hzProbabilityConservative": hz.get("conservative"),
         "flags": record.get("flags") or [],
         "sectors": record.get("sectors") or [],
+        # events of the periodic signal near a data gap (near_gap); review only, no evidence points
+        "periodicEventGaps": ({k: (record.get("periodicEventGaps") or {}).get(k) for k in ("coveredEvents", "nearGapEvents")}
+                              if record.get("periodicEventGaps") else None),
         "evidencePoints": 0,
     }
 
