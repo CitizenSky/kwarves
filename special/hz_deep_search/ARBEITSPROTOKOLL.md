@@ -680,3 +680,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `special/deep_validation/` (Skripte), `special/deep_validation/TIC_407544108/` (Bericht `BERICHT.md`,
   `report.json`, `common_mode.json`, Abbildungen).
 - **Commit:** `Deep validation of TIC 407544108: likely false positive (systematics at data gaps)`.
+
+## 2026-12-18 · Dashboard: Such-Knopf im Menü, Analyse-Knopf repariert
+
+- **Befund (Koni: „bei mir geht kein Suchfenster auf“):** Das Lupen-Symbol im Menü gehörte zum Knopf „Analyse“, der
+  zum Analyse-Baum springt. Dieser Bereich ist standardmäßig versteckt (`compact-hidden`), und `scrollToPanel` öffnete
+  nur zugeklappte (`is-collapsed`), nicht versteckte Bereiche. Der Knopf tat deshalb auf keinem Gerät etwas. Das
+  eigentliche Suchfeld liegt oben in der Kandidatenliste, auf dem iPhone erst nach rund 1.700 px.
+- **Änderung:** Neuer Menüknopf „Suche“ (Lupe, DE/EN/FR): Er springt zum Suchfeld und setzt den Cursor hinein.
+  „Analyse“ hat jetzt ein eigenes Symbol, und `scrollToPanel` öffnet auch versteckte Bereiche.
+- **Geprüft:** iPhone-13-Emulation und Desktop. Der Such-Knopf fokussiert das Feld, die Suche nach einer TIC findet
+  den Kandidaten, und „Analyse“ öffnet den Analyse-Baum. Keine JS-Fehler; alle 242 Dashboard-Tests bestehen.
+- **Offen:** Die Suche findet nur aktive Kandidaten, nicht die archivierten Fehlalarme und bestätigten Planeten.
+- **Commit:** `Dashboard: search button in the nav; analysis button opens its panel`.

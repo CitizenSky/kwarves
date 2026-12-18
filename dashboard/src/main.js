@@ -41,7 +41,8 @@ export function setNavButtonActive(panelId) {
 export function scrollToPanel(panelId) {
   const panel = document.getElementById(panelId);
   if (!panel) return;
-  if (panel.classList.contains("is-collapsed")) {
+  // hidden panels (compact-hidden, e.g. the analysis tree) open as well, otherwise the nav button did nothing
+  if (panel.classList.contains("is-collapsed") || panel.classList.contains("compact-hidden")) {
     setPanelCollapsed(panelId, false, true);
   }
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -680,6 +681,8 @@ export function applyLanguageToUi() {
   document.querySelector(".nav").setAttribute("aria-label", labels.navAria);
   setNav("tablePanel", t("nav_kandidaten"));
   setNav("treePanel", t("nav_analyse"));
+  setText("[data-nav-search] span", t("nav_suche"));
+  setTitle("[data-nav-search]", t("nav_suche"));
   setNav("tessPanel", t("nav_tess"));
   setNav("docsPanel", t("nav_projekt"));
 
@@ -1135,6 +1138,15 @@ document.querySelectorAll("[data-nav-target]").forEach((button) => {
     setNavButtonActive(target);
     scrollToPanel(target);
   });
+});
+
+// search button in the nav: jump to the search field above the candidate list and put the cursor in it
+document.querySelector("[data-nav-search]")?.addEventListener("click", () => {
+  scrollToPanel("tablePanel");
+  const field = document.getElementById("globalSearch");
+  if (!field) return;
+  field.scrollIntoView({ behavior: "smooth", block: "center" });
+  field.focus({ preventScroll: true });
 });
 
 // each archive tile opens and closes its list right below it
