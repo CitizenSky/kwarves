@@ -820,6 +820,20 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - **Vorschlag (nicht umgesetzt):** In `kwarves_pipeline.sh` bei `fortsetzen` nach `git pull` die Laufergebnisse
     aus dem Stash zurückholen (`git checkout stash@{0} -- <Dateien>`), oder dort gar nicht stashen und nur
     `git pull --rebase --autostash` verwenden.
-- **Weiter:** Der Survey-Stand ist nicht als erledigt vermerkt. Die nächste stündliche Etappe läuft deshalb von selbst
-  komplett neu (etwa 7 h), mit dem Fix aus PR #73, und veröffentlicht, wenn alles PASS ist.
-- **Merke:** Nach einem Abbruch in den Dashboard-Tests nicht `fortsetzen` nehmen, sondern die nächste Etappe abwarten.
+- **Nachtrag:** Das Skript wurde danach angepasst (nicht von mir). `fortsetzen` holt die Laufergebnisse nach dem
+  Stash zurück; das Log meldet „Ergebnisse des letzten Laufs wiederhergestellt“. Die stündliche Etappe um 21:58 wurde
+  übersprungen, weil ein anderer Lauf die Sperre hielt.
+- **Zweiter `fortsetzen`-Lauf (22:42–23:43, gestartet in einer anderen Sitzung):**
+  - Zusatzanalysen fertig um 23:35, Dashboard-Tests: 245/245 bestanden, 35 Dateien, kein Timeout mehr (PR #73
+    wirkt).
+  - Daten-Branch veröffentlicht: `dashboard-data` 82c9d123d2f9, 19 313 Dateien geändert.
+  - **Push auf main fehlgeschlagen:** Drei Versuche `git pull --rebase origin main` scheiterten an einem Konflikt in
+    `dashboard/survey-detections.json`. Der Survey-Workflow hatte die Datei um 22:23 UTC neu veröffentlicht
+    (`Publish K-dwarf survey detections`). Der Survey-Stand ist deshalb noch nicht als erledigt vermerkt.
+  - Um 23:43:49 hat eine andere Sitzung den Commit lokal auf origin/main (`16dd8cffb`) umgesetzt, noch nicht
+    gepusht. Dabei blieb die Pipeline-Fassung von `survey-detections.json` (surveyGenerated 12:58 UTC, 247
+    CANDIDATE) statt der neueren vom Survey-Workflow (22:15 UTC, 578 CANDIDATE). Das vor dem Push prüfen.
+- **Vorschlag:** Bei einem Konflikt nur in `dashboard/survey-detections.json` im Veröffentlichungsschritt die
+  Fassung von origin/main nehmen. Diese Datei schreibt der Survey-Workflow; die nächste Etappe übernimmt sie ohnehin.
+- **Merke:** Nach einem Abbruch in den Dashboard-Tests geht `fortsetzen` jetzt. Vor dem Veröffentlichen kann der
+  Survey-Workflow `survey-detections.json` auf main ändern.
