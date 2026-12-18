@@ -538,3 +538,71 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   nicht verwendet. Für alle anderen Sterne ändert sich nichts. Test
   `main/tests/test_single_transit_empty_products.py`.
 - **Commit:** `Single-transit search: skip light curves without valid data points`.
+
+## 2026-12-16 bis 18 · Automatik: Datenstand nach Abbrüchen, Zugriff auf „Astro“, Sektorlisten
+
+- **Fehler 3, gemischter Datenstand (16.12., Etappe 23:15):** Die vorige Etappe war erst in Stufe 12 gescheitert und
+  hatte `dashboard/candidate-details` und `dashboard/lightcurves` schon neu geschrieben. Beim nächsten Start setzt
+  die Pipeline die Übersicht per `git stash` zurück, diese beiden Ordner aber nicht (sie liegen auf dem Daten-Branch,
+  nicht in `main`). Die Vorprüfung der Neubewertung fand deshalb 516 Abweichungen und lehnte ab. **Fix** in
+  `bin/kwarves_pipeline.sh` (Sicherung `.bak-2026-12-16b`): neuer Schritt „Dashboard-Daten auf veröffentlichten
+  Stand“ direkt nach „Code aktualisieren“ (`data_branch.py pull`), nicht im Modus „fortsetzen“. Die Etappe vom
+  17.12., 00:36 bestand damit die Vorprüfung.
+- **17.12., Etappe 00:36:** Die Neubewertung mit allen Survey-Sternen lief zum ersten Mal komplett durch (alle 19
+  Stufen inklusive Qualitätskontrolle; die Einzeltransit-Suche ohne Absturz, Fix aus #64), danach die
+  Zusatzanalysen. Die Dashboard-Tests hingen aber 2 h 20 min am Test `persists real Level-5 single-transit data …`,
+  der `reports/reassessment_v3/20261130_native/TIC_75878355/events.csv` liest, und meldeten dann „Datei nicht
+  gefunden“. Die Datei existiert. Nichts veröffentlicht.
+- **Fehler 4, Zugriff auf „Astro“ gesperrt (17.12., 11:12 bis 18.12., 13:50):** Jede stündliche Etappe brach sofort
+  mit „Externe Platte Astro nicht angeschlossen“ ab, obwohl „Astro“ eingehängt und aus einer interaktiven Sitzung
+  lesbar war. Ursache vermutlich die macOS-Datenschutzfreigabe für externe Volumes: Ein von launchd gestartetes
+  Programm braucht sie. Ausgelöst wurde das durch das Verschieben von `reports` nach „Astro“ (16.12.); vorher las die
+  Automatik dort nur den Lichtkurven-Speicher. **Fix durch Koni:** Festplattenvollzugriff für `/bin/zsh`
+  (Systemeinstellungen → Datenschutz & Sicherheit). Die Etappe vom 18.12., 13:50 kam danach an der Plattenprüfung
+  vorbei und arbeitet auf „Astro“ (Ergebnis siehe unten bzw. nächster Eintrag).
+- **„Astro“ hing (16.12., 09:20 bis etwa 19:20):** Das Aufräumen eines 16-GB-Laufordners blieb rund 10 h in einem
+  nicht unterbrechbaren Zustand hängen (`U`), die Platte antwortete nicht. Danach lief die Etappe von selbst weiter.
+  Empfehlung an Koni: Ruhezustand für Festplatten ausschalten, „Astro“ direkt am Mac anschließen.
+- **Sektorlisten:** „fehlgeschlagen: 3.172“ beim Nachtragen der TESS-Sektorlisten ist kein Fehler. Das Skript arbeitet
+  höchstens 20 min je Etappe (etwa 300 Sterne bei MAST), der Rest folgt in späteren Etappen. Bis dahin zeigen diese
+  Survey-Sterne „keine TESS-Sektoren“. Bei diesem Tempo braucht es gut zehn Etappen; offen ist, ob das Zeitlimit
+  angehoben oder ein eigener nächtlicher Nachtrag eingerichtet wird.
+- **Lehren aus meinen Fehlern:**
+  - Keine Neubewertung von Hand starten, ohne zu prüfen, ob die Automatik läuft. Mein manueller Lauf am 16.12.
+    wurde von deren Aufräumschritt gelöscht.
+  - Vor dem Verschieben von Projektordnern auf „Astro“ prüfen, ob die Automatik dort Zugriff hat.
+  - Eine parallele Import-Schleife einer anderen Sitzung (18.12., Freigabe Koni) beendet; Importe übernimmt nur die
+    Automatik.
+- **Stand Datenbank:** 9.931 Sterne in `candidates_v2`, jeder genau einmal; davon gut 4.300 Survey-Sterne, die mit
+  der ersten erfolgreichen Etappe ins Dashboard kommen.
+
+## 2026-12-18 · Admin-Test „Lang & klein“ nach Venner et al. (2026)
+
+- **Ziel (Vorgabe Koni):** Kandidaten mit langer Periode und kleinem Radius nach dem Papier von Venner et al.
+  (2026, ApJL 997, L38; HD 137010 b, ein Einzeltransit eines erdgroßen Kandidaten um einen K-Zwerg) bewerten. Die
+  Lichtkurve zählt dabei weniger als andere Methoden. Zuerst als Kopie im Admin-Bereich, dann schrittweise prüfen.
+- **Ansatz des Papiers:** Ein Einzeltransit lässt sich statistisch nicht validieren. Stattdessen wird jedes
+  klassische Fehlalarm-Szenario mit der Methode ausgeschlossen, die das kann: Doppelstern auf dem Stern
+  (Radialgeschwindigkeit stabil auf m/s, keine Hipparcos-Gaia-Beschleunigung), Doppelstern im Hintergrund
+  (Lichtschwerpunkt, Aufnahmen, U- statt V-Form), Dreifachsystem (Form plus Begleitergrenzen), Systematik.
+- **Umsetzung (nur Admin, öffentliche Tier-Liste unverändert):** `dashboard/src/logic/longSmallVetting.js` und
+  `dashboard/src/components/adminLongSmall.js`.
+  - **Auswahl:** Periode ≥ 50 d oder Einzel-/Doppeltransit, Radius ≤ 2 R⊕ (386 aktive Kandidaten).
+  - **Prüfungen mit Gewicht** (✓ ausgeschlossen, ✗ spricht dagegen, ! Zweifel, ? nicht gemessen):
+    - Gewicht 3: Radialgeschwindigkeit (DACE-Streuung < 100 m/s ✓, > 1 km/s ✗), Gaia ohne Begleiter,
+      Lichtschwerpunkt.
+    - Gewicht 2: kein Sekundäreinbruch, gerade/ungerade gleich, U-Form, keine Lücke/Systematik, kein bekannter
+      Doppelstern.
+    - Gewicht 1: Tiefe konsistent, hell genug für Nachbeobachtung, Lichtkurve stützt das Signal.
+  - **Stufen:** Ein ✗ in einer harten Prüfung → D. Sonst nach Punkten: S ≥ 11, A ≥ 9, B ≥ 7, C ≥ 5.
+  - **Fehlende Daten** sind „offen“ und kein Minuspunkt.
+  - Die Detaildateien werden erst auf Knopfdruck geladen.
+- **Befund:** Bei allen 386 sind gerade/ungerade („zu wenig Abdeckung“), Transitform („unklar“) und Lichtschwerpunkt
+  („nicht neu berechnet“) nicht bestimmt. Gerade diese drei Prüfungen sind im Papier entscheidend. Radialgeschwindigkeits-Archivdaten gibt
+  es nur für 19. Die Rangfolge stützt sich deshalb vor allem auf Gaia, Sekundäreinbruch, Tiefe, Datenlücken und
+  Helligkeit. Hart ausgeschlossen werden 150: 124 wegen Systematik/Lücke (davon 7 zusätzlich Gaia-Begleiter), 26 nur
+  wegen Gaia-Begleiter (davon einer zusätzlich mit auffälliger RV-Streuung). Kein Kandidat erreicht S.
+- **Nächste Schritte:** Lichtschwerpunkt (Zentroid) und Form für diese 386 tatsächlich berechnen; Vergleich mit der
+  öffentlichen Tier-Liste.
+- **Tests:** `dashboard/tests/longSmallVetting.test.js` (5 Tests); alle 241 Dashboard-Tests bestehen.
+- **Commit:** `Admin: long & small test view after Venner et al. 2026`.

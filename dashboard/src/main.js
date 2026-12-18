@@ -9,6 +9,7 @@ import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSI
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
 import { selectTierTab } from './components/tierList.js';
+import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
 import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
@@ -1794,6 +1795,7 @@ loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelecte
 document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");
   if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
+  if (handleAdminLongSmallClick(event)) return;
   const tierTab = event.target.closest("[data-tier-tab]");
   if (tierTab) { selectTierTab(tierTab.dataset.tierTab); return; }
   const pick = event.target.closest("[data-select-tic]");
