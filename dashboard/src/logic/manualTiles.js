@@ -1,4 +1,4 @@
-// Manual tiles: the project owner sorts candidates into four own tiles (admin dropdown in the candidate card).
+// Manual tiles: the project owner sorts candidates into three own tiles (doubts go to the false-positive archive) (admin dropdown in the candidate card).
 // Own markings only: evidence, colour and status of the pipeline stay unchanged.
 // Stored in dashboard/data/manual-tiles.json (published as ./manual-tiles.json); written through the GitHub API
 // with a token that only the owner keeps in their browser, so visitors can see but never change them.
@@ -8,7 +8,6 @@ export const MANUAL_TILES = [
   { id: "FAVORIT", label: ["Favoriten", "Favourites", "Favoris"], note: ["besonders interessant", "particularly interesting", "particulièrement intéressant"], color: "#b88220" },
   { id: "BEOBACHTEN", label: ["Warten auf neue Daten", "Waiting for new data", "En attente de données"], note: ["neue TESS-Sektoren abwarten", "wait for new TESS sectors", "attendre de nouveaux secteurs TESS"], color: "#315dba" },
   { id: "EIGENE_PRUEFUNG", label: ["In eigener Prüfung", "Under own review", "En vérification propre"], note: ["Prüfung läuft", "review in progress", "vérification en cours"], color: "#6956c5" },
-  { id: "EIGENE_ZWEIFEL", label: ["Eher kein Planet", "Probably not a planet", "Probablement pas une planète"], note: ["eigene Zweifel", "own doubts", "doutes propres"], color: "#bf3e36" },
 ];
 const PENDING_KEY = "kwarves_manual_tiles_pending_v1"; // own changes until the deploy has published them
 

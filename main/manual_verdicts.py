@@ -133,6 +133,35 @@ def recount(summary: dict) -> None:
                     child['count'] = counts[names[child['label']]]
 
 
+# [de] Archivierte Fehlalarme brauchen keine Gaia-Begleiterprüfung: Sie fallen aus der Liste (JSON und CSV), die Summen
+# werden aus den übrigen Zeilen neu gezählt. So sieht es nach einem regulären Pipeline-Lauf ebenfalls aus.
+def drop_archived_from_companion_review(dashboard: Path, archived: set[int]) -> int:
+    """Remove archived false positives from the published Gaia companion review; returns the number removed."""
+    import collections
+    path = dashboard / 'gaia-companion-run.json'
+    if not path.is_file():
+        return 0
+    run = json.loads(path.read_text(encoding='utf-8'))
+    rows = run.get('candidates') or []
+    keep = [r for r in rows if int(r['tic']) not in archived]
+    if len(keep) == len(rows):
+        return 0
+    run['candidates'] = keep
+    run['targets'] = len(keep)
+    run['categories'] = dict(collections.Counter(r['category'] for r in keep))
+    run['priorities'] = dict(collections.Counter(r['priority'] for r in keep))
+    run['harps_matched_targets'] = sum(1 for r in keep if (r.get('harps_measurements') or 0) > 0)
+    run['harps_measurements'] = sum(r.get('harps_measurements') or 0 for r in keep)
+    run['mass_models_available'] = sum(1 for r in keep if (r.get('mass_model_count') or 0) > 0)
+    path.write_text(json.dumps(run, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    table = dashboard / 'gaia-companion-summary.csv'
+    if table.is_file():  # rows may carry more fields than the header: filter whole lines by the leading TIC
+        lines = table.read_text(encoding='utf-8').splitlines(keepends=True)
+        kept = lines[:1] + [line for line in lines[1:] if not line.split(',', 1)[0].isdigit() or int(line.split(',', 1)[0]) not in archived]
+        table.write_text(''.join(kept), encoding='utf-8')
+    return len(rows) - len(keep)
+
+
 # [de] Wendet alle Entscheidungen auf die veröffentlichten Dateien an (Übersicht und Details). Zweimal
 # ausführen ändert nichts.
 def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
@@ -150,6 +179,8 @@ def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
         changed += 1
     recount(summary)
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    drop_archived_from_companion_review(dashboard, {int(c['tic']) for c in summary['candidates']
+                                                    if c.get('investigationStatus') == 'COMPLETED_FALSE_POSITIVE'})
     print(f'manual verdicts applied to {changed} published candidates')
     return 0
 
