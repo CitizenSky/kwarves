@@ -50,13 +50,13 @@ function checklist(result) {
   const c = result.candidate;
   const rows = Object.entries(CHECKS).map(([name, check]) => {
     const value = result.checks[name];
-    return `<tr class="ls-${value}"><td class="ls-mark">${MARK[value]}</td><td>${tr(...check.label)}</td>
-      <td class="mini">${check.scenario[0] ? tr(...check.scenario) : ""}</td><td>${check.weight}</td></tr>`;
+    const scenario = check.scenario[0] ? `<span class="mini">${tr("schließt aus", "excludes", "exclut")}: ${tr(...check.scenario)}</span>` : "";
+    return `<li class="ls-${value}"><span class="ls-mark">${MARK[value]}</span><span class="ls-text"><span>${tr(...check.label)} <span class="mini">(${check.weight})</span></span>${scenario}</span></li>`;
   }).join("");
   return `<div class="ls-checklist">
-      <div class="ls-checklist-head"><strong>TIC ${Number(c.tic)}</strong> · ${periodOf(c).toFixed(1)} d · ${radiusOf(c).toFixed(2)} R⊕ · E ${Number(c.evidenceScore || 0).toFixed(1)}
+      <div class="ls-checklist-head"><strong>TIC ${Number(c.tic)}</strong> · ${periodOf(c).toFixed(1)} d · ${radiusOf(c).toFixed(2)} R⊕ · E ${Number(c.evidenceScore || 0).toFixed(1)} · ${result.points}/${result.maxPoints}
         <button class="small-button" type="button" data-select-tic="${Number(c.tic)}">${tr("Im Dashboard auswählen", "Select in dashboard", "Sélectionner")}</button></div>
-      <table><thead><tr><th></th><th>${tr("Prüfung", "Check", "Contrôle")}</th><th>${tr("schließt aus", "excludes", "exclut")}</th><th>${tr("Gewicht", "Weight", "Poids")}</th></tr></thead><tbody>${rows}</tbody></table>
+      <ul class="ls-list">${rows}</ul>
       <p class="mini">✓ ${tr("ausgeschlossen", "excluded", "exclu")} · ✗ ${tr("spricht dagegen", "speaks against", "plaide contre")} · ! ${tr("Zweifel", "doubt", "doute")} · ? ${tr("nicht gemessen (kein Minuspunkt)", "not measured (no penalty)", "non mesuré (sans pénalité)")}</p>
     </div>`;
 }

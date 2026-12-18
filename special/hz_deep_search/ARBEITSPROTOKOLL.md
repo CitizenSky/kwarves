@@ -601,8 +601,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   („nicht neu berechnet“) nicht bestimmt. Gerade diese drei Prüfungen sind im Papier entscheidend. Radialgeschwindigkeits-Archivdaten gibt
   es nur für 19. Die Rangfolge stützt sich deshalb vor allem auf Gaia, Sekundäreinbruch, Tiefe, Datenlücken und
   Helligkeit. Hart ausgeschlossen werden 150: 124 wegen Systematik/Lücke (davon 7 zusätzlich Gaia-Begleiter), 26 nur
-  wegen Gaia-Begleiter (davon einer zusätzlich mit auffälliger RV-Streuung). Kein Kandidat erreicht S.
+  wegen Gaia-Begleiter (davon einer zusätzlich mit auffälliger RV-Streuung). In S landen 11 Kandidaten (11–12 von 22 Punkten), allerdings fast nur über die weichen Prüfungen (Gaia, kein Sekundäreinbruch, Lücken, bekannte Objekte, Tiefe, Helligkeit); die drei entscheidenden Prüfungen sind auch bei ihnen offen. (Korrigiert am 18.12.: zuerst stand hier fälschlich „kein Kandidat erreicht S“.)
 - **Nächste Schritte:** Lichtschwerpunkt (Zentroid) und Form für diese 386 tatsächlich berechnen; Vergleich mit der
   öffentlichen Tier-Liste.
 - **Tests:** `dashboard/tests/longSmallVetting.test.js` (5 Tests); alle 241 Dashboard-Tests bestehen.
 - **Commit:** `Admin: long & small test view after Venner et al. 2026`.
+
+## 2026-12-18 · Admin-Test „Lang & klein“: Darstellung auf dem iPhone, Korrektur
+
+- **Befund (Screenshot Koni):** Auf dem iPhone lief der Kasten rechts über den Rand (Einleitung, Zeile „In D wegen ✗“).
+  Außerdem zeigt die Ansicht 11 Kandidaten in S; im Eintrag oben stand fälschlich, keiner erreiche S (Verteilung des
+  Prototyps falsch gelesen). Korrigiert.
+- **Änderung:** CSS des Kastens: volle Breite mit `box-sizing`, `min-width: 0` und Umbruch langer Wörter. Die
+  Prüfliste ist jetzt eine Liste statt einer Tabelle (Prüfung, Gewicht, darunter das ausgeschlossene Szenario). Auf
+  iPhone-Breite (390 px) geprüft: nichts läuft mehr über den Rand.
+- **Commit:** `Admin long & small: fit on phones; correct work log`.
