@@ -758,3 +758,19 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft:** iPhone-Emulation; mit HZ-Reiter oder HZ-Filter ist TIC 460172517 nicht mehr in der Liste. Keine
   JS-Fehler, alle 244 Dashboard-Tests bestehen.
 - **Commit:** `Dashboard: tier tabs filter the candidate list and vice versa`.
+
+## 2026-12-18 · Pipeline-Tests: „Timeout calling onTaskUpdate“ behoben
+
+- **Befund:** Die Etappe vom 18.12., 13:50 lief erstmals mit allen Survey-Sternen (9.931) bis zu den Dashboard-Tests
+  durch. Alle 237 Tests bestanden, der Lauf endete trotzdem mit Fehler: `Error: [vitest-worker]: Timeout calling
+  "onTaskUpdate"`. Nichts wurde veröffentlicht.
+- **Ursache:** Die Konsistenztests lesen alle Detaildateien synchron. Zwischen den Tests einer Datei gibt Vitest nur
+  Mikrotasks frei, sodass der Worker seine eigenen RPC-Antworten für die ganze Datei nicht verarbeiten kann. Dauert
+  das länger als 60 s (birpc-Standard, nicht einstellbar), schlägt der Timer an. Mit knapp 10.000 Sternen und Last auf
+  dem Mac brauchte `pipelineConsistency.test.js` in der Pipeline etwa 100 s.
+- **Nachweis:** Ein Probetest mit 3 × 25 s synchroner Rechenzeit erzeugt ohne Fix genau diesen Fehler (3 Tests
+  bestanden, 1 Error) und läuft mit Fix sauber. Mit den lokalen Pipeline-Daten trat der Fehler auf diesem Rechner
+  ohne Last nicht auf (74 s).
+- **Änderung:** `dashboard/tests/setup.js` gibt nach jedem Test eine Makrotask-Runde frei
+  (`afterEach(() => new Promise((r) => setImmediate(r)))`). Alle 244 Tests bestehen, auch mit den 9.931 Sternen.
+- **Commit:** `Tests: yield to the event loop after each test (vitest RPC timeout)`.
