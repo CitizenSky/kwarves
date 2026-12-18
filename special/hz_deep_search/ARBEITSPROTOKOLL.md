@@ -652,6 +652,35 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   auf iPhone-Breite geprüft.
 - **Commit:** `Admin long & small: judge per false-positive scenario as in Venner et al. 2026`.
 
+## 2026-12-18 · Vertiefte Validierung TIC 407544108 → LIKELY FALSE POSITIVE
+
+- **Ziel (Vorgabe Koni):** Den S-Kandidaten der Admin-Ansicht „Lang & klein“ (P = 175,83 d, 1,21 R⊕, 3 Ereignisse in
+  S57/S77/S83) unabhängig aus der Original-TESS-Photometrie prüfen. Keine ExoFOP-Freigabe, keine Änderung der
+  öffentlichen Tier-Liste, keine Bestätigung aus lokaler Evidenz; fehlende Daten sind kein Gegenargument.
+- **Vorgehen:** Eigenes Skript `special/deep_validation/deep_validate.py` (11 TESS-SPOC-Lichtkurven). Geprüft wurden
+  Einzelereignisse, SAP/PDCSAP, Qualitätsflags und Lücken, Lichtschwerpunkt und Hintergrund, Faltung und Trapez,
+  gerade/ungerade, Phase 0,5, Rotation und ein Zufallstest der Phase. Dazu kamen die produktive Prüfung `near_gap`,
+  ein Vergleich mit anderen Sternen desselben CCD (`common_mode.py`) und Gaia-DR3-Nachbarn bis 120″ (Gl. 3 von
+  Venner et al.).
+- **Ergebnis: LIKELY FALSE POSITIVE (Systematik an Datenlücken).**
+  - Alle drei Einbrüche liegen unmittelbar vor einer Datenlücke; `near_gap` schlägt bei allen an (Basisrate 23 %,
+    alle drei zufällig ≈ 1,3 %).
+  - Die Dauer t14 = 23,5 h ist für einen Planeten unphysikalisch (maximal ≈ 9,4 h).
+  - In S77 widersprechen sich SAP und PDCSAP (178 gegen 418 ppm), und der Hintergrund steigt im Transitfenster um
+    35σ.
+  - Andere Sterne desselben CCD zeigen zur selben Zeit Einbrüche (bis 47 %).
+  - Ausgeschlossen ist dagegen ein Blend durch aufgelöste Gaia-Nachbarn (alle ≥ 11 mag schwächer). Gaia zeigt keinen
+    Begleiter (RUWE 0,84). Offen bleiben RV, Sekundäreinbruch (keine Daten bei Phase 0,5) und gerade/ungerade (2,6σ,
+    nur ein ungerades Ereignis).
+- **Lücke im Verfahren:** Die Einzelereignisse periodischer Kandidaten werden bisher nicht mit `near_gap` geprüft. Die
+  Pipeline führte `dataGapRisk = LOW`, und die Admin-Ansicht stufte „Systematik“ deshalb als teilweise belegt ein.
+  Vorschlag: `near_gap` auf die Ereignisse periodischer Kandidaten anwenden.
+- **Nicht geändert:** Datenbank, Matrix, Evidenz, öffentliche Tier-Liste, eigene Kacheln. Ob der Kandidat nach „Eher
+  kein Planet“ oder ins Fehlalarm-Archiv kommt, entscheidet Koni.
+- **Dateien:** `special/deep_validation/` (Skripte), `special/deep_validation/TIC_407544108/` (Bericht `BERICHT.md`,
+  `report.json`, `common_mode.json`, Abbildungen).
+- **Commit:** `Deep validation of TIC 407544108: likely false positive (systematics at data gaps)`.
+
 ## 2026-12-18 · Dashboard: Such-Knopf im Menü, Analyse-Knopf repariert
 
 - **Befund (Koni: „bei mir geht kein Suchfenster auf“):** Das Lupen-Symbol im Menü gehörte zum Knopf „Analyse“, der
