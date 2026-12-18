@@ -96,10 +96,17 @@ export function measurements(candidate, detail = {}) {
   const shape = detail?.transitShape;
   m.shape = shape === "U_SHAPE" ? { state: "ok", note: "U-Form" } : shape === "V_SHAPE" ? { state: "fail", note: "V-Form" } : null;
 
+  // events of the periodic signal near a data gap (production near_gap, single_transit_search.periodic_event_gaps)
+  const eventGaps = (candidate?.singleTransitSearch || detail?.singleTransitSearch || {}).periodicEventGaps;
+  const covered = Number(eventGaps?.coveredEvents || 0);
+  const nearGap = Number(eventGaps?.nearGapEvents || 0);
   const gap = detail?.dataGapRisk;
   m.gaps = (flags.includes("NEAR_DATA_GAP") || candidate?.singleTransitSearchStatus === "SYSTEMATICS_ONLY")
     ? { state: "fail", note: "an Datenlücke bzw. nur Systematik" }
-    : gap === "LOW" ? { state: "ok", note: "keine Datenlücke" } : null;
+    : covered && nearGap === covered ? { state: "fail", note: `alle ${covered} Ereignisse an einer Datenlücke` }
+      : covered && nearGap * 2 >= covered ? { state: "doubt", note: `${nearGap} von ${covered} Ereignissen an einer Datenlücke` }
+        : covered ? { state: "ok", note: `${nearGap} von ${covered} Ereignissen an einer Datenlücke` }
+          : gap === "LOW" ? { state: "ok", note: "keine Datenlücke" } : null;
 
   const activity = validations.activity_systematics?.status;
   m.activity = activity === "PASS" ? { state: "ok", note: "Periode ≠ Rotation/TESS-Umlauf" }
