@@ -746,3 +746,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Tests: `main/tests/test_periodic_event_gaps.py` (3) und 2 neue Fälle in
   `dashboard/tests/longSmallVetting.test.js`; alle 244 Dashboard-Tests bestehen.
 - **Commit:** `Single-transit search: check events of the periodic signal for data gaps`.
+
+## 2026-12-18 · Dashboard: Tier-Reiter filtern die Kandidatenliste mit
+
+- **Befund (Koni: „TIC 460172517, ZU_HEISS, P 1,26 d – warum in der HZ gelistet?“):** Der Stern ist laut Daten nicht in
+  der HZ (`hz` ZU_HEISS, 317 S⊕, ≈ 1.075 K) und stand auch nicht in der HZ-Tier-Liste. Der Reiter „in der HZ“ filterte
+  aber nur die Tier-Liste. Die Kandidatenliste darunter zeigte weiter alle, mit TIC 460172517 (E 84) ganz oben.
+- **Änderung (`dashboard/src/main.js`):** Ein Kennzahl-Reiter setzt den passenden Listenfilter (Alle → alle, Alle
+  Prüfungen bestanden → grün, Nachprüfung nötig → Recheck, Vor Nachbeobachtung → SPC-Vorbereitung, in der HZ → HZ).
+  Umgekehrt wählt ein Listenfilter den passenden Reiter. Eigene Reiter setzen die Liste auf „alle“ und bleiben aktiv.
+- **Geprüft:** iPhone-Emulation; mit HZ-Reiter oder HZ-Filter ist TIC 460172517 nicht mehr in der Liste. Keine
+  JS-Fehler, alle 244 Dashboard-Tests bestehen.
+- **Commit:** `Dashboard: tier tabs filter the candidate list and vice versa`.
