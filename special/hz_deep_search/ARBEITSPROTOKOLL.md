@@ -538,3 +538,34 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   nicht verwendet. Für alle anderen Sterne ändert sich nichts. Test
   `main/tests/test_single_transit_empty_products.py`.
 - **Commit:** `Single-transit search: skip light curves without valid data points`.
+
+## 2026-12-18 · Admin-Test „Lang & klein“ nach Venner et al. (2026)
+
+- **Ziel (Vorgabe Koni):** Kandidaten mit langer Periode und kleinem Radius nach dem Papier von Venner et al.
+  (2026, ApJL 997, L38; HD 137010 b, ein Einzeltransit eines erdgroßen Kandidaten um einen K-Zwerg) bewerten. Die
+  Lichtkurve zählt dabei weniger als andere Methoden. Zuerst als Kopie im Admin-Bereich, dann schrittweise prüfen.
+- **Ansatz des Papiers:** Ein Einzeltransit lässt sich statistisch nicht validieren. Stattdessen wird jedes
+  klassische Fehlalarm-Szenario mit der Methode ausgeschlossen, die das kann: Doppelstern auf dem Stern
+  (Radialgeschwindigkeit stabil auf m/s, keine Hipparcos-Gaia-Beschleunigung), Doppelstern im Hintergrund
+  (Lichtschwerpunkt, Aufnahmen, U- statt V-Form), Dreifachsystem (Form plus Begleitergrenzen), Systematik.
+- **Umsetzung (nur Admin, öffentliche Tier-Liste unverändert):** `dashboard/src/logic/longSmallVetting.js` und
+  `dashboard/src/components/adminLongSmall.js`.
+  - **Auswahl:** Periode ≥ 50 d oder Einzel-/Doppeltransit, Radius ≤ 2 R⊕ (386 aktive Kandidaten).
+  - **Prüfungen mit Gewicht** (✓ ausgeschlossen, ✗ spricht dagegen, ! Zweifel, ? nicht gemessen):
+    - Gewicht 3: Radialgeschwindigkeit (DACE-Streuung < 100 m/s ✓, > 1 km/s ✗), Gaia ohne Begleiter,
+      Lichtschwerpunkt.
+    - Gewicht 2: kein Sekundäreinbruch, gerade/ungerade gleich, U-Form, keine Lücke/Systematik, kein bekannter
+      Doppelstern.
+    - Gewicht 1: Tiefe konsistent, hell genug für Nachbeobachtung, Lichtkurve stützt das Signal.
+  - **Stufen:** Ein ✗ in einer harten Prüfung → D. Sonst nach Punkten: S ≥ 11, A ≥ 9, B ≥ 7, C ≥ 5.
+  - **Fehlende Daten** sind „offen“ und kein Minuspunkt.
+  - Die Detaildateien werden erst auf Knopfdruck geladen.
+- **Befund:** Bei allen 386 sind gerade/ungerade („zu wenig Abdeckung“), Transitform („unklar“) und Lichtschwerpunkt
+  („nicht neu berechnet“) nicht bestimmt. Gerade diese drei Prüfungen sind im Papier entscheidend. Radialgeschwindigkeits-Archivdaten gibt
+  es nur für 19. Die Rangfolge stützt sich deshalb vor allem auf Gaia, Sekundäreinbruch, Tiefe, Datenlücken und
+  Helligkeit. Hart ausgeschlossen werden 150: 124 wegen Systematik/Lücke (davon 7 zusätzlich Gaia-Begleiter), 26 nur
+  wegen Gaia-Begleiter (davon einer zusätzlich mit auffälliger RV-Streuung). Kein Kandidat erreicht S.
+- **Nächste Schritte:** Lichtschwerpunkt (Zentroid) und Form für diese 386 tatsächlich berechnen; Vergleich mit der
+  öffentlichen Tier-Liste.
+- **Tests:** `dashboard/tests/longSmallVetting.test.js` (5 Tests); alle 241 Dashboard-Tests bestehen.
+- **Commit:** `Admin: long & small test view after Venner et al. 2026`.
