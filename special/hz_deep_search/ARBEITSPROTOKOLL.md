@@ -616,3 +616,38 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Prüfliste ist jetzt eine Liste statt einer Tabelle (Prüfung, Gewicht, darunter das ausgeschlossene Szenario). Auf
   iPhone-Breite (390 px) geprüft: nichts läuft mehr über den Rand.
 - **Commit:** `Admin long & small: fit on phones; correct work log`.
+
+## 2026-12-18 · Admin-Test „Lang & klein“: Bewertung nach dem Papier (Szenarien statt Punkte)
+
+- **Ziel (Vorgabe Koni):** Die Bewertung eng nach Venner et al. (2026) umbauen. Vorher wurden Punkte über einzelne
+  Prüfungen summiert, und S war erreichbar, obwohl die entscheidenden Prüfungen offen waren. Das Papier vergibt keine
+  Punkte: Ein Einzeltransit ist erst ein Planetenkandidat, wenn **alle** klassischen Fehlalarm-Szenarien
+  ausgeschlossen sind (Abschnitt 3.3).
+- **Neue Logik** (`dashboard/src/logic/longSmallVetting.js`): Pro Szenario gibt es „ausgeschlossen“, „teilweise
+  belegt“, „offen“ (nicht gemessen, kein Minuspunkt) oder „widerlegt“.
+
+  | Szenario | ausgeschlossen, wenn (wie im Papier) | teilweise | widerlegt |
+  |---|---|---|---|
+  | Doppelstern auf dem Stern | RV stabil (≥ 5 Messungen, Streuung < 100 m/s) | Gaia ohne Bahnlösung (RUWE < 1,4), kein Sekundäreinbruch, gerade/ungerade gleich | RV > 1 km/s, Gaia-Bahnlösung oder Doppelstern, Sekundäreinbruch, gerade/ungerade verschieden, bekannter Doppelstern |
+  | Doppelstern im Hintergrund | Lichtschwerpunkt bleibt, U-Form **und** Bildgebung/Nachbarhelligkeit (Gl. 3); Letztere fehlt in unseren Daten | Lichtschwerpunkt oder U-Form | Zentroid-Versatz, V-Form |
+  | Dreifachsystem | Transitform (Gl. 4), Astrometrie ohne Begleiter und RV | Astrometrie oder RV | V-Form, Gaia-Bahnlösung |
+  | Systematik | keine Datenlücke und Periode ≠ Rotation/TESS-Umlauf | eines davon | Einzeltransit nur Systematik bzw. an Lücke, Periode passt zu Rotation/Umlauf |
+
+  Ein erhöhter RUWE ohne Bahnlösung gilt nur als Zweifel, nicht als Widerlegung. Unter „fehlt“ stehen nur die
+  Messungen, die tatsächlich fehlen.
+- **Stufen:** S nur, wenn alle vier Szenarien ausgeschlossen sind (Planetenkandidat im Sinne des Papiers). Sonst
+  A ≥ 3, B ≥ 2, C ≥ 1 ausgeschlossene Szenarien, wobei „teilweise“ halb zählt. Ein widerlegtes Szenario ergibt D.
+  Tiefe, Helligkeit und Lichtkurvensignal fließen nicht mehr ein.
+- **Ergebnis (386 Kandidaten):** S 0, A 0, B 2, C 223, D 161. Pro Szenario:
+  - Doppelstern auf dem Stern: 15 ausgeschlossen, 329 teilweise, 41 widerlegt.
+  - Hintergrund: 383 offen. Bildgebung und Form fehlen, damit ist S derzeit für niemanden erreichbar.
+  - Dreifachsystem: 311 teilweise, 41 widerlegt.
+  - Systematik: 121 teilweise, 124 widerlegt.
+
+  Das ist die ehrliche Aussage im Sinne des Papiers: Für Planetenkandidaten fehlen vor allem Bildgebung bzw.
+  Nachbarhelligkeiten, die Transitform und RV-Daten.
+- **Nächste Schritte:** Gleichung 3 aus Gaia-Nachbarn berechnen, Transitform (tF/tT) und Zentroid aus den
+  Originaldaten auf dem Mac, HGCA-Beschleunigung aus dem Brandt-Katalog.
+- **Tests:** `dashboard/tests/longSmallVetting.test.js` (6 Tests), alle 242 Dashboard-Tests bestehen; Darstellung
+  auf iPhone-Breite geprüft.
+- **Commit:** `Admin long & small: judge per false-positive scenario as in Venner et al. 2026`.
