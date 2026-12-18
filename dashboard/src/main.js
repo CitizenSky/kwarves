@@ -1187,12 +1187,19 @@ document.querySelectorAll("[data-doc-anchor]").forEach((link) => {
   });
 });
 
+// tier tabs and list filters belong together: a KPI tab filters the candidate list, a list filter selects its tab
+// (2026-12-18: with the HZ tab active, the unfiltered list still showed hot candidates at the top)
+const TAB_FILTER = { total: "all", green: "green", yellow: "yellow", spcPrep: "spc-prep", violet: "violet" };
+// "all" selects no tab, so an own tab (favourites, ...) that resets the list to "all" stays selected
+const FILTER_TAB = Object.fromEntries(Object.entries(TAB_FILTER).filter(([, filter]) => filter !== "all").map(([tab, filter]) => [filter, tab]));
+
 const colorFilterControls = setupColorFilterControls({
   root: document, state,
   onChange: () => {
     draw2dMap();
     update3dData();
     renderTable();
+    if (FILTER_TAB[state.colorFilter]) selectTierTab(FILTER_TAB[state.colorFilter]);
   }
 });
 
@@ -1809,7 +1816,11 @@ document.addEventListener("click", (event) => {
   if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
   if (handleAdminLongSmallClick(event)) return;
   const tierTab = event.target.closest("[data-tier-tab]");
-  if (tierTab) { selectTierTab(tierTab.dataset.tierTab); return; }
+  if (tierTab) {
+    selectTierTab(tierTab.dataset.tierTab);
+    colorFilterControls.setFilter(TAB_FILTER[tierTab.dataset.tierTab] || "all");
+    return;
+  }
   const pick = event.target.closest("[data-select-tic]");
   if (pick) {
     const candidate = data.candidates.find((item) => item.tic === Number(pick.dataset.selectTic));
