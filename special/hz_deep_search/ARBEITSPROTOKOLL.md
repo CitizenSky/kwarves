@@ -694,6 +694,32 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Offen:** Die Suche findet nur aktive Kandidaten, nicht die archivierten Fehlalarme und bestätigten Planeten.
 - **Commit:** `Dashboard: search button in the nav; analysis button opens its panel`.
 
+## 2026-12-18 · „Eher kein Planet“ und Fehlalarm-Archiv zusammengelegt
+
+- **Ziel (Vorgabe Koni):** Nur noch eine rote Kategorie. Die eigene Kachel „Eher kein Planet“ (`EIGENE_ZWEIFEL`) und
+  das Fehlalarm-Archiv werden zusammengelegt; der Grund steht jeweils am Kandidaten.
+- **Änderung:**
+  - 18 neue Einträge in `main/data/manual_verdicts.json` (`decidedBy` „Projektprüfung“, 18.12.2026):
+    - 17 bisherige „Eher kein Planet“-Kandidaten mit der Begründung aus der Lichtkurven-Prüfung vom 10.12.
+      („Wiederholte transitsynchrone Hintergrund- oder Zentroidänderungen und ein Widerspruch zwischen SAP und PDCSAP
+      stützen einen instrumentellen oder fremden Ursprung.“): TIC 138008469, 149912916, 166012365, 224309126,
+      233604931, 279216761, 288162518, 312986327, 320502459, 338433089, 340461602, 366592696, 367820832, 376591561,
+      398305344, 441732126, 453514780.
+    - TIC 407544108 mit dem Befund der vertieften Validierung (Systematik an Datenlücken).
+    - Die übrigen 3 der Kachel (229788204, 305466446, 42096782) waren schon archiviert.
+  - Die eigene Kachel `EIGENE_ZWEIFEL` entfällt (`dashboard/src/logic/manualTiles.js`); die 20 Zuordnungen sind aus
+    `dashboard/data/manual-tiles.json` entfernt. Es bleiben drei eigene Kacheln: Favoriten, Warten auf neue Daten, In
+    eigener Prüfung.
+  - Übersetzungen der Begründungen in DE/EN/FR (`dashboard/src/logic/pipelineText.js`).
+  - `main/manual_verdicts.py`: Bei der Sofortanwendung fallen archivierte Fehlalarme jetzt auch aus der
+    Gaia-Begleiterprüfung (`gaia-companion-run.json` und CSV), die Summen werden neu gezählt. Sonst schlug der
+    Konsistenztest an (2 der neuen haben eine Gaia-Bahnlösung). Test `CompanionReviewAfterArchiving`.
+- **Geprüft:** Testweise angewandt: 68 Fehlalarme im Archiv, alle 242 Dashboard-Tests und die Python-Tests bestehen.
+- **Veröffentlichung:** Die Datenänderungen (Übersicht, Detaildateien, Begleiter-Liste) wende ich erst an, wenn die
+  laufende Pipeline-Etappe veröffentlicht hat, damit sie nicht kollidieren. Beim nächsten Matrixlauf übernimmt
+  `merge_candidate_analyses` die Einträge ohnehin in die Datenbank.
+- **Commit:** `Merge own doubts into the false-positive archive (18 verdicts with reasons)`.
+
 ## 2026-12-18 · Pipeline: Ereignisse periodischer Signale auf Datenlücken prüfen
 
 - **Ziel (Vorgabe Koni):** Lücke im Verfahren schließen, die TIC 407544108 sichtbar gemacht hat. Die Einzelereignisse
