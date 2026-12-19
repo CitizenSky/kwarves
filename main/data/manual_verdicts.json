@@ -1492,6 +1492,43 @@
     "gaia_nss_two_body_orbit": 1,
     "gaia_ruwe": 2.85
    }
+  },
+  {
+   "tic": 459928783,
+   "periodDays": 359.160479,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "PDC_ARTEFACT",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Signal ist ein Artefakt der PDC-Korrektur: Die drei Einbrüche von rund 2.200 ppm gibt es nur im PDCSAP-Fluss, der SAP-Fluss ist an allen drei Stellen flach, obwohl kaum Fremdlicht im Messfeld liegt. Die Dauer ist zu lang und uneinheitlich, und alle drei Ereignisse liegen an Datenlücken oder Momentum-Dumps.",
+   "textEn": "Own review by the project owner: not a planet. The signal is an artefact of the PDC correction: the three dips of about 2,200 ppm exist only in the PDCSAP flux, and the SAP flux is flat at all three events although there is hardly any contaminating light in the aperture. The duration is too long and inconsistent, and all three events sit at data gaps or momentum dumps.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le signal est un artefact de la correction PDC : les trois creux d’environ 2 200 ppm n’existent que dans le flux PDCSAP, et le flux SAP est plat aux trois événements alors que l’ouverture ne contient presque pas de lumière parasite. La durée est trop longue et incohérente, et les trois événements se trouvent à des lacunes de données ou à des décharges de moment.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_459928783/BERICHT.md",
+    "pdcsap_depth_ppm": [
+     2470,
+     2045,
+     2168
+    ],
+    "sap_depth_ppm": [
+     5,
+     -524,
+     129
+    ],
+    "sap_err_ppm": [
+     100,
+     188,
+     104
+    ],
+    "crowdsap_min": 0.985,
+    "t14_hours": [
+     9.7,
+     23.0,
+     20.4
+    ],
+    "t14_max_hours": 10.3,
+    "near_gap_or_dump_events": 3
+   }
   }
  ]
 }
