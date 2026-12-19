@@ -1471,6 +1471,27 @@
      418
     ]
    }
+  },
+  {
+   "tic": 276915851,
+   "periodDays": 91.094417,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "ECCENTRIC_ECLIPSING_BINARY",
+   "decidedAt": "2026-12-19",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Exzentrischer Bedeckungsdoppelstern: Die Hauptbedeckung ist rund 18 % tief, das entspricht etwa 3 Jupiterradien, und bei Phase 0,80 liegt in allen vier Epochen ein 3,7 % tiefer Sekundäreinbruch. Gaia DR3 meldet zusätzlich eine Bahnlösung für einen Begleiter.",
+   "textEn": "Own review by the project owner: not a planet. Eccentric eclipsing binary: the primary eclipse is about 18 % deep, about 3 Jupiter radii, and at phase 0.80 a 3.7 % deep secondary eclipse appears in all four epochs. Gaia DR3 also reports an orbital solution for a companion.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Binaire à éclipses excentrique : l’éclipse principale est profonde d’environ 18 %, soit environ 3 rayons de Jupiter, et à la phase 0,80 une éclipse secondaire de 3,7 % apparaît aux quatre époques. Gaia DR3 signale en outre une solution orbitale pour un compagnon.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_276915851/BERICHT.md",
+    "primary_depth": 0.18,
+    "secondary_phase": 0.798,
+    "secondary_depth": 0.037,
+    "secondary_sigma_min": 27,
+    "rp_jupiter": 2.8,
+    "gaia_nss_two_body_orbit": 1,
+    "gaia_ruwe": 2.85
+   }
   }
  ]
 }
