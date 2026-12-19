@@ -972,3 +972,20 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `prf_fit.*`, `gaia_pm.csv`),
   `special/deep_validation/prf_fit.py`.
 - **Commit:** `TOI-2493.01: PRF scene fit, transit on target`.
+
+## 2026-12-20 · TIC 1271145834: falsch positiv (keine Periodizität, Systematik oder Fremdquelle)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 58,0, P = 129,55 d, Tiefe ≈ 3 %).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 42 QLP-Sektoren.
+  - ExoFOP gelesen: kein TOI, kein CTOI, TIC-Kontamination 4,2.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Drei Epochen mit Daten (S14, S23, S52) zeigen keinen Einbruch statt ≈ 30.000 ppm; damit ist die Periode
+    widerlegt, und eine andere Periode ist nicht möglich.
+  - Tiefe und Dauer sind uneinheitlich.
+  - Alle Ereignisse liegen an Lücken oder Momentum-Dumps, der Centroid ist um 21–44σ verschoben.
+  - In S56 zeigen 40 % der Sterne auf demselben CCD einen Einbruch, und das Messfeld ist von Nachbarlicht dominiert.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_1271145834/` (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 1271145834: deep check, false positive`.
