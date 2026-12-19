@@ -989,3 +989,20 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_1271145834/` (`BERICHT.md`, `report.json`, `events.png`).
 - **Commit:** `TIC 1271145834: deep check, false positive`.
+
+## 2026-12-20 · TIC 188835467: falsch positiv (Helligkeitsschwankung statt Transit)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 306,3 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 18 TESS-SPOC-Sektoren.
+  - PDCSAP und SAP direkt an allen erwarteten Haupt- und Sekundärzeiten angesehen.
+  - Gaia DR3 und ExoFOP gelesen: kein TOI, RUWE 1,14, CROWDSAP 0,51.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Die Lichtkurve schwankt in allen Sektoren um ±10–20 ppt mit etwa 2,3 d Periode (Rotationssuche 2,345 d).
+  - Die drei „Transits“ sind Tiefpunkte dieser Schwankung, in SAP und PDCSAP gleich.
+  - Die Dauer ist mit ≈ 22 h zu lang (maximal 12 h), gerade/ungerade unterscheidet sich um 3,6σ, und an den
+    Sekundärzeiten gibt es keinen Einbruch.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (neue Ursache
+  `STELLAR_OR_NEIGHBOUR_VARIABILITY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_188835467/` (`BERICHT.md`, `report.json`, `events.png`, `prim_sek.png`).
+- **Commit:** `TIC 188835467: deep check, false positive (variability)`.

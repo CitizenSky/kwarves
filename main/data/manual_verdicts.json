@@ -1566,6 +1566,29 @@
     "same_ccd_frac_s56": 0.4,
     "tic_contamination_ratio": 4.21
    }
+  },
+  {
+   "tic": 188835467,
+   "periodDays": 306.305,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "STELLAR_OR_NEIGHBOUR_VARIABILITY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Die angeblichen Transits sind Tiefpunkte einer starken Helligkeitsschwankung von 1–2 % mit etwa 2,3 Tagen Periode, die in allen Sektoren in SAP und PDCSAP zu sehen ist. Die Dauer von rund 22 Stunden ist für einen Transit zu lang, und nur etwa die Hälfte des Lichts im Messfeld stammt vom Stern selbst.",
+   "textEn": "Own review by the project owner: not a planet. The supposed transits are minima of a strong brightness variation of 1–2 % with a period of about 2.3 days, seen in SAP and PDCSAP in every sector. The duration of about 22 hours is too long for a transit, and only about half of the light in the aperture comes from the star itself.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Les prétendus transits sont des minima d’une forte variation de luminosité de 1 à 2 % d’une période d’environ 2,3 jours, visible en SAP et en PDCSAP dans tous les secteurs. La durée d’environ 22 heures est trop longue pour un transit, et seule la moitié environ de la lumière de l’ouverture provient de l’étoile elle-même.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_188835467/BERICHT.md",
+    "variability_period_days": 2.345,
+    "variability_amplitude_ppt": [
+     10,
+     20
+    ],
+    "t14_hours": 22.2,
+    "t14_max_hours": 12.1,
+    "odd_even_sigma": 3.6,
+    "crowdsap": 0.51
+   }
   }
  ]
 }
