@@ -908,3 +908,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/deep_validation/TIC_229608594/BERICHT.md` (neuer Abschnitt).
   - `pixel_check.*`, `prf_fit.*`, `gaia_pm.csv`, `neighbours.json`.
 - **Commit:** `TOI-2298.01: pixel and PRF scene fit`.
+
+## 2026-12-20 · TIC 459928783: PDC-Artefakt, wahrscheinlich falsch positiv
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz. TIC 276915851 ist bereits geprüft und wartet
+  auf die Veröffentlichung; TOI-2298.01 wird übersprungen.
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 11 Sektoren.
+  - SAP und PDCSAP direkt verglichen (±2 d um jedes Ereignis, quadratische Basislinie).
+  - CROWDSAP und FLFRCSAP aus den Lichtkurvenköpfen gelesen.
+- **Ergebnis:** **WAHRSCHEINLICH FALSCH POSITIV.**
+  - Die drei Einbrüche (≈ 2.200 ppm) gibt es nur im PDCSAP-Fluss; der SAP-Fluss ist flach (5 ± 100, −524 ± 188,
+    129 ± 104 ppm), obwohl die Verdünnung vernachlässigbar ist (CROWDSAP ≥ 0,985).
+  - Die Dauer ist zu lang und uneinheitlich (9,7–23 h gegen maximal 10,3 h).
+  - Alle drei Ereignisse liegen an Lücken bzw. Momentum-Dumps.
+  - P/3 passt genauso gut.
+- **Dashboard:** noch nicht geändert; die Archivierung als falsch positiv erfolgt erst nach Freigabe durch Koni.
+- **Dateien:** `special/deep_validation/TIC_459928783/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 459928783: deep check, PDC artefact`.
