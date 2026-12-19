@@ -951,3 +951,24 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dashboard:** nichts geändert.
 - **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `report.json`, `events.png`, `gaia.csv`).
 - **Commit:** `TIC 123664207 (TOI-2493.01): deep check, signal plausible`.
+
+## 2026-12-20 · TOI-2493.01: Pixel- und PRF-Prüfung, Transit am Zielstern
+
+- **Ziel (Vorgabe Koni):** den Nachbarstern-Fall für TIC 123664207 klären.
+- **Vorgehen:**
+  - `special/deep_validation/prf_fit.py` auf die SPOC-TPFs von S33, S98 und S107 (drei verschiedene
+    Kamera/CCD-Kombinationen), mit 151 Gaia-Quellen und Fehlern aus Schein-Epochen.
+  - Speckle- und AO-Einträge auf ExoFOP gelesen.
+  - Korrektur in `prf_fit.py`: Es wählt jetzt die vier PRF-Gitterpunkte rund um die Sternposition, auch wenn im
+    Ordner mehr Gitterdateien liegen; fehlen Gitterpunkte, bricht es mit einer klaren Meldung ab.
+- **Ergebnis:** **Transit am Zielstern.**
+  - In allen drei Sektoren erklärt der Zielstern das Differenzbild am besten (Δχ² −49 / −40 / −35, bei einer
+    Streuung von 2–9 in den Schein-Epochen).
+  - Gewichtete Tiefe 1.593 ± 223 ppm (7,1σ).
+  - Der Nachbar bei 106″ zeigt −370 ± 550 ppm statt der nötigen ~7.000 ppm.
+  - Speckle (Gemini/Zorro) schließt Begleiter bis Δ 6,9 mag bei 0,5″ aus.
+  - Offen bleiben die leicht zu lange Dauer und die Masse (RV).
+- **Dashboard:** nichts geändert; der Kandidat bleibt aktiv.
+- **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `prf_fit.*`, `gaia_pm.csv`),
+  `special/deep_validation/prf_fit.py`.
+- **Commit:** `TOI-2493.01: PRF scene fit, transit on target`.
