@@ -932,3 +932,22 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
     ohne diese Änderung auf; er kommt von abweichenden lokalen Lichtkurvendateien.
 - **Dateien:** `special/deep_validation/TIC_459928783/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
 - **Commit:** `TIC 459928783: deep check, PDC artefact`.
+
+## 2026-12-20 · TIC 123664207 = TOI-2493.01: Signal plausibel
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 58,6, P = 79,03 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 7 Sektoren.
+  - ExoFOP gelesen.
+  - Gaia-DR3-Nachbarn mit Gleichung 3 (nötige Bedeckungstiefe) ausgewertet.
+  - Websuche nach einer Periode.
+- **Ergebnis:** **SIGNAL PLAUSIBEL**, nicht bestätigt.
+  - Der Stern ist TOI-2493.01. ExoFOP führt nur einen Einzeltransit aus S33 ohne Periode; das ist unsere Epoche 9.
+  - Drei Transits (S33, S98, S107) legen P = 79,0301 ± 0,0004 d fest.
+  - Die Tiefe ist konsistent und stimmt in SAP und PDCSAP überein; keine Lücken, kein auffälliger Centroid, P/2
+    und P/3 ausgeschlossen, kein Sekundäreinbruch, RUWE 1,18.
+  - Offen: Die Dauer liegt ≈ 2,4σ über dem Maximum für einen zentralen Transit, und Nachbarn in 3–5 Pixeln Abstand
+    sind nicht ausgeschlossen.
+- **Dashboard:** nichts geändert.
+- **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `report.json`, `events.png`, `gaia.csv`).
+- **Commit:** `TIC 123664207 (TOI-2493.01): deep check, signal plausible`.
