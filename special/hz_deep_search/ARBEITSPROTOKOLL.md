@@ -834,3 +834,28 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `special/deep_validation/validate_276915851.py`, `special/deep_validation/TIC_276915851/`
   (`BERICHT.md`, `report.json`, `events.png`).
 - **Commit:** `TIC 276915851: eccentric eclipsing binary, archived as false positive`.
+
+## 2026-12-19 · Ältere QLP-Sektoren werden nicht mehr verworfen
+
+- **Befund (Prüfung TIC 276915851):** Die Neubewertung las nur 8 der 12 lokal vorhandenen QLP-Sektoren. Das Inventar
+  enthielt alle 12; verworfen wurden S15, S16, S41 und S55 mit „Native SPOC columns unavailable“.
+  `reassess_v3.native_flux_column` akzeptiert nur `PDCSAP_FLUX` (SPOC/TESS-SPOC) oder `SYS_RM_FLUX` (neueres
+  QLP-Format). Ältere QLP-Dateien enthalten nur `SAP_FLUX` und das spline-geglättete `KSPSAP_FLUX`. MAST bietet für
+  diese Sektoren keine neueren Versionen an.
+- **Ausmaß** (aktuelle Detaildateien): 2.200 Sterne verloren Sektoren, insgesamt 6.363; davon 6.301 aus altem QLP,
+  224 Sterne in der HZ. Daneben 62 TARS-Dateien (gleiches Spaltenproblem, bleibt verworfen), 49 eleanor-lite-Dateien
+  eines anderen Sterns (zu Recht verworfen), 7 TESS-SPOC-Lesefehler.
+- **Änderung (Vorgabe Koni, Option 1):**
+  - `main/reassess_v3.py` und `main/single_transit_search.py` lesen ältere QLP-Produkte mit `SAP_FLUX`
+    (`is_legacy_qlp`). `KSPSAP_FLUX` bleibt ungenutzt, weil der Spline lange oder tiefe Transits teilweise
+    entfernt.
+  - Für diese Sektoren gibt es keinen SAP/PDCSAP-Vergleich (kein `sap`-Wert), also keine Punkte, die sich selbst
+    bestätigen.
+  - Neuer Hinweis `QLP_LEGACY_SAP_ONLY`; die Fehlermeldung ist jetzt klar formuliert.
+  - Die Bewertungsregeln (`photometry_v3`) sind unverändert.
+- **Geprüft:** Bei TIC 276915851 liest die Neubewertung jetzt alle 12 Sektoren und misst 4 Transits (S16 mit 14 %,
+  SNR 26). Der SAP-Vergleich läuft nur für S56/S77/S83. Neue Tests `main/tests/test_qlp_legacy.py` (3); bestehende
+  Tests zu Photometrie, Neubewertung, Survey und Einzeltransit-Suche bestehen.
+- **Wirksam:** mit der nächsten Neubewertung (jede Etappe bewertet alles neu). Die laufende Etappe vom 19.12., 22:42
+  arbeitet noch mit dem alten Stand.
+- **Commit:** `Reassessment: read legacy QLP sectors with SAP_FLUX instead of dropping them`.

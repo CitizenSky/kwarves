@@ -31,6 +31,13 @@ def native_flux_column(names):
     return 'PDCSAP_FLUX' if 'PDCSAP_FLUX' in names else 'SYS_RM_FLUX' if 'SYS_RM_FLUX' in names else None
 
 
+def is_legacy_qlp(names,name):
+    """Older QLP products (up to about sector 55) carry only SAP_FLUX and the spline-detrended KSPSAP_FLUX.
+    KSPSAP removes part of long or deep transits, so the raw SAP_FLUX is used instead (2026-12-19: 6,301 QLP
+    sectors of 2,200 stars were dropped before). Without a second flux there is no SAP/PDC comparison."""
+    return provider(name)=='QLP' and native_flux_column(names) is None and 'SAP_FLUX' in names
+
+
 def provider(name):
     return 'QLP' if '_qlp_' in name else 'TESS-SPOC' if 'tess-spoc' in name else 'SPOC'
 
@@ -43,16 +50,21 @@ def product_rank(product):
 def load_product(path,tic):
     with fits.open(path,memmap=False) as h:
         if int(h[0].header.get('TICID',-1))!=tic:raise ValueError('Original FITS TIC mismatch')
-        d=h[1].data;names=set(d.names);column=native_flux_column(names)
-        if column is None or not {'TIME','SAP_FLUX','QUALITY'}<=names:raise ValueError('Native SPOC columns unavailable')
+        d=h[1].data;names=set(d.names);legacy=is_legacy_qlp(names,Path(path).name)
+        column='SAP_FLUX' if legacy else native_flux_column(names)
+        if column is None or not {'TIME','SAP_FLUX','QUALITY'}<=names:
+            raise ValueError('No systematics-corrected flux (PDCSAP_FLUX, SYS_RM_FLUX) and no legacy QLP SAP_FLUX')
         t=np.array(d['TIME'],dtype=float);pdc=np.array(d[column],dtype=float);sap=np.array(d['SAP_FLUX'],dtype=float)
         mask=np.isfinite(t)&np.isfinite(pdc)&np.isfinite(sap)&(d['QUALITY']==0)&(pdc>0)&(sap>0)
         t,pdc,sap=t[mask],pdc[mask],sap[mask]
-        time,flux=prepare(t,pdc);st,sf=prepare(t,sap)
-        if not np.array_equal(time,st):raise ValueError('SAP/PDC sampling differs')
-        result={'time':time,'flux':flux,'sap':sf,'sector':int(h[0].header['SECTOR']),
+        time,flux=prepare(t,pdc)
+        if not legacy:
+            st,sf=prepare(t,sap)
+            if not np.array_equal(time,st):raise ValueError('SAP/PDC sampling differs')
+        result={'time':time,'flux':flux,'sector':int(h[0].header['SECTOR']),'legacy_sap_only':legacy,
                 'product':Path(path).name,'provider':provider(Path(path).name),'crowdsap':h[1].header.get('CROWDSAP'),
                 'cadence_seconds':float(np.median(np.diff(time))*86400)}
+        if not legacy:result['sap']=sf  # legacy QLP: one flux only, so no SAP/PDC comparison for this sector
     return result
 
 
@@ -91,6 +103,7 @@ def worker(target,run_path,manifest_hash):
     if errors:result['review_flags'].append('PARTIAL_NATIVE_PRODUCT_COVERAGE')
     # QLP flux is not corrected for the light of neighbour stars: depths can be too shallow.
     if any(p.get('provider')=='QLP' for p in products):result['review_flags'].append('QLP_FLUX_NOT_DILUTION_CORRECTED')
+    if any(p.get('legacy_sap_only') for p in products):result['review_flags'].append('QLP_LEGACY_SAP_ONLY')
     record={'TIC':target['TIC'],'candidate_id':target['id'],'input_gaia_id':target['gaia_id'],
             'input_period':target['best_period'],'input_epoch':target['transit_time'],
             'fingerprint':fingerprint,'manifest_sha256':manifest_hash,'status':'COMPLETE','version':VERSION,

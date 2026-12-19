@@ -48,7 +48,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from earth_similarity import hz_zone, insolation  # noqa: E402
 from photometry_v3 import event, prepare  # noqa: E402
-from reassess_v3 import native_flux_column, product_rank, provider  # noqa: E402
+from reassess_v3 import is_legacy_qlp, native_flux_column, product_rank, provider  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "special" / "single_transits" / "single_transit_results.json"
@@ -127,9 +127,10 @@ def load_product(path: str, tic: int) -> dict:
         if int(hdul[0].header.get("TICID", -1)) != tic:
             raise ValueError("Original FITS TIC mismatch")
         data = hdul[1].data
-        column = native_flux_column(set(data.names))
+        legacy = is_legacy_qlp(set(data.names), Path(path).name)  # older QLP: SAP_FLUX only (reassess_v3)
+        column = "SAP_FLUX" if legacy else native_flux_column(set(data.names))
         if column is None or not {"TIME", "SAP_FLUX", "QUALITY"} <= set(data.names):
-            raise ValueError("Native SPOC columns unavailable")
+            raise ValueError("No systematics-corrected flux (PDCSAP_FLUX, SYS_RM_FLUX) and no legacy QLP SAP_FLUX")
         time = np.array(data["TIME"], float)
         pdc = np.array(data[column], float)
         sap = np.array(data["SAP_FLUX"], float)
@@ -140,11 +141,14 @@ def load_product(path: str, tic: int) -> dict:
         # only upward outliers (flares, cosmic rays) are removed; dips stay untouched
         sigma = _robust_sigma(pdc)
         keep = pdc - np.median(pdc) < 5 * sigma if np.isfinite(sigma) else np.ones(len(pdc), bool)
-        return {"time": time[keep], "flux": pdc[keep], "sap": sap[keep], "sector": int(hdul[0].header["SECTOR"]),
-                "product": Path(path).name, "provider": provider(Path(path).name),
-                "cadence_seconds": float(np.median(np.diff(time)) * 86400),
-                "crowdsap": _header_number(hdul[1].header, "CROWDSAP"),
-                "tessmag": _header_number(hdul[0].header, "TESSMAG")}
+        product = {"time": time[keep], "flux": pdc[keep], "sector": int(hdul[0].header["SECTOR"]),
+                   "product": Path(path).name, "provider": provider(Path(path).name),
+                   "cadence_seconds": float(np.median(np.diff(time)) * 86400),
+                   "crowdsap": _header_number(hdul[1].header, "CROWDSAP"),
+                   "tessmag": _header_number(hdul[0].header, "TESSMAG"), "legacySapOnly": legacy}
+        if not legacy:  # legacy QLP has one flux only: no SAP/PDC comparison
+            product["sap"] = sap[keep]
+        return product
 
 
 def _header_number(header, key: str) -> float | None:
