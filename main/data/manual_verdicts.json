@@ -1529,6 +1529,43 @@
     "t14_max_hours": 10.3,
     "near_gap_or_dump_events": 3
    }
+  },
+  {
+   "tic": 1271145834,
+   "periodDays": 129.5489,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Signal ist kein periodischer Transit: Bei drei Epochen mit Daten fehlt der Einbruch, obwohl er bei rund 3 % Tiefe deutlich sichtbar sein müsste. Alle drei Ereignisse liegen an Datenlücken oder Momentum-Dumps, verschieben den Bildschwerpunkt stark, und in Sektor 56 zeigen viele Sterne auf demselben CCD gleichzeitig einen Einbruch; das Messfeld ist zudem von Nachbarlicht dominiert.",
+   "textEn": "Own review by the project owner: not a planet. The signal is not a periodic transit: at three epochs with data the dip is missing, although at about 3 % depth it would be clearly visible. All three events sit at data gaps or momentum dumps, shift the image centroid strongly, and in sector 56 many stars on the same CCD show a dip at the same time; the aperture is also dominated by light from neighbours.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le signal n’est pas un transit périodique : à trois époques avec des données, le creux est absent, alors qu’avec une profondeur d’environ 3 % il serait nettement visible. Les trois événements se trouvent à des lacunes de données ou à des décharges de moment, déplacent fortement le centroïde de l’image, et dans le secteur 56 de nombreuses étoiles du même CCD montrent un creux au même moment ; l’ouverture est en outre dominée par la lumière des voisines.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_1271145834/BERICHT.md",
+    "missing_dip_epochs": [
+     -9,
+     -7,
+     -1
+    ],
+    "missing_dip_depth_ppm": [
+     4149,
+     -734,
+     4956
+    ],
+    "event_depth_ppm": [
+     27449,
+     37924,
+     40451
+    ],
+    "centroid_sigma": [
+     21,
+     44,
+     26
+    ],
+    "near_gap_events": 3,
+    "same_ccd_frac_s56": 0.4,
+    "tic_contamination_ratio": 4.21
+   }
   }
  ]
 }
