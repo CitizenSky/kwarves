@@ -9,6 +9,7 @@ import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSI
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
 import { selectTierTab } from './components/tierList.js';
+import { loadReferenceCandidates } from './components/completedPlanets.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
@@ -1810,6 +1811,7 @@ setInterval(() => {
 
 // ---- Manual tiles (own markings of the project owner) -------------------------------------------------
 loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
+loadReferenceCandidates();
 
 document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");

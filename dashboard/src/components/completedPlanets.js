@@ -27,3 +27,29 @@ export function renderFalsePositiveArchive() {
   document.getElementById('falsePositiveCount').textContent = rows.length;
   body.innerHTML = rows.map((c) => `<tr><td><button class="small-button" data-tic="${Number(c.tic)}" type="button">TIC ${Number(c.tic)}</button></td><td><span class="pill red">0 · ${escape(falsePositiveReason(c))}</span></td><td>${Number(c.signalPeriodDays ?? c.period).toFixed(4)} d</td></tr>`).join('') || `<tr><td colspan="3">${tr('Keine archivierten Fehlalarme.', 'No archived false positives.', 'Aucun faux positif archivé.')}</td></tr>`;
 }
+
+// Reference candidates (dashboard/data/reference-candidates.json): known TESS candidates the owner keeps as a
+// comparison for other HZ candidates. Shown under the confirmed archive but marked "not confirmed"; the candidate
+// itself stays active with its own evidence.
+let references = null;
+export async function loadReferenceCandidates() {
+  try {
+    const response = await fetch(`./reference-candidates.json?v=${Date.now()}`);
+    references = response.ok ? (await response.json()).candidates || [] : [];
+  } catch { references = []; }
+  renderReferenceCandidates();
+}
+export function renderReferenceCandidates() {
+  const body = document.getElementById('referenceRows');
+  if (!body || !references) return;
+  const byTic = new Map((data.candidates || []).map((c) => [Number(c.tic), c]));
+  document.getElementById('referenceCount').textContent = references.length;
+  body.innerHTML = references.map((r) => {
+    const c = byTic.get(Number(r.tic)) || {};
+    const evidence = c.evidenceScore != null ? Number(c.evidenceScore).toFixed(0) : '–';
+    return `<tr><td><button class="small-button" data-select-tic="${Number(r.tic)}" type="button">${escape(r.name)}</button><br><small>TIC ${Number(r.tic)} · <a href="${escape(r.link)}" target="_blank" rel="noopener noreferrer">ExoFOP</a></small></td>
+      <td><span class="reference-badge">${escape(tr(...r.status))} · E ${evidence}</span></td>
+      <td>${c.period ? Number(c.signalPeriodDays ?? c.period).toFixed(4) + ' d' : '–'}</td></tr>
+      <tr class="reference-reason"><td colspan="3">${escape(tr(...r.reason))}</td></tr>`;
+  }).join('') || `<tr><td colspan="3">${tr('Keine Referenz-Kandidaten.', 'No reference candidates.', 'Aucun candidat de référence.')}</td></tr>`;
+}
