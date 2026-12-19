@@ -884,3 +884,27 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - Der Kandidat bleibt aktiv mit seiner echten Evidenz (61); Matrix und Datenbank sind unverändert.
 - **Geprüft:** alle 244 Dashboard-Tests; Browser: Zählung 1, Auswahl per Klick, keine JS-Fehler.
 - **Commit:** `Dashboard: reference sub-category for known candidates; TOI-2298.01 deep check`.
+
+## 2026-12-20 · TOI-2298.01: Pixel- und PRF-Prüfung
+
+- **Ziel (Vorgabe Koni):** Klären, ob der Transit von TIC 229608594 wirklich vom Zielstern kommt oder von einem
+  Nachbarstern (Blend), vor allem vom Stern bei 19,6″ (ΔRP 4,79).
+- **Vorgehen:**
+  - Differenzbilder aus den SPOC-Target-Pixel-Files (`special/deep_validation/pixel_check.py`).
+  - PRF-Szenenfit mit den offiziellen TESS-PRF-Modellen von MAST (`special/deep_validation/prf_fit.py`): Grundlage
+    sind 107 Gaia-Quellen mit Eigenbewegung; Bildbewegung als eigene Terme.
+  - Fehler aus Schein-Epochen ohne Transit.
+  - Nur gelesen und gerechnet.
+- **Ergebnis:** **offen, eher Zielstern.**
+  - Gewichtete Tiefe am Zielstern 1.578 ± 431 ppm (3,7σ), passend zur Lichtkurve (1.975 ± 94 ppm). Anteil des
+    Nachbarn 337 ± 374 ppm statt der für einen Blend nötigen ~1.975 ppm.
+  - S24 spricht klar für den Zielstern (Δχ² −28,8 bei einer Streuung von 4,2 in den Schein-Epochen).
+  - S56 und S83 (beide Kamera 4, CCD 2) neigen leicht zum Nachbarn, aber nur innerhalb des Rauschens der
+    Schein-Epochen; S51 ist unentschieden.
+  - Der Blend-Verdacht aus dem einfachen Differenzbild ist damit nicht bestätigt, aber auch nicht ausgeschlossen.
+  - Entscheiden kann eine bodengebundene Transitbeobachtung, die 19,6″ trennt.
+- **Dashboard:** nichts geändert; TOI-2298.01 bleibt Referenz-Kandidat (nicht bestätigt).
+- **Dateien:**
+  - `special/deep_validation/TIC_229608594/BERICHT.md` (neuer Abschnitt).
+  - `pixel_check.*`, `prf_fit.*`, `gaia_pm.csv`, `neighbours.json`.
+- **Commit:** `TOI-2298.01: pixel and PRF scene fit`.
