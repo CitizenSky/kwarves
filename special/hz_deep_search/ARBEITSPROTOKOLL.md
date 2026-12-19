@@ -923,6 +923,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - Die Dauer ist zu lang und uneinheitlich (9,7–23 h gegen maximal 10,3 h).
   - Alle drei Ereignisse liegen an Lücken bzw. Momentum-Dumps.
   - P/3 passt genauso gut.
-- **Dashboard:** noch nicht geändert; die Archivierung als falsch positiv erfolgt erst nach Freigabe durch Koni.
+- **Dashboard (Freigabe Koni, 20.12.2026):** als falsch positiv archiviert. Eintrag in `main/data/manual_verdicts.json`
+  mit der Ursache `PDC_ARTEFACT` und Begründung DE/EN/FR; die Übersetzungen stehen in `dashboard/src/logic/pipelineText.js`.
+  Sichtbar wird es mit dem nächsten Matrixlauf der Pipeline.
+- **Geprüft:**
+  - `main/tests/test_manual_verdicts.py`: 4 bestanden.
+  - Dashboard: 243 von 244 Tests bestanden. Der eine Fehler (`keeps dashboard light curves matched`) tritt auch
+    ohne diese Änderung auf; er kommt von abweichenden lokalen Lichtkurvendateien.
 - **Dateien:** `special/deep_validation/TIC_459928783/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
 - **Commit:** `TIC 459928783: deep check, PDC artefact`.
