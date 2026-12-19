@@ -44,7 +44,14 @@ def prf_at(cam, ccd, col, row):
     for f in files:
         h = fits.getheader(f); grid[(h["CCD_CREF"], h["CCD_RREF"])] = fits.getdata(f).astype(float)
     cs, rs = sorted({k[0] for k in grid}), sorted({k[1] for k in grid})
-    (c0, c1), (r0, r1) = cs[:2], rs[:2]
+
+    def bracket(vals, v):
+        lo = [x for x in vals if x <= v]; hi = [x for x in vals if x > v]
+        if lo and hi: return lo[-1], hi[0]
+        return (vals[0], vals[1]) if not lo else (vals[-2], vals[-1])
+    (c0, c1), (r0, r1) = bracket(cs, col), bracket(rs, row)
+    missing = [k for k in ((c0, r0), (c1, r0), (c0, r1), (c1, r1)) if k not in grid]
+    if missing: raise SystemExit(f"PRF grid points missing in {PRFDIR}/cam{cam}_ccd{ccd}: {missing}")
     fc, fr = np.clip((col - c0) / (c1 - c0), 0, 1), np.clip((row - r0) / (r1 - r0), 0, 1)
     img = ((1 - fc) * (1 - fr) * grid[(c0, r0)] + fc * (1 - fr) * grid[(c1, r0)]
            + (1 - fc) * fr * grid[(c0, r1)] + fc * fr * grid[(c1, r1)])

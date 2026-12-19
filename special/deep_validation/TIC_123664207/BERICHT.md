@@ -42,12 +42,61 @@ Periode, und eine Websuche ergab keine Veröffentlichung dazu. Das ist kein Bele
     exzentrische Bahn, ein etwas größerer Stern oder ein Blend.
   - Die Nachbarn in 3–5 Pixeln Abstand sind nur über den Centroid eingeschränkt.
 - **Nächste Schritte:**
-  - Pixel- und PRF-Prüfung der SPOC-TPFs von S33, S98 und S107 (wie bei TOI-2298.01).
+  - Pixel- und PRF-Prüfung: erledigt am 20.12.2026; der Transit liegt am Zielstern (siehe unten).
   - Die Periode von 79,03 d könnte als Hinweis an ExoFOP gehen, aber nur nach Freigabe durch Koni. Es gibt keine
     automatische Freigabe.
 
+## Pixel- und PRF-Prüfung (20.12.2026)
+
+So wurde gerechnet:
+
+- **Methode:** dieselbe wie bei TOI-2298.01, mit `special/deep_validation/prf_fit.py` auf die SPOC-TPFs der drei
+  Transit-Sektoren.
+- **Geometrie:** Die Sektoren liegen auf drei verschiedenen Kamera/CCD-Kombinationen: S33 auf 2/1, S98 auf 2/2,
+  S107 auf 4/4.
+- **Modell:** offizielle TESS-PRF-Modelle von MAST (start_s0004) und 151 Gaia-DR3-Quellen innerhalb 170″ mit
+  Eigenbewegung.
+- **Bildbewegung und Fehler:** Die Bildbewegung ist als eigener Term angepasst; die Fehler stammen aus 31–60
+  Schein-Epochen ohne Transit.
+- **Gemeinsamer Fit:** Zielstern und der Nachbar bei 106,3″ (Gaia DR3 2917842489888373504, ΔRP 1,79). Dieser
+  Nachbar bräuchte nur 0,7 % Bedeckung und ist deshalb der plausibelste Fremdstern.
+- **Δχ²:** χ²(nur Zielstern) − χ²(nur Nachbar). Negative Werte sprechen für den Zielstern.
+
+| Sektor | Kamera/CCD | Tiefe Zielstern | Tiefe Nachbar 106″ (im eigenen Fluss) | Δχ² | Streuung (max.) ohne Transit | beste Einzelquelle |
+|---|---|---|---|---|---|---|
+| S33 | 2/1 | **1.676 ± 329 ppm** | 963 ± 852 ppm | **−48,8** | 2,2 (7,0) | Zielstern |
+| S98 | 2/2 | 1.355 ± 771 ppm | −345 ± 2.384 ppm | **−40,4** | 9,0 (57,8) | Zielstern |
+| S107 | 4/4 | **1.552 ± 331 ppm** | −1.415 ± 755 ppm | **−35,1** | 2,2 (6,4) | Zielstern |
+| **Gewichtet** | | **1.593 ± 223 ppm (7,1σ)** | ≈ −370 ± 550 ppm | | | |
+
+Zur Einordnung:
+
+- **Zielstern:** In allen drei Sektoren erklärt er das Differenzbild am besten. Das gilt nicht nur gegenüber dem
+  Nachbarn bei 106″, sondern gegenüber jeder einzelnen Gaia-Quelle im Bild. In S33 und S107 liegt der Abstand weit
+  außerhalb der Streuung der Schein-Epochen. Die Tiefe von 1.593 ± 223 ppm passt zur Lichtkurve.
+- **Nachbar bei 106″:** Er müsste etwa 7.000 ppm in seinem eigenen Fluss zeigen; gemessen sind etwa
+  −370 ± 550 ppm. Damit ist er ausgeschlossen.
+- **Nachbarn bei 72″ und 98,8″:** Sie wären mit 5 % Bedeckung möglich gewesen, sind in den Einzelquellen-Fits aber
+  in keinem Sektor unter den besten.
+- **Bildränder:** In S98 und S33 bleibt das Szenen-Residuum an einer Bildecke groß, weil dort ein heller Stern nur
+  teilweise im Bild liegt. Das betrifft den Zielstern nicht.
+- **Enge Begleiter:** Was näher als etwa 1″ am Stern liegt, kann der PRF-Fit nicht trennen. ExoFOP hat dafür
+  Speckle-Aufnahmen (Gemini/Zorro, 2023-01-08): kein Begleiter bis Δ 6,89 mag (832 nm) bzw. Δ 5,87 mag (562 nm) bei
+  0,5″. Ein solcher Begleiter bräuchte über 30 % Bedeckung. Außerdem gibt es AO-Aufnahmen (Shane/ShARCS) und
+  Spektren (Keck HIRES, CHIRON, TRES) ohne gemeldete Auffälligkeiten.
+
+### Fazit Pixelprüfung: **TRANSIT AM ZIELSTERN**
+
+Der Nachbarstern-Fall ist damit weitgehend ausgeschlossen. Offen bleiben:
+
+- die etwas zu lange Dauer (≈ 2,4σ);
+- eine Massenbestimmung über die Radialgeschwindigkeit (RV);
+- ein sehr enger, ungetrennter Begleiter unter etwa 0,1″.
+
 Dateien:
 
+- `prf_fit.png` / `prf_fit.json`: drei Reihen je Sektor (Bild, Szenen-Residuum, Differenz/σ mit Modellkonturen).
+- `gaia_pm.csv`: Gaia-Quellen mit Eigenbewegung.
 - `report.json`: Ergebnisse von `deep_check.py`.
 - `events.png`: Einzeltransits und Faltung.
 - `gaia.csv`: Gaia-DR3-Quellen innerhalb 126″.
