@@ -810,3 +810,27 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - Konflikte an `survey-detections.json` können wieder auftreten, wenn der Survey-Workflow während einer Etappe
     veröffentlicht; die Pipeline könnte diese Datei beim Rebase automatisch in ihrer eigenen Version behalten.
   - Die nächste Etappe verarbeitet den neueren Survey-Stand von `main`.
+
+## 2026-12-19 · TIC 276915851: exzentrischer Bedeckungsdoppelstern, archiviert
+
+- **Ziel (Vorgabe Koni):** Prüfen, ob „Signal in Prüfung“ für TIC 276915851 (P = 91,09 d, OPT_HZ_INNEN, 401,84 ly)
+  gerechtfertigt ist oder ob ein Artefakt bzw. Alias vorliegt. Nur lesen und rechnen.
+- **Vorgehen:** `special/deep_validation/validate_276915851.py` auf allen 12 lokalen QLP-Sektoren: Tiefe aus der
+  Faltung und je Transit mit χ², Rp, Sternradius aus TIC und Gaia DR3 (FLAME, GSP-Phot, Stefan-Boltzmann), O−C,
+  Form und Jackknife, Lücken/Rand/Flags, Aliasse P/3–3P, TESS-Artefakt, gerade/ungerade, Phase 0,5, Rotation,
+  Centroid (SAP_X/Y). Zusätzlich die Ereignisse der Einzeltransit-Suche nachgerechnet.
+- **Ergebnis: LIKELY FALSE POSITIVE, exzentrischer Bedeckungsdoppelstern.**
+  - Hauptbedeckung 18,0 %, Rp ≈ 2,8–3,0 R_J.
+  - Sekundäreinbruch bei Phase 0,798 in allen vier Epochen (3,6–3,8 %, 27–46σ).
+  - Gaia DR3: Zweikörper-Bahnlösung (NSS), RUWE 2,85.
+  - Ephemeride stabil (O−C ≤ 1,4 min), kein Alias bei P/2 oder P/3, kein TESS-Artefakt.
+  - P und 2P sind nicht unterscheidbar (nur gerade Epochen beobachtet).
+- **Archiviert:** Eintrag in `main/data/manual_verdicts.json` (Ursache `ECCENTRIC_ECLIPSING_BINARY`), Begründung
+  DE/EN/FR in `dashboard/src/logic/pipelineText.js`. Testweise angewandt: alle 245 Dashboard-Tests bestehen.
+  Veröffentlicht wird nach der laufenden Etappe (seit 19.12., 22:42), deren Neubewertung den Eintrag noch nicht
+  kennt.
+- **Hinweis für die Pipeline:** Für diesen Stern las sie nur 8 der 12 lokal vorhandenen QLP-Sektoren; der Transit in
+  S16 fehlte ihr.
+- **Dateien:** `special/deep_validation/validate_276915851.py`, `special/deep_validation/TIC_276915851/`
+  (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 276915851: eccentric eclipsing binary, archived as false positive`.
