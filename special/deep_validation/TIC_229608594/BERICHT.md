@@ -43,4 +43,91 @@ TESS als Einzeltransit. Unsere Pipeline hat das Signal unabhängig wiedergefunde
 
 - Als **Referenz-Kandidat** im Dashboard geführt (Unterkategorie „Referenz – bekannte Kandidaten, nicht bestätigt“
   unter dem Archiv bestätigter Planeten). Kein bestätigter Planet: Evidenz und Status bleiben unverändert.
-- Offen: Pixelprüfung (TESScut/TPF) für S24 und S56 wegen der Nachbarsterne.
+- Pixel- und PRF-Prüfung (20.12.2026): siehe unten. Ergebnis offen, eher Zielstern; der Verdacht auf einen Blend
+  aus der einfachen Pixelprüfung hält der PRF-Analyse nicht stand, ist aber auch nicht ausgeschlossen.
+
+## Pixel- und PRF-Prüfung (20.12.2026)
+
+Grundlage sind die SPOC-Target-Pixel-Files der vier Transit-Sektoren S24, S51, S56 und S83 (je 11 × 11 Pixel).
+Nur gelesen und gerechnet; Pipeline, Datenbank und Dashboard sind unverändert.
+
+### Schritt 1: Differenzbild (`pixel_check.py`)
+
+Das Differenzbild vergleicht die Pixel vor und nach dem Transit mit den Pixeln im Transit, mit einer linearen
+Basislinie je Pixel.
+
+| Sektor | Befund |
+|---|---|
+| S24 | Schwerpunkt des Differenzbilds nahe am Zielstern, schwach; unentschieden |
+| S51 | Transit am Sektorrand, nur 54 Messpunkte im Transit; nicht verwertbar |
+| S56 | Relative Tiefe im Nachbarpixel 8.158 ± 1.192 ppm, im Zielpixel 1.114 ± 356 ppm (7,3×); Schwerpunkt 0,2 px vom Stern bei 19,6″ |
+| S83 | Durch Bildbewegung (Lagekorrekturen) gestört |
+
+Zwischenergebnis war ein Blend-Verdacht für den Stern bei 19,6″ (Gaia DR3 2267279842189300608, ΔRP 4,79). Die
+Pixel sind aber 21″ groß, deshalb folgte die PRF-Analyse.
+
+### Schritt 2: PRF-Szenenfit (`prf_fit.py`)
+
+So wurde gerechnet:
+
+- **PRF-Modell:** offizielle TESS-PRF-Modelle von MAST (`prf_fitsfiles/start_s0004`, gültig ab Sektor 4). Für jede
+  Kamera und jeden CCD wird zwischen den vier nächsten Gitterpunkten bilinear interpoliert.
+- **Sterne:** alle 107 Gaia-DR3-Quellen innerhalb 170″, mit Eigenbewegung auf die Beobachtungsepoche gerechnet.
+- **Szene außerhalb des Transits:**
+  - Gemeinsame Verschiebung unter einem Pixel.
+  - Freie Flüsse für die hellen Sterne; die schwachen Sterne bilden eine Vorlage mit Gaia-Verhältnissen.
+  - Ein konstanter Hintergrund.
+  - Restabweichung je Sektor 0,3–1 % des hellsten Pixels; keine Spiegelung des PRF nötig.
+- **Differenzbild:** angepasst als Summe aus den PRFs von Zielstern und Nachbar, der Bildbewegung (Ableitungen der
+  Szene nach x und y) und einer Konstanten.
+- **Fehler:** derselbe Fit an 31–39 Schein-Epochen ohne Transit im selben Sektor. Diese Fehler sind 1,5–4-mal
+  größer als die rein statistischen, weil die Systematik dominiert.
+- **Δχ²** ist χ²(nur Zielstern) − χ²(nur Nachbar). Negative Werte sprechen für den Zielstern. Als Maßstab dienen die
+  Streuung und das Maximum desselben Werts in den Schein-Epochen.
+
+In der Tabelle ist die Nachbar-Tiefe auf den Fluss des Zielsterns umgerechnet. Sie zeigt also, wie viel des
+gemessenen Einbruchs vom Nachbarn käme. Bei einem Blend müssten es etwa 1.975 ppm sein.
+
+| Sektor | Tiefe Zielstern | Anteil Nachbar | Δχ² | Streuung (max.) in Schein-Epochen | Bewertung |
+|---|---|---|---|---|---|
+| S24 | **2.273 ± 643 ppm** | −479 ± 482 ppm | **−28,8** | 4,2 (17,2) | klar Zielstern |
+| S51 | 2.137 ± 814 ppm | nicht bestimmbar | −2,1 | 11,0 (29,6) | unentschieden |
+| S56 | 83 ± 1.053 ppm | 1.381 ± 783 ppm | +40,6 | 28,5 (143) | schwach Nachbar, im Rauschen |
+| S83 | −531 ± 1.341 ppm | 1.805 ± 903 ppm | +81,8 | 36,3 (202) | schwach Nachbar, im Rauschen |
+| **Gewichtet** | **1.578 ± 431 ppm (3,7σ)** | **337 ± 374 ppm** | | | eher Zielstern |
+
+Zur Einordnung:
+
+- **Zielstern:** Die gewichtete Tiefe von 1.578 ± 431 ppm passt zur Lichtkurventiefe von 1.975 ± 94 ppm (0,9σ).
+  Die vier Sektoren sind untereinander verträglich (χ² = 6,1 bei 3 Freiheitsgraden).
+- **Nachbar bei 19,6″:** Sein gewichteter Anteil von 337 ± 374 ppm liegt 4,4σ unter den 1.975 ppm, die ein Blend
+  bräuchte. Dieser Ausschluss stützt sich fast nur auf S24. Zudem widersprechen sich die Sektoren beim Nachbarn
+  (χ² = 7,3 bei 2 Freiheitsgraden).
+- **S56 und S83:** Beide liegen auf derselben Kamera und demselben CCD (4/2) mit fast gleicher Geometrie. Ihre
+  Neigung zum Nachbarn liegt innerhalb dessen, was die Schein-Epochen ohne Transit auch zeigen. Die 7,3-fache
+  Nachbarpixel-Tiefe aus Schritt 1 entspricht im PRF-Fit nur etwa 1,4σ.
+- **ExoFOP:** Das TESS-Projekt vermerkt „background contamination in s24“. Im PRF-Fit ist gerade S24 der Sektor,
+  der am klarsten für den Zielstern spricht.
+
+### Fazit Pixelprüfung: **OFFEN, eher Zielstern**
+
+- Die PRF-Analyse bestätigt den Blend-Verdacht aus Schritt 1 nicht. Der einzige Sektor mit klarem Ergebnis (S24)
+  zeigt den Einbruch am Zielstern, deutlich über dem Rauschen der Schein-Epochen.
+- Ganz ausschließen lässt sich der Nachbar bei 19,6″ nicht, weil S56 und S83 leicht zu ihm tendieren und die
+  Sektoren beim Nachbarn nicht zusammenpassen.
+- Entscheiden kann das eine bodengebundene Transitbeobachtung: 19,6″ sind dort leicht getrennt, und der nächste
+  Transit ist berechenbar (P = 146,5778 d). Ebenso könnten künftige TESS-Sektoren mit anderer Kamera oder anderem
+  CCD helfen.
+- Die Statusangabe bleibt unverändert: Referenz-Kandidat, nicht bestätigt.
+
+Dateien:
+
+- `pixel_check.png` / `.json`: Differenzbilder.
+- `prf_fit.png` / `.json`: drei Reihen je Sektor (Bild, Szenen-Residuum, Differenz/σ mit Modellkonturen).
+- `gaia_pm.csv`, `neighbours.json`: Gaia-Quellen.
+
+Aufruf:
+
+```
+python special/deep_validation/prf_fit.py gaia_pm.csv PRF_DIR OUT 2267279837892767488 2267279842189300608 146.5778158 1813.4515151 0.317 TPF...
+```
