@@ -6292,3 +6292,8 @@ tr.darkgreen {
   .project-intro-grid { max-width: 1600px; }
   .project-intro p { max-width: 70ch; }
 }
+
+/* reference candidates under the confirmed archive: clearly not confirmed */
+.reference-title { margin: 12px 0 2px; font-size: 13px; }
+.reference-badge { display: inline-block; padding: 3px 8px; border: 1px dashed #315dba; border-radius: 999px; color: #234a9c; background: #eef2fb; font-size: 12px; font-weight: 700; white-space: normal; }
+.reference-reason td { font-size: 12px; color: var(--muted); white-space: normal; padding-top: 0; }

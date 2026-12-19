@@ -859,3 +859,28 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Wirksam:** mit der nächsten Neubewertung (jede Etappe bewertet alles neu). Die laufende Etappe vom 19.12., 22:42
   arbeitet noch mit dem alten Stand.
 - **Commit:** `Reassessment: read legacy QLP sectors with SAP_FLUX instead of dropping them`.
+
+## 2026-12-19 · TIC 229608594 = TOI-2298.01: geprüft, als Referenz-Kandidat geführt
+
+- **Prüfung (Vorgabe Koni):** Vertiefte Prüfung mit dem neuen allgemeinen Skript `special/deep_validation/deep_check.py`
+  (40 SPOC-Sektoren). Ergebnis **SIGNAL PLAUSIBLE**:
+  - In allen 4 Epochen mit Daten gibt es einen Transit (S24, S51, S56, S83).
+  - P = 146,5778 ± 0,0006 d, Aliasse P/2, P/3 und 2P ausgeschlossen.
+  - Dauer passt zu einem fast zentralen Transit um diesen Stern; kein Sekundäreinbruch, kein Unterschied
+    gerade/ungerade, kein Gaia-Begleiter.
+  - Offen: ein Blend durch Nachbarsterne innerhalb von 1–3 Pixeln (Gleichung 3 schließt sie nicht aus; Centroid
+    uneinheitlich).
+  - Bericht: `special/deep_validation/TIC_229608594/`.
+- **Katalog:** Der Stern ist TOI-2298.01 (PC, seit 2020, Planet Hunters TESS, Einzeltransit). Der NASA-Katalog nennt
+  keine Periode, deshalb stand im Dashboard „Bekanntes System; lokales Signal nicht zugeordnet“. Auf ExoFOP steht eine
+  Nutzerperiode von 146,5821 ± 0,0013 d (2022-11-18). Unsere Periode ist also eine unabhängige Bestätigung, kein
+  eigener Fund. Notiz des TESS-Teams (2026-11-02): „background contamination in s24“. Laut Websuche nennt
+  arXiv:2611.03019 ebenfalls 146,578 d (nicht selbst gelesen).
+- **Dashboard (Vorgabe Koni):** Koni wollte ihn als Referenz in die Kachel „Bestätigt“ verschieben. Als bestätigten
+  Planeten habe ich ihn dort nicht eingetragen (Projektregel: Kandidaten sind keine Bestätigungen). Umgesetzt ist
+  stattdessen eine Unterkategorie in derselben Kachel: „Referenz – bekannte Kandidaten, nicht bestätigt“.
+  - Daten: `dashboard/data/reference-candidates.json` (Name, Status, Begründung DE/EN/FR, ExoFOP-Link, Bericht).
+  - Anzeige: blaue gestrichelte Marke „TOI-Kandidat, nicht bestätigt · E“, Begründung, Klick wählt den Kandidaten aus.
+  - Der Kandidat bleibt aktiv mit seiner echten Evidenz (61); Matrix und Datenbank sind unverändert.
+- **Geprüft:** alle 244 Dashboard-Tests; Browser: Zählung 1, Auswahl per Klick, keine JS-Fehler.
+- **Commit:** `Dashboard: reference sub-category for known candidates; TOI-2298.01 deep check`.
