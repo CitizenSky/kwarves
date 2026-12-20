@@ -1255,3 +1255,88 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/plato/plato_hz_targets.py`, `plato_hz_targets.json`, `special/plato/README.md`.
   - `dashboard/data/hz-deep-search/plato-targets.json`.
   - `dashboard/src/components/adminPlatoTargets.js`, Test `adminPlatoTargets.test.js`.
+
+## 2026-12-16 · Survey-Import abgeschlossen; Pipeline-Abbruch in der Einzeltransit-Suche
+
+(Nachgetragen am 18.12.; der Eintrag lag bisher nur im geschlossenen PR #65.)
+
+- **Survey-Import:** Die letzten 601 Signale kamen in zwei Etappen (500 und 101; Schleife mit
+  `--apply --max 500`, Abbruch bei einem anderen laufenden Import oder unter 8 GB freiem Platz). Damit sind alle
+  **4 194** Survey-Signale aus dem Probelauf vom 15.12. in `candidates_v2`, ohne Duplikate (9 931 Einträge für
+  9 931 Sterne). Die Pipeline-Etappe lief zur selben Zeit und übernahm 84 Sterne meiner Etappe. Der
+  `.part`-Download-Konflikt kostete dank `not_yet_present` keine Sterne. Am 15.12. hatte meine manuelle
+  Import-Schleife parallel zur Pipeline zu den 1 076 Duplikaten beigetragen (siehe oben).
+- **Pipeline-Etappe 16.12. (Lauf `20261216_200200`):** Stufen 1–11 PASS. Abbruch in Stufe 12
+  `single_transit_search.py` bei Stern 2 392/9 512 mit `IndexError`, nichts veröffentlicht.
+  - **Ursache:** TIC 90668946 hat für Sektor 85 eine QLP-Lichtkurve, in der alle Aufnahmen als fehlerhaft markiert
+    sind. `_data_span` griff auf `time[0]` einer leeren Lichtkurve zu.
+  - **Behoben durch PR #64** (`Single-transit search: skip light curves without valid data points`), gemergt. Mein
+    gleichwertiger Fix (PR #65) ist überholt und geschlossen.
+  - **Vorab-Lauf mit Fix:** Stufe 12 über die übrigen 7 121 Sterne lief ohne Absturz. Betroffen sind 4 Sterne mit je
+    einem leeren Sektor (90668946, 95372084, 350522850, 431481290).
+- **Tests auf dem Mac:** `python -m unittest discover -s main/tests -p "test_*.py"`: 263 Tests bestanden,
+  12 übersprungen (fehlende Pakete in `tess`; `pytest` ist dort nicht installiert).
+- **Nebenbefund (nicht untersucht):** `sektorliste_nachtragen.py` meldete 3 405 Fehlschläge bei 170 Nachträgen.
+
+## 2026-12-18 · Erste Etappe mit allen Survey-Sternen: Stufen PASS, noch nicht veröffentlicht
+
+- **Etappe 13:50 (Lauf `20261218_142728`):**
+  - **Import:** Es war nichts mehr zu übernehmen. 0 Signale übernommen, 8 167 ausgelassen: 7 878 schon in der
+    Matrix, 136 bekannte Planeten, 112 TOIs, 41 bekannte Fehlalarme.
+  - **Neubewertung:** Alle 19 Stufen PASS, `reassess_v3` 9 873/9 873 ohne Fehler. Auch die Zusatzanalysen liefen
+    durch (Gaia-Astrometrie, Gaia-Begleiter, Matrix und Dashboard, bis 20:56).
+  - **Dashboard-Tests:** Alle 237 bestanden, aber vitest brach mit `Timeout calling "onTaskUpdate"` ab. Deshalb
+    wurde nichts veröffentlicht. Die Ursache ist im Eintrag oben beschrieben, behoben mit PR #73.
+- **Versuch `fortsetzen` (21:01–21:28), gescheitert:** Ich habe `kwarves_pipeline.sh fortsetzen <Survey-SHA>`
+  gestartet, um den fertigen Lauf ohne neue Neubewertung zu veröffentlichen. Die Zusatzanalysen brachen in „Matrix
+  und Dashboard“ ab: `refusing to publish with 4629 failed TICs` (`Missing or stale measured light curve`).
+  - **Ursache:** Der Schritt „Code aktualisieren“ legt auch im Modus `fortsetzen` alle geänderten Dateien per
+    `git stash` beiseite. Darunter sind die Ergebnisse des Laufs, die `fortsetzen` weiterverwenden soll:
+    `native-lightcurves.json`, `reassessment-v3-run.json`, `single_transit_results.json`,
+    `tic_stellar_parameters.json` und weitere. Die Lichtkurven-Dateien selbst (Daten-Branch) blieben neu, die
+    Übersicht dazu war wieder alt.
+  - **Folge:** `fortsetzen` funktioniert nur, wenn der abgebrochene Lauf nichts in versionierte Dateien geschrieben
+    hat. Die Ergebnisse liegen in `git stash` (`Pipeline-Reste vor etappe 2026-12-18_1350` und
+    `… vor fortsetzen 2026-12-18_2101`) und sind nicht verloren.
+  - **Vorschlag (nicht umgesetzt):** In `kwarves_pipeline.sh` bei `fortsetzen` nach `git pull` die Laufergebnisse
+    aus dem Stash zurückholen (`git checkout stash@{0} -- <Dateien>`), oder dort gar nicht stashen und nur
+    `git pull --rebase --autostash` verwenden.
+- **Nachtrag:** Das Skript wurde danach angepasst (nicht von mir). `fortsetzen` holt die Laufergebnisse nach dem
+  Stash zurück; das Log meldet „Ergebnisse des letzten Laufs wiederhergestellt“. Die stündliche Etappe um 21:58 wurde
+  übersprungen, weil ein anderer Lauf die Sperre hielt.
+- **Zweiter `fortsetzen`-Lauf (22:42–23:43, gestartet in einer anderen Sitzung):**
+  - Zusatzanalysen fertig um 23:35, Dashboard-Tests: 245/245 bestanden, 35 Dateien, kein Timeout mehr (PR #73
+    wirkt).
+  - Daten-Branch veröffentlicht: `dashboard-data` 82c9d123d2f9, 19 313 Dateien geändert.
+  - **Push auf main fehlgeschlagen:** Drei Versuche `git pull --rebase origin main` scheiterten an einem Konflikt in
+    `dashboard/survey-detections.json`. Der Survey-Workflow hatte die Datei um 22:23 UTC neu veröffentlicht
+    (`Publish K-dwarf survey detections`). Der Survey-Stand ist deshalb noch nicht als erledigt vermerkt.
+  - Um 23:43:49 hat eine andere Sitzung den Commit lokal auf origin/main (`16dd8cffb`) umgesetzt, noch nicht
+    gepusht. Dabei blieb die Pipeline-Fassung von `survey-detections.json` (surveyGenerated 12:58 UTC, 247
+    CANDIDATE) statt der neueren vom Survey-Workflow (22:15 UTC, 578 CANDIDATE). Das vor dem Push prüfen.
+- **Vorschlag:** Bei einem Konflikt nur in `dashboard/survey-detections.json` im Veröffentlichungsschritt die
+  Fassung von origin/main nehmen. Diese Datei schreibt der Survey-Workflow; die nächste Etappe übernimmt sie ohnehin.
+- **Merke:** Nach einem Abbruch in den Dashboard-Tests geht `fortsetzen` jetzt. Vor dem Veröffentlichen kann der
+  Survey-Workflow `survey-detections.json` auf main ändern.
+
+## 2026-12-20 · Pipeline: Push-Konflikt mit dem Survey-Workflow wird automatisch gelöst
+
+- **Befund:** Die Etappe vom 20.12., 12:26, lief vollständig durch: 262/262 Dashboard-Tests bestanden, Daten-Branch
+  `d827303a27dd` veröffentlicht. Der Push auf main scheiterte wie am 18.12. an einem Konflikt in
+  `dashboard/survey-detections.json`, weil der Survey-Workflow die Datei um 13:44 neu veröffentlicht hatte. Danach
+  stand im Repo-Ordner ein halb fertiger Rebase. Die Etappen um 20:30, 21:32 und 22:35 brachen deshalb schon beim
+  `git pull` ab.
+- **Änderung in `/Users/koni/astro_projects/bin/kwarves_pipeline.sh`** (nicht im Repo; Sicherung
+  `kwarves_pipeline.sh.bak-2026-12-20`):
+  - Neue Funktion `survey_konflikt_loesen`. Betrifft ein Rebase-Konflikt beim Veröffentlichen **nur**
+    `dashboard/survey-detections.json`, nimmt sie die Fassung von origin/main, also die neuere des Survey-Workflows,
+    und setzt den Rebase fort. Bei jedem anderen Konflikt wird der Rebase abgebrochen und die Etappe endet mit
+    „Push auf main fehlgeschlagen“.
+  - Nach der Push-Schleife wird ein noch offener Rebase immer abgebrochen. So bleibt der Repo-Ordner für die nächste
+    Etappe ziehbar.
+- **Geprüft:** `zsh -n` fehlerfrei. Simulation mit einem lokalen Bare-Remote und denselben Funktionen und
+  Push-Zeilen aus dem Skript:
+  - Konflikt nur in `survey-detections.json`: Der Commit wird gepusht, die Survey-Fassung bleibt.
+  - Konflikt zusätzlich in einer anderen Datei: Abbruch, nichts gepusht, kein offener Rebase.
+- **Offen:** Den hängenden Rebase der Etappe 12:26 im Repo-Ordner von Hand abschließen. Das automatische Lösen und
+  Pushen war mir nicht erlaubt.
