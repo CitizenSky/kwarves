@@ -1191,3 +1191,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dateien:** `special/deep_validation/TIC_233055406/`, `TIC_610481/`, `TIC_233509325/`, `main/data/manual_verdicts.json`,
   `dashboard/src/logic/pipelineText.js`.
 - **Commit:** `HZ B tier: archive three weak candidates`.
+
+## 2026-12-20 · TIC 272747439: PRF-Prüfung, offen
+
+- **Vorgehen:** PRF-Szenenfit für S16 (SPOC-TPF, direkt über den Dateinamen geladen, weil die MAST-Suche abbrach)
+  und S77 (TESS-SPOC-TPF).
+- **Ergebnis:** **offen, schwach.**
+  - S83 ist ein Artefakt (Lücke, Momentum-Dumps, SAP −830 ppm).
+  - S16 zeigt im Differenzbild am Zielstern keinen Einbruch (−52 ± 681 ppm gegen 1.209 ppm in der Lichtkurve).
+  - S77 ist zu verrauscht; in S40 fehlt der Einbruch.
+- **Einordnung:** Der Kandidat bleibt aktiv (B); die PRF-Prüfung steht als `open` in `method-checks.json`. Kein Urteil.
+- **Dateien:** `special/deep_validation/TIC_272747439/`.
