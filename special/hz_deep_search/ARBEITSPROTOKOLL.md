@@ -1006,3 +1006,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `STELLAR_OR_NEIGHBOUR_VARIABILITY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_188835467/` (`BERICHT.md`, `report.json`, `events.png`, `prim_sek.png`).
 - **Commit:** `TIC 188835467: deep check, false positive (variability)`.
+
+## 2026-12-20 · TIC 288509404: Signal nicht belegt
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 305,4 d, Rp ≈ 1,8 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 26 Sektoren.
+  - SAP und PDCSAP an allen fünf Epochen direkt angesehen.
+  - ExoFOP gelesen: kein TOI, Fremdlicht 0,2 %.
+- **Ergebnis:** **SIGNAL NICHT BELEGT** (eher kein Planet).
+  - Die Zeitpunkte weichen um +64 / −86 / +182 / +119 min von einer festen Periode ab (bis 7,6σ); Tiefe (χ² 69
+    bei 4 Freiheitsgraden) und Dauer (3,5–14 h) sind uneinheitlich.
+  - E0 und E5 liegen an Lücken und fehlen im SAP-Fluss.
+  - Zur Epoche E6 gibt es keine Daten; das zählt nicht als Gegenbeleg.
+  - Ein kleiner Planet ist nicht ausgeschlossen, aber nicht belegt.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache `SIGNAL_NOT_ESTABLISHED`,
+  wie bei TIC 42096782), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_288509404/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 288509404: deep check, signal not established`.

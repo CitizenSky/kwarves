@@ -1589,6 +1589,47 @@
     "odd_even_sigma": 3.6,
     "crowdsap": 0.51
    }
+  },
+  {
+   "tic": 288509404,
+   "periodDays": 305.4243,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die vier Ereignisse ergeben keinen einheitlichen Transit: Ihre Zeitpunkte weichen um bis zu drei Stunden von einer festen Periode ab, und Tiefe und Dauer unterscheiden sich stark. Zwei der Ereignisse liegen an Datenlücken und fehlen im unkorrigierten SAP-Fluss.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The four events do not form one consistent transit: their times deviate by up to three hours from a fixed period, and depth and duration differ strongly. Two of the events sit at data gaps and are missing in the uncorrected SAP flux.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les quatre événements ne forment pas un transit cohérent : leurs instants s’écartent jusqu’à trois heures d’une période fixe, et la profondeur et la durée diffèrent fortement. Deux des événements se trouvent à des lacunes de données et sont absents du flux SAP non corrigé.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_288509404/BERICHT.md",
+    "oc_minutes": [
+     63.5,
+     -86.3,
+     182.3,
+     119.3
+    ],
+    "oc_sigma_max": 7.6,
+    "depth_ppm": [
+     869,
+     332,
+     1061,
+     545
+    ],
+    "depth_chi2_dof": [
+     69.2,
+     4
+    ],
+    "t14_hours": [
+     8.6,
+     3.5,
+     14.0,
+     12.2
+    ],
+    "sap_missing_events": [
+     0,
+     5
+    ]
+   }
   }
  ]
 }
