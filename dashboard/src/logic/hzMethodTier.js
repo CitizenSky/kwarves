@@ -5,7 +5,8 @@
 //   background binary    - pixel/PRF analysis and high-resolution imaging; a quiet centroid counts half
 //   hierarchical triple  - astrometry, radial velocities and imaging (companion limits)
 //   systematics          - the light-curve pre-vetting (special/deep_validation/batch_vet.py)
-// S only when all four are excluded; partial evidence counts half; a refuted scenario or a flagged pre-vetting → D.
+// S only when all four are excluded; partial evidence counts half; a refuted scenario or a flagged pre-vetting → D;
+// a pre-vetting with exactly one soft flag ("review") moves one tier down.
 // The evidence score (mostly light curve) only orders candidates within a tier. Ordering aid, not evidence:
 // evidence, colour and status of the pipeline stay unchanged. Missing data never refute.
 import { measurements } from './longSmallVetting.js';
@@ -17,7 +18,9 @@ export const HZ_SCENARIOS = {
   systematics: ["Instrumenteneffekt / Systematik", "Instrumental systematics", "Systématique instrumentale"],
 };
 
-const LC_SYSTEMATICS = ["SAP_DEFICIT", "COMMON_MODE", "MISSING_DIP", "TIMING", "GAPS", "ROTATION"];
+// hard light-curve flags refute the systematics scenario; soft ones (gaps, rotation) alone leave it open
+const LC_SYSTEMATICS_HARD = ["SAP_DEFICIT", "COMMON_MODE", "MISSING_DIP", "TIMING"];
+const LC_SYSTEMATICS_SOFT = ["GAPS", "ROTATION"];
 const usable = (x) => (x && (x.state === "ok" || x.state === "fail") ? x : null);
 
 // measurements from the detail file plus the light-curve pre-vetting (vet) and manual method checks (manual)
@@ -33,10 +36,12 @@ export function hzMeasurements(candidate, detail = {}, vet = null, manual = null
   m.centroidLc = flags.includes("CENTROID") ? { state: "fail", note: "Lichtschwerpunkt wandert (> 10σ)" }
     : Number.isFinite(centroid) && centroid < 5 ? { state: "ok", note: `Lichtschwerpunkt ≤ ${centroid.toFixed(1)}σ` } : null;
   m.oddEvenLc = flags.includes("ODD_EVEN") ? { state: "fail", note: "gerade/ungerade verschieden" } : null;
-  const lcFail = flags.filter((f) => LC_SYSTEMATICS.includes(f));
+  const lcHard = flags.filter((f) => LC_SYSTEMATICS_HARD.includes(f));
+  const lcSoft = flags.filter((f) => LC_SYSTEMATICS_SOFT.includes(f));
   m.lcSystematics = !vet || vet.status === "NICHT_PRUEFBAR" ? null
-    : lcFail.length ? { state: "fail", note: `Vorprüfung: ${lcFail.join(", ")}` }
-      : { state: "ok", note: "Vorprüfung ohne Systematik-Warnzeichen" };
+    : lcHard.length || vet.status === "AUFFAELLIG" && lcSoft.length ? { state: "fail", note: `Vorprüfung: ${[...lcHard, ...lcSoft].join(", ")}` }
+      : lcSoft.length ? { state: "doubt", note: `Vorprüfung: ${lcSoft.join(", ")}` }
+        : { state: "ok", note: "Vorprüfung ohne Systematik-Warnzeichen" };
   return m;
 }
 
@@ -51,8 +56,8 @@ function scenario(refuting, required, partialFrom) {
 
 export function hzScenarios(candidate, detail = {}, vet = null, manual = null) {
   const m = hzMeasurements(candidate, detail, vet, manual);
-  // without a pre-vetting the production gap check stands in for the systematics test
-  const systematics = m.lcSystematics || m.gaps;
+  // without a pre-vetting the production gap check can refute or support in part, never exclude alone
+  const lcRun = Boolean(vet && vet.status !== "NICHT_PRUEFBAR");
   return {
     onTargetBinary: scenario([m.rv, m.astrometry, m.secondary, m.oddEvenLc, m.known],
       [[m.rv, "Radialgeschwindigkeiten"]], [m.astrometry, m.secondary]),
@@ -61,7 +66,9 @@ export function hzScenarios(candidate, detail = {}, vet = null, manual = null) {
     hierarchicalTriple: scenario([m.astrometry, m.imaging],
       [[m.astrometry, "Astrometrie ohne Begleiter"], [m.rv, "Radialgeschwindigkeiten"], [m.imaging, "hochauflösende Aufnahmen"]],
       [m.astrometry, m.rv, m.imaging]),
-    systematics: scenario([systematics], [[systematics, "Lichtkurven-Vorprüfung"]], []),
+    systematics: lcRun
+      ? scenario([m.lcSystematics], [[m.lcSystematics, "Lichtkurven-Vorprüfung"]], [])
+      : scenario([m.gaps], [[null, "Lichtkurven-Vorprüfung"]], [m.gaps]),
   };
 }
 
@@ -71,6 +78,8 @@ export function hzMethodTier(scenarios, vet = null) {
   const partial = states.filter((s) => s === "partial").length;
   const refuted = states.includes("refuted") || vet?.status === "AUFFAELLIG";
   const score = excluded + partial / 2;
-  const tier = refuted ? "D" : excluded === states.length ? "S" : score >= 3 ? "A" : score >= 2 ? "B" : score >= 1 ? "C" : "D";
+  const order = ["S", "A", "B", "C", "D"];
+  let tier = refuted ? "D" : excluded === states.length ? "S" : score >= 3 ? "A" : score >= 2 ? "B" : score >= 1 ? "C" : "D";
+  if (vet?.status === "PRUEFEN") tier = order[Math.min(order.indexOf(tier) + 1, order.length - 1)];
   return { tier, excluded, partial, refuted, score };
 }

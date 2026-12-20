@@ -1077,3 +1077,56 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_47006970/` (`BERICHT.md`, `report.json`, `events.png`).
 - **Commit:** `TIC 47006970: deep check, false positive (bright neighbour)`.
+
+## 2026-12-20 · Automatische Vorprüfung aller HZ-Kandidaten und HZ-Stufe nach unabhängigen Methoden
+
+- **Ziel (Vorgabe Koni):**
+  - Nicht mehr jeden HZ-Kandidaten von Hand prüfen; von zehn Handprüfungen hielten acht nicht.
+  - Danach die Tier-Liste neu einordnen.
+  - Vorgabe dazu: HZ-Kandidaten stärker mit anderen Methoden als der Lichtkurve bewerten, weil die Lichtkurve bei
+    kleinen Planeten in der HZ wenig aussagt.
+- **Vorgehen:**
+  - **Vorprüfung:** `special/deep_validation/batch_vet.py` lässt `deep_check.py` für alle 996 aktiven HZ-Kandidaten
+    laufen (parallel, wieder aufsetzbar, nur lesend). Die Ergebnisse liegen unter
+    `/Volumes/Astro/reports/hz_batch_vet/2026-12-20/`, das Fremdlicht stammt aus dem TIC bei MAST.
+  - **Harte Warnzeichen:** SAP-Defizit, Fremdlicht, fehlender Einbruch, Zeitversatz, CCD-Systematik, Centroid.
+  - **Weiche Warnzeichen:** Lücken, Dauer, Tiefe, gerade/ungerade, Rotation, weniger als zwei Ereignisse.
+  - **Herkunft der Regeln:** die Handprüfungen vom 18.–20.12. Fehlende Daten erzeugen kein Warnzeichen.
+  - **Kontrolle:** Alle 9 bekannten Falsch-Positive sind „auffällig“, TOI-2493.01 ist „sauber“, TOI-2298.01 „prüfen“.
+  - **Datenquellen:** `deep_check.py` liest jetzt auch den Lightkurve-Cache auf „Astro“ (nur `_lc`/`_llc`). Damit
+    sind 68 der zunächst 70 Kandidaten ohne lokale Lichtkurven prüfbar.
+  - **HZ-Stufe:** `dashboard/src/logic/hzMethodTier.js`, nach Venner et al. 2026, je Fehlalarm-Szenario die passende
+    Methode:
+    - Doppelstern auf dem Stern: Radialgeschwindigkeit; Astrometrie zählt halb.
+    - Hintergrund: PRF und Aufnahmen; Lichtschwerpunkt zählt halb.
+    - Dreifachsystem: Astrometrie, Radialgeschwindigkeit, Aufnahmen.
+    - Systematik: Lichtkurven-Vorprüfung.
+  - **Einstufung:** S nur, wenn alle vier Szenarien ausgeschlossen sind; teilweise zählt halb. Ein widerlegtes
+    Szenario oder eine auffällige Vorprüfung führt zu D, ein weiches Warnzeichen zu einer Stufe tiefer. Eine saubere
+    Lichtkurve allein reicht höchstens für B.
+  - **Handprüfungen** stehen in `dashboard/data/hz-deep-search/method-checks.json` (TOI-2493.01: PRF und Speckle ok).
+  - **Tier-Liste:** übernimmt die HZ-Stufe; die Evidenz ordnet nur innerhalb der Stufe. Evidenz, Farbe, Score,
+    Datenbank und `candidates-summary.json` sind unverändert.
+- **Ergebnis:**
+  - Vorprüfung: 8 sauber, 221 prüfen, 765 auffällig, 2 nicht prüfbar (Fit-Startwert außerhalb der Grenzen).
+  - HZ-Stufen: S 0, A 1 (TOI-2493.01), B 6, C 189, D 800.
+  - B: TIC 272747439, 201493744, 370716860, 233509325, 233055406, 610481.
+  - Unabhängige Methoden: Radialgeschwindigkeiten gibt es nur für 11 HZ-Kandidaten, Aufnahmen und PRF bisher nur aus
+    der Handprüfung. Deshalb ist S leer.
+  - TIC 244178536 (Frage Koni, „war der nicht FP?“): nicht archiviert, Kachel „Eigene Prüfung“; Vorprüfung
+    auffällig (SAP-Defizit 4,3σ, Zeitversatz 4,7σ, alle Ereignisse an Momentum-Dumps, Dauer 14,8 h gegen 9,5 h),
+    deshalb jetzt D.
+- **Dateien:**
+  - `special/deep_validation/batch_vet.py`, `special/deep_validation/deep_check.py` (Cache).
+  - `dashboard/src/logic/hzMethodTier.js`, `dashboard/src/logic/tierPlacement.js`, `dashboard/scripts/hz-method-tiers.mjs`.
+  - `dashboard/src/components/adminBatchVet.js`, `dashboard/src/components/tierList.js`.
+  - `dashboard/data/hz-deep-search/batch-vetting.json`, `method-checks.json`.
+  - Tests `adminBatchVet`, `tierPrevetting`, `hzMethodTier`.
+- **Neu berechnen:**
+
+  ```
+  python special/deep_validation/batch_vet.py /Volumes/Astro/reports/hz_batch_vet/<datum> --publish
+  cd dashboard && node scripts/hz-method-tiers.mjs
+  ```
+
+- **Freigabe:** Koni hat Merge ohne Rückfrage freigegeben.

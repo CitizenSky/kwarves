@@ -31,6 +31,23 @@ describe('HZ tier from independent methods', () => {
     expect(hzScenarios({ tic: 1 }, orbit, clean, null).onTargetBinary.state).toBe('refuted');
   });
 
+  it('one soft flag (review) moves one tier down', () => {
+    const review = { status: 'PRUEFEN', flags: ['DURATION'], notes: { centroid_sigma_max: 2 } };
+    expect(hzMethodTier(hzScenarios({ tic: 1 }, gaiaClean, review, null), review).tier).toBe('C');
+  });
+
+  it('a single soft gap flag leaves systematics open instead of refuting it', () => {
+    const review = { status: 'PRUEFEN', flags: ['GAPS'], notes: { centroid_sigma_max: 2 } };
+    const s = hzScenarios({ tic: 1 }, gaiaClean, review, null);
+    expect(s.systematics.state).toBe('open');
+    expect(hzMethodTier(s, review).tier).toBe('D');
+  });
+
+  it('without a pre-vetting the production gap check supports systematics only in part', () => {
+    const gapsOk = { ...gaiaClean, dataGapRisk: 'LOW' };
+    expect(hzScenarios({ tic: 1 }, gapsOk, null, null).systematics.state).toBe('partial');
+  });
+
   it('missing data never refute; open manual checks do not count', () => {
     const s = hzScenarios({ tic: 1 }, {}, null, { prf: { state: 'open' }, imaging: { state: 'open' } });
     expect(Object.values(s).some((x) => x.state === 'refuted')).toBe(false);

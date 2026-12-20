@@ -21,6 +21,7 @@ SUMMARY = os.path.join(REPO, "dashboard/candidates-summary.json")
 DETAILS = os.path.join(REPO, "dashboard/candidate-details")
 PUBLISH = os.path.join(REPO, "dashboard/data/hz-deep-search/batch-vetting.json")
 LC_ROOT = "/Users/koni/astro_projects/tess_fits"
+LC_CACHE = "/Volumes/Astro/lightkurve/cache/mastDownload"
 HZ = {"KONSERVATIVE_HZ", "OPT_HZ_INNEN"}
 R_EARTH_PER_SUN = 109.1
 
@@ -90,7 +91,9 @@ def tic_contamination(tics, cache):
 def crowdsap(tic):
     out = {}
     from astropy.io import fits
-    for f in glob.glob(f"{LC_ROOT}/**/*{int(tic):016d}*.fits", recursive=True):
+    paths = glob.glob(f"{LC_ROOT}/**/*{int(tic):016d}*.fits", recursive=True) + glob.glob(f"{LC_CACHE}/*/*{int(tic):016d}*/*{int(tic):016d}*_lc.fits")
+    for f in paths:
+        if "_tp.fits" in f: continue
         try:
             with fits.open(f, memmap=False) as h:
                 out[int(h[0].header.get("SECTOR"))] = h[1].header.get("CROWDSAP")
