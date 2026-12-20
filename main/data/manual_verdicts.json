@@ -1630,6 +1630,39 @@
      5
     ]
    }
+  },
+  {
+   "tic": 157136277,
+   "periodDays": 163.4838,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "STELLAR_OR_NEIGHBOUR_VARIABILITY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Die drei Ereignisse sind keine Transits: Sie entstehen aus der starken Rotationsschwankung des Sterns mit etwa 9,3 Tagen Periode zusammen mit Datenlücken und Momentum-Dumps. Im unkorrigierten SAP-Fluss ist an keiner der drei Stellen ein Einbruch zu sehen, und der Bildschwerpunkt verschiebt sich stark.",
+   "textEn": "Own review by the project owner: not a planet. The three events are not transits: they arise from the star’s strong rotational variation with a period of about 9.3 days together with data gaps and momentum dumps. The uncorrected SAP flux shows no dip at any of the three events, and the image centroid shifts strongly.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Les trois événements ne sont pas des transits : ils résultent de la forte variation rotationnelle de l’étoile, d’une période d’environ 9,3 jours, combinée à des lacunes de données et à des décharges de moment. Le flux SAP non corrigé ne montre aucun creux aux trois événements, et le centroïde de l’image se déplace fortement.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_157136277/BERICHT.md",
+    "rotation_period_days": 9.27,
+    "pdcsap_depth_ppm": [
+     3641,
+     1171,
+     3514
+    ],
+    "sap_depth_ppm": [
+     12,
+     -114,
+     126
+    ],
+    "sap_err_ppm": [
+     89,
+     86,
+     83
+    ],
+    "centroid_sigma_max": 51,
+    "near_gap_events": 3,
+    "odd_even_sigma": 4.0
+   }
   }
  ]
 }

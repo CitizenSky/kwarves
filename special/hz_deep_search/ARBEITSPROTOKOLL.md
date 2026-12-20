@@ -1024,3 +1024,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   wie bei TIC 42096782), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_288509404/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
 - **Commit:** `TIC 288509404: deep check, signal not established`.
+
+## 2026-12-20 · TIC 157136277: falsch positiv (Sternrotation und Datenlücken)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 163,5 d, Rp ≈ 4,1 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 5 Sektoren.
+  - SAP und PDCSAP direkt verglichen.
+  - ExoFOP gelesen: kein TOI, Fremdlicht 0,4 %.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Im SAP-Fluss gibt es an keinem der drei Ereignisse einen Einbruch (12 ± 89, −114 ± 86, 126 ± 83 ppm statt
+    1.200–3.600 ppm).
+  - Die Lichtkurve wird von der Sternrotation (9,27 d) bestimmt.
+  - Alle drei Ereignisse liegen an Lücken oder Momentum-Dumps; der Centroid ist um bis zu 51σ verschoben,
+    gerade/ungerade um 4σ, die Tiefe ist uneinheitlich (χ² 505).
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `STELLAR_OR_NEIGHBOUR_VARIABILITY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_157136277/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 157136277: deep check, false positive (rotation and gaps)`.
