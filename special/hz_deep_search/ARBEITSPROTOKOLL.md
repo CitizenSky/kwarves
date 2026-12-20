@@ -1255,3 +1255,28 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/plato/plato_hz_targets.py`, `plato_hz_targets.json`, `special/plato/README.md`.
   - `dashboard/data/hz-deep-search/plato-targets.json`.
   - `dashboard/src/components/adminPlatoTargets.js`, Test `adminPlatoTargets.test.js`.
+
+## 2026-12-20 · Pipeline: Etappe 12:26 nachveröffentlicht, Konfliktregel für survey-detections.json
+
+- **Ausgangslage:**
+  - Die Etappe von 12:26 hat um 19:26 `dashboard-data` veröffentlicht. Der Push auf `main` scheiterte an einem
+    Konflikt in `dashboard/survey-detections.json`: Der Survey-Workflow auf GitHub hatte die Datei gleichzeitig neu
+    veröffentlicht.
+  - Das Skript ließ den Arbeitsordner mitten im Rebase stehen; die Etappen um 21:32 und 22:35 scheiterten deshalb
+    beim `git pull`.
+  - Am Morgen war dasselbe mit der Etappe vom 19.12., 22:42 passiert (dort zusätzlich durch eine liegengebliebene
+    Datei von mir).
+- **Reparatur (Freigabe Koni):**
+  - Unter der Pipeline-Sperre die neuere Survey-Fassung (12:33 statt 05:16, Zahlen gleich) übernommen und den Rebase
+    abgeschlossen; 263 Dashboard-Tests bestanden; gepusht.
+  - Damit sind alle zwölf heute archivierten Kandidaten im Dashboard als Fehlalarm geführt, auch TIC 276915851.
+- **Konfliktregel in `/Users/koni/astro_projects/bin/kwarves_pipeline.sh`** (Sicherung `.bak-2026-12-20`):
+  - Die Funktion `survey_konflikt_loesen` (um 22:39 schon eingebaut, vermutlich von einer anderen Sitzung) übernimmt
+    bei einem Konflikt **nur** in `survey-detections.json` die Fassung von `origin/main`; bei jedem anderen Konflikt
+    bricht sie ab.
+  - Ergänzt: ausdrückliches `return 0` am Ende der Funktion.
+  - Ergänzt: Dieselbe Regel gilt beim `git pull` am Start der Etappe.
+  - Ergänzt: Ein halber Rebase aus einem früheren Lauf wird am Start abgebrochen und gemeldet; der noch nicht
+    gepushte Commit bleibt erhalten.
+  - Geprüft mit `bash -n` und in einem Wegwerf-Repository: nur `survey-detections.json` im Konflikt → gelöst;
+    zusätzlich eine andere Datei → sauberer Abbruch ohne halben Rebase.
