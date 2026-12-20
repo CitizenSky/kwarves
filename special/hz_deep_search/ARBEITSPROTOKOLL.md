@@ -1176,3 +1176,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   gefittet zeigt der Zielstern keinen Einbruch.
 - **Wirkung:** sichtbar mit dem nächsten Matrixlauf der Pipeline.
 - **Commit:** `TIC 370716860: archive as false positive (background eclipsing binary)`.
+
+## 2026-12-20 · B-Stufe: drei schwache Kandidaten archiviert
+
+- **Freigabe Koni:** die übrigen B-Kandidaten prüfen und bei Bedarf archivieren.
+- **Ergebnis:** jeweils **SIGNAL NICHT BELEGT** (Ursache `SIGNAL_NOT_ESTABLISHED`, Begründung DE/EN/FR):
+  - **TIC 233055406:** S78 am Sektorrand mit Centroid 17σ; in S85 kein Einbruch im SAP; zwei weitere Epochen ohne
+    Einbruch.
+  - **TIC 610481:** S32 ist ein Randeffekt am Sektorende; übrig bleibt ein einzelnes schwaches Ereignis (S98,
+    SNR 3,9, Centroid 20σ); keine Periode bestimmbar.
+  - **TIC 233509325:** zwei schwache Ereignisse mit unterschiedlicher Form (5,8 gegen 12 h); in S74 fehlt der
+    Einbruch.
+- **TIC 272747439:** bleibt aktiv. S83 ist ein Artefakt, S16 und S77 sehen ordentlich aus; die PRF-Prüfung folgt.
+- **Dateien:** `special/deep_validation/TIC_233055406/`, `TIC_610481/`, `TIC_233509325/`, `main/data/manual_verdicts.json`,
+  `dashboard/src/logic/pipelineText.js`.
+- **Commit:** `HZ B tier: archive three weak candidates`.
