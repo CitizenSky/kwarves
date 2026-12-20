@@ -330,7 +330,7 @@ export function renderTable() {
     const hzBadge = isHabitableZoneCandidate(candidate) ? `<span class="table-hz-badge${hzUncertain || hzBorder ? " hz-uncertain" : ""}" title="${statusText(candidate.hz)}${hzUncertainTitle}${hzBorder ? ` · ${hzBorder}` : ""}">${hzShort}${hzBorder ? "~" : ""}${hzUncertain ? " ?" : ""}</span>` : "";
     const earth = isEarthLike(candidate) ? earthSimilarityView(candidate) : null;
     const single = singleTransitView(candidate);
-    const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? "1T" : "2T"}</span>` : "";
+    const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? tr("1 Transit", "1 transit", "1 transit") : tr("2 Transits", "2 transits", "2 transits")}</span>` : "";
     const plato = platoView(candidate);
     const platoBadge = plato?.observed ? `<span class="plato-badge ${plato.className}" title="${plato.title}">PL</span>` : "";
     const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";

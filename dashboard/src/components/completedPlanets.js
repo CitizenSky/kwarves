@@ -1,6 +1,7 @@
 import { data } from '../dataLoader.js';
 import { archivedFalsePositives, completedPlanets } from '../logic/candidateLifecycle.js';
 import { tr } from '../i18n.js';
+import { setReferenceTics } from '../logic/tierPlacement.js';
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function renderCompletedPlanets() {
   const body = document.getElementById('completedPlanetRows');
@@ -37,6 +38,7 @@ export async function loadReferenceCandidates() {
     const response = await fetch(`./reference-candidates.json?v=${Date.now()}`);
     references = response.ok ? (await response.json()).candidates || [] : [];
   } catch { references = []; }
+  setReferenceTics(references);
   renderReferenceCandidates();
 }
 export function renderReferenceCandidates() {
@@ -46,10 +48,12 @@ export function renderReferenceCandidates() {
   document.getElementById('referenceCount').textContent = references.length;
   body.innerHTML = references.map((r) => {
     const c = byTic.get(Number(r.tic)) || {};
-    const evidence = c.evidenceScore != null ? Number(c.evidenceScore).toFixed(0) : '–';
+    // our own signal of the star may be archived (e.g. a wrong period); then its evidence says nothing about the reference
+    const evidence = c.evidenceScore != null && c.investigationStatus !== 'COMPLETED_FALSE_POSITIVE' ? Number(c.evidenceScore).toFixed(0) : '–';
+    const period = r.periodDays ?? (c.period ? c.signalPeriodDays ?? c.period : null);
     return `<tr><td><button class="small-button" data-select-tic="${Number(r.tic)}" type="button">${escape(r.name)}</button><br><small>TIC ${Number(r.tic)} · <a href="${escape(r.link)}" target="_blank" rel="noopener noreferrer">ExoFOP</a></small></td>
       <td><span class="reference-badge">${escape(tr(...r.status))} · E ${evidence}</span></td>
-      <td>${c.period ? Number(c.signalPeriodDays ?? c.period).toFixed(4) + ' d' : '–'}</td></tr>
+      <td>${period ? Number(period).toFixed(4) + ' d' : '–'}</td></tr>
       <tr class="reference-reason"><td colspan="3">${escape(tr(...r.reason))}</td></tr>`;
   }).join('') || `<tr><td colspan="3">${tr('Keine Referenz-Kandidaten.', 'No reference candidates.', 'Aucun candidat de référence.')}</td></tr>`;
 }

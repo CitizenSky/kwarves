@@ -1280,3 +1280,32 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
     gepushte Commit bleibt erhalten.
   - Geprüft mit `bash -n` und in einem Wegwerf-Repository: nur `survey-detections.json` im Konflikt → gelöst;
     zusätzlich eine andere Datei → sauberer Abbruch ohne halben Rebase.
+
+## 2026-12-20 · TOI-2083 und TOI-4503 archiviert, Referenz-Kandidaten aus der Tier-Liste
+
+- **Freigabe Koni:** beide als Trainingsdaten mitnehmen und wie vorgeschlagen archivieren; TOI-2493.01 in die
+  Unterkategorie unter „Bestätigt“ verschieben; „wir konzentrieren uns nur auf die neuen“; Abzeichen „1T/2T“
+  ausschreiben.
+- **TIC 233633993 (TOI-2083):**
+  - Das einzige Ereignis unseres 282,1-d-Signals ist ein Transit von TOI-2083.01 (17,97 d; Abstand 0,4 h).
+  - Archiviert mit der Ursache `KNOWN_TOI_TRANSIT` (neu).
+- **TIC 167719618 (TOI-4503):**
+  - Das einzige Ereignis ist der erste Transit von TOI-4503.01 (Abstand 0,1 h).
+  - Unsere Daten schließen alle Teilungen 710,7 d / n für n = 2 bis 16 aus; P = 710,7 d liegt außerhalb der HZ.
+  - Unser 229,56-d-Signal ist archiviert (`KNOWN_TOI_TRANSIT`); TOI-4503.01 ist Referenz-Kandidat mit
+    `periodDays` 710,698.
+- **Referenz-Kandidaten:**
+  - TOI-2493.01 (TIC 123664207) neu in `dashboard/data/reference-candidates.json`, mit P = 79,0301 d; nicht
+    bestätigt.
+  - Die Referenzliste zeigt jetzt die eigene Periode des Eintrags (`periodDays`) und keine Evidenz, wenn unser Signal
+    archiviert ist.
+  - Referenz-Kandidaten erscheinen nicht mehr in den KPI-Reitern der Tier-Liste (`isReferenceCandidate` in
+    `logic/tierPlacement.js`); die manuellen Reiter bleiben unverändert.
+- **Kandidatenliste:** Das Abzeichen heißt „1 Transit“ / „2 Transits“ statt „1T“ / „2T“.
+- **Folgt in einem eigenen PR:** das Warnzeichen `TOI_TRANSIT` in `batch_vet.py` und die Validierungsliste
+  `special/deep_validation/validation_cases.json` (Trainingsdaten), sobald der Neulauf der Vorprüfung fertig ist.
+- **Dateien:**
+  - `special/deep_validation/TIC_233633993/`, `TIC_167719618/` (mit `aliases/`).
+  - `main/data/manual_verdicts.json`, `dashboard/src/logic/pipelineText.js`, `dashboard/data/reference-candidates.json`.
+  - `dashboard/src/components/{completedPlanets,tierList,candidateList}.js`, `dashboard/src/logic/tierPlacement.js`,
+    `dashboard/src/main.js`.

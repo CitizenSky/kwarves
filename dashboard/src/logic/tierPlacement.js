@@ -35,3 +35,16 @@ export function tierOf(candidate, vet = prevettingOf(candidate)) {
   if (vet.status === "PRUEFEN") return TIER_ORDER[Math.min(TIER_ORDER.indexOf(base) + 1, TIER_ORDER.length - 1)];
   return base;
 }
+
+// Reference candidates (data/reference-candidates.json: known TOIs kept for comparison) are shown in their own
+// sub-category and left out of the KPI tabs of the tier list, which rank our new signals only.
+const referenceTics = new Set();
+
+export function setReferenceTics(list = []) {
+  referenceTics.clear();
+  list.forEach((r) => { if (r && r.tic != null) referenceTics.add(String(r.tic)); });
+}
+
+export function isReferenceCandidate(candidate) {
+  return referenceTics.has(String(candidate?.tic));
+}
