@@ -1663,6 +1663,36 @@
     "near_gap_events": 3,
     "odd_even_sigma": 4.0
    }
+  },
+  {
+   "tic": 325421515,
+   "periodDays": 60.8814,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die Ereignisse ergeben keinen einheitlichen Transit: In Sektor 38 fehlt der Einbruch trotz vorhandener Daten, und zwei Ereignisse liegen an Sektorrand oder Datenlücke, wo viele Sterne auf demselben CCD gleichzeitig einbrechen. Dazu kommen ein Zeitversatz von fast drei Stunden, ein deutlicher Unterschied zwischen geraden und ungeraden Ereignissen und ein von Nachbarlicht dominiertes Messfeld.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The events do not form one consistent transit: in sector 38 the dip is missing although there are data, and two events sit at a sector edge or data gap where many stars on the same CCD dip at the same time. In addition there is a timing offset of almost three hours, a clear difference between odd and even events, and an aperture dominated by light from neighbours.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les événements ne forment pas un transit cohérent : dans le secteur 38, le creux est absent bien que des données existent, et deux événements se trouvent au bord d’un secteur ou à une lacune de données, où de nombreuses étoiles du même CCD montrent un creux au même moment. S’y ajoutent un décalage temporel de près de trois heures, une nette différence entre événements pairs et impairs et une ouverture dominée par la lumière des voisines.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_325421515/BERICHT.md",
+    "missing_dip_epoch": -12,
+    "missing_dip_depth_ppm": [
+     -145,
+     762
+    ],
+    "oc_minutes": [
+     4.7,
+     -37.2,
+     164.5
+    ],
+    "odd_even_sigma": 4.2,
+    "same_ccd_frac": {
+     "S99": 0.6,
+     "S101": 0.41
+    },
+    "tic_contamination_ratio": 1.43
+   }
   }
  ]
 }

@@ -1042,3 +1042,20 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `STELLAR_OR_NEIGHBOUR_VARIABILITY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_157136277/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
 - **Commit:** `TIC 157136277: deep check, false positive (rotation and gaps)`.
+
+## 2026-12-20 · TIC 325421515: Signal nicht belegt
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 56,8, P = 60,9 d, Rp ≈ 4,2 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 7 QLP-Sektoren.
+  - Rohflüsse an allen vier Epochen direkt angesehen.
+  - ExoFOP gelesen: kein TOI, TIC-Kontamination 1,43.
+- **Ergebnis:** **SIGNAL NICHT BELEGT** (eher kein Planet).
+  - In S38 gibt es Daten, aber keinen Einbruch (−145 ± 762 ppm statt ≈ 4.000 ppm).
+  - S99 und S101 liegen an Sektorrand oder Lücke; 60 % bzw. 41 % der Sterne auf demselben CCD zeigen gleichzeitig
+    einen Einbruch.
+  - O−C +165 min (4,7σ), gerade/ungerade 4,2σ, Tiefen uneinheitlich (χ² 47 bei 3 Freiheitsgraden).
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache `SIGNAL_NOT_ESTABLISHED`),
+  Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_325421515/` (`BERICHT.md`, `report.json`, `events.png`, `events_raw.png`).
+- **Commit:** `TIC 325421515: deep check, signal not established`.
