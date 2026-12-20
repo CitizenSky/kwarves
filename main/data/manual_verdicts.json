@@ -1718,6 +1718,39 @@
     "centroid_sigma_max": 39,
     "near_gap_events": 2
    }
+  },
+  {
+   "tic": 243277719,
+   "periodDays": 224.0328,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Im unkorrigierten SAP-Fluss bleibt nur etwa ein Drittel der Tiefe übrig, obwohl kaum Fremdlicht im Messfeld liegt; der Einbruch wird also vermutlich durch die PDC-Korrektur verstärkt. Dazu ist die Dauer für einen Transit dieses Sterns zu lang, und die drei Ereignisse sind einzeln schwach.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. In the uncorrected SAP flux only about a third of the depth remains although there is hardly any contaminating light in the aperture; the dip is therefore probably enhanced by the PDC correction. In addition, the duration is too long for a transit of this star, and each of the three events is weak on its own.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Dans le flux SAP non corrigé, il ne reste qu’environ un tiers de la profondeur alors que l’ouverture ne contient presque pas de lumière parasite ; le creux est donc probablement amplifié par la correction PDC. De plus, la durée est trop longue pour un transit de cette étoile, et chacun des trois événements est faible à lui seul.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_243277719/BERICHT.md",
+    "pdcsap_weighted_ppm": [
+     529,
+     109
+    ],
+    "sap_weighted_ppm": [
+     169,
+     54
+    ],
+    "crowdsap_min": 0.994,
+    "t14_hours": [
+     12.2,
+     1.2
+    ],
+    "t14_max_hours": 8.7,
+    "event_snr": [
+     4.4,
+     5.3,
+     3.3
+    ]
+   }
   }
  ]
 }

@@ -1077,3 +1077,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_47006970/` (`BERICHT.md`, `report.json`, `events.png`).
 - **Commit:** `TIC 47006970: deep check, false positive (bright neighbour)`.
+
+## 2026-12-20 · TIC 243277719: Signal nicht belegt (Grenzfall)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 56,8, P = 224,0 d, Rp ≈ 2,0 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 42 Sektoren.
+  - Eigene Nachmessung von SAP und PDCSAP mit lokaler Basislinie und Fehlern aus rotem Rauschen.
+  - ExoFOP gelesen: kein TOI, Fremdlicht 0,5 %.
+- **Ergebnis:** **SIGNAL NICHT BELEGT** (Grenzfall).
+  - Dafür: O−C ≤ 0,1σ, Tiefen konsistent, keine Lücken, CCD ruhig, keine Aliasse, kein Sekundäreinbruch.
+  - Dagegen: SAP gewichtet 169 ± 54 ppm gegen PDCSAP 529 ± 109 ppm (≈ 3σ, bei CROWDSAP ≥ 0,994); in S56 eine
+    breite Mulde nur im PDCSAP.
+  - Außerdem ist die Dauer mit 12,2 ± 1,2 h zu lang (maximal 8,7 h), der Centroid in S56 um −11σ verschoben, und
+    jedes Ereignis liegt einzeln nur bei SNR 3,3–5,3.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache `SIGNAL_NOT_ESTABLISHED`),
+  Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_243277719/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 243277719: deep check, signal not established`.
