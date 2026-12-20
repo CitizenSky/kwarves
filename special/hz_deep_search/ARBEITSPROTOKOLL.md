@@ -775,6 +775,7 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   (`afterEach(() => new Promise((r) => setImmediate(r)))`). Alle 244 Tests bestehen, auch mit den 9.931 Sternen.
 - **Commit:** `Tests: yield to the event loop after each test (vitest RPC timeout)`.
 
+<<<<<<< HEAD
 ## 2026-12-16 · Survey-Import abgeschlossen; Pipeline-Abbruch in der Einzeltransit-Suche
 
 (Nachgetragen am 18.12.; der Eintrag lag bisher nur im geschlossenen PR #65.)
@@ -837,3 +838,507 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Fassung von origin/main nehmen. Diese Datei schreibt der Survey-Workflow; die nächste Etappe übernimmt sie ohnehin.
 - **Merke:** Nach einem Abbruch in den Dashboard-Tests geht `fortsetzen` jetzt. Vor dem Veröffentlichen kann der
   Survey-Workflow `survey-detections.json` auf main ändern.
+=======
+## 2026-12-18 · Dashboard: Darstellung auf großen Monitoren
+
+- **Befund (Koni, Foto vom Ultrawide-Monitor):** Die Tier-Liste war auf 440 px begrenzt und ließ in der breiten Spalte
+  viel Leerraum; die Reiter brachen in drei Zeilen um; die Einleitung lief über die ganze Breite (2.300 px).
+- **Änderung (`dashboard/src/styles/main.css`, nur ab 1.200 px Breite):** Die Tier-Liste füllt ihre Spalte, die Reiter
+  stehen je Gruppe in einer Zeile, jede Stufe zeigt ihre 5 Kandidaten in einer Zeile. Die Einleitung ist auf eine
+  lesbare Zeilenlänge begrenzt. Handy und kleinere Fenster unverändert (iPhone-Breite geprüft, kein Überlauf).
+- **Commit:** `Dashboard: tier list and intro on large screens`.
+
+## 2026-12-18/19 · Erste Veröffentlichung mit allen Survey-Sternen
+
+- **Fortsetzung repariert:** Eine Fortsetzung (`kwarves_pipeline.sh fortsetzen`, gestartet 21:01 von außerhalb dieser
+  Sitzung) brach ab mit „refusing to publish with 4629 failed TICs“. Ursache: Der Schritt „Code aktualisieren“ legt
+  per `git stash` die Reste des letzten Laufs beiseite – im Modus „fortsetzen“ sind das aber genau die Ergebnisse, mit
+  denen weitergearbeitet wird (Übersicht und Lichtkurvenliste fielen auf 5.626 Sterne zurück). **Fix** in
+  `bin/kwarves_pipeline.sh` (Sicherung `.bak-2026-12-18`): Im Modus „fortsetzen“ werden die beiseitegelegten Dateien
+  nach dem `git pull` wiederhergestellt (`git stash pop`). Die Ergebnisse des Laufs von 13:50 aus dem Stash
+  zurückgeholt (Konflikt in `survey-detections.json`: neuere Version von `main` genommen), Sperre bis zum Neustart
+  gehalten, Fortsetzung um 22:42 neu gestartet.
+- **Ergebnis der Fortsetzung:** Zusatzanalysen fertig 23:35, alle Dashboard-Tests bestanden (105 s, ohne den
+  Timeout aus #73), Daten-Branch veröffentlicht (19.313 Dateien). Der Push nach `main` scheiterte an einem Konflikt
+  in `dashboard/survey-detections.json`: Der Survey-Workflow hatte zwischendurch einen neueren Stand nach `main`
+  geschrieben.
+- **Von Hand abgeschlossen (Sperre gesetzt):** Commit auf `origin/main` umgesetzt, bei `survey-detections.json` die
+  Version der Pipeline behalten (gehört zu den 9.931 Datensätzen); alle 245 Dashboard-Tests mit diesem Stand
+  bestanden (`npm test`; `npx vitest run` allein reicht bei 9.931 Sternen wegen 4 GB Node-Speicher nicht); nach
+  `main` gepusht, `logs/survey_etappe_stand.txt` auf den verarbeiteten Survey-Stand `9a62f9a7` gesetzt, Sperre frei.
+- **Live (19.12., 00:00):** 9.931 Sterne (vorher 5.626), 9.855 aktive Kandidaten, 1.036 in der HZ (vorher 468),
+  34 mit Evidenz ≥ 70 (vorher 25), 68 Fehlalarme (vorher 50, darunter TIC 407544108), 8 bestätigte Planeten.
+- **Offen:**
+  - `dashboard/candidates-summary.json` ist 67,6 MB groß; GitHub warnt ab 50 MB und lehnt ab 100 MB ab. Bei
+    weiterem Wachstum aufteilen oder auf den Daten-Branch verlegen.
+  - Konflikte an `survey-detections.json` können wieder auftreten, wenn der Survey-Workflow während einer Etappe
+    veröffentlicht; die Pipeline könnte diese Datei beim Rebase automatisch in ihrer eigenen Version behalten.
+  - Die nächste Etappe verarbeitet den neueren Survey-Stand von `main`.
+
+## 2026-12-19 · TIC 276915851: exzentrischer Bedeckungsdoppelstern, archiviert
+
+- **Ziel (Vorgabe Koni):** Prüfen, ob „Signal in Prüfung“ für TIC 276915851 (P = 91,09 d, OPT_HZ_INNEN, 401,84 ly)
+  gerechtfertigt ist oder ob ein Artefakt bzw. Alias vorliegt. Nur lesen und rechnen.
+- **Vorgehen:** `special/deep_validation/validate_276915851.py` auf allen 12 lokalen QLP-Sektoren: Tiefe aus der
+  Faltung und je Transit mit χ², Rp, Sternradius aus TIC und Gaia DR3 (FLAME, GSP-Phot, Stefan-Boltzmann), O−C,
+  Form und Jackknife, Lücken/Rand/Flags, Aliasse P/3–3P, TESS-Artefakt, gerade/ungerade, Phase 0,5, Rotation,
+  Centroid (SAP_X/Y). Zusätzlich die Ereignisse der Einzeltransit-Suche nachgerechnet.
+- **Ergebnis: LIKELY FALSE POSITIVE, exzentrischer Bedeckungsdoppelstern.**
+  - Hauptbedeckung 18,0 %, Rp ≈ 2,8–3,0 R_J.
+  - Sekundäreinbruch bei Phase 0,798 in allen vier Epochen (3,6–3,8 %, 27–46σ).
+  - Gaia DR3: Zweikörper-Bahnlösung (NSS), RUWE 2,85.
+  - Ephemeride stabil (O−C ≤ 1,4 min), kein Alias bei P/2 oder P/3, kein TESS-Artefakt.
+  - P und 2P sind nicht unterscheidbar (nur gerade Epochen beobachtet).
+- **Archiviert:** Eintrag in `main/data/manual_verdicts.json` (Ursache `ECCENTRIC_ECLIPSING_BINARY`), Begründung
+  DE/EN/FR in `dashboard/src/logic/pipelineText.js`. Testweise angewandt: alle 245 Dashboard-Tests bestehen.
+  Veröffentlicht wird nach der laufenden Etappe (seit 19.12., 22:42), deren Neubewertung den Eintrag noch nicht
+  kennt.
+- **Hinweis für die Pipeline:** Für diesen Stern las sie nur 8 der 12 lokal vorhandenen QLP-Sektoren; der Transit in
+  S16 fehlte ihr.
+- **Dateien:** `special/deep_validation/validate_276915851.py`, `special/deep_validation/TIC_276915851/`
+  (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 276915851: eccentric eclipsing binary, archived as false positive`.
+
+## 2026-12-19 · Ältere QLP-Sektoren werden nicht mehr verworfen
+
+- **Befund (Prüfung TIC 276915851):** Die Neubewertung las nur 8 der 12 lokal vorhandenen QLP-Sektoren. Das Inventar
+  enthielt alle 12; verworfen wurden S15, S16, S41 und S55 mit „Native SPOC columns unavailable“.
+  `reassess_v3.native_flux_column` akzeptiert nur `PDCSAP_FLUX` (SPOC/TESS-SPOC) oder `SYS_RM_FLUX` (neueres
+  QLP-Format). Ältere QLP-Dateien enthalten nur `SAP_FLUX` und das spline-geglättete `KSPSAP_FLUX`. MAST bietet für
+  diese Sektoren keine neueren Versionen an.
+- **Ausmaß** (aktuelle Detaildateien): 2.200 Sterne verloren Sektoren, insgesamt 6.363; davon 6.301 aus altem QLP,
+  224 Sterne in der HZ. Daneben 62 TARS-Dateien (gleiches Spaltenproblem, bleibt verworfen), 49 eleanor-lite-Dateien
+  eines anderen Sterns (zu Recht verworfen), 7 TESS-SPOC-Lesefehler.
+- **Änderung (Vorgabe Koni, Option 1):**
+  - `main/reassess_v3.py` und `main/single_transit_search.py` lesen ältere QLP-Produkte mit `SAP_FLUX`
+    (`is_legacy_qlp`). `KSPSAP_FLUX` bleibt ungenutzt, weil der Spline lange oder tiefe Transits teilweise
+    entfernt.
+  - Für diese Sektoren gibt es keinen SAP/PDCSAP-Vergleich (kein `sap`-Wert), also keine Punkte, die sich selbst
+    bestätigen.
+  - Neuer Hinweis `QLP_LEGACY_SAP_ONLY`; die Fehlermeldung ist jetzt klar formuliert.
+  - Die Bewertungsregeln (`photometry_v3`) sind unverändert.
+- **Geprüft:** Bei TIC 276915851 liest die Neubewertung jetzt alle 12 Sektoren und misst 4 Transits (S16 mit 14 %,
+  SNR 26). Der SAP-Vergleich läuft nur für S56/S77/S83. Neue Tests `main/tests/test_qlp_legacy.py` (3); bestehende
+  Tests zu Photometrie, Neubewertung, Survey und Einzeltransit-Suche bestehen.
+- **Wirksam:** mit der nächsten Neubewertung (jede Etappe bewertet alles neu). Die laufende Etappe vom 19.12., 22:42
+  arbeitet noch mit dem alten Stand.
+- **Commit:** `Reassessment: read legacy QLP sectors with SAP_FLUX instead of dropping them`.
+
+## 2026-12-19 · TIC 229608594 = TOI-2298.01: geprüft, als Referenz-Kandidat geführt
+
+- **Prüfung (Vorgabe Koni):** Vertiefte Prüfung mit dem neuen allgemeinen Skript `special/deep_validation/deep_check.py`
+  (40 SPOC-Sektoren). Ergebnis **SIGNAL PLAUSIBLE**:
+  - In allen 4 Epochen mit Daten gibt es einen Transit (S24, S51, S56, S83).
+  - P = 146,5778 ± 0,0006 d, Aliasse P/2, P/3 und 2P ausgeschlossen.
+  - Dauer passt zu einem fast zentralen Transit um diesen Stern; kein Sekundäreinbruch, kein Unterschied
+    gerade/ungerade, kein Gaia-Begleiter.
+  - Offen: ein Blend durch Nachbarsterne innerhalb von 1–3 Pixeln (Gleichung 3 schließt sie nicht aus; Centroid
+    uneinheitlich).
+  - Bericht: `special/deep_validation/TIC_229608594/`.
+- **Katalog:** Der Stern ist TOI-2298.01 (PC, seit 2020, Planet Hunters TESS, Einzeltransit). Der NASA-Katalog nennt
+  keine Periode, deshalb stand im Dashboard „Bekanntes System; lokales Signal nicht zugeordnet“. Auf ExoFOP steht eine
+  Nutzerperiode von 146,5821 ± 0,0013 d (2022-11-18). Unsere Periode ist also eine unabhängige Bestätigung, kein
+  eigener Fund. Notiz des TESS-Teams (2026-11-02): „background contamination in s24“. Laut Websuche nennt
+  arXiv:2611.03019 ebenfalls 146,578 d (nicht selbst gelesen).
+- **Dashboard (Vorgabe Koni):** Koni wollte ihn als Referenz in die Kachel „Bestätigt“ verschieben. Als bestätigten
+  Planeten habe ich ihn dort nicht eingetragen (Projektregel: Kandidaten sind keine Bestätigungen). Umgesetzt ist
+  stattdessen eine Unterkategorie in derselben Kachel: „Referenz – bekannte Kandidaten, nicht bestätigt“.
+  - Daten: `dashboard/data/reference-candidates.json` (Name, Status, Begründung DE/EN/FR, ExoFOP-Link, Bericht).
+  - Anzeige: blaue gestrichelte Marke „TOI-Kandidat, nicht bestätigt · E“, Begründung, Klick wählt den Kandidaten aus.
+  - Der Kandidat bleibt aktiv mit seiner echten Evidenz (61); Matrix und Datenbank sind unverändert.
+- **Geprüft:** alle 244 Dashboard-Tests; Browser: Zählung 1, Auswahl per Klick, keine JS-Fehler.
+- **Commit:** `Dashboard: reference sub-category for known candidates; TOI-2298.01 deep check`.
+
+## 2026-12-20 · TOI-2298.01: Pixel- und PRF-Prüfung
+
+- **Ziel (Vorgabe Koni):** Klären, ob der Transit von TIC 229608594 wirklich vom Zielstern kommt oder von einem
+  Nachbarstern (Blend), vor allem vom Stern bei 19,6″ (ΔRP 4,79).
+- **Vorgehen:**
+  - Differenzbilder aus den SPOC-Target-Pixel-Files (`special/deep_validation/pixel_check.py`).
+  - PRF-Szenenfit mit den offiziellen TESS-PRF-Modellen von MAST (`special/deep_validation/prf_fit.py`): Grundlage
+    sind 107 Gaia-Quellen mit Eigenbewegung; Bildbewegung als eigene Terme.
+  - Fehler aus Schein-Epochen ohne Transit.
+  - Nur gelesen und gerechnet.
+- **Ergebnis:** **offen, eher Zielstern.**
+  - Gewichtete Tiefe am Zielstern 1.578 ± 431 ppm (3,7σ), passend zur Lichtkurve (1.975 ± 94 ppm). Anteil des
+    Nachbarn 337 ± 374 ppm statt der für einen Blend nötigen ~1.975 ppm.
+  - S24 spricht klar für den Zielstern (Δχ² −28,8 bei einer Streuung von 4,2 in den Schein-Epochen).
+  - S56 und S83 (beide Kamera 4, CCD 2) neigen leicht zum Nachbarn, aber nur innerhalb des Rauschens der
+    Schein-Epochen; S51 ist unentschieden.
+  - Der Blend-Verdacht aus dem einfachen Differenzbild ist damit nicht bestätigt, aber auch nicht ausgeschlossen.
+  - Entscheiden kann eine bodengebundene Transitbeobachtung, die 19,6″ trennt.
+- **Dashboard:** nichts geändert; TOI-2298.01 bleibt Referenz-Kandidat (nicht bestätigt).
+- **Dateien:**
+  - `special/deep_validation/TIC_229608594/BERICHT.md` (neuer Abschnitt).
+  - `pixel_check.*`, `prf_fit.*`, `gaia_pm.csv`, `neighbours.json`.
+- **Commit:** `TOI-2298.01: pixel and PRF scene fit`.
+
+## 2026-12-20 · TIC 459928783: PDC-Artefakt, wahrscheinlich falsch positiv
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz. TIC 276915851 ist bereits geprüft und wartet
+  auf die Veröffentlichung; TOI-2298.01 wird übersprungen.
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 11 Sektoren.
+  - SAP und PDCSAP direkt verglichen (±2 d um jedes Ereignis, quadratische Basislinie).
+  - CROWDSAP und FLFRCSAP aus den Lichtkurvenköpfen gelesen.
+- **Ergebnis:** **WAHRSCHEINLICH FALSCH POSITIV.**
+  - Die drei Einbrüche (≈ 2.200 ppm) gibt es nur im PDCSAP-Fluss; der SAP-Fluss ist flach (5 ± 100, −524 ± 188,
+    129 ± 104 ppm), obwohl die Verdünnung vernachlässigbar ist (CROWDSAP ≥ 0,985).
+  - Die Dauer ist zu lang und uneinheitlich (9,7–23 h gegen maximal 10,3 h).
+  - Alle drei Ereignisse liegen an Lücken bzw. Momentum-Dumps.
+  - P/3 passt genauso gut.
+- **Dashboard (Freigabe Koni, 20.12.2026):** als falsch positiv archiviert. Eintrag in `main/data/manual_verdicts.json`
+  mit der Ursache `PDC_ARTEFACT` und Begründung DE/EN/FR; die Übersetzungen stehen in `dashboard/src/logic/pipelineText.js`.
+  Sichtbar wird es mit dem nächsten Matrixlauf der Pipeline.
+- **Geprüft:**
+  - `main/tests/test_manual_verdicts.py`: 4 bestanden.
+  - Dashboard: 243 von 244 Tests bestanden. Der eine Fehler (`keeps dashboard light curves matched`) tritt auch
+    ohne diese Änderung auf; er kommt von abweichenden lokalen Lichtkurvendateien.
+- **Dateien:** `special/deep_validation/TIC_459928783/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 459928783: deep check, PDC artefact`.
+
+## 2026-12-20 · TIC 123664207 = TOI-2493.01: Signal plausibel
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 58,6, P = 79,03 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 7 Sektoren.
+  - ExoFOP gelesen.
+  - Gaia-DR3-Nachbarn mit Gleichung 3 (nötige Bedeckungstiefe) ausgewertet.
+  - Websuche nach einer Periode.
+- **Ergebnis:** **SIGNAL PLAUSIBEL**, nicht bestätigt.
+  - Der Stern ist TOI-2493.01. ExoFOP führt nur einen Einzeltransit aus S33 ohne Periode; das ist unsere Epoche 9.
+  - Drei Transits (S33, S98, S107) legen P = 79,0301 ± 0,0004 d fest.
+  - Die Tiefe ist konsistent und stimmt in SAP und PDCSAP überein; keine Lücken, kein auffälliger Centroid, P/2
+    und P/3 ausgeschlossen, kein Sekundäreinbruch, RUWE 1,18.
+  - Offen: Die Dauer liegt ≈ 2,4σ über dem Maximum für einen zentralen Transit, und Nachbarn in 3–5 Pixeln Abstand
+    sind nicht ausgeschlossen.
+- **Dashboard:** nichts geändert.
+- **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `report.json`, `events.png`, `gaia.csv`).
+- **Commit:** `TIC 123664207 (TOI-2493.01): deep check, signal plausible`.
+
+## 2026-12-20 · TOI-2493.01: Pixel- und PRF-Prüfung, Transit am Zielstern
+
+- **Ziel (Vorgabe Koni):** den Nachbarstern-Fall für TIC 123664207 klären.
+- **Vorgehen:**
+  - `special/deep_validation/prf_fit.py` auf die SPOC-TPFs von S33, S98 und S107 (drei verschiedene
+    Kamera/CCD-Kombinationen), mit 151 Gaia-Quellen und Fehlern aus Schein-Epochen.
+  - Speckle- und AO-Einträge auf ExoFOP gelesen.
+  - Korrektur in `prf_fit.py`: Es wählt jetzt die vier PRF-Gitterpunkte rund um die Sternposition, auch wenn im
+    Ordner mehr Gitterdateien liegen; fehlen Gitterpunkte, bricht es mit einer klaren Meldung ab.
+- **Ergebnis:** **Transit am Zielstern.**
+  - In allen drei Sektoren erklärt der Zielstern das Differenzbild am besten (Δχ² −49 / −40 / −35, bei einer
+    Streuung von 2–9 in den Schein-Epochen).
+  - Gewichtete Tiefe 1.593 ± 223 ppm (7,1σ).
+  - Der Nachbar bei 106″ zeigt −370 ± 550 ppm statt der nötigen ~7.000 ppm.
+  - Speckle (Gemini/Zorro) schließt Begleiter bis Δ 6,9 mag bei 0,5″ aus.
+  - Offen bleiben die leicht zu lange Dauer und die Masse (RV).
+- **Dashboard:** nichts geändert; der Kandidat bleibt aktiv.
+- **Dateien:** `special/deep_validation/TIC_123664207/` (`BERICHT.md`, `prf_fit.*`, `gaia_pm.csv`),
+  `special/deep_validation/prf_fit.py`.
+- **Commit:** `TOI-2493.01: PRF scene fit, transit on target`.
+
+## 2026-12-20 · TIC 1271145834: falsch positiv (keine Periodizität, Systematik oder Fremdquelle)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 58,0, P = 129,55 d, Tiefe ≈ 3 %).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 42 QLP-Sektoren.
+  - ExoFOP gelesen: kein TOI, kein CTOI, TIC-Kontamination 4,2.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Drei Epochen mit Daten (S14, S23, S52) zeigen keinen Einbruch statt ≈ 30.000 ppm; damit ist die Periode
+    widerlegt, und eine andere Periode ist nicht möglich.
+  - Tiefe und Dauer sind uneinheitlich.
+  - Alle Ereignisse liegen an Lücken oder Momentum-Dumps, der Centroid ist um 21–44σ verschoben.
+  - In S56 zeigen 40 % der Sterne auf demselben CCD einen Einbruch, und das Messfeld ist von Nachbarlicht dominiert.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_1271145834/` (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 1271145834: deep check, false positive`.
+
+## 2026-12-20 · TIC 188835467: falsch positiv (Helligkeitsschwankung statt Transit)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 306,3 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 18 TESS-SPOC-Sektoren.
+  - PDCSAP und SAP direkt an allen erwarteten Haupt- und Sekundärzeiten angesehen.
+  - Gaia DR3 und ExoFOP gelesen: kein TOI, RUWE 1,14, CROWDSAP 0,51.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Die Lichtkurve schwankt in allen Sektoren um ±10–20 ppt mit etwa 2,3 d Periode (Rotationssuche 2,345 d).
+  - Die drei „Transits“ sind Tiefpunkte dieser Schwankung, in SAP und PDCSAP gleich.
+  - Die Dauer ist mit ≈ 22 h zu lang (maximal 12 h), gerade/ungerade unterscheidet sich um 3,6σ, und an den
+    Sekundärzeiten gibt es keinen Einbruch.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (neue Ursache
+  `STELLAR_OR_NEIGHBOUR_VARIABILITY`, Begründung DE/EN/FR); die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_188835467/` (`BERICHT.md`, `report.json`, `events.png`, `prim_sek.png`).
+- **Commit:** `TIC 188835467: deep check, false positive (variability)`.
+
+## 2026-12-20 · TIC 288509404: Signal nicht belegt
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 305,4 d, Rp ≈ 1,8 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 26 Sektoren.
+  - SAP und PDCSAP an allen fünf Epochen direkt angesehen.
+  - ExoFOP gelesen: kein TOI, Fremdlicht 0,2 %.
+- **Ergebnis:** **SIGNAL NICHT BELEGT** (eher kein Planet).
+  - Die Zeitpunkte weichen um +64 / −86 / +182 / +119 min von einer festen Periode ab (bis 7,6σ); Tiefe (χ² 69
+    bei 4 Freiheitsgraden) und Dauer (3,5–14 h) sind uneinheitlich.
+  - E0 und E5 liegen an Lücken und fehlen im SAP-Fluss.
+  - Zur Epoche E6 gibt es keine Daten; das zählt nicht als Gegenbeleg.
+  - Ein kleiner Planet ist nicht ausgeschlossen, aber nicht belegt.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache `SIGNAL_NOT_ESTABLISHED`,
+  wie bei TIC 42096782), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_288509404/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 288509404: deep check, signal not established`.
+
+## 2026-12-20 · TIC 157136277: falsch positiv (Sternrotation und Datenlücken)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 57,4, P = 163,5 d, Rp ≈ 4,1 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 5 Sektoren.
+  - SAP und PDCSAP direkt verglichen.
+  - ExoFOP gelesen: kein TOI, Fremdlicht 0,4 %.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Im SAP-Fluss gibt es an keinem der drei Ereignisse einen Einbruch (12 ± 89, −114 ± 86, 126 ± 83 ppm statt
+    1.200–3.600 ppm).
+  - Die Lichtkurve wird von der Sternrotation (9,27 d) bestimmt.
+  - Alle drei Ereignisse liegen an Lücken oder Momentum-Dumps; der Centroid ist um bis zu 51σ verschoben,
+    gerade/ungerade um 4σ, die Tiefe ist uneinheitlich (χ² 505).
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `STELLAR_OR_NEIGHBOUR_VARIABILITY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_157136277/` (`BERICHT.md`, `report.json`, `events.png`, `sap_vs_pdc.png`).
+- **Commit:** `TIC 157136277: deep check, false positive (rotation and gaps)`.
+
+## 2026-12-20 · TIC 325421515: Signal nicht belegt
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 56,8, P = 60,9 d, Rp ≈ 4,2 R⊕).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 7 QLP-Sektoren.
+  - Rohflüsse an allen vier Epochen direkt angesehen.
+  - ExoFOP gelesen: kein TOI, TIC-Kontamination 1,43.
+- **Ergebnis:** **SIGNAL NICHT BELEGT** (eher kein Planet).
+  - In S38 gibt es Daten, aber keinen Einbruch (−145 ± 762 ppm statt ≈ 4.000 ppm).
+  - S99 und S101 liegen an Sektorrand oder Lücke; 60 % bzw. 41 % der Sterne auf demselben CCD zeigen gleichzeitig
+    einen Einbruch.
+  - O−C +165 min (4,7σ), gerade/ungerade 4,2σ, Tiefen uneinheitlich (χ² 47 bei 3 Freiheitsgraden).
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache `SIGNAL_NOT_ESTABLISHED`),
+  Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_325421515/` (`BERICHT.md`, `report.json`, `events.png`, `events_raw.png`).
+- **Commit:** `TIC 325421515: deep check, signal not established`.
+
+## 2026-12-20 · TIC 47006970: falsch positiv (heller Nachbar in 7,8″)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 56,8, P = 106,3 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 5 QLP-Sektoren.
+  - Gaia-DR3-Nachbarn gelesen.
+  - ExoFOP gelesen: kein TOI, TIC-Kontamination 17,6.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Ein rund 20-mal hellerer Stern (RP 8,65) steht 7,8″ entfernt, also im selben TESS-Pixel; der Einbruch wäre am
+    Zielstern ≈ 11 % tief (≈ 20 R⊕).
+  - Der SAP-Fluss widerspricht sich (7.675 / −2.986 / 30.976 ppm), der Centroid ist um bis zu 39σ verschoben, und
+    zwei Ereignisse liegen an Lücken.
+  - Ein mögliches Signal des Nachbarn wurde nicht geprüft.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_47006970/` (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 47006970: deep check, false positive (bright neighbour)`.
+
+## 2026-12-20 · Automatische Vorprüfung aller HZ-Kandidaten und HZ-Stufe nach unabhängigen Methoden
+
+- **Ziel (Vorgabe Koni):**
+  - Nicht mehr jeden HZ-Kandidaten von Hand prüfen; von zehn Handprüfungen hielten acht nicht.
+  - Danach die Tier-Liste neu einordnen.
+  - Vorgabe dazu: HZ-Kandidaten stärker mit anderen Methoden als der Lichtkurve bewerten, weil die Lichtkurve bei
+    kleinen Planeten in der HZ wenig aussagt.
+- **Vorgehen:**
+  - **Vorprüfung:** `special/deep_validation/batch_vet.py` lässt `deep_check.py` für alle 996 aktiven HZ-Kandidaten
+    laufen (parallel, wieder aufsetzbar, nur lesend). Die Ergebnisse liegen unter
+    `/Volumes/Astro/reports/hz_batch_vet/2026-12-20/`, das Fremdlicht stammt aus dem TIC bei MAST.
+  - **Harte Warnzeichen:** SAP-Defizit, Fremdlicht, fehlender Einbruch, Zeitversatz, CCD-Systematik, Centroid.
+  - **Weiche Warnzeichen:** Lücken, Dauer, Tiefe, gerade/ungerade, Rotation, weniger als zwei Ereignisse.
+  - **Herkunft der Regeln:** die Handprüfungen vom 18.–20.12. Fehlende Daten erzeugen kein Warnzeichen.
+  - **Kontrolle:** Alle 9 bekannten Falsch-Positive sind „auffällig“, TOI-2493.01 ist „sauber“, TOI-2298.01 „prüfen“.
+  - **Datenquellen:** `deep_check.py` liest jetzt auch den Lightkurve-Cache auf „Astro“ (nur `_lc`/`_llc`). Damit
+    sind 68 der zunächst 70 Kandidaten ohne lokale Lichtkurven prüfbar.
+  - **HZ-Stufe:** `dashboard/src/logic/hzMethodTier.js`, nach Venner et al. 2026, je Fehlalarm-Szenario die passende
+    Methode:
+    - Doppelstern auf dem Stern: Radialgeschwindigkeit; Astrometrie zählt halb.
+    - Hintergrund: PRF und Aufnahmen; Lichtschwerpunkt zählt halb.
+    - Dreifachsystem: Astrometrie, Radialgeschwindigkeit, Aufnahmen.
+    - Systematik: Lichtkurven-Vorprüfung.
+  - **Einstufung:** S nur, wenn alle vier Szenarien ausgeschlossen sind; teilweise zählt halb. Ein widerlegtes
+    Szenario oder eine auffällige Vorprüfung führt zu D, ein weiches Warnzeichen zu einer Stufe tiefer. Eine saubere
+    Lichtkurve allein reicht höchstens für B.
+  - **Handprüfungen** stehen in `dashboard/data/hz-deep-search/method-checks.json` (TOI-2493.01: PRF und Speckle ok).
+  - **Tier-Liste:** übernimmt die HZ-Stufe; die Evidenz ordnet nur innerhalb der Stufe. Evidenz, Farbe, Score,
+    Datenbank und `candidates-summary.json` sind unverändert.
+- **Ergebnis:**
+  - Vorprüfung: 8 sauber, 221 prüfen, 765 auffällig, 2 nicht prüfbar (Fit-Startwert außerhalb der Grenzen).
+  - HZ-Stufen: S 0, A 1 (TOI-2493.01), B 6, C 189, D 800.
+  - B: TIC 272747439, 201493744, 370716860, 233509325, 233055406, 610481.
+  - Unabhängige Methoden: Radialgeschwindigkeiten gibt es nur für 11 HZ-Kandidaten, Aufnahmen und PRF bisher nur aus
+    der Handprüfung. Deshalb ist S leer.
+  - TIC 244178536 (Frage Koni, „war der nicht FP?“): nicht archiviert, Kachel „Eigene Prüfung“; Vorprüfung
+    auffällig (SAP-Defizit 4,3σ, Zeitversatz 4,7σ, alle Ereignisse an Momentum-Dumps, Dauer 14,8 h gegen 9,5 h),
+    deshalb jetzt D.
+- **Dateien:**
+  - `special/deep_validation/batch_vet.py`, `special/deep_validation/deep_check.py` (Cache).
+  - `dashboard/src/logic/hzMethodTier.js`, `dashboard/src/logic/tierPlacement.js`, `dashboard/scripts/hz-method-tiers.mjs`.
+  - `dashboard/src/components/adminBatchVet.js`, `dashboard/src/components/tierList.js`.
+  - `dashboard/data/hz-deep-search/batch-vetting.json`, `method-checks.json`.
+  - Tests `adminBatchVet`, `tierPrevetting`, `hzMethodTier`.
+- **Neu berechnen:**
+
+  ```
+  python special/deep_validation/batch_vet.py /Volumes/Astro/reports/hz_batch_vet/<datum> --publish
+  cd dashboard && node scripts/hz-method-tiers.mjs
+  ```
+
+- **Freigabe:** Koni hat Merge ohne Rückfrage freigegeben.
+
+## 2026-12-20 · B-Stufe der HZ-Einordnung: Sichtung und PRF-Prüfung
+
+- **Ziel (Vorgabe Koni):** die sechs B-Kandidaten der neuen HZ-Einordnung prüfen (TIC 272747439, 201493744, 370716860,
+  233509325, 233055406, 610481).
+- **Vorgehen:**
+  - ExoFOP gelesen: keiner ist ein TOI; es gibt weder Aufnahmen noch Spektren.
+  - SAP und PDCSAP an allen Ereignissen angesehen (`special/deep_validation/b_tier_events_2026-12-20.png`).
+  - PRF-Szenenfit für die zwei Kandidaten mit echt aussehenden Einbrüchen: TESS-SPOC-TPFs, für S98 von 201493744
+    ein TESScut-Ausschnitt.
+  - Gaia-Parallaxen der Verdachtssterne.
+- **Ergebnis:**
+  - **TIC 370716860:** **wahrscheinlich falsch positiv.** In S56 und S76 (verschiedene Kameras) erklärt der
+    Hintergrundstern Gaia DR3 1981041574965788800 (42,3″, ΔRP 6,09, ≈ 4 kpc) den Einbruch; Δχ² +166 / +151 bei einer
+    Streuung von 25 / 39 in den Schein-Epochen. Gemeinsam gefittet ist der Zielstern mit null verträglich.
+  - **TIC 201493744:** **nicht entschieden, wahrscheinlich vom gebundenen M-Zwerg.** Weiter entfernte Nachbarn sind
+    ausgeschlossen (S33: Δχ² −127). Gaia DR3 2886304029632639616 in 3,7″ hat dieselbe Parallaxe und Eigenbewegung,
+    ist also ein gebundener M-Zwerg (≈ 0,17 M☉); die Dauer von 2,1 h passt zu ihm (maximal 2,9 h), am K-Zwerg nur
+    streifend. TESS kann ihn nicht trennen.
+  - **Die übrigen vier,** nach Sichtung schwach oder an Artefakten:
+    - 272747439: S83 im SAP eine Beule statt eines Einbruchs.
+    - 233509325: Formen uneinheitlich (S41 schmal, S78 breite Mulde).
+    - 233055406: S78 am Rand eines Datenblocks.
+    - 610481: S32 am Datenende.
+    - Sie bleiben vorerst B; eine Handprüfung fehlt noch.
+- **Einordnung:**
+  - In `dashboard/data/hz-deep-search/method-checks.json` stehen nun: 370716860 mit PRF-Befund `fail`, 201493744 mit
+    Begleiter-Befund `fail`.
+  - `hzMethodTier.js` kennt dafür neu den Befund „companion“: ein aufgelöster gebundener Begleiter im selben Pixel
+    widerlegt das Szenario „Dreifachsystem“.
+  - Beide stehen jetzt auf D. HZ-Stufen: S 0, A 1, B 4, C 189, D 802.
+- **Dashboard:** kein FP-Urteil in `manual_verdicts.json`; Evidenz und Farbe unverändert.
+- **Dateien:**
+  - `special/deep_validation/TIC_370716860/`, `special/deep_validation/TIC_201493744/`.
+  - `dashboard/data/hz-deep-search/method-checks.json`, `batch-vetting.json`.
+  - `dashboard/src/logic/hzMethodTier.js`, `dashboard/tests/hzMethodTier.test.js`.
+
+## 2026-12-20 · TIC 370716860 als falsch positiv archiviert
+
+- **Freigabe Koni** nach der PRF-Prüfung (`special/deep_validation/TIC_370716860/BERICHT.md`).
+- **Eintrag:** `main/data/manual_verdicts.json`, Ursache `BACKGROUND_ECLIPSING_BINARY` (neu), Begründung DE/EN/FR;
+  die Übersetzungen stehen in `pipelineText.js`.
+- **Begründung:** Der Einbruch liegt in S56 und S76 am Hintergrundstern 42,3″ (ΔRP 6,09, ≈ 4 kpc); gemeinsam
+  gefittet zeigt der Zielstern keinen Einbruch.
+- **Wirkung:** sichtbar mit dem nächsten Matrixlauf der Pipeline.
+- **Commit:** `TIC 370716860: archive as false positive (background eclipsing binary)`.
+
+## 2026-12-20 · B-Stufe: drei schwache Kandidaten archiviert
+
+- **Freigabe Koni:** die übrigen B-Kandidaten prüfen und bei Bedarf archivieren.
+- **Ergebnis:** jeweils **SIGNAL NICHT BELEGT** (Ursache `SIGNAL_NOT_ESTABLISHED`, Begründung DE/EN/FR):
+  - **TIC 233055406:** S78 am Sektorrand mit Centroid 17σ; in S85 kein Einbruch im SAP; zwei weitere Epochen ohne
+    Einbruch.
+  - **TIC 610481:** S32 ist ein Randeffekt am Sektorende; übrig bleibt ein einzelnes schwaches Ereignis (S98,
+    SNR 3,9, Centroid 20σ); keine Periode bestimmbar.
+  - **TIC 233509325:** zwei schwache Ereignisse mit unterschiedlicher Form (5,8 gegen 12 h); in S74 fehlt der
+    Einbruch.
+- **TIC 272747439:** bleibt aktiv. S83 ist ein Artefakt, S16 und S77 sehen ordentlich aus; die PRF-Prüfung folgt.
+- **Dateien:** `special/deep_validation/TIC_233055406/`, `TIC_610481/`, `TIC_233509325/`, `main/data/manual_verdicts.json`,
+  `dashboard/src/logic/pipelineText.js`.
+- **Commit:** `HZ B tier: archive three weak candidates`.
+
+## 2026-12-20 · TIC 272747439: PRF-Prüfung, offen
+
+- **Vorgehen:** PRF-Szenenfit für S16 (SPOC-TPF, direkt über den Dateinamen geladen, weil die MAST-Suche abbrach)
+  und S77 (TESS-SPOC-TPF).
+- **Ergebnis:** **offen, schwach.**
+  - S83 ist ein Artefakt (Lücke, Momentum-Dumps, SAP −830 ppm).
+  - S16 zeigt im Differenzbild am Zielstern keinen Einbruch (−52 ± 681 ppm gegen 1.209 ppm in der Lichtkurve).
+  - S77 ist zu verrauscht; in S40 fehlt der Einbruch.
+- **Einordnung:** Der Kandidat bleibt aktiv (B); die PRF-Prüfung steht als `open` in `method-checks.json`. Kein Urteil.
+- **Dateien:** `special/deep_validation/TIC_272747439/`.
+
+## 2026-12-20 · Öffentliche Radialgeschwindigkeiten für die HZ-Suche
+
+- **Ziel (Vorgabe Koni):** Die TESS-Lichtkurve trägt bei kleinen HZ-Planeten kaum (15 von 16 Handprüfungen
+  hielten nicht); die HZ-Suche soll auf andere Methoden umgestellt werden. Erster Schritt: öffentliche
+  Radialgeschwindigkeiten.
+- **Vorgehen:**
+  - `special/rv_archive/rv_archive_search.py` (Beschreibung in `special/rv_archive/README.md`) wertet DACE für alle
+    1.538 Survey-Sterne mit Tmag < 10 aus.
+  - Rohdaten und Cache liegen unter `/Volumes/Astro/reports/rv_archive/2026-12-20/`.
+  - `dace-query` ist nicht in der `tess`-Umgebung installiert, sondern in einem eigenen Ordner (`pip --target`).
+- **Zwei Datenfehler gefunden und behoben:** Beide hätten falsche HZ-Signale erzeugt.
+  - CORAVEL-Messungen in km/s erhielten nach der Umrechnung viel zu kleine Fehler.
+  - Keck/HIRES ist in DACE doppelt veröffentlicht (Butler 2017 und Rosenthal 2021); jede Epoche zählt jetzt einmal.
+  - Am Beispiel: HD 23356 zeigte zuerst ein „HZ-Signal“ bei 403 d; bereinigt ist der Stern ruhig.
+- **Ergebnis:**
+  - 203 Sterne mit öffentlichen RVs; 109 auswertbar (mindestens 10 Präzisionsmessungen), 94 mit zu wenigen,
+    1.333 ohne.
+  - Von den auswertbaren: 61 ruhig, 21 Signal außerhalb der HZ (Rotation, Aktivität, Aliasse oder bekannte
+    Systeme), 9 bekannte Planetensysteme (z. B. HD 40307, HD 3167, GJ 9827), 16 Begleiter (km/s), 2 Trends.
+  - **Kein Signal in der HZ.**
+  - Nachweisgrenzen in der HZ für 84 Sterne; die schärfsten: HD 144628 ≈ 4 M⊕, HD 40307 ≈ 5 M⊕, GJ 9827 und
+    HD 3167 ≈ 8 M⊕, HD 23356 ≈ 17 M⊕.
+- **Folgerung:** Die Archive decken nur gut 10 % der hellen Sterne ab und reichen bei den meisten nicht für
+  erdgroße HZ-Planeten. Sie liefern aber Ausschlüsse und eine Rangliste für gezielte Nachbeobachtung.
+- **Admin-Ansicht:** „Radialgeschwindigkeiten aus öffentlichen Archiven“ (`dashboard/src/components/adminRvArchive.js`).
+- **Dateien:**
+  - `special/rv_archive/`.
+  - `dashboard/data/hz-deep-search/rv-archive.json`.
+  - `dashboard/src/components/adminRvArchive.js`, Test `adminRvArchive.test.js`.
+
+## 2026-12-20 · PLATO-Zielliste für kleine HZ-Planeten
+
+- **Ziel (Vorgabe Koni):** eine PLATO-Zielliste. Welche unserer K-Zwerge liegen im ersten Langzeitfeld LOPS2 und
+  eignen sich wegen Helligkeit, Ruhe und fehlendem Begleiter am besten für erdgroße HZ-Planeten?
+- **Vorgehen:**
+  - `special/plato/plato_hz_targets.py` (Beschreibung in `special/plato/README.md`) auf Grundlage des
+    PIC-Abgleichs, der Gaia-Daten und der Archiv-RVs.
+  - Admin-Ansicht „PLATO-Zielliste“ (`dashboard/src/components/adminPlatoTargets.js`).
+- **Datenlage:**
+  - Der PAX-Dienst der ESA war am 20.12. nicht erreichbar (Verbindung ohne Antwort, sechs Versuche).
+  - Die Liste beruht deshalb auf dem PIC-Abgleich der 2.049 Kandidaten von Anfang Dezember. Die 7.882 später
+    aufgenommenen Survey-Sterne werden nachgeholt.
+- **Ergebnis:**
+  - 101 Sterne im Feld: 47 sauber, 43 mit Hinweisen, 11 mit Begleiter.
+  - Bei 42 der sauberen Sterne wäre eine Erde in der konservativen HZ nachweisbar (mindestens 2 Transits, SNR 7,1;
+    Katalogprognose ohne Granulation und Aktivität).
+  - Spitze: TIC 144516963, 354518617, 156918868, 60552999, 301083272 (Tmag 7,7–8,8, 12–24 Kameras, kleinster
+    Radius ≈ 0,4 R⊕).
+- **Dateien:**
+  - `special/plato/plato_hz_targets.py`, `plato_hz_targets.json`, `special/plato/README.md`.
+  - `dashboard/data/hz-deep-search/plato-targets.json`.
+  - `dashboard/src/components/adminPlatoTargets.js`, Test `adminPlatoTargets.test.js`.
+>>>>>>> origin/main
+
+## 2026-12-20 · Pipeline: Push-Konflikt mit dem Survey-Workflow wird automatisch gelöst
+
+- **Befund:** Die Etappe vom 20.12., 12:26, lief vollständig durch: 262/262 Dashboard-Tests bestanden, Daten-Branch
+  `d827303a27dd` veröffentlicht. Der Push auf main scheiterte wie am 18.12. an einem Konflikt in
+  `dashboard/survey-detections.json`, weil der Survey-Workflow die Datei um 13:44 neu veröffentlicht hatte. Danach
+  stand im Repo-Ordner ein halb fertiger Rebase. Die Etappen um 20:30, 21:32 und 22:35 brachen deshalb schon beim
+  `git pull` ab.
+- **Änderung in `/Users/koni/astro_projects/bin/kwarves_pipeline.sh`** (nicht im Repo; Sicherung
+  `kwarves_pipeline.sh.bak-2026-12-20`):
+  - Neue Funktion `survey_konflikt_loesen`. Betrifft ein Rebase-Konflikt beim Veröffentlichen **nur**
+    `dashboard/survey-detections.json`, nimmt sie die Fassung von origin/main, also die neuere des Survey-Workflows,
+    und setzt den Rebase fort. Bei jedem anderen Konflikt wird der Rebase abgebrochen und die Etappe endet mit
+    „Push auf main fehlgeschlagen“.
+  - Nach der Push-Schleife wird ein noch offener Rebase immer abgebrochen. So bleibt der Repo-Ordner für die nächste
+    Etappe ziehbar.
+- **Geprüft:** `zsh -n` fehlerfrei. Simulation mit einem lokalen Bare-Remote und denselben Funktionen und
+  Push-Zeilen aus dem Skript:
+  - Konflikt nur in `survey-detections.json`: Der Commit wird gepusht, die Survey-Fassung bleibt.
+  - Konflikt zusätzlich in einer anderen Datei: Abbruch, nichts gepusht, kein offener Rebase.
+- **Offen:** Den hängenden Rebase der Etappe 12:26 im Repo-Ordner von Hand abschließen. Das automatische Lösen und
+  Pushen war mir nicht erlaubt.

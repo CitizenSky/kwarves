@@ -8,8 +8,12 @@ import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
-import { selectTierTab } from './components/tierList.js';
+import { selectTierTab, loadPrevetting } from './components/tierList.js';
+import { loadReferenceCandidates } from './components/completedPlanets.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
+import { handleAdminBatchVetClick } from './components/adminBatchVet.js';
+import { handleAdminRvArchiveClick } from './components/adminRvArchive.js';
+import { handleAdminPlatoTargetsClick } from './components/adminPlatoTargets.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
 import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
@@ -1810,11 +1814,16 @@ setInterval(() => {
 
 // ---- Manual tiles (own markings of the project owner) -------------------------------------------------
 loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
+loadReferenceCandidates();
+loadPrevetting();
 
 document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");
   if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
   if (handleAdminLongSmallClick(event)) return;
+  if (handleAdminBatchVetClick(event)) return;
+  if (handleAdminRvArchiveClick(event)) return;
+  if (handleAdminPlatoTargetsClick(event)) return;
   const tierTab = event.target.closest("[data-tier-tab]");
   if (tierTab) {
     selectTierTab(tierTab.dataset.tierTab);

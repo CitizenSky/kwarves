@@ -48,3 +48,19 @@ Planeten in der habitablen Zone von K-Sternen.
 4. Gaia-DR4-Begleiterlösungen und die PIC-Doppelstern-Flags gemeinsam als Filter gegen False Positives nutzen.
 5. Erledigt: PIC-Prüfhinweise (Doppelstern, Blend/Qualität, Variabilität, bekannte Planeten, abweichender Sternradius)
    erscheinen als Warnungen in der Kandidatenkarte, ohne Evidenzpunkte (`reviewHints` in `publish_plato_pic.py`).
+
+## Zielliste für kleine HZ-Planeten (seit 20.12.2026)
+
+- `special/plato/plato_hz_targets.py` ordnet unsere Sterne im Feld LOPS2 nach ihrer Eignung für die Suche nach
+  kleinen HZ-Planeten. Ergebnis: `plato_hz_targets.json`, für den Admin-Bereich
+  `dashboard/data/hz-deep-search/plato-targets.json` (Ansicht „PLATO-Zielliste“).
+- **HZ-Abdeckung:** Anteil der konservativen HZ mit mindestens 2 bzw. 3 Transits in zwei Jahren LOPS2.
+- **Nachweisbarkeit:** kleinster Planetenradius bei SNR 7,1 am inneren Rand und in der Mitte der HZ. Grundlage sind
+  das PIC-Rauschen aller beobachtenden Kameras, der Sternradius und eine mittlere Transitdauer (Stoßparameter
+  gemittelt). Granulation und Aktivität sind nicht enthalten; die echte Grenze liegt höher.
+- **Sauber:** keine Gaia-Bahnlösung, RUWE < 1,4, kein PIC-Hinweis auf Doppelstern, Blend oder Variabilität, keine
+  Begleiter oder starke Aktivität (Jitter > 10 m/s) in den Archiv-RVs.
+- **Datenstand:** Der PIC-Abgleich (`run_plato_pic.py`) deckt bisher nur die 2.049 Kandidaten von Anfang Dezember
+  ab. Die 7.882 später aufgenommenen Survey-Sterne fehlen noch; am 20.12.2026 war der PAX-Dienst nicht erreichbar.
+  Sobald er antwortet, `run_plato_pic.py --publish-summary` und danach `plato_hz_targets.py --publish` erneut
+  ausführen.

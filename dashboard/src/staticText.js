@@ -40,6 +40,8 @@ const STATIC_TEXT = {
   header_title: ["Kwarves Kandidaten-Vetting", "Kwarves Candidate Vetting", "Vetting des candidats Kwarves"],
   header_subtitle: ["TESS/Gaia-Dashboard zur Sichtung von Exoplaneten-Kandidaten", "TESS/Gaia Exoplanet Candidate Screening Dashboard", "Tableau de bord de tri des candidats exoplanètes TESS/Gaia"],
 
+  reference_title: ["Referenz – bekannte Kandidaten, nicht bestätigt", "Reference – known candidates, not confirmed", "Référence – candidats connus, non confirmés"],
+  reference_note: ["Unabhängig wiedergefundene TESS-Kandidaten als Vergleich für andere HZ-Kandidaten. Keine bestätigten Planeten; Evidenz und Status bleiben unverändert.", "Independently recovered TESS candidates as a comparison for other HZ candidates. Not confirmed planets; evidence and status are unchanged.", "Candidats TESS retrouvés indépendamment, comme comparaison pour d’autres candidats en ZH. Pas des planètes confirmées ; preuve et statut inchangés."],
   completed_title: ["Bestätigte Planeten – abgeschlossen", "Confirmed planets – closed", "Planètes confirmées – clôturées"],
   completed_note: ["100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.", "100 evidence · dark green · no further candidate checks. They remain visible on the star map.", "100 de preuve · vert foncé · plus aucun contrôle de candidat. Elles restent visibles sur la carte stellaire."],
   completed_th_planet: ["Planet", "Planet", "Planète"],

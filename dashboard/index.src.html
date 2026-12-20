@@ -240,6 +240,10 @@
                     <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
                     <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                    <!-- sub-category: reference candidates chosen by the owner, not confirmed (components/completedPlanets.js) -->
+                    <h4 class="reference-title"><span data-i18n="reference_title">Referenz – bekannte Kandidaten, nicht bestätigt</span> (<span id="referenceCount">0</span>)</h4>
+                    <p class="mini" data-i18n="reference_note">Unabhängig wiedergefundene TESS-Kandidaten als Vergleich für andere HZ-Kandidaten. Keine bestätigten Planeten; Evidenz und Status bleiben unverändert.</p>
+                    <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="referenceRows"></tbody></table></div>
                   </details>
                 <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard" aria-controls="falsePositiveArchive" aria-expanded="false">
                   <p class="big-number" id="kpiFpArchive">...</p>
@@ -602,6 +606,12 @@
               <div class="admin-hidden" id="adminStatsWrap">
                 <!-- admin test view: long-period small candidates after Venner et al. 2026 (components/adminLongSmall.js) -->
                 <section class="admin-long-small" id="adminLongSmall"></section>
+                <!-- admin test view: automatic pre-vetting of all HZ candidates (components/adminBatchVet.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminBatchVet"></section>
+                <!-- admin test view: public archive radial velocities (components/adminRvArchive.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminRvArchive"></section>
+                <!-- admin test view: PLATO target list for small HZ planets (components/adminPlatoTargets.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminPlatoTargets"></section>
                 <div class="admin-toolbar">
                   <button class="small-button" type="button" id="adminToggleSelfFilter">
                     <i data-lucide="user-x"></i>

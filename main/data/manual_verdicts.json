@@ -1471,6 +1471,358 @@
      418
     ]
    }
+  },
+  {
+   "tic": 276915851,
+   "periodDays": 91.094417,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "ECCENTRIC_ECLIPSING_BINARY",
+   "decidedAt": "2026-12-19",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Exzentrischer Bedeckungsdoppelstern: Die Hauptbedeckung ist rund 18 % tief, das entspricht etwa 3 Jupiterradien, und bei Phase 0,80 liegt in allen vier Epochen ein 3,7 % tiefer Sekundäreinbruch. Gaia DR3 meldet zusätzlich eine Bahnlösung für einen Begleiter.",
+   "textEn": "Own review by the project owner: not a planet. Eccentric eclipsing binary: the primary eclipse is about 18 % deep, about 3 Jupiter radii, and at phase 0.80 a 3.7 % deep secondary eclipse appears in all four epochs. Gaia DR3 also reports an orbital solution for a companion.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Binaire à éclipses excentrique : l’éclipse principale est profonde d’environ 18 %, soit environ 3 rayons de Jupiter, et à la phase 0,80 une éclipse secondaire de 3,7 % apparaît aux quatre époques. Gaia DR3 signale en outre une solution orbitale pour un compagnon.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_276915851/BERICHT.md",
+    "primary_depth": 0.18,
+    "secondary_phase": 0.798,
+    "secondary_depth": 0.037,
+    "secondary_sigma_min": 27,
+    "rp_jupiter": 2.8,
+    "gaia_nss_two_body_orbit": 1,
+    "gaia_ruwe": 2.85
+   }
+  },
+  {
+   "tic": 459928783,
+   "periodDays": 359.160479,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "PDC_ARTEFACT",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Signal ist ein Artefakt der PDC-Korrektur: Die drei Einbrüche von rund 2.200 ppm gibt es nur im PDCSAP-Fluss, der SAP-Fluss ist an allen drei Stellen flach, obwohl kaum Fremdlicht im Messfeld liegt. Die Dauer ist zu lang und uneinheitlich, und alle drei Ereignisse liegen an Datenlücken oder Momentum-Dumps.",
+   "textEn": "Own review by the project owner: not a planet. The signal is an artefact of the PDC correction: the three dips of about 2,200 ppm exist only in the PDCSAP flux, and the SAP flux is flat at all three events although there is hardly any contaminating light in the aperture. The duration is too long and inconsistent, and all three events sit at data gaps or momentum dumps.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le signal est un artefact de la correction PDC : les trois creux d’environ 2 200 ppm n’existent que dans le flux PDCSAP, et le flux SAP est plat aux trois événements alors que l’ouverture ne contient presque pas de lumière parasite. La durée est trop longue et incohérente, et les trois événements se trouvent à des lacunes de données ou à des décharges de moment.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_459928783/BERICHT.md",
+    "pdcsap_depth_ppm": [
+     2470,
+     2045,
+     2168
+    ],
+    "sap_depth_ppm": [
+     5,
+     -524,
+     129
+    ],
+    "sap_err_ppm": [
+     100,
+     188,
+     104
+    ],
+    "crowdsap_min": 0.985,
+    "t14_hours": [
+     9.7,
+     23.0,
+     20.4
+    ],
+    "t14_max_hours": 10.3,
+    "near_gap_or_dump_events": 3
+   }
+  },
+  {
+   "tic": 1271145834,
+   "periodDays": 129.5489,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Signal ist kein periodischer Transit: Bei drei Epochen mit Daten fehlt der Einbruch, obwohl er bei rund 3 % Tiefe deutlich sichtbar sein müsste. Alle drei Ereignisse liegen an Datenlücken oder Momentum-Dumps, verschieben den Bildschwerpunkt stark, und in Sektor 56 zeigen viele Sterne auf demselben CCD gleichzeitig einen Einbruch; das Messfeld ist zudem von Nachbarlicht dominiert.",
+   "textEn": "Own review by the project owner: not a planet. The signal is not a periodic transit: at three epochs with data the dip is missing, although at about 3 % depth it would be clearly visible. All three events sit at data gaps or momentum dumps, shift the image centroid strongly, and in sector 56 many stars on the same CCD show a dip at the same time; the aperture is also dominated by light from neighbours.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le signal n’est pas un transit périodique : à trois époques avec des données, le creux est absent, alors qu’avec une profondeur d’environ 3 % il serait nettement visible. Les trois événements se trouvent à des lacunes de données ou à des décharges de moment, déplacent fortement le centroïde de l’image, et dans le secteur 56 de nombreuses étoiles du même CCD montrent un creux au même moment ; l’ouverture est en outre dominée par la lumière des voisines.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_1271145834/BERICHT.md",
+    "missing_dip_epochs": [
+     -9,
+     -7,
+     -1
+    ],
+    "missing_dip_depth_ppm": [
+     4149,
+     -734,
+     4956
+    ],
+    "event_depth_ppm": [
+     27449,
+     37924,
+     40451
+    ],
+    "centroid_sigma": [
+     21,
+     44,
+     26
+    ],
+    "near_gap_events": 3,
+    "same_ccd_frac_s56": 0.4,
+    "tic_contamination_ratio": 4.21
+   }
+  },
+  {
+   "tic": 188835467,
+   "periodDays": 306.305,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "STELLAR_OR_NEIGHBOUR_VARIABILITY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Die angeblichen Transits sind Tiefpunkte einer starken Helligkeitsschwankung von 1–2 % mit etwa 2,3 Tagen Periode, die in allen Sektoren in SAP und PDCSAP zu sehen ist. Die Dauer von rund 22 Stunden ist für einen Transit zu lang, und nur etwa die Hälfte des Lichts im Messfeld stammt vom Stern selbst.",
+   "textEn": "Own review by the project owner: not a planet. The supposed transits are minima of a strong brightness variation of 1–2 % with a period of about 2.3 days, seen in SAP and PDCSAP in every sector. The duration of about 22 hours is too long for a transit, and only about half of the light in the aperture comes from the star itself.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Les prétendus transits sont des minima d’une forte variation de luminosité de 1 à 2 % d’une période d’environ 2,3 jours, visible en SAP et en PDCSAP dans tous les secteurs. La durée d’environ 22 heures est trop longue pour un transit, et seule la moitié environ de la lumière de l’ouverture provient de l’étoile elle-même.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_188835467/BERICHT.md",
+    "variability_period_days": 2.345,
+    "variability_amplitude_ppt": [
+     10,
+     20
+    ],
+    "t14_hours": 22.2,
+    "t14_max_hours": 12.1,
+    "odd_even_sigma": 3.6,
+    "crowdsap": 0.51
+   }
+  },
+  {
+   "tic": 288509404,
+   "periodDays": 305.4243,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die vier Ereignisse ergeben keinen einheitlichen Transit: Ihre Zeitpunkte weichen um bis zu drei Stunden von einer festen Periode ab, und Tiefe und Dauer unterscheiden sich stark. Zwei der Ereignisse liegen an Datenlücken und fehlen im unkorrigierten SAP-Fluss.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The four events do not form one consistent transit: their times deviate by up to three hours from a fixed period, and depth and duration differ strongly. Two of the events sit at data gaps and are missing in the uncorrected SAP flux.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les quatre événements ne forment pas un transit cohérent : leurs instants s’écartent jusqu’à trois heures d’une période fixe, et la profondeur et la durée diffèrent fortement. Deux des événements se trouvent à des lacunes de données et sont absents du flux SAP non corrigé.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_288509404/BERICHT.md",
+    "oc_minutes": [
+     63.5,
+     -86.3,
+     182.3,
+     119.3
+    ],
+    "oc_sigma_max": 7.6,
+    "depth_ppm": [
+     869,
+     332,
+     1061,
+     545
+    ],
+    "depth_chi2_dof": [
+     69.2,
+     4
+    ],
+    "t14_hours": [
+     8.6,
+     3.5,
+     14.0,
+     12.2
+    ],
+    "sap_missing_events": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "tic": 157136277,
+   "periodDays": 163.4838,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "STELLAR_OR_NEIGHBOUR_VARIABILITY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Die drei Ereignisse sind keine Transits: Sie entstehen aus der starken Rotationsschwankung des Sterns mit etwa 9,3 Tagen Periode zusammen mit Datenlücken und Momentum-Dumps. Im unkorrigierten SAP-Fluss ist an keiner der drei Stellen ein Einbruch zu sehen, und der Bildschwerpunkt verschiebt sich stark.",
+   "textEn": "Own review by the project owner: not a planet. The three events are not transits: they arise from the star’s strong rotational variation with a period of about 9.3 days together with data gaps and momentum dumps. The uncorrected SAP flux shows no dip at any of the three events, and the image centroid shifts strongly.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Les trois événements ne sont pas des transits : ils résultent de la forte variation rotationnelle de l’étoile, d’une période d’environ 9,3 jours, combinée à des lacunes de données et à des décharges de moment. Le flux SAP non corrigé ne montre aucun creux aux trois événements, et le centroïde de l’image se déplace fortement.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_157136277/BERICHT.md",
+    "rotation_period_days": 9.27,
+    "pdcsap_depth_ppm": [
+     3641,
+     1171,
+     3514
+    ],
+    "sap_depth_ppm": [
+     12,
+     -114,
+     126
+    ],
+    "sap_err_ppm": [
+     89,
+     86,
+     83
+    ],
+    "centroid_sigma_max": 51,
+    "near_gap_events": 3,
+    "odd_even_sigma": 4.0
+   }
+  },
+  {
+   "tic": 325421515,
+   "periodDays": 60.8814,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die Ereignisse ergeben keinen einheitlichen Transit: In Sektor 38 fehlt der Einbruch trotz vorhandener Daten, und zwei Ereignisse liegen an Sektorrand oder Datenlücke, wo viele Sterne auf demselben CCD gleichzeitig einbrechen. Dazu kommen ein Zeitversatz von fast drei Stunden, ein deutlicher Unterschied zwischen geraden und ungeraden Ereignissen und ein von Nachbarlicht dominiertes Messfeld.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The events do not form one consistent transit: in sector 38 the dip is missing although there are data, and two events sit at a sector edge or data gap where many stars on the same CCD dip at the same time. In addition there is a timing offset of almost three hours, a clear difference between odd and even events, and an aperture dominated by light from neighbours.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les événements ne forment pas un transit cohérent : dans le secteur 38, le creux est absent bien que des données existent, et deux événements se trouvent au bord d’un secteur ou à une lacune de données, où de nombreuses étoiles du même CCD montrent un creux au même moment. S’y ajoutent un décalage temporel de près de trois heures, une nette différence entre événements pairs et impairs et une ouverture dominée par la lumière des voisines.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_325421515/BERICHT.md",
+    "missing_dip_epoch": -12,
+    "missing_dip_depth_ppm": [
+     -145,
+     762
+    ],
+    "oc_minutes": [
+     4.7,
+     -37.2,
+     164.5
+    ],
+    "odd_even_sigma": 4.2,
+    "same_ccd_frac": {
+     "S99": 0.6,
+     "S101": 0.41
+    },
+    "tic_contamination_ratio": 1.43
+   }
+  },
+  {
+   "tic": 47006970,
+   "periodDays": 106.2766,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Messfeld wird von einem rund 20-mal helleren Nachbarstern in 7,8 Bogensekunden Abstand bestimmt; läge der Einbruch am Zielstern, wäre er dort rund 11 % tief und damit für einen Planeten zu groß. Der unkorrigierte SAP-Fluss widerspricht sich, der Bildschwerpunkt verschiebt sich stark, und zwei Ereignisse liegen an Datenlücken.",
+   "textEn": "Own review by the project owner: not a planet. The aperture is dominated by a neighbour about 20 times brighter at 7.8 arcseconds; if the dip were on the target, it would be about 11 % deep there, too large for a planet. The uncorrected SAP flux is contradictory, the image centroid shifts strongly, and two events sit at data gaps.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. L’ouverture est dominée par une voisine environ 20 fois plus brillante à 7,8 secondes d’arc ; si le creux se trouvait sur la cible, il y serait profond d’environ 11 %, trop pour une planète. Le flux SAP non corrigé est contradictoire, le centroïde de l’image se déplace fortement, et deux événements se trouvent à des lacunes de données.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_47006970/BERICHT.md",
+    "neighbour_gaia_dr3": "3820591117389958016",
+    "neighbour_sep_arcsec": 7.8,
+    "neighbour_delta_rp": -3.26,
+    "tic_contamination_ratio": 17.57,
+    "sap_depth_ppm": [
+     7675,
+     -2986,
+     30976
+    ],
+    "centroid_sigma_max": 39,
+    "near_gap_events": 2
+   }
+  },
+  {
+   "tic": 370716860,
+   "periodDays": 269.60856714692744,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "BACKGROUND_ECLIPSING_BINARY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Der Einbruch stammt von einem schwachen Hintergrundstern 42 Bogensekunden entfernt: In zwei Sektoren auf verschiedenen Kameras erklärt die Pixelanalyse (PRF-Fit) ihn dort, gemeinsam gefittet zeigt der Zielstern keinen Einbruch. Der Hintergrundstern liegt rund 4 kpc entfernt und bräuchte etwa 26 % Bedeckung, typisch für einen Bedeckungsdoppelstern.",
+   "textEn": "Own review by the project owner: not a planet. The dip comes from a faint background star 42 arcseconds away: in two sectors on different cameras the pixel analysis (PRF fit) places it there, and fitted jointly the target shows no dip. The background star is about 4 kpc away and would need about 26 % eclipse depth, typical of an eclipsing binary.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le creux provient d’une faible étoile d’arrière-plan à 42 secondes d’arc : dans deux secteurs sur des caméras différentes, l’analyse des pixels (ajustement PRF) l’y place, et en ajustement conjoint la cible ne montre aucun creux. L’étoile d’arrière-plan est à environ 4 kpc et nécessiterait une éclipse d’environ 26 %, typique d’une binaire à éclipses.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_370716860/BERICHT.md",
+    "background_star_gaia_dr3": "1981041574965788800",
+    "sep_arcsec": 42.3,
+    "delta_rp": 6.09,
+    "parallax_mas": 0.23,
+    "dchi2_target_minus_star": [
+     165.9,
+     150.6
+    ],
+    "fake_epoch_std": [
+     24.7,
+     39.1
+    ],
+    "target_depth_joint_ppm": [
+     292,
+     186
+    ]
+   }
+  },
+  {
+   "tic": 233055406,
+   "periodDays": 194.1442,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Ein Ereignis liegt am Sektorrand und verschiebt den Bildschwerpunkt stark, das andere fehlt im unkorrigierten SAP-Fluss; in zwei weiteren Epochen mit Daten ist kein Einbruch zu sehen.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. One event sits at a sector edge and shifts the image centroid strongly, the other is missing in the uncorrected SAP flux; two more epochs with data show no dip.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Un événement se trouve au bord d’un secteur et déplace fortement le centroïde de l’image, l’autre est absent du flux SAP non corrigé ; deux autres époques avec données ne montrent aucun creux.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_233055406/BERICHT.md",
+    "sector_edge_days_s78": 0.61,
+    "centroid_sigma_s78": 17,
+    "sap_depth_ppm_s85": [
+     -12,
+     243
+    ],
+    "pdcsap_depth_ppm_s85": [
+     976,
+     252
+    ]
+   }
+  },
+  {
+   "tic": 610481,
+   "periodDays": 66.7395,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Ein Ereignis ist ein Randeffekt am Sektorende, übrig bleibt ein einzelnes schwaches Ereignis mit stark verschobenem Bildschwerpunkt; daraus lässt sich keine Periode bestimmen.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. One event is an edge effect at the end of a sector; what remains is a single weak event with a strongly shifted image centroid, from which no period can be determined.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Un événement est un effet de bord en fin de secteur ; il reste un seul événement faible avec un centroïde fortement déplacé, dont on ne peut pas déduire de période.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_610481/BERICHT.md",
+    "sector_edge_days_s32": 0.02,
+    "sap_depth_ppm_s32": [
+     2089,
+     456
+    ],
+    "pdcsap_depth_ppm_s32": [
+     5767,
+     571
+    ],
+    "snr_s98": 3.85,
+    "centroid_sigma_s98": 20
+   }
+  },
+  {
+   "tic": 233509325,
+   "periodDays": 125.7611,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die beiden Ereignisse sind schwach und passen in Form und Dauer nicht zusammen (rund 6 gegen 12 Stunden); in einer weiteren Epoche mit Daten fehlt der Einbruch.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The two events are weak and do not match in shape and duration (about 6 vs 12 hours); in a further epoch with data the dip is missing.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les deux événements sont faibles et ne concordent ni en forme ni en durée (environ 6 contre 12 heures) ; dans une autre époque avec données, le creux est absent.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_233509325/BERICHT.md",
+    "event_snr": [
+     3.5,
+     5.6
+    ],
+    "t14_hours": [
+     5.8,
+     12.0
+    ],
+    "missing_dip_s74_ppm": [
+     231,
+     190
+    ]
+   }
   }
  ]
 }

@@ -1,5 +1,5 @@
 import { localizeText } from '../logic/displayText.js';
-import { renderCompletedPlanets, renderFalsePositiveArchive } from './completedPlanets.js';
+import { renderCompletedPlanets, renderFalsePositiveArchive, renderReferenceCandidates } from './completedPlanets.js';
 import { activeResearchCandidates, isArchivedFalsePositive, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
 import { t, formatNumber, formatFloat, formatMaybe, formatDate, formatSectorList, currentLocale, tr } from '../i18n.js';
@@ -272,6 +272,7 @@ export function filteredMapCandidates() {
 
 export function renderTable() {
   renderCompletedPlanets();
+  renderReferenceCandidates();
   renderFalsePositiveArchive();
   let rows = filteredCandidates();
   const sortBy = state.sortBy || "evidence";
