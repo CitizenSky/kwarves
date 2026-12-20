@@ -25,6 +25,8 @@ from single_transit_search import near_gap  # production gap rule
 WIN = max(1.0, 3 * D0)
 BAD = 1 | 2 | 4 | 8 | 16 | 32 | 128 | 1024 | 2048 | 4096
 ROOT = "/Users/koni/astro_projects/tess_fits"
+# light curves that only exist in the lightkurve download cache on the external disk "Astro"
+CACHE = "/Volumes/Astro/lightkurve/cache/mastDownload"
 
 def read(path):
     with fits.open(path, memmap=False) as h:
@@ -42,6 +44,11 @@ def read(path):
                 x=x[g], y=y[g], b=b[g], tq=t, q=q)
 
 files = sorted(glob.glob(f"{ROOT}/**/*{TIC:016d}*.fits", recursive=True))
+if os.path.isdir(CACHE):
+    have = {os.path.basename(f) for f in files}
+    files += sorted(f for f in glob.glob(f"{CACHE}/*/*{TIC:016d}*/*{TIC:016d}*.fits")
+                    if ("_lc.fits" in f or "_llc.fits" in f) and os.path.basename(f) not in have)
+files = [f for f in files if "_tp.fits" not in f]
 prods, seen = [], set()
 for f in files:
     try:

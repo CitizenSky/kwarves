@@ -1,0 +1,19 @@
+{
+ "note": "Manuelle Prüfungen mit unabhängigen Methoden für die HZ-Einordnung (src/logic/hzMethodTier.js). state: ok (schließt das Szenario aus) oder fail (spricht für einen Fehlalarm); andere Werte zählen nicht. Quelle je Eintrag im Bericht.",
+ "checks": [
+  {
+   "tic": 123664207,
+   "name": "TOI-2493.01",
+   "prf": { "state": "ok", "note": "PRF-Fit S33/S98/S107: Transit am Zielstern (1.593 ± 223 ppm), Nachbar bei 106″ ausgeschlossen" },
+   "imaging": { "state": "ok", "note": "Speckle Gemini/Zorro 2023-01-08: kein Begleiter bis Δ 6,89 mag bei 0,5″ (ExoFOP)" },
+   "source": "special/deep_validation/TIC_123664207/BERICHT.md"
+  },
+  {
+   "tic": 229608594,
+   "name": "TOI-2298.01",
+   "prf": { "state": "open", "note": "PRF-Fit: offen, eher Zielstern (S24 klar, S56/S83 leicht zum Nachbarn bei 19,6″)" },
+   "imaging": { "state": "open", "note": "Speckle NESSI: vermuteter Begleiter bei 0,076″ (Δ 1,82 mag, „merely suspected“)" },
+   "source": "special/deep_validation/TIC_229608594/BERICHT.md"
+  }
+ ]
+}

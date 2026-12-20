@@ -1,10 +1,15 @@
 // Tier list in place of the KPI tiles: one tab per tile (KPI subsets and the four manual tiles of the owner).
 // Each tab sorts its own candidates by evidence, places them into the tiers S–D and shows the Top 5 per tier.
 // The tiers are fixed thresholds on the evidence score, so a tier means the same in every tab. Ordering aid, not evidence: evidence, colour and status of the pipeline stay unchanged.
+// HZ candidates with an automatic pre-vetting (special/deep_validation/batch_vet.py, data/hz-deep-search/batch-vetting.json)
+// are placed by its result: clean keeps the evidence tier, one soft flag ("review") moves one tier down, flagged → D.
 import { data, isSpcPrepCandidate, isHabitableZoneCandidate } from '../dataLoader.js';
 import { tr, formatNumber } from '../i18n.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { MANUAL_TILES, assignments, tileLabel } from '../logic/manualTiles.js';
+import { evidenceTier, tierOf, setPrevetting, prevettingOf } from '../logic/tierPlacement.js';
+
+export { evidenceTier, tierOf, setPrevetting, prevettingOf };
 
 
 // KPI tabs: same subsets as the counts in candidateList.renderKpis
@@ -26,13 +31,14 @@ export const TIERS = [
   { id: "D", color: "#bfff7f", note: ["Evidenz unter 40", "evidence below 40", "preuve inférieure à 40"] },
 ];
 
-export function tierOf(candidate) {
-  const evidence = Number(candidate?.evidenceScore || 0);
-  if (evidence >= 70) return "S";
-  if (evidence >= 60) return "A";
-  if (evidence >= 50) return "B";
-  if (evidence >= 40) return "C";
-  return "D";
+export async function loadPrevetting() {
+  try {
+    const response = await fetch(`./hz-deep-search/batch-vetting.json?v=${Date.now()}`);
+    if (!response.ok) return;
+    const payload = await response.json();
+    setPrevetting(payload.candidates || []);
+    renderTierList();
+  } catch { /* no pre-vetting published: tiers by evidence only */ }
 }
 
 let activeTab = "total";
@@ -50,8 +56,11 @@ function rowsOf(tab) {
 function chip(candidate, rank) {
   const evidence = candidate.evidenceScore != null ? `E ${Number(candidate.evidenceScore).toFixed(1)}` : "E –";
   const hz = candidate.hz !== undefined && isHabitableZoneCandidate(candidate) ? " · HZ" : "";
+  const vet = prevettingOf(candidate);
+  const mark = !vet ? "" : vet.status === "SAUBER" ? ` <span class="tier-vet tier-vet-clean" title="${tr("Automatische Vorprüfung: kein Warnzeichen", "Automatic pre-vetting: no flag", "Pré-vérification automatique : aucun signal")}">✓</span>`
+    : (vet.status === "PRUEFEN" || vet.status === "AUFFAELLIG") ? ` <span class="tier-vet tier-vet-flag" title="${tr("Automatische Vorprüfung, Warnzeichen", "Automatic pre-vetting, flags", "Pré-vérification automatique, signaux")}: ${vet.flags.join(", ")}">⚠</span>` : "";
   return `<button class="tier-chip" type="button" data-select-tic="${Number(candidate.tic)}" title="${tr("Rang", "Rank", "Rang")} ${rank}">
-      <span class="tier-chip-rank">${rank}</span><strong>TIC ${Number(candidate.tic)}</strong><span class="tier-chip-meta">${evidence}${hz}</span></button>`;
+      <span class="tier-chip-rank">${rank}</span><strong>TIC ${Number(candidate.tic)}</strong><span class="tier-chip-meta">${evidence}${hz}${mark}</span></button>`;
 }
 
 function renderManualTabs() {
@@ -77,9 +86,9 @@ export function renderTierList() {
   const byTier = new Map(TIERS.map((tier) => [tier.id, []]));
   top.forEach((candidate) => byTier.get(tierOf(candidate)).push(candidate));
   const caption = tr(
-    `${formatNumber(rows.length)} Kandidaten in diesem Reiter, nach Evidenz eingestuft; je Stufe die besten 5, die Zahl unter dem Buchstaben ist die Anzahl der Stufe. Hilfe zur Reihenfolge, kein Beleg.`,
-    `${formatNumber(rows.length)} candidates in this tab, tiered by evidence; the best 5 per tier, the number under the letter is the tier's count. Ordering aid, not evidence.`,
-    `${formatNumber(rows.length)} candidats dans cet onglet, classés par preuve ; les 5 meilleurs par tier, le nombre sous la lettre est l’effectif du tier. Aide au tri, pas une preuve.`
+    `${formatNumber(rows.length)} Kandidaten in diesem Reiter. HZ-Kandidaten sind nach unabhängigen Methoden eingestuft (Radialgeschwindigkeit, Astrometrie, Aufnahmen, Pixelprüfung): Die Lichtkurve kann bei kleinen Planeten in der HZ nur aussortieren (⚠ Warnzeichen → D), S gibt es erst, wenn alle Fehlalarm-Szenarien mit anderen Methoden ausgeschlossen sind; die Evidenz ordnet nur innerhalb der Stufe. Übrige Kandidaten nach Evidenz. Je Stufe die besten 5, die Zahl unter dem Buchstaben ist die Anzahl der Stufe. Hilfe zur Reihenfolge, kein Beleg.`,
+    `${formatNumber(rows.length)} candidates in this tab. HZ candidates are tiered by independent methods (radial velocity, astrometry, imaging, pixel analysis): for small HZ planets the light curve can only rule out (⚠ flags → D); S only once every false-positive scenario is excluded by other methods; evidence only orders within a tier. Other candidates by evidence. The best 5 per tier, the number under the letter is the tier's count. Ordering aid, not evidence.`,
+    `${formatNumber(rows.length)} candidats dans cet onglet. Les candidats ZH sont classés selon des méthodes indépendantes (vitesse radiale, astrométrie, imagerie, analyse des pixels) : pour les petites planètes en ZH, la courbe de lumière ne peut qu’écarter (⚠ signaux → D) ; S seulement si tous les scénarios de faux positif sont exclus par d’autres méthodes ; la preuve ne trie qu’à l’intérieur d’un tier. Autres candidats selon la preuve. Les 5 meilleurs par tier. Aide au tri, pas une preuve.`
   );
   board.innerHTML = `<p class="tier-caption">${caption}</p>` + TIERS.map((tier) => {
     const members = byTier.get(tier.id);
