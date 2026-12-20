@@ -6311,3 +6311,8 @@ tr.darkgreen {
 .bv-soft { background: rgba(201, 138, 27, 0.16); color: #8a5d0f; }
 .bv-rule-list { margin: 2px 0 6px; padding-left: 16px; font-size: 12px; display: grid; gap: 2px; }
 .link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+
+/* tier list: automatic pre-vetting marks (components/tierList.js) */
+.tier-vet { font-weight: 800; }
+.tier-vet-clean { color: #1f8a4c; }
+.tier-vet-flag { color: #b3261e; }
