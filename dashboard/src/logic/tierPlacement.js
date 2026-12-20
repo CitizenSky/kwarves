@@ -17,18 +17,20 @@ const prevetting = new Map();
 
 export function setPrevetting(rows = []) {
   prevetting.clear();
-  rows.forEach((row) => { if (row && row.tic != null) prevetting.set(String(row.tic), { status: row.status, flags: row.flags || [] }); });
+  rows.forEach((row) => { if (row && row.tic != null) prevetting.set(String(row.tic), { status: row.status, flags: row.flags || [], hzTier: row.hzTier || null }); });
 }
 
 export function prevettingOf(candidate) {
   return prevetting.get(String(candidate?.tic)) || null;
 }
 
-// clean keeps the evidence tier, one soft flag ("review") moves one tier down, flagged goes to D;
-// not checkable (missing data) keeps the evidence tier: missing data are no evidence against a planet
+// HZ candidates with a method-based tier (logic/hzMethodTier.js) take that tier: independent methods decide,
+// the light curve can only refute. Otherwise: clean keeps the evidence tier, one soft flag ("review") moves one
+// tier down, flagged goes to D; not checkable keeps the evidence tier (missing data are no evidence against a planet).
 export function tierOf(candidate, vet = prevettingOf(candidate)) {
   const base = evidenceTier(candidate);
   if (!vet) return base;
+  if (vet.hzTier && TIER_ORDER.includes(vet.hzTier)) return vet.hzTier;
   if (vet.status === "AUFFAELLIG") return "D";
   if (vet.status === "PRUEFEN") return TIER_ORDER[Math.min(TIER_ORDER.indexOf(base) + 1, TIER_ORDER.length - 1)];
   return base;

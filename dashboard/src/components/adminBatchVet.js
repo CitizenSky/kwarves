@@ -2,6 +2,7 @@
 // special/deep_validation/batch_vet.py (data: data/hz-deep-search/batch-vetting.json). Admin only, experimental:
 // a flag is a reason to look, not a verdict; evidence, colour and the public tier list stay unchanged.
 import { tr, formatNumber } from '../i18n.js';
+import { HZ_SCENARIOS } from '../logic/hzMethodTier.js';
 
 export const STATUS = {
   SAUBER: { label: ["Sauber", "Clean", "Propre"], color: "#1f8a4c" },
@@ -11,6 +12,18 @@ export const STATUS = {
 };
 const ORDER = ["SAUBER", "PRUEFEN", "AUFFAELLIG", "NICHT_PRUEFBAR"];
 const SHOW = 60;
+const MARK = { excluded: "✓", partial: "½", open: "?", refuted: "✗" };
+
+function methodCell(r) {
+  if (!r.hzTier) return "–";
+  const marks = Object.entries(HZ_SCENARIOS).map(([key, label]) => {
+    const sc = r.scenarios?.[key];
+    if (!sc) return "";
+    const why = [...(sc.basis || []), ...(sc.missing?.length ? [`${tr("fehlt", "missing", "manque")}: ${sc.missing.join(", ")}`] : [])].join("; ");
+    return `<span class="bv-sc ls-${sc.state}" title="${tr(...label)}: ${why}"><span class="ls-mark">${MARK[sc.state] || "?"}</span></span>`;
+  }).join("");
+  return `<strong>${r.hzTier}</strong> <span class="bv-sc-row">${marks}</span>`;
+}
 const state = { loading: false, payload: null, error: null, filter: "SAUBER" };
 
 // Count per status and the candidates of one status, best evidence first (pure, tested).
@@ -63,6 +76,7 @@ function row(r, rules) {
       <td>${r.period ? Number(r.period).toFixed(1) : "–"}</td>
       <td>${r.rp_earth ? Number(r.rp_earth).toFixed(1) : "–"}</td>
       <td>${r.n_dip ?? "–"}</td>
+      <td>${methodCell(r)}</td>
       <td><span class="bv-status" style="--bv:${status.color}">${tr(...status.label)}</span></td>
       <td>${flags}${info ? `<div class="mini">${info}</div>` : ""}</td>
     </tr>`;
@@ -93,7 +107,7 @@ function render() {
   const tabs = ORDER.map((s) => `<button class="tier-tab${state.filter === s ? " active" : ""}" type="button" data-bv-filter="${s}" style="--tile:${STATUS[s].color}">${tr(...STATUS[s].label)} <strong>${formatNumber(counts[s] || 0)}</strong></button>`).join("");
   const list = rowsOf(rows, state.filter);
   const table = list.length ? `<div class="bv-table-wrap"><table class="bv-table"><thead><tr>
-      <th>TIC</th><th>E</th><th>P (d)</th><th>Rp (R⊕)</th><th>${tr("Ereignisse", "Events", "Événements")}</th><th>Status</th><th>${tr("Warnzeichen", "Flags", "Signaux")}</th></tr></thead>
+      <th>TIC</th><th>E</th><th>P (d)</th><th>Rp (R⊕)</th><th>${tr("Ereignisse", "Events", "Événements")}</th><th title="${tr("Doppelstern auf dem Stern · im Hintergrund · Dreifachsystem · Systematik", "On-target binary · background binary · triple · systematics", "Binaire sur la cible · d’arrière-plan · triple · systématique")}">${tr("HZ-Stufe (Methoden)", "HZ tier (methods)", "Tier ZH (méthodes)")}</th><th>Status</th><th>${tr("Warnzeichen", "Flags", "Signaux")}</th></tr></thead>
       <tbody>${list.slice(0, SHOW).map((r) => row(r, rules)).join("")}</tbody></table></div>
       ${list.length > SHOW ? `<p class="mini">${tr(`Gezeigt: ${SHOW} von ${formatNumber(list.length)} (sortiert nach Warnzeichen, dann Evidenz)`, `Shown: ${SHOW} of ${formatNumber(list.length)} (sorted by flags, then evidence)`, `Affichés : ${SHOW} sur ${formatNumber(list.length)}`)}</p>` : ""}`
     : `<p class="mini">–</p>`;
@@ -106,6 +120,9 @@ function render() {
       <p class="mini"><strong>${tr("Hart", "Hard", "Forts")}</strong></p><ul class="bv-rule-list">${ruleList("hard")}</ul>
       <p class="mini"><strong>${tr("Weich", "Soft", "Faibles")}</strong></p><ul class="bv-rule-list">${ruleList("soft")}</ul>
       <p class="mini">${tr("Sauber: kein Warnzeichen · Prüfen: genau ein weiches · Auffällig: ein hartes oder mindestens zwei weiche.", "Clean: no flag · Review: exactly one soft · Flagged: one hard or at least two soft.", "Propre : aucun signal · À vérifier : un seul faible · Signalé : un fort ou au moins deux faibles.")}</p>
+      <p class="mini">${tr("HZ-Stufe nach unabhängigen Methoden (Venner et al. 2026), Reihenfolge der Zeichen: Doppelstern auf dem Stern (Radialgeschwindigkeit; Astrometrie zählt halb) · im Hintergrund (PRF und Aufnahmen; Lichtschwerpunkt zählt halb) · Dreifachsystem (Astrometrie, Radialgeschwindigkeit, Aufnahmen) · Systematik (Lichtkurven-Vorprüfung). ✓ ausgeschlossen · ½ teilweise · ? nicht gemessen (kein Minuspunkt) · ✗ widerlegt. S nur, wenn alle vier ausgeschlossen sind; eine saubere Lichtkurve allein reicht höchstens für B.",
+        "HZ tier from independent methods (Venner et al. 2026), order of the marks: on-target binary (radial velocity; astrometry counts half) · background (PRF and imaging; centroid counts half) · triple (astrometry, radial velocity, imaging) · systematics (light-curve pre-vetting). ✓ excluded · ½ partial · ? not measured (no penalty) · ✗ refuted. S only if all four are excluded; a clean light curve alone reaches at most B.",
+        "Tier ZH selon des méthodes indépendantes (Venner et al. 2026) : binaire sur la cible · d’arrière-plan · triple · systématique. ✓ exclu · ½ partiel · ? non mesuré · ✗ réfuté. S seulement si les quatre sont exclus ; une courbe de lumière propre seule mène au plus à B.")}</p>
     </details>`);
 }
 

@@ -23,4 +23,10 @@ describe("tier list with automatic pre-vetting", () => {
     expect(tierOf({ tic: 5, evidenceScore: 30 })).toBe("D");
     expect(prevettingOf({ tic: 2 }).flags).toEqual(["GAPS"]);
   });
+
+  it("uses the method-based HZ tier when present", () => {
+    setPrevetting([{ tic: 7, status: "SAUBER", flags: [], hzTier: "B" }, { tic: 8, status: "SAUBER", flags: [], hzTier: "A" }]);
+    expect(tierOf({ tic: 7, evidenceScore: 75 })).toBe("B");
+    expect(tierOf({ tic: 8, evidenceScore: 45 })).toBe("A");
+  });
 });
