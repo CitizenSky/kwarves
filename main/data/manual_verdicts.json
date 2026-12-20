@@ -1748,6 +1748,81 @@
      186
     ]
    }
+  },
+  {
+   "tic": 233055406,
+   "periodDays": 194.1442,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Ein Ereignis liegt am Sektorrand und verschiebt den Bildschwerpunkt stark, das andere fehlt im unkorrigierten SAP-Fluss; in zwei weiteren Epochen mit Daten ist kein Einbruch zu sehen.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. One event sits at a sector edge and shifts the image centroid strongly, the other is missing in the uncorrected SAP flux; two more epochs with data show no dip.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Un événement se trouve au bord d’un secteur et déplace fortement le centroïde de l’image, l’autre est absent du flux SAP non corrigé ; deux autres époques avec données ne montrent aucun creux.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_233055406/BERICHT.md",
+    "sector_edge_days_s78": 0.61,
+    "centroid_sigma_s78": 17,
+    "sap_depth_ppm_s85": [
+     -12,
+     243
+    ],
+    "pdcsap_depth_ppm_s85": [
+     976,
+     252
+    ]
+   }
+  },
+  {
+   "tic": 610481,
+   "periodDays": 66.7395,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Ein Ereignis ist ein Randeffekt am Sektorende, übrig bleibt ein einzelnes schwaches Ereignis mit stark verschobenem Bildschwerpunkt; daraus lässt sich keine Periode bestimmen.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. One event is an edge effect at the end of a sector; what remains is a single weak event with a strongly shifted image centroid, from which no period can be determined.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Un événement est un effet de bord en fin de secteur ; il reste un seul événement faible avec un centroïde fortement déplacé, dont on ne peut pas déduire de période.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_610481/BERICHT.md",
+    "sector_edge_days_s32": 0.02,
+    "sap_depth_ppm_s32": [
+     2089,
+     456
+    ],
+    "pdcsap_depth_ppm_s32": [
+     5767,
+     571
+    ],
+    "snr_s98": 3.85,
+    "centroid_sigma_s98": 20
+   }
+  },
+  {
+   "tic": 233509325,
+   "periodDays": 125.7611,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SIGNAL_NOT_ESTABLISHED",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: Signal nicht belegt, eher kein Planet. Die beiden Ereignisse sind schwach und passen in Form und Dauer nicht zusammen (rund 6 gegen 12 Stunden); in einer weiteren Epoche mit Daten fehlt der Einbruch.",
+   "textEn": "Own review by the project owner: signal not established, probably not a planet. The two events are weak and do not match in shape and duration (about 6 vs 12 hours); in a further epoch with data the dip is missing.",
+   "textFr": "Vérification propre du responsable du projet : signal non établi, probablement pas une planète. Les deux événements sont faibles et ne concordent ni en forme ni en durée (environ 6 contre 12 heures) ; dans une autre époque avec données, le creux est absent.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_233509325/BERICHT.md",
+    "event_snr": [
+     3.5,
+     5.6
+    ],
+    "t14_hours": [
+     5.8,
+     12.0
+    ],
+    "missing_dip_s74_ppm": [
+     231,
+     190
+    ]
+   }
   }
  ]
 }
