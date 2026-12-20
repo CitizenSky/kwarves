@@ -1232,3 +1232,26 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/rv_archive/`.
   - `dashboard/data/hz-deep-search/rv-archive.json`.
   - `dashboard/src/components/adminRvArchive.js`, Test `adminRvArchive.test.js`.
+
+## 2026-12-20 · PLATO-Zielliste für kleine HZ-Planeten
+
+- **Ziel (Vorgabe Koni):** eine PLATO-Zielliste. Welche unserer K-Zwerge liegen im ersten Langzeitfeld LOPS2 und
+  eignen sich wegen Helligkeit, Ruhe und fehlendem Begleiter am besten für erdgroße HZ-Planeten?
+- **Vorgehen:**
+  - `special/plato/plato_hz_targets.py` (Beschreibung in `special/plato/README.md`) auf Grundlage des
+    PIC-Abgleichs, der Gaia-Daten und der Archiv-RVs.
+  - Admin-Ansicht „PLATO-Zielliste“ (`dashboard/src/components/adminPlatoTargets.js`).
+- **Datenlage:**
+  - Der PAX-Dienst der ESA war am 20.12. nicht erreichbar (Verbindung ohne Antwort, sechs Versuche).
+  - Die Liste beruht deshalb auf dem PIC-Abgleich der 2.049 Kandidaten von Anfang Dezember. Die 7.882 später
+    aufgenommenen Survey-Sterne werden nachgeholt.
+- **Ergebnis:**
+  - 101 Sterne im Feld: 47 sauber, 43 mit Hinweisen, 11 mit Begleiter.
+  - Bei 42 der sauberen Sterne wäre eine Erde in der konservativen HZ nachweisbar (mindestens 2 Transits, SNR 7,1;
+    Katalogprognose ohne Granulation und Aktivität).
+  - Spitze: TIC 144516963, 354518617, 156918868, 60552999, 301083272 (Tmag 7,7–8,8, 12–24 Kameras, kleinster
+    Radius ≈ 0,4 R⊕).
+- **Dateien:**
+  - `special/plato/plato_hz_targets.py`, `plato_hz_targets.json`, `special/plato/README.md`.
+  - `dashboard/data/hz-deep-search/plato-targets.json`.
+  - `dashboard/src/components/adminPlatoTargets.js`, Test `adminPlatoTargets.test.js`.
