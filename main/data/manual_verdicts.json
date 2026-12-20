@@ -1718,6 +1718,36 @@
     "centroid_sigma_max": 39,
     "near_gap_events": 2
    }
+  },
+  {
+   "tic": 370716860,
+   "periodDays": 269.60856714692744,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "BACKGROUND_ECLIPSING_BINARY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Der Einbruch stammt von einem schwachen Hintergrundstern 42 Bogensekunden entfernt: In zwei Sektoren auf verschiedenen Kameras erklärt die Pixelanalyse (PRF-Fit) ihn dort, gemeinsam gefittet zeigt der Zielstern keinen Einbruch. Der Hintergrundstern liegt rund 4 kpc entfernt und bräuchte etwa 26 % Bedeckung, typisch für einen Bedeckungsdoppelstern.",
+   "textEn": "Own review by the project owner: not a planet. The dip comes from a faint background star 42 arcseconds away: in two sectors on different cameras the pixel analysis (PRF fit) places it there, and fitted jointly the target shows no dip. The background star is about 4 kpc away and would need about 26 % eclipse depth, typical of an eclipsing binary.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Le creux provient d’une faible étoile d’arrière-plan à 42 secondes d’arc : dans deux secteurs sur des caméras différentes, l’analyse des pixels (ajustement PRF) l’y place, et en ajustement conjoint la cible ne montre aucun creux. L’étoile d’arrière-plan est à environ 4 kpc et nécessiterait une éclipse d’environ 26 %, typique d’une binaire à éclipses.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_370716860/BERICHT.md",
+    "background_star_gaia_dr3": "1981041574965788800",
+    "sep_arcsec": 42.3,
+    "delta_rp": 6.09,
+    "parallax_mas": 0.23,
+    "dchi2_target_minus_star": [
+     165.9,
+     150.6
+    ],
+    "fake_epoch_std": [
+     24.7,
+     39.1
+    ],
+    "target_depth_joint_ppm": [
+     292,
+     186
+    ]
+   }
   }
  ]
 }
