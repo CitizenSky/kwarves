@@ -1309,3 +1309,26 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `main/data/manual_verdicts.json`, `dashboard/src/logic/pipelineText.js`, `dashboard/data/reference-candidates.json`.
   - `dashboard/src/components/{completedPlanets,tierList,candidateList}.js`, `dashboard/src/logic/tierPlacement.js`,
     `dashboard/src/main.js`.
+
+## 2026-12-20 · Vorprüfung: Warnzeichen TOI_TRANSIT und Validierungsliste (Trainingsdaten)
+
+- **Ziel (Vorgabe Koni):** TOI-2083 und TOI-4503 als Trainingsdaten mitnehmen.
+- **Neue Regel** in `special/deep_validation/batch_vet.py`, hartes Warnzeichen `TOI_TRANSIT`:
+  - Ein Ereignis mit Einbruch fällt auf einen Transit eines bekannten TOI desselben Sterns, dessen Periode kein
+    einfaches Vielfaches oder kein einfacher Bruchteil unserer Periode ist (2 %, k = 1–5).
+  - Toleranz: 1,5 h oder die halbe TOI-Dauer.
+  - Die TOI-Liste kommt von ExoFOP und liegt im Cache.
+- **Validierungsliste** `special/deep_validation/validation_cases.json`:
+  - 20 von Hand geprüfte HZ-Fälle mit erwartetem Ergebnis der Vorprüfung und der HZ-Stufe.
+  - Drei Fälle haben die Lichtkurven-Regeln bisher nicht erkannt (233055406, 610481, 233509325); sie sind als
+    `openForRules` für eine bessere Regel vermerkt.
+  - `batch_vet.py` bewertet diese Fälle immer mit, auch wenn sie archiviert sind.
+  - `main/tests/test_validation_cases.py` prüft die veröffentlichten Ergebnisse dagegen.
+- **Neulauf:**
+  - Vorprüfung: 8 sauber, 219 prüfen, 768 auffällig, 2 nicht prüfbar.
+  - HZ-Stufen: A 1, B 1, C 187, D 808.
+  - `TOI_TRANSIT` trifft genau TOI-2083 und TOI-4503; alle 20 Prüffälle werden korrekt wiedergegeben.
+- **Dateien:**
+  - `special/deep_validation/batch_vet.py`, `validation_cases.json`.
+  - `main/tests/test_validation_cases.py`.
+  - `dashboard/data/hz-deep-search/batch-vetting.json`.

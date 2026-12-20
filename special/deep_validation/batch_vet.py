@@ -33,6 +33,7 @@ HARD = {
     "TIMING": "O−C > 4σ bei mindestens einem Ereignis",
     "COMMON_MODE": "> 30 % der anderen Sterne auf demselben CCD mit Einbruch (SNR ≥ 3, mindestens 10 Sterne)",
     "CENTROID": "Centroid > 10σ bei mindestens zwei Ereignissen",
+    "TOI_TRANSIT": "Ein Ereignis fällt auf einen Transit eines bekannten TOI desselben Sterns mit anderer Periode (ExoFOP)",
 }
 SOFT = {
     "GAPS": "mindestens zwei Ereignisse und die Hälfte aller Ereignisse an Lücken oder Momentum-Dumps",
@@ -88,6 +89,41 @@ def tic_contamination(tics, cache):
     return have
 
 
+def known_tois(cache):
+    """ExoFOP TOI list (cached): TIC -> [(TOI, period d, epoch BTJD, duration h)]; transits of a known TOI with another
+    period explain an event without a new planet (TOI-2083.01 and TOI-4503.01, 2026-12-20)."""
+    import csv
+    if not os.path.exists(cache):
+        url = "https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv"
+        with urllib.request.urlopen(url, timeout=300) as r:
+            open(cache, "wb").write(r.read())
+    out = {}
+    for row in csv.DictReader(open(cache)):
+        try:
+            per, ep = float(row.get("Period (days)") or 0), float(row.get("Epoch (BJD)") or 0) - 2457000.0
+            dur = float(row.get("Duration (hours)") or 0)
+            out.setdefault(int(row["TIC ID"]), []).append((row["TOI"], per, ep, dur))
+        except (ValueError, KeyError):
+            continue
+    return out
+
+
+def toi_transit(events, our_period, tois):
+    """First dip event that lies on a transit of a known TOI whose period is not a simple multiple or fraction of ours."""
+    for toi, per, ep, dur in tois or []:
+        if per <= 0 or ep <= 0:
+            continue
+        related = any(abs(our_period / (per * k) - 1) < 0.02 or abs(our_period * k / per - 1) < 0.02 for k in range(1, 6))
+        if related:
+            continue
+        for e in events:
+            n = round((e["tc"] - ep) / per)
+            off_h = abs(e["tc"] - (ep + n * per)) * 24
+            if off_h < max(1.5, 0.5 * dur):
+                return dict(toi=toi, period=round(per, 4), offset_h=round(off_h, 2), sector=e["sector"])
+    return None
+
+
 def crowdsap(tic):
     out = {}
     from astropy.io import fits
@@ -126,7 +162,7 @@ def wmean(vals):
     return sum(v * wi for (v, _), wi in zip(vals, w)) / sum(w), 1 / math.sqrt(sum(w))
 
 
-def flags_for(rep, crowd, contratio):
+def flags_for(rep, crowd, contratio, tois=None, period=None):
     fl, notes = [], {}
     ev = {e["epoch"]: e for e in rep.get("events", [])}
     dip = [ev[k] for k in rep.get("epochs_with_dip", []) if k in ev]
@@ -181,6 +217,9 @@ def flags_for(rep, crowd, contratio):
     if oe is not None and oe > 3: fl.append("ODD_EVEN")
     rot = rep.get("rotation_sap_masked") or []
     if rot and rot[0].get("power", 0) >= 0.3: fl.append("ROTATION"); notes["rotation_period_d"] = round(rot[0]["period"], 2)
+    hit = toi_transit(dip, period or 0, tois) if period else None
+    if hit:
+        fl.append("TOI_TRANSIT"); notes["toi_transit"] = hit
     hard = [f for f in fl if f in HARD]; soft = [f for f in fl if f in SOFT]
     status = "SAUBER" if not fl else "PRUEFEN" if (not hard and len(soft) == 1) else "AUFFAELLIG"
     return dict(flags=fl, hard=len(hard), soft=len(soft), status=status, depth_ppm=round(D) if D else None,
@@ -198,6 +237,11 @@ def main():
     else:
         cands = sorted(active_hz(summary), key=lambda c: -(c.get("evidenceScore") or 0))
     if a.limit: cands = cands[:a.limit]
+    # the hand-checked cases (training and test data) are always evaluated, also once archived
+    cases = os.path.join(REPO, "special/deep_validation/validation_cases.json")
+    if not a.tics and os.path.exists(cases):
+        have = {str(c["tic"]) for c in cands}
+        cands += [by_tic[str(c["tic"])] for c in json.load(open(cases))["cases"] if str(c["tic"]) not in have and str(c["tic"]) in by_tic]
     jobs, rows = {}, {}
     for c in cands:
         p, why = params(c)
@@ -212,6 +256,7 @@ def main():
             tic, st = f.result(); done += 1
             if st != "cached" or done % 50 == 0: print(f"[{done}/{len(jobs)}] TIC {tic}: {st}", flush=True)
     contr = tic_contamination(list(jobs), os.path.join(a.outroot, "tic_contratio.json"))
+    tois = known_tois(os.path.join(a.outroot, "exofop_toi.csv"))
     for c in cands:
         t = c["tic"]
         if t in rows: continue
@@ -222,7 +267,7 @@ def main():
             rows[t] = dict(base, status="NICHT_PRUEFBAR", reason=(open(err).read().strip().splitlines() or ["deep_check failed"])[-1][:200] if os.path.exists(err) else "no report")
             continue
         rep = json.load(open(rep_path))
-        rows[t] = dict(base, **flags_for(rep, crowdsap(t), contr.get(str(t))))
+        rows[t] = dict(base, **flags_for(rep, crowdsap(t), contr.get(str(t)), tois.get(int(t)), jobs[t]["P"]))
     out = dict(generatedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"), source="special/deep_validation/batch_vet.py",
                note="Experimentell. Warnzeichen sind Prüfhinweise, keine Urteile; fehlende Daten erzeugen kein Warnzeichen.",
                rules=dict(hard=HARD, soft=SOFT), candidates=sorted(rows.values(), key=lambda r: -(r.get("evidence") or 0)))

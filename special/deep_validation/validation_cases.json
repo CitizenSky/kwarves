@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "updatedAt": "2026-12-20",
+ "note": "Von Hand geprüfte HZ-Fälle als Trainings- und Prüfdaten der automatischen Vorprüfung (batch_vet.py) und der HZ-Einordnung (hzMethodTier.js). expectedPrevet: SAUBER, PRUEFEN, AUFFAELLIG oder NICHT_AUFFAELLIG; null = nicht über die Lichtkurve prüfbar. main/tests/test_validation_cases.py prüft die veröffentlichten Ergebnisse dagegen.",
+ "cases": [
+  {
+   "tic": 459928783,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "PDC-Artefakt: Einbruch nur im PDCSAP",
+   "source": "special/deep_validation/TIC_459928783/BERICHT.md"
+  },
+  {
+   "tic": 1271145834,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "keine Periodizität, Systematik, Fremdlicht 4,2",
+   "source": "special/deep_validation/TIC_1271145834/BERICHT.md"
+  },
+  {
+   "tic": 188835467,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Rotationsschwankung statt Transit",
+   "source": "special/deep_validation/TIC_188835467/BERICHT.md"
+  },
+  {
+   "tic": 288509404,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Signal nicht belegt (Zeitversatz, SAP fehlt)",
+   "source": "special/deep_validation/TIC_288509404/BERICHT.md"
+  },
+  {
+   "tic": 157136277,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Rotation und Lücken, SAP flach",
+   "source": "special/deep_validation/TIC_157136277/BERICHT.md"
+  },
+  {
+   "tic": 325421515,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Signal nicht belegt (fehlender Einbruch, CCD-Systematik)",
+   "source": "special/deep_validation/TIC_325421515/BERICHT.md"
+  },
+  {
+   "tic": 47006970,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "heller Nachbar in 7,8″",
+   "source": "special/deep_validation/TIC_47006970/BERICHT.md"
+  },
+  {
+   "tic": 276915851,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "exzentrischer Bedeckungsdoppelstern",
+   "source": "special/deep_validation/TIC_276915851/BERICHT.md"
+  },
+  {
+   "tic": 407544108,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Systematik an Datenlücken",
+   "source": "special/deep_validation/TIC_407544108/BERICHT.md"
+  },
+  {
+   "tic": 243277719,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "SAP-Defizit, Dauer zu lang (Grenzfall)",
+   "source": "special/deep_validation/TIC_243277719/BERICHT.md"
+  },
+  {
+   "tic": 244178536,
+   "name": null,
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "SAP-Defizit, Zeitversatz, Momentum-Dumps",
+   "source": "special/hz_deep_search/ARBEITSPROTOKOLL.md"
+  },
+  {
+   "tic": 233633993,
+   "name": "TOI-2083",
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Ereignis ist ein Transit von TOI-2083.01 (P = 17,97 d)",
+   "source": "special/deep_validation/TIC_233633993/BERICHT.md"
+  },
+  {
+   "tic": 167719618,
+   "name": "TOI-4503",
+   "expectedPrevet": "AUFFAELLIG",
+   "expectedHzTier": "D",
+   "reason": "Ereignis ist ein Transit von TOI-4503.01 (P = 710,7 d), Periode 229,56 d widerlegt",
+   "source": "special/deep_validation/TIC_167719618/BERICHT.md"
+  },
+  {
+   "tic": 123664207,
+   "name": "TOI-2493.01",
+   "expectedPrevet": "SAUBER",
+   "expectedHzTier": "A",
+   "reason": "echtes Signal: PRF am Zielstern, Speckle ohne Begleiter",
+   "source": "special/deep_validation/TIC_123664207/BERICHT.md"
+  },
+  {
+   "tic": 229608594,
+   "name": "TOI-2298.01",
+   "expectedPrevet": "NICHT_AUFFAELLIG",
+   "expectedHzTier": null,
+   "reason": "echtes Signal (Referenz), Lücken an zwei Ereignissen",
+   "source": "special/deep_validation/TIC_229608594/BERICHT.md"
+  },
+  {
+   "tic": 370716860,
+   "name": null,
+   "expectedPrevet": null,
+   "expectedHzTier": "D",
+   "reason": "Hintergrund-Doppelstern 42″ (nur über PRF erkennbar)",
+   "source": "special/deep_validation/TIC_370716860/BERICHT.md"
+  },
+  {
+   "tic": 201493744,
+   "name": null,
+   "expectedPrevet": null,
+   "expectedHzTier": "D",
+   "reason": "gebundener M-Zwerg in 3,7″ (nur über Gaia erkennbar)",
+   "source": "special/deep_validation/TIC_201493744/BERICHT.md"
+  },
+  {
+   "tic": 233055406,
+   "name": null,
+   "expectedPrevet": null,
+   "expectedHzTier": null,
+   "reason": "Ereignisse am Sektorrand bzw. ohne SAP-Einbruch",
+   "source": "special/deep_validation/TIC_233055406/BERICHT.md",
+   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+  },
+  {
+   "tic": 610481,
+   "name": null,
+   "expectedPrevet": null,
+   "expectedHzTier": null,
+   "reason": "Randeffekt am Sektorende, ein schwaches Ereignis",
+   "source": "special/deep_validation/TIC_610481/BERICHT.md",
+   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+  },
+  {
+   "tic": 233509325,
+   "name": null,
+   "expectedPrevet": null,
+   "expectedHzTier": null,
+   "reason": "zwei schwache Ereignisse unterschiedlicher Form",
+   "source": "special/deep_validation/TIC_233509325/BERICHT.md",
+   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+  }
+ ]
+}
