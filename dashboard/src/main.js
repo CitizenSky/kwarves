@@ -8,7 +8,7 @@ import { localizeText } from './logic/displayText.js';
 import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSION, numericBucket, chartRows, matrixStatusBucket, expectedTransits } from './dataLoader.js';
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
-import { selectTierTab, loadPrevetting } from './components/tierList.js';
+import { selectTierTab, loadPrevetting, renderTierList } from './components/tierList.js';
 import { loadReferenceCandidates } from './components/completedPlanets.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
 import { handleAdminBatchVetClick } from './components/adminBatchVet.js';
@@ -1814,7 +1814,7 @@ setInterval(() => {
 
 // ---- Manual tiles (own markings of the project owner) -------------------------------------------------
 loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
-loadReferenceCandidates();
+loadReferenceCandidates().then(() => renderTierList());
 loadPrevetting();
 
 document.addEventListener("click", (event) => {

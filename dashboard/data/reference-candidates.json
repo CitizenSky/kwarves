@@ -1,8 +1,27 @@
 {
  "schema": 1,
- "note": "Reference candidates chosen by the project owner: known, independently recovered TESS candidates whose light curves serve as comparison for other HZ candidates. NOT confirmed planets; evidence, colour and status of the pipeline are unchanged.",
- "updatedAt": "2026-12-19",
+ "note": "Reference candidates chosen by the project owner: known, independently recovered TESS candidates whose light curves serve as comparison for other HZ candidates. NOT confirmed planets; evidence, colour and status of the pipeline are unchanged. periodDays (optional) overrides the period of our own signal, e.g. when that period is refuted.",
+ "updatedAt": "2026-12-20",
  "candidates": [
+  {
+   "tic": 123664207,
+   "name": "TOI-2493.01",
+   "disposition": "PC",
+   "periodDays": 79.0301,
+   "status": [
+    "TOI-Kandidat, nicht bestätigt",
+    "TOI candidate, not confirmed",
+    "Candidat TOI, non confirmé"
+   ],
+   "reason": [
+    "Bester HZ-Kandidat des Projekts, unabhängig wiedergefunden: 3 Transits (S33, S98, S107), P = 79,030 d (bei ExoFOP nur Einzeltransit ohne Periode), ≈ 1.590 ppm, ≈ 2,9 R⊕, optimistische HZ (innen). Transit laut PRF-Analyse am Zielstern, Speckle ohne Begleiter, Gaia unauffällig. Offen: Dauer etwas lang, keine Masse (RV).",
+    "Best HZ candidate of the project, independently recovered: 3 transits (S33, S98, S107), P = 79.030 d (ExoFOP lists a single transit without period), ≈ 1590 ppm, ≈ 2.9 R⊕, optimistic inner HZ. Transit on the target per PRF analysis, speckle without companion, Gaia clean. Open: duration somewhat long, no mass (RV).",
+    "Meilleur candidat ZH du projet, retrouvé indépendamment : 3 transits (S33, S98, S107), P = 79,030 j (ExoFOP : transit unique sans période), ≈ 1590 ppm, ≈ 2,9 R⊕, ZH optimiste intérieure. Transit sur la cible selon l’analyse PRF, speckle sans compagnon, Gaia sans anomalie. Ouvert : durée un peu longue, pas de masse (VR)."
+   ],
+   "link": "https://exofop.ipac.caltech.edu/tess/target.php?id=123664207",
+   "report": "special/deep_validation/TIC_123664207/BERICHT.md",
+   "addedAt": "2026-12-20"
+  },
   {
    "tic": 229608594,
    "name": "TOI-2298.01",
@@ -20,6 +39,25 @@
    "link": "https://exofop.ipac.caltech.edu/tess/target.php?id=229608594",
    "report": "special/deep_validation/TIC_229608594/BERICHT.md",
    "addedAt": "2026-12-19"
+  },
+  {
+   "tic": 167719618,
+   "name": "TOI-4503.01",
+   "disposition": "PC",
+   "status": [
+    "TOI-Kandidat, nicht bestätigt; außerhalb der HZ",
+    "TOI candidate, not confirmed; outside the HZ",
+    "Candidat TOI, non confirmé ; hors de la ZH"
+   ],
+   "reason": [
+    "Unabhängig wiedergefunden (Transit in S34, 626 ± 39 ppm, auch im SAP). Unsere Daten schließen alle kürzeren Perioden als 710,7 d bis 44 d aus; P = 710,7 d, ≈ 2,1–2,6 R⊕, damit außerhalb (kälter als) der HZ des Sterns. Langperiodische Vergleichskurve für HZ-Kandidaten.",
+    "Independently recovered (transit in S34, 626 ± 39 ppm, also in SAP). Our data exclude all periods shorter than 710.7 d down to 44 d; P = 710.7 d, ≈ 2.1–2.6 R⊕, therefore outside (colder than) the star's HZ. Long-period comparison light curve for HZ candidates.",
+    "Retrouvé indépendamment (transit en S34, 626 ± 39 ppm, aussi en SAP). Nos données excluent toutes les périodes plus courtes que 710,7 j jusqu’à 44 j ; P = 710,7 j, ≈ 2,1–2,6 R⊕, donc hors (plus froid que) la ZH de l’étoile. Courbe de comparaison à longue période pour les candidats ZH."
+   ],
+   "link": "https://exofop.ipac.caltech.edu/tess/target.php?id=167719618",
+   "report": "special/deep_validation/TIC_167719618/BERICHT.md",
+   "addedAt": "2026-12-20",
+   "periodDays": 710.698
   }
  ]
 }

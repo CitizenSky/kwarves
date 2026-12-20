@@ -7,7 +7,7 @@ import { data, isSpcPrepCandidate, isHabitableZoneCandidate } from '../dataLoade
 import { tr, formatNumber } from '../i18n.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { MANUAL_TILES, assignments, tileLabel } from '../logic/manualTiles.js';
-import { evidenceTier, tierOf, setPrevetting, prevettingOf } from '../logic/tierPlacement.js';
+import { evidenceTier, tierOf, setPrevetting, prevettingOf, isReferenceCandidate } from '../logic/tierPlacement.js';
 
 export { evidenceTier, tierOf, setPrevetting, prevettingOf };
 
@@ -49,7 +49,7 @@ function manualRows(tileId) {
 }
 
 function rowsOf(tab) {
-  if (KPI_TABS[tab]) return activeResearchCandidates(data.candidates || []).filter(KPI_TABS[tab]);
+  if (KPI_TABS[tab]) return activeResearchCandidates(data.candidates || []).filter((c) => !isReferenceCandidate(c)).filter(KPI_TABS[tab]);
   return manualRows(tab);
 }
 

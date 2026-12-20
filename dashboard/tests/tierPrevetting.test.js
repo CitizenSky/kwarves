@@ -1,4 +1,4 @@
-import { evidenceTier, tierOf, setPrevetting, prevettingOf } from '../src/logic/tierPlacement.js';
+import { evidenceTier, tierOf, setPrevetting, prevettingOf, setReferenceTics, isReferenceCandidate } from '../src/logic/tierPlacement.js';
 
 describe("tier list with automatic pre-vetting", () => {
   afterEach(() => setPrevetting([]));
@@ -28,5 +28,13 @@ describe("tier list with automatic pre-vetting", () => {
     setPrevetting([{ tic: 7, status: "SAUBER", flags: [], hzTier: "B" }, { tic: 8, status: "SAUBER", flags: [], hzTier: "A" }]);
     expect(tierOf({ tic: 7, evidenceScore: 75 })).toBe("B");
     expect(tierOf({ tic: 8, evidenceScore: 45 })).toBe("A");
+  });
+
+  it("marks reference candidates so the KPI tabs can leave them out", () => {
+    setReferenceTics([{ tic: 123664207 }, { tic: 229608594 }]);
+    expect(isReferenceCandidate({ tic: 123664207 })).toBe(true);
+    expect(isReferenceCandidate({ tic: 1 })).toBe(false);
+    setReferenceTics([]);
+    expect(isReferenceCandidate({ tic: 123664207 })).toBe(false);
   });
 });

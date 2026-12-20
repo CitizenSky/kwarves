@@ -1823,6 +1823,43 @@
      190
     ]
    }
+  },
+  {
+   "tic": 233633993,
+   "periodDays": 282.1,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "KNOWN_TOI_TRANSIT",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein HZ-Planet. Kein eigenes Signal: Das einzige Ereignis ist ein Transit des bekannten Planetenkandidaten TOI-2083.01 mit 17,97 Tagen Umlaufzeit; die Periode von 282 Tagen ist daraus nur rechnerisch entstanden.",
+   "textEn": "Own review by the project owner: not an HZ planet. Not a signal of its own: the only event is a transit of the known planet candidate TOI-2083.01 with a 17.97-day orbit; the 282-day period arose from it only arithmetically.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète en zone habitable. Pas de signal propre : le seul événement est un transit du candidat planétaire connu TOI-2083.01 de période 17,97 jours ; la période de 282 jours n’en résulte que par calcul.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_233633993/BERICHT.md",
+    "toi": "2083.01",
+    "toi_period_days": 17.9696,
+    "offset_hours": 0.4,
+    "sector": 59
+   }
+  },
+  {
+   "tic": 167719618,
+   "periodDays": 229.56,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "KNOWN_TOI_TRANSIT",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein HZ-Planet. Periode widerlegt: Das einzige Ereignis ist der erste Transit des bekannten Planetenkandidaten TOI-4503.01, dessen Periode nach unseren Daten 710,7 Tage beträgt (alle kürzeren Teilungen ausgeschlossen); damit liegt er außerhalb der habitablen Zone.",
+   "textEn": "Own review by the project owner: not an HZ planet. Period refuted: the only event is the first transit of the known planet candidate TOI-4503.01, whose period is 710.7 days according to our data (all shorter fractions excluded); it therefore lies outside the habitable zone.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète en zone habitable. Période réfutée : le seul événement est le premier transit du candidat planétaire connu TOI-4503.01, dont la période est de 710,7 jours selon nos données (toutes les fractions plus courtes exclues) ; il se trouve donc hors de la zone habitable.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_167719618/BERICHT.md",
+    "toi": "4503.01",
+    "toi_period_days": 710.698,
+    "offset_hours": 0.11,
+    "sector": 34,
+    "aliases_excluded_n": "2-16"
+   }
   }
  ]
 }
