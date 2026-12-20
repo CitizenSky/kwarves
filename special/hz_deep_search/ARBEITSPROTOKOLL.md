@@ -1166,3 +1166,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/deep_validation/TIC_370716860/`, `special/deep_validation/TIC_201493744/`.
   - `dashboard/data/hz-deep-search/method-checks.json`, `batch-vetting.json`.
   - `dashboard/src/logic/hzMethodTier.js`, `dashboard/tests/hzMethodTier.test.js`.
+
+## 2026-12-20 · TIC 370716860 als falsch positiv archiviert
+
+- **Freigabe Koni** nach der PRF-Prüfung (`special/deep_validation/TIC_370716860/BERICHT.md`).
+- **Eintrag:** `main/data/manual_verdicts.json`, Ursache `BACKGROUND_ECLIPSING_BINARY` (neu), Begründung DE/EN/FR;
+  die Übersetzungen stehen in `pipelineText.js`.
+- **Begründung:** Der Einbruch liegt in S56 und S76 am Hintergrundstern 42,3″ (ΔRP 6,09, ≈ 4 kpc); gemeinsam
+  gefittet zeigt der Zielstern keinen Einbruch.
+- **Wirkung:** sichtbar mit dem nächsten Matrixlauf der Pipeline.
+- **Commit:** `TIC 370716860: archive as false positive (background eclipsing binary)`.
