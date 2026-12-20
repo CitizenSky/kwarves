@@ -6297,3 +6297,17 @@ tr.darkgreen {
 .reference-title { margin: 12px 0 2px; font-size: 13px; }
 .reference-badge { display: inline-block; padding: 3px 8px; border: 1px dashed #315dba; border-radius: 999px; color: #234a9c; background: #eef2fb; font-size: 12px; font-weight: 700; white-space: normal; }
 .reference-reason td { font-size: 12px; color: var(--muted); white-space: normal; padding-top: 0; }
+
+/* admin test view "automatic pre-vetting" (components/adminBatchVet.js) */
+.admin-batch-vet { max-width: 980px; }
+.bv-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.bv-tabs .tier-tab { flex: 0 1 auto; }
+.bv-table-wrap { overflow-x: auto; max-width: 100%; }
+.bv-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.bv-table th, .bv-table td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.bv-status { display: inline-block; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--bv); color: var(--bv); font-weight: 700; white-space: nowrap; }
+.bv-flag { display: inline-block; margin: 1px 0; padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.bv-hard { background: rgba(179, 38, 30, 0.14); color: #b3261e; }
+.bv-soft { background: rgba(201, 138, 27, 0.16); color: #8a5d0f; }
+.bv-rule-list { margin: 2px 0 6px; padding-left: 16px; font-size: 12px; display: grid; gap: 2px; }
+.link-button { background: none; border: 0; padding: 0; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }

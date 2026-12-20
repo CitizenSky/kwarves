@@ -11,6 +11,7 @@ import { renderManualTiles, toggleManualTile } from './components/manualTilesVie
 import { selectTierTab } from './components/tierList.js';
 import { loadReferenceCandidates } from './components/completedPlanets.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
+import { handleAdminBatchVetClick } from './components/adminBatchVet.js';
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
 import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
@@ -1817,6 +1818,7 @@ document.addEventListener("click", (event) => {
   const tile = event.target.closest("[data-manual-tile]");
   if (tile) { toggleManualTile(tile.dataset.manualTile); return; }
   if (handleAdminLongSmallClick(event)) return;
+  if (handleAdminBatchVetClick(event)) return;
   const tierTab = event.target.closest("[data-tier-tab]");
   if (tierTab) {
     selectTierTab(tierTab.dataset.tierTab);
