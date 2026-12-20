@@ -1,6 +1,7 @@
 import { renderAdminLongSmall } from './adminLongSmall.js';
 import { renderAdminBatchVet } from './adminBatchVet.js';
 import { renderAdminRvArchive } from './adminRvArchive.js';
+import { renderAdminPlatoTargets } from './adminPlatoTargets.js';
 import { analytics, globalAnalytics, isAdminLoggedIn, loadAnalyticsStore } from '../state.js';
 import { t, formatNumber, formatDuration, formatDateTime } from '../i18n.js';
 import { els, data, exofopReadiness, isSpcPrepCandidate, isRvNeeded, isSpcStrong, matrixText, followupRank, hzPriority } from '../dataLoader.js';
@@ -56,6 +57,7 @@ export function renderAdmin() {
   renderAdminLongSmall();
   renderAdminBatchVet();
   renderAdminRvArchive();
+  renderAdminPlatoTargets();
 
   const statusLabel =
     globalAnalytics.mode === "active" ? t("status_active") :
