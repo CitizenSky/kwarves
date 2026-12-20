@@ -1693,6 +1693,31 @@
     },
     "tic_contamination_ratio": 1.43
    }
+  },
+  {
+   "tic": 47006970,
+   "periodDays": 106.2766,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY",
+   "decidedAt": "2026-12-20",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Das Messfeld wird von einem rund 20-mal helleren Nachbarstern in 7,8 Bogensekunden Abstand bestimmt; läge der Einbruch am Zielstern, wäre er dort rund 11 % tief und damit für einen Planeten zu groß. Der unkorrigierte SAP-Fluss widerspricht sich, der Bildschwerpunkt verschiebt sich stark, und zwei Ereignisse liegen an Datenlücken.",
+   "textEn": "Own review by the project owner: not a planet. The aperture is dominated by a neighbour about 20 times brighter at 7.8 arcseconds; if the dip were on the target, it would be about 11 % deep there, too large for a planet. The uncorrected SAP flux is contradictory, the image centroid shifts strongly, and two events sit at data gaps.",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. L’ouverture est dominée par une voisine environ 20 fois plus brillante à 7,8 secondes d’arc ; si le creux se trouvait sur la cible, il y serait profond d’environ 11 %, trop pour une planète. Le flux SAP non corrigé est contradictoire, le centroïde de l’image se déplace fortement, et deux événements se trouvent à des lacunes de données.",
+   "evidence": {
+    "source": "special/deep_validation/TIC_47006970/BERICHT.md",
+    "neighbour_gaia_dr3": "3820591117389958016",
+    "neighbour_sep_arcsec": 7.8,
+    "neighbour_delta_rp": -3.26,
+    "tic_contamination_ratio": 17.57,
+    "sap_depth_ppm": [
+     7675,
+     -2986,
+     30976
+    ],
+    "centroid_sigma_max": 39,
+    "near_gap_events": 2
+   }
   }
  ]
 }

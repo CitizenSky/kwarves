@@ -1059,3 +1059,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
 - **Dateien:** `special/deep_validation/TIC_325421515/` (`BERICHT.md`, `report.json`, `events.png`, `events_raw.png`).
 - **Commit:** `TIC 325421515: deep check, signal not established`.
+
+## 2026-12-20 · TIC 47006970: falsch positiv (heller Nachbar in 7,8″)
+
+- **Ziel (Vorgabe Koni):** nächster aktiver HZ-Kandidat nach Evidenz (E 56,8, P = 106,3 d).
+- **Vorgehen:**
+  - `special/deep_validation/deep_check.py` mit 5 QLP-Sektoren.
+  - Gaia-DR3-Nachbarn gelesen.
+  - ExoFOP gelesen: kein TOI, TIC-Kontamination 17,6.
+- **Ergebnis:** **FALSCH POSITIV.**
+  - Ein rund 20-mal hellerer Stern (RP 8,65) steht 7,8″ entfernt, also im selben TESS-Pixel; der Einbruch wäre am
+    Zielstern ≈ 11 % tief (≈ 20 R⊕).
+  - Der SAP-Fluss widerspricht sich (7.675 / −2.986 / 30.976 ppm), der Centroid ist um bis zu 39σ verschoben, und
+    zwei Ereignisse liegen an Lücken.
+  - Ein mögliches Signal des Nachbarn wurde nicht geprüft.
+- **Dashboard (nach Freigabe):** Eintrag in `main/data/manual_verdicts.json` (Ursache
+  `SYSTEMATICS_OR_FOREIGN_SOURCE_LIKELY`), Begründung DE/EN/FR; die Übersetzungen stehen in `pipelineText.js`.
+- **Dateien:** `special/deep_validation/TIC_47006970/` (`BERICHT.md`, `report.json`, `events.png`).
+- **Commit:** `TIC 47006970: deep check, false positive (bright neighbour)`.
