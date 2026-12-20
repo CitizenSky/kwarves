@@ -1202,3 +1202,33 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - S77 ist zu verrauscht; in S40 fehlt der Einbruch.
 - **Einordnung:** Der Kandidat bleibt aktiv (B); die PRF-Prüfung steht als `open` in `method-checks.json`. Kein Urteil.
 - **Dateien:** `special/deep_validation/TIC_272747439/`.
+
+## 2026-12-20 · Öffentliche Radialgeschwindigkeiten für die HZ-Suche
+
+- **Ziel (Vorgabe Koni):** Die TESS-Lichtkurve trägt bei kleinen HZ-Planeten kaum (15 von 16 Handprüfungen
+  hielten nicht); die HZ-Suche soll auf andere Methoden umgestellt werden. Erster Schritt: öffentliche
+  Radialgeschwindigkeiten.
+- **Vorgehen:**
+  - `special/rv_archive/rv_archive_search.py` (Beschreibung in `special/rv_archive/README.md`) wertet DACE für alle
+    1.538 Survey-Sterne mit Tmag < 10 aus.
+  - Rohdaten und Cache liegen unter `/Volumes/Astro/reports/rv_archive/2026-12-20/`.
+  - `dace-query` ist nicht in der `tess`-Umgebung installiert, sondern in einem eigenen Ordner (`pip --target`).
+- **Zwei Datenfehler gefunden und behoben:** Beide hätten falsche HZ-Signale erzeugt.
+  - CORAVEL-Messungen in km/s erhielten nach der Umrechnung viel zu kleine Fehler.
+  - Keck/HIRES ist in DACE doppelt veröffentlicht (Butler 2017 und Rosenthal 2021); jede Epoche zählt jetzt einmal.
+  - Am Beispiel: HD 23356 zeigte zuerst ein „HZ-Signal“ bei 403 d; bereinigt ist der Stern ruhig.
+- **Ergebnis:**
+  - 203 Sterne mit öffentlichen RVs; 109 auswertbar (mindestens 10 Präzisionsmessungen), 94 mit zu wenigen,
+    1.333 ohne.
+  - Von den auswertbaren: 61 ruhig, 21 Signal außerhalb der HZ (Rotation, Aktivität, Aliasse oder bekannte
+    Systeme), 9 bekannte Planetensysteme (z. B. HD 40307, HD 3167, GJ 9827), 16 Begleiter (km/s), 2 Trends.
+  - **Kein Signal in der HZ.**
+  - Nachweisgrenzen in der HZ für 84 Sterne; die schärfsten: HD 144628 ≈ 4 M⊕, HD 40307 ≈ 5 M⊕, GJ 9827 und
+    HD 3167 ≈ 8 M⊕, HD 23356 ≈ 17 M⊕.
+- **Folgerung:** Die Archive decken nur gut 10 % der hellen Sterne ab und reichen bei den meisten nicht für
+  erdgroße HZ-Planeten. Sie liefern aber Ausschlüsse und eine Rangliste für gezielte Nachbeobachtung.
+- **Admin-Ansicht:** „Radialgeschwindigkeiten aus öffentlichen Archiven“ (`dashboard/src/components/adminRvArchive.js`).
+- **Dateien:**
+  - `special/rv_archive/`.
+  - `dashboard/data/hz-deep-search/rv-archive.json`.
+  - `dashboard/src/components/adminRvArchive.js`, Test `adminRvArchive.test.js`.
