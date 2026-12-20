@@ -48,6 +48,13 @@ describe('HZ tier from independent methods', () => {
     expect(hzScenarios({ tic: 1 }, gapsOk, null, null).systematics.state).toBe('partial');
   });
 
+  it('a resolved bound companion in the pixel refutes the triple scenario', () => {
+    const manual = { companion: { state: 'fail', note: 'gebundener M-Zwerg 3,7″' } };
+    const s = hzScenarios({ tic: 1 }, gaiaClean, clean, manual);
+    expect(s.hierarchicalTriple.state).toBe('refuted');
+    expect(hzMethodTier(s, clean).tier).toBe('D');
+  });
+
   it('missing data never refute; open manual checks do not count', () => {
     const s = hzScenarios({ tic: 1 }, {}, null, { prf: { state: 'open' }, imaging: { state: 'open' } });
     expect(Object.values(s).some((x) => x.state === 'refuted')).toBe(false);

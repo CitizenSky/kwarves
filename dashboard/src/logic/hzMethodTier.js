@@ -30,6 +30,8 @@ export function hzMeasurements(candidate, detail = {}, vet = null, manual = null
   const notes = vet?.notes || {};
   m.rv = usable(manual?.rv) || m.rv;
   m.imaging = usable(manual?.imaging);
+  // a resolved bound companion inside the TESS pixel that can produce the signal (e.g. from Gaia): only a failure counts
+  m.companion = manual?.companion?.state === "fail" ? manual.companion : null;
   m.prf = usable(manual?.prf);
   m.contamination = flags.includes("CONTAMINATION") ? { state: "fail", note: "Fremdlicht im Messfeld zu hoch" } : null;
   const centroid = Number(notes.centroid_sigma_max);
@@ -63,7 +65,7 @@ export function hzScenarios(candidate, detail = {}, vet = null, manual = null) {
       [[m.rv, "Radialgeschwindigkeiten"]], [m.astrometry, m.secondary]),
     backgroundBinary: scenario([m.contamination, m.centroidLc, m.prf, m.imaging],
       [[m.prf, "Pixel-/PRF-Prüfung"], [m.imaging, "hochauflösende Aufnahmen"]], [m.centroidLc, m.prf, m.imaging]),
-    hierarchicalTriple: scenario([m.astrometry, m.imaging],
+    hierarchicalTriple: scenario([m.astrometry, m.imaging, m.companion],
       [[m.astrometry, "Astrometrie ohne Begleiter"], [m.rv, "Radialgeschwindigkeiten"], [m.imaging, "hochauflösende Aufnahmen"]],
       [m.astrometry, m.rv, m.imaging]),
     systematics: lcRun

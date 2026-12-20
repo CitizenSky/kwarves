@@ -1130,3 +1130,39 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   ```
 
 - **Freigabe:** Koni hat Merge ohne Rückfrage freigegeben.
+
+## 2026-12-20 · B-Stufe der HZ-Einordnung: Sichtung und PRF-Prüfung
+
+- **Ziel (Vorgabe Koni):** die sechs B-Kandidaten der neuen HZ-Einordnung prüfen (TIC 272747439, 201493744, 370716860,
+  233509325, 233055406, 610481).
+- **Vorgehen:**
+  - ExoFOP gelesen: keiner ist ein TOI; es gibt weder Aufnahmen noch Spektren.
+  - SAP und PDCSAP an allen Ereignissen angesehen (`special/deep_validation/b_tier_events_2026-12-20.png`).
+  - PRF-Szenenfit für die zwei Kandidaten mit echt aussehenden Einbrüchen: TESS-SPOC-TPFs, für S98 von 201493744
+    ein TESScut-Ausschnitt.
+  - Gaia-Parallaxen der Verdachtssterne.
+- **Ergebnis:**
+  - **TIC 370716860:** **wahrscheinlich falsch positiv.** In S56 und S76 (verschiedene Kameras) erklärt der
+    Hintergrundstern Gaia DR3 1981041574965788800 (42,3″, ΔRP 6,09, ≈ 4 kpc) den Einbruch; Δχ² +166 / +151 bei einer
+    Streuung von 25 / 39 in den Schein-Epochen. Gemeinsam gefittet ist der Zielstern mit null verträglich.
+  - **TIC 201493744:** **nicht entschieden, wahrscheinlich vom gebundenen M-Zwerg.** Weiter entfernte Nachbarn sind
+    ausgeschlossen (S33: Δχ² −127). Gaia DR3 2886304029632639616 in 3,7″ hat dieselbe Parallaxe und Eigenbewegung,
+    ist also ein gebundener M-Zwerg (≈ 0,17 M☉); die Dauer von 2,1 h passt zu ihm (maximal 2,9 h), am K-Zwerg nur
+    streifend. TESS kann ihn nicht trennen.
+  - **Die übrigen vier,** nach Sichtung schwach oder an Artefakten:
+    - 272747439: S83 im SAP eine Beule statt eines Einbruchs.
+    - 233509325: Formen uneinheitlich (S41 schmal, S78 breite Mulde).
+    - 233055406: S78 am Rand eines Datenblocks.
+    - 610481: S32 am Datenende.
+    - Sie bleiben vorerst B; eine Handprüfung fehlt noch.
+- **Einordnung:**
+  - In `dashboard/data/hz-deep-search/method-checks.json` stehen nun: 370716860 mit PRF-Befund `fail`, 201493744 mit
+    Begleiter-Befund `fail`.
+  - `hzMethodTier.js` kennt dafür neu den Befund „companion“: ein aufgelöster gebundener Begleiter im selben Pixel
+    widerlegt das Szenario „Dreifachsystem“.
+  - Beide stehen jetzt auf D. HZ-Stufen: S 0, A 1, B 4, C 189, D 802.
+- **Dashboard:** kein FP-Urteil in `manual_verdicts.json`; Evidenz und Farbe unverändert.
+- **Dateien:**
+  - `special/deep_validation/TIC_370716860/`, `special/deep_validation/TIC_201493744/`.
+  - `dashboard/data/hz-deep-search/method-checks.json`, `batch-vetting.json`.
+  - `dashboard/src/logic/hzMethodTier.js`, `dashboard/tests/hzMethodTier.test.js`.
