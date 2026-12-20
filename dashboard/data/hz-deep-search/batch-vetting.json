@@ -2765,8 +2765,8 @@
     "t14_max_h": 6.3,
     "depth_chi2_dof": 5
    },
-   "hzTier": "B",
-   "hzScore": 2,
+   "hzTier": "D",
+   "hzScore": 1.5,
    "scenarios": {
     "onTargetBinary": {
      "state": "partial",
@@ -2787,14 +2787,11 @@
      ]
     },
     "hierarchicalTriple": {
-     "state": "partial",
+     "state": "refuted",
      "basis": [
-      "RUWE 1.05, keine Bahnlösung"
+      "Gaia: gebundener M-Zwerg in 3,7″ (gleiche Parallaxe und Eigenbewegung) im selben Pixel; die Dauer von 2,1 h passt zu ihm"
      ],
-     "missing": [
-      "Radialgeschwindigkeiten",
-      "hochauflösende Aufnahmen"
-     ]
+     "missing": []
     },
     "systematics": {
      "state": "excluded",
@@ -6055,8 +6052,8 @@
     "t14_max_h": 10,
     "depth_chi2_dof": 0
    },
-   "hzTier": "B",
-   "hzScore": 2.5,
+   "hzTier": "D",
+   "hzScore": 2,
    "scenarios": {
     "onTargetBinary": {
      "state": "partial",
@@ -6069,14 +6066,11 @@
      ]
     },
     "backgroundBinary": {
-     "state": "partial",
+     "state": "refuted",
      "basis": [
-      "Lichtschwerpunkt ≤ 4.1σ"
+      "PRF-Fit S56/S76: Einbruch am Hintergrundstern 42,3″ (ΔRP 6,1, ≈ 4 kpc), Zielstern mit null verträglich"
      ],
-     "missing": [
-      "Pixel-/PRF-Prüfung",
-      "hochauflösende Aufnahmen"
-     ]
+     "missing": []
     },
     "hierarchicalTriple": {
      "state": "partial",
@@ -66309,9 +66303,9 @@
  ],
  "methodTierNote": "HZ-Stufe nach unabhängigen Methoden (Venner et al. 2026): S nur, wenn alle vier Fehlalarm-Szenarien ausgeschlossen sind; teilweise belegt zählt halb; widerlegt oder Vorprüfung auffällig → D. Die Lichtkurve kann nur aussortieren.",
  "methodTierCounts": {
-  "D": 800,
+  "D": 802,
   "A": 1,
-  "B": 6,
+  "B": 4,
   "C": 189
  }
 }
