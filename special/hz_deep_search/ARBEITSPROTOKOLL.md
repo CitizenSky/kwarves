@@ -1415,3 +1415,24 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - Überschrift neu: „Referenz – bekannte TOIs (Planeten und Kandidaten)“.
   - Der Hinweistext nennt bestätigte Planeten und Kandidaten und dass sie nicht in der Tier-Liste stehen.
 - **Geprüft:** 265 Dashboard-Tests bestanden.
+
+## 2026-12-21 · Herkunft der Referenz-Perioden und TOI-Fehlalarme kenntlich gemacht
+
+- **Anlass:** Frage von Koni, ob wir TOIs von ExoFOP übernommen haben. Antwort: Kein TOI wurde als Kandidat
+  hochgeladen; alle 102 TOI-Sterne hatten schon ein Signal aus unserer blinden Suche. Von ExoFOP stammen aber
+  TOI-Nummer, Einstufung und bei 31 Referenzen die gezeigte Periode (Beziehung ANCHORED: wir fanden nur ein Ereignis,
+  unsere Periode war falsch). 5 Sterne liegen im FP-Archiv nur wegen der Einstufung durch das TESS-Team.
+- **Freigabe Koni:** „ja“ zur Kennzeichnung.
+- **Umsetzung:**
+  - Referenzliste: unter jeder Periode eine Zeile zur Herkunft (`provenanceOf` in `toiCrossmatch.js`):
+    „Periode: eigene …“ (SAME mit gleicher Periode, SAME_SINGLE) oder „… Periode von ExoFOP …“ (SAME mit Faktor,
+    ANCHORED).
+  - Hinweistext der Referenzliste (DE/EN/FR): nicht mehr „unabhängig wiedergefunden“, sondern was unsere Suche
+    jeweils gefunden hat; Einstufung vom TESS-Team.
+  - FP-Archiv: Grund `TOI_FALSE_POSITIVE` lautet „Fehlalarm laut TESS-Team, nicht selbst geprüft“,
+    `KNOWN_TOI_TRANSIT` „Eigene Prüfung: Transit eines bekannten TOI“.
+  - Die 5 TOI-FP-Urteile in `main/data/manual_verdicts.json` beginnen jetzt mit „Einstufung übernommen, nicht selbst
+    geprüft: kein Planet.“ statt „Eigene Prüfung des Projektinhabers“; `decidedBy` = „TESS-Team (TOI-Einstufung)“.
+    Status bleibt Fehlalarm. Gleiche Vorlage in `toi_crossmatch.py`, Übersetzung in `pipelineText.js`.
+- **Geprüft:** neuer Test in `toiCrossmatch.test.js`; `test_manual_verdicts`, `test_validation_cases` bestanden.
+  Die Dashboard-Tests, die die veröffentlichten Daten brauchen, laufen in der nächsten Etappe.

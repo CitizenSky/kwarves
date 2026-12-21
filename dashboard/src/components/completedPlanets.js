@@ -2,6 +2,7 @@ import { data } from '../dataLoader.js';
 import { archivedFalsePositives, completedPlanets } from '../logic/candidateLifecycle.js';
 import { tr } from '../i18n.js';
 import { setReferenceTics } from '../logic/tierPlacement.js';
+import { provenanceOf } from '../logic/toiCrossmatch.js';
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function renderCompletedPlanets() {
   const body = document.getElementById('completedPlanetRows');
@@ -14,6 +15,9 @@ export function renderCompletedPlanets() {
 const CAUSE = {
   CONTACT_BINARY_LIKELY: ['Vermutlich Kontaktdoppelstern', 'Probably a contact binary', 'Probablement une binaire à contact'],
   CONTACT_BINARY_LIKELY_NEIGHBOUR: ['Kontaktdoppelstern, vermutlich Nachbarstern', 'Contact binary, probably a neighbouring star', 'Binaire à contact, probablement une étoile voisine'],
+  // taken over from the TESS team (TOI disposition FP/FA), not checked by us
+  TOI_FALSE_POSITIVE: ['Fehlalarm laut TESS-Team, nicht selbst geprüft', 'False alarm per TESS team, not checked by us', 'Fausse alerte selon l’équipe TESS, non vérifiée par nous'],
+  KNOWN_TOI_TRANSIT: ['Eigene Prüfung: Transit eines bekannten TOI', 'Own check: transit of a known TOI', 'Vérification propre : transit d’un TOI connu'],
 };
 function falsePositiveReason(c) {
   const verdict = c.manualVerdict || {};
@@ -51,9 +55,11 @@ export function renderReferenceCandidates() {
     // our own signal of the star may be archived (e.g. a wrong period); then its evidence says nothing about the reference
     const evidence = c.evidenceScore != null && c.investigationStatus !== 'COMPLETED_FALSE_POSITIVE' ? Number(c.evidenceScore).toFixed(0) : '–';
     const period = r.periodDays ?? (c.period ? c.signalPeriodDays ?? c.period : null);
+    const source = provenanceOf(r.tic);
+    const sourceLine = source ? `<br><small class="reference-source ${source.own ? 'own' : 'exofop'}">${escape(source.text)}</small>` : '';
     return `<tr><td><button class="small-button" data-select-tic="${Number(r.tic)}" type="button">${escape(r.name)}</button><br><small>TIC ${Number(r.tic)} · <a href="${escape(r.link)}" target="_blank" rel="noopener noreferrer">ExoFOP</a></small></td>
       <td><span class="reference-badge">${escape(tr(...r.status))} · E ${evidence}</span></td>
-      <td>${period ? Number(period).toFixed(4) + ' d' : '–'}</td></tr>
+      <td>${period ? Number(period).toFixed(4) + ' d' : '–'}${sourceLine}</td></tr>
       <tr class="reference-reason"><td colspan="3">${escape(tr(...r.reason))}</td></tr>`;
   }).join('') || `<tr><td colspan="3">${tr('Keine Referenz-Kandidaten.', 'No reference candidates.', 'Aucun candidat de référence.')}</td></tr>`;
 }

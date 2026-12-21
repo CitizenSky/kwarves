@@ -20,6 +20,26 @@ const RELATION = {
   OTHER: ["anderes Signal als der TOI", "a signal other than the TOI", "un signal autre que le TOI"],
 };
 
+// Where the period on a reference card comes from: found by our own search, or taken from ExoFOP because our own
+// period was wrong (ANCHORED) or a multiple / fraction of the TOI period (SAME with a factor). OTHER: no reference.
+export function provenanceOf(tic) {
+  const m = matches.get(String(tic));
+  if (!m) return null;
+  if (m.relation === "SAME_SINGLE") {
+    return { own: true, text: tr("Periode: eigene (bei ExoFOP nur Einzeltransit ohne Periode)", "Period: our own (ExoFOP lists a single transit without period)", "Période : la nôtre (ExoFOP ne liste qu’un transit unique sans période)") };
+  }
+  if (m.relation === "SAME" && String(m.detail || "").startsWith("gleiche Periode")) {
+    return { own: true, text: tr("Periode: eigene, stimmt mit ExoFOP überein", "Period: our own, agrees with ExoFOP", "Période : la nôtre, en accord avec ExoFOP") };
+  }
+  if (m.relation === "SAME") {
+    return { own: false, text: tr("Transit selbst gefunden, Periode von ExoFOP (unsere war ein Vielfaches oder Bruchteil)", "Transit found by us, period from ExoFOP (ours was a multiple or fraction)", "Transit trouvé par nous, période d’ExoFOP (la nôtre était un multiple ou une fraction)") };
+  }
+  if (m.relation === "ANCHORED") {
+    return { own: false, text: tr("Ereignis selbst gefunden, Periode von ExoFOP (unsere war falsch)", "Event found by us, period from ExoFOP (ours was wrong)", "Événement trouvé par nous, période d’ExoFOP (la nôtre était fausse)") };
+  }
+  return null;
+}
+
 // badge text "TOI-1683.01 · CP" and a tooltip with the relation to our signal
 export function toiBadge(candidate) {
   const m = toiOf(candidate);
