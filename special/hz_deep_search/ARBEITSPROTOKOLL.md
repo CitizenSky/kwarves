@@ -1451,3 +1451,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft, schon getrennt:** Katalogfeld der Kandidatenkarte („Kein neuer Bestätigungsnachweis“), Katalog-FP
   („Im Katalog als Fehlalarm geführt“), TOI-Abzeichen, Aufnahmen in der HZ-Methodenstufe (Notiz nennt ExoFOP).
 - **Tests:** neuer Test für `referenceEvidence`.
+
+## 2026-12-21 · Konzept „Das Juwel im Datenmüll“ im Admin-Bereich
+
+- **Auftrag Koni:** Konzept festhalten, sichtbar nur auf der Admin-Seite (Inhalt darf öffentlich sein).
+- **Inhalt:** Wunschfilter → Müllfilter → Evidenz aus mehreren Missionen → Juwel, dazu fünf Spielregeln und drei
+  offene Fragen (Missions-Landkarte, Fehlalarmrate der Suche, Schwelle für ein Juwel).
+- **Umsetzung:** neue Ansicht `dashboard/src/components/adminConcept.js` (DE/EN/FR), oben im Admin-Bereich. Nur Text,
+  kein Einfluss auf Datenbank, Matrix oder Evidenz.
+- **Tests:** `dashboard/tests/adminConcept.test.js`.
