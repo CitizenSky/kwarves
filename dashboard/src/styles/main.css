@@ -6318,3 +6318,7 @@ tr.darkgreen {
 .tier-vet-flag { color: #b3261e; }
 .bv-sc-row { display: inline-flex; gap: 2px; }
 .bv-sc { display: inline-block; width: 14px; text-align: center; }
+
+/* TOI host badge in the candidate list (logic/toiCrossmatch.js) */
+.toi-badge { display: inline-flex; align-items: center; margin-left: 4px; padding: 1px 6px; border: 1px solid #1f6fb2; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap; color: #1f6fb2; background: rgba(31, 111, 178, 0.08); }
+.toi-badge.toi-other { border-style: dashed; }

@@ -10,6 +10,7 @@ import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from '
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
 import { selectTierTab, loadPrevetting, renderTierList } from './components/tierList.js';
 import { loadReferenceCandidates } from './components/completedPlanets.js';
+import { setToiCrossmatch } from './logic/toiCrossmatch.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
 import { handleAdminBatchVetClick } from './components/adminBatchVet.js';
 import { handleAdminRvArchiveClick } from './components/adminRvArchive.js';
@@ -1815,6 +1816,8 @@ setInterval(() => {
 // ---- Manual tiles (own markings of the project owner) -------------------------------------------------
 loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
 loadReferenceCandidates().then(() => renderTierList());
+fetch(`./toi-crossmatch.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+  .then((data) => { setToiCrossmatch(data); renderTable(); });
 loadPrevetting();
 
 document.addEventListener("click", (event) => {

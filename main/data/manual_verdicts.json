@@ -1860,6 +1860,96 @@
     "sector": 34,
     "aliases_excluded_n": "2-16"
    }
+  },
+  {
+   "tic": 62530991,
+   "periodDays": 30.01,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "TOI_FALSE_POSITIVE",
+   "decidedAt": "2026-12-21",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-2585.01, den das TESS-Team als Fehlalarm einstuft (FP).",
+   "textEn": "Own review by the project owner: not a planet. Our signal is TOI-2585.01, which the TESS team classifies as a false alarm (FP).",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-2585.01, que l’équipe TESS classe comme fausse alerte (FP).",
+   "evidence": {
+    "source": "special/catalogue/toi_crossmatch.json",
+    "toi": "2585.01",
+    "disposition": "FP",
+    "relation": "ANCHORED",
+    "detail": "unser Referenztransit ist ein TOI-Transit (0.5 h), unsere Periode stimmt nicht"
+   }
+  },
+  {
+   "tic": 259151170,
+   "periodDays": 1.89889,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "TOI_FALSE_POSITIVE",
+   "decidedAt": "2026-12-21",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-1567.01, den das TESS-Team als Fehlalarm einstuft (FP).",
+   "textEn": "Own review by the project owner: not a planet. Our signal is TOI-1567.01, which the TESS team classifies as a false alarm (FP).",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-1567.01, que l’équipe TESS classe comme fausse alerte (FP).",
+   "evidence": {
+    "source": "special/catalogue/toi_crossmatch.json",
+    "toi": "1567.01",
+    "disposition": "FP",
+    "relation": "SAME_SINGLE",
+    "detail": "Einzeltransit des TOI auf unserer Ephemeride, 0.5 h"
+   }
+  },
+  {
+   "tic": 230386397,
+   "periodDays": 318.62732,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "TOI_FALSE_POSITIVE",
+   "decidedAt": "2026-12-21",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-2099.01, den das TESS-Team als Fehlalarm einstuft (FP).",
+   "textEn": "Own review by the project owner: not a planet. Our signal is TOI-2099.01, which the TESS team classifies as a false alarm (FP).",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-2099.01, que l’équipe TESS classe comme fausse alerte (FP).",
+   "evidence": {
+    "source": "special/catalogue/toi_crossmatch.json",
+    "toi": "2099.01",
+    "disposition": "FP",
+    "relation": "ANCHORED",
+    "detail": "unser Referenztransit ist ein TOI-Transit (0.0 h), unsere Periode stimmt nicht"
+   }
+  },
+  {
+   "tic": 318209162,
+   "periodDays": 35.5886,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "TOI_FALSE_POSITIVE",
+   "decidedAt": "2026-12-21",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-5746.01, den das TESS-Team als Fehlalarm einstuft (FP).",
+   "textEn": "Own review by the project owner: not a planet. Our signal is TOI-5746.01, which the TESS team classifies as a false alarm (FP).",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-5746.01, que l’équipe TESS classe comme fausse alerte (FP).",
+   "evidence": {
+    "source": "special/catalogue/toi_crossmatch.json",
+    "toi": "5746.01",
+    "disposition": "FP",
+    "relation": "ANCHORED",
+    "detail": "unser Referenztransit ist ein TOI-Transit (0.1 h), unsere Periode stimmt nicht"
+   }
+  },
+  {
+   "tic": 16920150,
+   "periodDays": 24.07442,
+   "verdict": "FALSE_POSITIVE",
+   "cause": "TOI_FALSE_POSITIVE",
+   "decidedAt": "2026-12-21",
+   "decidedBy": "Projektprüfung",
+   "textDe": "Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-1459.01, den das TESS-Team als Fehlalarm einstuft (FA).",
+   "textEn": "Own review by the project owner: not a planet. Our signal is TOI-1459.01, which the TESS team classifies as a false alarm (FA).",
+   "textFr": "Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-1459.01, que l’équipe TESS classe comme fausse alerte (FA).",
+   "evidence": {
+    "source": "special/catalogue/toi_crossmatch.json",
+    "toi": "1459.01",
+    "disposition": "FA",
+    "relation": "ANCHORED",
+    "detail": "unser Referenztransit ist ein TOI-Transit (0.0 h), unsere Periode stimmt nicht"
+   }
   }
  ]
 }

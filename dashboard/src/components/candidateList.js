@@ -1,4 +1,5 @@
 import { localizeText } from '../logic/displayText.js';
+import { toiBadge } from '../logic/toiCrossmatch.js';
 import { renderCompletedPlanets, renderFalsePositiveArchive, renderReferenceCandidates } from './completedPlanets.js';
 import { activeResearchCandidates, isArchivedFalsePositive, isCompletedPlanet } from '../logic/candidateLifecycle.js';
 import { state } from '../state.js';
@@ -333,6 +334,8 @@ export function renderTable() {
     const singleBadge = single?.detection ? `<span class="single-badge ${single.className}" title="${single.title}">${single.status === "SINGLE_TRANSIT" ? tr("1 Transit", "1 transit", "1 transit") : tr("2 Transits", "2 transits", "2 transits")}</span>` : "";
     const plato = platoView(candidate);
     const platoBadge = plato?.observed ? `<span class="plato-badge ${plato.className}" title="${plato.title}">PL</span>` : "";
+    const toi = toiBadge(candidate);
+    const toiTag = toi ? `<span class="toi-badge${toi.other ? " toi-other" : ""}" title="${toi.title}">${toi.text}</span>` : "";
     const earthBadge = earth ? `<span class="earth-badge ${earth.className}" title="${earth.title}">⊕ ${earth.esiText}</span>` : "";
     const ranked = worklistRank(candidate);
     const rankBadge = ranked ? `<span class="rank-badge" title="${tr(`Top 20, Rang ${ranked.rank} (${ranked.score} Punkte): ${ranked.reasons.slice(0, 3).join(", ")}`, `Top 20, rank ${ranked.rank} (${ranked.score} points): ${ranked.reasons.slice(0, 3).join(", ")}`, `Top 20, rang ${ranked.rank} (${ranked.score} points) : ${ranked.reasons.slice(0, 3).join(", ")}`)}">#${ranked.rank}</span>` : "";
@@ -346,7 +349,7 @@ export function renderTable() {
     else { prio = tr("Niedrig", "Low", "Faible"); prioClass = "prio-low"; }
     return `
     <tr data-tic="${candidate.tic}" class="${isActive ? "active-row" : ""}" tabindex="0" aria-current="${isActive ? "true" : "false"}">
-      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${rankBadge}${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${platoBadge}${selectedBadge}</td>
+      <td data-label="TIC"><strong>TIC ${candidate.tic}</strong>${rankBadge}${catalogueBadge(candidate, true)}${hzBadge}${earthBadge}${singleBadge}${platoBadge}${toiTag}${selectedBadge}</td>
       <td data-label="${tr("Status", "Status", "Statut")}"><span class="pill ${rowClass}">${statusHtml(candidateLabel(candidate))}</span></td>
       <td data-label="${tr("Gesamt /100", "Overall /100", "Global /100")}">${formatFloat(candidate.evidenceScore, 0)}</td>
       <td data-label="${tr("Distanz", "Distance", "Distance")}">${candidate.distance ? candidate.distance + " ly" : "-"}${periodLine(candidate)}</td>
