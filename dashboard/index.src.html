@@ -241,9 +241,11 @@
                     <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
                     <!-- sub-category: reference candidates chosen by the owner, not confirmed (components/completedPlanets.js) -->
-                    <h4 class="reference-title"><span data-i18n="reference_title">Referenz – bekannte Kandidaten, nicht bestätigt</span> (<span id="referenceCount">0</span>)</h4>
-                    <p class="mini" data-i18n="reference_note">Unabhängig wiedergefundene TESS-Kandidaten als Vergleich für andere HZ-Kandidaten. Keine bestätigten Planeten; Evidenz und Status bleiben unverändert.</p>
+                    <details class="reference-details">
+                    <summary class="reference-title"><span data-i18n="reference_title">Referenz – bekannte TOIs (Planeten und Kandidaten)</span> (<span id="referenceCount">0</span>)</summary>
+                    <p class="mini" data-i18n="reference_note">Sterne, deren Signal ein bekanntes TESS-Objekt (TOI) ist: bestätigte Planeten und Kandidaten, die wir unabhängig wiedergefunden haben. Sie dienen als Vergleich und stehen nicht in der Tier-Liste, die nur neue Signale zeigt. Kandidaten sind keine bestätigten Planeten.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="referenceRows"></tbody></table></div>
+                    </details>
                   </details>
                 <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard" aria-controls="falsePositiveArchive" aria-expanded="false">
                   <p class="big-number" id="kpiFpArchive">...</p>
