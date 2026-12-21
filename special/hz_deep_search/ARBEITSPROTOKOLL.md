@@ -1358,3 +1358,50 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - Unter den neuen Signalen gibt es damit **keinen HZ-Kandidaten mit mindestens zwei sauberen, zusammenpassenden
     Transits**.
 - **Tmag:** Kurz erwogen als Sortierhilfe für die Bestätigbarkeit; auf Wunsch von Koni vorerst nicht verwendet.
+
+## 2026-12-21 · Pipeline: Konfliktregel für die Übersicht; TOI-Sterne markiert und einsortiert
+
+### Pipeline
+
+- **Was passiert ist:** Die Etappe von 23:37 scheiterte um 05:50 beim Veröffentlichen, die Etappe von 07:56 beim
+  `git pull`. Grund: Der Workflow „Refresh public TESS and Gaia archive metadata“ (`update_archive_data.py`) hatte
+  um 02:15 UTC `candidates-summary.json` geändert.
+- **Reparatur (Freigabe Koni):** Unter der Sperre die Übersicht der Etappe und die neuere Survey-Fassung übernommen;
+  264 Tests bestanden; gepusht.
+- **Regel erweitert** in `/Users/koni/astro_projects/bin/kwarves_pipeline.sh` (Sicherung `.bak-2026-12-21`):
+  - Bei einem Konflikt in `candidates-summary.json` oder `dashboard-notifications.js` gilt die frisch berechnete
+    Fassung der Etappe; die Metadaten ergänzt der Workflow bei seinem nächsten Lauf.
+  - `survey-detections.json` wie bisher von `origin/main`.
+  - Jede andere Datei führt zum Abbruch.
+- **Wichtig:** Das Skript läuft unter zsh. Die Dateiliste wird deshalb mit `${(f)offen}` zeilenweise geteilt; ein
+  Test mit bash hätte das übersehen.
+- **Geprüft:** mit `zsh -n` und in Wegwerf-Repositories:
+  - Survey und Übersicht im Konflikt → gelöst.
+  - Übersicht und fremde Datei → sauberer Abbruch ohne halben Rebase.
+  - Nur Survey → gelöst.
+
+### TOI-Sterne
+
+- **Befund:** Nur 11 der 102 TOI-Sterne unseres Surveys trugen eine TOI-Nummer; der Katalogabgleich nennt den TOI nur,
+  wenn unsere Periode passt.
+- **Neues Skript** `special/catalogue/toi_crossmatch.py`: ordnet unser Signal jedem TOI nach Periode und Transitzeit
+  zu.
+  - `SAME`: gleiche Periode, Vielfaches oder Bruchteil (k = 1–5), Transitzeit ≤ 6 h.
+  - `SAME_SINGLE`: Einzeltransit des TOI auf unserer Ephemeride.
+  - `ANCHORED`: unser Referenztransit liegt ≤ 3 h auf einem TOI-Transit, unsere Periode stimmt also nicht.
+  - `OTHER`: ein anderes Signal.
+- **Ergebnis:**
+  - 12 Referenz „bekannter Planet“ (CP/KP) und 36 Referenz „TOI-Kandidat“ (davon 3 schon von Hand eingetragen).
+  - 5 FP-Archiv (TOI vom TESS-Team als FP/FA eingestuft; Ursache `TOI_FALSE_POSITIVE`).
+  - 38 bleiben neue Signale mit TOI-Hinweis.
+  - 8 standen schon unter „Bestätigt“, 3 schon im FP-Archiv.
+- **Dashboard:**
+  - Alle TOI-Sterne tragen in der Kandidatenliste ein Abzeichen „TOI-Nummer · Einstufung“; der Tooltip zeigt die
+    Beziehung zu unserem Signal. Daten: `dashboard/data/toi-crossmatch.json`.
+  - Referenz-Kandidaten fallen aus den KPI-Reitern der Tier-Liste.
+- **Übersetzung:** Vorlage für die TOI-FP-Begründung in `pipelineText.js`.
+- **Dateien:**
+  - `special/catalogue/toi_crossmatch.py`, `toi_crossmatch.json`.
+  - `dashboard/data/toi-crossmatch.json`, `dashboard/data/reference-candidates.json`, `main/data/manual_verdicts.json`.
+  - `dashboard/src/logic/toiCrossmatch.js`, `dashboard/src/components/candidateList.js`, `dashboard/src/main.js`.
+  - Test `toiCrossmatch.test.js`.
