@@ -1405,3 +1405,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `dashboard/data/toi-crossmatch.json`, `dashboard/data/reference-candidates.json`, `main/data/manual_verdicts.json`.
   - `dashboard/src/logic/toiCrossmatch.js`, `dashboard/src/components/candidateList.js`, `dashboard/src/main.js`.
   - Test `toiCrossmatch.test.js`.
+
+## 2026-12-21 · Referenzliste einklappbar
+
+- **Freigabe Koni:** PR #103 gemergt; die Referenzliste (jetzt 48 bekannte TOIs) einklappbar machen.
+- **Umsetzung:** In `dashboard/index.src.html` steckt die Unterkategorie in einem `<details>`-Element, zu Beginn
+  eingeklappt.
+- **Texte (DE/EN/FR, `staticText.js`):**
+  - Überschrift neu: „Referenz – bekannte TOIs (Planeten und Kandidaten)“.
+  - Der Hinweistext nennt bestätigte Planeten und Kandidaten und dass sie nicht in der Tier-Liste stehen.
+- **Geprüft:** 265 Dashboard-Tests bestanden.
