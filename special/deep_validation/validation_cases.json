@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updatedAt": "2026-12-20",
- "note": "Von Hand geprüfte HZ-Fälle als Trainings- und Prüfdaten der automatischen Vorprüfung (batch_vet.py) und der HZ-Einordnung (hzMethodTier.js). expectedPrevet: SAUBER, PRUEFEN, AUFFAELLIG oder NICHT_AUFFAELLIG; null = nicht über die Lichtkurve prüfbar. main/tests/test_validation_cases.py prüft die veröffentlichten Ergebnisse dagegen.",
+ "updatedAt": "2026-12-21",
+ "note": "Von Hand geprüfte HZ-Fälle als Trainings- und Prüfdaten der automatischen Vorprüfung (batch_vet.py) und der HZ-Einordnung (hzMethodTier.js). expectedPrevet: SAUBER, PRUEFEN, AUFFAELLIG, NICHT_AUFFAELLIG oder NICHT_SAUBER; null = nicht über die Lichtkurve prüfbar. main/tests/test_validation_cases.py prüft die veröffentlichten Ergebnisse dagegen.",
  "cases": [
   {
    "tic": 459928783,
@@ -142,29 +142,29 @@
   {
    "tic": 233055406,
    "name": null,
-   "expectedPrevet": null,
+   "expectedPrevet": "NICHT_SAUBER",
    "expectedHzTier": null,
    "reason": "Ereignisse am Sektorrand bzw. ohne SAP-Einbruch",
    "source": "special/deep_validation/TIC_233055406/BERICHT.md",
-   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+   "openForRules": "Bis 20.12. von den Lichtkurven-Regeln nicht erkannt; seit 21.12. über FEW_RELIABLE, SAP_EVENT und DURATION_SPREAD erfasst."
   },
   {
    "tic": 610481,
    "name": null,
-   "expectedPrevet": null,
+   "expectedPrevet": "AUFFAELLIG",
    "expectedHzTier": null,
    "reason": "Randeffekt am Sektorende, ein schwaches Ereignis",
    "source": "special/deep_validation/TIC_610481/BERICHT.md",
-   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+   "openForRules": "Bis 20.12. von den Lichtkurven-Regeln nicht erkannt; seit 21.12. über FEW_RELIABLE, SAP_EVENT und DURATION_SPREAD erfasst."
   },
   {
    "tic": 233509325,
    "name": null,
-   "expectedPrevet": null,
+   "expectedPrevet": "NICHT_SAUBER",
    "expectedHzTier": null,
    "reason": "zwei schwache Ereignisse unterschiedlicher Form",
    "source": "special/deep_validation/TIC_233509325/BERICHT.md",
-   "openForRules": "Von den Lichtkurven-Regeln bisher nicht erkannt (Vorprüfung sauber); per Sichtung archiviert. Kandidat für eine bessere Regel."
+   "openForRules": "Bis 20.12. von den Lichtkurven-Regeln nicht erkannt; seit 21.12. über FEW_RELIABLE, SAP_EVENT und DURATION_SPREAD erfasst."
   }
  ]
 }

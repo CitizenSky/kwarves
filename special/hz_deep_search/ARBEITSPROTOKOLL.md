@@ -1332,3 +1332,29 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   - `special/deep_validation/batch_vet.py`, `validation_cases.json`.
   - `main/tests/test_validation_cases.py`.
   - `dashboard/data/hz-deep-search/batch-vetting.json`.
+
+## 2026-12-21 · Vorprüfung: Regeln für Einzelereignisse (Rand, SAP, Dauer)
+
+- **Ziel:** Die drei Fälle der Validierungsliste, die die Regeln bisher übersehen haben (233055406, 610481,
+  233509325), sollen erkannt werden, ohne echte Signale zu bestrafen.
+- **Neue weiche Warnzeichen** in `special/deep_validation/batch_vet.py`:
+  - `FEW_RELIABLE`: weniger als zwei zuverlässige Ereignisse. Unzuverlässig ist ein Ereignis näher als 1 d am
+    Sektorrand, an einer Lücke oder an einem Momentum-Dump. Jedes Ereignis zählt dabei nur einmal, deshalb bleibt
+    TOI-2298.01 mit einem Rand-Ereignis bei „prüfen“.
+  - `SAP_EVENT`: ein einzelnes Ereignis ist im SAP ≥ 3σ und unter der Hälfte der erwarteten Tiefe; bisher prüfte
+    die Regel nur den Mittelwert.
+  - `DURATION_SPREAD`: Die Dauern der zuverlässigen Ereignisse unterscheiden sich um mehr als den Faktor 1,8.
+- **Fremdlicht-Cache:** `crowdsap.json` im Ergebnisordner; spätere Neuläufe lesen nicht mehr tausende Dateiköpfe.
+- **Validierungsliste:**
+  - 610481 erwartet „auffällig“; 233055406 und 233509325 „nicht sauber“ (neuer Erwartungswert `NICHT_SAUBER`).
+  - Alle 20 Fälle stimmen.
+- **Ergebnis des Neulaufs:**
+  - Vorprüfung: 2 sauber, 206 prüfen, 787 auffällig, 2 nicht prüfbar.
+  - HZ-Stufen: A 1 (TOI-2493.01, Referenz), C 178, D 818; B ist leer, weil TIC 272747439 wegen seines
+    S83-Artefakts (`SAP_EVENT`) auf C rutscht.
+  - Neue Signale (ohne Referenz-TOIs): C 178, D 803.
+  - Fast alle C-Kandidaten (174) tragen nur `FEW_EVENTS`: Es sind Einzelereignisse aus der Survey-Suche mit
+    angenommener Periode, oft groß (7–21 R⊕).
+  - Unter den neuen Signalen gibt es damit **keinen HZ-Kandidaten mit mindestens zwei sauberen, zusammenpassenden
+    Transits**.
+- **Tmag:** Kurz erwogen als Sortierhilfe für die Bestätigbarkeit; auf Wunsch von Koni vorerst nicht verwendet.
