@@ -42,6 +42,9 @@ SOFT = {
     "ODD_EVEN": "gerade/ungerade > 3σ",
     "ROTATION": "starke Rotation (Lomb-Scargle-Leistung ≥ 0,3)",
     "FEW_EVENTS": "weniger als zwei Ereignisse mit Einbruch",
+    "FEW_RELIABLE": "weniger als zwei zuverlässige Ereignisse (nicht näher als 1 d am Sektorrand, nicht an Lücken oder Momentum-Dumps)",
+    "SAP_EVENT": "ein einzelnes Ereignis im SAP ≥ 3σ und unter der Hälfte der erwarteten Tiefe",
+    "DURATION_SPREAD": "die Dauern der zuverlässigen Ereignisse unterscheiden sich um mehr als den Faktor 1,8",
 }
 
 
@@ -124,7 +127,14 @@ def toi_transit(events, our_period, tois):
     return None
 
 
+CROWD_CACHE = {}
+
+
 def crowdsap(tic):
+    """CROWDSAP per sector from the light-curve headers; cached in OUTROOT/crowdsap.json (reading thousands of
+    headers took most of a rerun)."""
+    if str(tic) in CROWD_CACHE:
+        return {int(k): v for k, v in CROWD_CACHE[str(tic)].items()}
     out = {}
     from astropy.io import fits
     paths = glob.glob(f"{LC_ROOT}/**/*{int(tic):016d}*.fits", recursive=True) + glob.glob(f"{LC_CACHE}/*/*{int(tic):016d}*/*{int(tic):016d}*_lc.fits")
@@ -135,6 +145,7 @@ def crowdsap(tic):
                 out[int(h[0].header.get("SECTOR"))] = h[1].header.get("CROWDSAP")
         except Exception:
             pass
+    CROWD_CACHE[str(tic)] = out
     return out
 
 
@@ -175,6 +186,14 @@ def flags_for(rep, crowd, contratio, tois=None, period=None):
         if c is None or e.get("sap_depth_ppm") is None: continue
         exp.append((e["box_depth_ppm"] * c, e["box_err_ppm"] * c)); sap.append((e["sap_depth_ppm"], e.get("sap_err_ppm")))
     E, eE = wmean(exp); S, eS = wmean(sap)
+    # a single artefact event hides in the mean: check every event on its own (TIC 610481, 233055406)
+    worst = None
+    for (ex, eex), (sp, esp) in zip(exp, sap):
+        if esp and eex and ex > 0:
+            z = (ex - sp) / math.hypot(eex, esp)
+            if z >= 3 and sp < 0.5 * ex and (worst is None or z > worst): worst = z
+    if worst is not None:
+        fl.append("SAP_EVENT"); notes["sap_event_sigma"] = round(worst, 1)
     if E is not None and S is not None:
         z = (E - S) / math.hypot(eE, eS); notes["sap_expected_ppm"] = round(E); notes["sap_measured_ppm"] = round(S); notes["sap_deficit_sigma"] = round(z, 1)
         if z >= 3 and S < 0.5 * E: fl.append("SAP_DEFICIT")
@@ -203,6 +222,15 @@ def flags_for(rep, crowd, contratio, tois=None, period=None):
     cen = [max(abs(e.get("x_sigma") or 0), abs(e.get("y_sigma") or 0)) for e in dip]
     if sum(c > 10 for c in cen) >= 2: fl.append("CENTROID")
     if cen: notes["centroid_sigma_max"] = round(max(cen), 1)
+    # events at a sector edge, a gap or a momentum dump are unreliable (TIC 610481, 233055406); counting them once here
+    # instead of as edge, gap and duration problems keeps a real signal with one edge event clean (TOI-2298.01)
+    reliable = [e for e in dip if not (e.get("near_gap") or (e.get("dumps_within_0p5d") or 0) > 0
+                                       or (e.get("sector_edge_d") is not None and e["sector_edge_d"] < 1.0))]
+    if len(dip) >= 2 and len(reliable) < 2:
+        fl.append("FEW_RELIABLE"); notes["reliable_events"] = f"{len(reliable)}/{len(dip)}"
+    t14s = [e["t14"] for e in reliable if e.get("t14") and (e.get("box_snr") or 0) >= 3]
+    if len(t14s) >= 2 and max(t14s) / min(t14s) > 1.8:
+        fl.append("DURATION_SPREAD"); notes["t14_event_h"] = [round(x * 24, 1) for x in t14s]
     gaps = sum(bool(e.get("near_gap")) or (e.get("dumps_within_0p5d") or 0) > 0 for e in dip)
     if dip and gaps >= 2 and gaps >= len(dip) / 2: fl.append("GAPS")
     notes["gap_events"] = f"{gaps}/{len(dip)}"
@@ -257,6 +285,8 @@ def main():
             if st != "cached" or done % 50 == 0: print(f"[{done}/{len(jobs)}] TIC {tic}: {st}", flush=True)
     contr = tic_contamination(list(jobs), os.path.join(a.outroot, "tic_contratio.json"))
     tois = known_tois(os.path.join(a.outroot, "exofop_toi.csv"))
+    crowd_path = os.path.join(a.outroot, "crowdsap.json")
+    if os.path.exists(crowd_path): CROWD_CACHE.update(json.load(open(crowd_path)))
     for c in cands:
         t = c["tic"]
         if t in rows: continue
@@ -272,6 +302,7 @@ def main():
                note="Experimentell. Warnzeichen sind Prüfhinweise, keine Urteile; fehlende Daten erzeugen kein Warnzeichen.",
                rules=dict(hard=HARD, soft=SOFT), candidates=sorted(rows.values(), key=lambda r: -(r.get("evidence") or 0)))
     json.dump(out, open(os.path.join(a.outroot, "summary.json"), "w"), indent=1, ensure_ascii=False)
+    json.dump(CROWD_CACHE, open(crowd_path, "w"))
     counts = {}
     for r in rows.values(): counts[r["status"]] = counts.get(r["status"], 0) + 1
     print("status counts:", counts)
