@@ -1,3 +1,4 @@
+import { renderAdminConcept } from './adminConcept.js';
 import { renderAdminLongSmall } from './adminLongSmall.js';
 import { renderAdminBatchVet } from './adminBatchVet.js';
 import { renderAdminRvArchive } from './adminRvArchive.js';
@@ -54,6 +55,7 @@ export function renderAdmin() {
     els.adminLoginHint.textContent = t("admin_login_hint");
     return;
   }
+  renderAdminConcept();
   renderAdminLongSmall();
   renderAdminBatchVet();
   renderAdminRvArchive();
