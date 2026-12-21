@@ -9,7 +9,7 @@ import { els, data, loadData, loadCandidateDetails, points2d, DASHBOARD_UI_VERSI
 import { renderCurveFilterCounts, curveMatchesFilter, curveForCandidate } from './components/lightcurveView.js';
 import { renderManualTiles, toggleManualTile } from './components/manualTilesView.js';
 import { selectTierTab, loadPrevetting, renderTierList } from './components/tierList.js';
-import { loadReferenceCandidates } from './components/completedPlanets.js';
+import { loadReferenceCandidates, renderReferenceCandidates } from './components/completedPlanets.js';
 import { setToiCrossmatch } from './logic/toiCrossmatch.js';
 import { handleAdminLongSmallClick } from './components/adminLongSmall.js';
 import { handleAdminBatchVetClick } from './components/adminBatchVet.js';
@@ -1817,7 +1817,7 @@ setInterval(() => {
 loadManualTiles().then(() => { renderManualTiles(); renderTable(); renderSelected(); });
 loadReferenceCandidates().then(() => renderTierList());
 fetch(`./toi-crossmatch.json?v=${Date.now()}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-  .then((data) => { setToiCrossmatch(data); renderTable(); });
+  .then((data) => { setToiCrossmatch(data); renderTable(); renderReferenceCandidates(); });
 loadPrevetting();
 
 document.addEventListener("click", (event) => {

@@ -146,10 +146,10 @@ def apply(rows):
         if r["action"] != "FP_ARCHIV" or (r["tic"], round(r["ourPeriod"], 3)) in known:
             continue
         v["verdicts"].append(dict(tic=r["tic"], periodDays=r["ourPeriod"], verdict="FALSE_POSITIVE", cause="TOI_FALSE_POSITIVE",
-            decidedAt=datetime.now(timezone.utc).date().isoformat(), decidedBy="Projektprüfung",
-            textDe=f"Eigene Prüfung des Projektinhabers: kein Planet. Unser Signal ist TOI-{r['toi']}, den das TESS-Team als Fehlalarm einstuft ({r['disposition']}).",
-            textEn=f"Own review by the project owner: not a planet. Our signal is TOI-{r['toi']}, which the TESS team classifies as a false alarm ({r['disposition']}).",
-            textFr=f"Vérification propre du responsable du projet : pas une planète. Notre signal est TOI-{r['toi']}, que l’équipe TESS classe comme fausse alerte ({r['disposition']}).",
+            decidedAt=datetime.now(timezone.utc).date().isoformat(), decidedBy="TESS-Team (TOI-Einstufung)",
+            textDe=f"Einstufung übernommen, nicht selbst geprüft: kein Planet. Unser Signal ist TOI-{r['toi']}, den das TESS-Team als Fehlalarm einstuft ({r['disposition']}).",
+            textEn=f"Classification taken over, not checked by us: not a planet. Our signal is TOI-{r['toi']}, which the TESS team classifies as a false alarm ({r['disposition']}).",
+            textFr=f"Classification reprise, non vérifiée par nous : pas une planète. Notre signal est TOI-{r['toi']}, que l’équipe TESS classe comme fausse alerte ({r['disposition']}).",
             evidence=dict(source="special/catalogue/toi_crossmatch.json", toi=r["toi"], disposition=r["disposition"], relation=r["relation"], detail=r["detail"])))
         fp += 1
     open(VERDICTS, "w").write(json.dumps(v, indent=1, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""))

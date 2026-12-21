@@ -1,4 +1,4 @@
-import { setToiCrossmatch, toiOf, toiBadge } from '../src/logic/toiCrossmatch.js';
+import { setToiCrossmatch, toiOf, toiBadge, provenanceOf } from '../src/logic/toiCrossmatch.js';
 
 describe("TOI crossmatch badge", () => {
   afterEach(() => setToiCrossmatch({}));
@@ -15,5 +15,28 @@ describe("TOI crossmatch badge", () => {
     const badge = toiBadge({ tic: 233633993 });
     expect(badge.other).toBe(false);
     expect(badge.title).toContain("0.4 h");
+  });
+});
+
+describe("reference period provenance", () => {
+  afterEach(() => setToiCrossmatch({}));
+
+  it("says whether the period is our own or from ExoFOP", () => {
+    setToiCrossmatch({
+      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "Einzeltransit des TOI auf unserer Ephemeride, 0.4 h" },
+      "1": { toi: "1.01", disposition: "CP", relation: "SAME", detail: "gleiche Periode, 0.2 h" },
+      "2": { toi: "2.01", disposition: "CP", relation: "SAME", detail: "Faktor 3, 0.0 h" },
+      "3": { toi: "3.01", disposition: "PC", relation: "ANCHORED", detail: "0.5 h" },
+      "4": { toi: "4.01", disposition: "CP", relation: "OTHER" },
+    });
+    expect(provenanceOf(123664207)).toMatchObject({ own: true });
+    expect(provenanceOf(123664207).text).toContain("Einzeltransit");
+    expect(provenanceOf(1)).toMatchObject({ own: true });
+    expect(provenanceOf(2)).toMatchObject({ own: false });
+    expect(provenanceOf(2).text).toContain("ExoFOP");
+    expect(provenanceOf(3)).toMatchObject({ own: false });
+    expect(provenanceOf(3).text).toContain("Periode von ExoFOP");
+    expect(provenanceOf(4)).toBeNull();
+    expect(provenanceOf(999)).toBeNull();
   });
 });
