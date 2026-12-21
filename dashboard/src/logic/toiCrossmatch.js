@@ -40,6 +40,15 @@ export function provenanceOf(tic) {
   return null;
 }
 
+// Evidence shown on a reference card: our evidence belongs to our own period, so it is shown only where the card shows
+// that period. With an ExoFOP period (ours wrong or an alias) or an archived own signal it is "–".
+export function referenceEvidence(tic, candidate = {}) {
+  const source = provenanceOf(tic);
+  if (source && !source.own) return "–";
+  if (candidate.evidenceScore == null || candidate.investigationStatus === "COMPLETED_FALSE_POSITIVE") return "–";
+  return Number(candidate.evidenceScore).toFixed(0);
+}
+
 // badge text "TOI-1683.01 · CP" and a tooltip with the relation to our signal
 export function toiBadge(candidate) {
   const m = toiOf(candidate);

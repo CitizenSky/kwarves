@@ -2,14 +2,14 @@ import { data } from '../dataLoader.js';
 import { archivedFalsePositives, completedPlanets } from '../logic/candidateLifecycle.js';
 import { tr } from '../i18n.js';
 import { setReferenceTics } from '../logic/tierPlacement.js';
-import { provenanceOf } from '../logic/toiCrossmatch.js';
+import { provenanceOf, referenceEvidence } from '../logic/toiCrossmatch.js';
 const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function renderCompletedPlanets() {
   const body = document.getElementById('completedPlanetRows');
   if (!body) return;
   const rows = completedPlanets(data.candidates || [], document.getElementById('globalSearch')?.value || '');
   document.getElementById('completedPlanetCount').textContent = rows.length;
-  body.innerHTML = rows.map((c) => `<tr><td><button class="small-button" data-tic="${Number(c.tic)}" type="button">${escape((c.cataloguePlanetNames || []).join(', ') || `TIC ${c.tic}`)}</button><br><small>TIC ${Number(c.tic)}</small></td><td><span class="pill darkgreen">100 · ${tr('abgeschlossen', 'closed', 'clôturé')}</span></td><td>${Number(c.period).toFixed(4)} d</td></tr>`).join('') || `<tr><td colspan="3">${tr('Keine passenden abgeschlossenen Planeten.', 'No matching closed planets.', 'Aucune planète clôturée correspondante.')}</td></tr>`;
+  body.innerHTML = rows.map((c) => `<tr><td><button class="small-button" data-tic="${Number(c.tic)}" type="button">${escape((c.cataloguePlanetNames || []).join(', ') || `TIC ${c.tic}`)}</button><br><small>TIC ${Number(c.tic)}</small></td><td><span class="pill darkgreen">${tr('bestätigt laut NASA-Exoplanetenarchiv', 'confirmed per NASA Exoplanet Archive', 'confirmé selon le NASA Exoplanet Archive')}</span></td><td>${Number(c.period).toFixed(4)} d</td></tr>`).join('') || `<tr><td colspan="3">${tr('Keine passenden abgeschlossenen Planeten.', 'No matching closed planets.', 'Aucune planète clôturée correspondante.')}</td></tr>`;
 }
 
 const CAUSE = {
@@ -53,9 +53,9 @@ export function renderReferenceCandidates() {
   body.innerHTML = references.map((r) => {
     const c = byTic.get(Number(r.tic)) || {};
     // our own signal of the star may be archived (e.g. a wrong period); then its evidence says nothing about the reference
-    const evidence = c.evidenceScore != null && c.investigationStatus !== 'COMPLETED_FALSE_POSITIVE' ? Number(c.evidenceScore).toFixed(0) : '–';
-    const period = r.periodDays ?? (c.period ? c.signalPeriodDays ?? c.period : null);
     const source = provenanceOf(r.tic);
+    const evidence = referenceEvidence(r.tic, c);
+    const period = r.periodDays ?? (c.period ? c.signalPeriodDays ?? c.period : null);
     const sourceLine = source ? `<br><small class="reference-source ${source.own ? 'own' : 'exofop'}">${escape(source.text)}</small>` : '';
     return `<tr><td><button class="small-button" data-select-tic="${Number(r.tic)}" type="button">${escape(r.name)}</button><br><small>TIC ${Number(r.tic)} · <a href="${escape(r.link)}" target="_blank" rel="noopener noreferrer">ExoFOP</a></small></td>
       <td><span class="reference-badge">${escape(tr(...r.status))} · E ${evidence}</span></td>

@@ -1436,3 +1436,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
     Status bleibt Fehlalarm. Gleiche Vorlage in `toi_crossmatch.py`, Übersetzung in `pipelineText.js`.
 - **Geprüft:** neuer Test in `toiCrossmatch.test.js`; `test_manual_verdicts`, `test_validation_cases` bestanden.
   Die Dashboard-Tests, die die veröffentlichten Daten brauchen, laufen in der nächsten Etappe.
+
+## 2026-12-21 · Eigene und fremde Ergebnisse überall getrennt (Teil 2)
+
+- **Auftrag Koni:** „es muss alles sauber getrennt werden“.
+- **Referenzkarten:** Unsere Evidenz gehört zu unserer eigenen Periode. Wo die Karte eine ExoFOP-Periode zeigt (unsere
+  Periode falsch oder ein Vielfaches), steht jetzt „E –“ (`referenceEvidence` in `toiCrossmatch.js`).
+- **Bestätigte Planeten:** Die Bestätigung stammt aus dem NASA-Exoplanetenarchiv, nicht aus unserer Evidenz.
+  - Archivtabelle: „bestätigt laut NASA-Exoplanetenarchiv“ statt „100 · abgeschlossen“.
+  - Kandidatenkarte: „Bestätigung aus dem Katalog, nicht durch unser Projekt“.
+  - Farblegende: „Dunkelgrün · bestätigt laut Katalog / abgeschlossen“.
+  - Hinweistext der Liste (DE/EN/FR) erklärt die Herkunft.
+  - Der Evidenzwert 100 in den Daten bleibt unverändert (Produktion); nur die Anzeige trennt.
+- **Geprüft, schon getrennt:** Katalogfeld der Kandidatenkarte („Kein neuer Bestätigungsnachweis“), Katalog-FP
+  („Im Katalog als Fehlalarm geführt“), TOI-Abzeichen, Aufnahmen in der HZ-Methodenstufe (Notiz nennt ExoFOP).
+- **Tests:** neuer Test für `referenceEvidence`.

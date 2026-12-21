@@ -1,4 +1,4 @@
-import { setToiCrossmatch, toiOf, toiBadge, provenanceOf } from '../src/logic/toiCrossmatch.js';
+import { setToiCrossmatch, toiOf, toiBadge, provenanceOf, referenceEvidence } from '../src/logic/toiCrossmatch.js';
 
 describe("TOI crossmatch badge", () => {
   afterEach(() => setToiCrossmatch({}));
@@ -38,5 +38,20 @@ describe("reference period provenance", () => {
     expect(provenanceOf(3).text).toContain("Periode von ExoFOP");
     expect(provenanceOf(4)).toBeNull();
     expect(provenanceOf(999)).toBeNull();
+  });
+});
+
+describe("reference evidence", () => {
+  afterEach(() => setToiCrossmatch({}));
+
+  it("shows our evidence only next to our own period", () => {
+    setToiCrossmatch({
+      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.4 h" },
+      "3": { toi: "3.01", disposition: "PC", relation: "ANCHORED", detail: "0.5 h" },
+    });
+    expect(referenceEvidence(123664207, { evidenceScore: 61.4 })).toBe("61");
+    expect(referenceEvidence(3, { evidenceScore: 55 })).toBe("–");
+    expect(referenceEvidence(123664207, { evidenceScore: 70, investigationStatus: "COMPLETED_FALSE_POSITIVE" })).toBe("–");
+    expect(referenceEvidence(5, {})).toBe("–");
   });
 });

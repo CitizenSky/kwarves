@@ -500,8 +500,8 @@ export function renderSelected() {
   state.activeCandidateId = candidate.tic;
   if (candidate.investigationStatus === 'COMPLETED_CONFIRMED') {
     if (els.selectedCardTitle) els.selectedCardTitle.textContent = `TIC ${candidate.tic} · ${tr("bestätigt", "confirmed", "confirmé")}`;
-    if (els.selectedCardTic) els.selectedCardTic.textContent = tr('100 Evidenz · abgeschlossen', '100 evidence · closed', '100 de preuve · clôturé');
-    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">${tr("Bestätigt · abgeschlossen", "Confirmed · closed", "Confirmé · clôturé")}</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
+    if (els.selectedCardTic) els.selectedCardTic.textContent = tr('Bestätigung aus dem Katalog, nicht durch unser Projekt', 'Confirmation from the catalogue, not by our project', 'Confirmation issue du catalogue, pas de notre projet');
+    if (els.selectedCard) els.selectedCard.innerHTML = `<span class="pill darkgreen">${tr("Bestätigt laut NASA-Exoplanetenarchiv · abgeschlossen", "Confirmed per NASA Exoplanet Archive · closed", "Confirmé selon le NASA Exoplanet Archive · clôturé")}</span>${renderCatalogueStatus(candidate)}${renderNativeReview(candidate)}`;
     return;
   }
   if (candidate.investigationStatus === 'COMPLETED_FALSE_POSITIVE') {
