@@ -356,7 +356,7 @@ export function setupGlobalAnalytics() {
 
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
+  script.src = "./vendor/goatcounter-count-2.7.0.js"; // self-hosted copy, see vendor/README.md
   script.setAttribute("data-goatcounter", cfg.endpoint);
   script.setAttribute("data-kwarves-global-analytics", "goatcounter");
   script.setAttribute("data-goatcounter-settings", JSON.stringify({ allow_local: cfg.allowLocalhost }));

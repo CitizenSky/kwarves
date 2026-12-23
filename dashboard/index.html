@@ -13,13 +13,13 @@
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon-Clkh-SoA.svg" />
     <link rel="shortcut icon" href="./assets/favicon-Clkh-SoA.svg" />
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="./vendor/lucide-1.96.0.min.js"></script>
+    <script src="./vendor/three-0.160.0.min.js"></script>
+    <script src="./vendor/chart-4.4.7.umd.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/main-DlEHzO-8.js"></script>
+    <script type="module" crossorigin src="./assets/main-BEIdhmQ9.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/adminAuth-iy-laXqs.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CEnx6Ig0.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-Dk05_Fay.css">
   </head>
   <body>
     <div id="dataStatus" style="position:fixed;bottom:8px;right:8px;padding:4px 10px;border-radius:4px;font-size:12px;z-index:9999;background:#ffeaa7;color:#2d3436;">Lade Daten…</div>
@@ -40,8 +40,12 @@
             <i data-lucide="table-2"></i>
             <span>Kandidaten</span>
           </button>
-          <button type="button" title="Analyse" data-nav-target="treePanel">
+          <button type="button" title="Suche" data-nav-search>
             <i data-lucide="search"></i>
+            <span>Suche</span>
+          </button>
+          <button type="button" title="Analyse" data-nav-target="treePanel">
+            <i data-lucide="network"></i>
             <span>Analyse</span>
           </button>
           <button type="button" title="TESS" data-nav-target="tessPanel">
@@ -105,6 +109,16 @@
             </div>
             <span class="date" id="dashboardDateLabel">Heute</span>
           </div>
+          <!-- B) Short project introduction (texts in staticText.js, intro_*) -->
+          <section class="project-intro" aria-labelledby="introTitle">
+            <h2 id="introTitle" data-i18n="intro_title">Worum es geht</h2>
+            <p class="project-intro-wip" role="note" data-i18n="intro_wip">Diese Seite ist im Aufbau – mit Änderungen ist zu rechnen.</p>
+            <div class="project-intro-grid">
+              <div><h3 data-i18n="intro_what_head">Das Projekt</h3><p data-i18n="intro_what">Unabhängiges Privatprojekt: Suche nach Planeten um nahe Sterne, vor allem K-Zwerge, in öffentlichen Daten.</p></div>
+              <div><h3 data-i18n="intro_how_head">Methoden</h3><p data-i18n="intro_how">Transits in TESS-Lichtkurven (auch Einzeltransits), Sternwackeln aus Gaia- und Hipparcos-Astrometrie, Radialgeschwindigkeiten aus öffentlichen Archiven (HARPS, ESPRESSO). Jedes Signal wird geprüft und erhält eine Evidenz von 0 bis 100.</p></div>
+              <div><h3 data-i18n="intro_goal_head">Das Ziel</h3><p data-i18n="intro_goal">Kleine Planeten in der habitablen Zone finden und gute Kandidaten für die Nachbeobachtung vorbereiten, voll automatisiert von neuen Daten bis zur Bewertung. Kandidaten sind keine bestätigten Planeten.</p></div>
+            </div>
+          </section>
           <div class="mobile-overview-mount" id="mobileOverviewMount" hidden></div>
 
           <!-- C) 2x2 Quad Layout -->
@@ -184,27 +198,41 @@
             <div class="quad-cell">
               <!-- KPIs -->
               <div class="kpis" aria-label="Kennzahlen">
-                <article class="card">
-                  <p class="big-number" id="kpiTotal">...</p>
-                  <span class="metric-line">Kandidaten</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiGreen">...</p>
-                  <span class="metric-line">SPC</span>
-                  <span class="kpi-note" id="kpiGreenNote"></span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiYellow">...</p>
-                  <span class="metric-line">Recheck</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiSpcPrep">...</p>
-                  <span class="metric-line">SPC Prep</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiViolet">...</p>
-                  <span class="metric-line">echte HZ</span>
-                </article>
+                <!-- tier list in place of the KPI tiles (components/tierList.js): one tab per tile, Top 20 per tab in tiers S–D -->
+                <section class="tier-list" aria-label="Tier-Liste">
+                  <div class="tier-tabs" role="tablist">
+                    <div class="tier-tab-group">
+                      <span class="tier-tab-group-label" data-i18n="tier_group_pipeline">Prüfstand (Pipeline)</span>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="total" aria-selected="false">
+                        <strong id="kpiTotal">...</strong>
+                        <span class="metric-line">Alle Kandidaten</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="yellow" aria-selected="false">
+                        <strong id="kpiYellow">...</strong>
+                        <span class="metric-line">Nachprüfung nötig</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="spcPrep" aria-selected="false">
+                        <strong id="kpiSpcPrep">...</strong>
+                        <span class="metric-line">Vor Nachbeobachtung</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="green" aria-selected="false">
+                        <strong id="kpiGreen">...</strong>
+                        <span class="metric-line">Alle Prüfungen bestanden</span>
+                        <span class="kpi-note" id="kpiGreenNote"></span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="violet" aria-selected="false">
+                        <strong id="kpiViolet">...</strong>
+                        <span class="metric-line">in der HZ (Periode oft unsicher)</span>
+                      </button>
+                    </div>
+                    <!-- four own tiles of the project owner (logic/manualTiles.js) as tabs, filled by components/tierList.js -->
+                    <div class="tier-tab-group">
+                      <span class="tier-tab-group-label" data-i18n="tier_group_own">Eigene Markierung</span>
+                      <div class="tier-tabs-manual" id="manualTiles"></div>
+                    </div>
+                  </div>
+                  <div class="tier-board" id="tierBoard" role="tabpanel"></div>
+                </section>
                 <button class="card kpi-archive" type="button" id="kpiArchiveCard" aria-controls="completedPlanetsArchive" aria-expanded="false">
                   <p class="big-number" id="kpiArchive">...</p>
                   <span class="metric-line">Bestätigt (Archiv)</span>
@@ -212,8 +240,14 @@
                 </button>
                   <details class="completed-archive kpi-archive-list" id="completedPlanetsArchive">
                     <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
-                    <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
+                    <p class="mini" data-i18n="completed_note">Planeten, die laut NASA-Exoplanetenarchiv bestätigt sind und deren Signal unsere Suche wiedergefunden hat. Die Bestätigung stammt aus der Fachliteratur, nicht aus unserer Evidenz. Dunkelgrün · keine weiteren Kandidaten-Prüfläufe; in der Sternkarte bleiben sie sichtbar.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                    <!-- sub-category: reference candidates chosen by the owner, not confirmed (components/completedPlanets.js) -->
+                    <details class="reference-details">
+                    <summary class="reference-title"><span data-i18n="reference_title">Referenz – bekannte TOIs (Planeten und Kandidaten)</span> (<span id="referenceCount">0</span>)</summary>
+                    <p class="mini" data-i18n="reference_note">Sterne, deren Signal ein bekanntes TESS-Objekt (TOI) ist: bestätigte Planeten und Kandidaten. Bei jedem steht, was unsere eigene Suche gefunden hat: die Periode selbst oder nur ein Transit (dann stammt die Periode von ExoFOP). Die Einstufung als Planet oder Kandidat stammt vom TESS-Team. Sie dienen als Vergleich und stehen nicht in der Tier-Liste, die nur neue Signale zeigt. Kandidaten sind keine bestätigten Planeten.</p>
+                    <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="referenceRows"></tbody></table></div>
+                    </details>
                   </details>
                 <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard" aria-controls="falsePositiveArchive" aria-expanded="false">
                   <p class="big-number" id="kpiFpArchive">...</p>
@@ -225,8 +259,6 @@
                     <p class="mini" data-i18n="fp_archive_note">0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="fp_archive_th_reason">Begründung</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="falsePositiveRows"></tbody></table></div>
                   </details>
-                <!-- four own tiles of the project owner (logic/manualTiles.js), filled by components/manualTilesView.js -->
-                <div class="manual-tiles" id="manualTiles"></div>
               </div>
               <div class="selected-card-section" id="selectedCardSection">
                 <div class="selected-card-head">
@@ -268,7 +300,7 @@
                 <div class="panel-header">
                   <div>
                     <h2>2D/3D Sternkarte</h2>
-                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
+                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
                   </div>
                   <div class="map-header-actions">
                     <div class="map-header-group">
@@ -289,6 +321,10 @@
                       <div class="map-frame mode-2d" id="mapFrame">
                         <canvas id="starMap2d" aria-label="2D Sternkarte"></canvas>
                         <div id="map3d" aria-label="3D Sternkarte"></div>
+                        <div id="stellarDistanceScale" style="position:absolute;left:14px;bottom:14px;pointer-events:none;color:#fff;background:#0c1416;padding:4px 8px;font-size:12px">
+                          <span></span>
+                          <span aria-hidden="true" style="display:block;height:5px;border:solid currentColor;border-width:0 1px 2px"></span>
+                        </div>
                         <div class="map-zoom-controls" aria-label="Sternkarte Zoom">
                           <button type="button" title="Herauszoomen" data-map-zoom="out">
                             <i data-lucide="minus"></i>
@@ -317,7 +353,7 @@
                     </div>
                     <div class="map-side">
                       <div class="notice">
-                        Vereinfachte Sternkarten-Planungsansicht. Positionen, Winkel und Abstände sind symbolisch und nicht astronomisch maßstabsgetreu.
+                        Sonnensystem im Ursprung. Die 2D-Karte zeigt die XZ-Projektion. Räumliche Abstände berücksichtigen auch die ausgeblendete Y-Koordinate.
                       </div>
                       <div class="map-status">
                         <strong id="mapSelectedTic">-</strong>
@@ -572,6 +608,16 @@
               </div>
 
               <div class="admin-hidden" id="adminStatsWrap">
+                <!-- admin test view: concept for combining several missions (components/adminConcept.js) -->
+                <section class="admin-long-small" id="adminConcept"></section>
+                <!-- admin test view: long-period small candidates after Venner et al. 2026 (components/adminLongSmall.js) -->
+                <section class="admin-long-small" id="adminLongSmall"></section>
+                <!-- admin test view: automatic pre-vetting of all HZ candidates (components/adminBatchVet.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminBatchVet"></section>
+                <!-- admin test view: public archive radial velocities (components/adminRvArchive.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminRvArchive"></section>
+                <!-- admin test view: PLATO target list for small HZ planets (components/adminPlatoTargets.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminPlatoTargets"></section>
                 <div class="admin-toolbar">
                   <button class="small-button" type="button" id="adminToggleSelfFilter">
                     <i data-lucide="user-x"></i>
@@ -705,9 +751,15 @@
                   <p>Bei Verbesserungen, Ideen oder Hinweisen gern per E-Mail melden oder einen Kommentar hinterlassen.</p>
                 </article>
                 <article class="docs-legal-card" id="privacySection">
-                  <h3>Privacy</h3>
-                  <p>Diese Webseite nutzt ein Dashboard mit lokalen Browser-Statistiken und optional externer Reichweitenmessung.</p>
-                  <p>Analysedaten dienen nur der Projektverbesserung und ersetzen keine wissenschaftliche Publikation.</p>
+                  <h3>Datenschutz</h3>
+                  <p>Stand: 23. Dezember 2026. Der Code dieser Seite setzt keine Cookies und zeigt keine Werbung. Skripte und Schriften werden nicht von fremden Servern geladen.</p>
+                  <p><strong>Verantwortlicher und Kontakt</strong><br />Konrad Gottschalk, <a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
+                  <p><strong>Hosting bei GitHub Pages</strong><br />Die Seite liegt bei GitHub. Beim Aufruf erhält GitHub technisch bedingt Ihre IP-Adresse und speichert sie nach eigenen Angaben aus Sicherheitsgründen. Eine genaue Speicherdauer nennt GitHub dafür nicht. Dabei können Daten in die USA gelangen. GitHub stützt sich dafür nach eigenen Angaben auf das EU-U.S. Data Privacy Framework und auf Standardvertragsklauseln. Zweck ist die sichere Bereitstellung der Seite. Rechtsgrundlage: Art. 6 Abs. 1 Buchst. f DSGVO. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a></p>
+                  <p><strong>Besucherzählung mit GoatCounter</strong><br />Damit ich sehe, wie oft die Seite genutzt wird, sendet Ihr Browser beim Laden an GoatCounter: Adresse und Titel der Seite (auch die Nummer eines verlinkten Kandidaten), die zuvor besuchte Seite, die Bildschirmbreite und ob ein automatischer Zugriff vermutet wird. Aus der Verbindung leitet GoatCounter Browser, Betriebssystem, Sprache und Land ab. Die IP-Adresse speichert GoatCounter nach eigenen Angaben nicht. Um doppelte Aufrufe zu erkennen, bleibt sie zusammen mit der Browserkennung bis zu 8 Stunden im Arbeitsspeicher. Betreiber ist Martin Tournoij in Irland, die Server stehen in Deutschland und Finnland. Die zusammengefassten Zahlen bleiben gespeichert, bis ich sie oder das Konto lösche. Rechtsgrundlage: Art. 6 Abs. 1 Buchst. f DSGVO, mein Interesse ist eine einfache Reichweitenmessung. <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei GoatCounter</a></p>
+                  <p><strong>Zählung abschalten</strong><br /><a href="index.html?stats=toggle#toggle-goatcounter">Zählung in diesem Browser aus- oder einschalten</a>. Dafür wird ein Eintrag in Ihrem Browser gespeichert. Jedes erneute Laden dieses Links schaltet um.</p>
+                  <p><strong>Kontakt per E-Mail</strong><br />Wenn Sie mir schreiben, verarbeite ich Ihre Adresse und Ihre Nachricht, um zu antworten. Das Postfach liegt bei Google (Gmail). Ich lösche die Nachrichten, wenn sie nicht mehr gebraucht werden und keine gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage: Art. 6 Abs. 1 Buchst. f DSGVO.</p>
+                  <p><strong>Speicherung in Ihrem Browser</strong><br />Die Seite merkt sich Ihre Sprache und welche Bereiche auf- oder zugeklappt sind. Außerdem führt sie eine lokale Statistik: Anzahl und Dauer Ihrer Besuche, letzter Besuch und das aus der Browsersprache abgeleitete Land. Diese Einträge werden nicht übertragen. Sie bleiben, bis Sie die Websitedaten im Browser löschen. Geöffnete Abschnitte der Kandidatenkarte werden nur gemerkt, bis Sie den Tab schließen. Dazu kommt ein leerer technischer Eintrag für die Verwaltung der Seite. Weitere Einträge entstehen nur beim Anmelden in den geschützten Bereichen. Rechtsgrundlage für die Einstellungen: § 25 Abs. 2 Nr. 2 TDDDG.</p>
+                  <p><strong>Ihre Rechte</strong><br />Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und, soweit anwendbar, Datenübertragbarkeit. <strong>Sie können der Verarbeitung nach Art. 6 Abs. 1 Buchst. f DSGVO aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.</strong> Eine E-Mail genügt. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel an Ihrem Wohnort. Sie müssen keine Daten angeben, und es gibt keine automatisierten Entscheidungen über Sie.</p>
                 </article>
               </div>
             </div>
@@ -968,3 +1020,4 @@
 
   </body>
 </html>
+
