@@ -1460,3 +1460,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Umsetzung:** neue Ansicht `dashboard/src/components/adminConcept.js` (DE/EN/FR), oben im Admin-Bereich. Nur Text,
   kein Einfluss auf Datenbank, Matrix oder Evidenz.
 - **Tests:** `dashboard/tests/adminConcept.test.js`.
+
+## 2026-12-23 · Werkzeug: Strukturscan für nicht öffentliche Daten
+
+- **Ziel (Vorgabe Koni):** Den Aufbau nicht öffentlicher Dateien beschreiben, ohne dass Messwerte den Mac verlassen.
+- **Umsetzung:** `werkzeuge/strukturscan.py`, eigenständig, nur lesend, von Hand gestartet.
+  - Der Bericht nennt Format, Größe, Zeilenzahl, Spaltennamen, Datentypen, Einheiten und den Anteil fehlender Werte.
+  - Er nennt keine Messwerte, Zellinhalte, FITS-Headerwerte, Pfade oder Dateinamen. `--namen-verbergen` ersetzt auch
+    Spalten-, Tabellen- und Einheitennamen durch Nummern.
+  - Das Script verschickt nichts. Der Bericht wird vor dem Weitergeben von Hand durchgelesen.
+- **Geprüft:** 20 erfundene Dateien mit versteckten Markern; keiner stand im Bericht, die Dateien blieben unverändert.
+- **Schutz:** `strukturbericht_*.txt` steht in `.gitignore`, damit kein Bericht ins öffentliche Repo gelangt.
+- **Aufruf:** `/Users/koni/miniforge3/envs/tess/bin/python werkzeuge/strukturscan.py /Pfad/zum/Ordner`
+- **Commit:** `Add strukturscan: describe data files without revealing values`.
