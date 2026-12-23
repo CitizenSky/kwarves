@@ -6,12 +6,14 @@ Start:
 
 Optionen:
     --kopfzeile auto|ja|nein   Hat die CSV/Excel-Tabelle eine Kopfzeile? (Standard: auto)
+    --pseudo                   Pseudostruktur zum Weitergeben: Namen ersetzt, Zahlen gerundet, Einheiten nur
+                               als Art. Die echten Namen stehen getrennt in zuordnung_VERTRAULICH_*.json.
     --namen-verbergen          Auch Spalten-, Tabellen- und Einheitennamen durch Nummern ersetzen
     --dateinamen               Echte Dateinamen zeigen (Standard: Datei_001.csv usw.)
     --ausgabe ORDNER           Wohin der Bericht geschrieben wird (Standard: aktueller Ordner)
 
 Im Bericht stehen: Format, Größe, Zeilenzahl, Spaltennamen, Datentypen, Einheiten, Anteil fehlender
-Werte. Nicht im Bericht: Messwerte, Texte aus Zellen, Minimum/Maximum, Werte aus FITS-Headern (Objekt,
+Werte und ob Zahlenspalten sortiert sind oder Lücken haben. Nicht im Bericht: Messwerte, Texte aus Zellen, Minimum/Maximum, Werte aus FITS-Headern (Objekt,
 Datum, Beobachter), Kommentare, Pfade und Texte von Fehlermeldungen.
 
 Das Script öffnet Dateien nur lesend, sperrt Netzwerkzugriffe in Python und verschickt nichts.
@@ -44,6 +46,9 @@ KNOWN_EXT = (CSV_EXT | FITS_EXT | HDF_EXT | SQLITE_EXT | EXCEL_EXT |
               '.pickle', '.pt', '.pdf', '.png', '.jpg', '.md', '.xls', '.mat', '.sav', '.root', '.py'})
 
 HIDE_NAMES = False
+PSEUDO = False
+mapping = {}    # nur lokal: Pseudonym -> echter Name (und Einheit)
+pseudonyms = {}
 masked = 0
 
 
@@ -61,10 +66,85 @@ def looks_like_value(text):
     return bool(re.search(r'\d{5,}|@|\d{1,4}[-./]\d{1,2}[-./]\d{1,4}|\d+[.,]\d+', text))
 
 
+def pseudonym(kind, text):
+    """Gleicher echter Name ergibt überall dasselbe Pseudonym, so bleibt der Zusammenhang erkennbar."""
+    if (kind, text) not in pseudonyms:
+        n, letters = sum(1 for k, _ in pseudonyms if k == kind) + 1, ''
+        while n:
+            n, rest = divmod(n - 1, 26)
+            letters = chr(97 + rest) + letters
+        pseudonyms[kind, text] = kind + '_' + letters
+        mapping[kind + '_' + letters] = {'name': text}
+    return pseudonyms[kind, text]
+
+
+def simple_type(text):
+    """Grober Datentyp: genaue Formate (z. B. FITS 10A) können eine Datei wiedererkennbar machen."""
+    t = text.lower()
+    if t.startswith('fits '):
+        code = re.sub(r'[^A-Z]', '', text[5:].split('(')[0])[:1]
+        return {'A': 'Text', 'L': 'Ja/Nein', 'X': 'Bits', 'P': 'Liste', 'Q': 'Liste', 'D': 'Kommazahl',
+                'E': 'Kommazahl', 'F': 'Kommazahl', 'C': 'komplexe Zahl', 'M': 'komplexe Zahl'}.get(code, 'Ganzzahl')
+    if t.startswith('bild/array'):
+        return 'Array, ' + ('Kommazahl' if '-' in t else 'Ganzzahl')
+    if re.match(r'^[iu]\d+$', t) or 'int' in t:
+        return 'Ganzzahl'
+    if re.match(r'^f\d+$', t) or re.search('real|float|double|decimal|numeric', t):
+        return 'Kommazahl'
+    if re.match(r'^[osuv]\d+$', t) or re.search('text|char|string|utf', t):
+        return 'Text'
+    if re.search('date|time', t):
+        return 'Datum'
+    if 'bool' in t or t == 'b8':
+        return 'Ja/Nein'
+    return 'anderer Typ'
+
+
+UNIT_KINDS = [('Zeit', 's|sec|second|seconds|ms|us|ns|min|h|hr|d|day|days|yr|jd|bjd|mjd|btjd'),
+              ('Energie', 'ev|kev|mev|gev|erg|j'), ('Zählrate', r'(ct|cts|count|counts|ph|photon|photons)([/ ].*)?|e-?/s'),
+              ('Fluss', r'(erg|w|jy|mjy|ujy).*[/ ].*|jy|mjy|ujy|electron.*'), ('Helligkeit', 'mag|mmag'),
+              ('Winkel', 'deg|rad|arcsec|arcmin|mas|uas'), ('Länge', 'm|cm|mm|um|nm|angstrom|km|au|pc|kpc|pixel|pix'),
+              ('Frequenz', 'hz|khz|mhz|ghz'), ('Temperatur', 'k|degc')]
+
+
+def unit_kind(text):
+    for kind, pattern in UNIT_KINDS:
+        if re.match('^(%s)$' % pattern, text.strip().lower()):
+            return kind
+    return 'andere'
+
+
+def rounded(n):
+    """Auf eine geltende Ziffer: 22.300.000 wird 20.000.000."""
+    return n if n < 10 else round(n, 1 - len(str(int(n))))
+
+
+def order_of(values):
+    """Ist eine Zahlenspalte sortiert, gleichmäßig abgetastet, mit Lücken? Ohne Zahlenangabe."""
+    values = [v for v in values if v == v and abs(v) != float('inf')]
+    if len(values) < 10:
+        return None
+    steps = [b - a for a, b in zip(values, values[1:])]
+    if min(steps) < 0 or max(steps) == 0:
+        return None
+    middle = sorted(steps)[len(steps) // 2]
+    if middle <= 0:
+        return 'aufsteigend'
+    if max(steps) > 5 * middle:
+        return 'aufsteigend, mit Lücken'
+    even = sum(1 for x in steps if abs(x - middle) <= 0.01 * middle) >= 0.95 * len(steps)
+    return 'aufsteigend, ' + ('gleichmäßige' if even else 'ungleichmäßige') + ' Abstände'
+
+
 def name(text, fallback):
     """Namen nur ausgeben, wenn sie wie Namen aussehen und nicht wie Daten."""
     global masked
     text = str(text).strip()
+    if PSEUDO:
+        if fallback == 'Typ':
+            return simple_type(text)
+        kind = 'spalte' if fallback.startswith('Spalte') else 'feld' if fallback.startswith('Schlüssel') else 'tabelle'
+        return pseudonym(kind, text)
     if HIDE_NAMES:
         return fallback
     if SAFE_NAME.match(text) and not looks_like_value(text):
@@ -81,6 +161,8 @@ def unit(text):
     text = str(text).strip()
     if not text:
         return None
+    if PSEUDO:
+        return text
     ok = len(text) <= 24 and re.match(r"^[A-Za-zµμÅ°%0-9 ./*^()\-+']+$", text) and not re.search(r'\d{3,}', text)
     return text if ok else 'verborgen'
 
@@ -145,9 +227,10 @@ def table_info(rows, header_mode):
         cells = [r[i] if i < len(r) else '' for r in data]
         missing = sum(1 for c in cells if c.strip().lower() in MISSING)
         fallback = 'Spalte_%d' % (i + 1)
+        kind = merge_types(cell_type(c) for c in cells)
+        numbers = [float(c.replace(',', '.')) for c in cells if cell_type(c)] if kind in ('Ganzzahl', 'Kommazahl') else []
         columns.append({'name': name(first[i], fallback) if header and i < len(first) else fallback,
-                        'type': merge_types(cell_type(c) for c in cells),
-                        'missing': percent(missing, len(cells))})
+                        'type': kind, 'missing': percent(missing, len(cells)), 'order': order_of(numbers)})
     info = {'columns': columns}
     if note:
         info['note'] = note
@@ -223,6 +306,12 @@ def scan_excel(path, args):
 
 # ---------- Wissenschaftliche Formate ----------
 
+def array_order(array):
+    import numpy as np
+    array = np.asarray(array)
+    return order_of(array.astype(float).tolist()) if array.ndim == 1 and array.dtype.kind in 'iuf' else None
+
+
 def nan_share(array):
     import numpy as np
     array = np.asarray(array)
@@ -237,7 +326,7 @@ def scan_fits(path, _args):
     with fits.open(path, mode='readonly', memmap=path.suffix.lower() != '.gz') as hdus:
         for i, hdu in enumerate(hdus):
             part = {'title': name(hdu.name or 'PRIMARY', 'HDU_%d' % i),
-                    'keywords': sorted({name(k, 'KEY') for k in hdu.header if k and k not in ('COMMENT', 'HISTORY')})}
+                    'keywords': [] if PSEUDO else sorted({name(k, 'KEY') for k in hdu.header if k and k not in ('COMMENT', 'HISTORY')})}
             if isinstance(hdu, (fits.BinTableHDU, fits.TableHDU)) and not isinstance(hdu, fits.CompImageHDU):
                 part['rows'] = int(hdu.header.get('NAXIS2', 0))
                 part['columns'] = []
@@ -245,7 +334,8 @@ def scan_fits(path, _args):
                     entry = {'name': name(col.name, 'Spalte_%d' % j), 'type': 'FITS ' + str(col.format),
                              'unit': unit(col.unit)}
                     try:
-                        entry['missing'] = nan_share(hdu.data[col.name][:SAMPLE_ROWS])
+                        sample = hdu.data[col.name][:SAMPLE_ROWS]
+                        entry['missing'], entry['order'] = nan_share(sample), array_order(sample)
                     except Exception:
                         pass
                     part['columns'].append(entry)
@@ -273,12 +363,13 @@ def scan_hdf(path, _args):
                 part = {'title': full, 'shape': [int(x) for x in item.shape or ()], 'type': str(item.dtype.kind) +
                         str(8 * item.dtype.itemsize) if not item.dtype.names else 'Tabelle',
                         'unit': unit(item.attrs.get('units', item.attrs.get('unit'))),
-                        'keywords': sorted(name(a, 'Attribut') for a in item.attrs)}
+                        'keywords': [] if PSEUDO else sorted(name(a, 'Attribut') for a in item.attrs)}
                 if item.dtype.names:
                     part['columns'] = [{'name': name(n, 'Spalte_%d' % j), 'type': str(item.dtype[n].kind) +
                                         str(8 * item.dtype[n].itemsize)} for j, n in enumerate(item.dtype.names, 1)]
                 elif item.ndim == 1:
-                    part['missing'] = nan_share(item[:SAMPLE_ROWS])
+                    sample = item[:SAMPLE_ROWS]
+                    part['missing'], part['order'] = nan_share(sample), array_order(sample)
                 parts.append(part)
             elif depth < 8:
                 walk(item, full, depth + 1)
@@ -444,9 +535,30 @@ def signature(info):
     """Gleicher Aufbau trotz anderer Zeilenzahl, Form oder Lücken."""
     def strip(x):
         if isinstance(x, dict):
-            return {k: strip(v) for k, v in x.items() if k not in ('rows', 'missing', 'shape', 'comments')}
+            return {k: strip(v) for k, v in x.items() if k not in ('rows', 'missing', 'shape', 'comments', 'order')}
         return [strip(v) for v in x] if isinstance(x, (list, tuple)) else x
     return json.dumps(strip(info), sort_keys=True, ensure_ascii=False)
+
+
+def coarse(info):
+    """Pseudostruktur: Zahlen runden, Typen und Einheiten nur grob. Echte Einheiten gehen in die Zuordnung."""
+    if info.get('rows') is not None:
+        info['rows'] = rounded(info['rows'])
+    if info.get('shape'):
+        info['shape'] = [rounded(x) for x in info['shape']]
+    known = {'Text', 'Ganzzahl', 'Kommazahl', 'Datum', 'Ja/Nein', 'leer', 'Tabelle'}
+    for item in [info] + info.get('columns', []):
+        if item.get('type') and item['type'] not in known and not item['type'].startswith('gemischt'):
+            item['type'] = simple_type(item['type'])
+        if item.get('unit'):
+            label = item.get('name') or item.get('title', '')
+            real = mapping.setdefault(label, {}).setdefault('einheiten', [])
+            if item['unit'] not in real:
+                real.append(item['unit'])
+            item['unit'] = unit_kind(item['unit'])
+    for part in info.get('parts', []):
+        coarse(part)
+    return info
 
 
 def json_lines(shape, indent):
@@ -465,7 +577,7 @@ def part_lines(info, indent=''):
         out.append(indent + 'Kommentarzeilen: %s (Inhalt verborgen)' % number(info['comments']))
     if info.get('shape') is not None:
         out.append(indent + 'Form: ' + (' × '.join(number(x) for x in info['shape']) or 'leer'))
-    for key, label in (('type', 'Typ'), ('unit', 'Einheit'), ('missing', 'Fehlend'), ('note', 'Hinweis')):
+    for key, label in (('type', 'Typ'), ('unit', 'Einheit'), ('missing', 'Fehlend'), ('order', 'Reihenfolge'), ('note', 'Hinweis')):
         if info.get(key):
             out.append('%s%s: %s' % (indent, label, info[key]))
     if info.get('columns'):
@@ -473,6 +585,7 @@ def part_lines(info, indent=''):
         for c in info['columns']:
             extra = ['Einheit ' + c['unit']] if c.get('unit') else []
             extra += ['fehlend ' + c['missing']] if c.get('missing') else []
+            extra += [c['order']] if c.get('order') else []
             out.append('%s  - %s: %s' % (indent, c['name'], ', '.join([c['type']] + extra)))
     if info.get('keywords'):
         out.append(indent + 'Header-Schlüssel (nur Namen): ' + ', '.join(info['keywords']))
@@ -485,16 +598,51 @@ def part_lines(info, indent=''):
     return out
 
 
+def free_name(folder, prefix, ending):
+    stem = '%s_%s' % (prefix, datetime.now().strftime('%Y-%m-%d_%H%M%S'))
+    target, n = folder / (stem + ending), 1
+    while target.exists():
+        n += 1
+        target = folder / ('%s_%d%s' % (stem, n, ending))
+    return target
+
+
+def write_pseudo(groups, total, folder):
+    out = ['PSEUDOSTRUKTUR (Namen ersetzt, Zahlen gerundet, keine Messwerte)',
+           'Gleiche Bezeichnung heißt: gleicher Name im Original', '', 'Ziel: BITTE ERGÄNZEN']
+    for n, group in enumerate(sorted(groups.values(), key=lambda g: -g['size']), 1):
+        count, info = len(group['files']), dict(group['info'])
+        if count > 1 and group['rows']:
+            info['rows'] = rounded(max(group['rows']))
+        out += ['', 'AUFBAU %d: %s' % (n, info['format']),
+                'Dateien: ca. %s, zusammen ca. %s' % (number(rounded(count)), size_text(rounded(group['size'])))]
+        out += [re.sub(r'^(\s*)(Zeilen|Form): ', r'\1\2: ca. ', line) for line in part_lines(info)]
+    out = [line.replace('ca. leer', 'leer') for line in out]
+    text = '\n'.join(out) + '\n'
+    target = free_name(folder, 'pseudostruktur', '.txt')
+    with open(target, 'x', encoding='utf-8') as f:
+        f.write(text)
+    secret = free_name(folder, 'zuordnung_VERTRAULICH', '.json')
+    with os.fdopen(os.open(secret, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as f:
+        json.dump(mapping, f, ensure_ascii=False, indent=2)
+    print(text)
+    print('Zum Weitergeben (vorher durchlesen, Ziel ergänzen): %s' % target)
+    print('NICHT weitergeben, enthält die echten Namen: %s' % secret)
+
+
 def main():
-    global HIDE_NAMES
+    global HIDE_NAMES, PSEUDO
     parser = argparse.ArgumentParser(description='Beschreibt den Aufbau von Dateien ohne Messwerte.')
     parser.add_argument('pfad', type=Path)
     parser.add_argument('--kopfzeile', choices=('auto', 'ja', 'nein'), default='auto')
+    parser.add_argument('--pseudo', action='store_true')
     parser.add_argument('--namen-verbergen', action='store_true')
     parser.add_argument('--dateinamen', action='store_true')
     parser.add_argument('--ausgabe', type=Path, default=Path.cwd())
     args = parser.parse_args()
-    HIDE_NAMES = args.namen_verbergen
+    HIDE_NAMES, PSEUDO = args.namen_verbergen, args.pseudo
+    if PSEUDO and (args.dateinamen or args.namen_verbergen):
+        sys.exit('--pseudo ersetzt alle Namen, bitte ohne --dateinamen und --namen-verbergen starten.')
     sys.addaudithook(block_network)
     csv.field_size_limit(10 ** 9)
 
@@ -521,6 +669,8 @@ def main():
             continue
         total += size
         info = scan_file(path, args)
+        if PSEUDO:
+            info = coarse(info)
         ending = ext_of(path.name)
         label = path.name if args.dateinamen else 'Datei_%03d%s' % (i, ending if ending.startswith('.') else '')
         group = groups.setdefault((ending, signature(info)), {'info': info, 'files': [], 'size': 0, 'rows': []})
@@ -529,6 +679,10 @@ def main():
         if info.get('rows') is not None:
             group['rows'].append(info['rows'])
     print(file=sys.stderr)
+
+    if PSEUDO:
+        write_pseudo(groups, total, args.ausgabe.expanduser())
+        return
 
     out = ['STRUKTURBERICHT (nur Aufbau, keine Messwerte)',
            'Dateien: %s, zusammen %s' % (number(len(files)), size_text(total)),
@@ -551,11 +705,7 @@ def main():
         out += part_lines(info)
 
     text = '\n'.join(out) + '\n'
-    stem = 'strukturbericht_%s' % datetime.now().strftime('%Y-%m-%d_%H%M%S')
-    target, n = args.ausgabe.expanduser() / (stem + '.txt'), 1
-    while target.exists():
-        n += 1
-        target = args.ausgabe.expanduser() / ('%s_%d.txt' % (stem, n))
+    target = free_name(args.ausgabe.expanduser(), 'strukturbericht', '.txt')
     with open(target, 'x', encoding='utf-8') as f:
         f.write(text)
     print(text)

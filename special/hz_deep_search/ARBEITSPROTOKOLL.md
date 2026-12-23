@@ -1473,3 +1473,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Schutz:** `strukturbericht_*.txt` steht in `.gitignore`, damit kein Bericht ins öffentliche Repo gelangt.
 - **Aufruf:** `/Users/koni/miniforge3/envs/tess/bin/python werkzeuge/strukturscan.py /Pfad/zum/Ordner`
 - **Commit:** `Add strukturscan: describe data files without revealing values`.
+
+## 2026-12-23 · Strukturscan: Modus `--pseudo`
+
+- **Ziel (Vorgabe Koni):** Statt des echten Aufbaus nur eine ans Original angelehnte Pseudostruktur weitergeben.
+- **Umsetzung:** `werkzeuge/strukturscan.py --pseudo` schreibt zwei Dateien:
+  - `pseudostruktur_*.txt` zum Weitergeben: Namen ersetzt, Zahlen auf eine Ziffer gerundet, Typen grob, Einheiten nur
+    als Art (z. B. Energie), keine Header-Schlüssel.
+  - `zuordnung_VERTRAULICH_*.json` mit den echten Namen und Einheiten; bleibt auf dem Mac.
+  - Neu in beiden Modi: ob eine Zahlenspalte aufsteigend sortiert ist, gleichmäßige Abstände oder Lücken hat.
+- **Geprüft:** dieselben 20 erfundenen Dateien; weder Marker noch echte Namen standen in der Pseudostruktur.
+- **Schutz:** Beide Dateien stehen in `.gitignore`.
+- **Commit:** `strukturscan: add pseudo structure mode`.
