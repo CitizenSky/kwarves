@@ -1485,3 +1485,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft:** dieselben 20 erfundenen Dateien; weder Marker noch echte Namen standen in der Pseudostruktur.
 - **Schutz:** Beide Dateien stehen in `.gitignore`.
 - **Commit:** `strukturscan: add pseudo structure mode`.
+
+## 2026-12-23 · Öffentliche Webseite datenschutzfreundlicher (Branch `claude/privacy-self-hosted`)
+
+- **Auftrag Koni:** externe Skripte selbst hosten, Datenschutzerklärung erneuern, Browser-Speicher prüfen; als PR.
+- **Umsetzung:**
+  - lucide 1.96.0, three 0.160.0, chart.js 4.4.7 und GoatCounter count.js 2.7.0 unverändert in `dashboard/vendor/`
+    (Lizenzen, Quellen und Prüfsummen in `vendor/README.md`); `build-pages.mjs` kopiert den Ordner nach `dist/`.
+  - Datenschutztext DE/EN/FR in `dashboard/src/privacyText.js`, der deutsche Text auch statisch in `index.src.html`.
+  - `dashboard/index.html` und `dashboard/assets/` aus dem Build neu erzeugt.
+- **Prüfung:** neuer Test `dashboard/tests/privacy.test.js`; im Browser ruft die Seite beim Laden nur noch
+  `koni.goatcounter.com` als externen Dienst auf.
+- **Nicht geändert:** Survey, Datenbank, Kandidatendaten, Impressum. Lokale Statistik bleibt bis zur Entscheidung im PR.

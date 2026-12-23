@@ -18,6 +18,7 @@ import { handleAdminPlatoTargetsClick } from './components/adminPlatoTargets.js'
 import { loadManualTiles, setPendingAssignment } from './logic/manualTiles.js';
 import { githubToken, saveManualTile, setGithubToken, setSessionGithubToken } from './logic/githubSave.js';
 import { ADMIN_GITHUB_TOKEN } from './adminToken.js';
+import { PRIVACY_HTML } from './privacyText.js';
 import { openToken } from './logic/adminAuth.js';
 import { draw2dMap } from './components/starMap2D.js';
 import { init3dMap, update3dData, update3dSelection, resize3d, update3dCameraZoom, map3dUnitsPerPixel } from './components/starMap3D.js';
@@ -450,11 +451,7 @@ export function applyLanguageToUi() {
         <p><strong>Contact:</strong><br /><a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
         <p>If you have improvements, ideas, or notes, please send an email or leave a comment.</p>
       `,
-      privacyHtml: `
-        <h3>Privacy</h3>
-        <p>This website uses a dashboard with local browser statistics and optional external audience measurement.</p>
-        <p>Analytics data is used only to improve the project and does not replace scientific publication.</p>
-      `,
+      privacyHtml: PRIVACY_HTML.en,
       aboutProjectHtml: `
         <h3>Methodology</h3>
         <p>From Gaia stellar parameters to provisional SPC/SPC_ART classification.</p>
@@ -557,11 +554,7 @@ export function applyLanguageToUi() {
           <p><strong>Contact:</strong><br /><a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
           <p>Pour des améliorations, idées ou remarques, envoyez volontiers un e-mail ou laissez un commentaire.</p>
         `,
-        privacyHtml: `
-          <h3>Confidentialité</h3>
-          <p>Ce site utilise un dashboard avec statistiques locales navigateur et mesure d'audience externe optionnelle.</p>
-        <p>Les données d'analyse servent uniquement à améliorer le projet et ne remplacent pas une publication scientifique.</p>
-      `,
+        privacyHtml: PRIVACY_HTML.fr,
       aboutProjectHtml: `
         <h3>Méthodologie</h3>
         <p>Des paramètres stellaires Gaia à la classification provisoire SPC/SPC_ART.</p>
@@ -663,11 +656,7 @@ export function applyLanguageToUi() {
           <p><strong>Kontakt:</strong><br /><a href="mailto:astroproject725@gmail.com">astroproject725@gmail.com</a></p>
           <p>Bei Verbesserungen, Ideen oder Hinweisen gern per E-Mail melden oder einen Kommentar hinterlassen.</p>
         `,
-        privacyHtml: `
-          <h3>Privacy</h3>
-          <p>Diese Webseite nutzt ein Dashboard mit lokalen Browser-Statistiken und optional externer Reichweitenmessung.</p>
-        <p>Analysedaten dienen nur der Projektverbesserung und ersetzen keine wissenschaftliche Publikation.</p>
-      `,
+        privacyHtml: PRIVACY_HTML.de,
       aboutProjectHtml: `
         <h3>Methodik</h3>
         <p>Von Gaia-Sternparametern bis zur vorläufigen SPC/SPC_ART-Klassifikation.</p>
