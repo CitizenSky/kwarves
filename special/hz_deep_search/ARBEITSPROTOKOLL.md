@@ -1485,3 +1485,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft:** dieselben 20 erfundenen Dateien; weder Marker noch echte Namen standen in der Pseudostruktur.
 - **Schutz:** Beide Dateien stehen in `.gitignore`.
 - **Commit:** `strukturscan: add pseudo structure mode`.
+
+## 2026-12-25 · Übersichtsdatei verschlankt, Sektorlisten-Meldung, PLATO
+
+- **candidates-summary.json:** 71,1 MB (GitHub warnt ab 50 MB, Grenze 100 MB). Drei Felder stehen bei allen 9.931
+  Kandidaten mit gleichem Text oder werden nur in der Kandidatenkarte gezeigt, die vorher die Detaildatei lädt:
+  `earthSimilarity.method`, `rvFeasibility.method` und `.instruments`, `rvMeasurement.rule`. Sie stehen jetzt nur
+  noch in `candidate-details/` (`summary_view` in `main/rv_feasibility.py`, genutzt von `publish_rv_feasibility.py`,
+  `publish_dace_rv.py`, `publish_earth_similarity.py`). Einsparung etwa 6,2 MB; kein Leser im Dashboard oder in
+  Python braucht die Felder aus der Übersicht. Tests in `test_candidate_rv_feasibility.py`.
+- **Sektorlisten:** Die chronischen „fehlgeschlagen“-Zahlen waren das Zeitbudget (20 min je Etappe), keine Fehler;
+  der Rückstand sinkt (20.12.: 1.883 offen, 25.12.: 1.047). `bin/sektorliste_nachtragen.py` (außerhalb des Repos,
+  Sicherung `.bak-2026-12-25`) meldet jetzt „verschoben (Zeitbudget)“ und echte Fehler getrennt. Parameter unverändert.
+- **zusatzanalysen.sh:** „character not in range“ kommt von zsh-`echo`, das `\u…` in der JSON-Ausgabe als Escape
+  liest; nur die Log-Ausgabe wird abgeschnitten. Behebung (`print -r --`) erst, wenn keine Etappe läuft.
+- **PLATO:** PAX (`pax.esac.esa.int/tap`) antwortet weiterhin nicht; Nachtrag der Survey-Sterne bleibt offen.

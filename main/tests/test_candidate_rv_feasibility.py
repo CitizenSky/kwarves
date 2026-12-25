@@ -50,6 +50,25 @@ class RvFeasibilityTest(unittest.TestCase):
         self.assertEqual(record["observableWith"], ["HARPS-N"])
         self.assertEqual(record["status"], R.rv_feasibility_record(period=10, rp=2, mstar=0.7, vmag=10)["status"])
 
+    def test_summary_keeps_repeated_texts_out(self):
+        record = R.rv_feasibility_record(period=10, rp=2, mstar=0.7, vmag=10, dec=20)
+        slim = R.summary_view("rvFeasibility", record)
+        self.assertNotIn("method", slim)
+        self.assertNotIn("instruments", slim)
+        self.assertEqual({k: v for k, v in record.items() if k not in ("method", "instruments")}, slim)
+        self.assertEqual(R.summary_view("rvMeasurement", {"status": "NOT_MEASURED", "rule": "x"}), {"status": "NOT_MEASURED"})
+        self.assertEqual(R.summary_view("other", {"method": "kept"}), {"method": "kept"})
+
+    def test_publisher_writes_full_record_to_detail_and_slim_one_to_summary(self):
+        import publish_rv_feasibility as P
+        candidate, detail = {"tic": 1, "period": 10.0}, {"radius": 2.0, "decDeg": 20.0}
+        P.enrich(candidate, detail, {"mstar": 0.7, "vmag": 10.0})
+        self.assertIn("method", detail["rvFeasibility"])
+        self.assertIn("instruments", detail["rvFeasibility"])
+        self.assertNotIn("method", candidate["rvFeasibility"])
+        self.assertNotIn("instruments", candidate["rvFeasibility"])
+        self.assertEqual(candidate["rvFeasibilityStatus"], detail["rvFeasibility"]["status"])
+
     def test_never_awards_evidence_points(self):
         for record in (self.record(), self.record(vmag=13.5), self.record(rp=6.0), self.record(false_positive=True)):
             self.assertEqual(record['evidencePoints'], 0)
