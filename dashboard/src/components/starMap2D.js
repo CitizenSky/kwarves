@@ -5,6 +5,8 @@ import { filteredMapCandidates } from './candidateList.js';
 import { mapRadius, stellarPosition } from '../logic/starCoordinates.js';
 import { renderDistanceScale } from './starMapScale.js';
 import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
+import { liveSector, isObservedNow, LIVE_SECTOR_COLOR } from '../logic/liveSector.js';
+import { updateLiveSectorLegend } from './liveSectorLegend.js';
 
 export function setupCanvas(canvas) {
   const rect = canvas.getBoundingClientRect();
@@ -48,6 +50,8 @@ export function draw2dMap() {
   }
 
   const plotted = [];
+  const live = liveSector();
+  updateLiveSectorLegend(live, candidates.filter((candidate) => isObservedNow(candidate, live)).length);
   candidates.forEach((candidate) => {
     const position = stellarPosition(candidate);
     const x = sunX + position.x * pixelsPerLy;
@@ -58,7 +62,7 @@ export function draw2dMap() {
     const confirmed = isConfirmedPlanet(candidate);
     if (confirmed) size = Math.max(size, 2.6);
     if (isSelected) size = Math.max(size, 2.8);
-    plotted.push({ x, y, size, candidate, isSelected, confirmed });
+    plotted.push({ x, y, size, candidate, isSelected, confirmed, observedNow: isObservedNow(candidate, live) });
   });
 
   // draw small points first (better layering)
@@ -102,6 +106,17 @@ export function draw2dMap() {
       ctx.strokeStyle = hzColor;
       ctx.lineWidth = 0.9;
       ctx.stroke();
+    }
+    // TESS is observing this star in the running sector (temporary marker, logic/liveSector.js)
+    if (p.observedNow) {
+      ctx.globalAlpha = 0.95;
+      ctx.beginPath();
+      ctx.setLineDash([2, 2]);
+      ctx.arc(p.x, p.y, p.size + 4.4, 0, Math.PI * 2);
+      ctx.strokeStyle = LIVE_SECTOR_COLOR;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
   }
   ctx.globalAlpha = 1;

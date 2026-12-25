@@ -1562,3 +1562,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Lücken), HZ-Stufe D.
 - **Umgebung:** eigene conda-Umgebung `vetting` für TLS, batman, celerite2, PyWavelets, emcee, dynesty (Freigabe
   Koni); die Pipeline-Umgebung `tess` bleibt unverändert.
+
+## 2026-12-25 · Sternkarten: Sterne im laufenden TESS-Sektor markiert
+
+- **Wunsch Koni:** Sterne in den Sternkarten vorübergehend markieren, solange TESS sie im laufenden Sektor beobachtet.
+- **Umsetzung:** `dashboard/src/logic/liveSector.js` bestimmt den laufenden Sektor aus der Missionstabelle
+  (`state.js`, tess-point, bis S121) nach dem Datum des Betrachters und markiert Sterne, deren tess-point-Footprint
+  (`plannedSectors` / `currentSector` aus `main/publish_tess_recheck.py`) ihn enthält. 2D-Karte: gestrichelter
+  hellblauer Ring; 3D-Karte: hellblauer Ring; Legende mit Sektor, Ende und Anzahl (`liveSectorLegend.js`). Nach dem
+  Sektorende verschwindet die Markierung ohne neuen Datenstand. Nur Anzeige, keine Evidenz.
+- **Stand 25.12.2026:** Sektor 112 (22.12.2026–17.01.2027).
+- **Befund nebenbei:** `summary.tess` aus `build_dashboard_data.py` (fest eingetragene Tabelle) endet bei S107 und
+  kennt keinen laufenden Sektor; das Dashboard nutzt dafür die Tabelle in `state.js`, die Kandidatenfelder kommen
+  aus tess-point. Die alte Tabelle ist damit überholt, aber noch nicht entfernt.
+- **Tests:** `dashboard/tests/liveSector.test.js`.
