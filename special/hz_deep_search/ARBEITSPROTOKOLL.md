@@ -1519,6 +1519,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   liest; nur die Log-Ausgabe wird abgeschnitten. Behebung (`print -r --`) erst, wenn keine Etappe läuft.
 - **PLATO:** PAX (`pax.esac.esa.int/tap`) antwortet weiterhin nicht; Nachtrag der Survey-Sterne bleibt offen.
 
+## 2026-12-25 · Größenwächter für GitHub (Schritt A)
+
+- **Anlass:** `candidates-summary.json` 71 MB, `special/single_transits/single_transit_results.json` 65 MB,
+  `survey/data/detections.json` 50 MB; GitHub lehnt Dateien über 100 MB ab.
+- **Umsetzung:** Test `dashboard/tests/fileSizeGuard.test.js` prüft alle Dateien im Repo-Ordner (ohne `.git`,
+  `node_modules`, `dist`): Warnung ab 85 MB im Testlog, Fehlschlag ab 95 MB. Die Dashboard-Tests laufen vor jeder
+  Veröffentlichung der Etappe und im Pages-Deploy; eine zu große Datei stoppt damit die Veröffentlichung, bevor
+  GitHub den Push ablehnt.
+- **Nächster Schritt (B, mit Koni abgestimmt):** Teile von `candidateAssessment` nur noch in die Detaildateien,
+  dafür `quality_control.py` und `candidate_lifecycle.py` auf die Detaildateien umstellen; Probelauf auf einer
+  Datenkopie, bevor es live geht.
 ## 2026-12-25 · candidateAssessment in der Übersicht gekürzt (Schritt B)
 
 - **Freigabe Koni:** „ok“ zu A (Größenwächter, PR #113) und B.
