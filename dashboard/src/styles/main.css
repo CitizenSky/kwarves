@@ -6331,3 +6331,6 @@ tr.darkgreen {
 /* reference list (known TOIs) folds away under the confirmed archive */
 .reference-details > summary { cursor: pointer; list-style: revert; }
 .reference-details[open] > summary { margin-bottom: 6px; }
+
+/* temporary marker: TESS is observing the star in the running sector (logic/liveSector.js) */
+.dot.live-sector { background: transparent; border: 1.5px dashed #8fb8ff; }

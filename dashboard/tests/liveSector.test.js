@@ -1,0 +1,18 @@
+import { describe, expect, it } from 'vitest';
+import { liveSector, isObservedNow } from '../src/logic/liveSector.js';
+
+describe('stars TESS is observing now', () => {
+  it('finds the running sector by date and only while it runs', () => {
+    expect(liveSector(new Date('2026-12-25T12:00:00Z'))).toEqual({ sector: 112, start: '2026-12-22', end: '2027-01-17' });
+    expect(liveSector(new Date('2027-01-18T12:00:00Z')).sector).toBe(113);
+    expect(liveSector(new Date('2030-01-01T00:00:00Z'))).toBeNull();     // after the known schedule: no marker
+  });
+
+  it('marks only stars whose footprint contains the running sector', () => {
+    const s112 = { sector: 112, start: '2026-12-22', end: '2027-01-17' };
+    expect(isObservedNow({ plannedSectors: [99, 112, 119] }, s112)).toBe(true);
+    expect(isObservedNow({ currentSector: 112, plannedSectors: [] }, s112)).toBe(true);
+    expect(isObservedNow({ plannedSectors: [99, 119] }, s112)).toBe(false);
+    expect(isObservedNow({ plannedSectors: [112] }, null)).toBe(false);
+  });
+});

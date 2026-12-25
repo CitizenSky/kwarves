@@ -5,6 +5,8 @@ import { mapRadius, stellarPosition } from '../logic/starCoordinates.js';
 import { renderDistanceScale } from './starMapScale.js';
 import { formatNumber } from '../i18n.js';
 import { candidateHzColor, isConfirmedPlanet } from '../logic/colorFor.js';
+import { liveSector, isObservedNow, LIVE_SECTOR_COLOR } from '../logic/liveSector.js';
+import { updateLiveSectorLegend } from './liveSectorLegend.js';
 
 const MAP_GROUPS = ["confirmed", "darkgreen", "green", "spc-prep", "yellow", "red", "violet", "gray"];
 
@@ -71,6 +73,10 @@ export function update3dData() {
   });
   setRingMarkers(three.hzMarkers, candidates.filter((candidate) => candidateHzColor(candidate)), unitsPerLy);
   setRingMarkers(three.confirmedMarkers, candidates.filter((candidate) => isConfirmedPlanet(candidate)), unitsPerLy);
+  const live = liveSector();
+  const observedNow = candidates.filter((candidate) => isObservedNow(candidate, live));
+  setRingMarkers(three.liveMarkers, observedNow, unitsPerLy);
+  updateLiveSectorLegend(live, observedNow.length);
   update3dSelection();
 }
 
@@ -203,8 +209,10 @@ export function init3dMap() {
   const confirmedMarkers = ringMarkers(colors.confirmed, 16);
   scene.add(hzMarkers);
   scene.add(confirmedMarkers);
+  const liveMarkers = ringMarkers(LIVE_SECTOR_COLOR, 11);
+  scene.add(liveMarkers);
 
-  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, hzMarkers, confirmedMarkers, rotation: 0 });
+  Object.assign(three, { renderer, scene, camera, groups, selectedMesh, hzMarkers, confirmedMarkers, liveMarkers, rotation: 0 });
   state.sceneReady = true;
   update3dCameraZoom();
   update3dData();
