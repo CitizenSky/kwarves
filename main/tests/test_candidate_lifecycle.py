@@ -30,6 +30,20 @@ class LifecycleTest(unittest.TestCase):
                 self.assertEqual(lifecycle.completed_signals(),{})
             lifecycle.completed_signals.cache_clear()
 
+    def test_archived_assessment_is_taken_in_full_from_the_detail_file(self):
+        # the summary holds a reduced assessment (main/summary_fields.py); the full one must be carried forward
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'summary.json'; (Path(tmp)/'candidate-details').mkdir()
+            full={'basis':'MANUAL_FALSE_POSITIVE','score':0,'interpretation':'long text','archivedLocalAssessment':{'score':64}}
+            (Path(tmp)/'candidate-details/TIC_789.json').write_text(json.dumps({'candidateAssessment':full}))
+            path.write_text(json.dumps({'candidates':[{'tic':789,'period':0.81,'signalPeriodDays':0.81,'investigationStatus':'COMPLETED_FALSE_POSITIVE',
+                                                       'detailsPath':'candidate-details/TIC_789.json',
+                                                       'candidateAssessment':{'basis':'MANUAL_FALSE_POSITIVE','score':0,'archivedLocalAssessment':{'score':64}}}]}))
+            with patch.object(lifecycle,'SUMMARY',path):
+                lifecycle.completed_signals.cache_clear()
+                self.assertEqual(lifecycle.false_positive_assessment({}, 'MANUAL_FALSE_POSITIVE', 789), full)
+            lifecycle.completed_signals.cache_clear()
+
     def test_manual_verdict_closes_the_signal_before_the_dashboard_knows_it(self):
         with patch('manual_verdicts.find', lambda tic, period: {'verdict':'FALSE_POSITIVE'} if abs(float(period)-0.81)<0.01 else None):
             self.assertFalse(lifecycle.should_investigate(42, 0.81))

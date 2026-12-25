@@ -174,8 +174,13 @@ class Publish(unittest.TestCase):
             self.assertIn('Lichtschwerpunkt wandert', out['decisionReason'])
             self.assertEqual(out['decisionReason'].count('Zusammengefuehrte Pruefhinweise'), 1)
             self.assertEqual(out['finalDecision']['decisionReason'], out['decisionReason'])
-            for key in ('evidenceScore', 'candidateAssessment', 'decisionReason', 'multiMethodScore'):
+            for key in ('evidenceScore', 'decisionReason', 'multiMethodScore'):
                 self.assertEqual(new_row[key], out[key])
+            # the summary keeps the reduced assessment, the detail file the full one (main/summary_fields.py)
+            from summary_fields import summary_assessment
+            self.assertEqual(new_row['candidateAssessment'], summary_assessment(out['candidateAssessment']))
+            self.assertIn('validations', out['candidateAssessment'])
+            self.assertNotIn('validations', new_row['candidateAssessment'])
             # a later pass on the same star replaces the warning
             checks.write_text(json.dumps({'checks': {str(TIC): record(m)}}))
             V._load.cache_clear()

@@ -8,6 +8,11 @@ const dashboardRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const projectRoot = path.resolve(dashboardRoot, '../..');
 const matrixCsvPath = path.join(projectRoot, 'candidate_matrix/candidate_matrix.csv');
 const hasLocalPipeline = fs.existsSync(matrixCsvPath);
+// parts of candidateAssessment kept only in the detail file, read from main/summary_fields.py so both stay in sync
+const ASSESSMENT_DETAIL_ONLY = [...fs.readFileSync(path.join(dashboardRoot, '../main/summary_fields.py'), 'utf8')
+  .match(/ASSESSMENT_DETAIL_ONLY = \(([^)]*)\)/)[1].matchAll(/"([A-Za-z0-9_]+)"/g)].map((m) => m[1]);
+const summaryAssessment = (a) => (a && typeof a === 'object'
+  ? Object.fromEntries(Object.entries(a).filter(([k]) => !ASSESSMENT_DETAIL_ONLY.includes(k))) : a);
 
 function readJson(relativePath) {
   return JSON.parse(fs.readFileSync(path.join(dashboardRoot, relativePath), 'utf8'));
@@ -216,7 +221,8 @@ describe('pipeline end-to-end consistency', () => {
       expect(analysis.sources.native_v3.status).toBe('CURRENT');
       expect(analysis.sources.native_v3.metrics.evidence_score).toBe(detail.localSignalScore);
       expect(detail.candidateAssessment.score).toBe(detail.evidenceScore);
-      expect(candidate.candidateAssessment).toEqual(detail.candidateAssessment);
+      // the summary keeps a reduced assessment (main/summary_fields.py); the full one is accepted until the next stage
+      expect([detail.candidateAssessment, summaryAssessment(detail.candidateAssessment)]).toContainEqual(candidate.candidateAssessment);
       if (detail.investigationStatus === 'COMPLETED_CONFIRMED') { expect(detail.evidenceScore).toBe(100); expect(detail.researchEligible).toBe(false); } else if (detail.investigationStatus === 'COMPLETED_FALSE_POSITIVE') { expect(detail.evidenceScore).toBe(0); expect(detail.researchEligible).toBe(false); expect(detail.matrixStatus).toBe('FP'); expect(['MANUAL_FALSE_POSITIVE', 'CATALOGUE_FALSE_POSITIVE']).toContain(detail.candidateAssessment.basis); } else { expect(detail.evidenceScore).toBeLessThanOrEqual(90); expect(detail.evidenceScore).toBeCloseTo(detail.candidateAssessment.signalPoints + detail.candidateAssessment.validationPoints, 6); }
       expect(Object.values(analysis.sources.native_v3.metrics.score_components).reduce((sum, n) => sum+n,0)).toBe(detail.localSignalScore);
       expect(detail.matrixStatus).toBe(analysis.decision.status);

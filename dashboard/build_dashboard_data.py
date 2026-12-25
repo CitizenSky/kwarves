@@ -55,6 +55,7 @@ ARCHIVED_STATUSES = ("COMPLETED_CONFIRMED", "COMPLETED_FALSE_POSITIVE")
 # Scoring and decision rules live in dashboard_decisions.py (re-exported here).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.append(str(Path(__file__).resolve().parents[1] / "main"))
+from summary_fields import summary_row  # noqa: E402
 from habitable_zone import HZ_FILTER_CLASSES, hz_assessment  # noqa: E402
 
 PHOTOMETRY_CATALOGUE = Path(__file__).resolve().parents[1] / "special" / "catalogue" / "tic_photometry.json"
@@ -1878,7 +1879,7 @@ def candidate_summary_record(candidate: dict[str, Any]) -> dict[str, Any]:
         "rvPriorityStatus", "sciencePriorityStatus", "multiMethodCleanForExofop",
         "lightcurveImg", "map", "mapSource", "raDeg", "decDeg", "rank",
     ]
-    record = {field: candidate.get(field) for field in fields if field in candidate}
+    record = summary_row({field: candidate.get(field) for field in fields if field in candidate})
     record["detailsPath"] = f"candidate-details/TIC_{candidate.get('tic')}.json"
     return record
 
