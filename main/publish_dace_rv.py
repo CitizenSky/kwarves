@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from publish_rv_feasibility import UNCHANGED_FIELDS
-from rv_feasibility import rv_measurement_record
+from rv_feasibility import rv_measurement_record, summary_view
 
 ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = ROOT / "dashboard"
@@ -63,8 +63,9 @@ def main(argv: list[str] | None = None) -> int:
             target["daceRvStatus"] = entry["status"]
         measurement = rv_measurement_record(candidate, detail)
         changed = changed or detail.get("rvMeasurement") != measurement
+        detail["rvMeasurement"] = measurement
+        candidate["rvMeasurement"] = summary_view("rvMeasurement", measurement)
         for target in (candidate, detail):
-            target["rvMeasurement"] = measurement
             target["rvMeasurementStatus"] = measurement["status"]
         if path.is_file() and changed:
             path.write_text(json.dumps(detail, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

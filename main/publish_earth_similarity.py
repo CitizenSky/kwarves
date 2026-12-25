@@ -15,7 +15,7 @@ from typing import Any
 
 from earth_similarity import earth_similarity_record
 from publish_rv_feasibility import DASHBOARD, UNCHANGED_FIELDS
-from rv_feasibility import is_false_positive, load_stellar_catalogue
+from rv_feasibility import is_false_positive, load_stellar_catalogue, summary_view
 
 PROTECTED_FIELDS = UNCHANGED_FIELDS + ("hz",)
 
@@ -30,8 +30,9 @@ def enrich(candidate: dict[str, Any], detail: dict[str, Any], stellar: dict[str,
         visible_transits=candidate.get("visibleTransits"),
         false_positive=is_false_positive(candidate),
     )
+    detail["earthSimilarity"] = record
+    candidate["earthSimilarity"] = summary_view("earthSimilarity", record)
     for target in (candidate, detail):
-        target["earthSimilarity"] = record
         target["earthSimilarityStatus"] = record["status"]
 
 

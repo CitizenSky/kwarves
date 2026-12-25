@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from rv_feasibility import (STELLAR_CATALOGUE, is_false_positive, load_stellar_catalogue, number,
-                            rv_feasibility_record, rv_measurement_record)
+                            rv_feasibility_record, rv_measurement_record, summary_view)
 
 ROOT = Path(__file__).resolve().parents[1]
 DASHBOARD = ROOT / "dashboard"
@@ -55,10 +55,12 @@ def enrich(candidate: dict[str, Any], detail: dict[str, Any], stellar: dict[str,
         dec=number(detail.get("decDeg", candidate.get("decDeg"))),
     )
     measurement = rv_measurement_record(candidate, detail)
+    detail["rvFeasibility"] = feasibility
+    detail["rvMeasurement"] = measurement
+    candidate["rvFeasibility"] = summary_view("rvFeasibility", feasibility)
+    candidate["rvMeasurement"] = summary_view("rvMeasurement", measurement)
     for target in (candidate, detail):
-        target["rvFeasibility"] = feasibility
         target["rvFeasibilityStatus"] = feasibility["status"]
-        target["rvMeasurement"] = measurement
         target["rvMeasurementStatus"] = measurement["status"]
 
 

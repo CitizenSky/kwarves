@@ -46,6 +46,21 @@ RV_FEASIBILITY_STATUSES = ("GREEN", "ORANGE", "RED", "UNKNOWN", "NOT_APPLICABLE"
 RV_MEASUREMENT_STATUSES = ("NOT_MEASURED", "MEASUREMENTS_WITHOUT_ORBIT_FIT", "RV_SIGNAL_MATCHES_TRANSIT", "RV_SIGNAL_INCONSISTENT")
 
 
+# Fields kept only in the candidate-details files: the same text for every star (method, rule) or only shown in the
+# candidate card, which loads the detail file first (instruments). Keeps candidates-summary.json small (2026-12-25).
+DETAIL_ONLY = {
+    "rvFeasibility": ("method", "instruments"),
+    "rvMeasurement": ("rule",),
+    "earthSimilarity": ("method",),
+}
+
+
+def summary_view(field: str, record: dict[str, Any]) -> dict[str, Any]:
+    """The record as stored in candidates-summary.json (the detail file keeps the full record)."""
+    drop = DETAIL_ONLY.get(field, ())
+    return {key: value for key, value in record.items() if key not in drop}
+
+
 def number(value: Any) -> float | None:
     try:
         result = float(value)
