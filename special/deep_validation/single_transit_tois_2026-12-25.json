@@ -1,0 +1,229 @@
+{
+ "generatedAt": "2026-12-25T11:06:39+00:00",
+ "source": "special/deep_validation/batch_vet.py",
+ "note": "Experimentell. Warnzeichen sind Prüfhinweise, keine Urteile; fehlende Daten erzeugen kein Warnzeichen.",
+ "rules": {
+  "hard": {
+   "SAP_DEFICIT": "SAP-Tiefe ≥ 3σ und unter der Hälfte des Werts, der nach Fremdlicht (CROWDSAP) zu erwarten ist",
+   "CONTAMINATION": "TIC-Kontamination > 1 oder unverdünnte Tiefe ergibt Rp > 2 Jupiterradien",
+   "MISSING_DIP": "Epoche mit Daten, nicht an einer Lücke, ≥ 5σ flacher als die mittlere Tiefe",
+   "TIMING": "O−C > 4σ bei mindestens einem Ereignis",
+   "COMMON_MODE": "> 30 % der anderen Sterne auf demselben CCD mit Einbruch (SNR ≥ 3, mindestens 10 Sterne)",
+   "CENTROID": "Centroid > 10σ bei mindestens zwei Ereignissen",
+   "TOI_TRANSIT": "Ein Ereignis fällt auf einen Transit eines bekannten TOI desselben Sterns mit anderer Periode (ExoFOP)"
+  },
+  "soft": {
+   "GAPS": "mindestens zwei Ereignisse und die Hälfte aller Ereignisse an Lücken oder Momentum-Dumps",
+   "DURATION": "T14 > 1,5 × der maximalen Dauer bei zentralem Transit",
+   "DEPTH": "Tiefen uneinheitlich (χ²/Freiheitsgrad > 6)",
+   "ODD_EVEN": "gerade/ungerade > 3σ",
+   "ROTATION": "starke Rotation (Lomb-Scargle-Leistung ≥ 0,3)",
+   "FEW_EVENTS": "weniger als zwei Ereignisse mit Einbruch",
+   "FEW_RELIABLE": "weniger als zwei zuverlässige Ereignisse (nicht näher als 1 d am Sektorrand, nicht an Lücken oder Momentum-Dumps)",
+   "SAP_EVENT": "ein einzelnes Ereignis im SAP ≥ 3σ und unter der Hälfte der erwarteten Tiefe",
+   "DURATION_SPREAD": "die Dauern der zuverlässigen Ereignisse unterscheiden sich um mehr als den Faktor 1,8"
+  }
+ },
+ "candidates": [
+  {
+   "tic": 44161614,
+   "evidence": 45.0,
+   "hz": "ZU_HEISS",
+   "period": 17.53,
+   "flags": [
+    "FEW_EVENTS",
+    "ROTATION"
+   ],
+   "hard": 0,
+   "soft": 2,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 14529,
+   "rp_earth": 11.07,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 13692,
+    "sap_measured_ppm": 13826,
+    "sap_deficit_sigma": -0.5,
+    "tic_contratio": 0.04,
+    "rp_undiluted_earth": 11.1,
+    "centroid_sigma_max": 0.3,
+    "gap_events": "0/1",
+    "t14_h": 4.5,
+    "t14_max_h": 4.6,
+    "rotation_period_d": 23.11
+   }
+  },
+  {
+   "tic": 47525799,
+   "evidence": 45.0,
+   "hz": "ZU_HEISS",
+   "period": 30.36,
+   "flags": [
+    "FEW_EVENTS"
+   ],
+   "hard": 0,
+   "soft": 1,
+   "status": "PRUEFEN",
+   "depth_ppm": 6735,
+   "rp_earth": 6.37,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 5104,
+    "sap_measured_ppm": 5106,
+    "sap_deficit_sigma": -0.0,
+    "tic_contratio": 0.002,
+    "rp_undiluted_earth": 6.4,
+    "centroid_sigma_max": 7.2,
+    "gap_events": "0/1",
+    "t14_h": 5.3,
+    "t14_max_h": 4.4
+   }
+  },
+  {
+   "tic": 5966772,
+   "evidence": 39.6,
+   "hz": "ZU_HEISS",
+   "period": 40.3604,
+   "flags": [
+    "FEW_EVENTS",
+    "MISSING_DIP",
+    "ROTATION"
+   ],
+   "hard": 1,
+   "soft": 2,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 1358,
+   "rp_earth": 3.02,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 1143,
+    "sap_measured_ppm": 1086,
+    "sap_deficit_sigma": 0.3,
+    "tic_contratio": 0.007,
+    "rp_undiluted_earth": 3.0,
+    "missing_dip_epochs": [
+     36
+    ],
+    "centroid_sigma_max": 0.7,
+    "gap_events": "0/1",
+    "t14_h": 4.5,
+    "t14_max_h": 5.1,
+    "rotation_period_d": 46.13
+   }
+  },
+  {
+   "tic": 18016577,
+   "evidence": 39.0,
+   "hz": "ZU_HEISS",
+   "period": 26.5,
+   "flags": [
+    "FEW_EVENTS",
+    "ROTATION"
+   ],
+   "hard": 0,
+   "soft": 2,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 1341,
+   "rp_earth": 3.04,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 1061,
+    "sap_measured_ppm": 1078,
+    "sap_deficit_sigma": -0.1,
+    "tic_contratio": 0.005,
+    "rp_undiluted_earth": 3.0,
+    "centroid_sigma_max": 1.8,
+    "gap_events": "0/1",
+    "t14_h": 5.7,
+    "t14_max_h": 4.3,
+    "rotation_period_d": 21.11
+   }
+  },
+  {
+   "tic": 53843023,
+   "evidence": 39.0,
+   "hz": "ZU_HEISS",
+   "period": 20.22,
+   "flags": [
+    "FEW_EVENTS",
+    "ROTATION"
+   ],
+   "hard": 0,
+   "soft": 2,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 1947,
+   "rp_earth": 3.93,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 1338,
+    "sap_measured_ppm": 1260,
+    "sap_deficit_sigma": 0.4,
+    "tic_contratio": 0.001,
+    "rp_undiluted_earth": 3.9,
+    "centroid_sigma_max": 0.0,
+    "gap_events": "1/1",
+    "t14_h": 4.8,
+    "t14_max_h": 4.4,
+    "rotation_period_d": 28.17
+   }
+  },
+  {
+   "tic": 103633672,
+   "evidence": 37.8,
+   "hz": "ZU_HEISS",
+   "period": 59.68,
+   "flags": [
+    "FEW_EVENTS",
+    "ROTATION"
+   ],
+   "hard": 0,
+   "soft": 2,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 1550,
+   "rp_earth": 3.44,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 1261,
+    "sap_measured_ppm": 1325,
+    "sap_deficit_sigma": -0.4,
+    "tic_contratio": 0.241,
+    "rp_undiluted_earth": 3.4,
+    "centroid_sigma_max": 1.8,
+    "gap_events": "0/1",
+    "t14_h": 6.7,
+    "t14_max_h": 5.9,
+    "rotation_period_d": 14.92
+   }
+  },
+  {
+   "tic": 150901009,
+   "evidence": 36.6,
+   "hz": "ZU_HEISS",
+   "period": 18.1551,
+   "flags": [
+    "FEW_EVENTS",
+    "MISSING_DIP"
+   ],
+   "hard": 1,
+   "soft": 1,
+   "status": "AUFFAELLIG",
+   "depth_ppm": 933,
+   "rp_earth": 2.49,
+   "n_dip": 1,
+   "notes": {
+    "sap_expected_ppm": 912,
+    "sap_measured_ppm": 915,
+    "sap_deficit_sigma": -0.0,
+    "tic_contratio": 0.0,
+    "rp_undiluted_earth": 2.5,
+    "missing_dip_epochs": [
+     41
+    ],
+    "centroid_sigma_max": 1.1,
+    "gap_events": "0/1",
+    "t14_h": 2.8,
+    "t14_max_h": 3.9
+   }
+  }
+ ]
+}

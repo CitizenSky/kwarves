@@ -23,14 +23,23 @@ describe("reference period provenance", () => {
 
   it("says whether the period is our own or from ExoFOP", () => {
     setToiCrossmatch({
-      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "Einzeltransit des TOI auf unserer Ephemeride, 0.4 h" },
+      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "Einzeltransit des TOI auf unserer Ephemeride, 0.4 h", ownDips: 3, epochsWithoutDip: 0 },
+      "5966772": { toi: "6698.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.4 h", ownDips: 1, epochsWithoutDip: 2 },
+      "47525799": { toi: "225.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.1 h", ownDips: 1, epochsWithoutDip: 0 },
+      "6": { toi: "6.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.1 h" },
       "1": { toi: "1.01", disposition: "CP", relation: "SAME", detail: "gleiche Periode, 0.2 h" },
       "2": { toi: "2.01", disposition: "CP", relation: "SAME", detail: "Faktor 3, 0.0 h" },
       "3": { toi: "3.01", disposition: "PC", relation: "ANCHORED", detail: "0.5 h" },
       "4": { toi: "4.01", disposition: "CP", relation: "OTHER" },
     });
     expect(provenanceOf(123664207)).toMatchObject({ own: true });
-    expect(provenanceOf(123664207).text).toContain("Einzeltransit");
+    expect(provenanceOf(123664207).text).toContain("3 gemessene Transits");
+    expect(provenanceOf(5966772)).toMatchObject({ own: false });
+    expect(provenanceOf(5966772).text).toContain("an 2 Terminen mit Daten kein Transit");
+    expect(provenanceOf(47525799)).toMatchObject({ own: false });
+    expect(provenanceOf(47525799).text).toContain("nicht belegt");
+    expect(provenanceOf(6)).toMatchObject({ own: false });
+    expect(provenanceOf(6).text).toContain("noch nicht geprüft");
     expect(provenanceOf(1)).toMatchObject({ own: true });
     expect(provenanceOf(2)).toMatchObject({ own: false });
     expect(provenanceOf(2).text).toContain("ExoFOP");
@@ -46,11 +55,13 @@ describe("reference evidence", () => {
 
   it("shows our evidence only next to our own period", () => {
     setToiCrossmatch({
-      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.4 h" },
+      "123664207": { toi: "2493.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.4 h", ownDips: 3, epochsWithoutDip: 0 },
+      "47525799": { toi: "225.01", disposition: "PC", relation: "SAME_SINGLE", detail: "0.1 h", ownDips: 1, epochsWithoutDip: 0 },
       "3": { toi: "3.01", disposition: "PC", relation: "ANCHORED", detail: "0.5 h" },
     });
     expect(referenceEvidence(123664207, { evidenceScore: 61.4 })).toBe("61");
     expect(referenceEvidence(3, { evidenceScore: 55 })).toBe("–");
+    expect(referenceEvidence(47525799, { evidenceScore: 45 })).toBe("–");
     expect(referenceEvidence(123664207, { evidenceScore: 70, investigationStatus: "COMPLETED_FALSE_POSITIVE" })).toBe("–");
     expect(referenceEvidence(5, {})).toBe("–");
   });
