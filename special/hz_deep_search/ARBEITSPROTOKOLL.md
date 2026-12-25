@@ -1549,3 +1549,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Tests:** neu `test_summary_fields.py`, erweitert `test_candidate_lifecycle.py`, `test_validation_checks.py`;
   45 Python-Tests grün; Dashboard 269/270 grün, der eine Fehlschlag (Matrix gegen veröffentlichte Daten) tritt
   wegen der laufenden Etappe auch ohne die Änderung auf.
+
+## 2026-12-25 · Übersicht der Filter- und Ranking-Methoden, Plan erweiterte Validierung
+
+- **Auftrag Koni:** erweiterte wissenschaftliche Kandidatenvalidierung (Hypothesenvergleich H1–H4, weitere Methoden,
+  Testkandidat TIC 181058659, P = 53,658862 d) – zuerst Bestandsaufnahme und Plan; dazu eine Übersicht aller
+  Methoden, mit denen wir filtern und ranken.
+- **Dateien:** `main/docs/FILTER_UND_RANKING.md` (35 Methoden nach Rolle Filter / Score / Rang / Info),
+  `special/hypothesis_vetting/PLAN.md` (Bestandsaufnahme, Lücken, Plan in 9 Schritten).
+- **Befund Testkandidat:** nur QLP-Daten (8 Sektoren); vorhandene Tiefenprüfung bereits AUFFAELLIG (Centroid 20σ,
+  T14 21,8 h gegen höchstens 4,9 h, Tiefen uneinheitlich, SAP-Tiefe doppelt so groß wie erwartet, alle Ereignisse an
+  Lücken), HZ-Stufe D.
+- **Umgebung:** eigene conda-Umgebung `vetting` für TLS, batman, celerite2, PyWavelets, emcee, dynesty (Freigabe
+  Koni); die Pipeline-Umgebung `tess` bleibt unverändert.
