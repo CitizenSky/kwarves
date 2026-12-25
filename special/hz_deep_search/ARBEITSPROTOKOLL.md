@@ -1576,3 +1576,19 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   kennt keinen laufenden Sektor; das Dashboard nutzt dafür die Tabelle in `state.js`, die Kandidatenfelder kommen
   aus tess-point. Die alte Tabelle ist damit überholt, aber noch nicht entfernt.
 - **Tests:** `dashboard/tests/liveSector.test.js`.
+
+## 2026-12-25 · Deploy blockiert durch Prüfsumme in validation_checks.py – behoben
+
+- **Befund:** Der Pages-Deploy nach #116 scheiterte in der wissenschaftlichen Qualitätskontrolle mit 847 Fehlern
+  (`data_TIC_*`), genau den Kandidaten mit Validierungsprüfungen. Ursache: `validation_checks.py` stempelt jedes
+  Ergebnis mit der SHA-256 der eigenen Datei (`externalChecks.policySha256`); #114 hatte zwei Zeilen darin geändert.
+  Die veröffentlichten Daten (Etappe mit altem Code) trugen die alte Prüfsumme, die Qualitätskontrolle rechnete mit
+  der neuen. Live blieb der Stand von #113.
+- **Behebung:** `main/validation_checks.py` byte-genau auf den Stand vor #114 zurückgesetzt (Prüfsumme wieder
+  `9d287f32…`). Die Kürzung von `candidateAssessment` machen weiter `build_dashboard_data.py` und
+  `manual_verdicts.py`; die 847 Zeilen aus `validation_checks.py` behalten die volle Fassung in der Übersicht, was die
+  Qualitätskontrolle akzeptiert (etwa 1 MB).
+- **Geprüft:** `quality_control.data_checks()` lokal auf dem veröffentlichten Datenstand (`dashboard-data` 0ecc1fc):
+  9.931 Prüfungen, 0 fehlgeschlagen; Python-Tests grün.
+- **Lehre:** `validation_checks.py` und `candidate_assessment.py` nicht nebenbei ändern – jede Änderung der Datei
+  ändert die Prüfsumme aller Ergebnisse und blockiert Deploys bis zur nächsten Etappe.

@@ -55,7 +55,6 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from candidate_assessment import assess_candidate  # noqa: E402
-from summary_fields import summary_row  # noqa: E402
 
 CHECKS = ROOT / 'main' / 'data' / 'validation_checks.json'
 DASHBOARD = ROOT / 'dashboard'
@@ -413,7 +412,7 @@ def publish(dashboard: Path = DASHBOARD, path: Path = CHECKS) -> int:
         if detail is None:
             continue
         detail_path.write_text(json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-        summary['candidates'][i] = summary_row({**row, **{k: detail[k] for k in SUMMARY_FIELDS if k in row or k in detail}})
+        summary['candidates'][i] = {**row, **{k: detail[k] for k in SUMMARY_FIELDS if k in row or k in detail}}
         changed += 1
     if changed:
         summary_path.write_text(json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
