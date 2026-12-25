@@ -26,7 +26,19 @@ export function provenanceOf(tic) {
   const m = matches.get(String(tic));
   if (!m) return null;
   if (m.relation === "SAME_SINGLE") {
-    return { own: true, text: tr("Periode: eigene (bei ExoFOP nur Einzeltransit ohne Periode)", "Period: our own (ExoFOP lists a single transit without period)", "Période : la nôtre (ExoFOP ne liste qu’un transit unique sans période)") };
+    // our period counts as our own only when our deep check measured at least two transits and none is missing
+    // (ownDips / epochsWithoutDip from special/deep_validation via toi_crossmatch.py); otherwise it is unproven
+    const dips = Number(m.ownDips), missing = Number(m.epochsWithoutDip);
+    if (m.ownDips != null && dips >= 2 && missing === 0) {
+      return { own: true, text: tr(`Periode: eigene, ${dips} gemessene Transits (bei ExoFOP nur Einzeltransit ohne Periode)`, `Period: our own, ${dips} measured transits (ExoFOP lists a single transit without period)`, `Période : la nôtre, ${dips} transits mesurés (ExoFOP ne liste qu’un transit unique sans période)`) };
+    }
+    if (m.ownDips != null && missing > 0) {
+      return { own: false, text: tr(`Einzeltransit selbst gefunden; unsere Periode ist nicht belegt: ${dips} gemessener Transit, an ${missing} Terminen mit Daten kein Transit`, `Single transit found by us; our period is not established: ${dips} measured transit, no transit at ${missing} times with data`, `Transit unique trouvé par nous ; notre période n’est pas établie : ${dips} transit mesuré, aucun transit à ${missing} dates avec données`) };
+    }
+    if (m.ownDips != null) {
+      return { own: false, text: tr(`Einzeltransit selbst gefunden; unsere Periode ist nicht belegt (nur ${dips} gemessener Transit)`, `Single transit found by us; our period is not established (only ${dips} measured transit)`, `Transit unique trouvé par nous ; notre période n’est pas établie (seulement ${dips} transit mesuré)`) };
+    }
+    return { own: false, text: tr("Einzeltransit selbst gefunden; unsere Periode ist noch nicht geprüft", "Single transit found by us; our period has not been checked yet", "Transit unique trouvé par nous ; notre période n’a pas encore été vérifiée") };
   }
   if (m.relation === "SAME" && String(m.detail || "").startsWith("gleiche Periode")) {
     return { own: true, text: tr("Periode: eigene, stimmt mit ExoFOP überein", "Period: our own, agrees with ExoFOP", "Période : la nôtre, en accord avec ExoFOP") };

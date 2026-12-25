@@ -18,7 +18,7 @@ archive; OTHER -> stays a new signal with a TOI note. Stars already archived kee
 Writes special/catalogue/toi_crossmatch.json and dashboard/data/toi-crossmatch.json; --apply adds the reference
 entries (dashboard/data/reference-candidates.json) and the false-positive verdicts (main/data/manual_verdicts.json).
 """
-import argparse, csv, json, os
+import argparse, csv, json, os, sys
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -65,7 +65,41 @@ def relation(our_p, our_t0, toi):
     return "OTHER", None
 
 
+DEEP = os.path.join(REPO, "special/deep_validation")
+
+
+def own_transits(tic):
+    """Transits our own deep check measured (special/deep_validation/TIC_<tic>/report.json from deep_check.py):
+    (dips, epochs with data but no dip); (None, None) without a deep check. The pipeline's transit count counts
+    predicted transit times with data, not measured dips, so it cannot show whether our period is established."""
+    try:
+        rep = json.load(open(os.path.join(DEEP, f"TIC_{tic}", "report.json")))
+    except (FileNotFoundError, ValueError):
+        return None, None
+    n = lambda x: len(x) if isinstance(x, (list, dict)) else int(x or 0)
+    return n(rep.get("epochs_with_dip")), n(rep.get("epochs_without_dip"))
+
+
+def add_own_transits(rows):
+    for r in rows:
+        r["ownDips"], r["epochsWithoutDip"] = own_transits(r["tic"]) if r["relation"] == "SAME_SINGLE" else (None, None)
+
+
+PUBLISH_KEYS = ("toi", "disposition", "toiPeriod", "relation", "detail", "action", "allTois", "ownDips", "epochsWithoutDip")
+
+
+def refresh_own_transits():
+    """Fill ownDips / epochsWithoutDip into the existing outputs without a new ExoFOP list."""
+    out = json.load(open(OUT))
+    add_own_transits(out["stars"])
+    json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
+    json.dump({str(r["tic"]): {k: r.get(k) for k in PUBLISH_KEYS} for r in out["stars"]}, open(PUBLISH, "w"), indent=1, ensure_ascii=False)
+    print("own transits refreshed")
+
+
 def main():
+    if sys.argv[1:] == ["--refresh-own-transits"]:
+        return refresh_own_transits()
     ap = argparse.ArgumentParser(); ap.add_argument("toi_csv"); ap.add_argument("--apply", action="store_true"); a = ap.parse_args()
     tois = {}
     for r in csv.DictReader(open(a.toi_csv)):
@@ -102,13 +136,14 @@ def main():
         rows.append(dict(tic=tic, toi=t["toi"], disposition=disp, toiPeriod=round(t["period"], 5), relation=kind, detail=detail,
                          action=action, ourPeriod=round(our_p, 5), ourT0=t0, hz=c.get("hz"), status=status,
                          allTois=[f"TOI-{x['toi']} ({x['disposition']})" for x in tois[tic]]))
+    add_own_transits(rows)
     counts = {}
     for r in rows: counts[r["action"]] = counts.get(r["action"], 0) + 1
     out = dict(generatedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"), source="ExoFOP TOI list; special/catalogue/toi_crossmatch.py",
                note="Zuordnung unseres Signals zum TOI desselben Sterns nach Periode und Transitzeit. Kein eigener Nachweis; TOI-Einstufung laut TESS-Team (TFOPWG).",
                counts=counts, stars=sorted(rows, key=lambda r: (r["action"], r["tic"])))
     json.dump(out, open(OUT, "w"), indent=1, ensure_ascii=False)
-    json.dump({str(r["tic"]): {k: r[k] for k in ("toi", "disposition", "toiPeriod", "relation", "detail", "action", "allTois")} for r in rows},
+    json.dump({str(r["tic"]): {k: r.get(k) for k in PUBLISH_KEYS} for r in rows},
               open(PUBLISH, "w"), indent=1, ensure_ascii=False)
     print("counts", counts)
     if a.apply:

@@ -1486,6 +1486,24 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Schutz:** Beide Dateien stehen in `.gitignore`.
 - **Commit:** `strukturscan: add pseudo structure mode`.
 
+## 2026-12-25 · Einzeltransit-TOIs mit unserer Periode geprüft
+
+- **Auftrag Koni:** die Einzeltransit-TOIs prüfen, bei denen ExoFOP keine Periode hat und unsere Periode passt
+  (Beziehung SAME_SINGLE).
+- **Fälle:** 10 Sterne. TOI-1567.01 war schon im FP-Archiv, TOI-2493.01 und TOI-2298.01 waren schon von Hand geprüft.
+  Die übrigen 7 (alle zu heiß für die HZ): TOI-6698.01, 5745.01, 7176.01, 225.01, 6671.01, 2085.01, 6653.01.
+- **Vorgehen:** `batch_vet.py --tics …` (deep_check.py, nur lesen), Berichte in `special/deep_validation/TIC_*`,
+  Übersicht `single_transit_tois_2026-12-25.json`.
+- **Ergebnis:** Bei allen 7 misst die Tiefenprüfung nur **einen** Transit. Bei 4 (TOI-6698, 7176, 6671, 6653) gibt es
+  Termine mit Daten, an denen nach unserer Periode ein Transit fehlt (zweimal ≥ 5σ: MISSING_DIP). Unsere Perioden sind
+  dort nicht belegt; keiner der 7 ist ein Fall wie TOI-2493.01. Das Pipeline-Feld `transits` zählt erwartete
+  Transitzeiten mit Daten (z. B. 3 bei TOI-6698), nicht gemessene Einbrüche.
+- **Korrektur der Kennzeichnung:** „Periode: eigene“ gilt bei SAME_SINGLE nur noch, wenn die Tiefenprüfung mindestens
+  zwei Transits misst und keiner fehlt (TOI-2493.01: 3 von 3, TOI-2298.01: 4 von 4). Sonst „Einzeltransit selbst
+  gefunden; unsere Periode ist nicht belegt …“ und kein Evidenzwert.
+  - `toi_crossmatch.py`: Felder `ownDips` / `epochsWithoutDip` aus den Berichten; `--refresh-own-transits` füllt
+    sie ohne neue ExoFOP-Liste.
+  - `toiCrossmatch.js` (`provenanceOf`), Tests `toiCrossmatch.test.js`, `main/tests/test_toi_crossmatch.py`.
 ## 2026-12-25 · Übersichtsdatei verschlankt, Sektorlisten-Meldung, PLATO
 
 - **candidates-summary.json:** 71,1 MB (GitHub warnt ab 50 MB, Grenze 100 MB). Drei Felder stehen bei allen 9.931
