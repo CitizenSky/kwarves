@@ -16,6 +16,7 @@ import numpy as np
 from photometry_v3 import VERSION,CONFIG,prepare,assess,phase
 from reassess_v3 import load_product,save
 from validation_checks import assess_with_checks, checks_for
+from summary_fields import summary_assessment
 
 SCRIPTS=Path(__file__).resolve().parents[1]
 
@@ -127,17 +128,19 @@ def data_checks():
             if completed:
                 archived=c.get('candidateAssessment',{})
                 valid=valid and c.get('catalogueStatus')=='CONFIRMED_PLANET' and c['evidenceScore']==100 and c['matrixColor']=='DARK_GREEN'
-                valid=valid and archived==d.get('candidateAssessment') and archived.get('basis')=='CATALOGUE_CONFIRMED_PLANET'
+                valid=valid and archived in (d.get('candidateAssessment'), summary_assessment(d.get('candidateAssessment'))) and archived.get('basis')=='CATALOGUE_CONFIRMED_PLANET'
                 valid=valid and c.get('researchEligible') is False and d.get('vvtStatus')=='COMPLETED' and not d.get('analysisReviewRequired')
                 valid=valid and not d.get('nextChecks') and d.get('finalDecision',{}).get('next_action')=='none_completed'
             elif archived_fp:
                 archived=c.get('candidateAssessment',{})
                 valid=valid and c['evidenceScore']==0 and c['matrixColor']=='RED' and c.get('matrixStatus')=='FP'
-                valid=valid and archived==d.get('candidateAssessment') and archived.get('basis') in ('MANUAL_FALSE_POSITIVE','CATALOGUE_FALSE_POSITIVE')
+                valid=valid and archived in (d.get('candidateAssessment'), summary_assessment(d.get('candidateAssessment'))) and archived.get('basis') in ('MANUAL_FALSE_POSITIVE','CATALOGUE_FALSE_POSITIVE')
                 valid=valid and c.get('researchEligible') is False and d.get('vvtStatus')=='COMPLETED' and not d.get('analysisReviewRequired')
                 valid=valid and not d.get('nextChecks') and d.get('finalDecision',{}).get('next_action')=='none_completed'
             else:
-                valid=valid and m['version']==VERSION and assessment==d.get('candidateAssessment')==c.get('candidateAssessment')
+                # the detail file holds the full assessment, the summary the reduced one (main/summary_fields.py);
+                # the full one is still accepted in the summary until the next stage rewrites it
+                valid=valid and m['version']==VERSION and assessment==d.get('candidateAssessment') and c.get('candidateAssessment') in (assessment, summary_assessment(assessment))
                 valid=valid and assessment['score']==c['evidenceScore'] and m['evidence_score']==c.get('localSignalScore')
             valid=valid and sum(m['score_components'].values())==m['evidence_score'] and m['confirmation']=='NOT_A_PLANET_CONFIRMATION'
             if m.get('blend_check')=='NOT_RECOMPUTED':

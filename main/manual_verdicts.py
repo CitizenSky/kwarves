@@ -165,6 +165,8 @@ def drop_archived_from_companion_review(dashboard: Path, archived: set[int]) -> 
 # [de] Wendet alle Entscheidungen auf die veröffentlichten Dateien an (Übersicht und Details). Zweimal
 # ausführen ändert nichts.
 def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from summary_fields import summary_row
     summary_path = dashboard / 'candidates-summary.json'
     summary = json.loads(summary_path.read_text(encoding='utf-8'))
     changed = 0
@@ -175,7 +177,7 @@ def publish(dashboard: Path = DASHBOARD, path: Path = VERDICTS) -> int:
         detail_path = dashboard / row['detailsPath']
         detail = apply_detail(json.loads(detail_path.read_text(encoding='utf-8')), verdict)
         detail_path.write_text(json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-        summary['candidates'][i] = {**row, **{k: detail[k] for k in SUMMARY_FIELDS}}
+        summary['candidates'][i] = summary_row({**row, **{k: detail[k] for k in SUMMARY_FIELDS}})
         changed += 1
     recount(summary)
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')

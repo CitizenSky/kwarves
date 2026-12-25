@@ -1518,3 +1518,23 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **zusatzanalysen.sh:** „character not in range“ kommt von zsh-`echo`, das `\u…` in der JSON-Ausgabe als Escape
   liest; nur die Log-Ausgabe wird abgeschnitten. Behebung (`print -r --`) erst, wenn keine Etappe läuft.
 - **PLATO:** PAX (`pax.esac.esa.int/tap`) antwortet weiterhin nicht; Nachtrag der Survey-Sterne bleibt offen.
+
+## 2026-12-25 · candidateAssessment in der Übersicht gekürzt (Schritt B)
+
+- **Freigabe Koni:** „ok“ zu A (Größenwächter, PR #113) und B.
+- **Umsetzung:** `main/summary_fields.py` legt fest, welche Teile von `candidateAssessment` nur in der Detaildatei
+  stehen: `validations`, `interpretation`, `screenedComponents`, `reviewFlags`, `policySha256`, `externalChecks`.
+  Score, Status, Basis, Version, Punktsummen und die archivierte lokale Messung bleiben in der Übersicht.
+  - Schreiber: `dashboard/build_dashboard_data.py` (`candidate_summary_record`), `main/validation_checks.py`,
+    `main/manual_verdicts.py` schreiben die gekürzte Fassung in die Übersicht, die volle in die Detaildatei.
+  - Archiv-Gedächtnis: `candidate_lifecycle.archived_signals()` nimmt die volle Bewertung archivierter Signale aus der
+    Detaildatei (gleiche Basis), sonst gingen ihre langen Teile verloren.
+  - Qualitätskontrolle (`quality_control.py`) und `pipelineConsistency.test.js`: Detaildatei = volle Bewertung,
+    Übersicht = gekürzte; bis die nächste Etappe neu schreibt, wird auch die volle Fassung in der Übersicht akzeptiert.
+  - Dashboard: die gekürzten Teile liest nur die Kandidatenkarte, die vorher die Detaildatei lädt.
+- **Probelauf** auf dem veröffentlichten Datenstand (`data_branch.py pull` im Arbeitsordner, nicht in der Pipeline):
+  0 Verstöße gegen die QC-Bedingung, alle 95 archivierten Signale behalten die volle Bewertung, Größe
+  71,2 → 61,3 MB, zusammen mit #112 → 55,0 MB.
+- **Tests:** neu `test_summary_fields.py`, erweitert `test_candidate_lifecycle.py`, `test_validation_checks.py`;
+  45 Python-Tests grün; Dashboard 269/270 grün, der eine Fehlschlag (Matrix gegen veröffentlichte Daten) tritt
+  wegen der laufenden Etappe auch ohne die Änderung auf.

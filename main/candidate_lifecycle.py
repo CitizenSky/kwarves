@@ -41,7 +41,18 @@ def is_archived(row):
 def archived_signals():
     if not SUMMARY.exists():
         return {}
-    return {int(c['tic']): c for c in json.loads(SUMMARY.read_text())['candidates'] if is_archived(c)}
+    rows = {int(c['tic']): c for c in json.loads(SUMMARY.read_text())['candidates'] if is_archived(c)}
+    # The summary keeps a reduced candidateAssessment (main/summary_fields.py); the archived assessment that is
+    # carried forward must be the full one from the detail file, otherwise its long parts would be lost.
+    for tic, row in rows.items():
+        detail_path = SUMMARY.parent / (row.get('detailsPath') or f'candidate-details/TIC_{tic}.json')
+        try:
+            full = json.loads(detail_path.read_text()).get('candidateAssessment')
+        except (OSError, ValueError):
+            continue
+        if isinstance(full, dict) and full.get('basis') == (row.get('candidateAssessment') or {}).get('basis'):
+            rows[tic] = {**row, 'candidateAssessment': full}
+    return rows
 
 
 # [de] Nur die bestätigten Planeten unter den archivierten Signalen.
