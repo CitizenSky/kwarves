@@ -13,6 +13,10 @@ on:
       - 'main/candidate_assessment.py'
       - 'main/candidate_lifecycle.py'
       - 'main/catalogue_identity.py'
+      # these change published results that quality control recomputes (e.g. the policy hash of validation_checks.py)
+      - 'main/validation_checks.py'
+      - 'main/manual_verdicts.py'
+      - 'main/summary_fields.py'
       - 'main/tests/test_published_validation.py'
       - 'main/tests/test_candidate_lifecycle.py'
       - 'main/tests/test_candidate_assessment.py'
