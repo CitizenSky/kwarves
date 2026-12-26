@@ -19,9 +19,9 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/main-VFJKzdq6.js"></script>
+    <script type="module" crossorigin src="./assets/main-CBq6r0dI.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/adminAuth-iy-laXqs.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-BTcr5J4u.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-DgQxK3E9.css">
   </head>
   <body>
     <div id="dataStatus" style="position:fixed;bottom:8px;right:8px;padding:4px 10px;border-radius:4px;font-size:12px;z-index:9999;background:#ffeaa7;color:#2d3436;">Lade Daten…</div>
@@ -348,11 +348,11 @@
                         <button type="button" class="legend-item" data-map-legend-filter="spc-prep" aria-pressed="false"><span class="dot spc-prep"></span> Gelb = SPC Prep</button>
                         <button type="button" class="legend-item" data-map-legend-filter="red" aria-pressed="false"><span class="dot red"></span> Rot = FP/Rejected</button>
                         <button type="button" class="legend-item" data-map-legend-filter="needs-data" aria-pressed="false"><span class="dot violet"></span> Violett = mehr Daten nötig</button>
-                        <span class="legend-item" data-map-legend-label="selected">Weisser Ring = ausgewählt</span>
+                        <button type="button" class="legend-item" id="liveSectorLegend" data-map-legend-filter="live-sector" aria-pressed="false" hidden><span class="dot live-sector" aria-hidden="true"></span> <span class="live-sector-text">Weißer Ring = TESS beobachtet gerade</span></button>
+                        <span class="legend-item" data-map-legend-label="selected">Leuchtender Punkt = ausgewählt</span>
                         <span class="legend-item" data-map-legend-label="sun"><span class="dot sun"></span> Sonne/Erde (Standpunkt)</span>
                         <button type="button" class="legend-item active" data-map-legend-filter="all" aria-pressed="true">Alle</button>
                         <button type="button" class="legend-item" data-map-legend-filter="violet" aria-pressed="false"><span class="dot hz" aria-hidden="true"></span> Türkiser Ring = HZ</button>
-                        <button type="button" class="legend-item" id="liveSectorLegend" data-map-legend-filter="live-sector" aria-pressed="false" hidden><span class="dot live-sector" aria-hidden="true"></span> <span class="live-sector-text">TESS beobachtet gerade</span></button>
                       </div>
                     </div>
                     <div class="map-side">
@@ -361,7 +361,7 @@
                       </div>
                       <div class="map-status">
                         <strong id="mapSelectedTic">-</strong>
-                        <span>Ausgewählter Kandidat (weisser Ring/Punkt)</span>
+                        <span>Ausgewählter Kandidat (leuchtender Punkt)</span>
                       </div>
                       <div class="map-status">
                         <strong id="mapObservedSectors">-</strong>

@@ -4,7 +4,7 @@
 // without a new data build. Display only, no evidence.
 import { tessMission } from '../state.js';
 
-export const LIVE_SECTOR_COLOR = "#c0c6cc";   // silver grey ring in the star maps
+export const LIVE_SECTOR_COLOR = "#f1f5f9";   // white ring in the star maps (legend: "Weißer Ring")
 
 function day(value) {
   const d = new Date(`${value}T00:00:00Z`);
