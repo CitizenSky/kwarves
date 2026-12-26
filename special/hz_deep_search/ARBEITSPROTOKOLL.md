@@ -1639,3 +1639,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Matrix mit den veröffentlichten Daten, läuft nur auf dem Mac und scheitert, solange eine Etappe die Matrix neu schreibt.
 - **Lehre:** vor einem PR mit Änderungen an `index.src.html` immer die komplette Testsuite laufen lassen und
   `dashboard/index.html` samt Bundle neu bauen.
+
+## 2026-12-26 · Filterknopf „TESS beobachtet gerade“ auf dem iPhone
+
+- **Befund Koni:** Auf dem iPhone reagierte nur dieser Legendenknopf nicht; „Rot = FP/Rejected“ funktionierte, die
+  neue Fassung war geladen. In Chrome, WebKit (Playwright 1.49.1) und der iPhone-Nachbildung funktionierte er.
+- **Vermutete Ursache:** Der lange Text enthielt Zahlen und ein Datum („Sektor 112, bis 17.01.2027: 729 Sterne“);
+  Safari auf iOS macht solche Stellen zu antippbaren Verweisen, die den Tipp abfangen (in keiner Testumgebung
+  nachstellbar).
+- **Behebung:** `<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">`; kurzer Text
+  „TESS beobachtet gerade (729)“, Sektor und Ende im Tooltip; innere Teile des Knopfs ohne eigene Tipps
+  (`pointer-events: none`); Punkt davor deutlich sichtbar. Gebaute Seite neu übernommen.
+- **Geprüft:** komplette Testsuite mit aktuellem Datenstand 276/276; WebKit-iPhone-Tipp: 9.924 → 729 Punkte, Knopf aktiv.
+  Bestätigung auf dem echten iPhone steht aus.
