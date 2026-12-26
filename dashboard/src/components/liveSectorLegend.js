@@ -15,8 +15,8 @@ export function updateLiveSectorLegend(sector, count) {
   const label = el.querySelector('.live-sector-text');
   if (label) {
     label.textContent = tr(
-      `Blauer gestrichelter Ring = TESS beobachtet gerade (Sektor ${sector.sector}, bis ${shortDate(sector.end)}): ${formatNumber(count)} Sterne`,
-      `Dashed blue ring = TESS is observing now (Sector ${sector.sector}, until ${shortDate(sector.end)}): ${formatNumber(count)} stars`,
-      `Anneau bleu pointillé = TESS observe en ce moment (secteur ${sector.sector}, jusqu’au ${shortDate(sector.end)}) : ${formatNumber(count)} étoiles`);
+      `Silbergrauer Ring (in Listen grüner Punkt) = TESS beobachtet gerade (Sektor ${sector.sector}, bis ${shortDate(sector.end)}): ${formatNumber(count)} Sterne`,
+      `Silver ring (green dot in lists) = TESS is observing now (Sector ${sector.sector}, until ${shortDate(sector.end)}): ${formatNumber(count)} stars`,
+      `Anneau argenté (point vert dans les listes) = TESS observe en ce moment (secteur ${sector.sector}, jusqu’au ${shortDate(sector.end)}) : ${formatNumber(count)} étoiles`);
   }
 }

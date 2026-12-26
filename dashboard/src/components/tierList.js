@@ -5,6 +5,7 @@
 // are placed by its result: clean keeps the evidence tier, one soft flag ("review") moves one tier down, flagged → D.
 import { data, isSpcPrepCandidate, isHabitableZoneCandidate } from '../dataLoader.js';
 import { tr, formatNumber } from '../i18n.js';
+import { liveSectorDot } from '../logic/liveSector.js';
 import { activeResearchCandidates } from '../logic/candidateLifecycle.js';
 import { MANUAL_TILES, assignments, tileLabel } from '../logic/manualTiles.js';
 import { evidenceTier, tierOf, setPrevetting, prevettingOf, isReferenceCandidate } from '../logic/tierPlacement.js';
@@ -60,7 +61,7 @@ function chip(candidate, rank) {
   const mark = !vet ? "" : vet.status === "SAUBER" ? ` <span class="tier-vet tier-vet-clean" title="${tr("Automatische Vorprüfung: kein Warnzeichen", "Automatic pre-vetting: no flag", "Pré-vérification automatique : aucun signal")}">✓</span>`
     : (vet.status === "PRUEFEN" || vet.status === "AUFFAELLIG") ? ` <span class="tier-vet tier-vet-flag" title="${tr("Automatische Vorprüfung, Warnzeichen", "Automatic pre-vetting, flags", "Pré-vérification automatique, signaux")}: ${vet.flags.join(", ")}">⚠</span>` : "";
   return `<button class="tier-chip" type="button" data-select-tic="${Number(candidate.tic)}" title="${tr("Rang", "Rank", "Rang")} ${rank}">
-      <span class="tier-chip-rank">${rank}</span><strong>TIC ${Number(candidate.tic)}</strong><span class="tier-chip-meta">${evidence}${hz}${mark}</span></button>`;
+      <span class="tier-chip-rank">${rank}</span><strong>TIC ${Number(candidate.tic)}</strong>${liveSectorDot(candidate, undefined, tr)}<span class="tier-chip-meta">${evidence}${hz}${mark}</span></button>`;
 }
 
 function renderManualTabs() {

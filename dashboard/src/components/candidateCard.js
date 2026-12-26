@@ -1,5 +1,6 @@
 import { isAdminLoggedIn, state } from '../state.js';
 import { t, tr, formatMaybe, formatFloat } from '../i18n.js';
+import { liveSectorDot } from '../logic/liveSector.js';
 import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, candidateVisualClass, colorClass, publicCandidatePool, publicVisibleCandidates, top20Candidates, reasonTagList, nextCheckList, formatNumber, formatDate, formatSectorList, candidateLabel, isHabitableZoneCandidate } from '../dataLoader.js';
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
@@ -532,7 +533,7 @@ export function renderSelected() {
   ].filter(Boolean).join("");
 
   if (els.selectedCardTitle) {
-    els.selectedCardTitle.textContent = `TIC ${candidate.tic}`;
+    els.selectedCardTitle.innerHTML = `TIC ${Number(candidate.tic)}${liveSectorDot(candidate, undefined, tr)}`;
   }
   if (els.selectedCardTic) {
     const meta = [];

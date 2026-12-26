@@ -16,3 +16,14 @@ describe('stars TESS is observing now', () => {
     expect(isObservedNow({ plannedSectors: [112] }, null)).toBe(false);
   });
 });
+
+describe('green live dot next to candidates', () => {
+  it('appears only while the star is in the running sector', async () => {
+    const { liveSectorDot } = await import('../src/logic/liveSector.js');
+    const s112 = { sector: 112, start: '2026-12-22', end: '2027-01-17' };
+    expect(liveSectorDot({ plannedSectors: [112] }, s112)).toContain('live-dot');
+    expect(liveSectorDot({ plannedSectors: [112] }, s112)).toContain('Sektor 112, bis 17.01.2027');
+    expect(liveSectorDot({ plannedSectors: [113] }, s112)).toBe('');
+    expect(liveSectorDot({ plannedSectors: [112] }, null)).toBe('');
+  });
+});

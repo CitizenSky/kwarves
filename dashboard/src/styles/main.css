@@ -6333,4 +6333,10 @@ tr.darkgreen {
 .reference-details[open] > summary { margin-bottom: 6px; }
 
 /* temporary marker: TESS is observing the star in the running sector (logic/liveSector.js) */
-.dot.live-sector { background: transparent; border: 1.5px dashed #8fb8ff; }
+.dot.live-sector { background: transparent; border: 1.5px dashed #c0c6cc; }
+/* small green light next to candidates TESS observes right now (logic/liveSector.js), until the sector ends */
+.live-dot { display: inline-block; width: 8px; height: 8px; margin-left: 6px; border-radius: 50%; background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25), 0 0 6px rgba(34, 197, 94, 0.8); vertical-align: middle;
+  animation: live-dot-pulse 2.4s ease-in-out infinite; }
+@keyframes live-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
