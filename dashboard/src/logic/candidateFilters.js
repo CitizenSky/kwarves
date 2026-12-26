@@ -6,6 +6,7 @@ import { isEarthLike } from './earthSimilarity.js';
 import { isSingleTransitDetection } from './singleTransit.js';
 import { hasGaiaReleaseFlag } from './gaiaReleases.js';
 import { isPlatoTarget } from './plato.js';
+import { isObservedNow } from './liveSector.js';
 import { worklistRank } from './worklist.js';
 
 function numberOrZero(value) {
@@ -169,6 +170,9 @@ export function candidateMatchesColorFilter(candidate, colorFilter = 'all') {
     case 'gaia':
       // Gaia DR3/DR4 hint: companion solution, astrometric anomaly or Gaia eclipsing binary.
       return hasGaiaReleaseFlag(candidate);
+    case 'live-sector':
+      // TESS observes the star in the running sector (temporary, logic/liveSector.js)
+      return isObservedNow(candidate);
     case 'plato':
       // Star observed by PLATO in its first long-pointing field (PIC catalogue, not yet an observation).
       return isPlatoTarget(candidate);

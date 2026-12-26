@@ -18,6 +18,8 @@ const STATIC_TEXT = {
   filter_gaia: ["Gaia DR3/DR4", "Gaia DR3/DR4", "Gaia DR3/DR4"],
   filter_gaia_title: ["Gaia DR3 und DR4 im Vergleich: Begleiter-Lösung, astrometrische Auffälligkeit oder Gaia-Klassifikation als bedeckender Doppelstern. Keine Evidenzpunkte.", "Gaia DR3 and DR4 compared: companion solution, astrometric anomaly or Gaia eclipsing-binary classification. No evidence points.", "Gaia DR3 et DR4 comparés : solution de compagnon, anomalie astrométrique ou classification Gaia en binaire à éclipses. Aucun point de preuve."],
   filter_plato: ["PLATO-Feld", "PLATO field", "Champ PLATO"],
+  filter_live_sector: ["TESS beobachtet gerade", "TESS observing now", "TESS observe en ce moment"],
+  filter_live_sector_title: ["Sterne, die TESS im laufenden Sektor gerade beobachtet (tess-point). Vorübergehend, bis der Sektor endet.", "Stars TESS is observing in the running sector (tess-point). Temporary, until the sector ends.", "Étoiles que TESS observe dans le secteur en cours (tess-point). Temporaire, jusqu’à la fin du secteur."],
   filter_plato_title: ["Sterne im ersten PLATO-Beobachtungsfeld LOPS2 laut PLATO Input Catalogue. Katalogdaten, noch keine PLATO-Messung (Start 2027).", "Stars in PLATO's first observing field LOPS2 according to the PLATO Input Catalogue. Catalogue data, not yet a PLATO measurement (launch 2027).", "Étoiles du premier champ d’observation PLATO LOPS2 selon le PLATO Input Catalogue. Données de catalogue, pas encore de mesure PLATO (lancement 2027)."],
   sort_label: ["Sortieren", "Sort", "Trier"],
   sort_evidence: ["Evidenz", "Evidence", "Évidence"],
