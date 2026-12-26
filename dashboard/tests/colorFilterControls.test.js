@@ -19,7 +19,7 @@ describe('map legend filters', () => {
     const candidates = JSON.parse(fs.readFileSync(new URL('../candidates-summary.json', import.meta.url), 'utf8')).candidates;
     const template = fs.readFileSync(new URL('../index.src.html', import.meta.url), 'utf8');
     const values = [...template.matchAll(/data-map-legend-filter="([^"]+)"/g)].map((m) => m[1]);
-    expect(values).toEqual(['darkgreen', 'green', 'yellow', 'spc-prep', 'red', 'needs-data', 'all', 'violet']);
+    expect(values).toEqual(['darkgreen', 'green', 'yellow', 'spc-prep', 'red', 'needs-data', 'all', 'violet', 'live-sector']);
     const controls = values.map((v) => button('mapLegendFilter', v));
     const state = { colorFilter: 'all', tablePage: 4 };let shown = [];
     setupColorFilterControls({ root: { querySelectorAll: () => controls }, state,
