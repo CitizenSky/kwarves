@@ -5,6 +5,7 @@ import { tr } from '../i18n.js';
 import { knownObjectStatusOf } from '../logic/knownObject.js';
 import { checkLabel, localizeText } from '../logic/displayText.js';
 import { daceRvView, rvFeasibilityView, rvInstrumentsView, rvMeasurementLabel } from '../logic/rvFeasibility.js';
+import { fullCheckTree } from '../logic/fullCheckTree.js';
 
 function statusLabels() {
   return {
@@ -97,6 +98,31 @@ function renderCheckTree(checkTree) {
     html += '</div>';
   }
   return html;
+}
+
+const TREE_ICON = {
+  passed: ["✓", "#147a68"], warning: ["⚠", "#b88220"], failed: ["✗", "#bf3e36"],
+  not_run: ["○", "#66736f"], not_applicable: ["–", "#8a948f"], info: ["ℹ", "#2f6f9f"],
+};
+const escTree = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// all methods, grouped (logic/fullCheckTree.js); display only
+function renderFullCheckTree(candidate, fd) {
+  return fullCheckTree(candidate, fd).map(function (group) {
+    var items = group.items.map(function (check) {
+      var icon = TREE_ICON[check.status] || TREE_ICON.not_run;
+      var name = group.id === "lightcurve" ? checkLabel(check.name) : escTree(check.name);
+      var html = '<div class="ct-item ct-' + check.status + '"><span class="ct-icon" style="color:' + icon[1] + '">' + icon[0] + '</span><span class="ct-name">' + name + '</span>';
+      if (check.value && check.value !== "–") html += '<span class="ct-value">' + escTree(check.value) + '</span>';
+      if (check.note) html += '<div class="ct-reason">' + (group.id === "lightcurve" ? localizeText(check.note) : escTree(check.note)) + '</div>';
+      if (check.source) html += '<div class="ct-source">' + escTree(check.source) + '</div>';
+      return html + '</div>';
+    }).join("");
+    return '<div class="ct-group"><div class="ct-group-title">' + escTree(group.title) + '</div>' + items + '</div>';
+  }).join("") + '<div class="ct-legend">' + [["passed", tr("bestanden", "passed", "réussi")], ["warning", tr("Warnung", "warning", "avertissement")],
+    ["failed", tr("nicht bestanden", "failed", "échoué")], ["not_run", tr("nicht geprüft", "not checked", "non vérifié")],
+    ["not_applicable", tr("nicht anwendbar", "not applicable", "non applicable")], ["info", tr("Angabe ohne Punkte", "information, no points", "information sans points")]]
+    .map(function (s) { var icon = TREE_ICON[s[0]]; return '<span><span style="color:' + icon[1] + '">' + icon[0] + '</span> ' + s[1] + '</span>'; }).join(" ") + '</div>';
 }
 
 function renderHeatmap(checkTree) {
@@ -264,7 +290,7 @@ export function renderFinalDecisionPanel(candidate) {
         '<div class="fd-matrix-row"><div class="fd-axis">' + tr("Signalqualität", "Signal quality", "Qualité du signal") + '</div><div class="fd-quadrant" style="border-color:' + signalColor + '"><div class="fd-quadrant-label">' + String(fd.signal_quality).toUpperCase() + '</div><div class="fd-quadrant-desc">' + tr("Transitsignal", "Transit signal", "Signal de transit") + '</div></div></div>' +
         '<div class="fd-matrix-row"><div class="fd-axis">' + tr("Datenqualität", "Data quality", "Qualité des données") + '</div><div class="fd-quadrant" style="border-color:' + dataColor + '"><div class="fd-quadrant-label">' + String(fd.data_quality).toUpperCase() + '</div><div class="fd-quadrant-desc">' + tr("TESS-Abdeckung", "TESS coverage", "Couverture TESS") + '</div></div></div>' +
       '</div>' +
-      '<div class="fd-section"><div class="fd-section-title">' + tr("Prüfbaum", "Check tree", "Arbre des contrôles") + '</div><div class="ct-tree">' + renderCheckTree(fd.check_tree) + '</div></div>' +
+      '<div class="fd-section"><div class="fd-section-title">' + tr("Prüfbaum – alle Methoden", "Check tree – all methods", "Arbre des contrôles – toutes les méthodes") + '</div><div class="ct-tree">' + renderFullCheckTree(candidate, fd) + '</div></div>' +
       '<div class="fd-section"><div class="fd-section-title">' + tr("Evidenz-Heatmap", "Evidence heatmap", "Carte des preuves") + '</div>' + renderHeatmap(fd.check_tree) + '</div>' +
       renderBlockers(fd.blockers) +
     '</div>' +

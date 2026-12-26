@@ -1670,3 +1670,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Ergebnis:** siehe `special/benchmark/README.md` – heutiges Verfahren Test P 0,38/R 0,45; SDE-Schwelle 7 verwirft
   Planeten ohne Fehlalarme zu verhindern; ≥ 4 Transits senkt Fehlalarme stark; optimierte Regel Test P 0,61/R 0,38;
   Injektionen: erdgroße Planeten mit P ≥ 10 d werden nicht gefunden. Keine Änderung an der Produktion.
+
+## 2026-12-26 · Prüfbaum zeigt alle Methoden
+
+- **Auftrag Koni:** Prüfbaum umbauen (vorher nur 12 Lichtkurvenprüfungen; Validierungen, Katalog, Gaia, HZ-Prüfkette
+  fehlten).
+- **Umsetzung:** `dashboard/src/logic/fullCheckTree.js` stellt die Methoden aus `main/docs/FILTER_UND_RANKING.md` in
+  sechs Gruppen zusammen (Lichtkurve, Validierungen 4 × 10 Punkte, Katalog und Urteile, Gaia, HZ-Prüfkette,
+  weitere Angaben ohne Punkte), je mit Status (bestanden / Warnung / nicht bestanden / nicht geprüft / nicht
+  anwendbar / Angabe), Messwert und Quelle. Nur Anzeige: Entscheidung und Evidenz-Heatmap unverändert. „Nicht
+  geprüft“ erscheint nie als bestanden; Morphologie ist als Lücke ohne Werkzeug gekennzeichnet.
+- **Beispiel TIC 181058659:** Lichtkurve überwiegend ✓, aber HZ-Vorprüfung ✗ (CENTROID, GAPS, DURATION, DEPTH,
+  ODD_EVEN), HZ-Stufe D, Lichtschwerpunkt/Aktivität/Morphologie nicht geprüft – vorher nicht sichtbar.
+- **Tests:** `dashboard/tests/fullCheckTree.test.js`; komplette Suite 280/280.
