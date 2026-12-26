@@ -1,0 +1,196 @@
+{
+ "tic": 181058659,
+ "period": 53.658862,
+ "t0": 3033.707057,
+ "t14_guess_hours": 21.6,
+ "star": {
+  "teff": 3922.0,
+  "rstar": 0.590832,
+  "mstar": 0.580544
+ },
+ "a_rs_from_density": 84.54,
+ "t14_max_central_hours": 5.32,
+ "windows": [
+  {
+   "epoch": -27,
+   "sector": 10,
+   "provider": "QLP",
+   "kind": "primary",
+   "points": 134,
+   "at_gap": true,
+   "red_noise_beta": 1.0
+  },
+  {
+   "epoch": -14,
+   "sector": 36,
+   "provider": "QLP",
+   "kind": "primary",
+   "points": 375,
+   "at_gap": true,
+   "red_noise_beta": 1.1
+  },
+  {
+   "epoch": 0,
+   "sector": 63,
+   "provider": "QLP",
+   "kind": "primary",
+   "points": 2223,
+   "at_gap": true,
+   "red_noise_beta": 1.5
+  },
+  {
+   "epoch": 19,
+   "sector": 99,
+   "provider": "QLP",
+   "kind": "primary",
+   "points": 2151,
+   "at_gap": true,
+   "red_noise_beta": 2.49
+  },
+  {
+   "epoch": 20,
+   "sector": 101,
+   "provider": "QLP",
+   "kind": "primary",
+   "points": 2239,
+   "at_gap": true,
+   "red_noise_beta": 3.14
+  },
+  {
+   "epoch": -14,
+   "sector": 37,
+   "provider": "QLP",
+   "kind": "secondary",
+   "points": 449,
+   "at_gap": true,
+   "red_noise_beta": 1.26
+  },
+  {
+   "epoch": 13,
+   "sector": 90,
+   "provider": "QLP",
+   "kind": "secondary",
+   "points": 2089,
+   "at_gap": false,
+   "red_noise_beta": 1.58
+  },
+  {
+   "epoch": 19,
+   "sector": 100,
+   "provider": "QLP",
+   "kind": "secondary",
+   "points": 2265,
+   "at_gap": true,
+   "red_noise_beta": 2.95
+  }
+ ],
+ "hypotheses": {
+  "H0": {
+   "chi2": 4572.37,
+   "k": 24,
+   "n": 11925,
+   "bic": 4797.64,
+   "aicc": 4620.47,
+   "delta_bic": 693.62
+  },
+  "H1": {
+   "chi2": 4470.55,
+   "k": 27,
+   "n": 11925,
+   "bic": 4723.98,
+   "aicc": 4524.67,
+   "delta_bic": 619.96
+  },
+  "H1f": {
+   "chi2": 4077.56,
+   "k": 28,
+   "n": 11925,
+   "bic": 4340.38,
+   "aicc": 4133.69,
+   "delta_bic": 236.36
+  },
+  "H2": {
+   "chi2": 3822.42,
+   "k": 30,
+   "n": 11925,
+   "bic": 4104.02,
+   "aicc": 3882.58,
+   "delta_bic": 0.0
+  },
+  "H3": {
+   "chi2": 3845.21,
+   "k": 48,
+   "n": 11925,
+   "bic": 4295.76,
+   "aicc": 3941.61,
+   "delta_bic": 191.74
+  },
+  "H4": {
+   "chi2": 3858.15,
+   "k": 41,
+   "n": 11925,
+   "bic": 4243.0,
+   "aicc": 3940.44,
+   "delta_bic": 138.98
+  }
+ },
+ "parameters": {
+  "H1": {
+   "dt_days": 0.1031,
+   "rp_rs": 0.0903,
+   "b": 0.0,
+   "a_rs": 84.54,
+   "t14_hours": 5.29,
+   "at_bound": true
+  },
+  "H1f": {
+   "dt_days": 0.0812,
+   "rp_rs": 0.1326,
+   "b": 0.824,
+   "a_rs": 9.02,
+   "t14_hours": 35.52,
+   "at_bound": false,
+   "implied_density_ratio": 0.001
+  },
+  "H2": {
+   "dt_days": 0.0043,
+   "rp_odd": 0.7377,
+   "rp_even": 0.6268,
+   "b": 1.5,
+   "a_rs": 6.61,
+   "secondary_depth_ppm": 9366.6,
+   "t14_hours": 56.01,
+   "at_bound": true
+  },
+  "H4": {
+   "tau_days": 1.6,
+   "gap_edges": 8
+  }
+ },
+ "note": "Statistischer Modellvergleich auf gleicher Datengrundlage; keine Bestätigung. H1f mit Dichteverhältnis weit unter 1 spricht für ein verdünntes Signal eines größeren Sterns (Blend), nicht für einen Planeten am Ziel.",
+ "verdict": {
+  "best": "H2",
+  "second": "H4",
+  "delta_bic": 138.98,
+  "strength": "unentschieden",
+  "caveats": [
+   "FIT_AT_PARAMETER_BOUND",
+   "CARRIED_BY_ONE_WINDOW"
+  ],
+  "planet_consistent": false,
+  "physics_checks_failed": [
+   "STELLAR_DENSITY_MISMATCH"
+  ],
+  "delta_bic_to_h0": 693.62,
+  "window_share_of_improvement": [
+   0.128,
+   0.006,
+   0.157,
+   0.57,
+   0.029,
+   0.088,
+   0.002,
+   0.018
+  ]
+ }
+}
