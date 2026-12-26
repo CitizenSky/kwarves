@@ -1592,3 +1592,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   9.931 Prüfungen, 0 fehlgeschlagen; Python-Tests grün.
 - **Lehre:** `validation_checks.py` und `candidate_assessment.py` nicht nebenbei ändern – jede Änderung der Datei
   ändert die Prüfsumme aller Ergebnisse und blockiert Deploys bis zur nächsten Etappe.
+
+## 2026-12-25/26 · Benchmark-Framework, Pilotlauf mit 40 Sternen
+
+- **Auftrag Koni:** wissenschaftliches Benchmark- und Validierungsframework (Referenzdatensatz, Injektionen,
+  Entwicklung/Test je Stern, Precision/Recall/F1/Falschalarmrate, Ablation, Schwellen nur auf Entwicklung),
+  Pilot mit 40 Sternen vor der Skalierung.
+- **Vorhanden war:** Survey-Injektion (Vollständigkeit, 2.524 Versuche), Audit der 7 Kontrollplaneten (kein
+  Blindtest), 20 Handprüfungsfälle, Regressionskontrollen der Qualitätskontrolle. Neu: `special/benchmark/`
+  (siehe README dort).
+- **Pilot-Ergebnis:** SDE-Schwelle verwirft echte Planeten (4/10 an der richtigen Periode, SNR bis 218, SDE 2,5–6,6);
+  Sekundäreinbruch-Veto wirksamste Prüfung; Schwellenoptimierung überangepasst (Entwicklung P 1,0/R 0,4, Test
+  P 0,25/R 0,2) – keine Änderung an der Produktion.
+- **Ergebnisse:** `special/benchmark/results/pilot_2026-12-25_standard`, `…_relaxed_sde`.

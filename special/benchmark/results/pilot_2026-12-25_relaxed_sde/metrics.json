@@ -1,0 +1,898 @@
+{
+ "run": {
+  "set": "pilot",
+  "stars": 40,
+  "searchVersion": "1.2.0",
+  "commit": "f443f4569d9ae621962e44266b37904dc604cfd2",
+  "referenceVersion": 1,
+  "referenceGeneratedAt": "2026-12-25T21:54:20+00:00",
+  "startedAt": "2026-12-25T22:43:43+00:00",
+  "workers": 3,
+  "relaxedSde": true,
+  "finishedAt": "2026-12-25T23:22:10+00:00"
+ },
+ "reference": {
+  "version": 1,
+  "generatedAt": "2026-12-25T21:54:20+00:00",
+  "rules": {
+   "active": "Fetherolf 2023 Amp >= 1000 ppm, 0.5 <= Pvar <= 30.0 d",
+   "control": "target with local light curves, not in NASA ps (transiting), Prša 2022, Fetherolf 2023 or the TOI list",
+   "split": "sha256(salt:TIC) even -> dev, odd -> test (per star)",
+   "ambiguous": "in more than one class; left out"
+  }
+ },
+ "stars": 40,
+ "dev": {
+  "stars": 20,
+  "planets": 5,
+  "tp": 0,
+  "alias": 0,
+  "planetWrongPeriod": 0,
+  "fn": 5,
+  "fp": 4,
+  "vetoedPlanets": 2,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "falseAlarmRate": {
+   "EB": 0.2,
+   "ACTIVE": 0.4,
+   "CONTROL": 0.2
+  },
+  "noData": 0,
+  "singleTransitRate": {
+   "PLANET": 0.4,
+   "EB": 0.4,
+   "ACTIVE": 0.2,
+   "CONTROL": 0.4
+  }
+ },
+ "test": {
+  "stars": 20,
+  "planets": 5,
+  "tp": 0,
+  "alias": 0,
+  "planetWrongPeriod": 1,
+  "fn": 5,
+  "fp": 5,
+  "vetoedPlanets": 4,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "falseAlarmRate": {
+   "EB": 0.2,
+   "ACTIVE": 0.6,
+   "CONTROL": 0.2
+  },
+  "noData": 0,
+  "singleTransitRate": {
+   "PLANET": 0.2,
+   "EB": 0.4,
+   "ACTIVE": 0.2,
+   "CONTROL": 0.2
+  }
+ },
+ "all": {
+  "stars": 40,
+  "planets": 10,
+  "tp": 0,
+  "alias": 0,
+  "planetWrongPeriod": 1,
+  "fn": 10,
+  "fp": 9,
+  "vetoedPlanets": 6,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "falseAlarmRate": {
+   "EB": 0.2,
+   "ACTIVE": 0.5,
+   "CONTROL": 0.2
+  },
+  "noData": 0,
+  "singleTransitRate": {
+   "PLANET": 0.3,
+   "EB": 0.4,
+   "ACTIVE": 0.2,
+   "CONTROL": 0.3
+  }
+ },
+ "perStar": [
+  {
+   "tic": 202427220,
+   "label": "ACTIVE",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 263605985,
+   "label": "CONTROL",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 281728276,
+   "label": "EB",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 366824976,
+   "label": "CONTROL",
+   "split": "dev",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 124712820,
+   "label": "EB",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 37749396,
+   "label": "PLANET",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 429302040,
+   "label": "PLANET",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 359676320,
+   "label": "EB",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 18942729,
+   "label": "PLANET",
+   "split": "test",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 206649107,
+   "label": "ACTIVE",
+   "split": "test",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 38135746,
+   "label": "CONTROL",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 418761354,
+   "label": "PLANET",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 264301570,
+   "label": "EB",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 44161614,
+   "label": "PLANET",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 235555471,
+   "label": "ACTIVE",
+   "split": "dev",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 90716944,
+   "label": "EB",
+   "split": "test",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 206386455,
+   "label": "ACTIVE",
+   "split": "test",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 441694629,
+   "label": "EB",
+   "split": "test",
+   "positive": true,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 429278324,
+   "label": "CONTROL",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 214517366,
+   "label": "EB",
+   "split": "dev",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 173103335,
+   "label": "PLANET",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 306955469,
+   "label": "EB",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 448369342,
+   "label": "CONTROL",
+   "split": "test",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 62483237,
+   "label": "PLANET",
+   "split": "test",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 405272776,
+   "label": "CONTROL",
+   "split": "test",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 383552836,
+   "label": "CONTROL",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 87216634,
+   "label": "PLANET",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": true,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 229406743,
+   "label": "ACTIVE",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 22011809,
+   "label": "ACTIVE",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 129810365,
+   "label": "EB",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "REVIEW",
+   "noData": false
+  },
+  {
+   "tic": 436738888,
+   "label": "CONTROL",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 135043332,
+   "label": "PLANET",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 357251888,
+   "label": "CONTROL",
+   "split": "dev",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "NO_SIGNAL",
+   "noData": false
+  },
+  {
+   "tic": 352915304,
+   "label": "EB",
+   "split": "test",
+   "positive": false,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 293166952,
+   "label": "ACTIVE",
+   "split": "dev",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 347332255,
+   "label": "PLANET",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 259271084,
+   "label": "ACTIVE",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 275377096,
+   "label": "ACTIVE",
+   "split": "test",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 349976207,
+   "label": "CONTROL",
+   "split": "dev",
+   "positive": false,
+   "single": true,
+   "match": null,
+   "vetoed": false,
+   "status": "SINGLE_TRANSIT_CANDIDATE",
+   "noData": false
+  },
+  {
+   "tic": 365070076,
+   "label": "ACTIVE",
+   "split": "test",
+   "positive": true,
+   "single": false,
+   "match": null,
+   "vetoed": false,
+   "status": "CANDIDATE",
+   "noData": false
+  }
+ ],
+ "ablationDev": [
+  {
+   "check": "Basis (survey 1.2.0)",
+   "change": "–",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "ODD_EVEN_REVIEW",
+   "change": "Veto aus",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "SECONDARY_REVIEW",
+   "change": "Veto aus",
+   "tp": 0,
+   "fp": 7,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.6,
+    "ACTIVE": 0.6,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "TOO_LARGE_FOR_PLANET",
+   "change": "Veto aus",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "SATURATED_STAR",
+   "change": "Veto aus",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "CENTROID_SHIFT_REVIEW",
+   "change": "Veto aus",
+   "tp": 0,
+   "fp": 5,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.4,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "DEPTH_VARIATION_REVIEW",
+   "change": "als Veto",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "ONLY_TWO_TRANSITS",
+   "change": "als Veto",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "SAP_PDCSAP_NOT_AVAILABLE",
+   "change": "als Veto",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "PERIOD_SEARCH_BOUNDARY",
+   "change": "als Veto",
+   "tp": 0,
+   "fp": 4,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "snr ≥ 10.0",
+   "change": "strenger",
+   "tp": 0,
+   "fp": 1,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.0
+   }
+  },
+  {
+   "check": "snr ≥ 15.0",
+   "change": "strenger",
+   "tp": 0,
+   "fp": 1,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.0
+   }
+  },
+  {
+   "check": "events ≥ 4",
+   "change": "strenger",
+   "tp": 0,
+   "fp": 0,
+   "fn": 5,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.0,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.0
+   }
+  },
+  {
+   "check": "sde ≥ 5.0",
+   "change": "strenger",
+   "tp": 1,
+   "fp": 4,
+   "fn": 4,
+   "precision": 0.2,
+   "recall": 0.2,
+   "f1": 0.2,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "sde ≥ 3.0",
+   "change": "strenger",
+   "tp": 2,
+   "fp": 4,
+   "fn": 3,
+   "precision": 0.333,
+   "recall": 0.4,
+   "f1": 0.364,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "sde ≥ 0.0",
+   "change": "strenger",
+   "tp": 2,
+   "fp": 4,
+   "fn": 3,
+   "precision": 0.333,
+   "recall": 0.4,
+   "f1": 0.364,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.2
+   }
+  },
+  {
+   "check": "singles ≥ True",
+   "change": "strenger",
+   "tp": 0,
+   "fp": 9,
+   "fn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.6,
+    "ACTIVE": 0.6,
+    "CONTROL": 0.6
+   }
+  }
+ ],
+ "tuning": {
+  "rule": {
+   "snr": 8.0,
+   "events": 3,
+   "radius": 10.0,
+   "sde": 4.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false
+  },
+  "dev": {
+   "stars": 20,
+   "planets": 5,
+   "tp": 2,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 3,
+   "fp": 0,
+   "vetoedPlanets": 0,
+   "precision": 1.0,
+   "recall": 0.4,
+   "f1": 0.571,
+   "falseAlarmRate": {
+    "EB": 0.0,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.0
+   },
+   "noData": 0,
+   "singleTransitRate": {
+    "PLANET": 0.4,
+    "EB": 0.4,
+    "ACTIVE": 0.2,
+    "CONTROL": 0.4
+   }
+  },
+  "test": {
+   "stars": 20,
+   "planets": 5,
+   "tp": 1,
+   "alias": 0,
+   "planetWrongPeriod": 1,
+   "fn": 4,
+   "fp": 3,
+   "vetoedPlanets": 3,
+   "precision": 0.25,
+   "recall": 0.2,
+   "f1": 0.222,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.4,
+    "CONTROL": 0.0
+   },
+   "noData": 0,
+   "singleTransitRate": {
+    "PLANET": 0.2,
+    "EB": 0.4,
+    "ACTIVE": 0.2,
+    "CONTROL": 0.2
+   }
+  },
+  "baseTest": {
+   "stars": 20,
+   "planets": 5,
+   "tp": 0,
+   "alias": 0,
+   "planetWrongPeriod": 1,
+   "fn": 5,
+   "fp": 5,
+   "vetoedPlanets": 4,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "falseAlarmRate": {
+    "EB": 0.2,
+    "ACTIVE": 0.6,
+    "CONTROL": 0.2
+   },
+   "noData": 0,
+   "singleTransitRate": {
+    "PLANET": 0.2,
+    "EB": 0.4,
+    "ACTIVE": 0.2,
+    "CONTROL": 0.2
+   }
+  },
+  "gridSize": 630
+ },
+ "injections": null,
+ "runtimeSeconds": {
+  "median": 101.1,
+  "max": 720.8,
+  "total": 6071.6
+ }
+}
