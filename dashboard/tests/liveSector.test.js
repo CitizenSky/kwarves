@@ -27,3 +27,14 @@ describe('green live dot next to candidates', () => {
     expect(liveSectorDot({ plannedSectors: [112] }, null)).toBe('');
   });
 });
+
+describe('live sector filter', () => {
+  it('filters the map and the list to the stars TESS is observing now', async () => {
+    const { candidateMatchesColorFilter } = await import('../src/logic/candidateFilters.js');
+    const { liveSector } = await import('../src/logic/liveSector.js');
+    const sector = liveSector();
+    const inSector = { plannedSectors: sector ? [sector.sector] : [] };
+    expect(candidateMatchesColorFilter({ plannedSectors: [1] }, 'live-sector')).toBe(false);
+    expect(candidateMatchesColorFilter(inSector, 'live-sector')).toBe(Boolean(sector));
+  });
+});

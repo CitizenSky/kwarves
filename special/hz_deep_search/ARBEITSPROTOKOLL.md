@@ -1614,3 +1614,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   (`liveSectorDot` in `logic/liveSector.js`) in der Kandidatenliste, der Tier-Liste und im Titel der Kandidatenkarte,
   Tooltip mit Sektor und Ende; ohne Animation bei „Bewegung reduzieren“. Beides verschwindet mit dem Sektorende.
 - **Tests:** `dashboard/tests/liveSector.test.js` erweitert.
+
+## 2026-12-26 · Filter „TESS beobachtet gerade“ für Karte und Liste
+
+- **Hinweis Koni:** Die Sterne im laufenden Sektor ließen sich auf der Karte nicht gezielt auswählen.
+- **Umsetzung:** Farbfilter `live-sector` (`candidateMatchesColorFilter`, `logic/candidateFilters.js`); der
+  Legendeneintrag der Sternkarte ist jetzt ein Filterknopf wie die übrigen, dazu ein Eintrag im Menü „Weitere
+  Filter“ der Kandidatenliste (DE/EN/FR). Karte und Liste zeigen dann nur diese Sterne.
+- **Wöchentliche Sektorprüfung (Pipeline, außerhalb des Repos):** `bin/kwarves_pipeline.sh` holt neue TESS-Sektoren
+  jetzt in jeder Etappe, wenn die letzte erfolgreiche Prüfung (`logs/sektoren_zuletzt.txt`) älter als 7 Tage ist; ein
+  fehlgeschlagener Download bricht die Etappe nicht ab. Grund: Der Monatslauf (3. um 02:41) gab bei laufender
+  Etappe auf und lief nie (launchd runs = 0). Sicherung `bin/kwarves_pipeline.sh.bak-2026-12-26`; Logik in 6 Fällen
+  getestet, Austausch per Umbenennen.
+- **Tests:** `liveSector.test.js`, `candidateFilters.test.js` (Liste der Filterknöpfe).

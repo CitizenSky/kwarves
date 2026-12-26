@@ -162,6 +162,7 @@
                           <button class="small-button" type="button" data-color-filter="single" data-i18n="filter_single" data-i18n-title="filter_single_title" title="Einzel- oder Doppeltransits aus der Suche nach langen Perioden. Folgeziel, keine Evidenz.">Einzeltransits</button>
                           <button class="small-button" type="button" data-color-filter="gaia" data-i18n="filter_gaia" data-i18n-title="filter_gaia_title" title="Gaia DR3 und DR4 im Vergleich: Begleiter-Lösung, astrometrische Auffälligkeit oder Gaia-Klassifikation als bedeckender Doppelstern. Keine Evidenzpunkte.">Gaia DR3/DR4</button>
                           <button class="small-button" type="button" data-color-filter="plato" data-i18n="filter_plato" data-i18n-title="filter_plato_title" title="Sterne im ersten PLATO-Beobachtungsfeld LOPS2 laut PLATO Input Catalogue. Katalogdaten, noch keine PLATO-Messung (Start 2027).">PLATO-Feld</button>
+                          <button class="small-button" type="button" data-color-filter="live-sector" data-i18n="filter_live_sector" data-i18n-title="filter_live_sector_title" title="Sterne, die TESS im laufenden Sektor gerade beobachtet (tess-point). Vorübergehend, bis der Sektor endet.">TESS beobachtet gerade</button>
                           <button class="small-button" type="button" data-color-filter="rv" data-i18n="filter_rv" data-i18n-title="filter_rv_title" title="Vorhergesagtes Sternwackeln ≥ 3 m/s und Stern hell genug (Vmag ≤ 12). Hilfe für die Nachbeobachtung, keine Evidenz.">RV machbar</button>
                         </div>
                       </details>
@@ -347,7 +348,7 @@
                         <span class="legend-item" data-map-legend-label="sun"><span class="dot sun"></span> Sonne/Erde (Standpunkt)</span>
                         <button type="button" class="legend-item active" data-map-legend-filter="all" aria-pressed="true">Alle</button>
                         <button type="button" class="legend-item" data-map-legend-filter="violet" aria-pressed="false"><span class="dot hz" aria-hidden="true"></span> Türkiser Ring = HZ</button>
-                        <span class="legend-item" id="liveSectorLegend" hidden><span class="dot live-sector" aria-hidden="true"></span> <span class="live-sector-text">TESS beobachtet gerade</span></span>
+                        <button type="button" class="legend-item" id="liveSectorLegend" data-map-legend-filter="live-sector" aria-pressed="false" hidden><span class="dot live-sector" aria-hidden="true"></span> <span class="live-sector-text">TESS beobachtet gerade</span></button>
                       </div>
                     </div>
                     <div class="map-side">
