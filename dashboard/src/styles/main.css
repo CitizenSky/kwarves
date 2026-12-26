@@ -6342,3 +6342,10 @@ tr.darkgreen {
   animation: live-dot-pulse 2.4s ease-in-out infinite; }
 @keyframes live-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+/* full check tree (logic/fullCheckTree.js) */
+.ct-group { margin: 0 0 12px; }
+.ct-group-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #4b5a55; margin: 8px 0 4px; }
+.ct-value { margin-left: 8px; font-size: 12px; font-weight: 600; color: #2d3a36; }
+.ct-source { font-size: 11px; color: #7b8783; margin-left: 22px; }
+.ct-item.ct-not_run .ct-name, .ct-item.ct-not_applicable .ct-name { color: #6b7570; }
+.ct-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #5b6863; margin-top: 6px; }
