@@ -32,6 +32,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 SURVEY = os.path.join(REPO, "survey")
 LOCAL = "/Users/koni/astro_projects/tess_fits/survey"
+CACHE = "/Volumes/Astro/lightkurve/cache/mastDownload"   # lightkurve downloads (download_lightcurves.py)
 PREFERENCE = {"SPOC": 0, "TESS-SPOC": 1, "QLP": 2}
 
 
@@ -52,7 +53,10 @@ def load_star(tic: int, star: dict):
     sys.path.insert(0, SURVEY)
     import search as S
     by_sector = defaultdict(list)
-    for f in sorted(glob.glob(os.path.join(LOCAL, f"TIC_{tic}", "*.fits"))):
+    files = glob.glob(os.path.join(LOCAL, f"TIC_{tic}", "*.fits"))
+    files += [f for f in glob.glob(os.path.join(CACHE, "*", f"*{tic:016d}*", f"*{tic:016d}*.fits"))
+              if "_lc.fits" in f or "_llc.fits" in f]
+    for f in sorted(files):
         if "_tp" in os.path.basename(f):
             continue
         by_sector[sector_of(f)].append(f)

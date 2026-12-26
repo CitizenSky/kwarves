@@ -1661,3 +1661,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   gerade (729)“; die Ringe in 2D- und 3D-Karte sind weiß (`#f1f5f9`); der ausgewählte Stern heißt in Legende und
   Seitenleiste „Leuchtender Punkt = ausgewählt“ (DE/EN/FR). Gebaute Seite neu.
 - **Geprüft:** Testsuite 276/276; WebKit-iPhone: Antippen 9.924 → 729 Punkte, Knopf aktiv.
+
+## 2026-12-26 · Benchmark-Lauf mit 364 Sternen und 200 Injektionen
+
+- **Auftrag Koni:** großer Lauf mit den 64 vorhandenen Planetensternen (36 weitere scheiterten am MAST-Download).
+- **Erweiterungen:** `download_lightcurves.py` (fehlende Lichtkurven in den lightkurve-Cache auf „Astro“),
+  Referenzdatensatz Version 2 (liest auch den Cache, Pilot eingefroren), `run_benchmark.py` liest den Cache.
+- **Ergebnis:** siehe `special/benchmark/README.md` – heutiges Verfahren Test P 0,38/R 0,45; SDE-Schwelle 7 verwirft
+  Planeten ohne Fehlalarme zu verhindern; ≥ 4 Transits senkt Fehlalarme stark; optimierte Regel Test P 0,61/R 0,38;
+  Injektionen: erdgroße Planeten mit P ≥ 10 d werden nicht gefunden. Keine Änderung an der Produktion.
