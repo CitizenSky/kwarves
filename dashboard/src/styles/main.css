@@ -6333,7 +6333,7 @@ tr.darkgreen {
 .reference-details[open] > summary { margin-bottom: 6px; }
 
 /* temporary marker: TESS is observing the star in the running sector (logic/liveSector.js) */
-.dot.live-sector { background: #c0c6cc; border: 2px solid #8a939c; box-sizing: border-box; }
+.dot.live-sector { background: #ffffff; border: 2px solid #6b7280; box-sizing: border-box; }
 /* the inner parts never take the tap themselves (iOS) */
 #liveSectorLegend * { pointer-events: none; }
 /* small green light next to candidates TESS observes right now (logic/liveSector.js), until the sector ends */

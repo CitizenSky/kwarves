@@ -1652,3 +1652,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   (`pointer-events: none`); Punkt davor deutlich sichtbar. Gebaute Seite neu übernommen.
 - **Geprüft:** komplette Testsuite mit aktuellem Datenstand 276/276; WebKit-iPhone-Tipp: 9.924 → 729 Punkte, Knopf aktiv.
   Bestätigung auf dem echten iPhone steht aus.
+
+## 2026-12-26 · Legende: „Weißer Ring“ ist jetzt der Filter für den laufenden TESS-Sektor
+
+- **Hinweis Koni:** Auf dem iPhone wirken die Sektorringe weiß; in der Legende stand „Weisser Ring = ausgewählt“ als
+  reiner Text ohne Funktion, der eigentliche Filterknopf hieß anders und wurde nicht als derselbe erkannt.
+- **Umsetzung:** Der Filterknopf steht an der Stelle des alten Textfelds und heißt „Weißer Ring = TESS beobachtet
+  gerade (729)“; die Ringe in 2D- und 3D-Karte sind weiß (`#f1f5f9`); der ausgewählte Stern heißt in Legende und
+  Seitenleiste „Leuchtender Punkt = ausgewählt“ (DE/EN/FR). Gebaute Seite neu.
+- **Geprüft:** Testsuite 276/276; WebKit-iPhone: Antippen 9.924 → 729 Punkte, Knopf aktiv.
