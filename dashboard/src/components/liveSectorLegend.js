@@ -12,11 +12,11 @@ export function updateLiveSectorLegend(sector, count) {
   if (!el) return;
   if (!sector) { el.hidden = true; return; }
   el.hidden = false;
+  // short label without a date: iOS Safari's data detectors made the long label tappable and swallowed the tap
   const label = el.querySelector('.live-sector-text');
-  if (label) {
-    label.textContent = tr(
-      `Silbergrauer Ring (in Listen grüner Punkt) = TESS beobachtet gerade (Sektor ${sector.sector}, bis ${shortDate(sector.end)}): ${formatNumber(count)} Sterne`,
-      `Silver ring (green dot in lists) = TESS is observing now (Sector ${sector.sector}, until ${shortDate(sector.end)}): ${formatNumber(count)} stars`,
-      `Anneau argenté (point vert dans les listes) = TESS observe en ce moment (secteur ${sector.sector}, jusqu’au ${shortDate(sector.end)}) : ${formatNumber(count)} étoiles`);
-  }
+  if (label) label.textContent = tr('TESS beobachtet gerade', 'TESS observing now', 'TESS observe en ce moment') + ` (${formatNumber(count)})`;
+  el.title = tr(
+    `Silbergrauer Ring in der Karte, grüner Punkt in den Listen: TESS beobachtet diese Sterne gerade (Sektor ${sector.sector}, bis ${shortDate(sector.end)}). Antippen filtert Karte und Liste.`,
+    `Silver ring on the map, green dot in the lists: TESS is observing these stars now (Sector ${sector.sector}, until ${shortDate(sector.end)}). Tap to filter map and list.`,
+    `Anneau argenté sur la carte, point vert dans les listes : TESS observe ces étoiles en ce moment (secteur ${sector.sector}, jusqu’au ${shortDate(sector.end)}). Toucher pour filtrer.`);
 }
