@@ -1605,3 +1605,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Sekundäreinbruch-Veto wirksamste Prüfung; Schwellenoptimierung überangepasst (Entwicklung P 1,0/R 0,4, Test
   P 0,25/R 0,2) – keine Änderung an der Produktion.
 - **Ergebnisse:** `special/benchmark/results/pilot_2026-12-25_standard`, `…_relaxed_sde`.
+
+## 2026-12-26 · Laufender TESS-Sektor: silbergrau in den Karten, grüner Punkt an den Kandidaten
+
+- **Wunsch Koni:** Sterne im laufenden Sektor silbergrau; an den Kandidaten im Dashboard ein kleines grünes Licht,
+  bis TESS den Sektor abgeschlossen hat.
+- **Umsetzung:** Ring in 2D- und 3D-Karte silbergrau (`#c0c6cc`); grüner, leicht pulsierender Punkt
+  (`liveSectorDot` in `logic/liveSector.js`) in der Kandidatenliste, der Tier-Liste und im Titel der Kandidatenkarte,
+  Tooltip mit Sektor und Ende; ohne Animation bei „Bewegung reduzieren“. Beides verschwindet mit dem Sektorende.
+- **Tests:** `dashboard/tests/liveSector.test.js` erweitert.
