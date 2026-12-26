@@ -1627,3 +1627,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Etappe auf und lief nie (launchd runs = 0). Sicherung `bin/kwarves_pipeline.sh.bak-2026-12-26`; Logik in 6 Fällen
   getestet, Austausch per Umbenennen.
 - **Tests:** `liveSector.test.js`, `candidateFilters.test.js` (Liste der Filterknöpfe).
+
+## 2026-12-26 · Deploy von #121 gescheitert – gebaute Seite und Legendentest nachgezogen
+
+- **Befund:** Der Build-Schritt des Deploys scheiterte an zwei Dashboard-Tests: `pipelineConsistency` verlangt in der
+  eingecheckten gebauten Seite `dashboard/index.html` dieselbe Zahl Filterknöpfe wie in `index.src.html` (14 statt
+  15), `colorFilterControls` eine feste Liste der Legendenfilter. Live blieb der Stand von #120.
+- **Behebung:** `dashboard/index.html` und Bundle aus `dist/` übernommen (wie zuletzt am 09.12.), Legendenliste um
+  `live-sector` ergänzt.
+- **Geprüft:** komplette Testsuite mit veröffentlichten Daten: 275/276 grün; der eine Fehlschlag vergleicht die lokale
+  Matrix mit den veröffentlichten Daten, läuft nur auf dem Mac und scheitert, solange eine Etappe die Matrix neu schreibt.
+- **Lehre:** vor einem PR mit Änderungen an `index.src.html` immer die komplette Testsuite laufen lassen und
+  `dashboard/index.html` samt Bundle neu bauen.

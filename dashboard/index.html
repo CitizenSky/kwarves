@@ -17,9 +17,9 @@
     <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="dashboard-notifications.js?v=20260601a"></script>
-    <script type="module" crossorigin src="./assets/main-DlEHzO-8.js"></script>
+    <script type="module" crossorigin src="./assets/main-COkOyb0g.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/adminAuth-iy-laXqs.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CEnx6Ig0.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-rqqH2m8K.css">
   </head>
   <body>
     <div id="dataStatus" style="position:fixed;bottom:8px;right:8px;padding:4px 10px;border-radius:4px;font-size:12px;z-index:9999;background:#ffeaa7;color:#2d3436;">Lade Daten…</div>
@@ -40,8 +40,12 @@
             <i data-lucide="table-2"></i>
             <span>Kandidaten</span>
           </button>
-          <button type="button" title="Analyse" data-nav-target="treePanel">
+          <button type="button" title="Suche" data-nav-search>
             <i data-lucide="search"></i>
+            <span>Suche</span>
+          </button>
+          <button type="button" title="Analyse" data-nav-target="treePanel">
+            <i data-lucide="network"></i>
             <span>Analyse</span>
           </button>
           <button type="button" title="TESS" data-nav-target="tessPanel">
@@ -105,6 +109,16 @@
             </div>
             <span class="date" id="dashboardDateLabel">Heute</span>
           </div>
+          <!-- B) Short project introduction (texts in staticText.js, intro_*) -->
+          <section class="project-intro" aria-labelledby="introTitle">
+            <h2 id="introTitle" data-i18n="intro_title">Worum es geht</h2>
+            <p class="project-intro-wip" role="note" data-i18n="intro_wip">Diese Seite ist im Aufbau – mit Änderungen ist zu rechnen.</p>
+            <div class="project-intro-grid">
+              <div><h3 data-i18n="intro_what_head">Das Projekt</h3><p data-i18n="intro_what">Unabhängiges Privatprojekt: Suche nach Planeten um nahe Sterne, vor allem K-Zwerge, in öffentlichen Daten.</p></div>
+              <div><h3 data-i18n="intro_how_head">Methoden</h3><p data-i18n="intro_how">Transits in TESS-Lichtkurven (auch Einzeltransits), Sternwackeln aus Gaia- und Hipparcos-Astrometrie, Radialgeschwindigkeiten aus öffentlichen Archiven (HARPS, ESPRESSO). Jedes Signal wird geprüft und erhält eine Evidenz von 0 bis 100.</p></div>
+              <div><h3 data-i18n="intro_goal_head">Das Ziel</h3><p data-i18n="intro_goal">Kleine Planeten in der habitablen Zone finden und gute Kandidaten für die Nachbeobachtung vorbereiten, voll automatisiert von neuen Daten bis zur Bewertung. Kandidaten sind keine bestätigten Planeten.</p></div>
+            </div>
+          </section>
           <div class="mobile-overview-mount" id="mobileOverviewMount" hidden></div>
 
           <!-- C) 2x2 Quad Layout -->
@@ -150,6 +164,7 @@
                           <button class="small-button" type="button" data-color-filter="single" data-i18n="filter_single" data-i18n-title="filter_single_title" title="Einzel- oder Doppeltransits aus der Suche nach langen Perioden. Folgeziel, keine Evidenz.">Einzeltransits</button>
                           <button class="small-button" type="button" data-color-filter="gaia" data-i18n="filter_gaia" data-i18n-title="filter_gaia_title" title="Gaia DR3 und DR4 im Vergleich: Begleiter-Lösung, astrometrische Auffälligkeit oder Gaia-Klassifikation als bedeckender Doppelstern. Keine Evidenzpunkte.">Gaia DR3/DR4</button>
                           <button class="small-button" type="button" data-color-filter="plato" data-i18n="filter_plato" data-i18n-title="filter_plato_title" title="Sterne im ersten PLATO-Beobachtungsfeld LOPS2 laut PLATO Input Catalogue. Katalogdaten, noch keine PLATO-Messung (Start 2027).">PLATO-Feld</button>
+                          <button class="small-button" type="button" data-color-filter="live-sector" data-i18n="filter_live_sector" data-i18n-title="filter_live_sector_title" title="Sterne, die TESS im laufenden Sektor gerade beobachtet (tess-point). Vorübergehend, bis der Sektor endet.">TESS beobachtet gerade</button>
                           <button class="small-button" type="button" data-color-filter="rv" data-i18n="filter_rv" data-i18n-title="filter_rv_title" title="Vorhergesagtes Sternwackeln ≥ 3 m/s und Stern hell genug (Vmag ≤ 12). Hilfe für die Nachbeobachtung, keine Evidenz.">RV machbar</button>
                         </div>
                       </details>
@@ -184,27 +199,41 @@
             <div class="quad-cell">
               <!-- KPIs -->
               <div class="kpis" aria-label="Kennzahlen">
-                <article class="card">
-                  <p class="big-number" id="kpiTotal">...</p>
-                  <span class="metric-line">Kandidaten</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiGreen">...</p>
-                  <span class="metric-line">SPC</span>
-                  <span class="kpi-note" id="kpiGreenNote"></span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiYellow">...</p>
-                  <span class="metric-line">Recheck</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiSpcPrep">...</p>
-                  <span class="metric-line">SPC Prep</span>
-                </article>
-                <article class="card">
-                  <p class="big-number" id="kpiViolet">...</p>
-                  <span class="metric-line">echte HZ</span>
-                </article>
+                <!-- tier list in place of the KPI tiles (components/tierList.js): one tab per tile, Top 20 per tab in tiers S–D -->
+                <section class="tier-list" aria-label="Tier-Liste">
+                  <div class="tier-tabs" role="tablist">
+                    <div class="tier-tab-group">
+                      <span class="tier-tab-group-label" data-i18n="tier_group_pipeline">Prüfstand (Pipeline)</span>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="total" aria-selected="false">
+                        <strong id="kpiTotal">...</strong>
+                        <span class="metric-line">Alle Kandidaten</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="yellow" aria-selected="false">
+                        <strong id="kpiYellow">...</strong>
+                        <span class="metric-line">Nachprüfung nötig</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="spcPrep" aria-selected="false">
+                        <strong id="kpiSpcPrep">...</strong>
+                        <span class="metric-line">Vor Nachbeobachtung</span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="green" aria-selected="false">
+                        <strong id="kpiGreen">...</strong>
+                        <span class="metric-line">Alle Prüfungen bestanden</span>
+                        <span class="kpi-note" id="kpiGreenNote"></span>
+                      </button>
+                      <button class="tier-tab" type="button" role="tab" data-tier-tab="violet" aria-selected="false">
+                        <strong id="kpiViolet">...</strong>
+                        <span class="metric-line">in der HZ (Periode oft unsicher)</span>
+                      </button>
+                    </div>
+                    <!-- four own tiles of the project owner (logic/manualTiles.js) as tabs, filled by components/tierList.js -->
+                    <div class="tier-tab-group">
+                      <span class="tier-tab-group-label" data-i18n="tier_group_own">Eigene Markierung</span>
+                      <div class="tier-tabs-manual" id="manualTiles"></div>
+                    </div>
+                  </div>
+                  <div class="tier-board" id="tierBoard" role="tabpanel"></div>
+                </section>
                 <button class="card kpi-archive" type="button" id="kpiArchiveCard" aria-controls="completedPlanetsArchive" aria-expanded="false">
                   <p class="big-number" id="kpiArchive">...</p>
                   <span class="metric-line">Bestätigt (Archiv)</span>
@@ -212,8 +241,14 @@
                 </button>
                   <details class="completed-archive kpi-archive-list" id="completedPlanetsArchive">
                     <summary><span data-i18n="completed_title">Bestätigte Planeten – abgeschlossen</span> (<span id="completedPlanetCount">0</span>)</summary>
-                    <p class="mini" data-i18n="completed_note">100 Evidenz · dunkelgrün · keine weiteren Kandidaten-Prüfläufe. In der Sternkarte bleiben sie sichtbar.</p>
+                    <p class="mini" data-i18n="completed_note">Planeten, die laut NASA-Exoplanetenarchiv bestätigt sind und deren Signal unsere Suche wiedergefunden hat. Die Bestätigung stammt aus der Fachliteratur, nicht aus unserer Evidenz. Dunkelgrün · keine weiteren Kandidaten-Prüfläufe; in der Sternkarte bleiben sie sichtbar.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="completedPlanetRows"></tbody></table></div>
+                    <!-- sub-category: reference candidates chosen by the owner, not confirmed (components/completedPlanets.js) -->
+                    <details class="reference-details">
+                    <summary class="reference-title"><span data-i18n="reference_title">Referenz – bekannte TOIs (Planeten und Kandidaten)</span> (<span id="referenceCount">0</span>)</summary>
+                    <p class="mini" data-i18n="reference_note">Sterne, deren Signal ein bekanntes TESS-Objekt (TOI) ist: bestätigte Planeten und Kandidaten. Bei jedem steht, was unsere eigene Suche gefunden hat: die Periode selbst oder nur ein Transit (dann stammt die Periode von ExoFOP). Die Einstufung als Planet oder Kandidat stammt vom TESS-Team. Sie dienen als Vergleich und stehen nicht in der Tier-Liste, die nur neue Signale zeigt. Kandidaten sind keine bestätigten Planeten.</p>
+                    <div class="completed-archive-scroll"><table><thead><tr><th data-i18n="completed_th_planet">Planet</th><th data-i18n="completed_th_status">Status</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="referenceRows"></tbody></table></div>
+                    </details>
                   </details>
                 <button class="card kpi-archive kpi-archive-fp" type="button" id="kpiFpArchiveCard" aria-controls="falsePositiveArchive" aria-expanded="false">
                   <p class="big-number" id="kpiFpArchive">...</p>
@@ -225,8 +260,6 @@
                     <p class="mini" data-i18n="fp_archive_note">0 Evidenz · kein Planet nach dokumentierter Prüfung · keine weiteren Kandidaten-Prüfläufe. Die Messwerte bleiben erhalten.</p>
                     <div class="completed-archive-scroll"><table><thead><tr><th>TIC</th><th data-i18n="fp_archive_th_reason">Begründung</th><th data-i18n="completed_th_period">Periode</th></tr></thead><tbody id="falsePositiveRows"></tbody></table></div>
                   </details>
-                <!-- four own tiles of the project owner (logic/manualTiles.js), filled by components/manualTilesView.js -->
-                <div class="manual-tiles" id="manualTiles"></div>
               </div>
               <div class="selected-card-section" id="selectedCardSection">
                 <div class="selected-card-head">
@@ -268,7 +301,7 @@
                 <div class="panel-header">
                   <div>
                     <h2>2D/3D Sternkarte</h2>
-                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, Tiefe = Entfernung, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
+                    <p class="panel-subtitle">Punkte aus dem Projekt: Farbe = Status, größere 2D-Kugeln = bessere SNR. Klicken wählt Kandidaten aus.</p>
                   </div>
                   <div class="map-header-actions">
                     <div class="map-header-group">
@@ -289,6 +322,10 @@
                       <div class="map-frame mode-2d" id="mapFrame">
                         <canvas id="starMap2d" aria-label="2D Sternkarte"></canvas>
                         <div id="map3d" aria-label="3D Sternkarte"></div>
+                        <div id="stellarDistanceScale" style="position:absolute;left:14px;bottom:14px;pointer-events:none;color:#fff;background:#0c1416;padding:4px 8px;font-size:12px">
+                          <span></span>
+                          <span aria-hidden="true" style="display:block;height:5px;border:solid currentColor;border-width:0 1px 2px"></span>
+                        </div>
                         <div class="map-zoom-controls" aria-label="Sternkarte Zoom">
                           <button type="button" title="Herauszoomen" data-map-zoom="out">
                             <i data-lucide="minus"></i>
@@ -313,11 +350,12 @@
                         <span class="legend-item" data-map-legend-label="sun"><span class="dot sun"></span> Sonne/Erde (Standpunkt)</span>
                         <button type="button" class="legend-item active" data-map-legend-filter="all" aria-pressed="true">Alle</button>
                         <button type="button" class="legend-item" data-map-legend-filter="violet" aria-pressed="false"><span class="dot hz" aria-hidden="true"></span> Türkiser Ring = HZ</button>
+                        <button type="button" class="legend-item" id="liveSectorLegend" data-map-legend-filter="live-sector" aria-pressed="false" hidden><span class="dot live-sector" aria-hidden="true"></span> <span class="live-sector-text">TESS beobachtet gerade</span></button>
                       </div>
                     </div>
                     <div class="map-side">
                       <div class="notice">
-                        Vereinfachte Sternkarten-Planungsansicht. Positionen, Winkel und Abstände sind symbolisch und nicht astronomisch maßstabsgetreu.
+                        Sonnensystem im Ursprung. Die 2D-Karte zeigt die XZ-Projektion. Räumliche Abstände berücksichtigen auch die ausgeblendete Y-Koordinate.
                       </div>
                       <div class="map-status">
                         <strong id="mapSelectedTic">-</strong>
@@ -572,6 +610,16 @@
               </div>
 
               <div class="admin-hidden" id="adminStatsWrap">
+                <!-- admin test view: concept for combining several missions (components/adminConcept.js) -->
+                <section class="admin-long-small" id="adminConcept"></section>
+                <!-- admin test view: long-period small candidates after Venner et al. 2026 (components/adminLongSmall.js) -->
+                <section class="admin-long-small" id="adminLongSmall"></section>
+                <!-- admin test view: automatic pre-vetting of all HZ candidates (components/adminBatchVet.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminBatchVet"></section>
+                <!-- admin test view: public archive radial velocities (components/adminRvArchive.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminRvArchive"></section>
+                <!-- admin test view: PLATO target list for small HZ planets (components/adminPlatoTargets.js) -->
+                <section class="admin-long-small admin-batch-vet" id="adminPlatoTargets"></section>
                 <div class="admin-toolbar">
                   <button class="small-button" type="button" id="adminToggleSelfFilter">
                     <i data-lucide="user-x"></i>
@@ -968,3 +1016,4 @@
 
   </body>
 </html>
+
