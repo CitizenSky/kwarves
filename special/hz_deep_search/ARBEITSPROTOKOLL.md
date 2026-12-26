@@ -1683,3 +1683,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Beispiel TIC 181058659:** Lichtkurve überwiegend ✓, aber HZ-Vorprüfung ✗ (CENTROID, GAPS, DURATION, DEPTH,
   ODD_EVEN), HZ-Stufe D, Lichtschwerpunkt/Aktivität/Morphologie nicht geprüft – vorher nicht sichtbar.
 - **Tests:** `dashboard/tests/fullCheckTree.test.js`; komplette Suite 280/280.
+
+## 2026-12-26 · Hypothesenvergleich H0–H4 mit Validierung an bekannten Fällen
+
+- **Auftrag Koni:** Hypothesenvergleich starten (Transit, Doppelstern, Aktivität, Instrument), Test an TIC 181058659.
+- **Umsetzung:** `special/hypothesis_vetting/` mit `data.py` (alle lokalen Sektoren, Lückenprüfung mit `near_gap`),
+  `compare.py` (sechs Modelle, BIC/AICc, Vorbehalte) und `validate.py` (Benchmark-Entwicklungssterne). Nur lesen und
+  rechnen, eigene Umgebung `vetting`.
+- **Ergebnis TIC 181058659:** unentschieden. Ein Fenster (S99) trägt 57 % der Verbesserung. Der Transit-Fit ist nicht
+  planetenkonform (Dichte 0,001-fach, 35 h).
+- **Validierung (20 Entwicklungssterne):** Version 1 hatte 3 falsche Transit-Urteile. Danach Physik-Vorbehalte
+  (Dichte, 22 R⊕) und eine relative Ereignisregel. Endstand: kein falsches Planet-Urteil, 2 / 5 Planeten und
+  1 / 5 Doppelsterne richtig, Rest unentschieden. Details und offene Punkte in `special/hypothesis_vetting/README.md`.
+  Testdatensatz unberührt. Keine Änderung an Bewertung oder Produktion.
