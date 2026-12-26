@@ -47,12 +47,23 @@ def split_of(tic: int) -> str:
     return "dev" if star_hash(tic) % 2 == 0 else "test"
 
 
+CACHE = "/Volumes/Astro/lightkurve/cache/mastDownload"
+
+
 def local_stars() -> set[int]:
+    """Stars with light curves in tess_fits/survey or in the lightkurve cache on the disk "Astro"."""
     out = set()
     for d in glob.glob(os.path.join(LOCAL, "TIC_*")):
         tail = d.rsplit("_", 1)[-1]
         if tail.isdigit() and glob.glob(os.path.join(d, "*.fits")):
             out.add(int(tail))
+    for f in glob.glob(os.path.join(CACHE, "*", "*", "*.fits")):
+        name = os.path.basename(f)
+        if not ("_lc.fits" in name or "_llc.fits" in name):
+            continue
+        for part in name.replace("_", "-").split("-"):
+            if len(part) == 16 and part.isdigit():
+                out.add(int(part)); break
     return out
 
 
@@ -97,12 +108,24 @@ def build(pilot_per_class: int, per_class: int) -> dict:
 
     counts = {c: {"all": sum(r["label"] == c for r in rows), "local": sum(r["label"] == c and r["local"] for r in rows)}
               for c in CLASSES + ("AMBIGUOUS",)}
-    return dict(version=1, salt=SALT, generatedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    # the pilot of version 1 (2026-12-25, results/pilot_2026-12-25_*) stays fixed; the larger sample contains it
+    pilot = sample(pilot_per_class)
+    if os.path.exists(OUT):
+        old = json.load(open(OUT))
+        if old.get("pilot"):
+            pilot = old["pilot"]
+    by_tic = {r["tic"]: r for r in rows}
+    larger = sample(per_class)
+    larger = pilot + [t for t in larger if t not in set(pilot)]
+    missing = [t for t in pilot if t not in by_tic]
+    if missing:
+        raise SystemExit(f"pilot stars missing from the reference set: {missing}")
+    return dict(version=2, salt=SALT, generatedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 rules=dict(active=f"Fetherolf 2023 Amp >= {ACTIVE_MIN_AMP_PPM:.0f} ppm, {ACTIVE_PERIOD[0]} <= Pvar <= {ACTIVE_PERIOD[1]} d",
                            control="target with local light curves, not in NASA ps (transiting), Prša 2022, Fetherolf 2023 or the TOI list",
                            split="sha256(salt:TIC) even -> dev, odd -> test (per star)",
                            ambiguous="in more than one class; left out"),
-                counts=counts, pilot=sample(pilot_per_class), sample=sample(per_class), stars=rows)
+                counts=counts, pilot=pilot, sample=larger, stars=rows)
 
 
 def main() -> None:

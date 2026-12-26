@@ -35,6 +35,29 @@ nicht als Kandidaten übernimmt.
   Lücken beanstandet.
 - **Laufzeit:** Standard median 26 s, Diagnosemodus median 101 s (max. 12 min) je Stern, 0,3 GB je Prozess.
 
+## Lauf 2026-12-26 (364 Sterne + 200 Injektionen)
+
+Referenzdatensatz Version 2 (Pilot eingefroren und enthalten); 64 Planetensterne mit lokalen Daten (für 100 fehlen 36,
+MAST-Download scheiterte), je 100 EB, ACTIVE, CONTROL; Diagnosemodus (SDE gespeichert). Ergebnisse:
+`results/sample_2026-12-26/` (`metrics.json`, `standard_inject/injections.json`).
+
+| Survey 1.2.0 | Planeten | Recall | Precision | Falschalarmrate EB / ACTIVE / CONTROL |
+|---|---|---|---|---|
+| Entwicklung | 11 / 32 | 0,34 | 0,50 | 0,06 / 0,10 / 0,06 |
+| Test | 13 / 29 | 0,45 | 0,38 | 0,14 / 0,20 / 0,08 |
+
+- **Ablation (Entwicklung):** Sekundäreinbruch-Veto am wirksamsten (ohne: 11 → 32 Fehlalarme), Lichtschwerpunkt
+  +7, Radiusgrenze +3, gerade/ungerade +2, Sättigung 0. **SDE ≥ 5 statt 7: 18 statt 11 Planeten bei gleich vielen
+  Fehlalarmen.** Mindestens 4 statt 3 Transits: 11 → 2 Fehlalarme ohne Planetenverlust.
+- **Optimierte Regel (nur Entwicklung):** SDE ≥ 4, ≥ 4 Transits, Tiefenschwankung als Veto – Entwicklung P 0,95/R 0,56,
+  **Test P 0,61/R 0,38** (heute P 0,38/R 0,45; Fehlalarme 21 → 7). Teilweise überangepasst; Einzeländerungen sind am
+  Test noch unbestätigt (die Testmenge wurde nur für diese eine Regel angesehen).
+- **Injektionen (Kasten-Transit, Kontrollsterne, normaler Modus):** gefunden 20 %, als Kandidat an der Periode 15 %
+  (Entwicklung 19 %, Test 11 %). Erdgroß (0,7–1,5 R⊕): 9 % bei P < 10 d, **0 % bei P ≥ 10 d** (32 Versuche);
+  2,5–4 R⊕: 58 % / 31 % / 11 % für P < 10 / 10–50 / 50–200 d.
+- **Laufzeit:** Sterne median 65 s (max. 18,5 min, zusammen 11,3 CPU-h), Injektionen median 26 s (3,7 CPU-h); 3 Prozesse
+  neben laufender Etappe, 16 GB RAM ausreichend.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je
