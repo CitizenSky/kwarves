@@ -1710,3 +1710,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Hinweis Koni:** Die Punkte sollen noch kleiner sein.
 - **Umsetzung:** 2D-Punkt hat jetzt Radius 1,0 px statt 1,5 px, der 3D-Punkt im Sprite 5 statt 8 (von 64). Gebaute Seite neu.
 - **Geprüft:** Testsuite 280/280; WebKit-iPhone-Bildschirmfoto: Punkte kleiner, weiterhin erkennbar.
+
+## 2026-12-27 · Sektor-Punkte auf 0,5 px
+
+- **Hinweis Koni:** Die Punkte sollen noch kleiner sein (gewünscht 0,1 px; nach Rückfrage 0,5 px, weil 0,1 px unsichtbar wäre).
+- **Umsetzung:** 2D-Punkt mit Radius 0,5 px statt 1,0 px, 3D-Punkt im Sprite 3 statt 5 (von 64). Gebaute Seite neu.
+- **Geprüft:** Testsuite 280/280; WebKit-iPhone-Bildschirmfoto: feine Punkte, noch sichtbar.
+
+## 2026-12-27 · Pipeline: Zeitgrenze für Sektorprüfung und Lichtkurven-Download
+
+- **Befund:** Die Etappe vom 26.12. 12:20 hing 21,5 h in der wöchentlichen Sektorprüfung (`check_new_tess_sectors.py`).
+  Die MAST-Katalogabfrage antwortete nicht (389 Zeitüberschreitungen, 652 von 9.836 Sternen). Matrix und Evidenz
+  wurden seit der Etappe vom 26.12. 00:23 nicht neu berechnet.
+- **Umsetzung (außerhalb des Repos):** In `bin/kwarves_pipeline.sh` (Backup `.bak-2026-12-27`) neue Funktion
+  `mit_zeitgrenze`: Sektorprüfung höchstens 45 min, Lichtkurven-Download höchstens 60 min. Danach geht die Etappe mit
+  dem bekannten Stand weiter, und die nächste Woche versucht es erneut. Hängende Etappe mit Freigabe von Koni beendet,
+  verwaiste Sperre `logs/pipeline.lock` entfernt.
+- **Offen:** Nach einem Abbruch beginnt die Sektorprüfung wieder von vorn. Solange MAST langsam ist, schafft sie je
+  Woche nur einen Teil der Sterne.
