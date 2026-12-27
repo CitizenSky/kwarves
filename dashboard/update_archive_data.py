@@ -122,7 +122,12 @@ def main() -> int:
     if changed:
         summary["generatedAt"] = stamp
         write_json(path, summary)
-    return int(failures == 2)
+    if failures == 2:
+        # both archives down (e.g. MAST and Gaia over the holidays): keep the known state and do not fail the run,
+        # so the deploy workflow does not send failure mails for an outage; unreachable is not a result
+        print("::warning::TESS and Gaia archives unavailable; archive metadata unchanged, next scheduled run retries",
+              flush=True)
+    return 0
 
 
 if __name__ == "__main__":

@@ -1738,3 +1738,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Gebaute Seite neu.
 - **Geprüft:** Testsuite 280/280; WebKit-iPhone: beim Öffnen eines Kandidaten sind Matrix, Prüfbaum und
   Evidenz-Heatmap sichtbar.
+
+## 2026-12-27 · Archiv-Check: Ausfall von MAST und Gaia ohne Fehlermail
+
+- **Hinweis Koni:** Mail „Astro Dashboard: Some jobs were not successful“ (Job `watch`).
+- **Befund:** Der geplante Archiv-Check scheiterte am 27.12. dreimal (09:52, 14:42, 17:14), weil MAST („read operation
+  timed out“) und das Gaia-Archiv nicht erreichbar waren. `update_archive_data.py` beendete sich dann mit Code 1, der
+  Bau wurde übersprungen, und GitHub schickte eine Fehlermail. Die Webseite war nicht betroffen.
+- **Umsetzung:** Sind beide Archive nicht erreichbar, schreibt das Skript eine Warnung, lässt die Archivangaben
+  unverändert und endet mit Code 0. Fehlende Antworten werden nicht als Ergebnis gewertet; der nächste geplante Lauf
+  versucht es erneut.
+- **Geprüft:** Simulierter Ausfall beider Archive: Rückgabe 0, `candidates-summary.json` unverändert.
