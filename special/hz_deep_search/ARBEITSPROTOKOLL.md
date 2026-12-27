@@ -1696,3 +1696,11 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   (Dichte, 22 R⊕) und eine relative Ereignisregel. Endstand: kein falsches Planet-Urteil, 2 / 5 Planeten und
   1 / 5 Doppelsterne richtig, Rest unentschieden. Details und offene Punkte in `special/hypothesis_vetting/README.md`.
   Testdatensatz unberührt. Keine Änderung an Bewertung oder Produktion.
+
+## 2026-12-27 · Sternkarte: weißer Punkt statt weißem Ring für den laufenden TESS-Sektor
+
+- **Hinweis Koni:** Die weißen Ringe wirken übertrieben.
+- **Umsetzung:** In der 2D-Karte steht jetzt ein kleiner weißer Punkt (Radius 1,5 px) oben rechts am Stern. In der
+  3D-Karte ist es ein Punkt am Rand des Sprites, damit der Stern sichtbar bleibt. Legende und Hilfetext heißen jetzt
+  „Weißer Punkt = TESS beobachtet gerade“ (DE/EN/FR). Die Filterfunktion ist unverändert. Gebaute Seite neu.
+- **Geprüft:** Testsuite 280/280; WebKit-iPhone-Bildschirmfoto: Punkte sichtbar, Legende „(729)“.

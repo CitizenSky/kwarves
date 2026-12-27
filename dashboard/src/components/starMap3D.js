@@ -92,6 +92,21 @@ function setRingMarkers(markers, subset, unitsPerLy) {
 }
 
 // Transparent point sprites remain circular as the 3D scene rotates.
+// small dot at the upper right of the star (drawn off-centre in the sprite texture, so the star stays visible)
+function cornerDotMarkers(color, size) {
+  const tex = document.createElement('canvas');
+  tex.width = tex.height = 64;
+  const c = tex.getContext('2d');
+  c.fillStyle = color;
+  c.beginPath();
+  c.arc(50, 14, 8, 0, Math.PI * 2);
+  c.fill();
+  return new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({
+    map: new THREE.CanvasTexture(tex), size, sizeAttenuation: false,
+    transparent: true, depthWrite: false, alphaTest: 0.01
+  }));
+}
+
 function ringMarkers(color, size) {
   const ring = document.createElement('canvas');
   ring.width = ring.height = 64;
@@ -209,7 +224,7 @@ export function init3dMap() {
   const confirmedMarkers = ringMarkers(colors.confirmed, 16);
   scene.add(hzMarkers);
   scene.add(confirmedMarkers);
-  const liveMarkers = ringMarkers(LIVE_SECTOR_COLOR, 11);
+  const liveMarkers = cornerDotMarkers(LIVE_SECTOR_COLOR, 11);
   scene.add(liveMarkers);
 
   Object.assign(three, { renderer, scene, camera, groups, selectedMesh, hzMarkers, confirmedMarkers, liveMarkers, rotation: 0 });
