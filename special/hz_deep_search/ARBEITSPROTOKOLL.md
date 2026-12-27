@@ -1749,3 +1749,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   unverändert und endet mit Code 0. Fehlende Antworten werden nicht als Ergebnis gewertet; der nächste geplante Lauf
   versucht es erneut.
 - **Geprüft:** Simulierter Ausfall beider Archive: Rückgabe 0, `candidates-summary.json` unverändert.
+
+## 2026-12-27 · Erste Etappe mit Zeitgrenze (27.12. 10:59–21:14)
+
+- **Sektorprüfung:** nach 45 min abgebrochen (Zeitgrenze), weiter mit dem bekannten Stand.
+- **Lichtkurven-Download:** nach 60 min abgebrochen. Offen sind 23.293 Sektoren bei 5.413 Kandidaten. Die nächste
+  Woche versucht es erneut.
+- **Survey-Import:** 0 neu (7.878 schon in der Matrix, 136 bekannte Planeten, 112 TOIs, 41 bekannte Fehlalarme).
+- **Sektorliste:** 38 nachgetragen, 975 verschoben (Zeitbudget), 0 fehlgeschlagen.
+- **Neubewertung:** 157 min. Wissenschaftliche Qualitätskontrolle bestanden. Matrix mit 9.931 Kandidaten.
+- **Dashboard-Tests:** 280/280. Veröffentlicht als `2b3cb4d639`, Deploy erfolgreich.
+- **Hinweis:** `dashboard/candidates-summary.json` 52,5 MB und `special/single_transits/single_transit_results.json`
+  62,3 MB liegen über der GitHub-Empfehlung von 50 MB. Die eigene Größenwache warnt erst ab 85 MB.
