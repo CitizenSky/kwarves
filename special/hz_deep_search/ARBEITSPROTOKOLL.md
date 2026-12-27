@@ -1728,3 +1728,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   verwaiste Sperre `logs/pipeline.lock` entfernt.
 - **Offen:** Nach einem Abbruch beginnt die Sektorprüfung wieder von vorn. Solange MAST langsam ist, schafft sie je
   Woche nur einen Teil der Sterne.
+
+## 2026-12-27 · Kandidatenkarte: Bewertung mit Matrix und Prüfbaum standardmäßig offen
+
+- **Hinweis Koni:** Baumstruktur und Matrix sind an den einzelnen Kandidaten nicht mehr zu sehen.
+- **Befund:** Die Inhalte waren vorhanden, aber doppelt zugeklappt: Der Abschnitt „Bewertung und Begründung“ war
+  standardmäßig geschlossen (seit #16), und darin war „Lokale Gesamtbewertung“ ebenfalls geschlossen.
+- **Umsetzung:** Beides ist jetzt standardmäßig offen. Zugeklappt bleibt es nur, wenn man es selbst schließt.
+  Gebaute Seite neu.
+- **Geprüft:** Testsuite 280/280; WebKit-iPhone: beim Öffnen eines Kandidaten sind Matrix, Prüfbaum und
+  Evidenz-Heatmap sichtbar.

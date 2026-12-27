@@ -75,8 +75,9 @@ const CHECK_ORDER = [
 ];
 
 function loadCollapsed() {
-  try { return localStorage.getItem("kwarves_fd_collapsed") !== "0"; }
-  catch (_) { return true; }
+  // open by default (check tree and matrix are the core of the card); only an explicit "collapse" is remembered
+  try { return localStorage.getItem("kwarves_fd_collapsed") === "1"; }
+  catch (_) { return false; }
 }
 
 function saveCollapsed(v) {

@@ -563,7 +563,7 @@ export function renderSelected() {
     ${renderContextStrip(candidate)}
     ${renderOpenPoints(candidate)}
     ${cardSection("progress", tr("Vetting-Fortschritt", "Vetting progress", "Progression du vetting"), progressSummary(candidate), renderVettingProgressTree(candidate))}
-    ${cardSection("assessment", tr("Bewertung und Begründung", "Assessment and reasoning", "Évaluation et justification"), "", `${renderNewFdPanel(candidate)}${assessmentReason ? `<div class="action-reason">${assessmentReason}</div>` : ""}`)}
+    ${cardSection("assessment", tr("Bewertung und Begründung", "Assessment and reasoning", "Évaluation et justification"), "", `${renderNewFdPanel(candidate)}${assessmentReason ? `<div class="action-reason">${assessmentReason}</div>` : ""}`, true)}
     ${cardSection("catalogue", tr("Katalog", "Catalogue", "Catalogue"), localizeText(candidate.catalogueLabel) || "", renderCatalogueStatus(candidate))}
     ${cardSection("focus", tr("Fokus-Nachbeobachtung", "Focused follow-up", "Suivi ciblé"), "", renderFocusedFollowup(candidate))}
     ${cardSection("gaia", "Gaia", gaiaHint, `${renderGaiaDr3Review(candidate)}${renderGaiaCompanionReview(candidate)}`)}
