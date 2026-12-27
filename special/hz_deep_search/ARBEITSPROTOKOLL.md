@@ -1704,3 +1704,9 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   3D-Karte ist es ein Punkt am Rand des Sprites, damit der Stern sichtbar bleibt. Legende und Hilfetext heißen jetzt
   „Weißer Punkt = TESS beobachtet gerade“ (DE/EN/FR). Die Filterfunktion ist unverändert. Gebaute Seite neu.
 - **Geprüft:** Testsuite 280/280; WebKit-iPhone-Bildschirmfoto: Punkte sichtbar, Legende „(729)“.
+
+## 2026-12-27 · Sektor-Punkte kleiner
+
+- **Hinweis Koni:** Die Punkte sollen noch kleiner sein.
+- **Umsetzung:** 2D-Punkt hat jetzt Radius 1,0 px statt 1,5 px, der 3D-Punkt im Sprite 5 statt 8 (von 64). Gebaute Seite neu.
+- **Geprüft:** Testsuite 280/280; WebKit-iPhone-Bildschirmfoto: Punkte kleiner, weiterhin erkennbar.

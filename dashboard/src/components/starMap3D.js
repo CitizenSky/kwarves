@@ -99,7 +99,7 @@ function cornerDotMarkers(color, size) {
   const c = tex.getContext('2d');
   c.fillStyle = color;
   c.beginPath();
-  c.arc(50, 14, 8, 0, Math.PI * 2);
+  c.arc(52, 12, 5, 0, Math.PI * 2);
   c.fill();
   return new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({
     map: new THREE.CanvasTexture(tex), size, sizeAttenuation: false,
