@@ -108,15 +108,14 @@ export function draw2dMap() {
       ctx.stroke();
     }
     // TESS is observing this star in the running sector (temporary marker, logic/liveSector.js)
+    // a small white dot at the upper right of the star, not a ring around it
     if (p.observedNow) {
+      const offset = (p.size + 1.8) * Math.SQRT1_2;
       ctx.globalAlpha = 0.95;
       ctx.beginPath();
-      ctx.setLineDash([2, 2]);
-      ctx.arc(p.x, p.y, p.size + 4.4, 0, Math.PI * 2);
-      ctx.strokeStyle = LIVE_SECTOR_COLOR;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.setLineDash([]);
+      ctx.arc(p.x + offset, p.y - offset, 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = LIVE_SECTOR_COLOR;
+      ctx.fill();
     }
   }
   ctx.globalAlpha = 1;
