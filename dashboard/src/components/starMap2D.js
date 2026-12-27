@@ -113,7 +113,7 @@ export function draw2dMap() {
       const offset = (p.size + 1.8) * Math.SQRT1_2;
       ctx.globalAlpha = 0.95;
       ctx.beginPath();
-      ctx.arc(p.x + offset, p.y - offset, 1.0, 0, Math.PI * 2);
+      ctx.arc(p.x + offset, p.y - offset, 0.5, 0, Math.PI * 2);
       ctx.fillStyle = LIVE_SECTOR_COLOR;
       ctx.fill();
     }
