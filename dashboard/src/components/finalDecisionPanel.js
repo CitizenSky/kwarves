@@ -75,14 +75,14 @@ const CHECK_ORDER = [
 ];
 
 function loadCollapsed() {
-  // open by default (check tree and matrix are the core of the card); only an explicit "collapse" is remembered
-  try { return localStorage.getItem("kwarves_fd_collapsed") === "1"; }
-  catch (_) { return false; }
+  // always open when a candidate is shown: check tree and matrix are the core of the card. A collapse is not
+  // remembered any more (2026-12-28: a tap that closed the panel once hid it on every candidate afterwards)
+  try { localStorage.removeItem("kwarves_fd_collapsed"); } catch (_) {}
+  return false;
 }
 
-function saveCollapsed(v) {
-  try { localStorage.setItem("kwarves_fd_collapsed", v ? "1" : "0"); }
-  catch (_) {}
+function saveCollapsed(_v) {
+  // collapsing applies to the candidate on screen only (see loadCollapsed)
 }
 
 function renderCheckTree(checkTree) {

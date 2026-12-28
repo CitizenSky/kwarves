@@ -39,7 +39,14 @@ Empfohlene Haupt-Pipeline (Erstaufbau, historisch):
   9. ttv_analyse.py
   10. ttv_make_graphics.py
 
-Optionale regelmaessige Vorpruefung:
+Neue TESS-Sektoren und fehlende Lichtkurven (jede Etappe, seit 2026-12-28):
+
+  - tess_sector_lists.py
+    Liest eine Liste pro Sektor (MAST, Ausweichquelle AWS-Kopie), aktualisiert tess_sector_inventory, markiert
+    neue Sektoren als RECHECK_NEW_SECTOR und lädt fehlende SPOC/TESS-SPOC-Lichtkurven (zuerst von AWS).
+    Siehe docs/tess_sector_lists.md.
+
+Rückfallweg (Einzelabfrage pro Stern, von Hand):
 
   - check_new_tess_sectors.py
     Prueft, ob fuer bekannte Kandidaten neue TESS-Sektoren verfuegbar sind.
@@ -48,6 +55,7 @@ Optionale regelmaessige Vorpruefung:
 
 Betriebsskripte:
 
+  - tess_sector_lists.py
   - check_new_tess_sectors.py
   - sync_astro_to_icloud.sh
 

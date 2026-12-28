@@ -1761,3 +1761,49 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Dashboard-Tests:** 280/280. Veröffentlicht als `2b3cb4d639`, Deploy erfolgreich.
 - **Hinweis:** `dashboard/candidates-summary.json` 52,5 MB und `special/single_transits/single_transit_results.json`
   62,3 MB liegen über der GitHub-Empfehlung von 50 MB. Die eigene Größenwache warnt erst ab 85 MB.
+## 2026-12-28 · Sektorlisten statt Einzelabfrage je Stern (`main/tess_sector_lists.py`)
+
+- **Auftrag Koni:** Neue TESS-Sektoren trotz langsamem MAST verarbeiten („ja bau das so“).
+- **Befund:** `check_new_tess_sectors.py` fragt jeden der 9.836 Sterne einzeln ab (Blöcke zu 20, 15 s Pause). Mit der
+  Zeitgrenze von 45 min schafft es etwa 80 Sterne und beginnt nach jedem Abbruch wieder von vorn.
+- **Umsetzung:** Neues Skript lädt die Sammel-Downloadlisten von MAST, eine pro Sektor (SPOC 2-min S1–109, TESS-SPOC
+  S1–86). Fertige Listen bleiben im Zwischenspeicher `/Volumes/Astro/tess_sector_lists`; neu geholt werden nur
+  fehlende Listen und die beiden neuesten Sektoren. Danach trägt es die Sektoren in `tess_sector_inventory` ein (gleiche
+  Regeln wie `save_inventory`: nur hinzufügen, neue Sektoren → `RECHECK_NEW_SECTOR`). Fehlende Lichtkurven lädt es
+  direkt in die lightkurve-Ablage, HZ-Kandidaten zuerst, dann nach Evidenz. Bei Zeitgrenze hört es sauber auf; vorhandene
+  Dateien werden übersprungen, also kein Neubeginn. Die Einzelabfrage bleibt als Rückfallweg erhalten.
+- **Probeläufe (ohne Schreiben):** In 60 min 81 von 109 SPOC- und 25 von 86 TESS-SPOC-Listen (MAST zeitweise 503).
+  Ergebnis: 146 Sterne mit Sektoren, die im Inventar fehlen; nur 72 Lichtkurven-Sektoren bei 25 Sternen fehlen lokal.
+  Die bisherige Zahl von 23.293 fehlenden Sektoren zählte auch QLP und andere Produkte mit, die der Download gar
+  nicht lädt.
+- **Tests:** `main/tests/test_tess_sector_lists.py` (6, ohne Netzwerk).
+- **Offen:** Umstellung der Etappe in `bin/kwarves_pipeline.sh` erst nach Freigabe.
+
+## 2026-12-28 · Etappe auf Sektorlisten umgestellt, AWS-Kopie als Ausweichquelle
+
+- **Auftrag Koni:** #134 und die Umstellung der Etappe zusammen („zusammen“), dann Alternativen zu MAST einbauen
+  („ja“) und dokumentieren.
+- **Etappe:** In `bin/kwarves_pipeline.sh` (außerhalb des Repos, Backup `.bak-2026-12-28`) ersetzt der Schritt
+  „TESS-Sektorlisten: neue Sektoren und fehlende Lichtkurven“ (`main/tess_sector_lists.py`, 30 min Budget, 40 min
+  harte Grenze, Bericht `logs/sektorlisten_<STAMP>.json`) die wöchentliche Einzelabfrage und den alten Download. Er
+  läuft in jeder Etappe.
+- **AWS-Kopie:** Das MAST-Archiv liegt auch auf AWS Open Data (Bucket `stpubdata`, ohne Anmeldung, eigene Server).
+  Lichtkurven kommen jetzt zuerst von dort, nur fehlende von MAST. Sind MAST-Verzeichnis oder -Liste nicht
+  erreichbar, liest das Skript die Dateiliste des Sektors bei AWS.
+- **Live-Test:** Download SPOC und TESS-SPOC je ~1 s; AWS kennt SPOC S1–110 (MAST-Listen bis 109) und TESS-SPOC
+  S1–81 (MAST bis 86). Dateiliste S96 bei AWS = MAST-Liste (12.994 Lichtkurven, gleiche Sterne).
+- **Doku:** `main/docs/tess_sector_lists.md` (Quellen, Reihenfolge, Ablauf), `main/docs/README_MAIN_SCRIPTS.md`.
+- **Tests:** `main/tests/test_tess_sector_lists.py` 9/9 (neu: AWS-Pfade, AWS vor MAST, Listen-Ausweichweg).
+- **Weitere Alternativen (nicht umgesetzt):** Gaia über VizieR (CDS/Harvard) oder die AWS-Kopie als Ausweichquelle
+  für den Archiv-Check auf GitHub. Für TESS-Lichtkurven gibt es außer MAST und der AWS-Kopie keine vollständige Quelle.
+## 2026-12-28 · Matrix und Prüfbaum: zugeklappter Zustand wird nicht mehr gespeichert
+
+- **Hinweis Koni:** Matrix und Prüfbaum sind wieder bei allen Kandidaten unsichtbar.
+- **Befund:** In einem frischen Browser waren sie sichtbar (4 Kandidaten geprüft). „Lokale Gesamtbewertung“ hat sich
+  aber das Zuklappen dauerhaft gemerkt (`localStorage` `kwarves_fd_collapsed`). Vor #131 war sie standardmäßig zu und
+  musste angetippt werden; seit #131 ist sie offen, und dasselbe Antippen schloss sie für alle Kandidaten.
+  Nachgestellt: Mit gespeichertem „1“ fehlen Matrix und Prüfbaum auf der Live-Seite.
+- **Umsetzung:** Der Zustand wird nicht mehr gespeichert und ein alter Wert gelöscht. Die Gesamtbewertung ist bei jedem
+  Kandidaten offen; Zuklappen gilt nur für den gerade gezeigten.
+- **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
+  Prüfbaum sichtbar.
