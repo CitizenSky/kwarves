@@ -47,7 +47,8 @@ neu ab. Wer sie doch durchsuchen will, startet `init --include-known` und danach
      Sekundärtransit, Tiefenkonstanz, SAP/PDCSAP.
    - **Einzel- und Doppeltransit-Suche** (`main/single_transit_search.py`) für lange Perioden und
      die habitable Zone.
-     - Ein periodischer Kandidat braucht mindestens 3 Transite. Zwei Einbrüche im Abstand von Jahren
+     - Ein periodischer Kandidat braucht mindestens 4 Transite und eine robuste SDE ≥ 5 (seit Version 1.4.0,
+       Benchmark-Regel C, `special/benchmark/README.md`; vorher 3 Transite und SDE ≥ 7). Zwei Einbrüche im Abstand von Jahren
        passen bei Hunderttausenden getesteten Perioden fast immer zufällig zu irgendeiner Periode.
      - Zwei-Transit-Signale prüft deshalb die Duo-Transit-Suche mit strengeren Regeln: SNR ≥ 7 je
        Ereignis, gleiche Tiefe und Dauer, Abgleich mit den Datenlücken.

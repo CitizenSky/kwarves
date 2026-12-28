@@ -9,7 +9,7 @@ sind aber kein Beleg gegen einen Planeten.
 | # | Methode | Wo | Rolle | Regel |
 |---|---|---|---|---|
 | 1 | BLS-Periodensuche | `survey/search.py` | Filter | 0,5–400 d, mindestens zwei Transits in den Daten, Dauer 1–11 h, bis zu drei Signale je Stern (nach jedem Fund maskiert) |
-| 2 | Nachweisschwelle | `survey/search.py` | Filter | Tiefen-SNR ≥ 7, robuste SDE ≥ 7, Leave-one-out-SNR ≥ 3,5 |
+| 2 | Nachweisschwelle | `survey/search.py` | Filter | Tiefen-SNR ≥ 7, robuste SDE ≥ 5, ≥ 4 erkannte Transits, Leave-one-out-SNR ≥ 3,5 (seit Survey 1.4.0, Benchmark-Regel C; vorher SDE ≥ 7, ≥ 3 Transits) |
 | 3 | Einzel-/Doppeltransit-Suche | `main/single_transit_search.py` | Filter | eigene Suche bei maskierten periodischen Signalen; Lückenregel `near_gap` |
 | 4 | Katalogabgleich beim Import | `main/import_survey_candidates.py` | Filter | bekannte Planeten, TOIs und Fehlalarme werden nicht als neue Signale übernommen |
 | 5 | Importlimit | `bin/kwarves_pipeline.sh` | Rang | höchstens 300 Signale je Etappe, die stärksten zuerst |
