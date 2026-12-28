@@ -1807,3 +1807,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Kandidaten offen; Zuklappen gilt nur für den gerade gezeigten.
 - **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
   Prüfbaum sichtbar.
+
+## 2026-12-28 · Hypothesenvergleich am Testdatensatz
+
+- **Auftrag Koni:** offene Punkte abarbeiten.
+- **Lauf:** `validate.py --split test` (neue Option), je Klasse 10 Sterne, Verfahren unverändert seit der Entwicklung.
+- **Ergebnis:** Kein falsches Planet-Urteil (0 von 30 Nicht-Planeten). Planeten 4 / 10 richtig, Doppelsterne 7 / 10,
+  Aktivität 1 / 10, Kontrollsterne 10 / 10 unentschieden. Bei 3 echten Planeten gewinnt aber H3 (Aktivität):
+  ein H3-Urteil ist kein Beleg gegen einen Planeten. Details in `special/hypothesis_vetting/README.md`.
+- **Folgerung:** nur als Zusatzhinweis nutzbar, keine Punkte, kein Ausschluss. Der Testdatensatz ist verbraucht.

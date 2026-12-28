@@ -3,7 +3,7 @@
 
   python validate.py BENCHMARK_RUN_DIR OUT_DIR [--per-class 5] [--workers 3]
 
-For PLANET, EB, ACTIVE and CONTROL stars of special/benchmark (development set only, so the test set stays untouched)
+For PLANET, EB, ACTIVE and CONTROL stars of special/benchmark (development set by default; --split test once, with the method frozen)
 the strongest signal the survey search stored (relaxed run: period, epoch, duration) is compared with compare.py. A
 planet star uses its signal at the known planet period if the search found one. Writes OUT_DIR/summary.json with the
 best hypothesis, strength and caveats per star and a confusion table class x best hypothesis.
@@ -46,12 +46,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("run_dir"); ap.add_argument("out_dir"); ap.add_argument("--per-class", type=int, default=5)
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--split", choices=("dev", "test"), default="dev",
+                    help="test only once, with the method frozen after development")
     a = ap.parse_args(); os.makedirs(a.out_dir, exist_ok=True)
     ref = {s["tic"]: s for s in json.load(open(os.path.join(BENCH, "reference_set.json")))["stars"]}
     picks = defaultdict(list)
     for f in sorted(glob.glob(os.path.join(a.run_dir, "TIC_*.json"))):
         rec = json.load(open(f)); r = ref.get(int(rec["tic"]))
-        if not r or r["split"] != "dev" or len(picks[r["label"]]) >= a.per_class:
+        if not r or r["split"] != a.split or len(picks[r["label"]]) >= a.per_class:
             continue
         sig = pick_signal(rec, r)
         if sig:
