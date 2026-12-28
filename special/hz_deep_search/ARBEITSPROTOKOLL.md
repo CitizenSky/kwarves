@@ -1749,3 +1749,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   unverändert und endet mit Code 0. Fehlende Antworten werden nicht als Ergebnis gewertet; der nächste geplante Lauf
   versucht es erneut.
 - **Geprüft:** Simulierter Ausfall beider Archive: Rückgabe 0, `candidates-summary.json` unverändert.
+
+## 2026-12-28 · Sektorlisten statt Einzelabfrage je Stern (`main/tess_sector_lists.py`)
+
+- **Auftrag Koni:** Neue TESS-Sektoren trotz langsamem MAST verarbeiten („ja bau das so“).
+- **Befund:** `check_new_tess_sectors.py` fragt jeden der 9.836 Sterne einzeln ab (Blöcke zu 20, 15 s Pause). Mit der
+  Zeitgrenze von 45 min schafft es etwa 80 Sterne und beginnt nach jedem Abbruch wieder von vorn.
+- **Umsetzung:** Neues Skript lädt die Sammel-Downloadlisten von MAST, eine pro Sektor (SPOC 2-min S1–109, TESS-SPOC
+  S1–86). Fertige Listen bleiben im Zwischenspeicher `/Volumes/Astro/tess_sector_lists`; neu geholt werden nur
+  fehlende Listen und die beiden neuesten Sektoren. Danach trägt es die Sektoren in `tess_sector_inventory` ein (gleiche
+  Regeln wie `save_inventory`: nur hinzufügen, neue Sektoren → `RECHECK_NEW_SECTOR`). Fehlende Lichtkurven lädt es
+  direkt in die lightkurve-Ablage, HZ-Kandidaten zuerst, dann nach Evidenz. Bei Zeitgrenze hört es sauber auf; vorhandene
+  Dateien werden übersprungen, also kein Neubeginn. Die Einzelabfrage bleibt als Rückfallweg erhalten.
+- **Probeläufe (ohne Schreiben):** In 60 min 81 von 109 SPOC- und 25 von 86 TESS-SPOC-Listen (MAST zeitweise 503).
+  Ergebnis: 146 Sterne mit Sektoren, die im Inventar fehlen; nur 72 Lichtkurven-Sektoren bei 25 Sternen fehlen lokal.
+  Die bisherige Zahl von 23.293 fehlenden Sektoren zählte auch QLP und andere Produkte mit, die der Download gar
+  nicht lädt.
+- **Tests:** `main/tests/test_tess_sector_lists.py` (6, ohne Netzwerk).
+- **Offen:** Umstellung der Etappe in `bin/kwarves_pipeline.sh` erst nach Freigabe.
