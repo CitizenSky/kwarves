@@ -6349,3 +6349,10 @@ tr.darkgreen {
 .ct-source { font-size: 11px; color: #7b8783; margin-left: 22px; }
 .ct-item.ct-not_run .ct-name, .ct-item.ct-not_applicable .ct-name { color: #6b7570; }
 .ct-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #5b6863; margin-top: 6px; }
+
+/* Re-ranked candidates of the latest pipeline stage (components/evidenceChanges.js) */
+.evidence-changes { border-bottom: 1px solid var(--line, #d8dedb); margin-bottom: 8px; padding-bottom: 6px; }
+.evidence-changes h4 { margin: 4px 0 6px; font-size: 0.9rem; }
+.ev-delta { font-weight: 700; }
+.ev-up { color: #15803d; }
+.ev-down { color: #b91c1c; }

@@ -1,4 +1,5 @@
 import { els, notifications } from './dataLoader.js';
+import { renderEvidenceChanges } from './components/evidenceChanges.js';
 import { collapseButtonState, loadCollapsedPanelState, saveCollapsedPanelState } from './state.js';
 import { t, formatNumber, formatDate, formatDateTime, buildTessScheduleState } from './i18n.js';
 import { notificationSeverityClass, formatNotificationValue } from './logic/renderHelpers.js';
@@ -108,7 +109,7 @@ export function renderNotifications() {
       : t("notifications_empty")}</span>
     <span>${t("notifications_updated", { date: notifications.generatedAt ? formatDateTime(notifications.generatedAt) : "-" })}</span>
   `;
-  els.notificationList.innerHTML = items.length ? items.map((item) => {
+  els.notificationList.innerHTML = renderEvidenceChanges() + (items.length ? items.map((item) => {
     const changed = item.changes?.length || 0;
     const sectors = (item.newSectors || []).map((sector) => `S${sector}`).join(", ");
     const types = (item.types || [item.type]).filter(Boolean).join(" · ");
@@ -127,7 +128,7 @@ export function renderNotifications() {
         <p>${changed ? t("notification_change_count", { count: changed }) : ""}${sectors ? ` \u00b7 ${t("notification_new_sectors", { sectors })}` : ""}</p>
       </button>
     `;
-  }).join("") : `<div class="notification-item"><p>${t("notifications_empty")}</p></div>`;
+  }).join("") : `<div class="notification-item"><p>${t("notifications_empty")}</p></div>`);
   renderNotificationBadge();
 }
 

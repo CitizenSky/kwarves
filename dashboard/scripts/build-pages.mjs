@@ -52,6 +52,8 @@ try {
   await writeCandidateSummary();
   await cp(new URL('../candidate-details', import.meta.url), distCandidateDetails, { recursive: true });
   await copyFile(new URL('../dashboard-notifications.js', import.meta.url), distNotifications);
+  // re-ranked candidates per pipeline stage (main/evidence_changes.py), read by the notification panel
+  await copyFile(new URL('../evidence-changes.js', import.meta.url), new URL('../dist/evidence-changes.js', import.meta.url));
   for (const file of ['hz-followup-summary.csv', 'hz-followup-run.json', 'hz-deep-summary.csv', 'hz-deep-run.json', 'gaia-astrometry-summary.csv', 'gaia-astrometry-run.json', 'gaia-companion-summary.csv', 'gaia-companion-run.json', 'matrix-calibration-audit.json', 'matrix-calibration-audit.csv']) {
     await copyFile(new URL(`../${file}`, import.meta.url), new URL(`../dist/${file}`, import.meta.url));
   }
