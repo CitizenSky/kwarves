@@ -1828,3 +1828,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Tests:** `main/tests/test_build_tess_state.py` (3); Dashboard 279/280. Der eine Fehler
   (`pipelineConsistency`, Matrix gegen veröffentlichte Daten) tritt auch ohne diese Änderung auf, weil die laufende
   Etappe die lokale Matrix gerade neu schreibt.
+## 2026-12-28 · Archiv-Check: Gaia über VizieR und AWS, TESS über AWS
+
+- **Auftrag Koni:** „ja gaia auch einbauen“ (Ausweichquellen wie bei TESS).
+- **Gaia:** `main/watch_astro_data.fetch_gaia_release` fragt nach ESA-TAP, AIP-TAP und der ESA-Downloadablage
+  zusätzlich den VizieR-Spiegel in Harvard (Katalogsuche `*gaiadr*`, findet `I/355/gaiadr3` und später `gaiadr4`) und
+  die AWS-Kopie (`gaia/gaia_drN`). Der CDS-Spiegel Straßburg antwortete nicht und ist deshalb nicht eingetragen.
+- **TESS:** Antwortet die MAST-API nicht, liest der Check die neuesten 3 SPOC-Sektoren aus der AWS-Kopie. Neue Sektoren
+  kommen am Ende hinzu, daher reicht das für die Frage „gibt es Neues?“.
+- **Geprüft live:** ESA, AIP und Ablage simuliert aus → VizieR antwortet (DR3); zusätzlich VizieR aus → AWS antwortet;
+  MAST simuliert aus → AWS findet S109/S110 in 77 s. Tests `main/tests/test_watch_fallbacks.py` (6, ohne Netzwerk).
+- **Doku:** `main/docs/tess_sector_lists.md`, Abschnitt Archiv-Check.
