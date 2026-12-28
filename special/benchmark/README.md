@@ -58,6 +58,30 @@ MAST-Download scheiterte), je 100 EB, ACTIVE, CONTROL; Diagnosemodus (SDE gespei
 - **Laufzeit:** Sterne median 65 s (max. 18,5 min, zusammen 11,3 CPU-h), Injektionen median 26 s (3,7 CPU-h); 3 Prozesse
   neben laufender Etappe, 16 GB RAM ausreichend.
 
+## Bestätigungslauf (vorab festgelegt am 2026-12-28, vor dem Lauf)
+
+Zweck: Die am Entwicklungsdatensatz gefundenen Schwellenänderungen an Sternen prüfen, die in keinem früheren Lauf
+vorkamen. Erst danach und nur mit Freigabe ändert sich die Produktion.
+
+- **Datensatz:** `build_confirmation.py` nimmt Survey-Ziele mit Benchmark-Klasse, die weder im Pilot noch in der
+  364-Sterne-Stichprobe waren, je Klasse bis 50 in Hash-Reihenfolge. Doppelsterne gibt es nur 25. Lichtkurven
+  (SPOC, TESS-SPOC) kommen aus der AWS-Kopie von MAST; Sterne ohne Lichtkurve bleiben draußen.
+- **Lauf:** `run_benchmark.py RUN --set confirm --relaxed`, unveränderte Survey-Suche 1.2.0.
+- **Regeln** (`confirm.py`), sonst alles wie heute:
+
+  | Regel | Änderung |
+  |---|---|
+  | BASE | heute: SNR ≥ 7, SDE ≥ 7, ≥ 3 Transits |
+  | A | SDE ≥ 5 |
+  | B | ≥ 4 Transits |
+  | C | SDE ≥ 5 und ≥ 4 Transits |
+  | D | wie C, aber ab 25 d Periode reichen 3 Transits (höchstens ein Transit pro Sektor) |
+
+- **Erfolgskriterium:** Eine Regel gilt als bestätigt, wenn sie gegenüber BASE mindestens so viele bekannte Planeten
+  an ihrer Periode findet, nicht mehr Fehlalarme (EB, ACTIVE, CONTROL) erzeugt und bei einem der beiden besser ist.
+- **Keine Nachjustierung:** Regeln, Schwelle 25 d und Kriterium werden nach dem Lauf nicht geändert. Das Ergebnis wird
+  so berichtet, wie es ausfällt.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je

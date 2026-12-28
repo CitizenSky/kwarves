@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the unchanged survey search (survey/search.py) on the benchmark stars (read only, experimental).
 
-  python run_benchmark.py RUN_DIR [--set pilot|sample] [--workers 3]
+  python run_benchmark.py RUN_DIR [--set pilot|sample|confirm] [--workers 3]
   python run_benchmark.py RUN_DIR --inject N [--set pilot|sample] [--workers 3]
 
 With --inject N: N synthetic transits, each into a CONTROL star of the set (round robin, dev and test alike),
@@ -140,14 +140,15 @@ def _clean(v):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("run_dir"); ap.add_argument("--set", default="pilot", choices=("pilot", "sample"))
+    ap.add_argument("run_dir"); ap.add_argument("--set", default="pilot", choices=("pilot", "sample", "confirm"))
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--inject", type=int, default=0)
     ap.add_argument("--relaxed", action="store_true", help="keep signals below the SDE threshold (diagnostic)")
     a = ap.parse_args()
     os.makedirs(a.run_dir, exist_ok=True)
     import pandas as pd
     ref = json.load(open(os.path.join(HERE, "reference_set.json")))
-    tics = ref[a.set]
+    # confirm: independent stars of build_confirmation.py (in no earlier run), for the one-off confirmation run
+    tics = json.load(open(os.path.join(HERE, "confirmation_set.json")))["confirm"] if a.set == "confirm" else ref[a.set]
     targets = pd.read_csv(os.path.join(SURVEY, "data/targets.csv.gz"))
     stars = {int(r["tic"]): r for r in targets[targets.tic.isin(tics)].to_dict("records")}
     sys.path.insert(0, SURVEY)
