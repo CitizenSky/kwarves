@@ -51,6 +51,27 @@ Zusammenfassung: `results/validation_dev_2026-12-26/summary.json`.
 - TIC 181058659: weiterhin „unentschieden“ (H2 am Rand, ein Fenster trägt 57 %). Der Transit passt nur mit 0,001-facher
   Sterndichte und 35 h Dauer, ist also nicht planetenkonform.
 
+## Test 2026-12-28 (Testdatensatz, je Klasse 10 Sterne, Verfahren eingefroren)
+
+Einmaliger Lauf mit `validate.py --split test` nach Abschluss der Entwicklung, ohne weitere Änderung.
+Zusammenfassung: `results/validation_test_2026-12-28/summary.json`.
+
+| Klasse | Urteil (stark/positiv) | unentschieden |
+|---|---|---|
+| PLANET (10) | 4 × H1 Transit (richtig), **3 × H3 Aktivität (falsch)** | 3 |
+| EB (10) | 7 × H2 Doppelstern (richtig), 1 × H3 | 2 (Physik-Vorbehalte) |
+| ACTIVE (10) | 1 × H3 Aktivität (richtig) | 9 |
+| CONTROL (10) | – | 10 |
+
+- **Kein falsches Planet-Urteil:** Keiner der 30 Nicht-Planeten wurde als Transit eingestuft. Alle 4 Transit-Urteile
+  waren echte Planeten.
+- **Erkennung:** Planeten 4 / 10, Doppelsterne 7 / 10 (besser als in der Entwicklung, 1 / 5), Aktivität 1 / 10.
+- **Schwäche:** Bei 3 echten Planeten gewinnt H3 (Polynom 5. Grades je Fenster) deutlich. Das flexible Polynom kann
+  einen Transit nachbilden. Ein H3-Urteil ist daher kein Beleg gegen einen Planeten.
+- **Einsatz:** Nur als zusätzlicher Hinweis neben den bestehenden Prüfungen, nicht als Punktequelle und nicht als
+  Ausschlussgrund. Vor einer Anzeige im Dashboard: H3 auf glattere Modelle beschränken (z. B. Mindestbreite) und an
+  neuen Sternen erneut prüfen; der Testdatensatz ist jetzt verbraucht.
+
 ## Grenzen und offene Punkte
 
 - 20 Sterne sind zu wenig. Die Änderungen wurden an diesen 20 Sternen gefunden, deshalb vor jeder Nutzung einmal am
