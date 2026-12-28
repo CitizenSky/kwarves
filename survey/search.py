@@ -41,6 +41,10 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
     SPOC and TESS-SPOC PDCSAP are corrected for the light of neighbour stars, QLP is not: its flux is
     corrected here with the TIC contamination ratio c (flux of neighbours / target), f -> f (1 + c) - c,
     so that depths, radii and the depth comparison between sectors agree across pipelines.
+
+    Older QLP products (up to about sector 55) carry only SAP_FLUX and the spline-detrended KSPSAP_FLUX. KSPSAP
+    removes part of long or deep transits, so SAP_FLUX is used as the flux, as in main/reassess_v3.py; with one
+    flux only there is no SAP/PDCSAP comparison for that sector ('sap' is left out, legacySapOnly is set).
     """
     from astropy.io import fits
     with fits.open(path, memmap=False) as hdul:
@@ -49,6 +53,9 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
             raise ValueError('TIC mismatch')
         names = set(data.names)
         flux_col = 'PDCSAP_FLUX' if 'PDCSAP_FLUX' in names else 'SYS_RM_FLUX' if 'SYS_RM_FLUX' in names else None
+        legacy = flux_col is None and '_qlp_' in Path(path).name and 'SAP_FLUX' in names
+        if legacy:
+            flux_col = 'SAP_FLUX'
         if flux_col is None or 'SAP_FLUX' not in names:
             raise ValueError('unknown light-curve format')
         time = np.array(data['TIME'], float)
@@ -75,12 +82,16 @@ def load_product(path: Path, tic: int, contratio: float | None = None) -> dict[s
         diluted = provider == 'QLP' and contratio is not None and math.isfinite(contratio) and contratio > 0
         if diluted:
             flux, sap = flux * (1 + contratio) - contratio, sap * (1 + contratio) - contratio
-        return {'dilutionCorrected': bool(diluted), 'time': time[keep], 'flux': flux[keep], 'sap': sap[keep], 'sector': int(header['SECTOR']),
+        product = {'dilutionCorrected': bool(diluted), 'time': time[keep], 'flux': flux[keep], 'sap': sap[keep], 'sector': int(header['SECTOR']),
                 'centroid': (centroid[0][keep], centroid[1][keep]) if centroid is not None else None,
                 'product': name, 'provider': provider,
                 'cadence_seconds': float(np.median(np.diff(time)) * 86400),
                 'crowdsap': S._header_number(hdul[1].header, 'CROWDSAP'),
                 'tessmag': S._header_number(header, 'TESSMAG')}
+        if legacy:                       # one flux only: no SAP/PDCSAP comparison for this sector
+            del product['sap']
+            product['legacySapOnly'] = True
+        return product
 
 
 # ------------------------------------------------------------------------------------ periodic BLS
@@ -111,7 +122,9 @@ def flatten(products: list[dict], trend_days: float | None = None) -> list[dict]
     for product in products:
         with _trend_window(trend_days):
             t, f = P.prepare(product['time'], product['flux'])
-        item = {**product, 'time': t, 'flux': f, 'sap': np.interp(t, product['time'], product['sap'])}
+        item = {**product, 'time': t, 'flux': f}
+        if 'sap' in product:             # legacy QLP sectors have no second flux
+            item['sap'] = np.interp(t, product['time'], product['sap'])
         if product.get('centroid') is not None:   # prepare() keeps a subset of the time stamps
             idx = np.clip(np.searchsorted(product['time'], t), 0, len(product['time']) - 1)
             same = product['time'][idx] == t
