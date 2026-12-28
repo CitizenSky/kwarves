@@ -46,6 +46,13 @@ Neue TESS-Sektoren und fehlende Lichtkurven (jede Etappe, seit 2026-12-28):
     neue Sektoren als RECHECK_NEW_SECTOR und lädt fehlende SPOC/TESS-SPOC-Lichtkurven (zuerst von AWS).
     Siehe docs/tess_sector_lists.md.
 
+Liste der neu bewerteten Kandidaten (jede Etappe, seit 2026-12-28):
+
+  - evidence_changes.py
+    Vergleicht die veröffentlichte Übersicht vor der Etappe (logs/summary_vor_etappe.json) mit der neuen und
+    schreibt dashboard/evidence-changes.js: TIC, alte und neue Evidenz, Differenz, Farbe und Rang vorher/nachher,
+    neue und entfernte Kandidaten; die letzten 20 Etappen. Anzeige oben in der Glocke („Dashboard Hinweise“).
+
 Rückfallweg (Einzelabfrage pro Stern, von Hand):
 
   - check_new_tess_sectors.py

@@ -1890,3 +1890,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   in die Matrix übernommen.
 - **Unverändert:** Bewertung und Score der Matrix, Tier-Liste, bereits übernommene Kandidaten.
 - **Geprüft:** Survey-Tests 59/59.
+
+## 2026-12-28 · Liste der neu bewerteten Kandidaten je Etappe
+
+- **Auftrag Koni:** Wenn ein Kandidat neu gerankt wird, soll es eine Update-Liste geben: TIC, alter Evidenzwert, neuer
+  Evidenzwert.
+- **Befund:** Die Glocke zeigte nur Meldungen des Archiv-Checks auf GitHub (neue Sektoren, alter = neuer Wert); die
+  Etappe schrieb keine Änderungsliste.
+- **Umsetzung:** `main/evidence_changes.py` vergleicht die veröffentlichte Übersicht vor der Etappe mit der neuen:
+  Evidenz-Änderung ≥ 0,1 oder geänderte Farbe/Status, dazu neue und entfernte Kandidaten; Rang vorher/nachher. Ergebnis
+  in `dashboard/evidence-changes.js` (letzte 20 Etappen), oben in der Glocke angezeigt, Klick öffnet den Kandidaten.
+  In `bin/kwarves_pipeline.sh` (außerhalb des Repos, Backup `.bak-2026-12-28b`): Sicherung der Übersicht nach dem
+  Laden der Daten (`logs/summary_vor_etappe.json`), neuer Schritt „Evidenz-Änderungen“ vor den Dashboard-Tests.
+- **Erster Eintrag:** Etappe 27.12. 22:32 gegenüber 27.12. 10:59: 10 geändert (je ±3,0 Punkte), 0 neu.
+- **Tests:** `main/tests/test_evidence_changes.py` (2), `dashboard/tests/evidenceChanges.test.js` (3); Dashboard 282/283
+  (der eine Fehler kommt von der laufenden Etappe); WebKit-iPhone: Liste in der Glocke sichtbar.
