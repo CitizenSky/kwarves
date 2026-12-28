@@ -1864,3 +1864,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Katalog“ (DE/EN/FR).
 - **Geprüft:** Dashboard 279/280 (der eine Fehler `pipelineConsistency` kommt von der laufenden Etappe, siehe oben);
   Bildschirmfoto: acht grüne Punkte mit Ring um die Sonne.
+
+## 2026-12-28 · Benchmark: Bestätigungslauf der Schwellen und QLP-Lauf
+
+- **Auftrag Koni:** Bestätigungslauf starten, QLP erst prüfen.
+- **Bestätigungslauf:** Regeln und Kriterium vorab festgelegt (Commit `f718760a`). 175 Sterne aus keinem früheren Lauf
+  (`build_confirmation.py`, Lichtkurven von AWS). Regel C (SDE ≥ 5 und ≥ 4 Transits): 37 statt 33 von 49 Planeten,
+  8 statt 10 Fehlalarme – bestätigt. SDE ≥ 5 allein: +5 Planeten, aber +1 Fehlalarm – nicht bestätigt. Ausnahme für
+  lange Perioden: kein Gewinn. Details `special/benchmark/README.md`.
+- **QLP-Lauf:** nur QLP-Daten, 364 Sterne: 14 statt 23 von 53 Planeten bei etwas weniger Fehlalarmen; 62 % der QLP-Dateien
+  waren in Survey 1.2.0 unlesbar (behoben in #140). Wiederholung mit 1.3.0 offen.
+- **Neue Werkzeuge:** `build_confirmation.py`, `confirm.py`, `qlp_download.py`, `run_benchmark.py --set confirm`,
+  `--provider`.
+- **Produktion unverändert.** Die Umstellung auf Regel C braucht eine Freigabe.

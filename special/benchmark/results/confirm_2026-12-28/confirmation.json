@@ -1,0 +1,222 @@
+{
+ "stars": 175,
+ "counts": {
+  "PLANET": 50,
+  "EB": 25,
+  "ACTIVE": 50,
+  "CONTROL": 50
+ },
+ "longPeriodDays": 25.0,
+ "rules": {
+  "BASE": {
+   "snr": 7.0,
+   "events": 3,
+   "radius": 22.0,
+   "sde": 7.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false
+  },
+  "A": {
+   "snr": 7.0,
+   "events": 3,
+   "radius": 22.0,
+   "sde": 5.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false
+  },
+  "B": {
+   "snr": 7.0,
+   "events": 4,
+   "radius": 22.0,
+   "sde": 7.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false
+  },
+  "C": {
+   "snr": 7.0,
+   "events": 4,
+   "radius": 22.0,
+   "sde": 5.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false
+  },
+  "D": {
+   "snr": 7.0,
+   "events": 4,
+   "radius": 22.0,
+   "sde": 5.0,
+   "severe": [
+    "ODD_EVEN_REVIEW",
+    "SECONDARY_REVIEW",
+    "TOO_LARGE_FOR_PLANET",
+    "SATURATED_STAR",
+    "CENTROID_SHIFT_REVIEW"
+   ],
+   "extra": [],
+   "singles": false,
+   "longPeriod": 25.0,
+   "longEvents": 3
+  }
+ },
+ "results": {
+  "BASE": {
+   "stars": 174,
+   "planets": 49,
+   "tp": 33,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 16,
+   "fp": 10,
+   "vetoedPlanets": 6,
+   "precision": 0.767,
+   "recall": 0.673,
+   "f1": 0.717,
+   "falseAlarmRate": {
+    "EB": 0.32,
+    "ACTIVE": 0.02,
+    "CONTROL": 0.02
+   },
+   "noData": 1,
+   "singleTransitRate": {
+    "PLANET": 0.041,
+    "EB": 0.16,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.12
+   }
+  },
+  "A": {
+   "stars": 174,
+   "planets": 49,
+   "tp": 38,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 11,
+   "fp": 11,
+   "vetoedPlanets": 1,
+   "precision": 0.776,
+   "recall": 0.776,
+   "f1": 0.776,
+   "falseAlarmRate": {
+    "EB": 0.32,
+    "ACTIVE": 0.04,
+    "CONTROL": 0.02
+   },
+   "noData": 1,
+   "singleTransitRate": {
+    "PLANET": 0.041,
+    "EB": 0.16,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.12
+   }
+  },
+  "B": {
+   "stars": 174,
+   "planets": 49,
+   "tp": 33,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 16,
+   "fp": 8,
+   "vetoedPlanets": 6,
+   "precision": 0.805,
+   "recall": 0.673,
+   "f1": 0.733,
+   "falseAlarmRate": {
+    "EB": 0.24,
+    "ACTIVE": 0.02,
+    "CONTROL": 0.02
+   },
+   "noData": 1,
+   "singleTransitRate": {
+    "PLANET": 0.041,
+    "EB": 0.16,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.12
+   }
+  },
+  "C": {
+   "stars": 174,
+   "planets": 49,
+   "tp": 37,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 12,
+   "fp": 8,
+   "vetoedPlanets": 2,
+   "precision": 0.822,
+   "recall": 0.755,
+   "f1": 0.787,
+   "falseAlarmRate": {
+    "EB": 0.24,
+    "ACTIVE": 0.02,
+    "CONTROL": 0.02
+   },
+   "noData": 1,
+   "singleTransitRate": {
+    "PLANET": 0.041,
+    "EB": 0.16,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.12
+   }
+  },
+  "D": {
+   "stars": 174,
+   "planets": 49,
+   "tp": 37,
+   "alias": 0,
+   "planetWrongPeriod": 0,
+   "fn": 12,
+   "fp": 10,
+   "vetoedPlanets": 2,
+   "precision": 0.787,
+   "recall": 0.755,
+   "f1": 0.771,
+   "falseAlarmRate": {
+    "EB": 0.28,
+    "ACTIVE": 0.04,
+    "CONTROL": 0.02
+   },
+   "noData": 1,
+   "singleTransitRate": {
+    "PLANET": 0.041,
+    "EB": 0.16,
+    "ACTIVE": 0.0,
+    "CONTROL": 0.12
+   }
+  }
+ },
+ "verdicts": {
+  "A": "NICHT BESTÄTIGT",
+  "B": "BESTÄTIGT",
+  "C": "BESTÄTIGT",
+  "D": "BESTÄTIGT"
+ }
+}

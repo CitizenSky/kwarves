@@ -58,6 +58,66 @@ MAST-Download scheiterte), je 100 EB, ACTIVE, CONTROL; Diagnosemodus (SDE gespei
 - **Laufzeit:** Sterne median 65 s (max. 18,5 min, zusammen 11,3 CPU-h), Injektionen median 26 s (3,7 CPU-h); 3 Prozesse
   neben laufender Etappe, 16 GB RAM ausreichend.
 
+## Bestätigungslauf (vorab festgelegt am 2026-12-28, vor dem Lauf)
+
+Zweck: Die am Entwicklungsdatensatz gefundenen Schwellenänderungen an Sternen prüfen, die in keinem früheren Lauf
+vorkamen. Erst danach und nur mit Freigabe ändert sich die Produktion.
+
+- **Datensatz:** `build_confirmation.py` nimmt Survey-Ziele mit Benchmark-Klasse, die weder im Pilot noch in der
+  364-Sterne-Stichprobe waren, je Klasse bis 50 in Hash-Reihenfolge. Doppelsterne gibt es nur 25. Lichtkurven
+  (SPOC, TESS-SPOC) kommen aus der AWS-Kopie von MAST; Sterne ohne Lichtkurve bleiben draußen.
+- **Lauf:** `run_benchmark.py RUN --set confirm --relaxed`, unveränderte Survey-Suche 1.2.0.
+- **Regeln** (`confirm.py`), sonst alles wie heute:
+
+  | Regel | Änderung |
+  |---|---|
+  | BASE | heute: SNR ≥ 7, SDE ≥ 7, ≥ 3 Transits |
+  | A | SDE ≥ 5 |
+  | B | ≥ 4 Transits |
+  | C | SDE ≥ 5 und ≥ 4 Transits |
+  | D | wie C, aber ab 25 d Periode reichen 3 Transits (höchstens ein Transit pro Sektor) |
+
+- **Erfolgskriterium:** Eine Regel gilt als bestätigt, wenn sie gegenüber BASE mindestens so viele bekannte Planeten
+  an ihrer Periode findet, nicht mehr Fehlalarme (EB, ACTIVE, CONTROL) erzeugt und bei einem der beiden besser ist.
+- **Keine Nachjustierung:** Regeln, Schwelle 25 d und Kriterium werden nach dem Lauf nicht geändert. Das Ergebnis wird
+  so berichtet, wie es ausfällt.
+
+### Ergebnis Bestätigungslauf (2026-12-28, 175 Sterne)
+
+50 Planetensterne (49 mit Daten), 25 Doppelsterne, 50 aktive Sterne, 50 Kontrollsterne; Survey 1.2.0, Diagnosemodus.
+Ergebnis: `results/confirm_2026-12-28/confirmation.json`.
+
+| Regel | Planeten gefunden | Fehlalarme | Precision | Falschalarmrate EB / ACTIVE / CONTROL | Urteil |
+|---|---|---|---|---|---|
+| BASE (heute) | 33 / 49 | 10 | 0,77 | 0,32 / 0,02 / 0,02 | – |
+| A: SDE ≥ 5 | 38 | 11 | 0,78 | 0,32 / 0,04 / 0,02 | nicht bestätigt (+1 Fehlalarm) |
+| B: ≥ 4 Transits | 33 | 8 | 0,81 | 0,24 / 0,02 / 0,02 | bestätigt |
+| **C: SDE ≥ 5 und ≥ 4 Transits** | **37** | **8** | **0,82** | 0,24 / 0,02 / 0,02 | **bestätigt, beste Regel** |
+| D: wie C, ab 25 d 3 Transits | 37 | 10 | 0,79 | 0,28 / 0,04 / 0,02 | bestätigt (nur gleich viele Fehlalarme) |
+
+- **Regel C** findet 4 Planeten mehr und erzeugt 2 Fehlalarme weniger als heute. Das stimmt mit der Entwicklung
+  überein (SDE ≥ 5: mehr Planeten; ≥ 4 Transits: weniger Fehlalarme).
+- **Ausnahme für lange Perioden (D)** bringt hier keinen zusätzlichen Planeten, aber 2 Fehlalarme. Nicht empfohlen.
+- **Doppelsterne** bleiben die Hauptquelle von Fehlalarmen (heute 8 von 25). Regel C senkt das auf 6.
+- **Code-Korrektur nach dem Lauf:** `confirm.py` rief die eigene Prüffunktion rekursiv auf (Programmfehler, kein
+  Regelwechsel); behoben, Regeln und Kriterium unverändert.
+- **Grenzen:** 49 Planeten, 25 Doppelsterne; Unsicherheit noch groß (±1–2 Sterne ändern einzelne Urteile). Die
+  Produktion ändert sich erst mit Freigabe.
+
+## QLP-Lauf (2026-12-28, 364 Sterne, nur QLP-Daten)
+
+`run_benchmark.py --provider QLP`, QLP-Lichtkurven von der AWS-Kopie (`qlp_download.py`, 2.498 Dateien).
+Ergebnis: `results/qlp_2026-12-28/metrics.json`. Vergleich mit SPOC auf den 309 Sternen mit Daten in beiden Läufen:
+
+| Daten | Planeten | Precision | Falschalarmrate EB / ACTIVE / CONTROL |
+|---|---|---|---|
+| SPOC/TESS-SPOC | 23 / 53 | 0,49 | 0,085 / 0,12 / 0,076 |
+| nur QLP | 14 / 53 | 0,58 | 0,049 / 0,024 / 0,043 |
+
+1.559 der 2.498 QLP-Dateien (62 %, alte Sektoren bis etwa S55) wurden von Survey 1.2.0 nicht gelesen. Seit Version
+1.3.0 (#140) liest die Suche sie. Der QLP-Lauf ist mit 1.3.0 zu wiederholen, bevor über die Kandidaten ohne
+SPOC-Daten entschieden wird.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je
