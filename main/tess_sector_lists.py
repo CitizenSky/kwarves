@@ -13,6 +13,9 @@ Then:
   2. Missing light curves are downloaded directly by their MAST URI into the lightkurve cache layout, habitable-zone
      candidates first, then by evidence. Files already present are skipped, so an interrupted run simply continues.
 
+Light curves come from the copy of the MAST archive on AWS Open Data first and from MAST only if a file is missing
+there; if a MAST list or index is unavailable, the AWS bucket listing of the sector is read instead.
+
 A time budget stops the run cleanly; nothing restarts from the beginning. The old per-star query stays available as
 a fallback (check_new_tess_sectors.py). Data acquisition only: no score, tier or assessment is changed here.
 
@@ -58,6 +61,12 @@ HZ_FIRST = ("KONSERVATIVE_HZ", "OPT_HZ_INNEN", "OPT_HZ_AUSSEN")
 URI = re.compile(r"(mast:(?:TESS/product|HLSP/tess-spoc)/[^'\"\s]+?_lc\.fits)")
 TIC_SECTOR = (re.compile(r"-s(\d{4})-(\d{16})-"), re.compile(r"(\d{16})-s(\d{4})"))
 USER_AGENT = "kwarves-sector-lists/1.0"
+# Copy of the MAST archive on AWS Open Data (bucket stpubdata, no sign-in): same files and names, but separate
+# servers, so it keeps working when the MAST API times out. SPOC 2-min under tess/public/tid/, TESS-SPOC under
+# mast/hlsp/tess-spoc/ (S1-81 at the time of writing; newer sectors come from MAST).
+AWS = "https://stpubdata.s3.amazonaws.com/"
+AWS_PREFIX = {SPOC: "tess/public/tid/", TESS_SPOC: "mast/hlsp/tess-spoc/"}
+AWS_MAX_PAGES = 400         # 1000 keys per page; a TESS-SPOC sector has ~240k keys (light curves and pixel files)
 
 
 def fetch(url: str, timeout: float = 120.0) -> bytes:
@@ -87,6 +96,63 @@ def parse_list(text: str) -> dict[int, str]:
     return out
 
 
+def aws_key(uri: str) -> str:
+    """S3 key of a MAST URI. SPOC files sit in tess/public/tid/sNNNN/<TIC as 4x4 digits>/."""
+    name = uri.rsplit("/", 1)[-1]
+    if uri.startswith("mast:HLSP/tess-spoc/"):
+        return "mast/hlsp/tess-spoc/" + uri[len("mast:HLSP/tess-spoc/"):]
+    tic, sector = tic_sector(name)
+    digits = f"{tic:016d}"
+    return f"tess/public/tid/s{sector:04d}/{digits[0:4]}/{digits[4:8]}/{digits[8:12]}/{digits[12:16]}/{name}"
+
+
+def uri_from_key(key: str) -> str | None:
+    if not key.endswith("_lc.fits"):
+        return None
+    if key.startswith("mast/hlsp/tess-spoc/"):
+        return "mast:HLSP/tess-spoc/" + key[len("mast/hlsp/tess-spoc/"):]
+    if key.startswith("tess/public/tid/"):
+        return "mast:TESS/product/" + key.rsplit("/", 1)[-1]
+    return None
+
+
+def s3_list(prefix: str, delimiter: str = "", max_pages: int = AWS_MAX_PAGES) -> tuple[list[str], list[str]]:
+    """Keys and common prefixes under a prefix of the AWS bucket (anonymous ListObjectsV2, 1000 per page)."""
+    keys, prefixes, token = [], [], None
+    for _ in range(max_pages):
+        query = {"list-type": "2", "prefix": prefix}
+        if delimiter:
+            query["delimiter"] = delimiter
+        if token:
+            query["continuation-token"] = token
+        xml = fetch(AWS + "?" + urllib.parse.urlencode(query), timeout=60).decode("utf-8", "replace")
+        keys += re.findall(r"<Key>([^<]+)</Key>", xml)
+        prefixes += re.findall(r"<Prefix>([^<]+)</Prefix>", xml)[1:] if delimiter else []
+        token_hit = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", xml)
+        if "<IsTruncated>true</IsTruncated>" not in xml or not token_hit:
+            return keys, prefixes
+        token = token_hit.group(1)
+    raise TimeoutError(f"more than {max_pages} pages under {prefix}")
+
+
+def aws_sectors(product: str) -> list[int]:
+    _, prefixes = s3_list(AWS_PREFIX[product], delimiter="/", max_pages=5)
+    out = {int(m.group(1)) for p in prefixes if (m := re.search(r"/s(\d{4})/$", p))}
+    return sorted(s for s in out if 0 < s <= MAX_SECTOR)
+
+
+def aws_list(product: str, sector: int) -> dict[int, str]:
+    """TIC -> URI for one sector from the AWS bucket listing (fallback when MAST's list is unavailable)."""
+    keys, _ = s3_list(f"{AWS_PREFIX[product]}s{sector:04d}/")
+    out: dict[int, str] = {}
+    for key in keys:
+        uri = uri_from_key(key)
+        hit = tic_sector(key.rsplit("/", 1)[-1]) if uri else None
+        if hit and hit[1] == sector:
+            out[hit[0]] = uri
+    return out
+
+
 def parse_index(html: str, product: str) -> list[int]:
     return sorted({int(s) for s in LIST_PATTERN[product].findall(html) if 0 < int(s) <= MAX_SECTOR})
 
@@ -108,16 +174,25 @@ def load_lists(cache_dir: Path, deadline: float, log=print) -> dict[str, dict[in
         try:
             sectors = parse_index(fetch(INDEX[product], timeout=60).decode("utf-8", "replace"), product)
         except (urllib.error.URLError, TimeoutError, OSError) as error:
-            log(f"{product}: index unavailable ({error}); using cached lists only")
-            sectors = sorted(int(p.name[1:5]) for p in (cache_dir / product).glob("s*.json.gz"))
+            cached = {int(p.name[1:5]) for p in (cache_dir / product).glob("s*.json.gz")}
+            try:
+                sectors = sorted(cached | set(aws_sectors(product)))
+                log(f"{product}: MAST index unavailable ({error}); sectors from the AWS copy")
+            except (urllib.error.URLError, TimeoutError, OSError) as aws_error:
+                log(f"{product}: index unavailable at MAST ({error}) and AWS ({aws_error}); cached lists only")
+                sectors = sorted(cached)
         newest = sectors[-REFRESH_NEWEST:]
         fetched = 0
         for sector in sectors:
             path = cache_file(cache_dir, product, sector)
             if needs_fetch(path, sector, newest, time.time()) and time.time() < deadline:
                 try:
-                    text = fetch(INDEX[product] + LIST_NAME[product].format(s=sector)).decode("utf-8", "replace")
-                    entries = parse_list(text)
+                    try:
+                        text = fetch(INDEX[product] + LIST_NAME[product].format(s=sector)).decode("utf-8", "replace")
+                        entries = parse_list(text)
+                    except (urllib.error.URLError, TimeoutError, OSError) as error:
+                        log(f"{product} S{sector}: MAST list unavailable ({error}); reading the AWS copy")
+                        entries = aws_list(product, sector)
                     if entries:
                         path.parent.mkdir(parents=True, exist_ok=True)
                         tmp = path.with_suffix(".part")
@@ -164,7 +239,14 @@ def target_path(lc_cache: Path, uri: str) -> Path:
 
 
 def download(uri: str, path: Path, timeout: float = 120.0) -> int:
-    data = fetch(DOWNLOAD + urllib.parse.quote(uri, safe=":/"), timeout=timeout)
+    """AWS copy first (fast, independent of the MAST API), MAST if the file is not there (e.g. newest sectors)."""
+    data = b""
+    try:
+        data = fetch(AWS + aws_key(uri), timeout=timeout)
+    except (urllib.error.URLError, TimeoutError, OSError):
+        pass
+    if not data.startswith(b"SIMPLE"):
+        data = fetch(DOWNLOAD + urllib.parse.quote(uri, safe=":/"), timeout=timeout)
     if not data.startswith(b"SIMPLE"):
         raise ValueError("not a FITS file")
     path.parent.mkdir(parents=True, exist_ok=True)
