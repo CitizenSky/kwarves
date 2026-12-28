@@ -42,7 +42,7 @@ export function isSpc(candidate) {
   return isSpcStrong(candidate) || isRvNeeded(candidate) || text.includes("SPC_FOLLOWUP_READY") || candidate.color === "green";
 }
 
-// Catalogue-confirmed (or statistically validated) planet: highlighted bright green on the star maps.
+// Catalogue-confirmed (or statistically validated) planet: drawn green with a ring on the star maps (closed, not our finding).
 export function isConfirmedPlanet(candidate) {
   return candidate?.catalogueStatus === "CONFIRMED_PLANET";
 }
@@ -65,7 +65,7 @@ export function matrixColorClass(candidate) {
 
 export function localizedBaseColorLabel(candidate) {
   if (candidate.analysisStatus && String(candidate.matrixColor).toUpperCase() === 'PURPLE') return t('color_needs_data');
-  if (candidate.investigationStatus === "COMPLETED_CONFIRMED") return tr("Dunkelgrün · bestätigt laut Katalog / abgeschlossen", "Dark green · confirmed per catalogue / closed", "Vert foncé · confirmé selon le catalogue / clôturé");
+  if (candidate.investigationStatus === "COMPLETED_CONFIRMED") return tr("Grün · bestätigt laut Katalog / abgeschlossen", "Green · confirmed per catalogue / closed", "Vert · confirmé selon le catalogue / clôturé");
   if (candidate.investigationStatus === "COMPLETED_FALSE_POSITIVE") return tr("Rot · Fehlalarm, archiviert", "Red · false positive, archived", "Rouge · faux positif, archivé");
   const explicit = String(candidate.color || "").toLowerCase();
   const raw = String(candidate.baseColorLabel || "").toLowerCase();

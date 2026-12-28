@@ -30,6 +30,11 @@ GAIA_URLS = (
     "https://gaia.aip.de/tap/sync",
 )
 GAIA_BULK_URL = "https://gaia.eu-1.cdn77-storage.com/?prefix=Gaia%2F&delimiter=%2F"
+# Further fallbacks on other operators (2026-12-28: ESA and MAST were down for days): the VizieR mirror at Harvard
+# lists every Gaia source catalogue (I/355/gaiadr3, later gaiadr4); the AWS Open Data bucket of STScI holds gaia_drN.
+VIZIER_GAIA_URL = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-meta&-source=*gaiadr*"
+AWS_GAIA_URL = "https://stpubdata.s3.amazonaws.com/?list-type=2&prefix=gaia%2F&delimiter=%2F"
+AWS_NEWEST_TESS_SECTORS = 3     # TESS fallback: new SPOC sectors appear at the end, so the newest lists suffice
 PROJECT_GAIA_RELEASE = 3
 
 
@@ -38,6 +43,27 @@ def log(message: str) -> None:
 
 
 def fetch_tess_sectors(tics: list[int]) -> dict[int, set[int]]:
+    """SPOC sectors per TIC from the MAST API; if MAST is down, the newest sectors from the AWS copy."""
+    try:
+        return fetch_tess_sectors_mast(tics)
+    except (OSError, RuntimeError, ValueError) as exc:
+        log(f"MAST: {exc}; newest {AWS_NEWEST_TESS_SECTORS} SPOC sectors from the AWS copy instead")
+    return fetch_tess_sectors_aws(tics)
+
+
+def fetch_tess_sectors_aws(tics: list[int], newest: int = AWS_NEWEST_TESS_SECTORS) -> dict[int, set[int]]:
+    """Only the newest SPOC sectors (bucket listing of the AWS copy): enough to see sectors that are new."""
+    import tess_sector_lists as L
+    sectors: dict[int, set[int]] = {tic: set() for tic in tics}
+    wanted = set(tics)
+    for sector in L.aws_sectors(L.SPOC)[-newest:]:
+        for tic in wanted.intersection(L.aws_list(L.SPOC, sector)):
+            sectors[tic].add(sector)
+    log(f"AWS: newest SPOC sectors read for {len(tics)} TICs")
+    return sectors
+
+
+def fetch_tess_sectors_mast(tics: list[int]) -> dict[int, set[int]]:
     sectors: dict[int, set[int]] = {tic: set() for tic in tics}
     for start in range(0, len(tics), 100):
         batch = {str(tic) for tic in tics[start : start + 100]}
@@ -114,6 +140,18 @@ def fetch_gaia_release() -> int:
         return max(releases)
     except (OSError, ElementTree.ParseError, RuntimeError) as exc:
         log(f"Gaia bulk directory: {exc}")
+    for name, url, pattern in (("VizieR (Harvard)", VIZIER_GAIA_URL, r"I/\d+/gaiadr(\d+)"),
+                               ("AWS", AWS_GAIA_URL, r"<Prefix>gaia/gaia_dr(\d+)/</Prefix>")):
+        try:
+            with urlopen(url, timeout=30) as response:
+                text = response.read().decode("utf-8", "replace")
+            releases = [int(x) for x in re.findall(pattern, text)]
+            if not releases or max(releases) < PROJECT_GAIA_RELEASE:
+                raise RuntimeError("no numbered Gaia source catalogue listed")
+            log(f"Gaia: read release metadata from {name}")
+            return max(releases)
+        except (OSError, RuntimeError) as exc:
+            log(f"Gaia {name}: {exc}")
     raise RuntimeError("No Gaia catalogue endpoint could be read")
 
 

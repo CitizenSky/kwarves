@@ -39,8 +39,8 @@ export const GLOBAL_ANALYTICS_CONFIG = {
 };
 
 export const colors = {
-  darkgreen: "#08713f",
-  confirmed: "#4ade80",
+  darkgreen: "#4ade80",   // catalogue-confirmed, closed: one green everywhere (2026-12-28)
+  confirmed: "#4ade80",   // the same green with a ring on the star maps
   green: "#24a085",
   yellow: "#d08a24",
   spcPrep: "#e0b24a",

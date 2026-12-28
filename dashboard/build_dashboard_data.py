@@ -104,19 +104,19 @@ from dashboard_decisions import (  # noqa: E402,F401
     single_transit_score_from_stats,
 )
 
-TESS_SECTOR_SCHEDULE = [
-    {"sector": 97, "start": "2025-09-15", "end": "2025-11-09", "arrangement": "Suedpol (4 Orbits)"},
-    {"sector": 98, "start": "2025-11-09", "end": "2026-01-05", "arrangement": "Suedpol (4 Orbits)"},
-    {"sector": 99, "start": "2026-01-05", "end": "2026-02-02", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 100, "start": "2026-02-02", "end": "2026-03-01", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 101, "start": "2026-03-01", "end": "2026-03-27", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 102, "start": "2026-03-27", "end": "2026-04-21", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 103, "start": "2026-04-21", "end": "2026-05-17", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 104, "start": "2026-05-17", "end": "2026-06-13", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 105, "start": "2026-06-13", "end": "2026-07-11", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 106, "start": "2026-07-11", "end": "2026-08-09", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-    {"sector": 107, "start": "2026-08-09", "end": "2026-09-07", "arrangement": "Suedpol, 40 Grad Roll/Shift"},
-]
+def tess_sector_schedule() -> list[dict[str, Any]]:
+    """Numbered TESS sectors with dates from tess-point (main/tess_schedule.py), the same source as the star-map
+    marker and main/publish_tess_recheck.py. Replaces the hand-kept table that ended at S107 (removed 2026-12-28).
+    Without tess-point there is no schedule: no planned sectors are shown rather than guessed ones."""
+    try:
+        from tess_schedule import build_schedule
+        schedule = build_schedule()
+    except ImportError:
+        return []
+    return [{"sector": row["sector"], "start": row["start"], "end": row["end"],
+             "arrangement": f"{'Nordhimmel' if row['hemisphere'] == 'north' else 'Südhimmel'}, "
+                            f"Boresight RA {row['ra']:.1f}°, Dec {row['dec']:.1f}°"}
+            for row in schedule["sectors"]]
 
 
 def parse_args() -> argparse.Namespace:
@@ -495,12 +495,12 @@ def sector_phase(sector: int) -> int:
     return ((int(sector) - 1) % 13) + 1
 
 
-def build_tess_state(today: date | None = None) -> dict[str, Any]:
+def build_tess_state(today: date | None = None, schedule: list[dict[str, Any]] | None = None) -> dict[str, Any]:
     today = today or datetime.now().date()
     sectors: list[dict[str, Any]] = []
     current: dict[str, Any] | None = None
     next_sector: dict[str, Any] | None = None
-    for item in TESS_SECTOR_SCHEDULE:
+    for item in (tess_sector_schedule() if schedule is None else schedule):
         start = parse_date(item["start"])
         end = parse_date(item["end"])
         phase = "completed"

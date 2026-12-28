@@ -1807,3 +1807,60 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Kandidaten offen; Zuklappen gilt nur für den gerade gezeigten.
 - **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
   Prüfbaum sichtbar.
+
+## 2026-12-28 · Hypothesenvergleich am Testdatensatz
+
+- **Auftrag Koni:** offene Punkte abarbeiten.
+- **Lauf:** `validate.py --split test` (neue Option), je Klasse 10 Sterne, Verfahren unverändert seit der Entwicklung.
+- **Ergebnis:** Kein falsches Planet-Urteil (0 von 30 Nicht-Planeten). Planeten 4 / 10 richtig, Doppelsterne 7 / 10,
+  Aktivität 1 / 10, Kontrollsterne 10 / 10 unentschieden. Bei 3 echten Planeten gewinnt aber H3 (Aktivität):
+  ein H3-Urteil ist kein Beleg gegen einen Planeten. Details in `special/hypothesis_vetting/README.md`.
+- **Folgerung:** nur als Zusatzhinweis nutzbar, keine Punkte, kein Ausschluss. Der Testdatensatz ist verbraucht.
+## 2026-12-28 · Bestätigte Planeten grau; alte TESS-Sektortabelle entfernt
+
+- **Entscheidung Koni:** bestätigte Planeten grau statt hellgrün; alte Tabelle `TESS_SECTOR_SCHEDULE` entfernen.
+- **Farbe:** Karte grau mit Ring (`#94a3b8`), Plaketten und Archivkarte `#64748b`, Legende „Grau mit Ring = bestätigter
+  Planet (Katalog)“ (vorher fälschlich „(TOI)“), Texte DE/EN/FR. So verwechselt man sie nicht mehr mit unseren grünen
+  Kandidaten; die Bestätigung stammt aus dem Katalog, nicht aus unserer Evidenz.
+- **Sektortabelle:** `dashboard/build_dashboard_data.py` nimmt die Sektordaten jetzt aus tess-point
+  (`main/tess_schedule.build_schedule`, S97–S134), wie Sternkarte und `publish_tess_recheck.py`. Die von Hand gepflegte
+  Tabelle endete bei S107 mit abweichenden Daten. Ohne tess-point werden keine Sektoren geraten.
+- **Tests:** `main/tests/test_build_tess_state.py` (3); Dashboard 279/280. Der eine Fehler
+  (`pipelineConsistency`, Matrix gegen veröffentlichte Daten) tritt auch ohne diese Änderung auf, weil die laufende
+  Etappe die lokale Matrix gerade neu schreibt.
+## 2026-12-28 · Archiv-Check: Gaia über VizieR und AWS, TESS über AWS
+
+- **Auftrag Koni:** „ja gaia auch einbauen“ (Ausweichquellen wie bei TESS).
+- **Gaia:** `main/watch_astro_data.fetch_gaia_release` fragt nach ESA-TAP, AIP-TAP und der ESA-Downloadablage
+  zusätzlich den VizieR-Spiegel in Harvard (Katalogsuche `*gaiadr*`, findet `I/355/gaiadr3` und später `gaiadr4`) und
+  die AWS-Kopie (`gaia/gaia_drN`). Der CDS-Spiegel Straßburg antwortete nicht und ist deshalb nicht eingetragen.
+- **TESS:** Antwortet die MAST-API nicht, liest der Check die neuesten 3 SPOC-Sektoren aus der AWS-Kopie. Neue Sektoren
+  kommen am Ende hinzu, daher reicht das für die Frage „gibt es Neues?“.
+- **Geprüft live:** ESA, AIP und Ablage simuliert aus → VizieR antwortet (DR3); zusätzlich VizieR aus → AWS antwortet;
+  MAST simuliert aus → AWS findet S109/S110 in 77 s. Tests `main/tests/test_watch_fallbacks.py` (6, ohne Netzwerk).
+- **Doku:** `main/docs/tess_sector_lists.md`, Abschnitt Archiv-Check.
+
+## 2026-12-28 · Survey-Suche liest das alte QLP-Format (Version 1.3.0)
+
+- **Befund (QLP-Benchmark):** 1.559 von 2.498 QLP-Lichtkurven der Benchmark-Sterne (62 %) lehnte die Survey-Suche als
+  „unknown light-curve format“ ab: ältere QLP-Sektoren (bis etwa S55) haben nur `SAP_FLUX` und `KSPSAP_FLUX`, kein
+  `SYS_RM_FLUX`. Die Produktion (`main/reassess_v3.py`) liest sie seit 2026-12-19 mit `SAP_FLUX`.
+- **Auftrag Koni:** „ja qlp format einbauen“; Version erhöhen, damit alle Sterne neu durchsucht werden.
+- **Umsetzung:** `survey/search.load_product` nimmt bei alten QLP-Sektoren `SAP_FLUX` (nicht das Spline-geglättete
+  `KSPSAP_FLUX`, das lange oder tiefe Transits abschwächt). Ohne zweiten Fluss gibt es für diesen Sektor keinen
+  SAP/PDCSAP-Vergleich (`sap` fehlt, `legacySapOnly`); `flatten` und die Injektionen kommen damit zurecht,
+  `photometry_v3` überspringt solche Sektoren beim Vergleich. `survey/config.VERSION` 1.2.0 → 1.3.0: Der Survey auf
+  GitHub durchsucht damit alle Sterne ein zweites Mal (`--redo`).
+- **Geprüft:** `main/tests/test_qlp_legacy.py` (3 neue Survey-Tests) und `test_candidate_survey.py`: 34/34. Echte
+  Dateien: 22 Planetensterne hatten ≥ 3 abgelehnte alte Sektoren; bei drei davon werden jetzt 4–5 statt 1–2 Sektoren
+  gelesen (0 unlesbar), der Planet wird bei diesen dreien aber weiterhin nicht gefunden.
+- **Offen:** QLP-Benchmark mit Version 1.3.0 wiederholen, dann Entscheidung über die 1.078 Kandidaten ohne SPOC-Daten.
+## 2026-12-28 · Bestätigte Planeten wieder grün, ein einziges Grün
+
+- **Hinweis Koni:** „mach alle bestätigen grün nicht 2 farbversion“.
+- **Umsetzung:** Bestätigte Planeten (Katalog) haben überall dasselbe Grün `#4ade80`: Karte mit Ring, Legende, Plaketten
+  (dunkle Schrift), Archivkarte und Kennzahl. Vorher gab es Hellgrün auf der Karte und Dunkelgrün `#08713f` in Liste und
+  Plaketten, nach #138 kurzzeitig Grau. Texte „Grün mit Ring = bestätigter Planet (Katalog)“, „Grün · bestätigt laut
+  Katalog“ (DE/EN/FR).
+- **Geprüft:** Dashboard 279/280 (der eine Fehler `pipelineConsistency` kommt von der laufenden Etappe, siehe oben);
+  Bildschirmfoto: acht grüne Punkte mit Ring um die Sonne.

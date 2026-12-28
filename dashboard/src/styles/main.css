@@ -467,7 +467,7 @@ h3 {
 /* Confirmed planets: closed archive, counted apart from the SPC candidates */
 .kpis .card.kpi-archive {
   grid-column: 1 / -1;
-  border-top-color: #08713f;
+  border-top-color: #4ade80;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -475,12 +475,12 @@ h3 {
 }
 
 .kpis .card.kpi-archive .big-number {
-  color: #08713f;
+  color: #4ade80;
 }
 
 .kpis .card.kpi-archive:hover,
 .kpis .card.kpi-archive:focus-visible {
-  outline: 2px solid #08713f;
+  outline: 2px solid #4ade80;
   outline-offset: 1px;
 }
 
@@ -5611,7 +5611,7 @@ canvas {
 
 /* Confirmed objects are a closed archive, separate from research candidates. */
 .completed-archive {
-  border: 1px solid #08713f;
+  border: 1px solid #4ade80;
   border-radius: 10px;
   padding: 12px;
   margin-top: 12px;
@@ -5631,11 +5631,11 @@ canvas {
 }
 .pill.darkgreen,
 .dot.darkgreen {
-  background: #08713f;
-  color: #fff;
+  background: #4ade80;
+  color: #052e16;
 }
 tr.darkgreen {
-  border-left: 3px solid #08713f;
+  border-left: 3px solid #4ade80;
 }
 
 /* Coverage hint below the folded light curve. */
