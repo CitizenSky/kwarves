@@ -81,4 +81,57 @@ def test_cached_lists_are_used_and_only_newest_refreshed(tmp_path, monkeypatch):
     # deadline already passed: nothing fetched, cache still used
     calls.clear()
     lists = T.load_lists(tmp_path / "empty", time.time() - 1, log=lambda m: None)
-    assert lists[T.SPOC] == {} and all(u in T.INDEX.values() for u in calls)
+    assert lists[T.SPOC] == {}
+    assert all(u in T.INDEX.values() or u.startswith(T.AWS) for u in calls)   # only indexes, no sector list
+
+
+SPOC_URI = "mast:TESS/product/tess2025232030459-s0096-0000000002760710-0293-s_lc.fits"
+HLSP_URI = "mast:HLSP/tess-spoc/s0080/target/0000/0001/3298/1430/hlsp_tess-spoc_tess_phot_0000000132981430-s0080_tess_v1_lc.fits"
+
+
+def test_aws_keys_round_trip():
+    assert T.aws_key(SPOC_URI) == ("tess/public/tid/s0096/0000/0000/0276/0710/"
+                                   "tess2025232030459-s0096-0000000002760710-0293-s_lc.fits")
+    assert T.aws_key(HLSP_URI) == HLSP_URI.replace("mast:HLSP/", "mast/hlsp/")
+    for uri in (SPOC_URI, HLSP_URI):
+        assert T.uri_from_key(T.aws_key(uri)) == uri
+    assert T.uri_from_key("tess/public/tid/s0096/0000/0000/0080/0254/x-s0001-s0096-0000000000800254-01071_dvt.fits") is None
+
+
+def test_download_prefers_aws_and_falls_back_to_mast(tmp_path, monkeypatch):
+    calls = []
+
+    def fake_fetch(url, timeout=120.0):
+        calls.append(url)
+        if url.startswith(T.AWS):
+            raise OSError("404")
+        return b"SIMPLE  = T"
+
+    monkeypatch.setattr(T, "fetch", fake_fetch)
+    T.download(SPOC_URI, tmp_path / "a" / "x_lc.fits")
+    assert calls[0].startswith(T.AWS) and calls[1].startswith(T.DOWNLOAD)
+    calls.clear()
+    monkeypatch.setattr(T, "fetch", lambda url, timeout=120.0: calls.append(url) or b"SIMPLE  = T")
+    T.download(SPOC_URI, tmp_path / "b" / "x_lc.fits")
+    assert len(calls) == 1 and calls[0].startswith(T.AWS)       # MAST not touched when AWS has the file
+
+
+def test_lists_fall_back_to_the_aws_bucket_listing(tmp_path, monkeypatch):
+    page = ("<ListBucketResult><Key>tess/public/tid/s0096/0000/0000/0276/0710/"
+            "tess2025232030459-s0096-0000000002760710-0293-s_lc.fits</Key>"
+            "<Key>tess/public/tid/s0096/0000/0000/0276/0710/tess2025232030459-s0096-0000000002760710-0293-s_tp.fits</Key>"
+            "<IsTruncated>false</IsTruncated></ListBucketResult>")
+    prefixes = ("<ListBucketResult><Prefix>tess/public/tid/</Prefix><Prefix>tess/public/tid/s0096/</Prefix>"
+                "<Prefix>tess/public/tid/s1751/</Prefix><IsTruncated>false</IsTruncated></ListBucketResult>")
+
+    def fake_fetch(url, timeout=120.0):
+        if not url.startswith(T.AWS):
+            raise OSError("503")                                  # MAST index and lists down
+        if "delimiter" in url:
+            return (prefixes if "tess%2Fpublic%2Ftid" in url else "<IsTruncated>false</IsTruncated>").encode()
+        return page.encode()
+
+    monkeypatch.setattr(T, "fetch", fake_fetch)
+    lists = T.load_lists(tmp_path, time.time() + 60, log=lambda m: None)
+    assert lists[T.SPOC] == {96: {2760710: SPOC_URI}}
+    assert lists[T.TESS_SPOC] == {}
