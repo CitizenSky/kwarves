@@ -118,6 +118,59 @@ Ergebnis: `results/qlp_2026-12-28/metrics.json`. Vergleich mit SPOC auf den 309 
 1.3.0 (#140) liest die Suche sie. Der QLP-Lauf ist mit 1.3.0 zu wiederholen, bevor über die Kandidaten ohne
 SPOC-Daten entschieden wird.
 
+## Validierung des Evidenzwerts (vorab festgelegt am 2026-12-28, vor dem Lauf)
+
+Zweck: Bisher wurde gemessen, wie gut die Suche Planeten findet, nicht, wie gut der **Evidenzwert** echte Planeten von
+Fehlalarmen trennt. Die erste Auswertung des lokalen Signalwerts (Survey-Ergebnisse, Regel C, 82 Planeten / 34
+Fehlalarme) ergab AUC 0,76; Doppelsterne erreichen dieselben Werte wie Planeten.
+
+- **Signale:** Je Benchmark-Stern das stärkste Signal, das mit Regel C ein periodischer Kandidat ist (Stichprobe
+  2026-12-26 und Bestätigungsdatensatz). Echt = Planetenstern und Periode passt auf 1 %; Fehlalarm = Kandidat bei einem
+  EB-, ACTIVE- oder CONTROL-Stern. Kandidaten bei Planetensternen mit anderer Periode zählen nicht.
+- **Rechnung** (`evidence_benchmark.py`): derselbe Code wie die Matrix. `reassess_v3.load_product` und
+  `photometry_v3.assess` auf den lokalen SPOC/TESS-SPOC-Lichtkurven mit Periode, Epoche und Dauer des Signals; Lichtschwerpunkt
+  und Aktivität mit `survey/search`; `validation_checks.assess_with_checks` für den vollständigen Wert. Nur im Benchmark
+  entfällt die Archivsperre für bekannte Planeten. Datenbank und Produktion bleiben unverändert.
+- **Auswertung:** Entwicklung (dev) zum Ansehen, Bewertung auf Test + Bestätigungsdatensatz zusammen:
+  1. AUC des vollständigen Werts gegenüber dem Signalanteil allein,
+  2. Anteil echter Planeten je Wertstufe (unter 50, 50–60, 60–70, 70–80, ab 80) mit 95-%-Intervall (Wilson),
+  3. Fehlalarme je Klasse oberhalb jeder Stufe,
+  4. Beitrag jeder Validierung (bestanden / nicht bestanden / nicht geprüft je Klasse).
+- **Kriterium:** Der vollständige Wert gilt als **besser begründet**, wenn seine AUC auf Test + Bestätigung höher ist
+  als die des Signalanteils allein. Die Kalibrierungstabelle wird so berichtet, wie sie ausfällt. Keine Nachjustierung
+  der Bewertungsregel an diesen Daten.
+- **Grenze:** Gleich viele Planeten- wie Fehlalarm-Sterne; die Anteile je Stufe gelten für diese Mischung und sind keine
+  Planetenwahrscheinlichkeit am Himmel.
+
+### Ergebnis Validierung des Evidenzwerts (2026-12-28)
+
+90 Signale (Regel C), 89 bewertet (1 ohne SPOC/TESS-SPOC-Lichtkurve). Ergebnis:
+`results/evidence_2026-12-28/evaluation.json`.
+
+| Test + Bestätigung (49 Planeten, 20 Fehlalarme) | AUC |
+|---|---|
+| Signalpunkte allein (60) | 0,88 |
+| vollständiger Wert (60 + 40) | 0,84 |
+
+**Kriterium nicht erfüllt:** Die 40 Validierungspunkte verbessern die Trennung nicht. Sektorwiederholung bestehen alle
+(49/49 Planeten, 14/14 Doppelsterne). Der Lichtschwerpunkt ist bei 21 von 49 Planeten nicht prüfbar und senkt deren Wert;
+Doppelsterne bestehen ihn in 5 von 14 Fällen. Aktivität bestehen Planeten (41) wie Doppelsterne (8). Morphologie hat kein
+Werkzeug. Die Validierungen messen heute vor allem Datenverfügbarkeit, keine planetentypischen Eigenschaften.
+
+Kalibrierung des vollständigen Werts (Anteil echter Planeten, 95-%-Intervall nach Wilson):
+
+| Wert | echt | Anteil | Intervall | Fehlalarme |
+|---|---|---|---|---|
+| unter 50 | 0 / 2 | – | 0–66 % | 2 ACTIVE |
+| 50–60 | 1 / 4 | 25 % | 5–70 % | 2 EB, 1 CONTROL |
+| 60–70 | 4 / 12 | 33 % | 14–61 % | 5 EB, 3 ACTIVE |
+| 70–80 | 11 / 15 | 73 % | 48–89 % | 4 EB |
+| 80–100 | 33 / 36 | 92 % | 78–97 % | 3 EB |
+
+Der Wert ordnet verlässlich (höher = häufiger echt). Die Anteile gelten für die Benchmark-Mischung (gleich viele Planeten-
+wie Fehlalarm-Sterne), nicht für den Himmel. Folgerung: Validierungen gezielt gegen Doppelsterne entwickeln (Morphologie,
+Sekundäreinbruch, Dichte) und erst danach am Benchmark erneut prüfen. Keine Änderung der Bewertungsregel ohne Freigabe.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je

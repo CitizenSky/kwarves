@@ -1,6 +1,7 @@
 import { isAdminLoggedIn, state } from '../state.js';
 import { t, tr, formatMaybe, formatFloat } from '../i18n.js';
 import { liveSectorDot } from '../logic/liveSector.js';
+import { renderEvidenceCalibration } from '../logic/evidenceCalibration.js';
 import { els, data, isSpcPrepCandidate, colorName, localizedBaseColorLabel, candidateVisualClass, colorClass, publicCandidatePool, publicVisibleCandidates, top20Candidates, reasonTagList, nextCheckList, formatNumber, formatDate, formatSectorList, candidateLabel, isHabitableZoneCandidate } from '../dataLoader.js';
 import { renderFinalDecisionPanel as renderNewFdPanel, initPanelListeners } from './finalDecisionPanel.js';
 import { computeFinalDecision } from '../logic/finalDecision.js';
@@ -563,7 +564,7 @@ export function renderSelected() {
     ${renderContextStrip(candidate)}
     ${renderOpenPoints(candidate)}
     ${cardSection("progress", tr("Vetting-Fortschritt", "Vetting progress", "Progression du vetting"), progressSummary(candidate), renderVettingProgressTree(candidate))}
-    ${cardSection("assessment", tr("Bewertung und Begründung", "Assessment and reasoning", "Évaluation et justification"), "", `${renderNewFdPanel(candidate)}${assessmentReason ? `<div class="action-reason">${assessmentReason}</div>` : ""}`, true)}
+    ${cardSection("assessment", tr("Bewertung und Begründung", "Assessment and reasoning", "Évaluation et justification"), "", `${renderEvidenceCalibration(candidate.evidenceScore)}${renderNewFdPanel(candidate)}${assessmentReason ? `<div class="action-reason">${assessmentReason}</div>` : ""}`, true)}
     ${cardSection("catalogue", tr("Katalog", "Catalogue", "Catalogue"), localizeText(candidate.catalogueLabel) || "", renderCatalogueStatus(candidate))}
     ${cardSection("focus", tr("Fokus-Nachbeobachtung", "Focused follow-up", "Suivi ciblé"), "", renderFocusedFollowup(candidate))}
     ${cardSection("gaia", "Gaia", gaiaHint, `${renderGaiaDr3Review(candidate)}${renderGaiaCompanionReview(candidate)}`)}
