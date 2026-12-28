@@ -49,7 +49,7 @@ def sector_of(path: str) -> int | None:
         return None
 
 
-def load_star(tic: int, star: dict):
+def load_star(tic: int, star: dict, provider: str | None = None):
     sys.path.insert(0, SURVEY)
     import search as S
     by_sector = defaultdict(list)
@@ -58,6 +58,8 @@ def load_star(tic: int, star: dict):
               if "_lc.fits" in f or "_llc.fits" in f]
     for f in sorted(files):
         if "_tp" in os.path.basename(f):
+            continue
+        if provider and provider_of(os.path.basename(f)) != provider:   # e.g. QLP only (qlp_download.py)
             continue
         by_sector[sector_of(f)].append(f)
     products, skipped = [], []
@@ -80,7 +82,7 @@ def relax(on: bool) -> None:
         C.DETECTION_SDE = 0.0
 
 
-def run_star(tic: int, star: dict, out_dir: str, relaxed: bool = False) -> tuple[int, str]:
+def run_star(tic: int, star: dict, out_dir: str, relaxed: bool = False, provider: str | None = None) -> tuple[int, str]:
     sys.path.insert(0, SURVEY)
     relax(relaxed)
     import search as S
@@ -88,7 +90,7 @@ def run_star(tic: int, star: dict, out_dir: str, relaxed: bool = False) -> tuple
     if os.path.exists(out):
         return tic, "cached"
     t0 = time.time()
-    products, skipped = load_star(tic, star)
+    products, skipped = load_star(tic, star, provider)
     try:
         record = S.search_products(products, star)
         status = "ok"
@@ -143,6 +145,7 @@ def main() -> None:
     ap.add_argument("run_dir"); ap.add_argument("--set", default="pilot", choices=("pilot", "sample", "confirm"))
     ap.add_argument("--workers", type=int, default=3); ap.add_argument("--inject", type=int, default=0)
     ap.add_argument("--relaxed", action="store_true", help="keep signals below the SDE threshold (diagnostic)")
+    ap.add_argument("--provider", choices=("SPOC", "TESS-SPOC", "QLP"), help="use only this product (e.g. QLP)")
     a = ap.parse_args()
     os.makedirs(a.run_dir, exist_ok=True)
     import pandas as pd
@@ -156,7 +159,7 @@ def main() -> None:
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     meta = dict(set=a.set, stars=len(tics), searchVersion=C.VERSION, commit=commit, referenceVersion=ref["version"],
                 referenceGeneratedAt=ref["generatedAt"], startedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                workers=a.workers, relaxedSde=a.relaxed)
+                workers=a.workers, relaxedSde=a.relaxed, provider=a.provider)
     json.dump(meta, open(os.path.join(a.run_dir, "run.json"), "w"), indent=1)
     done = 0
     if a.inject:
@@ -173,7 +176,7 @@ def main() -> None:
                 print(f"[{done}/{len(futs)}] trial {k}: {st}", flush=True)
         return
     with ProcessPoolExecutor(max_workers=a.workers) as ex:
-        futs = [ex.submit(run_star, t, stars[t], a.run_dir, a.relaxed) for t in tics if t in stars]
+        futs = [ex.submit(run_star, t, stars[t], a.run_dir, a.relaxed, a.provider) for t in tics if t in stars]
         for f in as_completed(futs):
             tic, st = f.result(); done += 1
             print(f"[{done}/{len(futs)}] TIC {tic}: {st}", flush=True)

@@ -35,19 +35,21 @@ RULES = {
 }
 
 
+ORIGINAL_STATUS = M.signal_status       # unpatched survey decision (evaluate() swaps the module function)
+
+
 def status_with_long_periods(s: dict, rule: dict) -> str:
     if rule.get("longPeriod") and (s.get("period") or 0) >= rule["longPeriod"]:
-        return M.signal_status(s, dict(rule, events=rule["longEvents"]))
-    return M.signal_status(s, rule)
+        return ORIGINAL_STATUS(s, dict(rule, events=rule["longEvents"]))
+    return ORIGINAL_STATUS(s, rule)
 
 
 def evaluate(records: dict, refs: dict, rule: dict) -> dict:
-    original = M.signal_status
-    M.signal_status = lambda s, r: status_with_long_periods(s, r) if r is rule else original(s, r)
+    M.signal_status = lambda s, r: status_with_long_periods(s, r) if r is rule else ORIGINAL_STATUS(s, r)
     try:
         result, _ = M.evaluate(records, refs, rule, None)
     finally:
-        M.signal_status = original
+        M.signal_status = ORIGINAL_STATUS
     return result
 
 
