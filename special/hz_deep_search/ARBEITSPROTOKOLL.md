@@ -1877,3 +1877,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Neue Werkzeuge:** `build_confirmation.py`, `confirm.py`, `qlp_download.py`, `run_benchmark.py --set confirm`,
   `--provider`.
 - **Produktion unverändert.** Die Umstellung auf Regel C braucht eine Freigabe.
+
+## 2026-12-28 · Survey-Suche auf Regel C umgestellt (Version 1.4.0)
+
+- **Freigabe Koni:** „regel c übernehmen“ nach dem Bestätigungslauf (#142).
+- **Umsetzung:** `survey/config.py`: `DETECTION_SDE` 7 → 5, `MIN_PERIODIC_EVENTS` 3 → 4, `VERSION` 1.3.0 → 1.4.0. Der
+  Survey durchsucht damit alle Sterne neu (zusammen mit dem QLP-Format aus 1.3.0). Doku: `survey/README.md`,
+  `main/docs/FILTER_UND_RANKING.md`.
+- **Erwartung laut Bestätigungslauf:** mehr gefundene Planeten (37 statt 33 von 49), weniger Fehlalarme (8 statt 10).
+- **Folge:** Signale mit genau 3 Transits gelten nicht mehr als periodische Kandidaten. Die Duo-Transit-Suche deckt nur
+  2 Transits ab; 3-Transit-Signale bleiben als schwache Signale im Survey-Ergebnis sichtbar, werden aber nicht mehr
+  in die Matrix übernommen.
+- **Unverändert:** Bewertung und Score der Matrix, Tier-Liste, bereits übernommene Kandidaten.
+- **Geprüft:** Survey-Tests 59/59.

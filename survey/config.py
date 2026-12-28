@@ -10,7 +10,7 @@ TARGETS_FILE = DATA / 'targets.csv.gz'
 DEFAULT_STATE = ROOT.parent / 'survey_state' / 'survey.db'     # outside the repository (Mac)
 DEFAULT_CACHE = ROOT.parent / 'survey_state' / 'lightcurves'   # temporary, emptied per star
 
-VERSION = '1.3.0'   # 1.3: older QLP sectors (SAP_FLUX only) are read; 1.2: rotation removed for active stars, centroid test
+VERSION = '1.4.0'   # 1.4: SDE >= 5 and >= 4 transits (benchmark rule C); 1.3: older QLP sectors are read; 1.2: rotation removed for active stars, centroid test
 
 # --- target selection: K dwarfs (main sequence) within 500 ly -----------------------------------
 LY_PER_PC = 3.26156
@@ -37,7 +37,7 @@ STRAGGLER_MINUTES = 15          # after the time budget: wait this long for runn
 MIN_PERIOD = 0.5                 # days
 MAX_PERIOD = 400.0               # covers the K-dwarf habitable zone; needs >= 2 transits in the data
 MIN_TRANSITS = 2                 # transits inside the data for the BLS period range
-MIN_PERIODIC_EVENTS = 3          # detected transits of a periodic candidate (2 = duo-transit search)
+MIN_PERIODIC_EVENTS = 4          # detected transits of a periodic candidate (benchmark rule C, 2026-12-28; was 3)
 DURATIONS = (0.04, 0.06, 0.09, 0.13, 0.18, 0.25, 0.35, 0.45)   # days
 LONG_TREND_DAYS = 4.0            # trend window for long transits (2 d keeps only 55-80 % of a 6-11 h transit)
 LONG_TREND_MIN_DURATION = 0.2    # days; durations from here on are searched and vetted in the 4-d flattening
@@ -50,7 +50,9 @@ OVERSAMPLE = 3.0                 # phase error across the baseline <= duration /
 MAX_SIGNALS = 3                  # iterative search: mask the strongest signal, search again
 MAX_MASKED_EVENTS = 4            # single deep events masked before the periodic search gives up
 DETECTION_SNR = 7.0              # BLS depth SNR of a periodic candidate
-DETECTION_SDE = 7.0              # robust SDE (median/MAD) of the BLS peak; false alarms are removed by the vetting
+DETECTION_SDE = 5.0              # robust SDE (median/MAD) of the BLS peak (benchmark rule C, 2026-12-28; was 7)
+# Rule C (special/benchmark/README.md): confirmed on 175 independent stars, 37 instead of 33 of 49 planets and 8 instead
+# of 10 false alarms; few sectors years apart fill the periodogram with aliases, so real planets often reach SDE 5-7.
 
 # stellar activity (search.activity / prewhiten): a fast, strong spot modulation is divided out first
 ACTIVITY_MIN_ROTATION = 0.3      # days, Lomb-Scargle range
