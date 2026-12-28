@@ -1839,3 +1839,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft live:** ESA, AIP und Ablage simuliert aus → VizieR antwortet (DR3); zusätzlich VizieR aus → AWS antwortet;
   MAST simuliert aus → AWS findet S109/S110 in 77 s. Tests `main/tests/test_watch_fallbacks.py` (6, ohne Netzwerk).
 - **Doku:** `main/docs/tess_sector_lists.md`, Abschnitt Archiv-Check.
+
+## 2026-12-28 · Bestätigte Planeten wieder grün, ein einziges Grün
+
+- **Hinweis Koni:** „mach alle bestätigen grün nicht 2 farbversion“.
+- **Umsetzung:** Bestätigte Planeten (Katalog) haben überall dasselbe Grün `#4ade80`: Karte mit Ring, Legende, Plaketten
+  (dunkle Schrift), Archivkarte und Kennzahl. Vorher gab es Hellgrün auf der Karte und Dunkelgrün `#08713f` in Liste und
+  Plaketten, nach #138 kurzzeitig Grau. Texte „Grün mit Ring = bestätigter Planet (Katalog)“, „Grün · bestätigt laut
+  Katalog“ (DE/EN/FR).
+- **Geprüft:** Dashboard 279/280 (der eine Fehler `pipelineConsistency` kommt von der laufenden Etappe, siehe oben);
+  Bildschirmfoto: acht grüne Punkte mit Ring um die Sonne.
