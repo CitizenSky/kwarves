@@ -52,3 +52,11 @@ Rückfallweg:
 
 Tests:
   python3 -m pytest -q main/tests/test_tess_sector_lists.py    (ohne Netzwerk)
+
+Archiv-Check auf GitHub (main/watch_astro_data.py, Job „watch“ in .github/workflows/deploy.yml):
+  | Was | Reihenfolge |
+  |---|---|
+  | Neue TESS-Sektoren | MAST-API; bei Ausfall die neuesten 3 SPOC-Sektoren aus der AWS-Kopie |
+  | Neueste Gaia-Veröffentlichung | ESA-TAP → AIP-TAP → ESA-Downloadablage → VizieR-Spiegel Harvard → AWS-Kopie (gaia/gaia_drN) |
+  Der CDS-Spiegel in Straßburg antwortete am 2026-12-28 nicht und ist deshalb nicht eingetragen. Sind alle Quellen
+  aus, endet der Check ohne Fehler und ohne Änderung (seit #132).
