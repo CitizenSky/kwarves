@@ -6356,3 +6356,8 @@ tr.darkgreen {
 .ev-delta { font-weight: 700; }
 .ev-up { color: #15803d; }
 .ev-down { color: #b91c1c; }
+
+/* What the evidence score meant on the benchmark (logic/evidenceCalibration.js) */
+.evidence-calibration { font-size: 0.88rem; line-height: 1.45; padding: 8px 10px; margin: 0 0 10px; border-radius: 8px;
+  background: rgba(15, 110, 99, 0.08); border: 1px solid rgba(15, 110, 99, 0.25); }
+.evidence-calibration .mini { display: block; opacity: 0.75; margin-top: 3px; }

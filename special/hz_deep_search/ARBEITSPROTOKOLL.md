@@ -1917,3 +1917,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   60–70 → 33 %. Details `special/benchmark/README.md`.
 - **Werkzeug:** `special/benchmark/evidence_benchmark.py` (Matrix-Code, Archivsperre nur im Benchmark aufgehoben).
 - **Produktion unverändert.**
+
+## 2026-12-28 · Kandidatenkarte zeigt, was der Evidenzwert im Benchmark bedeutet
+
+- **Auftrag Koni:** Schritt 2 des Evidenzkonzepts (Kalibrierung sichtbar machen).
+- **Umsetzung:** `dashboard/src/logic/evidenceCalibration.js` mit der Kalibrierungstabelle aus der Validierung
+  (Test + Bestätigung); im Abschnitt „Bewertung und Begründung“ steht oben „Was bedeutet der Wert?“: Anteil echter
+  Planeten in der Wertstufe mit 95-%-Intervall und dem Hinweis, dass das keine Planetenwahrscheinlichkeit ist (DE/EN/FR).
+  Ohne Wert erscheint nichts (ein fehlender Wert wird nicht als 0 gelesen).
+- **Geprüft:** `dashboard/tests/evidenceCalibration.test.js` (3); Dashboard 285/286 (der eine Fehler kommt von der
+  laufenden Etappe); WebKit-iPhone: Text sichtbar.
