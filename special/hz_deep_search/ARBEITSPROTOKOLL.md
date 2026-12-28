@@ -1840,6 +1840,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   MAST simuliert aus → AWS findet S109/S110 in 77 s. Tests `main/tests/test_watch_fallbacks.py` (6, ohne Netzwerk).
 - **Doku:** `main/docs/tess_sector_lists.md`, Abschnitt Archiv-Check.
 
+## 2026-12-28 · Survey-Suche liest das alte QLP-Format (Version 1.3.0)
+
+- **Befund (QLP-Benchmark):** 1.559 von 2.498 QLP-Lichtkurven der Benchmark-Sterne (62 %) lehnte die Survey-Suche als
+  „unknown light-curve format“ ab: ältere QLP-Sektoren (bis etwa S55) haben nur `SAP_FLUX` und `KSPSAP_FLUX`, kein
+  `SYS_RM_FLUX`. Die Produktion (`main/reassess_v3.py`) liest sie seit 2026-12-19 mit `SAP_FLUX`.
+- **Auftrag Koni:** „ja qlp format einbauen“; Version erhöhen, damit alle Sterne neu durchsucht werden.
+- **Umsetzung:** `survey/search.load_product` nimmt bei alten QLP-Sektoren `SAP_FLUX` (nicht das Spline-geglättete
+  `KSPSAP_FLUX`, das lange oder tiefe Transits abschwächt). Ohne zweiten Fluss gibt es für diesen Sektor keinen
+  SAP/PDCSAP-Vergleich (`sap` fehlt, `legacySapOnly`); `flatten` und die Injektionen kommen damit zurecht,
+  `photometry_v3` überspringt solche Sektoren beim Vergleich. `survey/config.VERSION` 1.2.0 → 1.3.0: Der Survey auf
+  GitHub durchsucht damit alle Sterne ein zweites Mal (`--redo`).
+- **Geprüft:** `main/tests/test_qlp_legacy.py` (3 neue Survey-Tests) und `test_candidate_survey.py`: 34/34. Echte
+  Dateien: 22 Planetensterne hatten ≥ 3 abgelehnte alte Sektoren; bei drei davon werden jetzt 4–5 statt 1–2 Sektoren
+  gelesen (0 unlesbar), der Planet wird bei diesen dreien aber weiterhin nicht gefunden.
+- **Offen:** QLP-Benchmark mit Version 1.3.0 wiederholen, dann Entscheidung über die 1.078 Kandidaten ohne SPOC-Daten.
 ## 2026-12-28 · Bestätigte Planeten wieder grün, ein einziges Grün
 
 - **Hinweis Koni:** „mach alle bestätigen grün nicht 2 farbversion“.

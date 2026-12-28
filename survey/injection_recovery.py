@@ -69,7 +69,10 @@ def inject(products: list[dict], trial: dict) -> tuple[list[dict], list[float]]:
         phase = (t - epoch + trial['periodDays'] / 2) % trial['periodDays'] - trial['periodDays'] / 2
         inside = np.abs(phase) < trial['durationDays'] / 2
         factor = np.where(inside, 1 - trial['depth'], 1.0)
-        out.append({**product, 'flux': product['flux'] * factor, 'sap': product['sap'] * factor})
+        item = {**product, 'flux': product['flux'] * factor}
+        if 'sap' in product:             # legacy QLP sectors have no second flux
+            item['sap'] = product['sap'] * factor
+        out.append(item)
         times |= {round(float(epoch + k * trial['periodDays']), 4) for k in np.unique(np.round((t[inside] - epoch) / trial['periodDays']))}
     trial['epoch'] = epoch
     return out, sorted(times)
