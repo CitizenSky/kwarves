@@ -1767,3 +1767,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   nicht lädt.
 - **Tests:** `main/tests/test_tess_sector_lists.py` (6, ohne Netzwerk).
 - **Offen:** Umstellung der Etappe in `bin/kwarves_pipeline.sh` erst nach Freigabe.
+
+## 2026-12-28 · Matrix und Prüfbaum: zugeklappter Zustand wird nicht mehr gespeichert
+
+- **Hinweis Koni:** Matrix und Prüfbaum sind wieder bei allen Kandidaten unsichtbar.
+- **Befund:** In einem frischen Browser waren sie sichtbar (4 Kandidaten geprüft). „Lokale Gesamtbewertung“ hat sich
+  aber das Zuklappen dauerhaft gemerkt (`localStorage` `kwarves_fd_collapsed`). Vor #131 war sie standardmäßig zu und
+  musste angetippt werden; seit #131 ist sie offen, und dasselbe Antippen schloss sie für alle Kandidaten.
+  Nachgestellt: Mit gespeichertem „1“ fehlen Matrix und Prüfbaum auf der Live-Seite.
+- **Umsetzung:** Der Zustand wird nicht mehr gespeichert und ein alter Wert gelöscht. Die Gesamtbewertung ist bei jedem
+  Kandidaten offen; Zuklappen gilt nur für den gerade gezeigten.
+- **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
+  Prüfbaum sichtbar.
