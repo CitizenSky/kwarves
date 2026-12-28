@@ -1767,3 +1767,21 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   nicht lädt.
 - **Tests:** `main/tests/test_tess_sector_lists.py` (6, ohne Netzwerk).
 - **Offen:** Umstellung der Etappe in `bin/kwarves_pipeline.sh` erst nach Freigabe.
+
+## 2026-12-28 · Etappe auf Sektorlisten umgestellt, AWS-Kopie als Ausweichquelle
+
+- **Auftrag Koni:** #134 und die Umstellung der Etappe zusammen („zusammen“), dann Alternativen zu MAST einbauen
+  („ja“) und dokumentieren.
+- **Etappe:** In `bin/kwarves_pipeline.sh` (außerhalb des Repos, Backup `.bak-2026-12-28`) ersetzt der Schritt
+  „TESS-Sektorlisten: neue Sektoren und fehlende Lichtkurven“ (`main/tess_sector_lists.py`, 30 min Budget, 40 min
+  harte Grenze, Bericht `logs/sektorlisten_<STAMP>.json`) die wöchentliche Einzelabfrage und den alten Download. Er
+  läuft in jeder Etappe.
+- **AWS-Kopie:** Das MAST-Archiv liegt auch auf AWS Open Data (Bucket `stpubdata`, ohne Anmeldung, eigene Server).
+  Lichtkurven kommen jetzt zuerst von dort, nur fehlende von MAST. Sind MAST-Verzeichnis oder -Liste nicht
+  erreichbar, liest das Skript die Dateiliste des Sektors bei AWS.
+- **Live-Test:** Download SPOC und TESS-SPOC je ~1 s; AWS kennt SPOC S1–110 (MAST-Listen bis 109) und TESS-SPOC
+  S1–81 (MAST bis 86). Dateiliste S96 bei AWS = MAST-Liste (12.994 Lichtkurven, gleiche Sterne).
+- **Doku:** `main/docs/tess_sector_lists.md` (Quellen, Reihenfolge, Ablauf), `main/docs/README_MAIN_SCRIPTS.md`.
+- **Tests:** `main/tests/test_tess_sector_lists.py` 9/9 (neu: AWS-Pfade, AWS vor MAST, Listen-Ausweichweg).
+- **Weitere Alternativen (nicht umgesetzt):** Gaia über VizieR (CDS/Harvard) oder die AWS-Kopie als Ausweichquelle
+  für den Archiv-Check auf GitHub. Für TESS-Lichtkurven gibt es außer MAST und der AWS-Kopie keine vollständige Quelle.
