@@ -1785,3 +1785,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Tests:** `main/tests/test_tess_sector_lists.py` 9/9 (neu: AWS-Pfade, AWS vor MAST, Listen-Ausweichweg).
 - **Weitere Alternativen (nicht umgesetzt):** Gaia über VizieR (CDS/Harvard) oder die AWS-Kopie als Ausweichquelle
   für den Archiv-Check auf GitHub. Für TESS-Lichtkurven gibt es außer MAST und der AWS-Kopie keine vollständige Quelle.
+## 2026-12-28 · Matrix und Prüfbaum: zugeklappter Zustand wird nicht mehr gespeichert
+
+- **Hinweis Koni:** Matrix und Prüfbaum sind wieder bei allen Kandidaten unsichtbar.
+- **Befund:** In einem frischen Browser waren sie sichtbar (4 Kandidaten geprüft). „Lokale Gesamtbewertung“ hat sich
+  aber das Zuklappen dauerhaft gemerkt (`localStorage` `kwarves_fd_collapsed`). Vor #131 war sie standardmäßig zu und
+  musste angetippt werden; seit #131 ist sie offen, und dasselbe Antippen schloss sie für alle Kandidaten.
+  Nachgestellt: Mit gespeichertem „1“ fehlen Matrix und Prüfbaum auf der Live-Seite.
+- **Umsetzung:** Der Zustand wird nicht mehr gespeichert und ein alter Wert gelöscht. Die Gesamtbewertung ist bei jedem
+  Kandidaten offen; Zuklappen gilt nur für den gerade gezeigten.
+- **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
+  Prüfbaum sichtbar.
