@@ -10,7 +10,7 @@ TARGETS_FILE = DATA / 'targets.csv.gz'
 DEFAULT_STATE = ROOT.parent / 'survey_state' / 'survey.db'     # outside the repository (Mac)
 DEFAULT_CACHE = ROOT.parent / 'survey_state' / 'lightcurves'   # temporary, emptied per star
 
-VERSION = '1.2.0'   # 1.2: rotation removed for active stars, centroid test
+VERSION = '1.3.0'   # 1.3: older QLP sectors (SAP_FLUX only) are read; 1.2: rotation removed for active stars, centroid test
 
 # --- target selection: K dwarfs (main sequence) within 500 ly -----------------------------------
 LY_PER_PC = 3.26156
