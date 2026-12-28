@@ -1808,6 +1808,26 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Geprüft:** Testsuite 280/280 (mit aktuellem Datenstand); WebKit-iPhone mit gespeichertem „zugeklappt“: Matrix und
   Prüfbaum sichtbar.
 
+## 2026-12-28 · Hypothesenvergleich am Testdatensatz
+
+- **Auftrag Koni:** offene Punkte abarbeiten.
+- **Lauf:** `validate.py --split test` (neue Option), je Klasse 10 Sterne, Verfahren unverändert seit der Entwicklung.
+- **Ergebnis:** Kein falsches Planet-Urteil (0 von 30 Nicht-Planeten). Planeten 4 / 10 richtig, Doppelsterne 7 / 10,
+  Aktivität 1 / 10, Kontrollsterne 10 / 10 unentschieden. Bei 3 echten Planeten gewinnt aber H3 (Aktivität):
+  ein H3-Urteil ist kein Beleg gegen einen Planeten. Details in `special/hypothesis_vetting/README.md`.
+- **Folgerung:** nur als Zusatzhinweis nutzbar, keine Punkte, kein Ausschluss. Der Testdatensatz ist verbraucht.
+## 2026-12-28 · Bestätigte Planeten grau; alte TESS-Sektortabelle entfernt
+
+- **Entscheidung Koni:** bestätigte Planeten grau statt hellgrün; alte Tabelle `TESS_SECTOR_SCHEDULE` entfernen.
+- **Farbe:** Karte grau mit Ring (`#94a3b8`), Plaketten und Archivkarte `#64748b`, Legende „Grau mit Ring = bestätigter
+  Planet (Katalog)“ (vorher fälschlich „(TOI)“), Texte DE/EN/FR. So verwechselt man sie nicht mehr mit unseren grünen
+  Kandidaten; die Bestätigung stammt aus dem Katalog, nicht aus unserer Evidenz.
+- **Sektortabelle:** `dashboard/build_dashboard_data.py` nimmt die Sektordaten jetzt aus tess-point
+  (`main/tess_schedule.build_schedule`, S97–S134), wie Sternkarte und `publish_tess_recheck.py`. Die von Hand gepflegte
+  Tabelle endete bei S107 mit abweichenden Daten. Ohne tess-point werden keine Sektoren geraten.
+- **Tests:** `main/tests/test_build_tess_state.py` (3); Dashboard 279/280. Der eine Fehler
+  (`pipelineConsistency`, Matrix gegen veröffentlichte Daten) tritt auch ohne diese Änderung auf, weil die laufende
+  Etappe die lokale Matrix gerade neu schreibt.
 ## 2026-12-28 · Archiv-Check: Gaia über VizieR und AWS, TESS über AWS
 
 - **Auftrag Koni:** „ja gaia auch einbauen“ (Ausweichquellen wie bei TESS).
