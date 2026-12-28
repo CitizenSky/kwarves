@@ -1905,3 +1905,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Erster Eintrag:** Etappe 27.12. 22:32 gegenüber 27.12. 10:59: 10 geändert (je ±3,0 Punkte), 0 neu.
 - **Tests:** `main/tests/test_evidence_changes.py` (2), `dashboard/tests/evidenceChanges.test.js` (3); Dashboard 282/283
   (der eine Fehler kommt von der laufenden Etappe); WebKit-iPhone: Liste in der Glocke sichtbar.
+
+## 2026-12-28 · Evidenzwert am Benchmark validiert
+
+- **Auftrag Koni:** Evidenzkonzept in den Fokus; Schritt 1 (Evidenzwert validieren) und 2 (Kalibrierung anzeigen).
+- **Vorab festgelegt** (Commit `3b50e18a`): vollständiger Wert mit dem Matrix-Code für das stärkste Regel-C-Signal je
+  Benchmark-Stern; Kriterium AUC voll > AUC Signal auf Test + Bestätigung.
+- **Ergebnis:** 89 Signale; AUC voll 0,84 gegenüber Signal allein 0,88 – **Kriterium nicht erfüllt**. Sektorwiederholung
+  bestehen alle, Lichtschwerpunkt fehlt bei 43 % der Planeten, Aktivität bestehen auch Doppelsterne, Morphologie hat
+  kein Werkzeug. Kalibrierung brauchbar: Wert 80–100 → 33 von 36 echte Planeten (92 %, 78–97 %), 70–80 → 73 %,
+  60–70 → 33 %. Details `special/benchmark/README.md`.
+- **Werkzeug:** `special/benchmark/evidence_benchmark.py` (Matrix-Code, Archivsperre nur im Benchmark aufgehoben).
+- **Produktion unverändert.**

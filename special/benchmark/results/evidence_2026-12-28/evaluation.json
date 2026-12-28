@@ -1,0 +1,227 @@
+{
+ "signals": 90,
+ "scored": 89,
+ "errors": {
+  "no SPOC/TESS-SPOC light curve": 1
+ },
+ "dev": {
+  "planets": 18,
+  "falseAlarms": 2,
+  "aucFull": 0.681,
+  "aucSignal": 0.569,
+  "bands": [
+   {
+    "band": "0-50",
+    "n": 0,
+    "real": 0,
+    "share": null,
+    "ci95": null,
+    "falseAlarms": {
+     "EB": 0,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "50-60",
+    "n": 2,
+    "real": 1,
+    "share": 0.5,
+    "ci95": [
+     0.09,
+     0.91
+    ],
+    "falseAlarms": {
+     "EB": 1,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "60-70",
+    "n": 2,
+    "real": 2,
+    "share": 1.0,
+    "ci95": [
+     0.34,
+     1
+    ],
+    "falseAlarms": {
+     "EB": 0,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "70-80",
+    "n": 7,
+    "real": 7,
+    "share": 1.0,
+    "ci95": [
+     0.65,
+     1
+    ],
+    "falseAlarms": {
+     "EB": 0,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "80-100",
+    "n": 9,
+    "real": 8,
+    "share": 0.89,
+    "ci95": [
+     0.56,
+     0.98
+    ],
+    "falseAlarms": {
+     "EB": 1,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   }
+  ],
+  "validations": {
+   "morphology": {
+    "PLANET|NOT_VALIDATED": 18,
+    "EB|NOT_VALIDATED": 2
+   },
+   "source_localization": {
+    "PLANET|PASS": 7,
+    "PLANET|NOT_VALIDATED": 11,
+    "EB|NOT_VALIDATED": 2
+   },
+   "activity_systematics": {
+    "PLANET|PASS": 14,
+    "PLANET|NOT_VALIDATED": 4,
+    "EB|PASS": 1,
+    "EB|NOT_VALIDATED": 1
+   },
+   "sector_repeatability": {
+    "PLANET|PASS": 16,
+    "PLANET|INSUFFICIENT_SECTOR_REPLICATION": 2,
+    "EB|PASS": 2
+   }
+  }
+ },
+ "testConfirm": {
+  "planets": 49,
+  "falseAlarms": 20,
+  "aucFull": 0.842,
+  "aucSignal": 0.88,
+  "bands": [
+   {
+    "band": "0-50",
+    "n": 2,
+    "real": 0,
+    "share": 0.0,
+    "ci95": [
+     0,
+     0.66
+    ],
+    "falseAlarms": {
+     "EB": 0,
+     "ACTIVE": 2,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "50-60",
+    "n": 4,
+    "real": 1,
+    "share": 0.25,
+    "ci95": [
+     0.05,
+     0.7
+    ],
+    "falseAlarms": {
+     "EB": 2,
+     "ACTIVE": 0,
+     "CONTROL": 1
+    }
+   },
+   {
+    "band": "60-70",
+    "n": 12,
+    "real": 4,
+    "share": 0.33,
+    "ci95": [
+     0.14,
+     0.61
+    ],
+    "falseAlarms": {
+     "EB": 5,
+     "ACTIVE": 3,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "70-80",
+    "n": 15,
+    "real": 11,
+    "share": 0.73,
+    "ci95": [
+     0.48,
+     0.89
+    ],
+    "falseAlarms": {
+     "EB": 4,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   },
+   {
+    "band": "80-100",
+    "n": 36,
+    "real": 33,
+    "share": 0.92,
+    "ci95": [
+     0.78,
+     0.97
+    ],
+    "falseAlarms": {
+     "EB": 3,
+     "ACTIVE": 0,
+     "CONTROL": 0
+    }
+   }
+  ],
+  "validations": {
+   "morphology": {
+    "PLANET|NOT_VALIDATED": 49,
+    "EB|NOT_VALIDATED": 14,
+    "CONTROL|NOT_VALIDATED": 1,
+    "ACTIVE|NOT_VALIDATED": 5
+   },
+   "source_localization": {
+    "PLANET|PASS": 28,
+    "EB|NOT_VALIDATED": 9,
+    "PLANET|NOT_VALIDATED": 21,
+    "EB|PASS": 5,
+    "CONTROL|NOT_VALIDATED": 1,
+    "ACTIVE|PASS": 4,
+    "ACTIVE|NOT_VALIDATED": 1
+   },
+   "activity_systematics": {
+    "PLANET|PASS": 41,
+    "EB|FAILED": 1,
+    "PLANET|FAILED": 1,
+    "PLANET|NOT_VALIDATED": 7,
+    "EB|NOT_VALIDATED": 5,
+    "CONTROL|NOT_VALIDATED": 1,
+    "ACTIVE|NOT_VALIDATED": 5,
+    "EB|PASS": 8
+   },
+   "sector_repeatability": {
+    "PLANET|PASS": 49,
+    "EB|PASS": 14,
+    "CONTROL|PASS": 1,
+    "ACTIVE|PASS": 3,
+    "ACTIVE|INSUFFICIENT_SECTOR_REPLICATION": 2
+   }
+  }
+ },
+ "verdict": "NICHT BESSER"
+}
