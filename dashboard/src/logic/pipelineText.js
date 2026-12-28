@@ -165,7 +165,7 @@ export const PIPELINE_PHRASES = [
   ["Bestätigter Planet", "Bestätigter Planet", "Confirmed planet", "Planète confirmée"],
   ["Statistisch validierter Planet", "Statistisch validierter Planet", "Statistically validated planet", "Planète validée statistiquement"],
   ["Katalog: False Positive / Fehlalarm", "Katalog: False Positive / Fehlalarm", "Catalogue: false positive", "Catalogue : faux positif"],
-  ["Dunkelgrün · abgeschlossen", "Grau · abgeschlossen", "Grey · closed", "Gris · clôturé"],
+  ["Dunkelgrün · abgeschlossen", "Grün · abgeschlossen", "Green · closed", "Vert · clôturé"],
 
   // Decision tree (Analysis panel)
   ["Level 0: erste Farbsortierung", "Level 0: erste Farbsortierung", "Level 0: first colour sorting", "Niveau 0 : premier tri par couleur"],

@@ -85,7 +85,7 @@ describe('matrixColorClass', () => {
 });
 
 describe('confirmed planets on the star maps', () => {
-  it('draws catalogue-confirmed planets in the confirmed colour (grey), other darkgreen or host-only stars unchanged', () => {
+  it('draws catalogue-confirmed planets in the one confirmed green, other darkgreen or host-only stars unchanged', () => {
     const confirmed = { catalogueStatus: 'CONFIRMED_PLANET', color: 'darkgreen' };
     expect(isConfirmedPlanet(confirmed)).toBe(true);
     expect(candidateMapColor(confirmed)).toBe('#4ade80');

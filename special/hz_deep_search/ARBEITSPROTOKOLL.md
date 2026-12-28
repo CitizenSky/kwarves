@@ -1855,3 +1855,12 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Dateien: 22 Planetensterne hatten ≥ 3 abgelehnte alte Sektoren; bei drei davon werden jetzt 4–5 statt 1–2 Sektoren
   gelesen (0 unlesbar), der Planet wird bei diesen dreien aber weiterhin nicht gefunden.
 - **Offen:** QLP-Benchmark mit Version 1.3.0 wiederholen, dann Entscheidung über die 1.078 Kandidaten ohne SPOC-Daten.
+## 2026-12-28 · Bestätigte Planeten wieder grün, ein einziges Grün
+
+- **Hinweis Koni:** „mach alle bestätigen grün nicht 2 farbversion“.
+- **Umsetzung:** Bestätigte Planeten (Katalog) haben überall dasselbe Grün `#4ade80`: Karte mit Ring, Legende, Plaketten
+  (dunkle Schrift), Archivkarte und Kennzahl. Vorher gab es Hellgrün auf der Karte und Dunkelgrün `#08713f` in Liste und
+  Plaketten, nach #138 kurzzeitig Grau. Texte „Grün mit Ring = bestätigter Planet (Katalog)“, „Grün · bestätigt laut
+  Katalog“ (DE/EN/FR).
+- **Geprüft:** Dashboard 279/280 (der eine Fehler `pipelineConsistency` kommt von der laufenden Etappe, siehe oben);
+  Bildschirmfoto: acht grüne Punkte mit Ring um die Sonne.
