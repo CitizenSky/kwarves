@@ -10,7 +10,9 @@
 from __future__ import annotations
 
 import csv
+import gzip
 import json
+import os
 import hashlib
 import math
 from datetime import datetime, timezone
@@ -89,13 +91,48 @@ def path_label(root: Path, path: Path) -> str:
     return str(path.relative_to(root))
 
 
+# [de] Index je abgeschlossenem Lauf (Gaia-Astrometrie, Gaia-Begleiter, Neubewertung): Welche Datei gehört zu welchem
+# Stern und wie alt ist sie. Abgeschlossene Läufe ändern sich nicht mehr; so muss load_sources nicht bei jedem Aufbau
+# 350.000 Dateien lesen (29 min), sondern nur die Gewinner je Stern (2026-12-29).
+SOURCE_CACHE = Path(os.environ.get("KWARVES_SOURCE_CACHE", str(Path.home() / "astro_projects" / "cache" / "matrix_sources")))
+SOURCE_CACHE_OFF = os.environ.get("KWARVES_SOURCE_CACHE_OFF") == "1"   # 1 = alter Weg, alle Dateien lesen (Vergleich)
+
+
+def frozen_entries(run: Path, pattern: str, marker: str, tic_field: str = "TIC") -> list:
+    """(path, tic, timestamp) of every file of a finished run, in glob order, as load_sources would see them.
+    Cached per run; the cache is valid while the marker file (complete.json / published.json) is unchanged and the
+    run holds the same number of TIC folders."""
+    marker_stat = (run / marker).stat()
+    folders = sum(1 for e in os.scandir(run) if e.name.startswith("TIC_"))
+    key = {"run": str(run), "pattern": pattern, "marker_mtime_ns": marker_stat.st_mtime_ns,
+           "marker_size": marker_stat.st_size, "folders": folders, "tic_field": tic_field}
+    cache = SOURCE_CACHE / (hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:24] + ".json.gz")
+    if cache.exists():
+        try:
+            stored = json.loads(gzip.decompress(cache.read_bytes()))
+            if stored.get("key") == key:
+                return [(run / rel, tic, stamp) for rel, tic, stamp in stored["entries"]]
+        except (OSError, ValueError):
+            pass
+    entries = []
+    for path in run.glob(pattern):
+        stamp = datetime.fromtimestamp(path.stat().st_mtime).isoformat()
+        entries.append((str(path.relative_to(run)), read_json(path).get(tic_field), stamp))
+    SOURCE_CACHE.mkdir(parents=True, exist_ok=True)
+    tmp = cache.with_suffix(".tmp")
+    tmp.write_bytes(gzip.compress(json.dumps({"key": key, "entries": entries}).encode()))
+    tmp.replace(cache)
+    return [(run / rel, tic, stamp) for rel, tic, stamp in entries]
+
+
 # [de] Liest jede Analysequelle einmal ein; bei mehreren Läufen gewinnt das neueste Ergebnis, auch wenn es
 # erfolglos war.
 def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     """Read each source once. Newest results win, including unsuccessful results."""
     sources: dict[int, dict[str, dict]] = {}
+    pending: dict[tuple[int, str], Path] = {}     # winners whose file is read only at the end (frozen runs)
 
-    def put(tic, name, payload, path, timestamp=None):
+    def put(tic, name, payload, path, timestamp=None, lazy=False):
         if not tic:
             return
         record = {"data": payload, "path": path_label(root, path) if isinstance(path, Path) else path,
@@ -104,6 +141,20 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
         previous = sources.setdefault(key, {}).get(name)
         if not previous or record["timestamp"] >= previous["timestamp"]:
             sources[key][name] = record
+            if lazy:
+                pending[(key, name)] = path
+            else:
+                pending.pop((key, name), None)
+
+    def put_run(run, pattern, marker, name, tic_field="TIC"):
+        """All files of one finished run: same order and same newest-wins rule as reading them one by one."""
+        if SOURCE_CACHE_OFF:
+            for path in run.glob(pattern):
+                data = read_json(path)
+                put(data.get(tic_field), name, data, path)
+            return
+        for path, tic, stamp in frozen_entries(run, pattern, marker, tic_field):
+            put(tic, name, None, path, stamp, lazy=True)
 
     tables = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     if "candidates_v2" in tables:
@@ -195,9 +246,7 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     for run in (root / 'reports/gaia_all_candidates').glob('*'):
         if not (run / 'complete.json').is_file():
             continue
-        for path in run.glob('TIC_*/gaia_astrometry_review.json'):
-            data = read_json(path)
-            put(data.get('TIC'), 'gaia_dr3', data, path)
+        put_run(run, 'TIC_*/gaia_astrometry_review.json', 'complete.json', 'gaia_dr3')
     for path in (root / 'reports/hz_followup').glob('*/TIC_*/hz_followup.json'):
         data = read_json(path)
         if data.get('published_summary_ready'):
@@ -209,15 +258,13 @@ def load_sources(conn, root: Path) -> dict[int, dict[str, dict]]:
     for run in (root / 'reports/gaia_companion_followup').glob('*'):
         if not (run / 'complete.json').is_file():
             continue
-        for path in run.glob('TIC_*/companion_review.json'):
-            data = read_json(path)
-            put(data.get('TIC'), 'gaia_companion', data, path)
+        put_run(run, 'TIC_*/companion_review.json', 'complete.json', 'gaia_companion')
     for run in (root / 'reports/reassessment_v3').glob('*'):
         if not (run / 'published.json').is_file():
             continue
-        for path in run.glob('TIC_*/reassessment.json'):
-            data=read_json(path)
-            put(data.get('TIC'),'native_v3',data,path)
+        put_run(run, 'TIC_*/reassessment.json', 'published.json', 'native_v3')
+    for (key, name), path in pending.items():      # read only the winning file per star and source
+        sources[key][name]["data"] = read_json(path)
     return sources
 
 
