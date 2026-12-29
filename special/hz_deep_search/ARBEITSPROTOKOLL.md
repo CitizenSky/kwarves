@@ -1971,3 +1971,22 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Werkzeuge:** `special/benchmark/morphology.py`, `morphology_benchmark.py`. Produktion unverändert.
 - **Nächste Schritte (mit Freigabe):** Prüfung in die Produktion (`validation_checks`, Morphologie-Slot), Stufe
   „SPC-Kandidat zur manuellen Prüfung“, danach gewichtete Neuberechnung der Evidenzpunkte.
+
+## 2026-12-29 · Etappe 04:59–16:39: erste Etappe nach Survey 1.4.0 und mit Änderungsliste
+
+- **Survey (GitHub):** seit dem Lauf 28.12. 23:36 mit Version 1.4.0 (Regel C, QLP-Altformat); zweiter Durchgang begonnen,
+  1.465 von ≈ 103.800 Sternen (51 CANDIDATE, 51 REVIEW, 53 Einzeltransite); bei ≈ 1.500 Sternen je Lauf und 4 Läufen am
+  Tag dauert der Durchgang etwa zwei bis drei Wochen.
+- **Sektorlisten:** 109 SPOC, 83 TESS-SPOC; 985 Sterne mit neuen Sektoren; 761 von 773 Lichtkurven geladen (707 MB,
+  0 Fehler, Zeitbudget 30 min ausgeschöpft).
+- **Survey-Import:** 18 von 23 Signalen übernommen; 5 scheiterten an MAST (TIC 260351540, 441736057, 230066201, 149625254,
+  167755378) und kommen in der nächsten Etappe erneut. `import_survey_candidates.py` fragt noch direkt MAST ab.
+- **Neubewertung** 212 min, Gaia-Astrometrie ≈ 4 h, Matrix/Dashboard erneut ≈ 1 h 15 min; QK, Tests, Veröffentlichung
+  16:39 (Deploy erfolgreich).
+- **Erste automatische Änderungsliste:** 310 Kandidaten mit geänderter Evidenz (154 höher, 156 niedriger), 25
+  Kategoriewechsel (13 Violett → Orange, 12 Orange → Violett), 18 neu, 0 entfernt. Größte Änderung TIC 460172517:
+  84,0 → 59,8.
+- **Neue Kandidaten:** 10 Orange (Evidenz 43,8–62,8), 8 Violett (28,8–42,0); keiner in der Spitzengruppe.
+- **Befund zum Rang:** Der Rang im Dashboard ist eine Arbeitsreihenfolge (`candidate_rank_key`: Fehlalarm, Nachbeobachtung,
+  VVT, bereit, HZ/violett, Farbe, dann Evidenz), kein reiner Evidenz-Rang. Deshalb kann ein Kandidat mit höherer Evidenz
+  im Rang fallen (z. B. Violett → Orange).
