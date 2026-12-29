@@ -1960,3 +1960,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   `YELLOW->PURPLE`) und stellt sie in der Liste nach vorn. Die Glocke zeigt „Kategorie Orange → Violett“ mit farbigem
   Rand und die Zahl der Kategoriewechsel in der Überschrift (DE/EN/FR; YELLOW heißt im Dashboard Orange).
 - **Tests:** `main/tests/test_evidence_changes.py` 3/3, `dashboard/tests/evidenceChanges.test.js` 4/4; Dashboard 287/287.
+
+## 2026-12-29 · Morphologie-Prüfung gegen Doppelsterne (Benchmark)
+
+- **Auftrag Koni:** zuerst Prüfungen gegen Doppelsterne, dann eine Stufe „SPC-Kandidat zur manuellen Prüfung“.
+- **Vorab festgelegt** (Commit `7c24d297`): Dauerverhältnis zur maximalen Planetendauer, Form (t23/t14), Radiusverhältnis,
+  Sekundäreinbruch; feste physikalische Schwellen; Kriterium AUC höher, ≤ 1 Planet ausgeschlossen, ≥ 3 Doppelsterne erkannt.
+- **Ergebnis: bestätigt.** AUC 0,84 → 0,90 (Test + Bestätigung); ausgeschlossen 1 Planet, 7/14 Doppelsterne, 5/5 aktive;
+  Wert 90–100 mit Morphologie: 29 von 30 echte Planeten. Details `special/benchmark/README.md`.
+- **Werkzeuge:** `special/benchmark/morphology.py`, `morphology_benchmark.py`. Produktion unverändert.
+- **Nächste Schritte (mit Freigabe):** Prüfung in die Produktion (`validation_checks`, Morphologie-Slot), Stufe
+  „SPC-Kandidat zur manuellen Prüfung“, danach gewichtete Neuberechnung der Evidenzpunkte.
