@@ -1949,3 +1949,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   neu gerechnet, alter Lauf bitgenau unverändert. Gaia: 39 übernommen, geänderte Gaia-ID neu abgefragt.
   Tests `main/tests/test_delta_reuse.py` (3); verwandte Suiten 20/20.
 - **Noch nicht im Delta:** Matrix- und Dashboard-Aufbau (3 × ≈ 1 h); zweiter Schritt nach Messung der ersten Delta-Etappe.
+
+## 2026-12-29 · Änderungsliste zeigt Kategoriewechsel
+
+- **Hinweis Koni:** Bei geänderter Evidenz parallel prüfen, ob sich auch die Kategorie ändert (z. B. Orange → Gelb).
+- **Grundsatz für das Delta:** Übernommen werden nur teure Messungen (Lichtkurven-Auswertung, Gaia-Abfragen).
+  Evidenzwert, Kategorie (Farbe), Stufe und Rang werden in jeder Etappe für alle Kandidaten neu abgeleitet; so bleibt
+  keine veraltete Kategorie stehen, auch bei geänderten Schwellen oder Regeln.
+- **Umsetzung:** `main/evidence_changes.py` zählt Kategoriewechsel (`categoryChanged`, `categoryTransitions` wie
+  `YELLOW->PURPLE`) und stellt sie in der Liste nach vorn. Die Glocke zeigt „Kategorie Orange → Violett“ mit farbigem
+  Rand und die Zahl der Kategoriewechsel in der Überschrift (DE/EN/FR; YELLOW heißt im Dashboard Orange).
+- **Tests:** `main/tests/test_evidence_changes.py` 3/3, `dashboard/tests/evidenceChanges.test.js` 4/4; Dashboard 287/287.
