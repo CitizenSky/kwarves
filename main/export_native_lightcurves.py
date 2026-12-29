@@ -81,6 +81,23 @@ def render(record_path):
         'event_plot':m['plot_file'],'processing':'NATIVE_V3_TREND_CORRECTED_PDCSAP'}
 
 
+def reuse(record_path, existing):
+    """Delta run: an image is redrawn only when its light curve or ephemeris changed. Returns the updated metadata
+    of an unchanged image (coverage status and event plot follow the current record), or None to redraw."""
+    record = json.loads(Path(record_path).read_text())
+    old = existing.get(str(record['TIC']))
+    if not old:
+        return None
+    m = record['summary']; search = m['search']; image = DASHBOARD / old['image']
+    source = Path(record['lightcurve_path'])
+    same = (image.exists() and source.exists() and old.get('core_sha256') == record['core_sha256']
+            and old.get('version') == record['version']
+            and all(old.get(k) == search[k] for k in ('period', 'epoch', 'duration'))
+            and old.get('csv_sha256') == hashlib.sha256(source.read_bytes()).hexdigest()
+            and old.get('image_sha256') == hashlib.sha256(image.read_bytes()).hexdigest())
+    return {**old, 'coverage_status': m['native_coverage_status'], 'event_plot': m['plot_file']} if same else None
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',type=Path,required=True)
@@ -90,8 +107,14 @@ def main():
     files=[str(args.run_dir/f"TIC_{t['TIC']}/reassessment.json") for t in targets]
     existing=DASHBOARD/'native-lightcurves.json'
     records=json.loads(existing.read_text())['candidates'] if existing.exists() else {}
+    todo = []
+    for path in files:
+        kept = reuse(path, records)
+        if kept: records[str(kept['tic'])] = kept
+        else: todo.append(path)
+    print(f'Delta: {len(files) - len(todo)} images unchanged, {len(todo)} to draw', flush=True)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        for count, (tic, metadata) in enumerate(pool.map(render, files, chunksize=4),1):
+        for count, (tic, metadata) in enumerate(pool.map(render, todo, chunksize=4),1):
             records[tic]=metadata
             if count%100 == 0:print(f'Rendered {count}/{len(files)}',flush=True)
     (DASHBOARD/'native-lightcurves.json').write_text(json.dumps({'schema':1,'candidates':records},indent=2)+'\n')

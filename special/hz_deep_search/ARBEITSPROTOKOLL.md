@@ -1927,3 +1927,25 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Ohne Wert erscheint nichts (ein fehlender Wert wird nicht als 0 gelesen).
 - **Geprüft:** `dashboard/tests/evidenceCalibration.test.js` (3); Dashboard 285/286 (der eine Fehler kommt von der
   laufenden Etappe); WebKit-iPhone: Text sichtbar.
+
+## 2026-12-29 · Delta-Etappe: nur Geändertes wird neu berechnet
+
+- **Auftrag Koni:** „es soll nur das delta neu berechnet werden und integriert“.
+- **Befund (Etappe 28.12./29.12.):** Jede Etappe rechnete alles neu, gut 10 h. Gaia-Astrometrie ≈ 4 h (alle ≈ 9.900 Sterne
+  erneut beim Gaia-Archiv, obwohl DR3 unverändert ist), Matrix 3 × ≈ 1 h, Dashboard ≈ 1 h, Neubewertung 40 min,
+  Lichtkurvenbilder 23 min. Neue Laufordner verhinderten, dass der vorhandene Fingerabdruck je Kandidat greift.
+- **Umsetzung:**
+  - `main/reassess_v3.py --reuse-from`: übernimmt die Ergebnisse des letzten erfolgreichen Laufs (`reassessment.json`,
+    `events.csv` kopiert, `lightcurve.csv` als Hardlink, vor jedem Neuschreiben getrennt). Der Fingerabdruck
+    (Kandidat inkl. Lichtkurven-Dateien, Version, Einstellungen, Photometrie-Code) entscheidet, was neu gerechnet wird.
+    `run_project_reassessment.py` reicht die Option durch.
+  - `special/run_all_gaia_astrometry.py --reuse-from`: übernimmt Sterne mit gleicher TIC und Gaia-ID, deren frühere
+    Abfragen alle erfolgreich waren; nur der Rest wird abgefragt.
+  - `main/export_native_lightcurves.py`: zeichnet ein Bild nur neu, wenn sich Lichtkurve oder Ephemeride geändert hat.
+  - Pipeline (außerhalb des Repos, nach dem Merge): Delta in jeder Etappe, vollständig einmal pro Woche
+    (`logs/neubewertung_voll_zuletzt.txt`) und im Monatslauf.
+- **Nachweis:** `main/verify_delta.py` rechnet eine Zufallsstichprobe frisch neu: 60 von 60 identisch (Fingerabdruck,
+  Evidenzwert, Ereignisse, Flags, Lichtkurve). Übernahme-Test auf echten Daten: 11 übernommen, 1 geänderter Kandidat
+  neu gerechnet, alter Lauf bitgenau unverändert. Gaia: 39 übernommen, geänderte Gaia-ID neu abgefragt.
+  Tests `main/tests/test_delta_reuse.py` (3); verwandte Suiten 20/20.
+- **Noch nicht im Delta:** Matrix- und Dashboard-Aufbau (3 × ≈ 1 h); zweiter Schritt nach Messung der ersten Delta-Etappe.

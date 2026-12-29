@@ -45,6 +45,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run-dir',type=Path,default=ROOT/'reports/reassessment_v3'/datetime.now().strftime('%Y%m%d_%H%M%S'))
     parser.add_argument('--workers',type=int,default=4)
+    parser.add_argument('--reuse-from',type=Path,help='delta run: take over unchanged results of this earlier complete run')
     args=parser.parse_args();args.run_dir.mkdir(parents=True,exist_ok=True)
     inventory=args.run_dir/'original_inventory.json'
     if not inventory.exists():
@@ -58,7 +59,8 @@ def main():
         inventory.write_text(json.dumps(rows))
     stages=[
         ['main/quality_control.py','--native'],
-        ['main/reassess_v3.py','--run-dir',str(args.run_dir),'--inventory',str(inventory),'--workers',str(args.workers)],
+        ['main/reassess_v3.py','--run-dir',str(args.run_dir),'--inventory',str(inventory),'--workers',str(args.workers),
+         *(['--reuse-from',str(args.reuse_from)] if args.reuse_from else [])],
         ['main/publish_reassessment_v3.py','--run-dir',str(args.run_dir)],
         ['main/export_native_lightcurves.py','--run-dir',str(args.run_dir),'--workers',str(args.workers)],
         ['main/refresh_hz_classes.py','--report',str(args.run_dir/'hz_classes.json')],

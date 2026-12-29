@@ -75,15 +75,48 @@ def comparison_row(target, report):
             'interpretation_de': m['interpretation_de']}
 
 
-def run_batch(run, targets, batch_size=75, refresh=False):
+def take_over(previous, run, targets):
+    """Delta run: Gaia DR3 does not change, so a star keeps its earlier result when TIC and exact Gaia source id are
+    unchanged and every catalogue query of that earlier result succeeded. Copies into batch_reused/ (so the
+    preserved-query check below still sees one final query file per star) and returns the reused TICs. The earlier
+    run is not modified."""
+    previous = Path(previous)
+    if not (previous / 'complete.json').exists():
+        raise ValueError(f'--reuse-from needs a complete run: {previous}')
+    before = {t['tic']: t['candidate']['gaia_id'] for t in json.loads((previous / 'targets.json').read_text())}
+    finals = {p.parent.name: p for p in previous.glob('batch_*/TIC_*/gaia_queries_final.json')}
+    reused = set()
+    for t in targets:
+        name = f"TIC_{t['tic']}"
+        final, review = finals.get(name), previous / name / 'gaia_astrometry_review.json'
+        if before.get(t['tic']) != t['candidate']['gaia_id'] or final is None or not review.exists():
+            continue
+        query = json.loads(final.read_text())
+        if any(x.get('status') != 'SUCCESS' for x in query['tables'].values()):
+            continue
+        dest = run / 'batch_reused' / name
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(final, dest / 'gaia_queries_final.json')
+        shutil.copy2(review, dest / 'gaia_astrometry_review.json')
+        (run / name).mkdir(exist_ok=True)
+        shutil.copy2(review, run / name / 'gaia_astrometry_review.json')
+        reused.add(t['tic'])
+    save(run / 'reused_from.json', {'run': str(previous), 'reused': len(reused), 'queried': len(targets) - len(reused)})
+    print(f'Delta: {len(reused)} Gaia results taken over from {previous}, {len(targets) - len(reused)} to query', flush=True)
+    return reused
+
+
+def run_batch(run, targets, batch_size=75, refresh=False, reuse_from=None):
     fingerprint = hashlib.sha256((run / 'targets.json').read_bytes()).hexdigest()
     stamp = run / 'manifest_fingerprint.json'
     if stamp.exists() and json.loads(stamp.read_text())['sha256'] != fingerprint:
         raise ValueError('Frozen manifest changed; use a new run directory')
     (run / 'complete.json').unlink(missing_ok=True)
     save(stamp, {'sha256': fingerprint, 'targets': len(targets)})
+    reused = take_over(reuse_from, run, targets) if reuse_from and not refresh else set()
+    todo = [t for t in targets if t['tic'] not in reused]
     def process_batch(start):
-        batch = targets[start:start + batch_size]
+        batch = todo[start:start + batch_size]
         folder = run / f'batch_{start:05d}'
         (folder / 'catalogues').mkdir(parents=True, exist_ok=True)
         done = folder / 'complete.json'
@@ -100,7 +133,7 @@ def run_batch(run, targets, batch_size=75, refresh=False):
             dest.mkdir(exist_ok=True)
             shutil.copy2(folder / dest.name / 'gaia_astrometry_review.json', dest / 'gaia_astrometry_review.json')
     with ThreadPoolExecutor(max_workers=2) as executor:  # ESA-Archiv drosselt bei mehr parallelen Abfragen
-        list(executor.map(process_batch, range(0, len(targets), batch_size)))
+        list(executor.map(process_batch, range(0, len(todo), batch_size)))
     rows = []
     for target in targets:
         path = run / f"TIC_{target['tic']}/gaia_astrometry_review.json"
@@ -133,6 +166,7 @@ def run_batch(run, targets, batch_size=75, refresh=False):
                'outcomes': dict(Counter(r['gaia_status'] for r in rows)),
                'complete_nss_checks': sum(bool(r['nss_query_complete']) for r in rows),
                'planet_multiplicity_determined': 0, 'limitations_de': LIMITATIONS,
+               'reused_from': str(reuse_from) if reused else None, 'reused_results': len(reused),
                'catalogue_files_sha256': {str(p.relative_to(run)): hashlib.sha256(p.read_bytes()).hexdigest()
                                         for p in sorted(run.glob('batch_*/catalogues/*.vot'))},
                'candidates': rows}
@@ -170,11 +204,12 @@ def main():
     parser.add_argument('--batch-size', type=int, default=75)
     parser.add_argument('--refresh', action='store_true')
     parser.add_argument('--publish-summary', action='store_true')
+    parser.add_argument('--reuse-from', type=Path, help='delta run: keep unchanged results of this earlier complete run')
     args = parser.parse_args()
     if not 1 <= args.batch_size <= 75:
         parser.error('batch-size must be between 1 and 75')
     run = args.run_dir or ROOT / 'reports/gaia_all_candidates' / datetime.now().strftime('%Y%m%d_%H%M%S')
-    summary = run_batch(run, initialize(run), args.batch_size, args.refresh)
+    summary = run_batch(run, initialize(run), args.batch_size, args.refresh, args.reuse_from)
     if args.publish_summary:
         publish_summary(run)
     print(json.dumps({k: v for k, v in summary.items() if k not in {'candidates', 'catalogue_files_sha256'}}, indent=2))
