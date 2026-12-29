@@ -27,7 +27,7 @@ describe('full check tree of the candidate card', () => {
     const items = fullCheckTree(candidate, decision).find((g) => g.id === 'validations').items;
     expect(items.map((i) => i.status)).toEqual(['passed', 'warning', 'not_run', 'not_run']);
     expect(items[0].value).toBe('10 / 10');
-    expect(items[3].note).toContain('kein Werkzeug');
+    expect(items[3].note).toContain('noch nicht gemessen');
   });
 
   it('shows the HZ chain only for HZ candidates and a manual false positive as failed', () => {

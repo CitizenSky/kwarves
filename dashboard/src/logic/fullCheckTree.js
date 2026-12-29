@@ -36,7 +36,9 @@ function validationGroup(candidate) {
   return Object.entries(VALIDATIONS).map(([key, label]) => {
     const row = v[key];
     const note = key === "morphology" && validationStatus(row) === "not_run"
-      ? tr("Noch kein Werkzeug: vergibt bisher keine Punkte", "No tool yet: awards no points so far", "Pas encore d’outil : aucun point attribué")
+      ? tr("Doppelstern-Prüfung noch nicht gemessen (kommt mit dem nächsten Messlauf): keine Punkte, kein Gegenbeleg",
+           "Eclipsing-binary check not measured yet (next measurement run): no points, no evidence against",
+           "Test de binaire à éclipses pas encore mesuré (prochaine mesure) : aucun point, aucune preuve contraire")
       : (row?.reason || row?.status || "");
     return item(tr(...label), validationStatus(row), row ? `${row.points ?? 0} / ${row.maximum ?? 10}` : "–",
       "candidate_assessment.py, validation_checks.py", note);
