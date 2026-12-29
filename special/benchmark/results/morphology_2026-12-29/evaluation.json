@@ -1,0 +1,49 @@
+{
+ "dev": {
+  "planets": 18,
+  "falseAlarms": 2,
+  "aucWithout": 0.681,
+  "aucWith": 0.875,
+  "status": {
+   "EB|FAILED": 1,
+   "EB|NOT_VALIDATED": 1,
+   "PLANET|NOT_VALIDATED": 5,
+   "PLANET|PASS": 13
+  },
+  "reasons": {
+   "V_SHAPED": 1
+  },
+  "failedPlanets": []
+ },
+ "testConfirm": {
+  "planets": 49,
+  "falseAlarms": 20,
+  "aucWithout": 0.842,
+  "aucWith": 0.898,
+  "status": {
+   "ACTIVE|FAILED": 5,
+   "CONTROL|FAILED": 1,
+   "EB|FAILED": 7,
+   "EB|NOT_VALIDATED": 5,
+   "EB|PASS": 2,
+   "PLANET|FAILED": 1,
+   "PLANET|NOT_VALIDATED": 11,
+   "PLANET|PASS": 37
+  },
+  "reasons": {
+   "DURATION_TOO_LONG_FOR_STAR": 10,
+   "SECONDARY_ECLIPSE": 3,
+   "V_SHAPED": 4,
+   "TOO_DEEP_FOR_PLANET": 1
+  },
+  "failedPlanets": [
+   243014114
+  ]
+ },
+ "criteria": {
+  "aucHigher": true,
+  "atMostOnePlanetFailed": true,
+  "atLeastThreeEbFailed": true
+ },
+ "verdict": "BESTÄTIGT"
+}

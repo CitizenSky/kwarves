@@ -197,6 +197,24 @@ Werkzeug hat. Diese Prüfung soll den Morphologie-Slot (10 Punkte) mit physikali
 - **Grenze:** Ein Doppelstern auf einem Nachbarstern (Blend) mit planetenähnlicher Form bleibt unerkannt; dafür ist der
   Lichtschwerpunkt zuständig.
 
+### Ergebnis Morphologie-Prüfung (2026-12-29): bestätigt
+
+Dieselben Signale wie die Evidenzwert-Validierung. Ergebnis: `results/morphology_2026-12-29/evaluation.json`.
+
+| Test + Bestätigung (49 Planeten, 20 Fehlalarme) | AUC |
+|---|---|
+| vollständiger Wert ohne Morphologie | 0,84 |
+| **mit Morphologie (PASS = +10)** | **0,90** |
+
+- FAILED: 1 Planet, 7 von 14 Doppelsternen, 5 von 5 aktiven Sternen, 1 Kontrollstern. PASS: 37 Planeten, 2 Doppelsterne.
+- Gründe: Dauer zu lang für den Stern (10), V-Form (4), Sekundäreinbruch (3), zu tief (1).
+- Alle drei Kriterien erfüllt (AUC höher, ≤ 1 Planet FAILED, ≥ 3 Doppelsterne FAILED).
+- Der ausgeschlossene Planet (TIC 243014114, P = 19,56 d) hat die 1,9-fache Maximaldauer: vermutlich exzentrische Bahn
+  oder ungenauer TIC-Sternradius. Das Dauermerkmal hängt an guten Sternparametern.
+- Kalibrierung mit Morphologie: unter 70 → 1 von 14 echt; 70–80 → 9 von 12; 80–90 → 10 von 13; **90–100 → 29 von 30**.
+- Hinweis: FAILED gibt heute wie NOT_VALIDATED 0 Punkte; der Gewinn kommt allein aus PASS. Ein Abzug für FAILED würde
+  stärker trennen, ist aber eine Regeländerung (gewichtete Neuberechnung, eigener vorab festgelegter Lauf).
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je
