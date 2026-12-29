@@ -77,7 +77,8 @@ BLEND_ACTIVITY_PENDING = 'NATIVE_BLEND_ACTIVITY_VALIDATION_PENDING'
 FAILURE_TEXT = {   # plain sentences in the decision reason (translated in dashboard/src/logic/pipelineText.js)
     'CENTROID_SHIFT_REVIEW': 'Lichtschwerpunkt wandert während der Transits: Quelle vermutlich ein Nachbarstern.',
     'ACTIVITY_PERIOD_MATCH': 'Transitperiode passt zur Rotationsperiode des Sterns: Absenkungen können von Sternflecken stammen.',
-    'TESS_ORBIT_PERIOD': 'Periode entspricht der TESS-Umlaufperiode: Verdacht auf einen Instrumenteneffekt.'}
+    'TESS_ORBIT_PERIOD': 'Periode entspricht der TESS-Umlaufperiode: Verdacht auf einen Instrumenteneffekt.',
+    'MORPHOLOGY_EB_LIKE': 'Transitform spricht für einen Doppelstern (Dauer, V-Form, Tiefe oder Sekundäreinbruch).'}
 
 
 def policy_hash() -> str:
@@ -194,6 +195,24 @@ def activity_validation(record: dict, period: float, metrics: dict | None = None
     return {**out, 'status': 'PASS', 'points': 10, 'reason': 'ROTATION_UNRELATED' if modulated else 'NO_CLEAR_MODULATION'}
 
 
+def morphology_validation(record: dict, metrics: dict) -> dict | None:
+    """Morphology slot from the stored shape fit (main/morphology_check.py, confirmed on the benchmark). None when the
+    record has no current shape measurement: the slot then stays NOT_VALIDATED as before (no points, no penalty)."""
+    from morphology_check import MORPHOLOGY_VERSION, classify
+    stored = record.get('morphology') or {}
+    if stored.get('version') != MORPHOLOGY_VERSION:
+        return None
+    result = classify(stored.get('shape'), metrics, stored.get('star') or {})
+    status = result['status']
+    out = {'maximum': 10, 'points': 10 if status == 'PASS' else 0, 'status': status,
+           'measured': {k: result.get(k) for k in ('f_dur', 't23_t14', 'k', 'secondarySnr', 'signalSnr', 't14Days', 't14MaxDays')}}
+    if status == 'FAILED':
+        out.update(reason=','.join(result.get('reasons') or []), flag='MORPHOLOGY_EB_LIKE')
+    else:
+        out['reason'] = result.get('reason') or ('EB_TESTS_PASSED' if status == 'PASS' else 'NOT_CONCLUSIVE')
+    return out
+
+
 def assess_with_checks(metrics: dict, record: dict | None) -> dict:
     """candidate_assessment.assess_candidate, with source localisation and activity filled from a
     measurement record. Without a record the result is exactly assess_candidate."""
@@ -204,6 +223,9 @@ def assess_with_checks(metrics: dict, record: dict | None) -> dict:
     period = float(metrics['search']['period'])
     a['validations']['source_localization'] = source_validation(record)
     a['validations']['activity_systematics'] = activity_validation(record, period, metrics)
+    morphology = morphology_validation(record, metrics)
+    if morphology:
+        a['validations']['morphology'] = morphology
     pending = {k.upper() + '_PENDING' for k in a['validations']}
     flags = [f for f in a['reviewFlags'] if f not in pending]
     flags += [k.upper() + '_PENDING' for k, v in a['validations'].items() if v['status'] != 'PASS']
@@ -213,7 +235,8 @@ def assess_with_checks(metrics: dict, record: dict | None) -> dict:
     a['score'] = round(a['signalPoints'] + a['validationPoints'], 1)
     a['status'] = 'VALIDATION_PENDING' if flags else 'CHECKS_COMPLETE'
     a['externalChecks'] = {'policySha256': policy_hash(), 'measuredAtUtc': record.get('checkedAtUtc'),
-                           'measurementVersion': record.get('version'), 'products': record.get('products')}
+                           'measurementVersion': record.get('version'), 'products': record.get('products'),
+                           'morphologyVersion': (record.get('morphology') or {}).get('version')}
     return a
 
 
@@ -259,8 +282,39 @@ def targets(summary_path: Path = DASHBOARD / 'candidates-summary.json') -> list[
 
 
 def reusable(old: dict | None, target: dict) -> bool:
+    from morphology_check import MORPHOLOGY_VERSION
+    shape_current = old and (old.get('status') == 'NO_PRODUCTS'
+                             or (old.get('morphology') or {}).get('version') == MORPHOLOGY_VERSION)
     return bool(old) and old.get('status') in ('COMPLETE', 'NO_PRODUCTS') and old.get('version') == MEASUREMENT_VERSION \
-        and old.get('hypothesis') == target['hypothesis'] and old.get('sectors') == target['sectors']
+        and old.get('hypothesis') == target['hypothesis'] and old.get('sectors') == target['sectors'] and bool(shape_current)
+
+
+@lru_cache(maxsize=1)
+def star_parameters() -> dict:
+    """TIC -> radius and mass (solar units) from the survey target list (all matrix candidates are in it)."""
+    import pandas as pd
+    t = pd.read_csv(ROOT / 'survey' / 'data' / 'targets.csv.gz', usecols=['tic', 'rstar', 'mstar'])
+    return {int(r.tic): {'rstar': None if pd.isna(r.rstar) else float(r.rstar),
+                         'mstar': None if pd.isna(r.mstar) else float(r.mstar)} for r in t.itertuples()}
+
+
+def shape_measurement(paths: list, target: dict) -> dict:
+    """Trapezoid shape fit on the native products (reassess_v3.load_product, one per sector, as the assessment)."""
+    import reassess_v3 as R
+    from morphology_check import MORPHOLOGY_VERSION, fit_shape
+    chosen = {}
+    for path in paths:
+        try:
+            p = R.load_product(str(path), target['tic'])
+        except Exception:
+            continue
+        rank = R.product_rank(p)
+        if p['sector'] not in chosen or rank < chosen[p['sector']][0]:
+            chosen[p['sector']] = (rank, p)
+    products = [v[1] for _, v in sorted(chosen.items())]
+    h = target['hypothesis']
+    shape = fit_shape(products, h['period'], h['epoch'], h['duration']) if products else None
+    return {'version': MORPHOLOGY_VERSION, 'shape': shape, 'star': star_parameters().get(int(target['tic'])) or {}}
 
 
 def measure(target: dict, observations: list[dict], work: Path) -> dict:
@@ -274,10 +328,12 @@ def measure(target: dict, observations: list[dict], work: Path) -> dict:
         return {**base, 'status': 'NO_PRODUCTS'}
     folder = work / f"TIC_{target['tic']}"
     try:
-        products = []
+        products, paths = [], []
         for f in files:
             try:
-                products.append(S.load_product(I.download(f, folder), target['tic']))
+                path = I.download(f, folder)
+                paths.append(path)
+                products.append(S.load_product(path, target['tic']))
             except ValueError:
                 continue
         if not products:
@@ -288,7 +344,8 @@ def measure(target: dict, observations: list[dict], work: Path) -> dict:
         centroid = S.centroid_shift(flat, h['period'], h['epoch'], h['duration'], depth if depth and depth > 0 else None)
         tessmag = next((p['tessmag'] for p in products if p.get('tessmag') is not None), None)
         return {**base, 'status': 'COMPLETE', 'products': sorted(p['product'] for p in products),
-                'activity': activity, 'centroid': centroid, 'tessmag': tessmag}
+                'activity': activity, 'centroid': centroid, 'tessmag': tessmag,
+                'morphology': shape_measurement(paths, target)}
     finally:
         shutil.rmtree(folder, ignore_errors=True)
 
