@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -54,12 +55,18 @@ def compare(before: dict, after: dict, stage: str) -> dict:
                                 newSectors=c.get("newSectors") or []))
     for tic in old.keys() - new.keys():
         removed.append(dict(tic=tic, before=view(old[tic])["evidence"], colorBefore=view(old[tic])["color"]))
-    changed.sort(key=lambda r: (-(abs(r["delta"]) if r["delta"] is not None else 0), r["tic"]))
+    for r in changed:
+        r["categoryChanged"] = r["colorBefore"] != r["colorAfter"]
+    # category changes (e.g. orange -> violet) first, then by size of the evidence change
+    changed.sort(key=lambda r: (not r["categoryChanged"], -(abs(r["delta"]) if r["delta"] is not None else 0), r["tic"]))
+    transitions = Counter(f'{r["colorBefore"]}->{r["colorAfter"]}' for r in changed if r["categoryChanged"])
     added.sort(key=lambda r: (-(r["after"] or 0), r["tic"]))
     return dict(stage=stage, generatedAt=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 candidatesBefore=len(old), candidatesAfter=len(new),
-                counts=dict(changed=len(changed), up=sum(1 for r in changed if (r["delta"] or 0) > 0),
+                counts=dict(changed=len(changed), categoryChanged=sum(transitions.values()),
+                            up=sum(1 for r in changed if (r["delta"] or 0) > 0),
                             down=sum(1 for r in changed if (r["delta"] or 0) < 0), added=len(added), removed=len(removed)),
+                categoryTransitions=dict(transitions.most_common()),
                 changed=changed, added=added, removed=sorted(removed, key=lambda r: r["tic"]))
 
 
@@ -91,6 +98,7 @@ def main() -> None:
     write(a.out, [result, *stages][: a.keep])
     c = result["counts"]
     print(f"Evidenz-Änderungen {a.stage}: {c['changed']} geändert ({c['up']} höher, {c['down']} niedriger), "
+          f"{c['categoryChanged']} mit anderer Kategorie {result['categoryTransitions']}, "
           f"{c['added']} neu, {c['removed']} entfernt")
     for r in result["changed"][:40]:
         print(f"  TIC {r['tic']:>10}: {r['before']} -> {r['after']} ({r['delta']:+}) "
