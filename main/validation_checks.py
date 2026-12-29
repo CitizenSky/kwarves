@@ -361,8 +361,9 @@ def run(args) -> int:
     todo = [t for t in selected if not reusable(old.get(str(t['tic'])), t)]
     result = {str(t['tic']): old[str(t['tic'])] for t in selected if str(t['tic']) not in {str(x['tic']) for x in todo}}
     errors, deferred, done = [], 0, 0
+    over = lambda: time.monotonic() - start > args.minutes * 60
     for i in range(0, len(todo), C.INVENTORY_BATCH):
-        if time.monotonic() - start > args.minutes * 60:
+        if over():
             deferred += len(todo) - i
             break
         batch = todo[i:i + C.INVENTORY_BATCH]
@@ -371,7 +372,14 @@ def run(args) -> int:
         except Exception as exc:
             errors += [{'tic': t['tic'], 'error': f'inventory: {exc}'[:300]} for t in batch]
             continue
-        for target in batch:
+        stopped = False
+        for j, target in enumerate(batch):
+            # the budget is checked per star, not per batch of 150: a full batch of downloads can take longer than the
+            # remaining job time, and a job killed by its timeout writes nothing (2026-12-29)
+            if over():
+                deferred += len(todo) - i - j
+                stopped = True
+                break
             try:
                 record = measure(target, inventory.get(target['tic'], []), args.work)
                 result[str(target['tic'])] = record
@@ -382,6 +390,8 @@ def run(args) -> int:
             except Exception as exc:   # one star never stops the others; retried next run
                 errors.append({'tic': target['tic'], 'error': str(exc)[:300]})
                 traceback.print_exc()
+        if stopped:
+            break
     payload = {'schema': 1, 'generated': now(), 'selected': len(selected), 'measured': done,
                'deferred': deferred, 'errors': errors, 'checks': result}
     args.output.parent.mkdir(parents=True, exist_ok=True)
