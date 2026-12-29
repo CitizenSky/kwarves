@@ -40,7 +40,7 @@ Tiefen- und SAP/PDCSAP-Hinweise.
 | 13 | Sektor-Wiederholbarkeit | zwei Ereignisse in je ≥ 2 Sektoren; bei P > 12 d ≥ 3 Ereignisse über ≥ 2 Sektoren |
 | 14 | Quellenlokalisierung | keine Verschiebung des Lichtschwerpunkts (Permutationstest; Hinweis p < 0,05 gibt keine Punkte) |
 | 15 | Aktivität/Systematik | Lomb-Scargle: Rotation unabhängig von der Periode oder keine klare Modulation; braucht ≥ 3 Ereignisse |
-| 16 | Morphologie | noch kein Werkzeug, immer 0 |
+| 16 | Morphologie | Doppelstern-Prüfung (`main/morphology_check.py`, seit 2026-12-29): Dauer zur Sterngröße, V-Form, Tiefe, Sekundäreinbruch; bestanden 10, sonst 0; nicht bestanden setzt `MORPHOLOGY_EB_LIKE` |
 
 **Evidenz = 0,6 × Signalpunkte + Validierungspunkte**, praktisch höchstens etwa 90. Kein Katalogbonus.
 
@@ -85,6 +85,7 @@ Tiefen- und SAP/PDCSAP-Hinweise.
 
 ## Lücken
 
-Morphologie (Nr. 16) hat kein Werkzeug; ein Modellvergleich Planet / Doppelstern / Aktivität / Artefakt (BIC, AICc)
-fehlt. Plan: `special/hypothesis_vetting/PLAN.md` – der Vergleich soll die vorhandenen Validierungsplätze füllen,
+Morphologie (Nr. 16) ist seit 2026-12-29 eine physikalische Doppelstern-Prüfung, am Benchmark bestätigt (AUC des
+vollständigen Werts 0,84 → 0,90; `special/benchmark/README.md`). Ein vollständiger Modellvergleich Planet / Doppelstern /
+Aktivität / Artefakt (BIC, AICc) fehlt weiterhin. Plan: `special/hypothesis_vetting/PLAN.md` – der Vergleich soll die vorhandenen Validierungsplätze füllen,
 nicht zusätzliche Punkte vergeben, damit korrelierte Methoden nicht doppelt zählen.

@@ -1971,3 +1971,19 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Werkzeuge:** `special/benchmark/morphology.py`, `morphology_benchmark.py`. Produktion unverändert.
 - **Nächste Schritte (mit Freigabe):** Prüfung in die Produktion (`validation_checks`, Morphologie-Slot), Stufe
   „SPC-Kandidat zur manuellen Prüfung“, danach gewichtete Neuberechnung der Evidenzpunkte.
+
+## 2026-12-29 · Doppelstern-Prüfung in die Produktion (Morphologie-Slot)
+
+- **Freigabe Koni:** nach #148 (Benchmark bestätigt) Schritt 1: Prüfung in die Produktion.
+- **Umsetzung:** `main/morphology_check.py` (derselbe Code wie im Benchmark; `special/benchmark/morphology.py` nutzt ihn).
+  `validation_checks.measure` misst zusätzlich die Transitform (Trapezfit auf den nativen Lichtkurven, eine je Sektor)
+  und speichert sie mit `MORPHOLOGY_VERSION` 1 sowie Sternradius und -masse aus der Survey-Zielliste. Beim Aufbau der
+  Bewertung füllt `morphology_validation` den Slot: bestanden 10 Punkte, nicht bestanden 0 und `MORPHOLOGY_EB_LIKE`.
+- **Keine Lücke:** Die Messversion für Lichtschwerpunkt und Aktivität bleibt 2. Ohne Formmessung bleibt der Slot wie
+  bisher „nicht geprüft“; niemand verliert Punkte. Fehlende Formmessungen ergänzt der nächste Messlauf (`reusable`
+  verlangt sie).
+- **Geprüft:** Produktionsweg gegen Benchmark: 20 von 20 Signalen gleich eingestuft. Tests
+  `main/tests/test_morphology_check.py` (4); Validierung/Bewertung 22/22; Dashboard 287/287.
+- **Einführung:** `validation_checks.py` schreibt seinen Hash in die Daten. Nach dem Merge blockiert die Qualitätskontrolle
+  Veröffentlichungen, bis die Daten neu erzeugt sind. Deshalb direkt danach den Workflow „Candidate validation checks“
+  starten (misst alle Kandidaten neu, ergänzt die Form und veröffentlicht).
