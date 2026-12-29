@@ -77,7 +77,13 @@ def worker(target,run_path,manifest_hash):
     fingerprint=hashlib.sha256(json.dumps({'target':target,'version':VERSION,'config':CONFIG,'core_sha256':core_hash,'original_signatures':signatures},sort_keys=True).encode()).hexdigest()
     if out.exists():
         old=json.loads(out.read_text())
-        if old.get('fingerprint')==fingerprint and old.get('status')=='COMPLETE':return target['TIC'],old['summary']['evidence_score']
+        if old.get('fingerprint')==fingerprint and old.get('status')=='COMPLETE':
+            # result taken over from an earlier run (--reuse-from): same inputs, code and settings; only the path moves
+            if old.get('lightcurve_path')!=str(folder/'lightcurve.csv'):
+                old['reused_from_run']=old.get('reused_from_run') or str(Path(old['lightcurve_path']).parent.parent)
+                old['lightcurve_path']=str(folder/'lightcurve.csv')
+                save(out,old)
+            return target['TIC'],old['summary']['evidence_score']
     products=[];errors=[]
     for path in target['products']:
         try:products.append(load_product(path,target['TIC']))
@@ -93,6 +99,7 @@ def worker(target,run_path,manifest_hash):
     t=np.concatenate([p['time'] for p in products]);f=np.concatenate([p['flux'] for p in products]);order=np.argsort(t)
     # New products, never overwrite the historical cache.
     curve=folder/'lightcurve.csv'
+    curve.unlink(missing_ok=True)   # may be a hard link into an earlier run (--reuse-from): never write through it
     np.savetxt(curve,np.column_stack((t[order],f[order])),delimiter=',',header='time,flux',comments='',fmt='%.12g')
     provenance=[]
     byname={Path(path).name:path for path in target['products']}
@@ -137,11 +144,35 @@ def initialize(run,inventory):
     return targets
 
 
+def seed_from(previous,run,targets):
+    """Delta run: take over the per-candidate results of an earlier complete run. reassessment.json and events.csv
+    are copied (later stages rewrite them), lightcurve.csv is hard-linked (written only after an unlink). worker()
+    then recomputes exactly the candidates whose fingerprint (target incl. products, version, settings, photometry
+    core, file sizes and times) differs. The earlier run is never modified."""
+    previous=Path(previous);taken=0
+    if not (previous/'complete.json').exists():raise ValueError(f'--reuse-from needs a complete run: {previous}')
+    for t in targets:
+        src=previous/f"TIC_{t['TIC']}";dst=run/f"TIC_{t['TIC']}"
+        if not (src/'reassessment.json').exists() or (dst/'reassessment.json').exists():continue
+        dst.mkdir(parents=True,exist_ok=True)
+        for name in ('reassessment.json','events.csv'):
+            if (src/name).exists():shutil.copy2(src/name,dst/name)
+        if (src/'lightcurve.csv').exists():
+            try:os.link(src/'lightcurve.csv',dst/'lightcurve.csv')
+            except OSError:shutil.copy2(src/'lightcurve.csv',dst/'lightcurve.csv')
+        taken+=1
+    save(run/'reused_from.json',{'run':str(previous),'candidates_offered':taken,'seeded_utc':datetime.now(timezone.utc).isoformat()})
+    print(f'Delta: {taken} earlier results offered from {previous}; unchanged fingerprints are reused',flush=True)
+    return taken
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--run-dir',type=Path,required=True)
+    p.add_argument('--reuse-from',type=Path,help='earlier complete run whose unchanged results are taken over (delta run)')
     p.add_argument('--inventory',type=Path,default=Path('/private/tmp/astro-original-lc-inventory.json'));p.add_argument('--workers',type=int,default=4)
     p.add_argument('--limit',type=int);args=p.parse_args()
     targets=initialize(args.run_dir,args.inventory);fingerprint=hashlib.sha256((args.run_dir/'targets.json').read_bytes()).hexdigest()
+    if args.reuse_from:seed_from(args.reuse_from,args.run_dir,targets)
     history=args.run_dir/'processing_versions.json'
     versions=json.loads(history.read_text()) if history.exists() else []
     core_hash=hashlib.sha256((SCRIPTS/'main/photometry_v3.py').read_bytes()).hexdigest()
