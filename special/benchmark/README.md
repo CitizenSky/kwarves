@@ -171,6 +171,32 @@ Der Wert ordnet verlässlich (höher = häufiger echt). Die Anteile gelten für 
 wie Fehlalarm-Sterne), nicht für den Himmel. Folgerung: Validierungen gezielt gegen Doppelsterne entwickeln (Morphologie,
 Sekundäreinbruch, Dichte) und erst danach am Benchmark erneut prüfen. Keine Änderung der Bewertungsregel ohne Freigabe.
 
+## Morphologie-Prüfung gegen Doppelsterne (vorab festgelegt am 2026-12-29, vor dem Lauf)
+
+Zweck: Die Validierung des Evidenzwerts zeigte, dass keine Validierung Doppelsterne trennt und Morphologie kein
+Werkzeug hat. Diese Prüfung soll den Morphologie-Slot (10 Punkte) mit physikalischen Doppelstern-Merkmalen füllen.
+
+- **Merkmale** (`morphology.py`, je Signal auf denselben SPOC/TESS-SPOC-Lichtkurven wie die Bewertung):
+  1. **Dauerverhältnis** `f_dur` = gemessene Transitdauer (Trapezfit) / maximale zentrale Dauer eines Planeten um
+     diesen Stern (aus Periode, Sternradius, Sternmasse; Bahnneigung 90°).
+  2. **Form** `t23/t14` = Dauer des flachen Bodens / Gesamtdauer (Trapezfit); nahe 0 = V-förmig (streifende Bedeckung).
+  3. **Größe** `k` = √Tiefe ≈ Radiusverhältnis.
+  4. **Sekundäreinbruch** = größte Diagnose-SNR der Sekundärsuche von `photometry_v3`.
+- **Regel** (feste physikalische Schwellen, nicht an Benchmark-Daten eingestellt):
+  - **FAILED** (doppelsternartig), wenn eine gilt: `f_dur` > 1,5; `k` > 0,3; Sekundär-SNR ≥ 7; oder V-Form
+    (`t23/t14` < 0,2) bei `k` > 0,1 und Signal-SNR ≥ 10.
+  - **PASS**, wenn alle gelten: `f_dur` ≤ 1,2; `k` ≤ 0,2; Sekundär-SNR < 3; und bei Signal-SNR ≥ 10 zusätzlich
+    `t23/t14` ≥ 0,3.
+  - sonst **NOT_VALIDATED** (keine Punkte, kein Gegenbeleg).
+- **Bewertung:** PASS gibt die 10 Morphologie-Punkte des vollständigen Werts; FAILED gibt 0 und einen Prüfhinweis.
+- **Kriterium** (Test + Bestätigung, dieselben 69 Signale wie die Evidenzwert-Validierung):
+  1. AUC des vollständigen Werts mit Morphologie höher als ohne (0,84), und
+  2. höchstens 1 echter Planet mit FAILED, und
+  3. mindestens 3 der 14 Doppelsterne mit FAILED.
+  Wird ein Teil verfehlt, gilt die Prüfung als nicht bestätigt; sie kommt dann nicht in die Produktion.
+- **Grenze:** Ein Doppelstern auf einem Nachbarstern (Blend) mit planetenähnlicher Form bleibt unerkannt; dafür ist der
+  Lichtschwerpunkt zuständig.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je
