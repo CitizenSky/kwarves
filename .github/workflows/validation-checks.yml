@@ -12,7 +12,7 @@ on:
       minutes:
         description: 'Measuring time per process in minutes'
         required: false
-        default: '100'
+        default: '85'
       measurements_run:
         description: 'Only publish: take the measurements of this earlier run (ID, kept 3 days) instead of measuring'
         required: false
@@ -48,7 +48,7 @@ jobs:
           mkdir -p parts
           for k in 0 1 2 3; do
             shard=$(( ${{ matrix.job }} * 4 + k ))
-            python3 main/validation_checks.py run --shard "$shard/48" --minutes ${{ inputs.minutes || '100' }} \
+            python3 main/validation_checks.py run --shard "$shard/48" --minutes ${{ inputs.minutes || '85' }} \
               --work "work-$k" --output "parts/part-$shard.json" > "parts/log-$shard.txt" 2>&1 &
           done
           wait
