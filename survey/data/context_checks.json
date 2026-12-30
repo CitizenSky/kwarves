@@ -1,11 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-30T04:43:57+00:00",
+ "generated": "2026-12-30T10:11:36+00:00",
  "errors": [
-  {
-   "service": "gaia",
-   "error": "HTTPError: HTTP Error 503: 503"
-  },
   {
    "service": "catalog:eclipsingBinaries",
    "error": "RuntimeError: https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync: <urlopen error timed out>"
@@ -8690,6 +8686,24 @@
     }
    }
   },
+  "9454206": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": null,
+   "summary": {
+    "release": "DR4",
+    "status": "GAIA_SOURCE_UNRESOLVED",
+    "source_id": null,
+    "association": {
+     "status": "NOT_FOUND",
+     "dr4_source_id": null,
+     "match_count": 0,
+     "candidates": []
+    },
+    "evidence_points": 0,
+    "interpretation_de": "Keine eindeutige DR4-Quelle zur DR3-Identität; fehlende Werte sind kein unauffälliger Befund."
+   }
+  },
   "9551444": {
    "checkedAtUtc": "2026-12-10T13:14:00+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -16439,6 +16453,63 @@
       "dr3_source_id": "898837462784947968",
       "angular_distance": "0.0044856914319098",
       "magnitude_difference": "0.027547836303710938",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "18691945": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "899790120890219136",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "899790120890219136",
+    "ruwe": 0.9814829230308533,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 28.0,
+    "parallax_mas": 17.016542478017467,
+    "parallax_error_mas": 0.008824490010738373,
+    "pmra_masyr": 50.49925616444949,
+    "pmdec_masyr": -47.7664854505141,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "899790120890219136",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "899790120890219136",
+      "dr3_source_id": "899790120890219136",
+      "angular_distance": "0.1764347404241562",
+      "magnitude_difference": "0.019707679748535156",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -30001,6 +30072,94 @@
     }
    }
   },
+  "30948608": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2957828223094934528",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "2957828223094934528",
+    "ruwe": 1.1109331846237183,
+    "astrometric_excess_noise_mas": 0.0743260309100151,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 1,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "OrbitalAlternative",
+      "period_days": 1.2294926840265499,
+      "period_error_days": 3.947090226574801e-05,
+      "eccentricity": 0.21526268546159374,
+      "significance": 12.519399642944336,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 6.776975154876709,
+      "goodness_of_fit": 21.98253631591797,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      1.229963115903282
+     ],
+     "companion_masses": [
+      {
+       "m1_solar": 0.6745093464851379,
+       "m2_solar": null,
+       "m2_lower_solar": 0.29184168577194214,
+       "m2_upper_solar": 0.7341547608375549,
+       "exoplanet_probability": 0.0
+      }
+     ]
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 53.0,
+    "parallax_mas": 20.524030802627372,
+    "parallax_error_mas": 0.008231890387833118,
+    "pmra_masyr": 1.797888521359222,
+    "pmdec_masyr": 51.961352713539846,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2957828223094934528",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2957828223094934528",
+      "dr3_source_id": "2957828223094934528",
+      "angular_distance": "0.2025650590658188",
+      "magnitude_difference": "0.0319671630859375",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "30956691": {
    "checkedAtUtc": "2026-12-08T00:09:32+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -36307,6 +36466,65 @@
       "dr3_source_id": "5418242088774742400",
       "angular_distance": "0.2643384039402008",
       "magnitude_difference": "0.01241302490234375",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "35510014": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "6029294365939231488",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "6029294365939231488",
+    "ruwe": 1.0407793521881104,
+    "astrometric_excess_noise_mas": 0.018998218700289726,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      13.486898457057675
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 30.0,
+    "parallax_mas": 15.131400750661005,
+    "parallax_error_mas": 0.009617016650736332,
+    "pmra_masyr": 0.9931707513386527,
+    "pmdec_masyr": -251.8653457048039,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "6029294365939231488",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "6029294365939231488",
+      "dr3_source_id": "6029294365939231488",
+      "angular_distance": "0.13821303844451904",
+      "magnitude_difference": "0.018177032470703125",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -58812,6 +59030,65 @@
     }
    }
   },
+  "59678852": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "157882830299001216",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "157882830299001216",
+    "ruwe": 0.987159013748169,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      36.615926192160174
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 29.0,
+    "parallax_mas": 13.28459481846713,
+    "parallax_error_mas": 0.008217433467507362,
+    "pmra_masyr": -5.615160313006246,
+    "pmdec_masyr": -122.00624626015153,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "157882830299001216",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "157882830299001216",
+      "dr3_source_id": "157882830299001216",
+      "angular_distance": "0.11526237428188324",
+      "magnitude_difference": "0.014249801635742188",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "59683120": {
    "checkedAtUtc": "2026-12-10T13:09:46+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -66240,6 +66517,63 @@
       "dr3_source_id": "1985305785982655872",
       "angular_distance": "0.8126728534698486",
       "magnitude_difference": "0.02216625213623047",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "66805620": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1870984584190799360",
+   "summary": {
+    "release": "DR4",
+    "status": "ASTROMETRY_NEEDS_REVIEW",
+    "source_id": "1870984584190799360",
+    "ruwe": 2.528578042984009,
+    "astrometric_excess_noise_mas": 0.39709940552711487,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 2.0,
+    "visibility_periods_used": 53.0,
+    "parallax_mas": 13.938414755597076,
+    "parallax_error_mas": 0.02499895542860031,
+    "pmra_masyr": 70.0290576949696,
+    "pmdec_masyr": -96.80618389722014,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1870984584190799360",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1870984584190799360",
+      "dr3_source_id": "1870984584190799360",
+      "angular_distance": "0.2981717586517334",
+      "magnitude_difference": "0.013930320739746094",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -79848,6 +80182,65 @@
     }
    }
   },
+  "81752497": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "468003005495555456",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "468003005495555456",
+    "ruwe": 1.0093986988067627,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      5.566603143600638
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 50.0,
+    "parallax_mas": 16.61871987881123,
+    "parallax_error_mas": 0.006426217500120401,
+    "pmra_masyr": -25.568860309233457,
+    "pmdec_masyr": -51.77161318556132,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "468003005495555456",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "468003005495555456",
+      "dr3_source_id": "468003005495555456",
+      "angular_distance": "0.21675805747509003",
+      "magnitude_difference": "0.020407676696777344",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "81788096": {
    "checkedAtUtc": "2026-12-10T13:16:00+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -91430,6 +91823,63 @@
     }
    }
   },
+  "91715346": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2029979424455971968",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "2029979424455971968",
+    "ruwe": 0.9859703779220581,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 53.0,
+    "parallax_mas": 13.77473467373403,
+    "parallax_error_mas": 0.006371119059622288,
+    "pmra_masyr": -12.376310322346065,
+    "pmdec_masyr": 126.20315324441401,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2029979424455971968",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2029979424455971968",
+      "dr3_source_id": "2029979424455971968",
+      "angular_distance": "0.22276169061660767",
+      "magnitude_difference": "0.016013145446777344",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "91782070": {
    "checkedAtUtc": "2026-12-09T06:18:58+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -101442,6 +101892,74 @@
       "magnitude_difference": "0.020554542541503906",
       "proper_motion_propagation": "True",
       "probable_match": "True"
+     }
+    }
+   }
+  },
+  "99494673": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "6804885057807848192",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "6804885057807848192",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 5.410110950469971,
+      "goodness_of_fit": 1.3618066310882568,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": null,
+    "parallax_error_mas": null,
+    "pmra_masyr": null,
+    "pmdec_masyr": null,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "6804885057807848192",
+     "match_count": 1,
+     "probable_match": false,
+     "link": {
+      "source_id": "6804885057807848192",
+      "dr3_source_id": "6804885057807848192",
+      "angular_distance": "161.0281524658203",
+      "magnitude_difference": "0.01672077178955078",
+      "proper_motion_propagation": "False",
+      "probable_match": "False"
      }
     }
    }
@@ -118064,6 +118582,65 @@
     }
    }
   },
+  "118307280": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5315255610606071552",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5315255610606071552",
+    "ruwe": 0.9722498655319214,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      1.596400876921383
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 48.0,
+    "parallax_mas": 14.2167202209287,
+    "parallax_error_mas": 0.004779995419085026,
+    "pmra_masyr": -48.134127074384764,
+    "pmdec_masyr": 66.4721099947188,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5315255610606071552",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5315255610606071552",
+      "dr3_source_id": "5315255610606071552",
+      "angular_distance": "0.27174198627471924",
+      "magnitude_difference": "0.007042884826660156",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "118358693": {
    "checkedAtUtc": "2026-12-10T13:16:00+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -119378,6 +119955,63 @@
       "dr3_source_id": "6637552174184024064",
       "angular_distance": "1.7113057374954224",
       "magnitude_difference": "0.015460014343261719",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "119973835": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1198602059510241024",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1198602059510241024",
+    "ruwe": 0.993594229221344,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 36.0,
+    "parallax_mas": 14.530835623879856,
+    "parallax_error_mas": 0.008275838568806648,
+    "pmra_masyr": 18.698934601116168,
+    "pmdec_masyr": -42.89672620233819,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1198602059510241024",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1198602059510241024",
+      "dr3_source_id": "1198602059510241024",
+      "angular_distance": "0.10597999393939972",
+      "magnitude_difference": "0.014664649963378906",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -137737,6 +138371,63 @@
     }
    }
   },
+  "140608684": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "4628188073054685568",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "4628188073054685568",
+    "ruwe": 1.060362696647644,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 47.0,
+    "parallax_mas": 8.348260960797694,
+    "parallax_error_mas": 0.00523752998560667,
+    "pmra_masyr": -16.58833681113672,
+    "pmdec_masyr": -41.816181699978124,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "4628188073054685568",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "4628188073054685568",
+      "dr3_source_id": "4628188073054685568",
+      "angular_distance": "0.2905134856700897",
+      "magnitude_difference": "0.018589019775390625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "140634031": {
    "checkedAtUtc": "2026-12-08T06:12:53+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -141717,6 +142408,84 @@
       "dr3_source_id": "3759215858636106624",
       "angular_distance": "0.2698429226875305",
       "magnitude_difference": "0.019067764282226562",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "143045445": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "3758870856799651072",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "3758870856799651072",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 1,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "period_days": 13.757461195524328,
+      "period_error_days": 0.006499585695564747,
+      "eccentricity": 0.7872098616645964,
+      "significance": 10.709880828857422,
+      "goodness_of_fit": 9.904428482055664,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      1.4221032161431157
+     ],
+     "companion_masses": [
+      {
+       "m1_solar": 0.9237849116325378,
+       "m2_solar": null,
+       "m2_lower_solar": 0.035815440118312836,
+       "m2_upper_solar": null,
+       "exoplanet_probability": null
+      }
+     ]
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": 23.931587202493887,
+    "parallax_error_mas": 0.014557277783751488,
+    "pmra_masyr": -33.688044547075854,
+    "pmdec_masyr": -0.4960268952813729,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "3758870856799651072",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "3758870856799651072",
+      "dr3_source_id": "3758870856799232640",
+      "angular_distance": "5.505005359649658",
+      "magnitude_difference": "0.031516075134277344",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -171069,6 +171838,65 @@
     }
    }
   },
+  "167419988": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5283748074114789632",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5283748074114789632",
+    "ruwe": 0.9822360277175903,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      30.98147422834486
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 46.0,
+    "parallax_mas": 8.42049326024104,
+    "parallax_error_mas": 0.005316544324159622,
+    "pmra_masyr": -111.16919896078343,
+    "pmdec_masyr": 72.79568985280541,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5283748074114789632",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5283748074114789632",
+      "dr3_source_id": "5283748074114789632",
+      "angular_distance": "0.36281096935272217",
+      "magnitude_difference": "0.018899917602539062",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "167441643": {
    "checkedAtUtc": "2026-12-08T18:11:41+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -178019,6 +178847,63 @@
       "dr3_source_id": "6536849106781288064",
       "angular_distance": "0.27090951800346375",
       "magnitude_difference": "0.015870094299316406",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "175491644": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5044261281802435968",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5044261281802435968",
+    "ruwe": 1.0724139213562012,
+    "astrometric_excess_noise_mas": 0.048938293009996414,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 56.0,
+    "parallax_mas": 15.178170605262686,
+    "parallax_error_mas": 0.006337631493806839,
+    "pmra_masyr": 330.8956552362544,
+    "pmdec_masyr": -52.11564038292281,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5044261281802435968",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5044261281802435968",
+      "dr3_source_id": "5044261281802435968",
+      "angular_distance": "0.24016351997852325",
+      "magnitude_difference": "0.02988147735595703",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -186173,6 +187058,76 @@
       "dr3_source_id": "2082241892182961152",
       "angular_distance": "0.276196151971817",
       "magnitude_difference": "0.020041465759277344",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "185452725": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2074814145694886912",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "2074814145694886912",
+    "ruwe": 0.9699114561080933,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 1,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_resolved_pair",
+      "solution_type": "DiverseAcceleration",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": null,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      0.506575183936174
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 57.0,
+    "parallax_mas": 17.295710302347633,
+    "parallax_error_mas": 0.005183826200664043,
+    "pmra_masyr": 13.007381852177826,
+    "pmdec_masyr": 12.529755539893735,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2074814145694886912",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2074814145694886912",
+      "dr3_source_id": "2074814145694886912",
+      "angular_distance": "0.26723814010620117",
+      "magnitude_difference": "0.02365589141845703",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -196989,6 +197944,63 @@
     }
    }
   },
+  "198363235": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1419900318154703232",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1419900318154703232",
+    "ruwe": 0.975155234336853,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 49.0,
+    "parallax_mas": 8.307243569088216,
+    "parallax_error_mas": 0.0055602374486625195,
+    "pmra_masyr": -1.8127105213194543,
+    "pmdec_masyr": 33.75207980508231,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1419900318154703232",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1419900318154703232",
+      "dr3_source_id": "1419900318154703232",
+      "angular_distance": "0.2466067522764206",
+      "magnitude_difference": "0.014299392700195312",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "198385291": {
    "checkedAtUtc": "2026-12-05T13:48:15+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -197773,6 +198785,65 @@
       "dr3_source_id": "2040355928003328896",
       "angular_distance": "0.2549193203449249",
       "magnitude_difference": "0.01971149444580078",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "198734398": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "4533848467873048704",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "4533848467873048704",
+    "ruwe": 1.0034672021865845,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      3.8663950849999487
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 58.0,
+    "parallax_mas": 15.108420505705805,
+    "parallax_error_mas": 0.006120487581938505,
+    "pmra_masyr": -99.5570744660745,
+    "pmdec_masyr": -184.75496252034787,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "4533848467873048704",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "4533848467873048704",
+      "dr3_source_id": "4533848467873048704",
+      "angular_distance": "0.208170548081398",
+      "magnitude_difference": "0.01741504669189453",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -202168,6 +203239,63 @@
       "dr3_source_id": "881222702392147328",
       "angular_distance": "0.21741566061973572",
       "magnitude_difference": "0.01609039306640625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "202381441": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1661764426401559040",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1661764426401559040",
+    "ruwe": 0.9762831330299377,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 15.412943266898191,
+    "parallax_error_mas": 0.004710877314209938,
+    "pmra_masyr": -117.41980996842358,
+    "pmdec_masyr": 149.01716887214297,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1661764426401559040",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1661764426401559040",
+      "dr3_source_id": "1661764426401559040",
+      "angular_distance": "0.2967144250869751",
+      "magnitude_difference": "0.022634506225585938",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -216696,6 +217824,63 @@
     }
    }
   },
+  "219881066": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1638426845425879424",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1638426845425879424",
+    "ruwe": 0.9595221877098083,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 49.0,
+    "parallax_mas": 8.56913841819608,
+    "parallax_error_mas": 0.005066453944891691,
+    "pmra_masyr": 62.79496004646772,
+    "pmdec_masyr": -113.64407118853923,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1638426845425879424",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1638426845425879424",
+      "dr3_source_id": "1638426845425879424",
+      "angular_distance": "0.289393812417984",
+      "magnitude_difference": "0.014728546142578125",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "219884724": {
    "checkedAtUtc": "2026-12-06T09:12:46+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -226205,6 +227390,65 @@
     }
    }
   },
+  "230239007": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1365213736526175744",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1365213736526175744",
+    "ruwe": 0.9826681613922119,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      30.963051043130285
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 50.0,
+    "parallax_mas": 16.18589529565176,
+    "parallax_error_mas": 0.005378565285354853,
+    "pmra_masyr": 39.64768194403287,
+    "pmdec_masyr": -3.79860484674147,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1365213736526175744",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1365213736526175744",
+      "dr3_source_id": "1365213736526175744",
+      "angular_distance": "0.21467380225658417",
+      "magnitude_difference": "0.014404296875",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "230283756": {
    "checkedAtUtc": "2026-12-06T15:38:21+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -231726,6 +232970,63 @@
     }
    }
   },
+  "233197207": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1637931304982970752",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1637931304982970752",
+    "ruwe": 0.9804303050041199,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 7.555729170272692,
+    "parallax_error_mas": 0.004510294646024704,
+    "pmra_masyr": 76.44844473570332,
+    "pmdec_masyr": 38.240096281862876,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1637931304982970752",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1637931304982970752",
+      "dr3_source_id": "1637931304982970752",
+      "angular_distance": "0.28791165351867676",
+      "magnitude_difference": "0.013849258422851562",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "233201130": {
    "checkedAtUtc": "2026-12-05T20:52:37+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -231792,6 +233093,24 @@
       "probable_match": "True"
      }
     }
+   }
+  },
+  "233212727": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": null,
+   "summary": {
+    "release": "DR4",
+    "status": "GAIA_SOURCE_UNRESOLVED",
+    "source_id": null,
+    "association": {
+     "status": "NOT_FOUND",
+     "dr4_source_id": null,
+     "match_count": 0,
+     "candidates": []
+    },
+    "evidence_points": 0,
+    "interpretation_de": "Keine eindeutige DR4-Quelle zur DR3-Identität; fehlende Werte sind kein unauffälliger Befund."
    }
   },
   "233273440": {
@@ -236322,6 +237641,63 @@
       "dr3_source_id": "1302842702489873280",
       "angular_distance": "2.7792513370513916",
       "magnitude_difference": "0.01624774932861328",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "236423088": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1869604594018030592",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1869604594018030592",
+    "ruwe": 1.0230557918548584,
+    "astrometric_excess_noise_mas": 0.012365810573101044,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 54.0,
+    "parallax_mas": 21.516435784717906,
+    "parallax_error_mas": 0.006174012087285519,
+    "pmra_masyr": 442.64931815991997,
+    "pmdec_masyr": 92.42967883429478,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1869604594018030592",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1869604594018030592",
+      "dr3_source_id": "1869604594018030592",
+      "angular_distance": "0.22995375096797943",
+      "magnitude_difference": "0.02068805694580078",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -247914,6 +249290,76 @@
     }
    }
   },
+  "243401235": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1857262713433510912",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "1857262713433510912",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 7.066242218017578,
+      "goodness_of_fit": 2.616244316101074,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      48.855318451245516
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": null,
+    "parallax_error_mas": null,
+    "pmra_masyr": null,
+    "pmdec_masyr": null,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1857262713433510912",
+     "match_count": 1,
+     "probable_match": false,
+     "link": {
+      "source_id": "1857262713433510912",
+      "dr3_source_id": "1857262713433510912",
+      "angular_distance": "71.00706481933594",
+      "magnitude_difference": "0.016870498657226562",
+      "proper_motion_propagation": "False",
+      "probable_match": "False"
+     }
+    }
+   }
+  },
   "243481070": {
    "checkedAtUtc": "2026-12-09T06:20:14+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -258452,6 +259898,65 @@
     }
    }
   },
+  "253539948": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "6062221101408709760",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "6062221101408709760",
+    "ruwe": 1.017359972000122,
+    "astrometric_excess_noise_mas": 0.023787204176187515,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      0.32857114720240455
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 54.0,
+    "parallax_mas": 14.11058054788309,
+    "parallax_error_mas": 0.006540358532220125,
+    "pmra_masyr": -188.5713079271509,
+    "pmdec_masyr": -3.9622171476542953,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "6062221101408709760",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "6062221101408709760",
+      "dr3_source_id": "6062221101408709760",
+      "angular_distance": "0.2512451410293579",
+      "magnitude_difference": "0.02071380615234375",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "253926767": {
    "checkedAtUtc": "2026-12-10T00:39:34+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -260626,6 +262131,24 @@
       "probable_match": "True"
      }
     }
+   }
+  },
+  "256934665": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": null,
+   "summary": {
+    "release": "DR4",
+    "status": "GAIA_SOURCE_UNRESOLVED",
+    "source_id": null,
+    "association": {
+     "status": "NOT_FOUND",
+     "dr4_source_id": null,
+     "match_count": 0,
+     "candidates": []
+    },
+    "evidence_points": 0,
+    "interpretation_de": "Keine eindeutige DR4-Quelle zur DR3-Identität; fehlende Werte sind kein unauffälliger Befund."
    }
   },
   "256971244": {
@@ -265353,6 +266876,63 @@
     }
    }
   },
+  "259559617": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2165988433002729600",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "2165988433002729600",
+    "ruwe": 1.0244903564453125,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 55.0,
+    "parallax_mas": 11.1881224882556,
+    "parallax_error_mas": 0.0054236166179180145,
+    "pmra_masyr": 68.52289364628089,
+    "pmdec_masyr": 138.06908895470912,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2165988433002729600",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2165988433002729600",
+      "dr3_source_id": "2165988433002729600",
+      "angular_distance": "0.24212487041950226",
+      "magnitude_difference": "0.015300750732421875",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "259645014": {
    "checkedAtUtc": "2026-12-06T15:32:08+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -265474,6 +267054,65 @@
       "dr3_source_id": "5407148016456426112",
       "angular_distance": "0.2756292521953583",
       "magnitude_difference": "0.019281387329101562",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "259735483": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5800394844135538944",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5800394844135538944",
+    "ruwe": 0.9831825494766235,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      null
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 12.182880909178142,
+    "parallax_error_mas": 0.00641749007627368,
+    "pmra_masyr": -83.67404760425435,
+    "pmdec_masyr": -52.66095134143284,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5800394844135538944",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5800394844135538944",
+      "dr3_source_id": "5800394844135538944",
+      "angular_distance": "0.18622799217700958",
+      "magnitude_difference": "0.014532089233398438",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -277651,6 +279290,94 @@
     }
    }
   },
+  "269795198": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "4622925054487824640",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "4622925054487824640",
+    "ruwe": 0.9543434381484985,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 2,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "period_days": 1.0258517884464518,
+      "period_error_days": 8.553730367566459e-06,
+      "eccentricity": 0.05007805820230612,
+      "significance": 35.05986785888672,
+      "goodness_of_fit": 8.857725143432617,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "OrbitalAlternative",
+      "period_days": 1.0258736537211477,
+      "period_error_days": 5.293099820846692e-05,
+      "eccentricity": 0.20423481271867125,
+      "significance": 6.714838027954102,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      31.08145328625289
+     ],
+     "companion_masses": [
+      {
+       "m1_solar": 0.8037127256393433,
+       "m2_solar": 0.3970852494239807,
+       "m2_lower_solar": 0.329813688993454,
+       "m2_upper_solar": 0.5126102566719055,
+       "exoplanet_probability": null
+      }
+     ]
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 48.0,
+    "parallax_mas": 9.614039850620106,
+    "parallax_error_mas": 0.004852724261581898,
+    "pmra_masyr": 22.795417309023343,
+    "pmdec_masyr": -13.649923168584973,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "4622925054487824640",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "4622925054487824640",
+      "dr3_source_id": "4622925054487824640",
+      "angular_distance": "0.2889999747276306",
+      "magnitude_difference": "-0.02505207061767578",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "269803167": {
    "checkedAtUtc": "2026-12-10T13:05:27+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -287326,6 +289053,63 @@
       "dr3_source_id": "5882810451862462848",
       "angular_distance": "0.17488613724708557",
       "magnitude_difference": "0.019644737243652344",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "278179121": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5207115858867745408",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5207115858867745408",
+    "ruwe": 0.968925952911377,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 44.0,
+    "parallax_mas": 12.399229060866025,
+    "parallax_error_mas": 0.005876054055988789,
+    "pmra_masyr": -17.08092188781862,
+    "pmdec_masyr": -19.3663461773633,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5207115858867745408",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5207115858867745408",
+      "dr3_source_id": "5207115858867745408",
+      "angular_distance": "0.24724169075489044",
+      "magnitude_difference": "0.017045974731445312",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -308033,6 +309817,63 @@
     }
    }
   },
+  "293273032": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5481637180447399936",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5481637180447399936",
+    "ruwe": 0.9845215678215027,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 48.0,
+    "parallax_mas": 8.998617855678585,
+    "parallax_error_mas": 0.005483886227011681,
+    "pmra_masyr": -17.713201226809986,
+    "pmdec_masyr": 92.27749967930811,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5481637180447399936",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5481637180447399936",
+      "dr3_source_id": "5481637180447399936",
+      "angular_distance": "0.2595934569835663",
+      "magnitude_difference": "0.015079498291015625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "293279443": {
    "checkedAtUtc": "2026-12-09T12:22:59+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -309956,6 +311797,65 @@
     }
    }
   },
+  "294283111": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2087907950479840128",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "2087907950479840128",
+    "ruwe": 0.9754210114479065,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      3.570397974569938
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 54.0,
+    "parallax_mas": 14.85549863318774,
+    "parallax_error_mas": 0.0053611211478710175,
+    "pmra_masyr": 11.833780979016648,
+    "pmdec_masyr": 24.44132929491962,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2087907950479840128",
+     "match_count": 2,
+     "probable_match": true,
+     "link": {
+      "source_id": "2087907950479840128",
+      "dr3_source_id": "2087907950479840128",
+      "angular_distance": "0.2684306502342224",
+      "magnitude_difference": "0.00022125244140625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "294340336": {
    "checkedAtUtc": "2026-12-07T17:56:47+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -311073,6 +312973,121 @@
     }
    }
   },
+  "295757659": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5235101277362673408",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "5235101277362673408",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 2,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 1,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 1,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "period_days": 1.0994909016345666,
+      "period_error_days": 9.461027730139904e-06,
+      "eccentricity": 0.04634695225373694,
+      "significance": 42.894710540771484,
+      "goodness_of_fit": 3.502507209777832,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "Orbital",
+      "period_days": 1401.1503250099113,
+      "period_error_days": 1.8068721294403076,
+      "eccentricity": 0.8783101331068733,
+      "significance": 97.7020034790039,
+      "goodness_of_fit": 7.670497417449951,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_multiple_orbits",
+      "solution_type": "OrbitalAlternativeMultiple",
+      "period_days": 1399.240423824947,
+      "period_error_days": 1.1241211891174316,
+      "eccentricity": 0.8867533054325497,
+      "significance": 7.205101490020752,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     },
+     {
+      "table": "rvs_two_body_orbit",
+      "solution_type": null,
+      "period_days": 1402.4367154719698,
+      "period_error_days": 0.8735693097114563,
+      "eccentricity": 0.8679294254779785,
+      "significance": null,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      1.803367532940687
+     ],
+     "companion_masses": [
+      {
+       "m1_solar": 0.8241108655929565,
+       "m2_solar": null,
+       "m2_lower_solar": 0.23220576345920563,
+       "m2_upper_solar": 1.0532454252243042,
+       "exoplanet_probability": 0.0
+      },
+      {
+       "m1_solar": 1.093384027481079,
+       "m2_solar": null,
+       "m2_lower_solar": 0.16076026856899261,
+       "m2_upper_solar": 0.17040880024433136,
+       "exoplanet_probability": null
+      }
+     ]
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": 13.774603335143873,
+    "parallax_error_mas": 0.007106054108589888,
+    "pmra_masyr": -5.665147330649267,
+    "pmdec_masyr": -48.24247495012855,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5235101277362673408",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5235101277362673408",
+      "dr3_source_id": "5235101277362673408",
+      "angular_distance": "5.214870929718018",
+      "magnitude_difference": "0.03276824951171875",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "295760655": {
    "checkedAtUtc": "2026-12-09T12:29:57+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -311516,6 +313531,76 @@
       "magnitude_difference": "0.026154518127441406",
       "proper_motion_propagation": "False",
       "probable_match": "False"
+     }
+    }
+   }
+  },
+  "296179330": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "3032685482982244096",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "3032685482982244096",
+    "ruwe": 1.0351653099060059,
+    "astrometric_excess_noise_mas": 0.0373503603041172,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 1,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "OrbitalAlternative",
+      "period_days": 1.2748689634644172,
+      "period_error_days": 0.00014240421296563,
+      "eccentricity": 0.8649219873353255,
+      "significance": 0.6233384609222412,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      13.501695128202215
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 40.0,
+    "parallax_mas": 20.770143101851655,
+    "parallax_error_mas": 0.0081824641674757,
+    "pmra_masyr": -127.70781576287308,
+    "pmdec_masyr": -242.80340761288227,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "3032685482982244096",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "3032685482982244096",
+      "dr3_source_id": "3032685482982244096",
+      "angular_distance": "0.26827412843704224",
+      "magnitude_difference": "0.02195453643798828",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
      }
     }
    }
@@ -312141,6 +314226,63 @@
       "dr3_source_id": "5313923002516503168",
       "angular_distance": "0.26165294647216797",
       "magnitude_difference": "0.0155792236328125",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "297262828": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2066769152240923264",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "2066769152240923264",
+    "ruwe": 0.9734508991241455,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 14.680349225884628,
+    "parallax_error_mas": 0.004808017984032631,
+    "pmra_masyr": -156.3055153926037,
+    "pmdec_masyr": 61.43610077420431,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2066769152240923264",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2066769152240923264",
+      "dr3_source_id": "2066769152240923264",
+      "angular_distance": "0.2832908034324646",
+      "magnitude_difference": "0.022855758666992188",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -329998,6 +332140,24 @@
     }
    }
   },
+  "309582191": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": null,
+   "summary": {
+    "release": "DR4",
+    "status": "GAIA_SOURCE_UNRESOLVED",
+    "source_id": null,
+    "association": {
+     "status": "NOT_FOUND",
+     "dr4_source_id": null,
+     "match_count": 0,
+     "candidates": []
+    },
+    "evidence_points": 0,
+    "interpretation_de": "Keine eindeutige DR4-Quelle zur DR3-Identität; fehlende Werte sind kein unauffälliger Befund."
+   }
+  },
   "309621497": {
    "checkedAtUtc": "2026-12-07T05:19:44+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -342260,6 +344420,94 @@
       "dr3_source_id": "421813449726095744",
       "angular_distance": "0.27748116850852966",
       "magnitude_difference": "0.017507553100585938",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "320074125": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5237169669221576960",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "5237169669221576960",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 1,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 24.683910369873047,
+      "goodness_of_fit": 10.183030128479004,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_multiple_orbits",
+      "solution_type": "OrbitalAlternativeJerk",
+      "period_days": 440.61977774454334,
+      "period_error_days": 4.8796563148498535,
+      "eccentricity": 0.20266498897685198,
+      "significance": 8.53310775756836,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      2.5384754791912885
+     ],
+     "companion_masses": [
+      {
+       "m1_solar": 0.9935944676399231,
+       "m2_solar": null,
+       "m2_lower_solar": 0.005935765337198973,
+       "m2_upper_solar": 0.8133692145347595,
+       "exoplanet_probability": 0.0011518195969983935
+      }
+     ]
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": 12.134739752015106,
+    "parallax_error_mas": 0.00733074638992548,
+    "pmra_masyr": 41.23155797516986,
+    "pmdec_masyr": -28.11510803802277,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5237169669221576960",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5237169669221576960",
+      "dr3_source_id": "5237169669221576960",
+      "angular_distance": "0.16560888290405273",
+      "magnitude_difference": "0.034198760986328125",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -368693,6 +370941,63 @@
     }
    }
   },
+  "346839354": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "421052828201143296",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "421052828201143296",
+    "ruwe": 0.9835686087608337,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 53.0,
+    "parallax_mas": 16.92930782372163,
+    "parallax_error_mas": 0.006535307038575411,
+    "pmra_masyr": 176.52929673793292,
+    "pmdec_masyr": 46.38825779883991,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "421052828201143296",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "421052828201143296",
+      "dr3_source_id": "421052828201143296",
+      "angular_distance": "0.20420952141284943",
+      "magnitude_difference": "0.015659332275390625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "346858123": {
    "checkedAtUtc": "2026-12-10T13:16:00+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -379280,6 +381585,63 @@
       "dr3_source_id": "700148564820451200",
       "angular_distance": "0.03871919959783554",
       "magnitude_difference": "0.023342132568359375",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "355151843": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5273387994522240128",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5273387994522240128",
+    "ruwe": 0.9520609378814697,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 49.0,
+    "parallax_mas": 11.277926730849911,
+    "parallax_error_mas": 0.00510765053331852,
+    "pmra_masyr": 15.296974389299315,
+    "pmdec_masyr": -93.67851969121044,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5273387994522240128",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5273387994522240128",
+      "dr3_source_id": "5273387994522240128",
+      "angular_distance": "0.2679142653942108",
+      "magnitude_difference": "0.016704559326171875",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -398499,6 +400861,76 @@
     }
    }
   },
+  "370112123": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "4662800531594776064",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "4662800531594776064",
+    "ruwe": 1.3341341018676758,
+    "astrometric_excess_noise_mas": 0.094506174325943,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 21.48506736755371,
+      "goodness_of_fit": 10.05702018737793,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      32.007327697059964
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 45.0,
+    "parallax_mas": 7.75992811210052,
+    "parallax_error_mas": 0.007921374402940273,
+    "pmra_masyr": 29.022003408091006,
+    "pmdec_masyr": 78.61373470057765,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "4662800531594776064",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "4662800531594776064",
+      "dr3_source_id": "4662800531594776064",
+      "angular_distance": "0.2788654863834381",
+      "magnitude_difference": "0.017701148986816406",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "370113676": {
    "checkedAtUtc": "2026-12-05T13:50:20+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -398798,6 +401230,63 @@
       "dr3_source_id": "407572265881926144",
       "angular_distance": "0.052965618669986725",
       "magnitude_difference": "0.024118423461914062",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "370518882": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1976346557225351552",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1976346557225351552",
+    "ruwe": 0.9919112920761108,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 50.0,
+    "parallax_mas": 18.50753252500906,
+    "parallax_error_mas": 0.005225874949246645,
+    "pmra_masyr": -341.1361603342945,
+    "pmdec_masyr": -642.1027171756024,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1976346557225351552",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1976346557225351552",
+      "dr3_source_id": "1976346557225351552",
+      "angular_distance": "0.2851792275905609",
+      "magnitude_difference": "0.023528099060058594",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -419372,6 +421861,86 @@
     }
    }
   },
+  "388039429": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2271685791440999168",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "2271685791440999168",
+    "ruwe": 0.998054027557373,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 2,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "OrbitalAlternative",
+      "period_days": 1.5832752255273628,
+      "period_error_days": 6.433235830627382e-05,
+      "eccentricity": 0.748194531856348,
+      "significance": 2.7400317192077637,
+      "goodness_of_fit": null,
+      "planet_candidate": false
+     },
+     {
+      "table": "nss_two_body_orbit",
+      "solution_type": "SB1",
+      "period_days": 1.5833523139002221,
+      "period_error_days": 1.4906320757290814e-05,
+      "eccentricity": 0.0496872945342614,
+      "significance": 51.6701545715332,
+      "goodness_of_fit": 7.392312049865723,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      0.0
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 49.0,
+    "parallax_mas": 8.829614455146176,
+    "parallax_error_mas": 0.0056074135936796665,
+    "pmra_masyr": 13.382803261339031,
+    "pmdec_masyr": -25.23523154238741,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2271685791440999168",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2271685791440999168",
+      "dr3_source_id": "2271685791440999168",
+      "angular_distance": "0.24451962113380432",
+      "magnitude_difference": "0.0017385482788085938",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "388083042": {
    "checkedAtUtc": "2026-12-08T00:09:32+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -422922,6 +425491,63 @@
       "dr3_source_id": "5239771349915805952",
       "angular_distance": "1.7246605157852173",
       "magnitude_difference": "0.0338897705078125",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "390017761": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "2157256798839535872",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "2157256798839535872",
+    "ruwe": 0.9887717962265015,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 8.523240358675649,
+    "parallax_error_mas": 0.0069510117173194885,
+    "pmra_masyr": 0.052734900327722656,
+    "pmdec_masyr": 43.629570881459536,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "2157256798839535872",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "2157256798839535872",
+      "dr3_source_id": "2157256798839535872",
+      "angular_distance": "0.010407055728137493",
+      "magnitude_difference": "0.022974014282226562",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -436190,6 +438816,63 @@
     }
    }
   },
+  "403211785": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1940746810259715968",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1940746810259715968",
+    "ruwe": 1.0014564990997314,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 50.0,
+    "parallax_mas": 17.27295420508208,
+    "parallax_error_mas": 0.006979033816605806,
+    "pmra_masyr": 435.0840828223783,
+    "pmdec_masyr": 8.644189416008022,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1940746810259715968",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "1940746810259715968",
+      "dr3_source_id": "1940746810259715968",
+      "angular_distance": "0.21559791266918182",
+      "magnitude_difference": "0.0161285400390625",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "403223509": {
    "checkedAtUtc": "2026-12-08T06:10:34+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -445038,6 +447721,65 @@
       "dr3_source_id": "193670726895551744",
       "angular_distance": "0.22282299399375916",
       "magnitude_difference": "0.02019214630126953",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "409206715": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "3031036215541223552",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "3031036215541223552",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [
+      null
+     ],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": 15.157103481915142,
+    "parallax_error_mas": 0.008952288888394833,
+    "pmra_masyr": 42.53637275762782,
+    "pmdec_masyr": -70.99297034544995,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "3031036215541223552",
+     "match_count": 2,
+     "probable_match": true,
+     "link": {
+      "source_id": "3031036215541223552",
+      "dr3_source_id": "3031036215541223552",
+      "angular_distance": "0.4671827554702759",
+      "magnitude_difference": "0.020442962646484375",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -497409,6 +500151,63 @@
     }
    }
   },
+  "458191673": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5352222084908119296",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5352222084908119296",
+    "ruwe": 1.0086082220077515,
+    "astrometric_excess_noise_mas": 0.010356202721595764,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 52.0,
+    "parallax_mas": 15.221401089878288,
+    "parallax_error_mas": 0.006055906414985657,
+    "pmra_masyr": -148.49823002459226,
+    "pmdec_masyr": 52.50910039010469,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5352222084908119296",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5352222084908119296",
+      "dr3_source_id": "5352222084908119296",
+      "angular_distance": "0.2324335277080536",
+      "magnitude_difference": "0.020189285278320312",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "458224654": {
    "checkedAtUtc": "2026-12-09T12:26:56+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -499250,6 +502049,63 @@
       "dr3_source_id": "5338415311258500992",
       "angular_distance": "0.18136484920978546",
       "magnitude_difference": "0.02184009552001953",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
+  "459603118": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "5352743459576143360",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "5352743459576143360",
+    "ruwe": 0.9643320441246033,
+    "astrometric_excess_noise_mas": 0.0,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 51.0,
+    "parallax_mas": 15.56565321579461,
+    "parallax_error_mas": 0.0048944102600216866,
+    "pmra_masyr": 90.44467562366296,
+    "pmdec_masyr": -22.270934878186107,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "5352743459576143360",
+     "match_count": 1,
+     "probable_match": true,
+     "link": {
+      "source_id": "5352743459576143360",
+      "dr3_source_id": "5352743459576143360",
+      "angular_distance": "0.2687666416168213",
+      "magnitude_difference": "0.023897171020507812",
       "proper_motion_propagation": "True",
       "probable_match": "True"
      }
@@ -512408,6 +515264,63 @@
     }
    }
   },
+  "1271039046": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1419589534320192128",
+   "summary": {
+    "release": "DR4",
+    "status": "NO_STRONG_CATALOGUE_INDICATOR",
+    "source_id": "1419589534320192128",
+    "ruwe": 1.3137832880020142,
+    "astrometric_excess_noise_mas": 0.06908027082681656,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 0,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 1.0,
+    "visibility_periods_used": 49.0,
+    "parallax_mas": 7.5292044044102955,
+    "parallax_error_mas": 0.006779214832931757,
+    "pmra_masyr": -9.885427536857016,
+    "pmdec_masyr": 114.7877517171813,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1419589534320192128",
+     "match_count": 2,
+     "probable_match": true,
+     "link": {
+      "source_id": "1419589534320192128",
+      "dr3_source_id": "1419589534320192128",
+      "angular_distance": "0.31805625557899475",
+      "magnitude_difference": "0.01776409149169922",
+      "proper_motion_propagation": "True",
+      "probable_match": "True"
+     }
+    }
+   }
+  },
   "1271043082": {
    "checkedAtUtc": "2026-12-05T07:36:16+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -513985,6 +516898,74 @@
     }
    }
   },
+  "2046001679": {
+   "checkedAtUtc": "2026-12-30T10:04:49+00:00",
+   "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+   "dr4SourceId": "1999267663812998912",
+   "summary": {
+    "release": "DR4",
+    "status": "NSS_SOLUTION_REPORTED",
+    "source_id": "1999267663812998912",
+    "ruwe": null,
+    "astrometric_excess_noise_mas": null,
+    "astrometric_excess_noise_significance": null,
+    "nss_query_complete": true,
+    "nss_rows": {
+     "nss_two_body_orbit": 0,
+     "nss_acceleration_astro": 1,
+     "nss_non_linear_spectro": 0,
+     "nss_vim_fl": 0,
+     "nss_multiple_orbits": 0,
+     "nss_resolved_pair": 0,
+     "rvs_two_body_orbit": 0,
+     "rv_combined_orbital_solutions": 0,
+     "gaia_exoplanet_candidates": 0
+    },
+    "nss_solutions": [
+     {
+      "table": "nss_acceleration_astro",
+      "solution_type": "JerkColour",
+      "period_days": null,
+      "period_error_days": null,
+      "eccentricity": null,
+      "significance": 5.630080699920654,
+      "goodness_of_fit": 8.243338584899902,
+      "planet_candidate": false
+     }
+    ],
+    "planet_candidates": [],
+    "context": {
+     "eclipsing_binary": [],
+     "gaia_transit": [],
+     "rotation_period_days": [],
+     "companion_masses": []
+    },
+    "non_single_star": null,
+    "ipd_frac_multi_peak": 0.0,
+    "visibility_periods_used": 0.0,
+    "parallax_mas": null,
+    "parallax_error_mas": null,
+    "pmra_masyr": null,
+    "pmdec_masyr": null,
+    "reference_epoch": 2017.5,
+    "retrieved_at_utc": "2026-12-30T10:04:49.402723+00:00",
+    "evidence_points": 0,
+    "association": {
+     "status": "RESOLVED",
+     "dr4_source_id": "1999267663812998912",
+     "match_count": 1,
+     "probable_match": false,
+     "link": {
+      "source_id": "1999267663812998912",
+      "dr3_source_id": "1999267663812998912",
+      "angular_distance": "175.89125061035156",
+      "magnitude_difference": "0.022909164428710938",
+      "proper_motion_propagation": "False",
+      "probable_match": "False"
+     }
+    }
+   }
+  },
   "2048748989": {
    "checkedAtUtc": "2026-12-09T00:16:32+00:00",
    "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
@@ -514985,6 +517966,10 @@
    "checkedAtUtc": "2026-12-10T18:57:51+00:00",
    "record": null
   },
+  "9454206": {
+   "checkedAtUtc": "2026-12-30T10:04:50+00:00",
+   "record": null
+  },
   "9551444": {
    "checkedAtUtc": "2026-12-10T13:21:38+00:00",
    "record": null
@@ -515701,6 +518686,10 @@
   },
   "18660881": {
    "checkedAtUtc": "2026-12-10T18:59:27+00:00",
+   "record": null
+  },
+  "18691945": {
+   "checkedAtUtc": "2026-12-30T10:04:52+00:00",
    "record": null
   },
   "18786554": {
@@ -517483,6 +520472,10 @@
   },
   "35427608": {
    "checkedAtUtc": "2026-12-09T06:24:09+00:00",
+   "record": null
+  },
+  "35510014": {
+   "checkedAtUtc": "2026-12-30T10:04:55+00:00",
    "record": null
   },
   "35532148": {
@@ -519933,6 +522926,10 @@
   },
   "66786738": {
    "checkedAtUtc": "2026-12-09T18:39:05+00:00",
+   "record": null
+  },
+  "66805620": {
+   "checkedAtUtc": "2026-12-30T10:04:58+00:00",
    "record": null
   },
   "66827459": {
@@ -525628,6 +528625,10 @@
    "checkedAtUtc": "2026-12-06T09:13:42+00:00",
    "record": null
   },
+  "140608684": {
+   "checkedAtUtc": "2026-12-30T10:05:00+00:00",
+   "record": null
+  },
   "140634031": {
    "checkedAtUtc": "2026-12-08T06:17:06+00:00",
    "record": null
@@ -528828,6 +531829,10 @@
    "checkedAtUtc": "2026-12-09T12:32:30+00:00",
    "record": null
   },
+  "175491644": {
+   "checkedAtUtc": "2026-12-30T10:04:54+00:00",
+   "record": null
+  },
   "175492248": {
    "checkedAtUtc": "2026-12-09T00:22:35+00:00",
    "record": null
@@ -530653,6 +533658,10 @@
    "checkedAtUtc": "2026-12-08T00:13:21+00:00",
    "record": null
   },
+  "198363235": {
+   "checkedAtUtc": "2026-12-30T10:05:01+00:00",
+   "record": null
+  },
   "198385291": {
    "checkedAtUtc": "2026-12-05T13:51:16+00:00",
    "record": null
@@ -530699,6 +533708,10 @@
   },
   "198726052": {
    "checkedAtUtc": "2026-12-08T00:11:52+00:00",
+   "record": null
+  },
+  "198734398": {
+   "checkedAtUtc": "2026-12-30T10:04:56+00:00",
    "record": null
   },
   "198801930": {
@@ -533627,6 +536640,10 @@
   },
   "233196602": {
    "checkedAtUtc": "2026-12-04T18:39:09+00:00",
+   "record": null
+  },
+  "233197207": {
+   "checkedAtUtc": "2026-12-30T10:05:02+00:00",
    "record": null
   },
   "233201130": {
@@ -536727,6 +539744,10 @@
   },
   "259511578": {
    "checkedAtUtc": "2026-12-08T12:07:01+00:00",
+   "record": null
+  },
+  "259559617": {
+   "checkedAtUtc": "2026-12-30T10:05:00+00:00",
    "record": null
   },
   "259645014": {
@@ -540810,6 +543831,10 @@
    "checkedAtUtc": "2026-12-09T12:30:30+00:00",
    "record": null
   },
+  "296179330": {
+   "checkedAtUtc": "2026-12-30T10:04:51+00:00",
+   "record": null
+  },
   "296241007": {
    "checkedAtUtc": "2026-12-08T18:16:50+00:00",
    "record": null
@@ -540852,6 +543877,10 @@
   },
   "297244783": {
    "checkedAtUtc": "2026-12-08T18:18:27+00:00",
+   "record": null
+  },
+  "297262828": {
+   "checkedAtUtc": "2026-12-30T10:04:57+00:00",
    "record": null
   },
   "297335270": {
@@ -543307,6 +546336,10 @@
    "checkedAtUtc": "2026-12-09T06:25:26+00:00",
    "record": null
   },
+  "320074125": {
+   "checkedAtUtc": "2026-12-30T10:04:59+00:00",
+   "record": null
+  },
   "320114620": {
    "checkedAtUtc": "2026-12-08T18:18:24+00:00",
    "record": null
@@ -545340,6 +548373,10 @@
    "checkedAtUtc": "2026-12-09T18:37:18+00:00",
    "record": null
   },
+  "346839354": {
+   "checkedAtUtc": "2026-12-30T10:04:53+00:00",
+   "record": null
+  },
   "346858123": {
    "checkedAtUtc": "2026-12-10T13:22:20+00:00",
    "record": null
@@ -546130,6 +549167,10 @@
   },
   "355128026": {
    "checkedAtUtc": "2026-12-10T18:58:49+00:00",
+   "record": null
+  },
+  "355151843": {
+   "checkedAtUtc": "2026-12-30T10:04:59+00:00",
    "record": null
   },
   "355235442": {
@@ -547542,6 +550583,10 @@
    "checkedAtUtc": "2026-12-05T13:51:50+00:00",
    "record": null
   },
+  "370112123": {
+   "checkedAtUtc": "2026-12-30T10:05:01+00:00",
+   "record": null
+  },
   "370113676": {
    "checkedAtUtc": "2026-12-05T13:52:06+00:00",
    "record": null
@@ -547564,6 +550609,10 @@
   },
   "370420428": {
    "checkedAtUtc": "2026-12-10T07:04:33+00:00",
+   "record": null
+  },
+  "370518882": {
+   "checkedAtUtc": "2026-12-30T10:04:51+00:00",
    "record": null
   },
   "370551775": {
@@ -551208,6 +554257,10 @@
   },
   "409182150": {
    "checkedAtUtc": "2026-12-10T07:05:08+00:00",
+   "record": null
+  },
+  "409206715": {
+   "checkedAtUtc": "2026-12-30T10:04:56+00:00",
    "record": null
   },
   "409276940": {
@@ -555238,6 +558291,10 @@
    "checkedAtUtc": "2026-12-08T06:16:24+00:00",
    "record": null
   },
+  "458191673": {
+   "checkedAtUtc": "2026-12-30T10:04:55+00:00",
+   "record": null
+  },
   "458224654": {
    "checkedAtUtc": "2026-12-09T12:32:53+00:00",
    "record": null
@@ -555352,6 +558409,10 @@
   },
   "459503356": {
    "checkedAtUtc": "2026-12-10T07:08:57+00:00",
+   "record": null
+  },
+  "459603118": {
+   "checkedAtUtc": "2026-12-30T10:04:54+00:00",
    "record": null
   },
   "459752130": {
@@ -556378,6 +559439,10 @@
    "checkedAtUtc": "2026-12-09T06:23:48+00:00",
    "record": null
   },
+  "1271039046": {
+   "checkedAtUtc": "2026-12-30T10:05:02+00:00",
+   "record": null
+  },
   "1271043082": {
    "checkedAtUtc": "2026-12-05T07:38:01+00:00",
    "record": null
@@ -556482,6 +559547,10 @@
    "checkedAtUtc": "2026-12-09T18:37:46+00:00",
    "record": null
   },
+  "2046001679": {
+   "checkedAtUtc": "2026-12-30T10:04:58+00:00",
+   "record": null
+  },
   "2048748989": {
    "checkedAtUtc": "2026-12-09T00:22:17+00:00",
    "record": null
@@ -556544,11 +559613,11 @@
   "sources": {
    "knownPlanets": {
     "status": "OK",
-    "checkedAtUtc": "2026-12-30T04:37:24+00:00"
+    "checkedAtUtc": "2026-12-30T10:05:03+00:00"
    },
    "tois": {
     "status": "OK",
-    "checkedAtUtc": "2026-12-30T04:37:26+00:00"
+    "checkedAtUtc": "2026-12-30T10:05:05+00:00"
    },
    "eclipsingBinaries": {
     "status": "NEVER_CHECKED",
@@ -558304,6 +561373,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "9454206": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "464337578": {
     "knownPlanets": [],
     "tois": []
@@ -558651,6 +561724,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "296179330": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "160414432": {
     "knownPlanets": [],
     "tois": []
@@ -558728,10 +561805,6 @@
     "tois": []
    },
    "44670258": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "405226902": {
     "knownPlanets": [],
     "tois": []
    },
@@ -559103,6 +562176,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "370518882": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "101544692": {
     "knownPlanets": [],
     "tois": []
@@ -559465,10 +562542,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "99679628": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "441158994": {
     "knownPlanets": [],
     "tois": [
@@ -559678,6 +562751,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "18691945": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "73438124": {
     "knownPlanets": [],
     "tois": []
@@ -559794,6 +562871,10 @@
     "tois": []
    },
    "131220057": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "346839354": {
     "knownPlanets": [],
     "tois": []
    },
@@ -560045,19 +563126,11 @@
     "knownPlanets": [],
     "tois": []
    },
-   "114825384": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "431374523": {
     "knownPlanets": [],
     "tois": []
    },
    "327589735": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "61793511": {
     "knownPlanets": [],
     "tois": []
    },
@@ -560369,10 +563442,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "161169138": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "93766461": {
     "knownPlanets": [],
     "tois": []
@@ -560632,6 +563701,10 @@
     "tois": []
    },
    "377778999": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "459603118": {
     "knownPlanets": [],
     "tois": []
    },
@@ -560948,6 +564021,14 @@
     "knownPlanets": [],
     "tois": []
    },
+   "175491644": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "35510014": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "262811146": {
     "knownPlanets": [],
     "tois": []
@@ -560956,7 +564037,15 @@
     "knownPlanets": [],
     "tois": []
    },
+   "458191673": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "355921170": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "409206715": {
     "knownPlanets": [],
     "tois": []
    },
@@ -560999,7 +564088,7 @@
     "knownPlanets": [],
     "tois": []
    },
-   "320532785": {
+   "198734398": {
     "knownPlanets": [],
     "tois": []
    },
@@ -561030,40 +564119,6 @@
    "267384853": {
     "knownPlanets": [],
     "tois": []
-   },
-   "393546540": {
-    "knownPlanets": [
-     {
-      "name": "TOI-5696 b",
-      "periodDays": 32.43016,
-      "epochBtjd": 2537.50485,
-      "radiusEarth": 2.59,
-      "facility": "Transiting Exoplanet Survey Satellite (TESS)"
-     }
-    ],
-    "tois": [
-     {
-      "toi": "5696.01",
-      "disposition": "PC",
-      "periodDays": 1637.265104,
-      "epochBtjd": 925.86542,
-      "radiusEarth": 3.16626
-     },
-     {
-      "toi": "5696.02",
-      "disposition": "CP",
-      "periodDays": 32.429738,
-      "epochBtjd": 3250.96454,
-      "radiusEarth": 2.6538
-     },
-     {
-      "toi": "5696.03",
-      "disposition": "PC",
-      "periodDays": null,
-      "epochBtjd": 3284.71406,
-      "radiusEarth": 4.8522374
-     }
-    ]
    },
    "281573441": {
     "knownPlanets": [],
@@ -561148,10 +564203,6 @@
     "tois": []
    },
    "77959676": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "95607635": {
     "knownPlanets": [],
     "tois": []
    },
@@ -561280,6 +564331,10 @@
     "tois": []
    },
    "339682134": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "297262828": {
     "knownPlanets": [],
     "tois": []
    },
@@ -561542,10 +564597,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "446269145": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "69087249": {
     "knownPlanets": [],
     "tois": []
@@ -561613,6 +564664,10 @@
     "tois": []
    },
    "15230595": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "2046001679": {
     "knownPlanets": [],
     "tois": []
    },
@@ -561868,10 +564923,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "85379632": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "26826078": {
     "knownPlanets": [
      {
@@ -561965,6 +565016,10 @@
     "tois": []
    },
    "186363153": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "66805620": {
     "knownPlanets": [],
     "tois": []
    },
@@ -562426,10 +565481,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "154935473": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "228312983": {
     "knownPlanets": [],
     "tois": []
@@ -562437,18 +565488,6 @@
    "257511806": {
     "knownPlanets": [],
     "tois": []
-   },
-   "122613513": {
-    "knownPlanets": [],
-    "tois": [
-     {
-      "toi": "279.01",
-      "disposition": "PC",
-      "periodDays": 11.4707838,
-      "epochBtjd": 2168.42976,
-      "radiusEarth": 1.86599
-     }
-    ]
    },
    "248953359": {
     "knownPlanets": [],
@@ -562519,10 +565558,6 @@
     "tois": []
    },
    "85406039": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "371708452": {
     "knownPlanets": [],
     "tois": []
    },
@@ -562655,10 +565690,6 @@
     ]
    },
    "59678852": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "355579985": {
     "knownPlanets": [],
     "tois": []
    },
@@ -562855,10 +565886,6 @@
     "tois": []
    },
    "116896360": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "387758786": {
     "knownPlanets": [],
     "tois": []
    },
@@ -563363,10 +566390,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "146837807": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "138136997": {
     "knownPlanets": [],
     "tois": []
@@ -563384,10 +566407,6 @@
     "tois": []
    },
    "269832734": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "445800588": {
     "knownPlanets": [],
     "tois": []
    },
@@ -563706,10 +566725,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "101449929": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "206707639": {
     "knownPlanets": [],
     "tois": []
@@ -563743,6 +566758,10 @@
     "tois": []
    },
    "293222158": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "320074125": {
     "knownPlanets": [],
     "tois": []
    },
@@ -564286,10 +567305,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "336891721": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "292369869": {
     "knownPlanets": [],
     "tois": []
@@ -564615,14 +567630,6 @@
     "tois": []
    },
    "233012015": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "298290683": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "233509325": {
     "knownPlanets": [],
     "tois": []
    },
@@ -565001,10 +568008,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "411128851": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "201391310": {
     "knownPlanets": [],
     "tois": []
@@ -565309,10 +568312,6 @@
      }
     ]
    },
-   "334207648": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "105884084": {
     "knownPlanets": [],
     "tois": []
@@ -565533,6 +568532,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "355151843": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "205670072": {
     "knownPlanets": [],
     "tois": []
@@ -565718,6 +568721,10 @@
     "tois": []
    },
    "277660038": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "259559617": {
     "knownPlanets": [],
     "tois": []
    },
@@ -566503,10 +569510,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "335682966": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "363023423": {
     "knownPlanets": [],
     "tois": []
@@ -566552,10 +569555,6 @@
     "tois": []
    },
    "169286118": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "188818659": {
     "knownPlanets": [],
     "tois": []
    },
@@ -567039,10 +570038,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "237301234": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "376796426": {
     "knownPlanets": [],
     "tois": []
@@ -567080,10 +570075,6 @@
     "tois": []
    },
    "148895152": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "290188396": {
     "knownPlanets": [],
     "tois": []
    },
@@ -569249,10 +572240,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "284296366": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "99867825": {
     "knownPlanets": [],
     "tois": []
@@ -569881,10 +572868,6 @@
     "tois": []
    },
    "14451884": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "416525826": {
     "knownPlanets": [],
     "tois": []
    },
@@ -571111,10 +574094,6 @@
      }
     ]
    },
-   "388198210": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "316037441": {
     "knownPlanets": [],
     "tois": []
@@ -571320,10 +574299,6 @@
     "tois": []
    },
    "321287452": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "422450337": {
     "knownPlanets": [],
     "tois": []
    },
@@ -571750,10 +574725,6 @@
     "tois": []
    },
    "387168851": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "320502459": {
     "knownPlanets": [],
     "tois": []
    },
@@ -572973,10 +575944,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "219815508": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "420295024": {
     "knownPlanets": [],
     "tois": []
@@ -573432,10 +576399,6 @@
     "tois": []
    },
    "323659942": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "229775402": {
     "knownPlanets": [],
     "tois": []
    },
@@ -574705,10 +577668,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "229669447": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "333719441": {
     "knownPlanets": [],
     "tois": []
@@ -574718,10 +577677,6 @@
     "tois": []
    },
    "353629022": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "359497566": {
     "knownPlanets": [],
     "tois": []
    },
@@ -575716,6 +578671,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "140608684": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "326205437": {
     "knownPlanets": [],
     "tois": []
@@ -575855,6 +578814,10 @@
     "tois": []
    },
    "221161442": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "198363235": {
     "knownPlanets": [],
     "tois": []
    },
@@ -576151,14 +579114,6 @@
     "tois": []
    },
    "361224746": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "55745991": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "229647419": {
     "knownPlanets": [],
     "tois": []
    },
@@ -580109,6 +583064,10 @@
     "knownPlanets": [],
     "tois": []
    },
+   "370112123": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "81518566": {
     "knownPlanets": [],
     "tois": []
@@ -581098,10 +584057,6 @@
     "tois": []
    },
    "426063301": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "279216761": {
     "knownPlanets": [],
     "tois": []
    },
@@ -582136,11 +585091,19 @@
     "knownPlanets": [],
     "tois": []
    },
+   "233197207": {
+    "knownPlanets": [],
+    "tois": []
+   },
    "248391904": {
     "knownPlanets": [],
     "tois": []
    },
    "290651706": {
+    "knownPlanets": [],
+    "tois": []
+   },
+   "1271039046": {
     "knownPlanets": [],
     "tois": []
    },
@@ -585752,10 +588715,6 @@
     "tois": []
    },
    "293844801": {
-    "knownPlanets": [],
-    "tois": []
-   },
-   "231796489": {
     "knownPlanets": [],
     "tois": []
    },
@@ -590670,10 +593629,6 @@
     "knownPlanets": [],
     "tois": []
    },
-   "232615300": {
-    "knownPlanets": [],
-    "tois": []
-   },
    "312944851": {
     "knownPlanets": [],
     "tois": []
@@ -593093,6 +596048,18 @@
    "231123940": {
     "knownPlanets": [],
     "tois": []
+   },
+   "229944666": {
+    "knownPlanets": [],
+    "tois": [
+     {
+      "toi": "1464.01",
+      "disposition": "PC",
+      "periodDays": 11.3125266,
+      "epochBtjd": 2643.72442,
+      "radiusEarth": 2.686447
+     }
+    ]
    },
    "64447844": {
     "knownPlanets": [],
