@@ -2005,3 +2005,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Befund zum Rang:** Der Rang im Dashboard ist eine Arbeitsreihenfolge (`candidate_rank_key`: Fehlalarm, Nachbeobachtung,
   VVT, bereit, HZ/violett, Farbe, dann Evidenz), kein reiner Evidenz-Rang. Deshalb kann ein Kandidat mit höherer Evidenz
   im Rang fallen (z. B. Violett → Orange).
+
+## 2026-12-29 · Messlauf der Validierungen: Zeitbudget je Stern
+
+- **Befund:** Der Messlauf nach #149 (alle Kandidaten brauchen die neue Formmessung) überschritt in den ersten zwei von
+  zwölf Jobs die Job-Grenze von 130 min und wurde abgebrochen, ohne Ergebnis zu schreiben. Ursache: `validation_checks run`
+  prüfte das Zeitbudget nur alle 150 Sterne (ein MAST-Inventarblock); ein voller Block mit Downloads dauert länger als
+  der verbleibende Puffer.
+- **Umsetzung:** Budget nach jedem Stern prüfen; ein Job hört rechtzeitig auf, schreibt seine Teilergebnisse, der Rest
+  folgt im nächsten Lauf. Standard im Workflow 100 → 85 min.
+- **Tests:** `main/tests/test_validation_budget.py` (Abbruch mitten im Block, Teilergebnisse geschrieben);
+  Validierung/Morphologie 16/16.
