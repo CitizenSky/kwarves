@@ -2016,3 +2016,18 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   folgt im nächsten Lauf. Standard im Workflow 100 → 85 min.
 - **Tests:** `main/tests/test_validation_budget.py` (Abbruch mitten im Block, Teilergebnisse geschrieben);
   Validierung/Morphologie 16/16.
+## 2026-12-29 · Matrix-Aufbau: Index für abgeschlossene Analyse-Läufe
+
+- **Auftrag Koni:** Schritt 2 des Delta-Verfahrens (Matrix- und Dashboard-Aufbau).
+- **Befund (Messung, nur lesend):** `merge_candidate_analyses.load_sources` las bei jedem Aufbau 350.244 JSON-Dateien von der
+  externen Platte (29 min, davon 19 min Lesen und 8 min Verzeichnissuche). Sie wird pro Etappe sechsmal aufgerufen
+  (Matrix und Dashboard je dreimal). Die Dateien stammen vor allem aus 38 Gaia-Astrometrie-Läufen (267.050), 11
+  Neubewertungen (68.272) und 43 Gaia-Begleiter-Läufen (23.001); pro Stern zählt nur das neueste Ergebnis.
+- **Umsetzung:** Für jeden abgeschlossenen Lauf (`complete.json` bzw. `published.json`) ein Index mit Datei, Stern und
+  Zeitstempel (`~/astro_projects/cache/matrix_sources`, gültig solange Abschlussdatei und Zahl der Sternordner gleich
+  sind). Die Auswahl „neuestes gewinnt“ läuft in derselben Reihenfolge über den Index; gelesen werden nur die Gewinner.
+  `KWARVES_SOURCE_CACHE_OFF=1` schaltet auf den alten Weg.
+- **Nachweis:** Echte Daten, alter Weg gegen Index: 9.957 Sterne, **0 Abweichungen**. Dauer bei parallel laufender
+  Etappe 75 min gegen 13 min. Tests `main/tests/test_source_cache.py` (3, inkl. gleicher Zeitstempel und geänderter
+  Läufe); `test_analysis_integration` 22/22.
+- **Weiter möglich:** alte Gaia-Läufe aufräumen (wachsen um ≈ 10.000 Dateien je Etappe), restliche 13 min genauer messen.
