@@ -215,6 +215,20 @@ Dieselben Signale wie die Evidenzwert-Validierung. Ergebnis: `results/morphology
 - Hinweis: FAILED gibt heute wie NOT_VALIDATED 0 Punkte; der Gewinn kommt allein aus PASS. Ein Abzug für FAILED würde
   stärker trennen, ist aber eine Regeländerung (gewichtete Neuberechnung, eigener vorab festgelegter Lauf).
 
+## Sternparameter aus Gaia DR3 für die Morphologie-Prüfung (vorab festgelegt am 2026-12-31, vor dem Lauf)
+
+Zweck: Das Dauermerkmal der Morphologie-Prüfung hängt am Sternradius. Ein echter Planet (TIC 243014114) fiel durch,
+vermutlich wegen eines ungenauen TIC-Radius. Prüfung, ob Gaia-DR3-Parameter die Prüfung verbessern.
+
+- **Quelle:** `gaiadr3.astrophysical_parameters` über die Gaia-DR3-ID der Survey-Zielliste: `radius_flame`, sonst
+  `radius_gspphot`; `mass_flame`, wenn vorhanden, sonst die TIC-Masse.
+- **Rechnung:** Die gespeicherten Formmessungen der Morphologie-Prüfung (`results/morphology_2026-12-29`) werden mit den
+  Gaia-Parametern neu eingestuft (dieselben Regeln, nur andere Sternparameter). Fehlt ein Gaia-Radius, gilt der TIC-Wert.
+- **Kriterium** (Test + Bestätigung): mit Gaia-Parametern (1) höchstens so viele Planeten FAILED wie mit TIC (1),
+  (2) mindestens so viele Doppelsterne FAILED wie mit TIC (7) und (3) AUC des vollständigen Werts mindestens 0,898.
+  Alle drei erfüllt → Gaia-Radius ersetzt den TIC-Radius in der Produktion (mit Freigabe).
+- **Zusätzlich berichtet:** Anteil der Kandidaten, deren TIC-Radius um mehr als 20 % vom Gaia-Radius abweicht.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je
