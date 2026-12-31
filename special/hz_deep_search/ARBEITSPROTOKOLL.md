@@ -2096,3 +2096,6 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   0,973 gegenüber 0,773), Kalibrierungsfehler 0,019. Kontrolle: fehlende Sternparameter in der TOI-Tabelle hängen am
   Urteil (Radius fehlt bei 109 Fehlalarmen, 9 Planeten); ohne Sternparameter weiter AUC 0,941. Unabhängige Prüfung am
   eigenen Benchmark vorab festgelegt (`special/ml_vetting/README.md`). Produktion unverändert.
+- **Unabhängige Prüfung 31.12. (eigener Benchmark, 56 Signale): nicht bestätigt.** AUC Modell 0,902 gegenüber heute
+  0,840, aber 2 echte Planeten deutlich zu niedrig (heute 1). Keine Einführung; nächster Schritt: breitere
+  Trainingsdaten, Kombination beider Verfahren, vorausschauende Prüfung an neu beurteilten TOIs.

@@ -71,3 +71,18 @@ dürfen in der Produktion aber nicht genutzt werden.
   vorkommen, werden ausgeschlossen.
 - **Kriterium:** AUC des Modells auf diesen Signalen höher als die des heutigen vollständigen Werts auf denselben
   Signalen, und höchstens so viele echte Planeten unter 0,5 wie heute unter 60 Punkten.
+
+### Ergebnis unabhängige Prüfung (2026-12-31): nicht bestätigt
+
+`results/benchmark_test_2026-12-31/evaluation.json`. 56 Signale (34 Planeten, 16 Doppelsterne, 5 aktive, 1 Kontrollstern;
+Sterne aus dem ML-Entwicklungsdatensatz ausgeschlossen).
+
+- AUC Modell **0,902** gegenüber heutigem Wert **0,840** (Kriterium 1 erfüllt).
+- Echte Planeten unter 0,5: **2** gegenüber 1 unter 60 Punkten heute (Kriterium 2 **nicht** erfüllt): TIC 34085383
+  (3,5 d; Modell 0,31, heute 90) und TIC 52368076 (4,7 d; 0,31, heute 87). Umgekehrt TIC 279741379 (35,6 d): Modell
+  0,95, heute 58.
+- Mittelwerte je Klasse: Modell Planeten 0,87 / Doppelsterne 0,34 / aktive 0,19; heute 81 / 71 / 54 Punkte.
+- **Urteil: keine Einführung.** Beide Verfahren machen unterschiedliche Fehler.
+- **Nächster Schritt (neu vorab festzulegen):** Training um K-Zwerg-typische Fehlalarme erweitern (Doppelstern- und
+  Variablenkataloge), Kombination aus heutigem Wert und Modell testen, Prüfung vorausschauend an TOIs, die nach dem
+  2026-12-31 ein TFOPWG-Urteil erhalten.
