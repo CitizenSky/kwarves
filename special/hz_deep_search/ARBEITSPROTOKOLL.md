@@ -2064,3 +2064,8 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Neue Survey-Kandidaten:** 55 + 38 + 46 in drei Etappen (zweiter Survey-Durchgang mit Regel C).
 - **Größte verbleibende Posten:** Neubewertungsstufen (54–68 min, darin Matrix- und Dashboard-Aufbau sowie
   Einzeltransit-Suche) und die Gaia-Begleiterprüfung (13–45 min).
+- **Nachtrag 31.12.:** Die Veröffentlichung der zehn Messteile enthielt keine Formmessung: `validation_checks.star_parameters`
+  liest die Survey-Zielliste mit `pandas`, das in der GitHub-Umgebung (`requirements-quality.txt`) fehlte; jede
+  Formmessung brach mit „No module named 'pandas'“ ab, die alten Messungen blieben stehen (keine Bewertung geändert).
+  Korrektur: `pandas==3.0.1` in `requirements-quality.txt` (keine Änderung an `validation_checks.py`, kein neuer Hash);
+  danach den Messlauf neu starten.
