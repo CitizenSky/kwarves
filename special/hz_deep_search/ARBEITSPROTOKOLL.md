@@ -2080,3 +2080,22 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Ergebnis:** keine Einstufung geändert, AUC 0,898 unverändert; TIC- und Gaia-Radius weichen nur bei 95 von 7.506
   Kandidaten (1,3 %) um mehr als 20 % ab. Der fälschlich ausgeschlossene Planet K2-174 b liegt nicht am Radius.
   **Keine Umstellung der Produktion.** Nächster Ansatz: Unsicherheit des Trapezfits beim Dauermerkmal.
+
+## 2026-12-31 · ML-Vetting: TOI-Referenzdatensatz und Vorab-Festlegung
+
+- **Auftrag Koni:** maschinelles Lernen einsetzen; mit dem Referenzdatensatz aus den TOIs beginnen.
+- **Daten:** ExoFOP-TOI-Liste (Stand 2026-12-31) mit TFOPWG-Urteilen: 2.858 gelabelte Signale (1.420 Planeten,
+  1.438 Fehlalarme), fest nach Stern in Entwicklung / Test / Bestätigung (60 / 20 / 20). 19.767 Lichtkurven von AWS,
+  0 Fehler. Merkmale mit dem Produktionscode (`special/ml_vetting/extract_features.py`).
+- **Vorab festgelegt** (`special/ml_vetting/README.md`): logistische Regression und Gradient Boosting, nur auf
+  Entwicklungsdaten trainiert und kalibriert; Einführung nur bei AUC ≥ heutiger Wert + 0,03 auf Test + Bestätigung,
+  K-Zwerg-Teil nicht schlechter, Kalibrierungsfehler ≤ 0,05.
+- **Beobachtung:** Morphologie-Prüfung schließt heiße Jupiter mit sehr starkem Signal wegen fester Sekundär-SNR-Schwelle
+  aus; Tiefenverhältnis wäre besser (vorgemerkt).
+- **Ergebnis 31.12.:** Gradient Boosting AUC 0,953 gegenüber heutigem Evidenzwert 0,729 (Test + Bestätigung; K-Zwerge
+  0,973 gegenüber 0,773), Kalibrierungsfehler 0,019. Kontrolle: fehlende Sternparameter in der TOI-Tabelle hängen am
+  Urteil (Radius fehlt bei 109 Fehlalarmen, 9 Planeten); ohne Sternparameter weiter AUC 0,941. Unabhängige Prüfung am
+  eigenen Benchmark vorab festgelegt (`special/ml_vetting/README.md`). Produktion unverändert.
+- **Unabhängige Prüfung 31.12. (eigener Benchmark, 56 Signale): nicht bestätigt.** AUC Modell 0,902 gegenüber heute
+  0,840, aber 2 echte Planeten deutlich zu niedrig (heute 1). Keine Einführung; nächster Schritt: breitere
+  Trainingsdaten, Kombination beider Verfahren, vorausschauende Prüfung an neu beurteilten TOIs.

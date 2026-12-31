@@ -1,0 +1,41 @@
+{
+ "signals": 56,
+ "planets": 34,
+ "classes": {
+  "PLANET": 34,
+  "EB": 16,
+  "ACTIVE": 5,
+  "CONTROL": 1
+ },
+ "aucModel": 0.9024,
+ "aucToday": 0.8402,
+ "planetsBelow05": 2,
+ "planetsBelow60Today": 1,
+ "perClass": {
+  "PLANET": {
+   "n": 34,
+   "meanModel": 0.865,
+   "meanToday": 80.9
+  },
+  "EB": {
+   "n": 16,
+   "meanModel": 0.339,
+   "meanToday": 70.5
+  },
+  "ACTIVE": {
+   "n": 5,
+   "meanModel": 0.185,
+   "meanToday": 54.4
+  },
+  "CONTROL": {
+   "n": 1,
+   "meanModel": 0.244,
+   "meanToday": 52.0
+  }
+ },
+ "criteria": {
+  "aucHigher": true,
+  "planetsNotMoreLost": false
+ },
+ "verdict": "NICHT BESTÄTIGT"
+}
