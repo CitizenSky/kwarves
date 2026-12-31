@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "generated": "2026-12-31T17:39:53+00:00",
+ "generated": "2026-12-31T23:21:12+00:00",
  "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
- "selected": 330,
+ "selected": 383,
  "errors": [],
  "deferred": 0,
  "assessments": {
@@ -897,6 +897,93 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "11750259": {
+   "tic": 11750259,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:40+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.761776,
+    "epoch": 1518.376451,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    8,
+    34,
+    35
+   ],
+   "evidenceScore": 45.0,
+   "localSignalScore": 80,
+   "scoreComponents": {
+    "signal": 17,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 45.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7602318594594595,
+   "epoch": 1518.2940830357368,
+   "duration": 0.11897600000000001,
+   "depth": 0.00027439140949707066,
+   "diagnosticSnr": 8.836663794652344,
+   "coveredEvents": 74,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000011750259-s0008_tess_v1_lc.fits",
+     "sector": 8,
+     "provider": "TESS-SPOC",
+     "sha256": "de4db0d53a379b6361b667eee32e1507690d581e07d12acaf529325816e458bd"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000011750259-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "aff2287069b7c3c4d86dbdea5c2ee293f14ccf8a01a121786a95570e37db9e66"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000011750259-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "8aafb64062629eab64faa7025ae484716976aa13548b6785e6bf2909bbc2f73f"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "14165625": {
    "tic": 14165625,
    "status": "COMPLETE",
@@ -1584,6 +1671,114 @@
      "sector": 84,
      "provider": "TESS-SPOC",
      "sha256": "27982884dc03cf3084fda8ef48293833c88114cb47b36c953159367280923403"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "22200696": {
+   "tic": 22200696,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:26+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.895795,
+    "epoch": 2010.819069,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    26,
+    40,
+    52,
+    53,
+    79,
+    80
+   ],
+   "evidenceScore": 59.8,
+   "localSignalScore": 83,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 49.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.8957949999999999,
+   "epoch": 2010.818300777131,
+   "duration": 0.1308736,
+   "depth": 0.00025392226042090225,
+   "diagnosticSnr": 15.142611824363078,
+   "coveredEvents": 122,
+   "detectedEvents": 18,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2020160202036-s0026-0000000022200696-0188-s_lc.fits",
+     "sector": 26,
+     "provider": "SPOC",
+     "sha256": "3424746093be4929a8ecef03774f75312b0d824daa5fbbd654162368ed52fd5e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000022200696-s0040_tess_v1_lc.fits",
+     "sector": 40,
+     "provider": "TESS-SPOC",
+     "sha256": "306767d6b3bdc545075f255a5d21f320fb474f18a37ba21766e562b8dc5f67ff"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000022200696-s0052_tess_v1_lc.fits",
+     "sector": 52,
+     "provider": "TESS-SPOC",
+     "sha256": "6bcae1f1651733f588ad5a9a2af6273383e855140e6686d16812fdc247a14e81"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000022200696-s0053_tess_v1_lc.fits",
+     "sector": 53,
+     "provider": "TESS-SPOC",
+     "sha256": "0666363d0b3b0d6c392283d767123bcb2c88c9ea59277a0fc9b2199db9195192"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000022200696-s0079_tess_v1_lc.fits",
+     "sector": 79,
+     "provider": "TESS-SPOC",
+     "sha256": "d9c2f4cc6113c4ef38080a440a9f6ec00db70681d110a5f24c252f1445b5c2ef"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000022200696-s0080_tess_v1_lc.fits",
+     "sector": 80,
+     "provider": "TESS-SPOC",
+     "sha256": "9badaefcae2ab89bf7171b14210efb8e754a32f2f9c45a860574c66bcdba1cb1"
     }
    ],
    "productErrors": [],
@@ -4366,6 +4561,108 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "45777724": {
+   "tic": 45777724,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:22+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 14.615732,
+    "epoch": 1547.640121,
+    "duration": 0.252
+   },
+   "availableSectors": [
+    9,
+    35,
+    36,
+    62,
+    63
+   ],
+   "evidenceScore": 31.2,
+   "localSignalScore": 52,
+   "scoreComponents": {
+    "signal": 12,
+    "repeated_events": 3,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 31.2,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 14.615732,
+   "epoch": 1547.640121,
+   "duration": 0.252,
+   "depth": 0.00961485116043057,
+   "diagnosticSnr": 6.138456683131,
+   "coveredEvents": 8,
+   "detectedEvents": 1,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000045777724-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "4f5e88c9f761ded908e259d67b64f3f0b91d3638f8066c786320edf9dbf4c87b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000045777724-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "c1b433782f87d1d7edd030fd73b5ed4e5a829077d5bdf195574cfc62f6c53a87"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000045777724-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "3a010a21b83b568ec22a738bcc20e8b260cfd53cf1c0095ee2d0ba2c0a20a617"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000045777724-s0062_tess_v1_lc.fits",
+     "sector": 62,
+     "provider": "TESS-SPOC",
+     "sha256": "fb3b58725118d3651b9a03d3c7e0ce6435d894bcee4c458f1c08861e1b7862df"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000045777724-s0063_tess_v1_lc.fits",
+     "sector": 63,
+     "provider": "TESS-SPOC",
+     "sha256": "f5feb5ec0e48273ea7303241b40e409c2e1d105ca6a80941c4a94fc254f9c6c5"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "47055436": {
    "tic": 47055436,
    "status": "COMPLETE",
@@ -4445,6 +4742,107 @@
      "sector": 62,
      "provider": "TESS-SPOC",
      "sha256": "0cf87fed2d76c60a6c5bb4d3d2c5a54f5724fbd2f321402cd0b1a4d935eb96b5"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "47427430": {
+   "tic": 47427430,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:18+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.238953,
+    "epoch": 1545.492622,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    9,
+    45,
+    46,
+    62,
+    72
+   ],
+   "evidenceScore": 46.2,
+   "localSignalScore": 82,
+   "scoreComponents": {
+    "signal": 19,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 46.2,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 1.2335292187771345,
+   "epoch": 1545.6416280326273,
+   "duration": 0.1799512,
+   "depth": 0.00017813407514563395,
+   "diagnosticSnr": 9.848883091359058,
+   "coveredEvents": 80,
+   "detectedEvents": 5,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000047427430-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "65bbba2251ac97a3cf0d68680d71e134a083786342e2051c548805759e683eff"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000047427430-s0045_tess_v1_lc.fits",
+     "sector": 45,
+     "provider": "TESS-SPOC",
+     "sha256": "5d9475c73b1ee0cc0bde2562b046e0689aab7c6e2183593bfd7ecb133f5a768e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000047427430-s0046_tess_v1_lc.fits",
+     "sector": 46,
+     "provider": "TESS-SPOC",
+     "sha256": "30d68059428d1bb567c8fb65177d8fa3d9ddfaba3356ef3919575affb8806795"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000047427430-s0062_tess_v1_lc.fits",
+     "sector": 62,
+     "provider": "TESS-SPOC",
+     "sha256": "627c9016b052baf7c3740d30ef09ef566ba998b7ce07e5b21116e7487e0148f3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000047427430-s0072_tess_v1_lc.fits",
+     "sector": 72,
+     "provider": "TESS-SPOC",
+     "sha256": "43a87498b58b52431c70feea5c303784721fb644fd027658f95d082c0e621d62"
     }
    ],
    "productErrors": [],
@@ -4959,6 +5357,141 @@
    ],
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "52308707": {
+   "tic": 52308707,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:17:56+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.181948,
+    "epoch": 1326.233313,
+    "duration": 0.06656
+   },
+   "availableSectors": [
+    1,
+    2,
+    28,
+    29,
+    68,
+    69,
+    95,
+    96
+   ],
+   "evidenceScore": 51.6,
+   "localSignalScore": 86,
+   "scoreComponents": {
+    "signal": 16,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 51.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "FFI_PRODUCTS"
+   ],
+   "period": 1.181948,
+   "epoch": 1326.233313,
+   "duration": 0.06656,
+   "depth": 0.0002480419748076544,
+   "diagnosticSnr": 8.212335175881439,
+   "coveredEvents": 150,
+   "detectedEvents": 5,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2018206045859-s0001-0000000052308707-0120-s_lc.fits",
+     "sector": 1,
+     "provider": "SPOC",
+     "sha256": "08d2333f3a5cd937f4d37253fadfce632430bbdd5bb46c0aa2210b2f429cbd0f"
+    },
+    {
+     "product": "tess2018234235059-s0002-0000000052308707-0121-s_lc.fits",
+     "sector": 2,
+     "provider": "SPOC",
+     "sha256": "8cc062b72bf114e2bbf51d28e81f586002977087bbc81678a3879a019295ccd2"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000052308707-s0028_tess_v1_lc.fits",
+     "sector": 28,
+     "provider": "TESS-SPOC",
+     "sha256": "5afa43fff293f84bb40349a49623720914208f6dccbe217f8e60ce7c91dd4a92"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000052308707-s0029_tess_v1_lc.fits",
+     "sector": 29,
+     "provider": "TESS-SPOC",
+     "sha256": "4650705dd7e36df526201d9648d71ed936ee4e4d1638f1d98501f45e017bba8a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000052308707-s0068_tess_v1_lc.fits",
+     "sector": 68,
+     "provider": "TESS-SPOC",
+     "sha256": "cecc4fb249e03c8b7b257e25fcd245e42a360073a5364256aa34b8216fbb4082"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000052308707-s0069_tess_v1_lc.fits",
+     "sector": 69,
+     "provider": "TESS-SPOC",
+     "sha256": "1401118b1d1144afa35d3da508e1ebb04088f7c67951d4d9cbe631dfc83505aa"
+    },
+    {
+     "product": "tess2025206162959-s0095-0000000052308707-0292-s_lc.fits",
+     "sector": 95,
+     "provider": "SPOC",
+     "sha256": "8f4a5f3033030e347dcb287ed95da1794d041fdde599b4724090da02e343997b"
+    },
+    {
+     "product": "tess2025232030459-s0096-0000000052308707-0293-s_lc.fits",
+     "sector": 96,
+     "provider": "SPOC",
+     "sha256": "3e027686814a2222aa0f76508b86b36b1aa658d597284f8dc65032bd804dc0f4"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "55989757": {
+   "tic": 55989757,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:08:54+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.911796,
+    "epoch": 1518.440403,
+    "duration": 0.12584
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
   },
   "57299130": {
    "tic": 57299130,
@@ -5738,6 +6271,93 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "79023088": {
+   "tic": 79023088,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:17:03+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.93721,
+    "epoch": 1325.641075,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    1,
+    27,
+    67
+   ],
+   "evidenceScore": 59.8,
+   "localSignalScore": 83,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 49.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.9411721360689654,
+   "epoch": 1325.472049366126,
+   "duration": 0.1472328,
+   "depth": 0.0009422687453266783,
+   "diagnosticSnr": 31.83417808338223,
+   "coveredEvents": 68,
+   "detectedEvents": 55,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000079023088-s0001_tess_v1_lc.fits",
+     "sector": 1,
+     "provider": "TESS-SPOC",
+     "sha256": "c026e24976617c4dcc2c458f6c759af9dde75ef837af4dfcb79d2344c9d9d543"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000079023088-s0027_tess_v1_lc.fits",
+     "sector": 27,
+     "provider": "TESS-SPOC",
+     "sha256": "6928ad250621f8cda5996a8d3b031cf87798bf3875724fce3dc03a28490b5803"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000079023088-s0067_tess_v1_lc.fits",
+     "sector": 67,
+     "provider": "TESS-SPOC",
+     "sha256": "f4d9b3a3ffa22ccd6f0ccd84984d7c6348ba13b8c0f7d8fd8a00255c44009575"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "79748331": {
    "tic": 79748331,
    "status": "COMPLETE",
@@ -6025,6 +6645,85 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "88418711": {
+   "tic": 88418711,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:10:33+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.565792,
+    "epoch": 3775.81338,
+    "duration": 0.0832
+   },
+   "availableSectors": [
+    91,
+    92
+   ],
+   "evidenceScore": 47.4,
+   "localSignalScore": 79,
+   "scoreComponents": {
+    "signal": 19,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 47.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW"
+   ],
+   "period": 0.565792,
+   "epoch": 3775.81338,
+   "duration": 0.0832,
+   "depth": 0.00017206342422548462,
+   "diagnosticSnr": 9.93432968870212,
+   "coveredEvents": 69,
+   "detectedEvents": 6,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2025099153000-s0091-0000000088418711-0288-s_lc.fits",
+     "sector": 91,
+     "provider": "SPOC",
+     "sha256": "89837428f07c5bf5eb9df842df1165304b0275e0aab2bb681e2bbe19d00dc6ee"
+    },
+    {
+     "product": "tess2025127075000-s0092-0000000088418711-0289-s_lc.fits",
+     "sector": 92,
+     "provider": "SPOC",
+     "sha256": "31a934c410e2d022fc55242f723130add88f02b395df01c90c6cabba25f80b89"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "90935995": {
    "tic": 90935995,
    "status": "COMPLETE",
@@ -6288,6 +6987,21 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "91741319": {
+   "tic": 91741319,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:11:25+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.576745,
+    "epoch": 2500.94659,
+    "duration": 0.064
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
+  },
   "92988221": {
    "tic": 92988221,
    "status": "COMPLETE",
@@ -6383,6 +7097,85 @@
      "sector": 108,
      "provider": "SPOC",
      "sha256": "39266651f2683a7a94a116a4b0329c6c46ebcd21ea057c1b278fa3fc1065e357"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "95599660": {
+   "tic": 95599660,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:10:31+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.713857,
+    "epoch": 1492.296217,
+    "duration": 0.10296
+   },
+   "availableSectors": [
+    7,
+    34
+   ],
+   "evidenceScore": 48.0,
+   "localSignalScore": 85,
+   "scoreComponents": {
+    "signal": 15,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 48.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7149953125135134,
+   "epoch": 1491.8085300634923,
+   "duration": 0.10707839999999999,
+   "depth": 0.0002991010967489496,
+   "diagnosticSnr": 7.880556841691655,
+   "coveredEvents": 63,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000095599660-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "9f87e669bdeffbac365c0164e88f625dcd9523b03d5e796e72d8b6fd51e15c6b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000095599660-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "66f0108e7de70eb0adfb5f4691bb6a4c92fa442a7ae86bf3c770e58286c6eeda"
     }
    ],
    "productErrors": [],
@@ -7187,6 +7980,186 @@
      "sector": 86,
      "provider": "SPOC",
      "sha256": "d7c1b71518202e0b56e27cb92c4bdc6630b7e640fba06f0616f5385f7eaf909d"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "107011251": {
+   "tic": 107011251,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:16:33+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.947879,
+    "epoch": 1545.058194,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    9,
+    10,
+    36,
+    63
+   ],
+   "evidenceScore": 44.4,
+   "localSignalScore": 74,
+   "scoreComponents": {
+    "signal": 14,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 44.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.947879,
+   "epoch": 1545.058194,
+   "duration": 0.088,
+   "depth": 0.00020903486586432355,
+   "diagnosticSnr": 7.287945673156949,
+   "coveredEvents": 89,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000107011251-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "ed3eba257cfc469d12b23cc15fbe0276fe580a3b095b158c3e2a90154d701fe4"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000107011251-s0010_tess_v1_lc.fits",
+     "sector": 10,
+     "provider": "TESS-SPOC",
+     "sha256": "f97aacf781a32b8d1c55a7c47f111f98b954f97b75deac0daf447b721929b9b0"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000107011251-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "2e34e82b6c9e1bfae987b538bd3a0dedd168d41f7395ca06e4aaa90c33718acc"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000107011251-s0063_tess_v1_lc.fits",
+     "sector": 63,
+     "provider": "TESS-SPOC",
+     "sha256": "a023fa948c8a20f73f77f6ef35aef8e9f37805fa6c0c3217329420a002376f40"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "115010803": {
+   "tic": 115010803,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:11:25+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.505364,
+    "epoch": 1930.140508,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    23,
+    46,
+    50
+   ],
+   "evidenceScore": 57.4,
+   "localSignalScore": 79,
+   "scoreComponents": {
+    "signal": 26,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 47.4,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW"
+   ],
+   "period": 0.505364,
+   "epoch": 1930.140508,
+   "duration": 0.088,
+   "depth": 0.00039826627714784155,
+   "diagnosticSnr": 13.179841495267619,
+   "coveredEvents": 113,
+   "detectedEvents": 9,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2020078014623-s0023-0000000115010803-0177-s_lc.fits",
+     "sector": 23,
+     "provider": "SPOC",
+     "sha256": "9c87cd777cb7b10c68a687bb237e43f02f16011f4e76bf2634347aa3cff37976"
+    },
+    {
+     "product": "tess2021336043614-s0046-0000000115010803-0217-s_lc.fits",
+     "sector": 46,
+     "provider": "SPOC",
+     "sha256": "d6be90971724b27fc408310c33e1b2a705c4bfe3cdcc52c434a63aa0a03c873d"
+    },
+    {
+     "product": "tess2022085151738-s0050-0000000115010803-0222-s_lc.fits",
+     "sector": 50,
+     "provider": "SPOC",
+     "sha256": "7e79310439658f573113698e2a4cfd58b788b33ac7d22072f5275598f2f6468b"
     }
    ],
    "productErrors": [],
@@ -8319,6 +9292,36 @@
    ],
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "127912530": {
+   "tic": 127912530,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:09:17+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.707548,
+    "epoch": 3775.914799,
+    "duration": 0.064
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
+  },
+  "130255614": {
+   "tic": 130255614,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:11:39+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.087007,
+    "epoch": 1843.488433,
+    "duration": 0.12584
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
   },
   "132451514": {
    "tic": 132451514,
@@ -10291,6 +11294,99 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "148095486": {
+   "tic": 148095486,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:28+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.017678,
+    "epoch": 1468.734016,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    6,
+    7,
+    33,
+    34
+   ],
+   "evidenceScore": 62.8,
+   "localSignalScore": 88,
+   "scoreComponents": {
+    "signal": 28,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 52.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 1.0191458048076922,
+   "epoch": 1468.656738780764,
+   "duration": 0.1472328,
+   "depth": 0.0005072001214009511,
+   "diagnosticSnr": 14.444345702739215,
+   "coveredEvents": 88,
+   "detectedEvents": 7,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000148095486-s0006_tess_v1_lc.fits",
+     "sector": 6,
+     "provider": "TESS-SPOC",
+     "sha256": "fcd7baee47c67e708aa259db209a3d5b4ab1f4afce29190305e1d5c14a28fb36"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000148095486-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "198b4e53fc1bb63cbaac1a3cb9d6bf8cd8a2c0e4429778ea6c1e524818e0f475"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000148095486-s0033_tess_v1_lc.fits",
+     "sector": 33,
+     "provider": "TESS-SPOC",
+     "sha256": "5aea19050e5eca35ec04d6bac0cbbd0ad22c9b076af082bbac3279588ed38b74"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000148095486-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "44f1dddec0800f9f7a270a326b8f9fdd5ffa351afd604fd367c2aa467503c13e"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "148271166": {
    "tic": 148271166,
    "status": "COMPLETE",
@@ -11905,6 +13001,135 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "154067919": {
+   "tic": 154067919,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:19:53+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.855049,
+    "epoch": 1683.660024,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    14,
+    15,
+    16,
+    21,
+    22,
+    41,
+    49,
+    75,
+    76
+   ],
+   "evidenceScore": 56.8,
+   "localSignalScore": 78,
+   "scoreComponents": {
+    "signal": 25,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 46.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.8550552963843887,
+   "epoch": 1683.6541072221946,
+   "duration": 0.1308736,
+   "depth": 0.0004651671632555778,
+   "diagnosticSnr": 12.646617465556067,
+   "coveredEvents": 225,
+   "detectedEvents": 50,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019198215352-s0014-0000000154067919-0150-s_lc.fits",
+     "sector": 14,
+     "provider": "SPOC",
+     "sha256": "60e5e667b42805dc4a383bb9078679ef2adcae19c2e34a4b1b810d37b00f2e87"
+    },
+    {
+     "product": "tess2019226182529-s0015-0000000154067919-0151-s_lc.fits",
+     "sector": 15,
+     "provider": "SPOC",
+     "sha256": "3a06c2c877d84643b63e7176c4199165c27f95007b439758fdc2d309d6766b8e"
+    },
+    {
+     "product": "tess2019253231442-s0016-0000000154067919-0152-s_lc.fits",
+     "sector": 16,
+     "provider": "SPOC",
+     "sha256": "c4115cfa9dedcdb16847097498c457d2fea98c8b8b7130cc93ac0bce0ab068f3"
+    },
+    {
+     "product": "tess2020020091053-s0021-0000000154067919-0167-s_lc.fits",
+     "sector": 21,
+     "provider": "SPOC",
+     "sha256": "af726519d7d4d7602552dc5e5e96d42ef9675e339cba68d769ad4b4247cbe119"
+    },
+    {
+     "product": "tess2020049080258-s0022-0000000154067919-0174-s_lc.fits",
+     "sector": 22,
+     "provider": "SPOC",
+     "sha256": "b33ec632dd54e71ee6a4cf09cfdea064eba80f7271f823e407844ac6e3d9f9a0"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000154067919-s0041_tess_v1_lc.fits",
+     "sector": 41,
+     "provider": "TESS-SPOC",
+     "sha256": "3a5748fd00ec21dc80cf640163d447c4baa2b518b1f9b3f187381c6f3a8e1fee"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000154067919-s0049_tess_v1_lc.fits",
+     "sector": 49,
+     "provider": "TESS-SPOC",
+     "sha256": "081364714d4bc5b00f9f07df5bd56f4a4a3cdccf98911d931411ff8581d8eee9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000154067919-s0075_tess_v1_lc.fits",
+     "sector": 75,
+     "provider": "TESS-SPOC",
+     "sha256": "061e3d30e8cf8fb6e51b9d00b308ed24bdb5d1fe18d74572fb6d423d9c5179e9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000154067919-s0076_tess_v1_lc.fits",
+     "sector": 76,
+     "provider": "TESS-SPOC",
+     "sha256": "12c92f85650e94fff0f079d9e64483082e32062c6c2b9872728287603c7701c7"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "154089169": {
    "tic": 154089169,
    "status": "COMPLETE",
@@ -12386,6 +13611,114 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "157633138": {
+   "tic": 157633138,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:17:46+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 83.118237,
+    "epoch": 1551.451948,
+    "duration": 0.442
+   },
+   "availableSectors": [
+    7,
+    33,
+    34,
+    61,
+    108,
+    109
+   ],
+   "evidenceScore": 30.6,
+   "localSignalScore": 51,
+   "scoreComponents": {
+    "signal": 8,
+    "repeated_events": 3,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 30.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 83.118237,
+   "epoch": 1551.451948,
+   "duration": 0.442,
+   "depth": 0.0003087884888702694,
+   "diagnosticSnr": 4.483784910383348,
+   "coveredEvents": 3,
+   "detectedEvents": 1,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000157633138-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "2b6ffab6fa47505ee625a49be459c6ced5f60e0cfb2cb7c1027d77338cce60d6"
+    },
+    {
+     "product": "tess2020351194500-s0033-0000000157633138-0203-s_lc.fits",
+     "sector": 33,
+     "provider": "SPOC",
+     "sha256": "7b235b51571c33dee22998d88cec64949b049cb7e79af63696a81755419e0ad8"
+    },
+    {
+     "product": "tess2021014023720-s0034-0000000157633138-0204-s_lc.fits",
+     "sector": 34,
+     "provider": "SPOC",
+     "sha256": "da534f48bfd3f3e29e2c41136f03f8ad447eb1a3b2c24e0ef67b94bd93be1843"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000157633138-s0061_tess_v1_lc.fits",
+     "sector": 61,
+     "provider": "TESS-SPOC",
+     "sha256": "1923a7772be9ac251aed4b812cc399a34b74c2554def35a4f93273738734825a"
+    },
+    {
+     "product": "tess2026250081459-s0108-0000000157633138-0310-s_lc.fits",
+     "sector": 108,
+     "provider": "SPOC",
+     "sha256": "c0adab4dfe4dff975bf1a147fbd0d20926b5fd928949bc39da4a09be6c3ecaaa"
+    },
+    {
+     "product": "tess2026277215959-s0109-0000000157633138-0311-s_lc.fits",
+     "sector": 109,
+     "provider": "SPOC",
+     "sha256": "4098a03ea071910a6f373d5285faa3595dd2cd1514b9f3f06277da5c29e5bb6d"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "157667414": {
    "tic": 157667414,
    "status": "COMPLETE",
@@ -12738,6 +14071,121 @@
      "sector": 77,
      "provider": "SPOC",
      "sha256": "7680a9b5a9a7fa829d875cd1f8491dddd6c9d16eacee851989a013ee5074ab03"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "159740970": {
+   "tic": 159740970,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:36+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 17.753831,
+    "epoch": 1994.558833,
+    "duration": 0.36036
+   },
+   "availableSectors": [
+    25,
+    26,
+    40,
+    52,
+    53,
+    79,
+    80
+   ],
+   "evidenceScore": 36.6,
+   "localSignalScore": 66,
+   "scoreComponents": {
+    "signal": 9,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 36.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 17.753831,
+   "epoch": 1994.558833,
+   "duration": 0.36036,
+   "depth": 0.00031339384041223907,
+   "diagnosticSnr": 4.53484720259903,
+   "coveredEvents": 9,
+   "detectedEvents": 2,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0025_tess_v1_lc.fits",
+     "sector": 25,
+     "provider": "TESS-SPOC",
+     "sha256": "c9738377e68304adaa354d2155df537b9852b67fe0db9020ea075a3cd1edc95f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0026_tess_v1_lc.fits",
+     "sector": 26,
+     "provider": "TESS-SPOC",
+     "sha256": "4823fec7de38e3c9490c2dbafb5a90460688e1db9a21d570436b956d6f97719b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0040_tess_v1_lc.fits",
+     "sector": 40,
+     "provider": "TESS-SPOC",
+     "sha256": "fb59b2fff0b7aed8db0c580c53357f623cf8370febfb4386e8ed0b4d6e2dd68e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0052_tess_v1_lc.fits",
+     "sector": 52,
+     "provider": "TESS-SPOC",
+     "sha256": "16760804b93957905b491f60ed1a0d2b9d54e4da65c011025d00269a07f9fb5b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0053_tess_v1_lc.fits",
+     "sector": 53,
+     "provider": "TESS-SPOC",
+     "sha256": "35c753a6dd17e28a61466322a9008aab43f44dc13e71065db7c59d1c258a7da3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0079_tess_v1_lc.fits",
+     "sector": 79,
+     "provider": "TESS-SPOC",
+     "sha256": "d4591f768b8129d17942ee1b8d68892c6107a664e9379cd75b5d994677de6c7c"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000159740970-s0080_tess_v1_lc.fits",
+     "sector": 80,
+     "provider": "TESS-SPOC",
+     "sha256": "7c546bce15b78d246ac7ebe3c035afeb5a2d2fa40f5443749657b2c4901d44da"
     }
    ],
    "productErrors": [],
@@ -14511,6 +15959,192 @@
      "sector": 98,
      "provider": "SPOC",
      "sha256": "658339cf311e6d81bae38469fe67ddb473a776387693c4dce69cf616de1277cb"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "171410734": {
+   "tic": 171410734,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:12+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.792361,
+    "epoch": 1683.651999,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    14,
+    15,
+    54,
+    55
+   ],
+   "evidenceScore": 57.4,
+   "localSignalScore": 84,
+   "scoreComponents": {
+    "signal": 14,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 47.4,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7927110389959838,
+   "epoch": 1683.9540153104792,
+   "duration": 0.11897600000000001,
+   "depth": 0.00021964161229942432,
+   "diagnosticSnr": 7.417899148588175,
+   "coveredEvents": 107,
+   "detectedEvents": 5,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000171410734-s0014_tess_v1_lc.fits",
+     "sector": 14,
+     "provider": "TESS-SPOC",
+     "sha256": "ac4a6c2ed6d2f08e340b6fc10dac2801adf4cec9e5f6e9ca5f92d3941e836fb9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000171410734-s0015_tess_v1_lc.fits",
+     "sector": 15,
+     "provider": "TESS-SPOC",
+     "sha256": "d62976a53122d537e3dbca00fc75b8773678a1f19d71681d84a941b1adf81275"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000171410734-s0054_tess_v1_lc.fits",
+     "sector": 54,
+     "provider": "TESS-SPOC",
+     "sha256": "ff7cf61103c1878775c153c339bd32ac659e0944bd58298a6db41fa5c7a2fc23"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000171410734-s0055_tess_v1_lc.fits",
+     "sector": 55,
+     "provider": "TESS-SPOC",
+     "sha256": "7e9608e845111c1983bc67ddb3f82dafa6016d5969c1477611f01fe7680644e2"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "173953302": {
+   "tic": 173953302,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:24+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.56663,
+    "epoch": 1491.809063,
+    "duration": 0.06656
+   },
+   "availableSectors": [
+    7,
+    8,
+    34,
+    35
+   ],
+   "evidenceScore": 41.4,
+   "localSignalScore": 69,
+   "scoreComponents": {
+    "signal": 6,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 41.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.56663,
+   "epoch": 1491.809063,
+   "duration": 0.06656,
+   "depth": 0.00010382441169391174,
+   "diagnosticSnr": 3.1129115757873094,
+   "coveredEvents": 141,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000173953302-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "6bda71d048ea03c80ae44ef59db59a7949119a89dd1c59b9e7ac7527828c67b3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000173953302-s0008_tess_v1_lc.fits",
+     "sector": 8,
+     "provider": "TESS-SPOC",
+     "sha256": "163d94ab0e51152d83de95f29081688a61319ba22d594d6bfda0eb8be23cd796"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000173953302-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "61d694775c45957eef8329c429b91e2847a1263edcb10c858716a8f1962905f5"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000173953302-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "36ebae9c6183c96e3b407b3ab329ff89856a92497331d2ca079fe135ee33b25a"
     }
    ],
    "productErrors": [],
@@ -17791,6 +19425,297 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "199521795": {
+   "tic": 199521795,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:20:38+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.762062,
+    "epoch": 1683.957172,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    40,
+    41,
+    47,
+    48,
+    50,
+    51,
+    54,
+    55,
+    56,
+    57,
+    58,
+    74,
+    75,
+    76,
+    77,
+    78,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85
+   ],
+   "evidenceScore": 45.0,
+   "localSignalScore": 75,
+   "scoreComponents": {
+    "signal": 22,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 45.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.762062,
+   "epoch": 1683.957172,
+   "duration": 0.088,
+   "depth": 0.00014994970406240744,
+   "diagnosticSnr": 11.15923658839413,
+   "coveredEvents": 858,
+   "detectedEvents": 7,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0014_tess_v1_lc.fits",
+     "sector": 14,
+     "provider": "TESS-SPOC",
+     "sha256": "6c8845fc42757c9b04d6dfa50a1dae3753a241f48869a54d3c5b4ebc90c6a8d8"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0015_tess_v1_lc.fits",
+     "sector": 15,
+     "provider": "TESS-SPOC",
+     "sha256": "7b886bceab031e48dcb656046c86382450fa7686076ffd3875a488a10309f347"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0016_tess_v1_lc.fits",
+     "sector": 16,
+     "provider": "TESS-SPOC",
+     "sha256": "e96f9a11539dd4f4859aa54a08cd552e766254179cf7e260756d4205e8965468"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0017_tess_v1_lc.fits",
+     "sector": 17,
+     "provider": "TESS-SPOC",
+     "sha256": "38ba2dc585c9f32c99e86438012200387b47f4e00993d1922d72d5867ed2034c"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0018_tess_v1_lc.fits",
+     "sector": 18,
+     "provider": "TESS-SPOC",
+     "sha256": "7111ba28a318c65e1a6ec9acc2809933b9e761c14e7b0a6a7a89c2e3602f7b7c"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0020_tess_v1_lc.fits",
+     "sector": 20,
+     "provider": "TESS-SPOC",
+     "sha256": "e01f2431d96ef95289f49ff9cb8e555fc222fb13caa6dcbc2abce66d907dcdac"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0021_tess_v1_lc.fits",
+     "sector": 21,
+     "provider": "TESS-SPOC",
+     "sha256": "5e19115f3a0bab2e3b040a8b0fb500869fc316d2edbbcb11144d64e051dc1d2b"
+    },
+    {
+     "product": "tess2020049080258-s0022-0000000199521795-0174-s_lc.fits",
+     "sector": 22,
+     "provider": "SPOC",
+     "sha256": "5d0d43111764fb39e6adc126f84de0ac4c1b616360608768202a61e88d89b590"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0023_tess_v1_lc.fits",
+     "sector": 23,
+     "provider": "TESS-SPOC",
+     "sha256": "c7ee2a634bfaf189114874060b77ab445c35acc4b0bd6d00d5843c99f695d81b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0024_tess_v1_lc.fits",
+     "sector": 24,
+     "provider": "TESS-SPOC",
+     "sha256": "b3b109bca93a716b5a6987848dce96c244a897b0d6d9c8cae155fbeb428ba6ec"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0040_tess_v1_lc.fits",
+     "sector": 40,
+     "provider": "TESS-SPOC",
+     "sha256": "acfa1c1be674c2de1f8777172b048c221781d55d2d9f2186037f2283f2533bb8"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0041_tess_v1_lc.fits",
+     "sector": 41,
+     "provider": "TESS-SPOC",
+     "sha256": "5f34c1dcf69d3832089da711e2079a2b8fb6d1d24e85a07132c22d108feffab6"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0047_tess_v1_lc.fits",
+     "sector": 47,
+     "provider": "TESS-SPOC",
+     "sha256": "812bea696ef696b88933f3fc91c2a0356b199bd8c36eaf3163de18061b1f8bd8"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0048_tess_v1_lc.fits",
+     "sector": 48,
+     "provider": "TESS-SPOC",
+     "sha256": "4b835d504e43f5634ebfe303a7f244abd1cf1b3204083359975fb10467793d6d"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0050_tess_v1_lc.fits",
+     "sector": 50,
+     "provider": "TESS-SPOC",
+     "sha256": "74f9d0109833ee186a8ff86afa2966817ff3f615f67c7a0d7f71c7ece0e92921"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0051_tess_v1_lc.fits",
+     "sector": 51,
+     "provider": "TESS-SPOC",
+     "sha256": "0e766c6e0bdc2dec03c5b19b71633c35f062a2b661d0467ac6038cab2e20b0cc"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0054_tess_v1_lc.fits",
+     "sector": 54,
+     "provider": "TESS-SPOC",
+     "sha256": "ebda923879fe501be6f3c5f6064fcfd58257138f6867093755f3842fc4a6cc00"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0055_tess_v1_lc.fits",
+     "sector": 55,
+     "provider": "TESS-SPOC",
+     "sha256": "f5b65863fc6c0a717fd4b3cdab06389dee052721374186f5abfb40f962245974"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0056_tess_v1_lc.fits",
+     "sector": 56,
+     "provider": "TESS-SPOC",
+     "sha256": "55616c66b57be3f59d6f66a972759755ade181e96fb476d0a8b0dbee558be87f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0057_tess_v1_lc.fits",
+     "sector": 57,
+     "provider": "TESS-SPOC",
+     "sha256": "a68f069128bf60eb47efc12d538b3b701ed0b39beaab67c644181d0ecec616c5"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0058_tess_v1_lc.fits",
+     "sector": 58,
+     "provider": "TESS-SPOC",
+     "sha256": "d0695493a28f82ca82d8b1f0cc259328d4808c58398edff00372fc19e1e2d662"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0074_tess_v1_lc.fits",
+     "sector": 74,
+     "provider": "TESS-SPOC",
+     "sha256": "47346723267cf0b3c5ec115d79df7ad11da243bc393c3264585c8a687880d453"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0075_tess_v1_lc.fits",
+     "sector": 75,
+     "provider": "TESS-SPOC",
+     "sha256": "af56da848235ccc829dfdca1d2a4abeff74238e9a9f4872eecd7b4ec9ed4b745"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0076_tess_v1_lc.fits",
+     "sector": 76,
+     "provider": "TESS-SPOC",
+     "sha256": "ce1d723106383048491a8c1f8d01aebb8ebab00acf90e0f78aba80835d58a65a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0077_tess_v1_lc.fits",
+     "sector": 77,
+     "provider": "TESS-SPOC",
+     "sha256": "90b3e7d8b4157fdf7c12f98d94a4164b97493e951b0261f22612522d477e9447"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0078_tess_v1_lc.fits",
+     "sector": 78,
+     "provider": "TESS-SPOC",
+     "sha256": "15a280796957d6d4ee412df4676bd5fb2c738f5d51bb63eaba44359340f19e4a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0080_tess_v1_lc.fits",
+     "sector": 80,
+     "provider": "TESS-SPOC",
+     "sha256": "7d64a858b8359de9a4dfeb61106af306cf2356aa7d2b58c15201356409bf3d11"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0081_tess_v1_lc.fits",
+     "sector": 81,
+     "provider": "TESS-SPOC",
+     "sha256": "d940c5ae815ad3a19b6d70ad8ace958a5e3fb1606e48e63cbd693bd0684b7a10"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0082_tess_v1_lc.fits",
+     "sector": 82,
+     "provider": "TESS-SPOC",
+     "sha256": "b5344af63e2b7b0af6c89b34e4cf18185521c83bbe10c39650d8077ec6b66095"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0083_tess_v1_lc.fits",
+     "sector": 83,
+     "provider": "TESS-SPOC",
+     "sha256": "791de480a7f9511b5fad839d4466bb3d1ad9e6d63878e90972b9da245f99ced0"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0084_tess_v1_lc.fits",
+     "sector": 84,
+     "provider": "TESS-SPOC",
+     "sha256": "cd41caedffc428332404ec878e9e97d4ee350812e247bc958ce93c9b955d4e05"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000199521795-s0085_tess_v1_lc.fits",
+     "sector": 85,
+     "provider": "TESS-SPOC",
+     "sha256": "357adf6ec56af3ee8499c945cd1135611fd512262cc4f2be9a5b6961bcd6c0b4"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "200001699": {
    "tic": 200001699,
    "status": "COMPLETE",
@@ -18377,6 +20302,93 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "216411514": {
+   "tic": 216411514,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:11:39+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.729056,
+    "epoch": 1629.463437,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    12,
+    39,
+    104
+   ],
+   "evidenceScore": 59.8,
+   "localSignalScore": 83,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 49.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.72821029504,
+   "epoch": 1629.5440885113956,
+   "duration": 0.10410400000000002,
+   "depth": 0.0007805489927517428,
+   "diagnosticSnr": 19.470351993234967,
+   "coveredEvents": 88,
+   "detectedEvents": 22,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000216411514-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "0bd76770a49f10c13413b84d7cf3757718df20aae73e20e8f828dd019dab3cd6"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000216411514-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "08b8e7d4bf868dff0e260de1579136ed0e479d8d851356c33c3f2f82222a4e0b"
+    },
+    {
+     "product": "tess2026137223500-s0104-0000000216411514-0306-s_lc.fits",
+     "sector": 104,
+     "provider": "SPOC",
+     "sha256": "997d2e510bcb1874c81769cd2ef087789f1bd2864e79a92954f0daa2eaabceee"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "218354669": {
    "tic": 218354669,
    "status": "COMPLETE",
@@ -18795,6 +20807,111 @@
      "sector": 33,
      "provider": "SPOC",
      "sha256": "7a57babb69450d3d0a14277e9ae964e2ae5a0a5fee7172df68b66aef58516c46"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "219508169": {
+   "tic": 219508169,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:21+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 2.459015,
+    "epoch": 1957.748223,
+    "duration": 0.06656
+   },
+   "availableSectors": [
+    24,
+    25,
+    51,
+    52,
+    78,
+    79
+   ],
+   "evidenceScore": 65.8,
+   "localSignalScore": 93,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 55.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "DEPTH_VARIATION_REVIEW"
+   ],
+   "period": 2.459015,
+   "epoch": 1957.748223,
+   "duration": 0.06656,
+   "depth": 0.0010255623925645389,
+   "diagnosticSnr": 27.078263159919878,
+   "coveredEvents": 52,
+   "detectedEvents": 31,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2020106103520-s0024-0000000219508169-0180-s_lc.fits",
+     "sector": 24,
+     "provider": "SPOC",
+     "sha256": "d631cd6e656ed58f77037052866feab5e212d56bacf1550c09c4998253aa22ce"
+    },
+    {
+     "product": "tess2020133194932-s0025-0000000219508169-0182-s_lc.fits",
+     "sector": 25,
+     "provider": "SPOC",
+     "sha256": "6f24b056687b2de431908043531b37a36ae936efa668b18f738bbe7f1c5c79a1"
+    },
+    {
+     "product": "tess2022112184951-s0051-0000000219508169-0223-s_lc.fits",
+     "sector": 51,
+     "provider": "SPOC",
+     "sha256": "025625d46152f4be47dd0753453dec2f013b057f56c7dd9a0adae814bc9fcccb"
+    },
+    {
+     "product": "tess2022138205153-s0052-0000000219508169-0224-s_lc.fits",
+     "sector": 52,
+     "provider": "SPOC",
+     "sha256": "d2bf12b14a1864d55e39ba5de49d2b88193ac5ce578fadec47c9410ec741e426"
+    },
+    {
+     "product": "tess2024114025118-s0078-0000000219508169-0273-s_lc.fits",
+     "sector": 78,
+     "provider": "SPOC",
+     "sha256": "de6da781a84131feb9ca6b4323c863f368206c149842980fac9cba8cd0773a5e"
+    },
+    {
+     "product": "tess2024142205832-s0079-0000000219508169-0274-s_lc.fits",
+     "sector": 79,
+     "provider": "SPOC",
+     "sha256": "35dfa2ab0495dd77010b028bd8b62985f5ad8b5757397be723866d094f11c0f0"
     }
    ],
    "productErrors": [],
@@ -19491,6 +21608,93 @@
      "sector": 86,
      "provider": "SPOC",
      "sha256": "5f5331df251ef0ac044c775b34c4ccafc81ef4049ee65a4256a69c6863d722c8"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "223258876": {
+   "tic": 223258876,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:43+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 2.854944,
+    "epoch": 1631.342598,
+    "duration": 0.132
+   },
+   "availableSectors": [
+    12,
+    39,
+    66
+   ],
+   "evidenceScore": 53.8,
+   "localSignalScore": 73,
+   "scoreComponents": {
+    "signal": 20,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 43.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 2.854944,
+   "epoch": 1631.342598,
+   "duration": 0.132,
+   "depth": 0.019244526938051964,
+   "diagnosticSnr": 10.369966417137439,
+   "coveredEvents": 24,
+   "detectedEvents": 13,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019140104343-s0012-0000000223258876-0144-s_lc.fits",
+     "sector": 12,
+     "provider": "SPOC",
+     "sha256": "e45a92841bd32b4b89215d679c1a7ca1022402aef8e4a1f9c2e911fd57fd422a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000223258876-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "bd911112f9374e161cb32b98240b6fd51ff56b393663d1b23eac7160ebda44a3"
+    },
+    {
+     "product": "tess2023153011303-s0066-0000000223258876-0260-s_lc.fits",
+     "sector": 66,
+     "provider": "SPOC",
+     "sha256": "ad3400cf1958d3d03fd6f131c123488ef1e44dc64e515c374ddfd321068f84ba"
     }
    ],
    "productErrors": [],
@@ -24511,6 +26715,127 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "239849663": {
+   "tic": 239849663,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:56+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 2.579503,
+    "epoch": 1818.665597,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    19,
+    43,
+    44,
+    45,
+    59,
+    71,
+    72,
+    1751
+   ],
+   "evidenceScore": 62.8,
+   "localSignalScore": 93,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 52.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 2.5795897545852013,
+   "epoch": 1818.6313339586925,
+   "duration": 0.1799512,
+   "depth": 0.00045415600491843696,
+   "diagnosticSnr": 18.09663613257586,
+   "coveredEvents": 58,
+   "detectedEvents": 19,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000239849663-s0019_tess_v1_lc.fits",
+     "sector": 19,
+     "provider": "TESS-SPOC",
+     "sha256": "a89089747a8bc86103003a20745d42f1e55f35cc870cd42f1aac7b374fd8f2a2"
+    },
+    {
+     "product": "tess2021258175143-s0043-0000000239849663-0214-s_lc.fits",
+     "sector": 43,
+     "provider": "SPOC",
+     "sha256": "106f678e03403fa2deeb27265f8e4c7deb0174bddbf90ce74011b3b17fecc952"
+    },
+    {
+     "product": "tess2021284114741-s0044-0000000239849663-0215-s_lc.fits",
+     "sector": 44,
+     "provider": "SPOC",
+     "sha256": "6c899af744a64efdaeafbd9f977ab00c4f7760c027ac8a76420434357b5f42bf"
+    },
+    {
+     "product": "tess2021310001228-s0045-0000000239849663-0216-s_lc.fits",
+     "sector": 45,
+     "provider": "SPOC",
+     "sha256": "258007807207de97d38059301bcbd47556ae720d900a7dd1ece6241d71927298"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000239849663-s0059_tess_v1_lc.fits",
+     "sector": 59,
+     "provider": "TESS-SPOC",
+     "sha256": "ba3250da2c1a66686857433f5d5caeb2b6cc1aab9c1295240cb5df382472855b"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000239849663-s0071_tess_v1_lc.fits",
+     "sector": 71,
+     "provider": "TESS-SPOC",
+     "sha256": "2b12b1f975843689ce9c7a67a96c5d9e8a47aeeb7c67707dd5be6913e89de064"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000239849663-s0072_tess_v1_lc.fits",
+     "sector": 72,
+     "provider": "TESS-SPOC",
+     "sha256": "547ef44c7cac85cf32fb056e12c3224cd070a98469023b56541634bad4d88751"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000239849663-s1751_tess_v1_lc.fits",
+     "sector": 1751,
+     "provider": "TESS-SPOC",
+     "sha256": "0b3e93440d1149535eb54c8a6d0c002149089675fd62bfc727342bcd23d8f5c5"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "243014114": {
    "tic": 243014114,
    "status": "COMPLETE",
@@ -25179,6 +27504,94 @@
      "sector": 85,
      "provider": "SPOC",
      "sha256": "c1492b21df4e496845a31c07bed7d561e652f51e70db1c14de6941998b19b927"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "258807975": {
+   "tic": 258807975,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:22+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.914032,
+    "epoch": 1629.723106,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    12,
+    38,
+    39
+   ],
+   "evidenceScore": 41.4,
+   "localSignalScore": 74,
+   "scoreComponents": {
+    "signal": 11,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 41.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.9144340048148147,
+   "epoch": 1629.4243460025443,
+   "duration": 0.12584,
+   "depth": 0.000331426504819259,
+   "diagnosticSnr": 5.949075823644009,
+   "coveredEvents": 75,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000258807975-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "3e8189a24605eba15c69953f3192a177b4ce093bfe9153bb88d04a7cc73b921f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000258807975-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "445773961aaf98c7ab1b37bf00c9e8c4bc468f01d31edd994073f2cad2a83f16"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000258807975-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "9860dac6666cde2c2bc0bf5e066b9448b409d4ffcdc26921bad5fae0e7a873ac"
     }
    ],
    "productErrors": [],
@@ -26060,6 +28473,80 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "267973421": {
+   "tic": 267973421,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:47+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 181.368875,
+    "epoch": 1527.275841,
+    "duration": 0.36504
+   },
+   "availableSectors": [
+    9
+   ],
+   "evidenceScore": 19.2,
+   "localSignalScore": 32,
+   "scoreComponents": {
+    "signal": 0,
+    "repeated_events": 0,
+    "native_data": 10,
+    "sap_pdc": 0,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 5
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 19.2,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "PERIOD_SEARCH_BOUNDARY",
+    "SAP_PDCSAP_NOT_AVAILABLE",
+    "FFI_PRODUCTS"
+   ],
+   "period": 180.462030625,
+   "epoch": 1544.7947679564816,
+   "duration": 0.3321864,
+   "depth": null,
+   "diagnosticSnr": 0.0,
+   "coveredEvents": 0,
+   "detectedEvents": 0,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "INSUFFICIENT_EVENTS",
+   "sapPdc": "NOT_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000267973421-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "c40756209787ef0ac5a396c8c553ca33a0839a2f366ba9c13014e6bd5dab253d"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "268405086": {
    "tic": 268405086,
    "status": "COMPLETE",
@@ -26429,6 +28916,93 @@
      "sector": 71,
      "provider": "SPOC",
      "sha256": "9d41a60a0c421fe9821c904d2088f7a95de8ff24dd4834937d0c5e6985fe4f39"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "270921604": {
+   "tic": 270921604,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:01+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.920838,
+    "epoch": 1764.830864,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    17,
+    18,
+    24
+   ],
+   "evidenceScore": 45.0,
+   "localSignalScore": 75,
+   "scoreComponents": {
+    "signal": 12,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 45.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.920838,
+   "epoch": 1764.830864,
+   "duration": 0.12584,
+   "depth": 0.00027899316826208146,
+   "diagnosticSnr": 6.373211921249542,
+   "coveredEvents": 66,
+   "detectedEvents": 3,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000270921604-s0017_tess_v1_lc.fits",
+     "sector": 17,
+     "provider": "TESS-SPOC",
+     "sha256": "f256777cff926cdcf33b76a4e9508011117d2ac83c1f665fabbcac26073a095f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000270921604-s0018_tess_v1_lc.fits",
+     "sector": 18,
+     "provider": "TESS-SPOC",
+     "sha256": "18d94f354aef30111c1995da9a1e47a12c06518befdd2ac2ec65dbdca455f465"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000270921604-s0024_tess_v1_lc.fits",
+     "sector": 24,
+     "provider": "TESS-SPOC",
+     "sha256": "b834046250b755310f07b24de5d0b216c22526283a2d921fe9a4adc9c8e548e9"
     }
    ],
    "productErrors": [],
@@ -28438,6 +31012,120 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "282088992": {
+   "tic": 282088992,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:19:57+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.70484,
+    "epoch": 1571.386248,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    10,
+    11,
+    12,
+    36,
+    37,
+    38,
+    39
+   ],
+   "evidenceScore": 43.8,
+   "localSignalScore": 73,
+   "scoreComponents": {
+    "signal": 8,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 43.8,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.705044630967742,
+   "epoch": 1571.3594876417926,
+   "duration": 0.0572,
+   "depth": 0.0001212689952324802,
+   "diagnosticSnr": 4.105226388363385,
+   "coveredEvents": 177,
+   "detectedEvents": 2,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0010_tess_v1_lc.fits",
+     "sector": 10,
+     "provider": "TESS-SPOC",
+     "sha256": "e67b1db42754d1c114635e0073931878a1016ca15670e1295541e63bf89fc9aa"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "4ba8a81356095c601645a89a2c3acbe0ff507105ce3584c0d5a4cd2333fe0530"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "77f2b1ef35fcb1879070cf7ec367a4cdb20e17c6901746725c5a3835c25358e0"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "b2b174a9f955774488e49e6ef46a3f5f22e6eae269f6cbd43b3be15eb53a8060"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "64f573db566171bbc73760fc919e119ef54afd5b02a5804b7250a55e3e02494e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "59796b65483e239b3cc42fc917d2ce19cb4481df0e6251e53b41af6faeb338ef"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000282088992-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "8078569689d854c40417eeb1bdce92c8ea0685cf9714b7ed3323a79eff23828a"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "283722336": {
    "tic": 283722336,
    "status": "COMPLETE",
@@ -28729,6 +31417,93 @@
      "sector": 73,
      "provider": "SPOC",
      "sha256": "e5edc5b3b6388c3a58f7335740d7e4af3016f165ac4c6bf848c03f71356ba3aa"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "284943307": {
+   "tic": 284943307,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:37+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.594479,
+    "epoch": 1492.383979,
+    "duration": 0.09152
+   },
+   "availableSectors": [
+    8,
+    34,
+    35
+   ],
+   "evidenceScore": 37.8,
+   "localSignalScore": 68,
+   "scoreComponents": {
+    "signal": 13,
+    "repeated_events": 0,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 37.8,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.5945790325240384,
+   "epoch": 1518.2274848199386,
+   "duration": 0.059488000000000006,
+   "depth": 0.00037278501484122286,
+   "diagnosticSnr": 6.5482159586131425,
+   "coveredEvents": 95,
+   "detectedEvents": 0,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000284943307-s0008_tess_v1_lc.fits",
+     "sector": 8,
+     "provider": "TESS-SPOC",
+     "sha256": "3cce57ca98636276c34651a18873ce0242b9199b8f3760f97c26865b9adac914"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000284943307-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "ac9ad346d7ca3b860dcd147f0ca24a1171e2c4c7232f69db99a88eb61f94eb89"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000284943307-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "c8daa51c8a376880626accccf10cee00d5c82113d1f830cb2dc783fe7c4089bb"
     }
    ],
    "productErrors": [],
@@ -29755,6 +32530,207 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "290496304": {
+   "tic": 290496304,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:15:08+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.594339,
+    "epoch": 1325.670764,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    1,
+    28,
+    66,
+    68
+   ],
+   "evidenceScore": 61.0,
+   "localSignalScore": 85,
+   "scoreComponents": {
+    "signal": 25,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 51.0,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.594339,
+   "epoch": 1325.670764,
+   "duration": 0.088,
+   "depth": 0.00035264358972090354,
+   "diagnosticSnr": 12.970283109727026,
+   "coveredEvents": 147,
+   "detectedEvents": 10,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000290496304-s0001_tess_v1_lc.fits",
+     "sector": 1,
+     "provider": "TESS-SPOC",
+     "sha256": "c2d8c44586fa552153ddac5235e6ca8cceebc0bd58d6275bf6754123069030c3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000290496304-s0028_tess_v1_lc.fits",
+     "sector": 28,
+     "provider": "TESS-SPOC",
+     "sha256": "cd36594a12356ab12ae7bb075a30656dfce336830b0b4b32e787d4672b5e13f2"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000290496304-s0066_tess_v1_lc.fits",
+     "sector": 66,
+     "provider": "TESS-SPOC",
+     "sha256": "9ca221f137de4818071dc388352f37fa90efbe2bfabac09ef016667a6a39b593"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000290496304-s0068_tess_v1_lc.fits",
+     "sector": 68,
+     "provider": "TESS-SPOC",
+     "sha256": "b0d39a2746b717c5ed0b9f5c8d4671a831a266d8b537854db559f202f5656485"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "291638130": {
+   "tic": 291638130,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:20:02+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.602171,
+    "epoch": 1491.90256,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    7,
+    8,
+    33,
+    34,
+    35,
+    62
+   ],
+   "evidenceScore": 59.2,
+   "localSignalScore": 82,
+   "scoreComponents": {
+    "signal": 29,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 49.2,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.602171,
+   "epoch": 1491.90256,
+   "duration": 0.088,
+   "depth": 0.0006256496567925011,
+   "diagnosticSnr": 14.595684660290999,
+   "coveredEvents": 209,
+   "detectedEvents": 50,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "1c6816a0eee1e9e00bf64e13fa8f5f53a54f8aa64e8041916a7595df5303ef89"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0008_tess_v1_lc.fits",
+     "sector": 8,
+     "provider": "TESS-SPOC",
+     "sha256": "2018943f25169445a838f9f85a96ae4fe4581e4f65fba2fc54260b4547dca201"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0033_tess_v1_lc.fits",
+     "sector": 33,
+     "provider": "TESS-SPOC",
+     "sha256": "6ff934ad430d227fc39dc37b37eafd052b4249e40ef340f83f75bd5e62a87e10"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "264f6fd6060dcc7621e8fe4a4b876031277fe59437ed5fb9af137b0c866a4e68"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "9d0e6d73c7a1308dc88ab653cc2a6a0955670231877b6b641ae288db61a680d8"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000291638130-s0062_tess_v1_lc.fits",
+     "sector": 62,
+     "provider": "TESS-SPOC",
+     "sha256": "cd988ebc8e440bed6c6e40a7f47a6682d9a639baafcae52994c082e21288ce29"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "293547742": {
    "tic": 293547742,
    "status": "COMPLETE",
@@ -30162,6 +33138,100 @@
      "sector": 83,
      "provider": "SPOC",
      "sha256": "bd808dd791f037007aa273fec2d90a2aa796bdc4fcc4795f8b238feff43bd69b"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "297135032": {
+   "tic": 297135032,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:33+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.746542,
+    "epoch": 1544.472286,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    9,
+    10,
+    35,
+    36
+   ],
+   "evidenceScore": 44.4,
+   "localSignalScore": 74,
+   "scoreComponents": {
+    "signal": 11,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 44.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7430558954654656,
+   "epoch": 1544.1986655268904,
+   "duration": 0.11897600000000001,
+   "depth": 0.00012464156745960973,
+   "diagnosticSnr": 5.6597526472307464,
+   "coveredEvents": 116,
+   "detectedEvents": 4,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019058134432-s0009-0000000297135032-0139-s_lc.fits",
+     "sector": 9,
+     "provider": "SPOC",
+     "sha256": "4145d0429aa4c28ad566d56984d6af3c2f40491fffd107e8919a4b8d83d473bc"
+    },
+    {
+     "product": "tess2019085135100-s0010-0000000297135032-0140-s_lc.fits",
+     "sector": 10,
+     "provider": "SPOC",
+     "sha256": "66b7eb56e185016d668022d14a2df3e0b9676384d112fd3ddf07e4347a18a873"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000297135032-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "294bcd8d9f1125aa9c55459f097cb967a78b7479260e7f39ecf52c88cd9916ef"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000297135032-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "dde6009db1ad1da2c291e903f8026825044519c0fb83b2fd47be950a1c242a85"
     }
    ],
    "productErrors": [],
@@ -30670,6 +33740,176 @@
      "sector": 85,
      "provider": "SPOC",
      "sha256": "6179678bfd65e490757d75ae4ad600d6517d5c099473b4cbea3075eee9eb3dde"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "307438308": {
+   "tic": 307438308,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:49+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.627179,
+    "epoch": 1354.434617,
+    "duration": 0.06656
+   },
+   "availableSectors": [
+    2,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    29,
+    32,
+    35,
+    36,
+    37,
+    39,
+    62,
+    69
+   ],
+   "evidenceScore": 50.4,
+   "localSignalScore": 89,
+   "scoreComponents": {
+    "signal": 19,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 50.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.6272984841373113,
+   "epoch": 1354.723487012269,
+   "duration": 0.06922239999999999,
+   "depth": 0.00015777983586942514,
+   "diagnosticSnr": 9.92323249969386,
+   "coveredEvents": 494,
+   "detectedEvents": 6,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0002_tess_v1_lc.fits",
+     "sector": 2,
+     "provider": "TESS-SPOC",
+     "sha256": "c1f5452cd956fd3f66307f666d730b7995956894056e67a093179ef5667b0efb"
+    },
+    {
+     "product": "tess2018319095959-s0005-0000000307438308-0125-s_lc.fits",
+     "sector": 5,
+     "provider": "SPOC",
+     "sha256": "b6bb369213a488dcd5b3313c9bf7e88b207214683edb3190a132bda7ded77fee"
+    },
+    {
+     "product": "tess2019032160000-s0008-0000000307438308-0136-s_lc.fits",
+     "sector": 8,
+     "provider": "SPOC",
+     "sha256": "526afa518cf3814126113f8225142669d26660e0584ab54f2c2c54f3a4cc7549"
+    },
+    {
+     "product": "tess2019058134432-s0009-0000000307438308-0139-s_lc.fits",
+     "sector": 9,
+     "provider": "SPOC",
+     "sha256": "6bca002bd82bbb728e02344676d3bf8d5befb61b9a43252472af98ca313e22be"
+    },
+    {
+     "product": "tess2019085135100-s0010-0000000307438308-0140-s_lc.fits",
+     "sector": 10,
+     "provider": "SPOC",
+     "sha256": "dc10dbb3978adcb26e472f74996684559da222886d9792d7f700d9770a2fb1de"
+    },
+    {
+     "product": "tess2019112060037-s0011-0000000307438308-0143-s_lc.fits",
+     "sector": 11,
+     "provider": "SPOC",
+     "sha256": "a1e8d11d474300cea8e72f98e7359b834864377ab24c0964b06c2fbcbb9cb289"
+    },
+    {
+     "product": "tess2019140104343-s0012-0000000307438308-0144-s_lc.fits",
+     "sector": 12,
+     "provider": "SPOC",
+     "sha256": "2b4bae1c6411411ea790ea2607bf6b19d373ff618b17c57887cf603ed8107f69"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0029_tess_v1_lc.fits",
+     "sector": 29,
+     "provider": "TESS-SPOC",
+     "sha256": "4880a48600a3b0f4d1d087c429dd41647887a26270a82a923cc918a2c1d207a1"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0032_tess_v1_lc.fits",
+     "sector": 32,
+     "provider": "TESS-SPOC",
+     "sha256": "216d305239afa6d2e4b12c7985130cedf87cba69227f1a58acc679e8a2cb465f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0035_tess_v1_lc.fits",
+     "sector": 35,
+     "provider": "TESS-SPOC",
+     "sha256": "6211c8e6370e6ec6c229089696df9c1f323ac8417b23f33d62b71add7397863a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "8588593361d7343737d24ad02afea6d9507e1ada86f65cd7cf99f959e23afd48"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "e90a2c06bd779089690218142c046c2ad32eb08efca7bd3ed1a52d3c285c6617"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "d2f13bfba56dc57ed496c385a3177e0eee48dcab3fdff82d994e0cc09c8f3ad5"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0062_tess_v1_lc.fits",
+     "sector": 62,
+     "provider": "TESS-SPOC",
+     "sha256": "6e25ff293ec62ea4299f4014d63cf363bad40f863f994030c1c5a88dd57b4725"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000307438308-s0069_tess_v1_lc.fits",
+     "sector": 69,
+     "provider": "TESS-SPOC",
+     "sha256": "ff2a06171682663f2475cb322a9ecbdcf5b5d64fc069dfdd81d36d234703b12c"
     }
    ],
    "productErrors": [],
@@ -31556,46 +34796,41 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
-  "310380289": {
-   "tic": 310380289,
+  "310149172": {
+   "tic": 310149172,
    "status": "COMPLETE",
-   "assessedAtUtc": "2026-12-08T06:48:52+00:00",
+   "assessedAtUtc": "2026-12-31T23:14:40+00:00",
    "version": "3.0.1",
    "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
    "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
    "hypothesis": {
-    "period": 0.648994,
-    "epoch": 1738.890743,
-    "duration": 0.0416
+    "period": 15.488786,
+    "epoch": 1556.304853,
+    "duration": 0.252
    },
    "availableSectors": [
-    16,
-    22,
-    23,
-    49,
-    50,
-    76,
-    77
+    36
    ],
-   "evidenceScore": 54.0,
-   "localSignalScore": 90,
+   "evidenceScore": 31.2,
+   "localSignalScore": 57,
    "scoreComponents": {
-    "signal": 20,
-    "repeated_events": 15,
+    "signal": 7,
+    "repeated_events": 3,
     "native_data": 10,
     "sap_pdc": 10,
-    "odd_even": 15,
+    "odd_even": 7,
     "secondary": 10,
     "depth_consistency": 10
    },
    "assessment": {
     "version": 2,
     "status": "VALIDATION_PENDING",
-    "signalPoints": 54.0,
+    "signalPoints": 31.2,
     "signalMaximum": 60,
     "validationPoints": 0,
     "validationMaximum": 40,
     "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
      "MORPHOLOGY_PENDING",
      "SOURCE_LOCALIZATION_PENDING",
      "ACTIVITY_SYSTEMATICS_PENDING",
@@ -31609,61 +34844,27 @@
     }
    },
    "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "PERIOD_SEARCH_BOUNDARY",
     "FFI_PRODUCTS"
    ],
-   "period": 0.648994,
-   "epoch": 1738.890743,
-   "duration": 0.0416,
-   "depth": 0.000547398145002523,
-   "diagnosticSnr": 10.136863373615135,
-   "coveredEvents": 123,
-   "detectedEvents": 3,
-   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "period": 15.41134207,
+   "epoch": 2282.7598272975924,
+   "duration": 0.36035999999999996,
+   "depth": 0.001085185943546708,
+   "diagnosticSnr": 3.659487962549456,
+   "coveredEvents": 2,
+   "detectedEvents": 1,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
    "secondary": "NO_SIGNIFICANT_DIP",
    "depthStability": "CONSISTENT_WITH_ERRORS",
    "sapPdc": "COMPARISON_AVAILABLE",
    "products": [
     {
-     "product": "tess2019253231442-s0016-0000000310380289-0152-s_lc.fits",
-     "sector": 16,
-     "provider": "SPOC",
-     "sha256": "d975e4c6871e7a5363537101d46cabe010b69b1266e76c1ea93523cae86dc863"
-    },
-    {
-     "product": "hlsp_tess-spoc_tess_phot_0000000310380289-s0022_tess_v1_lc.fits",
-     "sector": 22,
+     "product": "hlsp_tess-spoc_tess_phot_0000000310149172-s0036_tess_v1_lc.fits",
+     "sector": 36,
      "provider": "TESS-SPOC",
-     "sha256": "c6da7075cf085ff0298f9607431b37cb235f9b5e794dc39a99bcbc3a5ce44feb"
-    },
-    {
-     "product": "hlsp_tess-spoc_tess_phot_0000000310380289-s0023_tess_v1_lc.fits",
-     "sector": 23,
-     "provider": "TESS-SPOC",
-     "sha256": "2364ed34eb3f17f899a8c65c1a49ea87df6530bb838cd8712ef6915765c25775"
-    },
-    {
-     "product": "tess2022057073128-s0049-0000000310380289-0221-s_lc.fits",
-     "sector": 49,
-     "provider": "SPOC",
-     "sha256": "af47d12c605e4f9819294cb0a57c602c4ff74f0a7e66be1ca09719aac9e1843b"
-    },
-    {
-     "product": "tess2022085151738-s0050-0000000310380289-0222-s_lc.fits",
-     "sector": 50,
-     "provider": "SPOC",
-     "sha256": "0fbc336373d3f621018ba50f185c7e1be3f0d0dc8b4cab9d39bacd692e9adb5d"
-    },
-    {
-     "product": "tess2024058030222-s0076-0000000310380289-0271-s_lc.fits",
-     "sector": 76,
-     "provider": "SPOC",
-     "sha256": "40b8668985ef2e2dd5cb7ebfc05e84663851c2525ab5b8b2d32f53f692c71d6a"
-    },
-    {
-     "product": "tess2024085201119-s0077-0000000310380289-0272-s_lc.fits",
-     "sector": 77,
-     "provider": "SPOC",
-     "sha256": "0cd87beb57c308a9e083c73e2a0c5bb6c3fa7d4337958a4831f398cd817b7fcd"
+     "sha256": "80ad303647076680fb804f0a0d3b56feb4102d49d0c612d386076b7d8c093279"
     }
    ],
    "productErrors": [],
@@ -31840,6 +35041,93 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "311374624": {
+   "tic": 311374624,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:15+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 17.162651,
+    "epoch": 1608.929586,
+    "duration": 0.36036
+   },
+   "availableSectors": [
+    11,
+    37,
+    38
+   ],
+   "evidenceScore": 36.6,
+   "localSignalScore": 66,
+   "scoreComponents": {
+    "signal": 9,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 36.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 17.162651,
+   "epoch": 1608.929586,
+   "duration": 0.36036,
+   "depth": 0.0038811689704862425,
+   "diagnosticSnr": 4.775934454457767,
+   "coveredEvents": 3,
+   "detectedEvents": 2,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000311374624-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "43f1d18d4d69e1243c1770a678f1410968af133fd9ec6a4babe88a83d7af15f7"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000311374624-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "80eab79879388fcc0f1c64303078c5f1a8a075ae432fdd55ee44e9816179eaf4"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000311374624-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "772483b66cfd503ab63ed0382b3cc3dc69c35c240556e23cad746dfdb4ac5120"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "311890977": {
    "tic": 311890977,
    "status": "COMPLETE",
@@ -31927,6 +35215,163 @@
      "sector": 66,
      "provider": "TESS-SPOC",
      "sha256": "1fe47d8cdb177c6cc85e2899c33300775f6dcf397d64ebaf9621fbaa608e7446"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "313109846": {
+   "tic": 313109846,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:19:18+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.169012,
+    "epoch": 1684.419253,
+    "duration": 0.12584
+   },
+   "availableSectors": [
+    14,
+    15,
+    20,
+    21,
+    22,
+    40,
+    41,
+    47,
+    48,
+    53,
+    60,
+    74,
+    75
+   ],
+   "evidenceScore": 59.8,
+   "localSignalScore": 83,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 49.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 1.1689857889686097,
+   "epoch": 1684.406382569383,
+   "duration": 0.1799512,
+   "depth": 0.0004206602725078193,
+   "diagnosticSnr": 24.752654294049492,
+   "coveredEvents": 243,
+   "detectedEvents": 23,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0014_tess_v1_lc.fits",
+     "sector": 14,
+     "provider": "TESS-SPOC",
+     "sha256": "0bbcd43b8f32513b3665842694f65bc2523e82722133378524132dacd3c1d3da"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0015_tess_v1_lc.fits",
+     "sector": 15,
+     "provider": "TESS-SPOC",
+     "sha256": "640eab082ca0513eecead305fc856b59805b7ffd05d308cfaaf8b95e611a756d"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0020_tess_v1_lc.fits",
+     "sector": 20,
+     "provider": "TESS-SPOC",
+     "sha256": "c52e32c5769c1bb56d5917c740681cff1ca3d08d66004d397a8d36ac339289fd"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0021_tess_v1_lc.fits",
+     "sector": 21,
+     "provider": "TESS-SPOC",
+     "sha256": "db26244d32723153840fac8bbed05581b0928d97f7a308674d0f758f05c4ad01"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0022_tess_v1_lc.fits",
+     "sector": 22,
+     "provider": "TESS-SPOC",
+     "sha256": "e3c8485335eea8f5ab20ef168625913217c62f41c2155608cfec9c1de8763955"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0040_tess_v1_lc.fits",
+     "sector": 40,
+     "provider": "TESS-SPOC",
+     "sha256": "2c869a21d1ae46e8782a8f42d671efaebae12da63c57a1f2fe703e889f9b2c50"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0041_tess_v1_lc.fits",
+     "sector": 41,
+     "provider": "TESS-SPOC",
+     "sha256": "4d0f4080c2cafd08beb7bcd94d93ed1047890dbfedf3aa0538e9450bbe587f10"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0047_tess_v1_lc.fits",
+     "sector": 47,
+     "provider": "TESS-SPOC",
+     "sha256": "759184770b676894fd8c5d63f8ccd85d9a5bcc75b7b82389cc07cf6f66892952"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0048_tess_v1_lc.fits",
+     "sector": 48,
+     "provider": "TESS-SPOC",
+     "sha256": "9b2115ac7d7ac5d533d5f3c09265249041542e9452ac8ce57cdd2a6b1ed4da7d"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0053_tess_v1_lc.fits",
+     "sector": 53,
+     "provider": "TESS-SPOC",
+     "sha256": "3978c29e43df0df0e7b345ed2f6d560dc0a07d48878bcd4c7dd85dcb3474810e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0060_tess_v1_lc.fits",
+     "sector": 60,
+     "provider": "TESS-SPOC",
+     "sha256": "d6ddafc4617a64c117435de1916b6f4a16ed841109054d32de60b31dbfaf7944"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0074_tess_v1_lc.fits",
+     "sector": 74,
+     "provider": "TESS-SPOC",
+     "sha256": "6828a1490981c0c92621cb4e8b066ce13c4056f70c728d1308dcb41452e9dc39"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000313109846-s0075_tess_v1_lc.fits",
+     "sector": 75,
+     "provider": "TESS-SPOC",
+     "sha256": "dc56e1b97cb7a055d5cee2a544ce9c9c5a0c5e339e3e2b562d09ac95393f3575"
     }
    ],
    "productErrors": [],
@@ -32121,6 +35566,85 @@
      "sector": 24,
      "provider": "TESS-SPOC",
      "sha256": "0435b4fa23bb37904eb3d85a12ff71468d76047212dd6669a12713c38cbd8857"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "321082820": {
+   "tic": 321082820,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:11:26+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.718017,
+    "epoch": 1491.77076,
+    "duration": 0.10296
+   },
+   "availableSectors": [
+    7,
+    34
+   ],
+   "evidenceScore": 62.2,
+   "localSignalScore": 87,
+   "scoreComponents": {
+    "signal": 27,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 52.2,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7180169999999999,
+   "epoch": 1491.7691579893522,
+   "duration": 0.10707839999999999,
+   "depth": 0.00019613216172432687,
+   "diagnosticSnr": 13.935352602318641,
+   "coveredEvents": 62,
+   "detectedEvents": 7,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000321082820-s0007_tess_v1_lc.fits",
+     "sector": 7,
+     "provider": "TESS-SPOC",
+     "sha256": "2943fc3447242a90f74973fad2dffbcce14860da614faa149de7c0b608452ec9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000321082820-s0034_tess_v1_lc.fits",
+     "sector": 34,
+     "provider": "TESS-SPOC",
+     "sha256": "63c1d959feea7c23e05a149023eb64eeb66303f1dcd0ef6f10537503756ffc1e"
     }
    ],
    "productErrors": [],
@@ -32323,6 +35847,91 @@
      "sector": 106,
      "provider": "SPOC",
      "sha256": "024785912ac50c762f52226ab5d4b508aa9fbeadcc7e617279b32ddb7a6912f0"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "322219420": {
+   "tic": 322219420,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:12:53+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 1.121414,
+    "epoch": 1816.879655,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    19,
+    59,
+    73
+   ],
+   "evidenceScore": 65.8,
+   "localSignalScore": 93,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 55.8,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 1.121414,
+   "epoch": 1816.879655,
+   "duration": 0.088,
+   "depth": 0.0005065756072825861,
+   "diagnosticSnr": 20.95511045566575,
+   "coveredEvents": 56,
+   "detectedEvents": 20,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019331140908-s0019-0000000322219420-0164-s_lc.fits",
+     "sector": 19,
+     "provider": "SPOC",
+     "sha256": "c443db187ee1ae7281d34c64c2988eba5b8a98c08d49bce5707fffa7d7acfa00"
+    },
+    {
+     "product": "tess2022330142927-s0059-0000000322219420-0248-s_lc.fits",
+     "sector": 59,
+     "provider": "SPOC",
+     "sha256": "34f676c2bbad4ec26a0d50f99e5a7b81b2f1b0d3cce0cf6cc01b2a18ff44e9e4"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000322219420-s0073_tess_v1_lc.fits",
+     "sector": 73,
+     "provider": "TESS-SPOC",
+     "sha256": "3a41e1ce073d8500db0fb2daea349887b25d2294844a5d8f07a9fc0b55f204e2"
     }
    ],
    "productErrors": [],
@@ -33450,6 +37059,113 @@
      "sector": 81,
      "provider": "SPOC",
      "sha256": "f81004c6cf0780b9df0cd21ac232218f75efb109c6ff0623d7ec98738c30b1cb"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "337263957": {
+   "tic": 337263957,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:10:39+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.969094,
+    "epoch": 1469.072025,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    6,
+    33,
+    45,
+    71,
+    72,
+    1751
+   ],
+   "evidenceScore": 51.0,
+   "localSignalScore": 90,
+   "scoreComponents": {
+    "signal": 20,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 51.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.969094,
+   "epoch": 1469.072025,
+   "duration": 0.088,
+   "depth": 0.0001177648176110887,
+   "diagnosticSnr": 10.391718785400359,
+   "coveredEvents": 113,
+   "detectedEvents": 4,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s0006_tess_v1_lc.fits",
+     "sector": 6,
+     "provider": "TESS-SPOC",
+     "sha256": "c931cb66f7616f01d0e85492fa40f21c21f6ac27ad3956b14477868fdeb5e6ba"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s0033_tess_v1_lc.fits",
+     "sector": 33,
+     "provider": "TESS-SPOC",
+     "sha256": "1363ccaa32dc03a89f97192697cedb507fb21a2e8f353397c3d80d6826615ddd"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s0045_tess_v1_lc.fits",
+     "sector": 45,
+     "provider": "TESS-SPOC",
+     "sha256": "646d998d6236394cadb5476048edf6e80670d2fdab74f340d4eba1279ba43aac"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s0071_tess_v1_lc.fits",
+     "sector": 71,
+     "provider": "TESS-SPOC",
+     "sha256": "dfe8e60cb6f6fdfe9f3d149a2b0dfb000af736a787871e68b170e80511108202"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s0072_tess_v1_lc.fits",
+     "sector": 72,
+     "provider": "TESS-SPOC",
+     "sha256": "8caa246fe8ff28a43ac574665eb8138e030c0b6e812e9931fd4e5fbf58260f83"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000337263957-s1751_tess_v1_lc.fits",
+     "sector": 1751,
+     "provider": "TESS-SPOC",
+     "sha256": "d89b1f1d2cd862da7360f349afa1c6110d8ec41d9f724297da5679a3c745c3f7"
     }
    ],
    "productErrors": [],
@@ -34624,6 +38340,206 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "356524374": {
+   "tic": 356524374,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:16:31+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.690509,
+    "epoch": 1544.431181,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    9,
+    10,
+    11,
+    36,
+    37,
+    38
+   ],
+   "evidenceScore": 43.8,
+   "localSignalScore": 73,
+   "scoreComponents": {
+    "signal": 8,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 43.8,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.6898602496436285,
+   "epoch": 1544.483380935155,
+   "duration": 0.10296000000000001,
+   "depth": 0.00014303049957315868,
+   "diagnosticSnr": 4.419990572174862,
+   "coveredEvents": 177,
+   "detectedEvents": 2,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "b145953372695c14389fc30c62190e965ab62018e63101fb62ba40f7170d1c26"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0010_tess_v1_lc.fits",
+     "sector": 10,
+     "provider": "TESS-SPOC",
+     "sha256": "7e7442203c5e3163eebf35e81927c41102571c485afff31bcd4abc7bc0e44358"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "5cafb11a449502a1bc59d2bd8795a7fc8ffdd6681692e7dbca099d5d535d37b7"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "66ceee31ac7a0f114488ba8b487c75cda3d25f0d8e9a5c701865bcac53da5e74"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "15577c83bfe3be313d7dd6d105470830c46028509fdc7587133c3000ef0236a9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000356524374-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "4c0351478834f788154eeaffbbc406e703b6fb4ae942cfed30ee355608dde2e5"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "356849927": {
+   "tic": 356849927,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:51+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 25.886067,
+    "epoch": 1608.250178,
+    "duration": 0.252
+   },
+   "availableSectors": [
+    11,
+    12,
+    38,
+    39
+   ],
+   "evidenceScore": 37.2,
+   "localSignalScore": 67,
+   "scoreComponents": {
+    "signal": 10,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 37.2,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED"
+   ],
+   "period": 25.886067,
+   "epoch": 1608.250178,
+   "duration": 0.252,
+   "depth": 0.0006997113957631947,
+   "diagnosticSnr": 5.150462501058599,
+   "coveredEvents": 4,
+   "detectedEvents": 2,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019112060037-s0011-0000000356849927-0143-s_lc.fits",
+     "sector": 11,
+     "provider": "SPOC",
+     "sha256": "cc3ed4f4393e104a8858800392fb70925778f20b8f59e8d8617218896e41760d"
+    },
+    {
+     "product": "tess2019140104343-s0012-0000000356849927-0144-s_lc.fits",
+     "sector": 12,
+     "provider": "SPOC",
+     "sha256": "e35b5c6a5e0d09d9e6627f6eaa2b0ae99c985cb714ddbe944a6b31d809fd28dc"
+    },
+    {
+     "product": "tess2021118034608-s0038-0000000356849927-0209-s_lc.fits",
+     "sector": 38,
+     "provider": "SPOC",
+     "sha256": "fb0b10474e1b2ea21268d188dd9adb7265fb84ecc4f81c2c16363f9fa269ea07"
+    },
+    {
+     "product": "tess2021146024351-s0039-0000000356849927-0210-s_lc.fits",
+     "sector": 39,
+     "provider": "SPOC",
+     "sha256": "23a71fe704ce12e46d09a4031b372be8c52655b6219dbf4270106a672d9315b7"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "356867115": {
    "tic": 356867115,
    "status": "COMPLETE",
@@ -35052,6 +38968,114 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "361744115": {
+   "tic": 361744115,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:27+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.545939,
+    "epoch": 1544.458013,
+    "duration": 0.0832
+   },
+   "availableSectors": [
+    9,
+    10,
+    11,
+    36,
+    37,
+    38
+   ],
+   "evidenceScore": 45.0,
+   "localSignalScore": 75,
+   "scoreComponents": {
+    "signal": 12,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 45.0,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.545939,
+   "epoch": 1544.456348975822,
+   "duration": 0.086528,
+   "depth": 0.00014250674971407422,
+   "diagnosticSnr": 6.365983833670555,
+   "coveredEvents": 231,
+   "detectedEvents": 6,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "e4ee900729844b84c762131203d7be04558b8936cc98a33504efc27a7b758354"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0010_tess_v1_lc.fits",
+     "sector": 10,
+     "provider": "TESS-SPOC",
+     "sha256": "172729b7054a0d9bbca777ce4c965b3baa09fbf286521d07475953e9747a0107"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "fc39b97dc5a671b65afe4e8b52b4260dc13689e1b63111e94cfa7229346a62c2"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "e3fc8b5dde9aacd94da031afe7748194ecf0995ab44d1641f0846bd6aeae26b9"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "c12f2e4431db36bc992340b8e08c074923b46de470c1c40191bef060c763a27a"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000361744115-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "761839c3e45871d73b8eac22fa04eff886fe67889a90de22c12990a274a2a63f"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "362103298": {
    "tic": 362103298,
    "status": "COMPLETE",
@@ -35423,6 +39447,87 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "364481834": {
+   "tic": 364481834,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:47+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.786464,
+    "epoch": 1629.47903,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    12,
+    39
+   ],
+   "evidenceScore": 38.4,
+   "localSignalScore": 64,
+   "scoreComponents": {
+    "signal": 16,
+    "repeated_events": 3,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 38.4,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7867482640963855,
+   "epoch": 1629.4939015851423,
+   "duration": 0.11897600000000001,
+   "depth": 0.00040600893842876413,
+   "diagnosticSnr": 8.155183073533435,
+   "coveredEvents": 58,
+   "detectedEvents": 1,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000364481834-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "9f9a19e12ef365e4a93aec3e5fd2cbea10d2490cc091a0167774e92813c16d5f"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000364481834-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "c61fdc2b748dc9d48c6c0df937f7a4b8cc108952058d3cbcef60370e6fd35a89"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "366047737": {
    "tic": 366047737,
    "status": "NO_NATIVE_PRODUCTS",
@@ -35673,6 +39778,101 @@
      "sector": 86,
      "provider": "SPOC",
      "sha256": "a0698d16c5ef30d4885a702f79fd62b425e43d387dbe042f6a8a3436ccc6ec80"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "367588615": {
+   "tic": 367588615,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:12+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.772179,
+    "epoch": 1843.19954,
+    "duration": 0.1144
+   },
+   "availableSectors": [
+    20,
+    47,
+    60,
+    74
+   ],
+   "evidenceScore": 46.2,
+   "localSignalScore": 77,
+   "scoreComponents": {
+    "signal": 24,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 46.2,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.7705732455045871,
+   "epoch": 1843.214207157196,
+   "duration": 0.11897600000000001,
+   "depth": 0.00032424580599443766,
+   "diagnosticSnr": 12.443655402588636,
+   "coveredEvents": 101,
+   "detectedEvents": 4,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "tess2019357164649-s0020-0000000367588615-0165-s_lc.fits",
+     "sector": 20,
+     "provider": "SPOC",
+     "sha256": "a38765db5f20c8f8300498c7396eafcc453dfc15155e85bdd09b73f8960c320d"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000367588615-s0047_tess_v1_lc.fits",
+     "sector": 47,
+     "provider": "TESS-SPOC",
+     "sha256": "1b1a8f62786ac7e479dddffb9edcadbfb20d60970c59670d0efc091ecc8f5ca3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000367588615-s0060_tess_v1_lc.fits",
+     "sector": 60,
+     "provider": "TESS-SPOC",
+     "sha256": "c43dfd17bb2d16c790817bb3147c317aecc7726709dc52a22b449b1071d3a763"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000367588615-s0074_tess_v1_lc.fits",
+     "sector": 74,
+     "provider": "TESS-SPOC",
+     "sha256": "034b1131e86b780203d45cda728f8799337af1b3cbfcf7fc57248b426851b44f"
     }
    ],
    "productErrors": [],
@@ -36558,6 +40758,85 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "369936171": {
+   "tic": 369936171,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:59+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.530007,
+    "epoch": 1598.431703,
+    "duration": 0.026
+   },
+   "availableSectors": [
+    12,
+    38
+   ],
+   "evidenceScore": 42.6,
+   "localSignalScore": 71,
+   "scoreComponents": {
+    "signal": 6,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 42.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.530007,
+   "epoch": 1598.431703,
+   "duration": 0.026,
+   "depth": 0.00036770892030323315,
+   "diagnosticSnr": 3.217008304890066,
+   "coveredEvents": 47,
+   "detectedEvents": 2,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000369936171-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "bac34f340bfdcec00aa2d76b3d2cc30f791e270330682f7fa63e5d9cd79addd3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000369936171-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "fedc8c3c81c7a097d59af9d2f9ff881abe71772b649452a90083f1f59f5ad1ed"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "370111393": {
    "tic": 370111393,
    "status": "COMPLETE",
@@ -37044,6 +41323,21 @@
    ],
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "375624960": {
+   "tic": 375624960,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:14:40+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 52.924607,
+    "epoch": 1580.179977,
+    "duration": 0.35152
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
   },
   "376353509": {
    "tic": 376353509,
@@ -39003,6 +43297,148 @@
      "sector": 20,
      "provider": "SPOC",
      "sha256": "5a3e66a307f4541f42b2d90d10a878500787ca28ceecd22e6dca853bbacde211"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "397140200": {
+   "tic": 397140200,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:19:19+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 60.065816,
+    "epoch": 1859.729959,
+    "duration": 0.2704
+   },
+   "availableSectors": [
+    19,
+    20,
+    25,
+    26,
+    40,
+    52,
+    53,
+    59,
+    60,
+    79,
+    86
+   ],
+   "evidenceScore": 36.6,
+   "localSignalScore": 61,
+   "scoreComponents": {
+    "signal": 11,
+    "repeated_events": 3,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 7,
+    "secondary": 10,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 36.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "FFI_PRODUCTS"
+   ],
+   "period": 60.065816,
+   "epoch": 1859.729959,
+   "duration": 0.2704,
+   "depth": 0.000523858562449426,
+   "diagnosticSnr": 5.654741491422087,
+   "coveredEvents": 5,
+   "detectedEvents": 1,
+   "oddEven": "INSUFFICIENT_PARITY_COVERAGE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0019_tess_v1_lc.fits",
+     "sector": 19,
+     "provider": "TESS-SPOC",
+     "sha256": "58b0b43ed533dfd460f2ac87f5def6b2e692c79c7dce969bd5f8c5629ca15073"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0020_tess_v1_lc.fits",
+     "sector": 20,
+     "provider": "TESS-SPOC",
+     "sha256": "6a666056253eeaf226f42eda99f74a51d1fc4263ac8629caf3cf2e10996fce35"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0025_tess_v1_lc.fits",
+     "sector": 25,
+     "provider": "TESS-SPOC",
+     "sha256": "82153ea2bb6e9246e0411cc1615942f8267d6fa3e66d56c9949960066cd8e7d7"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0026_tess_v1_lc.fits",
+     "sector": 26,
+     "provider": "TESS-SPOC",
+     "sha256": "8b7a2bf2572d86f1b55263e897e74b2d40427664eade4a5b6cc6501013d6c792"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0040_tess_v1_lc.fits",
+     "sector": 40,
+     "provider": "TESS-SPOC",
+     "sha256": "2eec3f1558073e6651a2600be49fa96929b2a6ec576854b91f46240d34f16071"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0052_tess_v1_lc.fits",
+     "sector": 52,
+     "provider": "TESS-SPOC",
+     "sha256": "1274f0cd2f77593e24be6d13b808ce92d5eb6f9f9423d234651d6c6e495f9d43"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0053_tess_v1_lc.fits",
+     "sector": 53,
+     "provider": "TESS-SPOC",
+     "sha256": "62afc90f70d42c6f41cd817c5cfaa51b6b60546d75542c7ac9b8491b48e4216e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0059_tess_v1_lc.fits",
+     "sector": 59,
+     "provider": "TESS-SPOC",
+     "sha256": "30cf8456ee5518f370213f34debcacb1f122e389ba183e98afa25f6d8c1a90f3"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0060_tess_v1_lc.fits",
+     "sector": 60,
+     "provider": "TESS-SPOC",
+     "sha256": "d427bb3375129baf5188b5399ef82f058ad707f1d6689f978da515f0ece7679e"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0079_tess_v1_lc.fits",
+     "sector": 79,
+     "provider": "TESS-SPOC",
+     "sha256": "14c1093d1782878a937465209d2ea5adf0cbce8a322adbce44dd9c7b3e9204dd"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000397140200-s0086_tess_v1_lc.fits",
+     "sector": 86,
+     "provider": "TESS-SPOC",
+     "sha256": "b70cd9b1c6f9e1fd5477a749c8a2b6c3346f220ccf13435a3cbe44f66c852088"
     }
    ],
    "productErrors": [],
@@ -41812,6 +46248,92 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "431833502": {
+   "tic": 431833502,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:10:37+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.530622,
+    "epoch": 1790.857461,
+    "duration": 0.08008
+   },
+   "availableSectors": [
+    18,
+    59,
+    86
+   ],
+   "evidenceScore": 64.0,
+   "localSignalScore": 90,
+   "scoreComponents": {
+    "signal": 30,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 10
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 54.0,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.530622,
+   "epoch": 1790.857461,
+   "duration": 0.08008,
+   "depth": 0.0006536675421243233,
+   "diagnosticSnr": 21.469505027998313,
+   "coveredEvents": 107,
+   "detectedEvents": 21,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "CONSISTENT_WITH_ERRORS",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000431833502-s0018_tess_v1_lc.fits",
+     "sector": 18,
+     "provider": "TESS-SPOC",
+     "sha256": "f661e79ac83b39ca6868c83c53bfc0cc08e221e403069a985eb43b90a9bca9b4"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000431833502-s0059_tess_v1_lc.fits",
+     "sector": 59,
+     "provider": "TESS-SPOC",
+     "sha256": "24083167f8b5c21bbeedcd5a582e3fcb82fabc62ecf8b7d54d27ec81f2a3cb14"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000431833502-s0086_tess_v1_lc.fits",
+     "sector": 86,
+     "provider": "TESS-SPOC",
+     "sha256": "d3159391c243a0aa4a20957b24d62b2b3e9bb2f48cf02ec36b985607a799e2e8"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "432744049": {
    "tic": 432744049,
    "status": "COMPLETE",
@@ -42998,6 +47520,187 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "449031142": {
+   "tic": 449031142,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:14:48+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.541088,
+    "epoch": 1601.884518,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    11,
+    12,
+    38,
+    39
+   ],
+   "evidenceScore": 55.6,
+   "localSignalScore": 76,
+   "scoreComponents": {
+    "signal": 23,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 45.6,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.5408640597762864,
+   "epoch": 1601.6487983926038,
+   "duration": 0.08008,
+   "depth": 0.0008012827782135519,
+   "diagnosticSnr": 11.601334840162993,
+   "coveredEvents": 158,
+   "detectedEvents": 4,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000449031142-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "35ab61680046ea9dcebd25fc632b5e55cbb37f42d1f8c3398efbda8c5cdf0ed2"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000449031142-s0012_tess_v1_lc.fits",
+     "sector": 12,
+     "provider": "TESS-SPOC",
+     "sha256": "54c42bd73e306110236e57cf24310b38d6cfa649b01f90cc2c1da3a89fef1240"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000449031142-s0038_tess_v1_lc.fits",
+     "sector": 38,
+     "provider": "TESS-SPOC",
+     "sha256": "bb37a2727679af0d4671b12a51efc499acb634685f62eec2b04cd837d383bb53"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000449031142-s0039_tess_v1_lc.fits",
+     "sector": 39,
+     "provider": "TESS-SPOC",
+     "sha256": "5fe20fffd5cf36a27718035d22bbad5378dcf065e3c4c55d41decedcd0e7488a"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "450739905": {
+   "tic": 450739905,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:11:32+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.531913,
+    "epoch": 1571.110008,
+    "duration": 0.08008
+   },
+   "availableSectors": [
+    10,
+    11,
+    37
+   ],
+   "evidenceScore": 56.2,
+   "localSignalScore": 77,
+   "scoreComponents": {
+    "signal": 24,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 46.2,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.532243345968421,
+   "epoch": 1571.086785235895,
+   "duration": 0.0832832,
+   "depth": 0.0005904172230667651,
+   "diagnosticSnr": 12.399860767449281,
+   "coveredEvents": 114,
+   "detectedEvents": 36,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000450739905-s0010_tess_v1_lc.fits",
+     "sector": 10,
+     "provider": "TESS-SPOC",
+     "sha256": "6ef5f6df05acd5e4fef602d81db348a61becc8f07da161036735aa8a1e8e8a35"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000450739905-s0011_tess_v1_lc.fits",
+     "sector": 11,
+     "provider": "TESS-SPOC",
+     "sha256": "f6701fcd41111300caef83cfbbb44a5d2d8ff76c796361996cb4192576ea6115"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000450739905-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "bd66175e82d33af469e6d5ea95d57edd1b84ce51734db647ff3f0868feee347a"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "451606970": {
    "tic": 451606970,
    "status": "COMPLETE",
@@ -43820,6 +48523,100 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "462697554": {
+   "tic": 462697554,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:18:47+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.819887,
+    "epoch": 1544.894446,
+    "duration": 0.088
+   },
+   "availableSectors": [
+    9,
+    10,
+    36,
+    37
+   ],
+   "evidenceScore": 39.6,
+   "localSignalScore": 66,
+   "scoreComponents": {
+    "signal": 8,
+    "repeated_events": 10,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 10,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 39.6,
+    "signalMaximum": 60,
+    "validationPoints": 0,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING",
+     "SECTOR_REPEATABILITY_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "INSUFFICIENT_SECTOR_REPLICATION"
+    }
+   },
+   "reviewFlags": [
+    "SIGNAL_NOT_ESTABLISHED",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.8203180367897092,
+   "epoch": 1544.4759259853188,
+   "duration": 0.12584,
+   "depth": 0.00012899597184285694,
+   "diagnosticSnr": 4.451952667084807,
+   "coveredEvents": 111,
+   "detectedEvents": 2,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "NO_SIGNIFICANT_DIP",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000462697554-s0009_tess_v1_lc.fits",
+     "sector": 9,
+     "provider": "TESS-SPOC",
+     "sha256": "15d2e411fdf95a643bde69aead744376a9fdaec55002643644c808f87f1868b1"
+    },
+    {
+     "product": "tess2019085135100-s0010-0000000462697554-0140-s_lc.fits",
+     "sector": 10,
+     "provider": "SPOC",
+     "sha256": "ed848d62a5b4892656cee1af38412d4a2ed4f3ef3138e5978c529274b0cb7ebb"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000462697554-s0036_tess_v1_lc.fits",
+     "sector": 36,
+     "provider": "TESS-SPOC",
+     "sha256": "2bcdc3c2b1ac9c5b911fb2e3a578b81ddaded85406b82f08d50f966f8c0da992"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000462697554-s0037_tess_v1_lc.fits",
+     "sector": 37,
+     "provider": "TESS-SPOC",
+     "sha256": "7c6b87bda312c50c99cedc456f558fc90f20ce3248705d88bf2758498fc95323"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "464658144": {
    "tic": 464658144,
    "status": "COMPLETE",
@@ -44414,6 +49211,100 @@
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
   },
+  "469970997": {
+   "tic": 469970997,
+   "status": "COMPLETE",
+   "assessedAtUtc": "2026-12-31T23:13:13+00:00",
+   "version": "3.0.1",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.676093,
+    "epoch": 1325.970896,
+    "duration": 0.10296
+   },
+   "availableSectors": [
+    1,
+    28,
+    68,
+    96
+   ],
+   "evidenceScore": 54.4,
+   "localSignalScore": 74,
+   "scoreComponents": {
+    "signal": 21,
+    "repeated_events": 15,
+    "native_data": 10,
+    "sap_pdc": 10,
+    "odd_even": 15,
+    "secondary": 0,
+    "depth_consistency": 3
+   },
+   "assessment": {
+    "version": 2,
+    "status": "VALIDATION_PENDING",
+    "signalPoints": 44.4,
+    "signalMaximum": 60,
+    "validationPoints": 10,
+    "validationMaximum": 40,
+    "reviewFlags": [
+     "SECONDARY_DIP_REQUIRES_REVIEW",
+     "MORPHOLOGY_PENDING",
+     "SOURCE_LOCALIZATION_PENDING",
+     "ACTIVITY_SYSTEMATICS_PENDING"
+    ],
+    "validations": {
+     "morphology": "NOT_VALIDATED",
+     "source_localization": "NOT_VALIDATED",
+     "activity_systematics": "NOT_VALIDATED",
+     "sector_repeatability": "PASS"
+    }
+   },
+   "reviewFlags": [
+    "SECONDARY_REVIEW",
+    "DEPTH_VARIATION_REVIEW",
+    "FFI_PRODUCTS"
+   ],
+   "period": 0.676093,
+   "epoch": 1325.970896,
+   "duration": 0.10296,
+   "depth": 0.0002471431977029575,
+   "diagnosticSnr": 10.626681724102726,
+   "coveredEvents": 129,
+   "detectedEvents": 7,
+   "oddEven": "NO_SIGNIFICANT_DIFFERENCE",
+   "secondary": "SIGNIFICANT_DIP_REVIEW",
+   "depthStability": "DEPTH_VARIATION_REVIEW",
+   "sapPdc": "COMPARISON_AVAILABLE",
+   "products": [
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000469970997-s0001_tess_v1_lc.fits",
+     "sector": 1,
+     "provider": "TESS-SPOC",
+     "sha256": "3915058e985ade81d3ede01867eb71c48104b08fa1b6d0b6e401c02900e7f91f"
+    },
+    {
+     "product": "tess2020212050318-s0028-0000000469970997-0190-s_lc.fits",
+     "sector": 28,
+     "provider": "SPOC",
+     "sha256": "c8af6ed85d5c23041196d37fd19c43657628b8339e703c918f205a112d68b527"
+    },
+    {
+     "product": "hlsp_tess-spoc_tess_phot_0000000469970997-s0068_tess_v1_lc.fits",
+     "sector": 68,
+     "provider": "TESS-SPOC",
+     "sha256": "6f6c709a8df44d62406fccaa98c5b94e7260736b820e6bb2e6b1a8ef4a94aef5"
+    },
+    {
+     "product": "tess2025232030459-s0096-0000000469970997-0293-s_lc.fits",
+     "sector": 96,
+     "provider": "SPOC",
+     "sha256": "5f94bfd32e9d638c4e812870a40764967dbd911d75524b2f24e4aecce9c3ca44"
+    }
+   ],
+   "productErrors": [],
+   "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
   "1551345500": {
    "tic": 1551345500,
    "status": "COMPLETE",
@@ -44764,6 +49655,21 @@
    ],
    "productErrors": [],
    "evidencePointsNote": "Same native reassessment and evidence policy as the matrix candidates; not a confirmation."
+  },
+  "2047578167": {
+   "tic": 2047578167,
+   "status": "NO_NATIVE_PRODUCTS",
+   "assessedAtUtc": "2026-12-31T23:13:12+00:00",
+   "coreSha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
+   "policySha256": "ad2d5a6366f65309d10458b4a624c81b26afe268c13ab9b7aec9cb1a5af68afb",
+   "hypothesis": {
+    "period": 0.872584,
+    "epoch": 1767.02153,
+    "duration": 0.12584
+   },
+   "availableSectors": [],
+   "evidenceScore": null,
+   "note": "Only QLP light curves: no PDCSAP/SAP pair for the native reassessment."
   }
  }
 }
