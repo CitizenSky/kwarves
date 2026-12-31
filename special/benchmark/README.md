@@ -229,6 +229,23 @@ vermutlich wegen eines ungenauen TIC-Radius. Prüfung, ob Gaia-DR3-Parameter die
   Alle drei erfüllt → Gaia-Radius ersetzt den TIC-Radius in der Produktion (mit Freigabe).
 - **Zusätzlich berichtet:** Anteil der Kandidaten, deren TIC-Radius um mehr als 20 % vom Gaia-Radius abweicht.
 
+### Ergebnis Gaia-Sternparameter (2026-12-31): kein Gewinn
+
+`results/gaia_stellar_2026-12-31/evaluation.json`. Mit TIC-Werten werden alle 89 gespeicherten Einstufungen exakt
+reproduziert. Gaia-Radius für 71 von 89 Signalen (46 auch mit FLAME-Masse).
+
+- **Keine Einstufung ändert sich;** AUC bleibt 0,898. Die Kriterien sind formal erfüllt (nicht schlechter), es gibt aber
+  keinen Gewinn.
+- **TIC und Gaia stimmen fast immer überein:** Von 7.506 Kandidaten mit Gaia-Radius weichen 95 (1,3 %) um mehr als 20 % ab.
+- **Der ausgeschlossene Planet** (K2-174 b, TIC 243014114) liegt nicht am Sternradius: Gaia 0,69 R☉ statt TIC 0,76 R☉
+  verschärft das Dauerverhältnis sogar. Wahrscheinlicher ist eine überschätzte Dauer im Trapezfit bei schwachem Signal
+  (SNR 14,6; gemessen 8,3 h, höchstens 4,4 h).
+- **Folgerung:** Keine Umstellung der Produktion (vermeidet auch eine Änderung an `validation_checks.py` und damit den
+  Regel-Hash). Hinweis für die 95 abweichenden Kandidaten möglich; nächster Ansatz für das Dauermerkmal: Unsicherheit des
+  Trapezfits berücksichtigen (bei schwachem Signal kein FAILED aus der Dauer allein).
+- Fehler beim ersten Versuch: 19-stellige Gaia-IDs wurden mit pandas als Gleitkommazahl gelesen und gerundet (Spalte mit
+  Lücken); jetzt als Text gelesen.
+
 ## Grenzen
 
 Kleine Stichprobe; Klassenmischung gleich groß, daher hängt die Precision von der Mischung ab (Falschalarmrate je

@@ -1,0 +1,75 @@
+{
+ "reproducedTic": "89/89",
+ "sources": {
+  "TIC|TIC": 18,
+  "GAIA_FLAME|GAIA_FLAME": 46,
+  "GAIA_FLAME|TIC": 25
+ },
+ "tic": {
+  "dev": {
+   "auc": 0.875,
+   "status": {
+    "EB|FAILED": 1,
+    "EB|NOT_VALIDATED": 1,
+    "PLANET|NOT_VALIDATED": 5,
+    "PLANET|PASS": 13
+   },
+   "failedPlanets": []
+  },
+  "testConfirm": {
+   "auc": 0.898,
+   "status": {
+    "ACTIVE|FAILED": 5,
+    "CONTROL|FAILED": 1,
+    "EB|FAILED": 7,
+    "EB|NOT_VALIDATED": 5,
+    "EB|PASS": 2,
+    "PLANET|FAILED": 1,
+    "PLANET|NOT_VALIDATED": 11,
+    "PLANET|PASS": 37
+   },
+   "failedPlanets": [
+    243014114
+   ]
+  }
+ },
+ "gaia": {
+  "dev": {
+   "auc": 0.875,
+   "status": {
+    "EB|FAILED": 1,
+    "EB|NOT_VALIDATED": 1,
+    "PLANET|NOT_VALIDATED": 5,
+    "PLANET|PASS": 13
+   },
+   "failedPlanets": []
+  },
+  "testConfirm": {
+   "auc": 0.898,
+   "status": {
+    "ACTIVE|FAILED": 5,
+    "CONTROL|FAILED": 1,
+    "EB|FAILED": 7,
+    "EB|NOT_VALIDATED": 5,
+    "EB|PASS": 2,
+    "PLANET|FAILED": 1,
+    "PLANET|NOT_VALIDATED": 11,
+    "PLANET|PASS": 37
+   },
+   "failedPlanets": [
+    243014114
+   ]
+  }
+ },
+ "criteria": {
+  "planetsNotMore": true,
+  "ebsNotFewer": true,
+  "aucAtLeast": true
+ },
+ "verdict": "BESTÄTIGT",
+ "changed": [],
+ "candidatesWithGaiaRadius": 7506,
+ "candidatesTotal": 10235,
+ "radiusOffBy20pct": 95,
+ "radiusOffShare": 0.013
+}

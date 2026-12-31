@@ -2069,3 +2069,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Formmessung brach mit „No module named 'pandas'“ ab, die alten Messungen blieben stehen (keine Bewertung geändert).
   Korrektur: `pandas==3.0.1` in `requirements-quality.txt` (keine Änderung an `validation_checks.py`, kein neuer Hash);
   danach den Messlauf neu starten.
+
+## 2026-12-31 · Gaia-Abgleich der Sternparameter (Benchmark)
+
+- **Auftrag Koni:** „ja mit Gaia-Abgleich anfangen“.
+- **Vorab festgelegt** (Commit `0372d9d5`): Gaia-DR3-Radius (FLAME, sonst GSP-Phot) und FLAME-Masse statt TIC in der
+  Morphologie-Prüfung; Kriterium nicht schlechter bei Planeten, Doppelsternen und AUC.
+- **Werkzeuge:** `main/gaia_stellar.py` (Abfrage `gaiadr3.astrophysical_parameters`, ESA, Ausweichquelle AIP, lokaler
+  Zwischenspeicher), `special/benchmark/gaia_stellar_benchmark.py`.
+- **Ergebnis:** keine Einstufung geändert, AUC 0,898 unverändert; TIC- und Gaia-Radius weichen nur bei 95 von 7.506
+  Kandidaten (1,3 %) um mehr als 20 % ab. Der fälschlich ausgeschlossene Planet K2-174 b liegt nicht am Radius.
+  **Keine Umstellung der Produktion.** Nächster Ansatz: Unsicherheit des Trapezfits beim Dauermerkmal.
