@@ -1,13 +1,13 @@
 {
-  "targets": 10001,
+  "targets": 10056,
   "version": "3.0.1",
   "core_sha256": "caf0d5d84cd6dc316d73b003dcfbfef25c9727d14f231550a6796b4280358e09",
-  "qc_checked_at_utc": "2026-12-30T10:26:24.688339+00:00",
-  "applied_at_utc": "2026-12-30T11:15:30.169849+00:00",
+  "qc_checked_at_utc": "2026-12-30T23:12:37.676394+00:00",
+  "applied_at_utc": "2026-12-30T23:25:59.625502+00:00",
   "old_outputs_preserved": true,
   "counts": {
-    "KNOWN_SECTORS_COVERED": 7259,
-    "PARTIAL_ARCHIVE_COVERAGE": 2819
+    "KNOWN_SECTORS_COVERED": 7306,
+    "PARTIAL_ARCHIVE_COVERAGE": 2827
   },
   "candidates": [
     {
@@ -673,7 +673,7 @@
       "tic": 1522243,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 18.921618027021886,
+      "period": 18.920652638347036,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -731,7 +731,7 @@
       "tic": 1720764,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.581037051078443,
+      "period": 12.579778947373335,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -863,7 +863,7 @@
       "tic": 2616456,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.515029634876113,
+      "period": 12.515029634876111,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -891,7 +891,7 @@
       "tic": 2624725,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 17.609080358862258,
+      "period": 17.61260217493403,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -903,7 +903,7 @@
     },
     {
       "tic": 2672394,
-      "previous_score": null,
+      "previous_score": 56.8,
       "new_score": 78,
       "period": 0.529828,
       "diagnostic_snr": 9.048142040192744,
@@ -912,9 +912,10 @@
       "review_flags": [
         "SECONDARY_REVIEW",
         "PARTIAL_NATIVE_PRODUCT_COVERAGE",
-        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 2684326,
@@ -2283,7 +2284,7 @@
       "tic": 6031291,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 17.618484372375658,
+      "period": 17.637864705185272,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -2473,6 +2474,20 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 7242537,
+      "previous_score": null,
+      "new_score": 79,
+      "period": 0.648106,
+      "diagnostic_snr": 13.46181037548273,
+      "covered_events": 285,
+      "detected_events": 50,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 7263943,
@@ -2879,7 +2894,7 @@
       "tic": 8279953,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.055457674680847,
+      "period": 13.056763220448316,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -3600,7 +3615,7 @@
     },
     {
       "tic": 9454206,
-      "previous_score": null,
+      "previous_score": 55.6,
       "new_score": 81,
       "period": 15.864063,
       "diagnostic_snr": 9.817811672885929,
@@ -3884,6 +3899,19 @@
         "SECONDARY_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 9854161,
+      "previous_score": null,
+      "new_score": 90,
+      "period": 2.74385,
+      "diagnostic_snr": 61.895015027959666,
+      "covered_events": 7,
+      "detected_events": 7,
+      "review_flags": [
+        "SECONDARY_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -4488,7 +4516,7 @@
       "tic": 11568784,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 14.611873570941693,
+      "period": 14.611786283763848,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -5100,7 +5128,7 @@
       "tic": 12820632,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.585787404903016,
+      "period": 13.585745473460408,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -6133,6 +6161,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 14183070,
+      "previous_score": null,
+      "new_score": 62,
+      "period": 50.34473602484472,
+      "diagnostic_snr": 6.491295386397419,
+      "covered_events": 3,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 14226320,
       "previous_score": 64.0,
       "new_score": 90,
@@ -6960,7 +7002,7 @@
       "tic": 16140464,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 91.71146706733366,
+      "period": 91.70791923495194,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -7385,15 +7427,14 @@
     },
     {
       "tic": 16812103,
-      "previous_score": 27.0,
+      "previous_score": 28.2,
       "new_score": 47,
       "period": 15.50029160846624,
       "diagnostic_snr": 2.603999020993477,
       "covered_events": 1,
       "detected_events": 0,
       "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED",
-        "PERIOD_SEARCH_BOUNDARY"
+        "SIGNAL_NOT_ESTABLISHED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -7543,7 +7584,7 @@
     },
     {
       "tic": 17001964,
-      "previous_score": 35.4,
+      "previous_score": 39.6,
       "new_score": 66,
       "period": 14.465099885271092,
       "diagnostic_snr": 4.937370755135696,
@@ -7784,7 +7825,7 @@
       "tic": 17339419,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 26.320134850519217,
+      "period": 26.324351398260866,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -8630,7 +8671,7 @@
     },
     {
       "tic": 18691945,
-      "previous_score": null,
+      "previous_score": 36.0,
       "new_score": 60,
       "period": 18.362115,
       "diagnostic_snr": 5.037672351433508,
@@ -9093,7 +9134,7 @@
       "tic": 20096267,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 27.28018259511738,
+      "period": 27.28038467054401,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -9485,7 +9526,7 @@
     },
     {
       "tic": 20657155,
-      "previous_score": 33.6,
+      "previous_score": 49.0,
       "new_score": 65,
       "period": 19.389965620956954,
       "diagnostic_snr": 5.123429775391947,
@@ -9525,7 +9566,7 @@
     },
     {
       "tic": 20698460,
-      "previous_score": 29.4,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 12.701183671454666,
       "diagnostic_snr": 3.6343899136584894,
@@ -9820,7 +9861,7 @@
     },
     {
       "tic": 21017001,
-      "previous_score": null,
+      "previous_score": 39.0,
       "new_score": 65,
       "period": 56.127755,
       "diagnostic_snr": 4.104940392026756,
@@ -10012,14 +10053,15 @@
     },
     {
       "tic": 21330286,
-      "previous_score": 39.0,
-      "new_score": 66,
-      "period": 15.317582459572517,
-      "diagnostic_snr": 4.645927073367905,
+      "previous_score": 39.6,
+      "new_score": 59,
+      "period": 15.316866684691227,
+      "diagnostic_snr": 4.7907394697975425,
       "covered_events": 4,
       "detected_events": 2,
       "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED"
+        "SIGNAL_NOT_ESTABLISHED",
+        "DEPTH_VARIATION_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -11465,7 +11507,7 @@
     },
     {
       "tic": 23356398,
-      "previous_score": 37.2,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 20.99874969819216,
       "diagnostic_snr": 5.203037951555049,
@@ -11577,14 +11619,13 @@
     {
       "tic": 23708421,
       "previous_score": 19.2,
-      "new_score": 32,
-      "period": 37.54244233278885,
-      "diagnostic_snr": 0.0,
-      "covered_events": 0,
-      "detected_events": 0,
+      "new_score": 51,
+      "period": 37.41730085834622,
+      "diagnostic_snr": 3.3761346511169474,
+      "covered_events": 1,
+      "detected_events": 1,
       "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED",
-        "SAP_PDCSAP_NOT_AVAILABLE"
+        "SIGNAL_NOT_ESTABLISHED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -11875,7 +11916,7 @@
     },
     {
       "tic": 24056145,
-      "previous_score": 33.6,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 60.77099768133693,
       "diagnostic_snr": 3.9612207891783373,
@@ -12106,10 +12147,10 @@
     },
     {
       "tic": 24375395,
-      "previous_score": 31.2,
+      "previous_score": 31.8,
       "new_score": 53,
-      "period": 24.948581343269797,
-      "diagnostic_snr": 4.322850888567189,
+      "period": 24.95040240760142,
+      "diagnostic_snr": 4.495706931335862,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -12163,7 +12204,7 @@
       "tic": 24456654,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 84.684828133466,
+      "period": 84.69146487548272,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -12178,7 +12219,7 @@
       "tic": 24461638,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 33.26676279647927,
+      "period": 33.266618534715185,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -12440,7 +12481,7 @@
       "tic": 24978792,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.811148412193367,
+      "period": 12.812429527034585,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -12981,7 +13022,7 @@
       "tic": 25827982,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 54.797630258765125,
+      "period": 54.5236421074713,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -12994,9 +13035,9 @@
     },
     {
       "tic": 25956028,
-      "previous_score": 16.2,
+      "previous_score": 19.2,
       "new_score": 32,
-      "period": 25.626722777100255,
+      "period": 25.626186653192782,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -13966,6 +14007,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 27006550,
+      "previous_score": null,
+      "new_score": 68,
+      "period": 86.733219,
+      "diagnostic_snr": 5.992803125307089,
+      "covered_events": 4,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 27007362,
       "previous_score": 30.0,
       "new_score": 55,
@@ -14491,6 +14546,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 27874479,
+      "previous_score": null,
+      "new_score": 81,
+      "period": 0.77793130959375,
+      "diagnostic_snr": 9.213130597031462,
+      "covered_events": 126,
+      "detected_events": 5,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 27888555,
       "previous_score": 39.6,
       "new_score": 66,
@@ -14549,7 +14618,7 @@
       "tic": 27973249,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 33.8166720112341,
+      "period": 33.81675651066441,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -14952,7 +15021,7 @@
     },
     {
       "tic": 28348755,
-      "previous_score": 39.0,
+      "previous_score": 40.2,
       "new_score": 67,
       "period": 27.293745296838328,
       "diagnostic_snr": 8.783034460724723,
@@ -16163,9 +16232,9 @@
     },
     {
       "tic": 29849276,
-      "previous_score": 16.2,
+      "previous_score": 19.2,
       "new_score": 32,
-      "period": 37.52205537790386,
+      "period": 37.519656269503734,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -16537,10 +16606,10 @@
     },
     {
       "tic": 30832104,
-      "previous_score": 27.0,
-      "new_score": 51,
-      "period": 26.456511441007326,
-      "diagnostic_snr": 2.0240452235204036,
+      "previous_score": 27.6,
+      "new_score": 50,
+      "period": 26.45684464644109,
+      "diagnostic_snr": 1.859844252729483,
       "covered_events": 3,
       "detected_events": 0,
       "review_flags": [
@@ -16610,7 +16679,7 @@
     },
     {
       "tic": 30948608,
-      "previous_score": null,
+      "previous_score": 42.6,
       "new_score": 71,
       "period": 14.739555,
       "diagnostic_snr": 12.373160101998154,
@@ -16694,7 +16763,7 @@
     },
     {
       "tic": 31088753,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.9635909999999999,
       "diagnostic_snr": 42.88506804285021,
@@ -17080,7 +17149,7 @@
     },
     {
       "tic": 31853543,
-      "previous_score": 32.4,
+      "previous_score": 29.4,
       "new_score": 49,
       "period": 38.91371975923184,
       "diagnostic_snr": 1.276745146718051,
@@ -17120,7 +17189,7 @@
     },
     {
       "tic": 31871193,
-      "previous_score": null,
+      "previous_score": 36.6,
       "new_score": 61,
       "period": 160.56545526315787,
       "diagnostic_snr": 5.904373628143504,
@@ -17502,7 +17571,7 @@
       "tic": 32395798,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 14.370238905473554,
+      "period": 14.366254804820985,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -17630,7 +17699,7 @@
       "tic": 32541024,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 57.48123200046159,
+      "period": 57.482254798184016,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -17686,7 +17755,7 @@
       "tic": 32553905,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 41.63204167736653,
+      "period": 41.630262530286295,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -18621,7 +18690,7 @@
       "tic": 34309649,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 62.374233094662685,
+      "period": 62.37230796401161,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -18807,12 +18876,12 @@
     },
     {
       "tic": 34716062,
-      "previous_score": 34.2,
-      "new_score": 56,
-      "period": 38.7427566797153,
-      "diagnostic_snr": 3.368638436832326,
+      "previous_score": 33.6,
+      "new_score": 63,
+      "period": 38.740899998085276,
+      "diagnostic_snr": 4.103460911584888,
       "covered_events": 5,
-      "detected_events": 2,
+      "detected_events": 3,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
         "DEPTH_VARIATION_REVIEW"
@@ -19377,7 +19446,7 @@
     },
     {
       "tic": 35278556,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.932428,
       "diagnostic_snr": 21.526379476556983,
@@ -19446,7 +19515,7 @@
     },
     {
       "tic": 35510014,
-      "previous_score": null,
+      "previous_score": 46.2,
       "new_score": 77,
       "period": 0.615403,
       "diagnostic_snr": 8.852794679872428,
@@ -19548,7 +19617,7 @@
       "tic": 35705878,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 75.58765735855401,
+      "period": 75.5863478010807,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -21053,7 +21122,7 @@
     },
     {
       "tic": 38245920,
-      "previous_score": 39.6,
+      "previous_score": 41.4,
       "new_score": 69,
       "period": 4.151714602882895,
       "diagnostic_snr": 5.771542423775832,
@@ -21268,6 +21337,21 @@
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
         "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 38440163,
+      "previous_score": null,
+      "new_score": 77,
+      "period": 0.95642,
+      "diagnostic_snr": 12.404369272875392,
+      "covered_events": 130,
+      "detected_events": 19,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -22120,7 +22204,7 @@
     },
     {
       "tic": 39949330,
-      "previous_score": 35.4,
+      "previous_score": 54.4,
       "new_score": 74,
       "period": 16.667836260051395,
       "diagnostic_snr": 6.13450559868381,
@@ -22473,7 +22557,7 @@
       "tic": 41117582,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.427057837189244,
+      "period": 12.42954324875668,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -22961,8 +23045,8 @@
       "tic": 42549024,
       "previous_score": 37.8,
       "new_score": 63,
-      "period": 2.4225800213745994,
-      "diagnostic_snr": 4.400059729101584,
+      "period": 2.422580021374599,
+      "diagnostic_snr": 4.400059729101557,
       "covered_events": 31,
       "detected_events": 0,
       "review_flags": [
@@ -23116,9 +23200,9 @@
     {
       "tic": 42982384,
       "previous_score": 31.2,
-      "new_score": 52,
-      "period": 71.626342820673,
-      "diagnostic_snr": 3.77496065186333,
+      "new_score": 53,
+      "period": 71.62307718194256,
+      "diagnostic_snr": 4.108551856120815,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -24011,7 +24095,7 @@
       "tic": 44791301,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 26.64112743634937,
+      "period": 26.64064999678958,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -24038,7 +24122,7 @@
       "tic": 44893404,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 28.22083523532251,
+      "period": 28.221205587490953,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -24318,7 +24402,7 @@
       "tic": 45798523,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 26.39215731545439,
+      "period": 26.394796531185936,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -24372,7 +24456,7 @@
       "tic": 45921390,
       "previous_score": 16.2,
       "new_score": 27,
-      "period": 84.00021406792345,
+      "period": 83.58021299758383,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -24498,15 +24582,13 @@
     },
     {
       "tic": 46259631,
-      "previous_score": 34.8,
-      "new_score": 69,
-      "period": 13.147739046308942,
-      "diagnostic_snr": 6.2871701225483765,
+      "previous_score": 41.4,
+      "new_score": 77,
+      "period": 13.148240868409946,
+      "diagnostic_snr": 10.441929536896865,
       "covered_events": 2,
       "detected_events": 2,
-      "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED"
-      ],
+      "review_flags": [],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
@@ -24708,7 +24790,7 @@
     },
     {
       "tic": 46617577,
-      "previous_score": 33.0,
+      "previous_score": 32.4,
       "new_score": 54,
       "period": 8.283966967269299,
       "diagnostic_snr": 3.5721016032358084,
@@ -25101,7 +25183,7 @@
       "tic": 47228601,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 15.416765592142658,
+      "period": 15.339681764181945,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -25157,9 +25239,9 @@
     },
     {
       "tic": 47295522,
-      "previous_score": 19.2,
+      "previous_score": 16.2,
       "new_score": 32,
-      "period": 72.02925834289725,
+      "period": 72.02925834289724,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -25243,9 +25325,9 @@
     {
       "tic": 47352667,
       "previous_score": 31.2,
-      "new_score": 52,
-      "period": 49.85687636761133,
-      "diagnostic_snr": 3.994811741119812,
+      "new_score": 58,
+      "period": 49.85605364687918,
+      "diagnostic_snr": 6.967940373592117,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -25298,7 +25380,7 @@
     },
     {
       "tic": 47381162,
-      "previous_score": 35.4,
+      "previous_score": 40.2,
       "new_score": 67,
       "period": 14.32691016109511,
       "diagnostic_snr": 5.324536527487563,
@@ -25400,7 +25482,7 @@
       "tic": 47424878,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 22.700733024371797,
+      "period": 22.698663947143014,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -25778,7 +25860,7 @@
     },
     {
       "tic": 47875078,
-      "previous_score": null,
+      "previous_score": 26.4,
       "new_score": 44,
       "period": 148.89,
       "diagnostic_snr": 4.812048286522553,
@@ -25788,9 +25870,10 @@
         "SIGNAL_NOT_ESTABLISHED",
         "SAP_PDCSAP_NOT_AVAILABLE",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
-        "QLP_LEGACY_SAP_ONLY"
+        "QLP_LEGACY_SAP_ONLY",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 47895198,
@@ -25864,7 +25947,7 @@
     },
     {
       "tic": 48085940,
-      "previous_score": 28.8,
+      "previous_score": 26.4,
       "new_score": 49,
       "period": 32.49786076891142,
       "diagnostic_snr": 3.0861580882121125,
@@ -25878,15 +25961,13 @@
     },
     {
       "tic": 48089367,
-      "previous_score": 31.8,
-      "new_score": 69,
-      "period": 115.91090166988351,
-      "diagnostic_snr": 6.032026765454501,
+      "previous_score": 41.4,
+      "new_score": 73,
+      "period": 115.91838945422911,
+      "diagnostic_snr": 8.303961016632947,
       "covered_events": 2,
       "detected_events": 2,
-      "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED"
-      ],
+      "review_flags": [],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
@@ -25950,9 +26031,9 @@
     },
     {
       "tic": 48204351,
-      "previous_score": 19.2,
+      "previous_score": 16.2,
       "new_score": 32,
-      "period": 12.52428713984212,
+      "period": 12.520529853700166,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -26477,7 +26558,7 @@
     },
     {
       "tic": 49427281,
-      "previous_score": 27.0,
+      "previous_score": 29.4,
       "new_score": 49,
       "period": 13.654971907991202,
       "diagnostic_snr": 3.308813752393848,
@@ -26874,7 +26955,7 @@
       "tic": 49735728,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 77.17576947482486,
+      "period": 77.17599767047676,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -26994,7 +27075,7 @@
       "tic": 49869038,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 16.00817444071653,
+      "period": 15.928133568512948,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -27267,7 +27348,7 @@
       "tic": 50587969,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 60.21328125702869,
+      "period": 60.21328125702868,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -27492,7 +27573,7 @@
       "tic": 51442824,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 40.710293758289374,
+      "period": 40.71133761197549,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -27695,7 +27776,7 @@
       "tic": 51700469,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 31.920695735141607,
+      "period": 31.920339742252366,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -27896,7 +27977,7 @@
     },
     {
       "tic": 51941732,
-      "previous_score": 34.8,
+      "previous_score": 36.6,
       "new_score": 61,
       "period": 26.32915857353605,
       "diagnostic_snr": 5.500656340158172,
@@ -28017,7 +28098,7 @@
     },
     {
       "tic": 52022129,
-      "previous_score": 30.6,
+      "previous_score": 38.4,
       "new_score": 64,
       "period": 15.601936184552303,
       "diagnostic_snr": 3.8811736176760765,
@@ -28958,10 +29039,10 @@
     },
     {
       "tic": 53831096,
-      "previous_score": 31.8,
-      "new_score": 59,
-      "period": 18.228431900104134,
-      "diagnostic_snr": 7.140171268573549,
+      "previous_score": 32.4,
+      "new_score": 60,
+      "period": 18.22911717949887,
+      "diagnostic_snr": 7.586077464094774,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -28971,10 +29052,10 @@
     },
     {
       "tic": 53831280,
-      "previous_score": 31.2,
-      "new_score": 54,
-      "period": 51.343046145611346,
-      "diagnostic_snr": 4.606514011753488,
+      "previous_score": 32.4,
+      "new_score": 57,
+      "period": 51.34656279260762,
+      "diagnostic_snr": 6.379755160079744,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -29872,13 +29953,14 @@
     {
       "tic": 55378311,
       "previous_score": 31.2,
-      "new_score": 52,
-      "period": 10.8036051250109,
-      "diagnostic_snr": 2.804996863250205,
+      "new_score": 58,
+      "period": 10.842879407171234,
+      "diagnostic_snr": 4.211064302962739,
       "covered_events": 6,
-      "detected_events": 0,
+      "detected_events": 2,
       "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED"
+        "SIGNAL_NOT_ESTABLISHED",
+        "DEPTH_VARIATION_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -29962,7 +30044,7 @@
       "tic": 55441809,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 30.70729773307969,
+      "period": 30.706655320993224,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -30157,9 +30239,9 @@
     },
     {
       "tic": 55682348,
-      "previous_score": 19.2,
+      "previous_score": 16.2,
       "new_score": 32,
-      "period": 58.279471162241045,
+      "period": 58.249870979370826,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -30592,7 +30674,7 @@
       "tic": 56558989,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 24.86234080270115,
+      "period": 24.863043128712526,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -30960,7 +31042,7 @@
     },
     {
       "tic": 57254941,
-      "previous_score": 32.4,
+      "previous_score": 40.8,
       "new_score": 68,
       "period": 14.698288279097948,
       "diagnostic_snr": 5.678602517298217,
@@ -31387,7 +31469,7 @@
       "tic": 58542531,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 83.0877926429835,
+      "period": 83.088885903413,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -31587,7 +31669,7 @@
     },
     {
       "tic": 58797812,
-      "previous_score": 43.2,
+      "previous_score": 46.2,
       "new_score": 77,
       "period": 0.5430408476879175,
       "diagnostic_snr": 3.553963191893357,
@@ -31960,16 +32042,13 @@
     },
     {
       "tic": 59678852,
-      "previous_score": null,
-      "new_score": 76,
-      "period": 1.468789,
-      "diagnostic_snr": 6.6526607557230095,
+      "previous_score": 45.6,
+      "new_score": 79,
+      "period": 1.4687952289609838,
+      "diagnostic_snr": 7.181390714360305,
       "covered_events": 78,
-      "detected_events": 4,
-      "review_flags": [
-        "SIGNAL_NOT_ESTABLISHED",
-        "DEPTH_VARIATION_REVIEW"
-      ],
+      "detected_events": 2,
+      "review_flags": [],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
@@ -32731,7 +32810,7 @@
     },
     {
       "tic": 60988807,
-      "previous_score": 49.0,
+      "previous_score": 47.8,
       "new_score": 68,
       "period": 20.318868057999097,
       "diagnostic_snr": 6.976349711968135,
@@ -33666,7 +33745,7 @@
       "tic": 62460029,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 75.86401414706648,
+      "period": 75.8641614558318,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -34949,7 +35028,7 @@
       "tic": 65347836,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 69.09339592051124,
+      "period": 69.0951495600016,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -35215,7 +35294,7 @@
     },
     {
       "tic": 65916437,
-      "previous_score": 32.4,
+      "previous_score": 33.6,
       "new_score": 56,
       "period": 13.50500576115534,
       "diagnostic_snr": 3.1792233016730433,
@@ -35286,7 +35365,7 @@
       "tic": 66100263,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 97.54947042748249,
+      "period": 97.54947042748248,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -35943,7 +36022,7 @@
     },
     {
       "tic": 66805620,
-      "previous_score": null,
+      "previous_score": 22.8,
       "new_score": 43,
       "period": 94.59,
       "diagnostic_snr": 4.281134369049222,
@@ -36503,7 +36582,7 @@
       "tic": 67583849,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 27.46220966487152,
+      "period": 27.462209664871516,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -37654,7 +37733,7 @@
       "tic": 69909266,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 31.13607040920145,
+      "period": 31.136492307174475,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -37873,7 +37952,7 @@
     },
     {
       "tic": 70284330,
-      "previous_score": 36.0,
+      "previous_score": 36.6,
       "new_score": 61,
       "period": 36.57361531558398,
       "diagnostic_snr": 5.80371438976049,
@@ -38170,7 +38249,7 @@
       "tic": 70667124,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.585307689744855,
+      "period": 13.585243304400354,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -38358,7 +38437,7 @@
       "tic": 70964316,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 84.67062146860887,
+      "period": 84.67062146860886,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -38690,7 +38769,7 @@
       "tic": 71317367,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 64.12418876303114,
+      "period": 64.12556777784324,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -38833,7 +38912,7 @@
       "tic": 71470695,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 32.8785702755687,
+      "period": 32.87809923587994,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -39946,7 +40025,7 @@
     },
     {
       "tic": 73482541,
-      "previous_score": 39.6,
+      "previous_score": 40.8,
       "new_score": 68,
       "period": 16.793586662577486,
       "diagnostic_snr": 5.787535945067952,
@@ -40435,7 +40514,7 @@
     },
     {
       "tic": 76453173,
-      "previous_score": null,
+      "previous_score": 53.8,
       "new_score": 78,
       "period": 39.343048,
       "diagnostic_snr": 11.741406022038648,
@@ -41166,7 +41245,7 @@
     },
     {
       "tic": 79530861,
-      "previous_score": null,
+      "previous_score": 40.8,
       "new_score": 68,
       "period": 25.430074,
       "diagnostic_snr": 5.78250518680248,
@@ -41193,7 +41272,7 @@
     },
     {
       "tic": 79566479,
-      "previous_score": null,
+      "previous_score": 49.0,
       "new_score": 65,
       "period": 14.496681663919597,
       "diagnostic_snr": 10.454836093027158,
@@ -41804,7 +41883,7 @@
     },
     {
       "tic": 81752497,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 1.585932,
       "diagnostic_snr": 75.75809886853358,
@@ -41812,9 +41891,10 @@
       "detected_events": 48,
       "review_flags": [
         "SECONDARY_REVIEW",
-        "DEPTH_VARIATION_REVIEW"
+        "DEPTH_VARIATION_REVIEW",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 81788096,
@@ -44109,6 +44189,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 90953428,
+      "previous_score": null,
+      "new_score": 90,
+      "period": 0.5842711977765725,
+      "diagnostic_snr": 39.664693221416165,
+      "covered_events": 100,
+      "detected_events": 100,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 91010808,
       "previous_score": 34.2,
       "new_score": 57,
@@ -44409,7 +44503,7 @@
     },
     {
       "tic": 91715346,
-      "previous_score": null,
+      "previous_score": 52.6,
       "new_score": 71,
       "period": 0.61543,
       "diagnostic_snr": 9.271876897043931,
@@ -45007,6 +45101,21 @@
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 93125144,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 15.041805,
+      "diagnostic_snr": 20.719969928322445,
+      "covered_events": 15,
+      "detected_events": 11,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -45839,7 +45948,7 @@
     },
     {
       "tic": 96614227,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 1.0608468170873124,
       "diagnostic_snr": 27.855246125900184,
@@ -45847,9 +45956,10 @@
       "detected_events": 54,
       "review_flags": [
         "SECONDARY_REVIEW",
-        "DEPTH_VARIATION_REVIEW"
+        "DEPTH_VARIATION_REVIEW",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 96685341,
@@ -46244,7 +46354,7 @@
     },
     {
       "tic": 97660123,
-      "previous_score": null,
+      "previous_score": 34.8,
       "new_score": 58,
       "period": 38.66,
       "diagnostic_snr": 6.747167323159468,
@@ -46368,6 +46478,19 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 98323680,
+      "previous_score": null,
+      "new_score": 89,
+      "period": 0.945632,
+      "diagnostic_snr": 9.627245837356153,
+      "covered_events": 154,
+      "detected_events": 4,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 98426476,
@@ -46669,7 +46792,7 @@
     },
     {
       "tic": 99475498,
-      "previous_score": null,
+      "previous_score": 32.4,
       "new_score": 59,
       "period": 53.289037,
       "diagnostic_snr": 4.67879654770915,
@@ -46682,7 +46805,7 @@
     },
     {
       "tic": 99494673,
-      "previous_score": null,
+      "previous_score": 54.4,
       "new_score": 74,
       "period": 0.611821,
       "diagnostic_snr": 10.748254993042195,
@@ -46759,6 +46882,20 @@
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 99653287,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.621752,
+      "diagnostic_snr": 24.296168321462176,
+      "covered_events": 131,
+      "detected_events": 37,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -48706,7 +48843,7 @@
     },
     {
       "tic": 109848466,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.606907,
       "diagnostic_snr": 20.516982559912808,
@@ -49343,7 +49480,7 @@
     },
     {
       "tic": 114321412,
-      "previous_score": null,
+      "previous_score": 52.8,
       "new_score": 88,
       "period": 0.894475,
       "diagnostic_snr": 12.77773308369517,
@@ -49356,7 +49493,7 @@
     },
     {
       "tic": 114592893,
-      "previous_score": null,
+      "previous_score": 38.4,
       "new_score": 64,
       "period": 21.945451466666665,
       "diagnostic_snr": 7.121505573304343,
@@ -49511,7 +49648,7 @@
     },
     {
       "tic": 115104943,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.576748,
       "diagnostic_snr": 27.562577271193597,
@@ -50291,10 +50428,10 @@
       "tic": 118177790,
       "previous_score": 59.8,
       "new_score": 83,
-      "period": 0.7366433737610618,
-      "diagnostic_snr": 23.282056135752548,
+      "period": 0.7366650823084221,
+      "diagnostic_snr": 25.55507704555096,
       "covered_events": 332,
-      "detected_events": 95,
+      "detected_events": 96,
       "review_flags": [
         "SECONDARY_REVIEW",
         "DEPTH_VARIATION_REVIEW",
@@ -50356,7 +50493,7 @@
     },
     {
       "tic": 118307280,
-      "previous_score": null,
+      "previous_score": 58.6,
       "new_score": 81,
       "period": 14.421962,
       "diagnostic_snr": 14.513570086998321,
@@ -51236,6 +51373,19 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 122669776,
+      "previous_score": null,
+      "new_score": 76,
+      "period": 41.506418,
+      "diagnostic_snr": 7.4175504365750085,
+      "covered_events": 4,
+      "detected_events": 3,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 122711137,
       "previous_score": 38.4,
       "new_score": 64,
@@ -51598,7 +51748,7 @@
       "tic": 124306858,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.164437887846852,
+      "period": 13.164338308135143,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -52163,7 +52313,7 @@
     },
     {
       "tic": 126653436,
-      "previous_score": null,
+      "previous_score": 48.0,
       "new_score": 80,
       "period": 0.5236887051226994,
       "diagnostic_snr": 13.747537450814187,
@@ -53176,7 +53326,7 @@
     },
     {
       "tic": 133745276,
-      "previous_score": null,
+      "previous_score": 52.2,
       "new_score": 87,
       "period": 0.995195,
       "diagnostic_snr": 13.696189033888405,
@@ -54661,6 +54811,19 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 140361575,
+      "previous_score": null,
+      "new_score": 81,
+      "period": 29.383949,
+      "diagnostic_snr": 9.607126145892366,
+      "covered_events": 6,
+      "detected_events": 5,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 140369353,
       "previous_score": 59.8,
       "new_score": 83,
@@ -54753,10 +54916,10 @@
     },
     {
       "tic": 140608684,
-      "previous_score": null,
-      "new_score": 59,
+      "previous_score": 35.4,
+      "new_score": 61,
       "period": 12.339541108986616,
-      "diagnostic_snr": 0.9527731858446584,
+      "diagnostic_snr": 1.643012184277609,
       "covered_events": 71,
       "detected_events": 2,
       "review_flags": [
@@ -55009,7 +55172,7 @@
     },
     {
       "tic": 141487664,
-      "previous_score": null,
+      "previous_score": 44.4,
       "new_score": 74,
       "period": 370.811314,
       "diagnostic_snr": 8.964307032103482,
@@ -55228,7 +55391,7 @@
     },
     {
       "tic": 141914082,
-      "previous_score": null,
+      "previous_score": 50.2,
       "new_score": 67,
       "period": 15.942910715243904,
       "diagnostic_snr": 11.100283371634461,
@@ -55663,7 +55826,7 @@
     },
     {
       "tic": 143045445,
-      "previous_score": null,
+      "previous_score": 53.2,
       "new_score": 72,
       "period": 15.490403,
       "diagnostic_snr": 10.422456796630994,
@@ -56076,7 +56239,7 @@
       "tic": 144516963,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 27.28071147582613,
+      "period": 27.280922954209665,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -56594,6 +56757,19 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 147226218,
+      "previous_score": null,
+      "new_score": 95,
+      "period": 3.871577,
+      "diagnostic_snr": 12.558126932644265,
+      "covered_events": 22,
+      "detected_events": 7,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 147244838,
       "previous_score": 64.0,
       "new_score": 90,
@@ -57016,7 +57192,7 @@
     },
     {
       "tic": 148911825,
-      "previous_score": null,
+      "previous_score": 42.0,
       "new_score": 70,
       "period": 97.79990124999999,
       "diagnostic_snr": 6.590635603944041,
@@ -57333,7 +57509,7 @@
     },
     {
       "tic": 149625254,
-      "previous_score": null,
+      "previous_score": 30.6,
       "new_score": 56,
       "period": 250.566767208413,
       "diagnostic_snr": 3.078442148863082,
@@ -57630,6 +57806,19 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 150313948,
+      "previous_score": null,
+      "new_score": 59,
+      "period": 86.865041,
+      "diagnostic_snr": 4.720357716907207,
+      "covered_events": 5,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 150358641,
@@ -59347,6 +59536,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 156907961,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.511119,
+      "diagnostic_snr": 11.628096625446048,
+      "covered_events": 316,
+      "detected_events": 4,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 156918868,
       "previous_score": 27.6,
       "new_score": 46,
@@ -59556,7 +59759,7 @@
     },
     {
       "tic": 157861370,
-      "previous_score": null,
+      "previous_score": 42.0,
       "new_score": 70,
       "period": 24.945871,
       "diagnostic_snr": 6.746923730930708,
@@ -59749,7 +59952,7 @@
     },
     {
       "tic": 158410423,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.500518,
       "diagnostic_snr": 20.196189825437067,
@@ -59803,6 +60006,19 @@
         "SECONDARY_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 158563974,
+      "previous_score": null,
+      "new_score": 67,
+      "period": 51.370915,
+      "diagnostic_snr": 5.265549597754033,
+      "covered_events": 4,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -60235,7 +60451,7 @@
     },
     {
       "tic": 159858571,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 50,
       "period": 66.65,
       "diagnostic_snr": 7.8739398898490975,
@@ -61382,7 +61598,7 @@
     },
     {
       "tic": 165218140,
-      "previous_score": null,
+      "previous_score": 36.0,
       "new_score": 60,
       "period": 14.28867,
       "diagnostic_snr": 5.199225514340718,
@@ -61438,7 +61654,7 @@
     },
     {
       "tic": 165370765,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 55,
       "period": 17.019203,
       "diagnostic_snr": 4.36099933269327,
@@ -61851,7 +62067,7 @@
     },
     {
       "tic": 166177078,
-      "previous_score": null,
+      "previous_score": 49.0,
       "new_score": 65,
       "period": 16.995107,
       "diagnostic_snr": 5.149319727549017,
@@ -62093,10 +62309,10 @@
     },
     {
       "tic": 167006298,
-      "previous_score": null,
+      "previous_score": 27.6,
       "new_score": 46,
-      "period": 266.32509216061186,
-      "diagnostic_snr": 5.841563524509419,
+      "period": 266.326913809669,
+      "diagnostic_snr": 5.867658191694219,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -62178,7 +62394,7 @@
     },
     {
       "tic": 167419988,
-      "previous_score": null,
+      "previous_score": 28.8,
       "new_score": 48,
       "period": 320.57,
       "diagnostic_snr": 6.517888801405818,
@@ -62340,7 +62556,7 @@
     },
     {
       "tic": 167755378,
-      "previous_score": null,
+      "previous_score": 26.4,
       "new_score": 44,
       "period": 439.48,
       "diagnostic_snr": 4.696730218957872,
@@ -63065,6 +63281,22 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 171917416,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 1.3048846249571182,
+      "diagnostic_snr": 21.586738348510693,
+      "covered_events": 120,
+      "detected_events": 47,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 171983872,
       "previous_score": 62.8,
       "new_score": 93,
@@ -63175,6 +63407,21 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 172424739,
+      "previous_score": null,
+      "new_score": 56,
+      "period": 37.858177,
+      "diagnostic_snr": 4.559192314353849,
+      "covered_events": 4,
+      "detected_events": 0,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 172529081,
       "previous_score": 36.0,
       "new_score": 60,
@@ -63267,7 +63514,7 @@
     },
     {
       "tic": 172960773,
-      "previous_score": null,
+      "previous_score": 57.4,
       "new_score": 84,
       "period": 0.5238720245757384,
       "diagnostic_snr": 10.933526016751223,
@@ -63593,10 +63840,10 @@
     },
     {
       "tic": 174000626,
-      "previous_score": null,
-      "new_score": 55,
-      "period": 224.61044197860963,
-      "diagnostic_snr": 5.253235285622313,
+      "previous_score": 33.0,
+      "new_score": 56,
+      "period": 223.49521591652072,
+      "diagnostic_snr": 5.556719493558518,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -63791,7 +64038,7 @@
     },
     {
       "tic": 175491644,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 7.044497,
       "diagnostic_snr": 35.61921697485031,
@@ -64377,7 +64624,7 @@
       "tic": 177997903,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 11.710009154292857,
+      "period": 11.710009154292855,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -64525,6 +64772,21 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 178543268,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.6458793483238636,
+      "diagnostic_snr": 17.05523328075784,
+      "covered_events": 159,
+      "detected_events": 18,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 178626188,
       "previous_score": 37.8,
       "new_score": 63,
@@ -64597,7 +64859,7 @@
     },
     {
       "tic": 178833477,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.596786,
       "diagnostic_snr": 20.16079856170095,
@@ -64696,7 +64958,7 @@
       "tic": 179324612,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 78.40063722702969,
+      "period": 78.40207313613641,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -65740,7 +66002,7 @@
     },
     {
       "tic": 185452725,
-      "previous_score": null,
+      "previous_score": 59.2,
       "new_score": 82,
       "period": 0.74223,
       "diagnostic_snr": 14.697279392633334,
@@ -65953,7 +66215,7 @@
     },
     {
       "tic": 186540577,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.81302,
       "diagnostic_snr": 24.28746710705806,
@@ -66612,6 +66874,19 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 189141593,
+      "previous_score": null,
+      "new_score": 92,
+      "period": 3.411621,
+      "diagnostic_snr": 11.343018472703923,
+      "covered_events": 32,
+      "detected_events": 6,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 189202394,
       "previous_score": 51.0,
       "new_score": 85,
@@ -66805,7 +67080,7 @@
     },
     {
       "tic": 191080974,
-      "previous_score": null,
+      "previous_score": 35.4,
       "new_score": 59,
       "period": 19.828285,
       "diagnostic_snr": 4.5191524932889005,
@@ -68021,7 +68296,7 @@
     },
     {
       "tic": 198280992,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 50,
       "period": 252.87,
       "diagnostic_snr": 7.934985515153542,
@@ -68122,7 +68397,7 @@
     },
     {
       "tic": 198363235,
-      "previous_score": null,
+      "previous_score": 40.8,
       "new_score": 68,
       "period": 35.725968,
       "diagnostic_snr": 5.9875468357572155,
@@ -68316,12 +68591,12 @@
     },
     {
       "tic": 198734398,
-      "previous_score": null,
-      "new_score": 78,
-      "period": 0.583998,
-      "diagnostic_snr": 9.082332965616095,
-      "covered_events": 163,
-      "detected_events": 3,
+      "previous_score": 46.8,
+      "new_score": 76,
+      "period": 0.5843063747632921,
+      "diagnostic_snr": 10.54109970775277,
+      "covered_events": 162,
+      "detected_events": 2,
       "review_flags": [
         "SECONDARY_REVIEW"
       ],
@@ -69348,7 +69623,7 @@
     },
     {
       "tic": 202381441,
-      "previous_score": null,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 20.009556,
       "diagnostic_snr": 5.0548355747894105,
@@ -69457,12 +69732,12 @@
     },
     {
       "tic": 202636010,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
-      "period": 0.8910289517473118,
-      "diagnostic_snr": 20.387841990638137,
+      "period": 0.891041396285744,
+      "diagnostic_snr": 20.560169758535846,
       "covered_events": 167,
-      "detected_events": 23,
+      "detected_events": 25,
       "review_flags": [
         "SECONDARY_REVIEW",
         "DEPTH_VARIATION_REVIEW",
@@ -70528,7 +70803,7 @@
     },
     {
       "tic": 208538982,
-      "previous_score": null,
+      "previous_score": 41.2,
       "new_score": 57,
       "period": 0.581712,
       "diagnostic_snr": 4.779635798339878,
@@ -70538,9 +70813,10 @@
         "SIGNAL_NOT_ESTABLISHED",
         "ODD_EVEN_REVIEW",
         "DEPTH_VARIATION_REVIEW",
-        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 208789524,
@@ -71661,9 +71937,9 @@
     },
     {
       "tic": 218291131,
-      "previous_score": 16.2,
+      "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.397388963375134,
+      "period": 13.40944661344217,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -72239,7 +72515,7 @@
     },
     {
       "tic": 219470695,
-      "previous_score": null,
+      "previous_score": 50.2,
       "new_score": 67,
       "period": 16.638576222761902,
       "diagnostic_snr": 6.318575326540587,
@@ -72493,6 +72769,21 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 219820988,
+      "previous_score": null,
+      "new_score": 75,
+      "period": 210.650759,
+      "diagnostic_snr": 10.24368476107578,
+      "covered_events": 4,
+      "detected_events": 3,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 219843981,
       "previous_score": 64.0,
       "new_score": 90,
@@ -72589,8 +72880,19 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
-      "tic": 219881066,
+      "tic": 219880829,
       "previous_score": null,
+      "new_score": 85,
+      "period": 0.780882,
+      "diagnostic_snr": 7.691512394960385,
+      "covered_events": 1058,
+      "detected_events": 7,
+      "review_flags": [],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 219881066,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 182.97,
       "diagnostic_snr": 11.061012444323039,
@@ -72663,7 +72965,7 @@
     },
     {
       "tic": 219955130,
-      "previous_score": null,
+      "previous_score": 28.2,
       "new_score": 47,
       "period": 498.6636543137255,
       "diagnostic_snr": 2.6819636970874896,
@@ -72968,7 +73270,7 @@
     },
     {
       "tic": 220538513,
-      "previous_score": null,
+      "previous_score": 29.4,
       "new_score": 49,
       "period": 60.02,
       "diagnostic_snr": 7.412536487871672,
@@ -74066,7 +74368,7 @@
     },
     {
       "tic": 229658137,
-      "previous_score": null,
+      "previous_score": 54.0,
       "new_score": 90,
       "period": 0.599287,
       "diagnostic_snr": 17.644964122391414,
@@ -74337,12 +74639,12 @@
     },
     {
       "tic": 229944188,
-      "previous_score": 59.8,
+      "previous_score": 62.8,
       "new_score": 93,
-      "period": 0.9741783181591877,
-      "diagnostic_snr": 90.46161968817557,
-      "covered_events": 802,
-      "detected_events": 386,
+      "period": 0.9741732495935364,
+      "diagnostic_snr": 89.73585261082184,
+      "covered_events": 801,
+      "detected_events": 390,
       "review_flags": [
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
@@ -74515,7 +74817,7 @@
     },
     {
       "tic": 230066201,
-      "previous_score": null,
+      "previous_score": 49.6,
       "new_score": 66,
       "period": 0.6026037383177569,
       "diagnostic_snr": 1.8749869211606878,
@@ -74590,7 +74892,7 @@
     },
     {
       "tic": 230086038,
-      "previous_score": null,
+      "previous_score": 22.2,
       "new_score": 37,
       "period": 323.91,
       "diagnostic_snr": 2.9249882063704207,
@@ -74614,6 +74916,20 @@
       "detected_events": 2,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 230091069,
+      "previous_score": null,
+      "new_score": 67,
+      "period": 33.056212,
+      "diagnostic_snr": 5.380498016169833,
+      "covered_events": 24,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -74712,7 +75028,7 @@
     },
     {
       "tic": 230239007,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 50,
       "period": 77.86,
       "diagnostic_snr": 7.839695281433283,
@@ -74797,7 +75113,7 @@
     },
     {
       "tic": 230599898,
-      "previous_score": 26.4,
+      "previous_score": 27.0,
       "new_score": 45,
       "period": 26.54776296476383,
       "diagnostic_snr": 1.1823718909043734,
@@ -75037,7 +75353,7 @@
     },
     {
       "tic": 231488803,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.961318,
       "diagnostic_snr": 20.17796625793519,
@@ -75971,7 +76287,7 @@
     },
     {
       "tic": 233197207,
-      "previous_score": null,
+      "previous_score": 54.4,
       "new_score": 74,
       "period": 203.151121,
       "diagnostic_snr": 9.642487445299075,
@@ -76001,7 +76317,7 @@
     },
     {
       "tic": 233212727,
-      "previous_score": null,
+      "previous_score": 31.8,
       "new_score": 53,
       "period": 258.17,
       "diagnostic_snr": 9.37379649552682,
@@ -76165,7 +76481,7 @@
       "tic": 233529988,
       "previous_score": 16.2,
       "new_score": 32,
-      "period": 263.68558952788675,
+      "period": 263.68681218131576,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -76415,6 +76731,21 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 233795785,
+      "previous_score": null,
+      "new_score": 78,
+      "period": 0.728238,
+      "diagnostic_snr": 12.561403785661618,
+      "covered_events": 388,
+      "detected_events": 5,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
@@ -76962,7 +77293,7 @@
     },
     {
       "tic": 236423088,
-      "previous_score": null,
+      "previous_score": 49.2,
       "new_score": 82,
       "period": 0.615696,
       "diagnostic_snr": 11.298290856657188,
@@ -77523,6 +77854,22 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 237222475,
+      "previous_score": null,
+      "new_score": 48,
+      "period": 288.34,
+      "diagnostic_snr": 6.954009758606955,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "SAP_PDCSAP_NOT_AVAILABLE",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 237235316,
       "previous_score": 32.4,
       "new_score": 54,
@@ -77547,6 +77894,21 @@
         "SECONDARY_REVIEW",
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 237278655,
+      "previous_score": null,
+      "new_score": 57,
+      "period": 210.385931,
+      "diagnostic_snr": 3.5497435131481345,
+      "covered_events": 5,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -77604,6 +77966,22 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 237300791,
+      "previous_score": null,
+      "new_score": 45,
+      "period": 141.7,
+      "diagnostic_snr": 5.383960524789484,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "SAP_PDCSAP_NOT_AVAILABLE",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
       ],
@@ -77732,14 +78110,15 @@
     },
     {
       "tic": 237933899,
-      "previous_score": null,
-      "new_score": 48,
-      "period": 293.78373631578944,
-      "diagnostic_snr": 0.5657256750689207,
+      "previous_score": 28.8,
+      "new_score": 45,
+      "period": 293.7762033994737,
+      "diagnostic_snr": 1.1191325432656702,
       "covered_events": 2,
-      "detected_events": 0,
+      "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
+        "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
       ],
@@ -78087,6 +78466,19 @@
         "SIGNAL_NOT_ESTABLISHED",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 239025131,
+      "previous_score": null,
+      "new_score": 90,
+      "period": 1.1048295363028648,
+      "diagnostic_snr": 17.715442842971143,
+      "covered_events": 71,
+      "detected_events": 17,
+      "review_flags": [
+        "SECONDARY_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -79076,9 +79468,9 @@
     },
     {
       "tic": 241940434,
-      "previous_score": 16.2,
+      "previous_score": 19.2,
       "new_score": 32,
-      "period": 13.523045809995706,
+      "period": 13.523045809995704,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -79130,7 +79522,7 @@
     },
     {
       "tic": 242323003,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.538468,
       "diagnostic_snr": 18.015800212912975,
@@ -79323,6 +79715,19 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 242988053,
+      "previous_score": null,
+      "new_score": 80,
+      "period": 0.5492728312886598,
+      "diagnostic_snr": 10.428865399612706,
+      "covered_events": 197,
+      "detected_events": 4,
+      "review_flags": [
+        "SECONDARY_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -79581,7 +79986,7 @@
     },
     {
       "tic": 243401235,
-      "previous_score": null,
+      "previous_score": 61.0,
       "new_score": 85,
       "period": 0.55439,
       "diagnostic_snr": 12.777588827124077,
@@ -79967,7 +80372,7 @@
     },
     {
       "tic": 245833065,
-      "previous_score": null,
+      "previous_score": 54.4,
       "new_score": 74,
       "period": 14.85308,
       "diagnostic_snr": 10.814560553164986,
@@ -80205,6 +80610,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 246981175,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.945266,
+      "diagnostic_snr": 28.17189677606508,
+      "covered_events": 172,
+      "detected_events": 53,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 247005004,
       "previous_score": 31.2,
       "new_score": 57,
@@ -80343,6 +80762,19 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 247528319,
+      "previous_score": null,
+      "new_score": 100,
+      "period": 1.347579,
+      "diagnostic_snr": 18.31863094436608,
+      "covered_events": 121,
+      "detected_events": 12,
+      "review_flags": [
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
@@ -81937,7 +82369,7 @@
     },
     {
       "tic": 253539948,
-      "previous_score": null,
+      "previous_score": 51.0,
       "new_score": 85,
       "period": 1.886201,
       "diagnostic_snr": 7.566041541675279,
@@ -82406,7 +82838,7 @@
     },
     {
       "tic": 256934665,
-      "previous_score": null,
+      "previous_score": 55.6,
       "new_score": 76,
       "period": 0.527184,
       "diagnostic_snr": 11.893258794133311,
@@ -82761,6 +83193,22 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 257720193,
+      "previous_score": null,
+      "new_score": 37,
+      "period": 368.49,
+      "diagnostic_snr": 2.624828975201583,
+      "covered_events": 1,
+      "detected_events": 0,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "SAP_PDCSAP_NOT_AVAILABLE",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 257720786,
@@ -83368,7 +83816,7 @@
     },
     {
       "tic": 259475775,
-      "previous_score": null,
+      "previous_score": 50.8,
       "new_score": 68,
       "period": 36.604088,
       "diagnostic_snr": 6.551546301614071,
@@ -83411,7 +83859,7 @@
     },
     {
       "tic": 259559617,
-      "previous_score": null,
+      "previous_score": 58.0,
       "new_score": 80,
       "period": 0.604856,
       "diagnostic_snr": 10.314271537256849,
@@ -83467,7 +83915,7 @@
     },
     {
       "tic": 259735483,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.533296,
       "diagnostic_snr": 18.736975450587508,
@@ -83608,7 +84056,7 @@
     },
     {
       "tic": 260161037,
-      "previous_score": null,
+      "previous_score": 25.2,
       "new_score": 42,
       "period": 431.96,
       "diagnostic_snr": 3.7771121395492746,
@@ -83667,7 +84115,7 @@
     },
     {
       "tic": 260351540,
-      "previous_score": null,
+      "previous_score": 50.8,
       "new_score": 68,
       "period": 15.401999542440317,
       "diagnostic_snr": 7.552003446277305,
@@ -83739,7 +84187,7 @@
     },
     {
       "tic": 260429995,
-      "previous_score": null,
+      "previous_score": 52.6,
       "new_score": 71,
       "period": 0.577007,
       "diagnostic_snr": 9.25161627235958,
@@ -84252,6 +84700,22 @@
       "detected_events": 3,
       "review_flags": [
         "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 262614588,
+      "previous_score": null,
+      "new_score": 62,
+      "period": 243.72,
+      "diagnostic_snr": 13.653008121444081,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "SAP_PDCSAP_NOT_AVAILABLE",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -85844,7 +86308,7 @@
     },
     {
       "tic": 268643392,
-      "previous_score": null,
+      "previous_score": 55.6,
       "new_score": 76,
       "period": 0.87061,
       "diagnostic_snr": 11.564702122154468,
@@ -86265,7 +86729,7 @@
     },
     {
       "tic": 269795198,
-      "previous_score": null,
+      "previous_score": 52.6,
       "new_score": 71,
       "period": 14.353576,
       "diagnostic_snr": 13.242607144795494,
@@ -87646,7 +88110,7 @@
     },
     {
       "tic": 274456990,
-      "previous_score": null,
+      "previous_score": 33.6,
       "new_score": 56,
       "period": 16.517545,
       "diagnostic_snr": 4.573690682956366,
@@ -87987,6 +88451,19 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 275422258,
+      "previous_score": null,
+      "new_score": 69,
+      "period": 120.86715,
+      "diagnostic_snr": 6.3710366865333885,
+      "covered_events": 4,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 275489403,
       "previous_score": 45.4,
       "new_score": 64,
@@ -88003,12 +88480,12 @@
     },
     {
       "tic": 275503178,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
-      "period": 1.2328507035060563,
-      "diagnostic_snr": 40.023197372294476,
+      "period": 1.232850703506056,
+      "diagnostic_snr": 40.67382683358912,
       "covered_events": 164,
-      "detected_events": 75,
+      "detected_events": 76,
       "review_flags": [
         "SECONDARY_REVIEW",
         "DEPTH_VARIATION_REVIEW"
@@ -88420,7 +88897,7 @@
     },
     {
       "tic": 278179121,
-      "previous_score": null,
+      "previous_score": 28.8,
       "new_score": 53,
       "period": 108.73,
       "diagnostic_snr": 5.0018220348861036,
@@ -88465,7 +88942,7 @@
     },
     {
       "tic": 278212863,
-      "previous_score": null,
+      "previous_score": 47.8,
       "new_score": 63,
       "period": 17.2317960130038,
       "diagnostic_snr": 9.096831541385159,
@@ -88798,7 +89275,7 @@
       "tic": 279062242,
       "previous_score": 16.2,
       "new_score": 27,
-      "period": 0.9526548026706466,
+      "period": 0.9526548026706465,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -90001,6 +90478,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 283367251,
+      "previous_score": null,
+      "new_score": 77,
+      "period": 1.140309,
+      "diagnostic_snr": 12.259973975176674,
+      "covered_events": 45,
+      "detected_events": 8,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 283427060,
       "previous_score": 35.4,
       "new_score": 59,
@@ -90490,6 +90981,22 @@
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 284890034,
+      "previous_score": null,
+      "new_score": 51,
+      "period": 315.9191640221402,
+      "diagnostic_snr": 0.859821953827573,
+      "covered_events": 3,
+      "detected_events": 2,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -91024,7 +91531,7 @@
     },
     {
       "tic": 287086604,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 50,
       "period": 219.23,
       "diagnostic_snr": 7.501156365335587,
@@ -92625,7 +93132,7 @@
     },
     {
       "tic": 290716990,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.726466220634231,
       "diagnostic_snr": 20.300756301298957,
@@ -93027,7 +93534,7 @@
     },
     {
       "tic": 293273032,
-      "previous_score": null,
+      "previous_score": 35.4,
       "new_score": 64,
       "period": 262.36,
       "diagnostic_snr": 14.815090959638674,
@@ -93467,7 +93974,7 @@
     },
     {
       "tic": 294283111,
-      "previous_score": null,
+      "previous_score": 47.2,
       "new_score": 62,
       "period": 14.20452810692015,
       "diagnostic_snr": 8.684959481214062,
@@ -93675,6 +94182,20 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 295030339,
+      "previous_score": null,
+      "new_score": 60,
+      "period": 47.9931914893617,
+      "diagnostic_snr": 7.587181387736574,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 295117565,
       "previous_score": 36.6,
       "new_score": 61,
@@ -93731,7 +94252,7 @@
     },
     {
       "tic": 295416019,
-      "previous_score": null,
+      "previous_score": 33.6,
       "new_score": 56,
       "period": 160.9512,
       "diagnostic_snr": 3.2476097635060506,
@@ -93739,7 +94260,6 @@
       "detected_events": 2,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
-        "PERIOD_SEARCH_BOUNDARY",
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
@@ -93748,7 +94268,7 @@
     },
     {
       "tic": 295757659,
-      "previous_score": null,
+      "previous_score": 52.6,
       "new_score": 71,
       "period": 14.363192,
       "diagnostic_snr": 9.901601411965412,
@@ -93860,7 +94380,7 @@
     },
     {
       "tic": 296179330,
-      "previous_score": null,
+      "previous_score": 70.0,
       "new_score": 100,
       "period": 0.688449,
       "diagnostic_snr": 16.79746237701202,
@@ -94032,7 +94552,7 @@
     },
     {
       "tic": 297262828,
-      "previous_score": null,
+      "previous_score": 34.2,
       "new_score": 57,
       "period": 36.37209826923077,
       "diagnostic_snr": 6.157830355397309,
@@ -94273,12 +94793,12 @@
     },
     {
       "tic": 298442933,
-      "previous_score": null,
-      "new_score": 60,
-      "period": 10.531013013469565,
-      "diagnostic_snr": 5.355939721485219,
-      "covered_events": 10,
-      "detected_events": 1,
+      "previous_score": 33.0,
+      "new_score": 74,
+      "period": 10.564544597194043,
+      "diagnostic_snr": 6.184631940405382,
+      "covered_events": 9,
+      "detected_events": 3,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED"
       ],
@@ -94330,10 +94850,10 @@
     },
     {
       "tic": 298661903,
-      "previous_score": null,
+      "previous_score": 34.2,
       "new_score": 57,
-      "period": 186.6232909090909,
-      "diagnostic_snr": 6.014626474130928,
+      "period": 185.76831721182265,
+      "diagnostic_snr": 6.13820881332732,
       "covered_events": 1,
       "detected_events": 1,
       "review_flags": [
@@ -94639,7 +95159,7 @@
     },
     {
       "tic": 299803821,
-      "previous_score": null,
+      "previous_score": 53.2,
       "new_score": 77,
       "period": 14.686810159256755,
       "diagnostic_snr": 11.331804507006389,
@@ -94853,9 +95373,9 @@
     },
     {
       "tic": 300449995,
-      "previous_score": 19.2,
+      "previous_score": 16.2,
       "new_score": 32,
-      "period": 82.2490534600542,
+      "period": 81.83780819275393,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -96762,12 +97282,12 @@
     },
     {
       "tic": 305187872,
-      "previous_score": null,
+      "previous_score": 52.2,
       "new_score": 87,
-      "period": 0.8344993823621771,
-      "diagnostic_snr": 13.747248916208736,
+      "period": 0.8344910540250278,
+      "diagnostic_snr": 13.801140291817745,
       "covered_events": 154,
-      "detected_events": 8,
+      "detected_events": 3,
       "review_flags": [
         "SECONDARY_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
@@ -98081,7 +98601,7 @@
     },
     {
       "tic": 309582191,
-      "previous_score": null,
+      "previous_score": 58.0,
       "new_score": 80,
       "period": 2.907274,
       "diagnostic_snr": 13.814229125329245,
@@ -99546,7 +100066,7 @@
     },
     {
       "tic": 314604460,
-      "previous_score": null,
+      "previous_score": 56.2,
       "new_score": 77,
       "period": 14.449005,
       "diagnostic_snr": 12.736412113578739,
@@ -99912,9 +100432,9 @@
     },
     {
       "tic": 316351116,
-      "previous_score": 19.2,
+      "previous_score": 16.2,
       "new_score": 32,
-      "period": 34.51711812952995,
+      "period": 34.51650394593333,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -100342,7 +100862,7 @@
     },
     {
       "tic": 318612083,
-      "previous_score": null,
+      "previous_score": 25.2,
       "new_score": 47,
       "period": 33.338895,
       "diagnostic_snr": 2.3431501803787973,
@@ -100507,7 +101027,7 @@
       "tic": 319025953,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.526700112225814,
+      "period": 12.530458122259482,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -100806,7 +101326,7 @@
     },
     {
       "tic": 320074125,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 3.103562,
       "diagnostic_snr": 33.440779490237404,
@@ -101477,7 +101997,7 @@
     },
     {
       "tic": 322442526,
-      "previous_score": null,
+      "previous_score": 39.0,
       "new_score": 65,
       "period": 35.445292,
       "diagnostic_snr": 4.147912537476547,
@@ -102173,6 +102693,20 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 326372094,
+      "previous_score": null,
+      "new_score": 79,
+      "period": 0.500829,
+      "diagnostic_snr": 8.183349060891858,
+      "covered_events": 354,
+      "detected_events": 5,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 326386495,
       "previous_score": 30.6,
       "new_score": 56,
@@ -102556,7 +103090,7 @@
       "tic": 328324098,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 15.33582375327486,
+      "period": 15.352039050791763,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -104475,7 +105009,7 @@
     },
     {
       "tic": 336402802,
-      "previous_score": null,
+      "previous_score": 59.2,
       "new_score": 82,
       "period": 0.526119,
       "diagnostic_snr": 14.854967126039847,
@@ -105032,7 +105566,7 @@
     },
     {
       "tic": 338564979,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.622145,
       "diagnostic_snr": 16.47920450563706,
@@ -106992,7 +107526,7 @@
     },
     {
       "tic": 346839354,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.651678,
       "diagnostic_snr": 15.584764075610778,
@@ -107993,7 +108527,7 @@
     },
     {
       "tic": 349754669,
-      "previous_score": 59.8,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.5752057230960054,
       "diagnostic_snr": 27.07308574394167,
@@ -108007,7 +108541,7 @@
     },
     {
       "tic": 349765571,
-      "previous_score": null,
+      "previous_score": 62.8,
       "new_score": 93,
       "period": 12.734634,
       "diagnostic_snr": 66.7377622044302,
@@ -108016,9 +108550,10 @@
       "review_flags": [
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
-        "QLP_LEGACY_SAP_ONLY"
+        "QLP_LEGACY_SAP_ONLY",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 349790110,
@@ -108136,6 +108671,21 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 350333708,
+      "previous_score": null,
+      "new_score": 46,
+      "period": 432.95,
+      "diagnostic_snr": 2.174189736431505,
+      "covered_events": 1,
+      "detected_events": 0,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 350337088,
@@ -108265,7 +108815,7 @@
     },
     {
       "tic": 350522197,
-      "previous_score": null,
+      "previous_score": 49.0,
       "new_score": 70,
       "period": 38.025655,
       "diagnostic_snr": 7.531732218930895,
@@ -108274,9 +108824,10 @@
       "review_flags": [
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
-        "QLP_LEGACY_SAP_ONLY"
+        "QLP_LEGACY_SAP_ONLY",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 350522850,
@@ -108381,6 +108932,22 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 350744684,
+      "previous_score": null,
+      "new_score": 50,
+      "period": 283.73,
+      "diagnostic_snr": 7.759739344605823,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "SAP_PDCSAP_NOT_AVAILABLE",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 350745093,
       "previous_score": 32.4,
       "new_score": 54,
@@ -108412,7 +108979,7 @@
       "tic": 350841389,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 216.74842742717175,
+      "period": 215.6646852900359,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -108518,6 +109085,20 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 351530057,
+      "previous_score": null,
+      "new_score": 54,
+      "period": 59.5,
+      "diagnostic_snr": 4.8873986231044935,
+      "covered_events": 1,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 351604065,
@@ -109471,12 +110052,12 @@
     },
     {
       "tic": 355151843,
-      "previous_score": null,
-      "new_score": 84,
-      "period": 23.659761014370275,
-      "diagnostic_snr": 11.416704707984588,
+      "previous_score": 60.4,
+      "new_score": 85,
+      "period": 23.659657696636586,
+      "diagnostic_snr": 11.557357335711767,
       "covered_events": 12,
-      "detected_events": 9,
+      "detected_events": 10,
       "review_flags": [
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
@@ -109780,6 +110361,20 @@
       "detected_events": 89,
       "review_flags": [
         "SECONDARY_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 355859460,
+      "previous_score": null,
+      "new_score": 79,
+      "period": 0.9737699807674942,
+      "diagnostic_snr": 8.304519360188307,
+      "covered_events": 273,
+      "detected_events": 5,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -111170,7 +111765,7 @@
     },
     {
       "tic": 359572486,
-      "previous_score": null,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 0.6893395048347107,
       "diagnostic_snr": 31.522055458643155,
@@ -111253,6 +111848,21 @@
         "PARTIAL_ARCHIVE_COVERAGE"
       ],
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
+    },
+    {
+      "tic": 359769625,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.621843,
+      "diagnostic_snr": 31.62580151475117,
+      "covered_events": 169,
+      "detected_events": 83,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
       "tic": 359791122,
@@ -111852,10 +112462,10 @@
     },
     {
       "tic": 363581495,
-      "previous_score": null,
-      "new_score": 79,
-      "period": 0.5057927262491467,
-      "diagnostic_snr": 9.801177270479759,
+      "previous_score": 47.4,
+      "new_score": 78,
+      "period": 0.5057909313849656,
+      "diagnostic_snr": 9.430265634048025,
       "covered_events": 254,
       "detected_events": 3,
       "review_flags": [
@@ -113805,7 +114415,7 @@
     },
     {
       "tic": 370112123,
-      "previous_score": null,
+      "previous_score": 26.4,
       "new_score": 44,
       "period": 229.82,
       "diagnostic_snr": 4.5190219206780196,
@@ -113815,9 +114425,10 @@
         "SIGNAL_NOT_ESTABLISHED",
         "SAP_PDCSAP_NOT_AVAILABLE",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
-        "QLP_LEGACY_SAP_ONLY"
+        "QLP_LEGACY_SAP_ONLY",
+        "PARTIAL_ARCHIVE_COVERAGE"
       ],
-      "coverage_status": "KNOWN_SECTORS_COVERED"
+      "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
       "tic": 370113676,
@@ -113902,12 +114513,12 @@
     },
     {
       "tic": 370518882,
-      "previous_score": null,
+      "previous_score": 57.4,
       "new_score": 79,
-      "period": 0.9686956077012278,
-      "diagnostic_snr": 13.148622425093444,
+      "period": 0.9686956077012276,
+      "diagnostic_snr": 13.36930487456646,
       "covered_events": 97,
-      "detected_events": 8,
+      "detected_events": 11,
       "review_flags": [
         "SECONDARY_REVIEW",
         "DEPTH_VARIATION_REVIEW",
@@ -114638,7 +115249,7 @@
     },
     {
       "tic": 373661855,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.802008,
       "diagnostic_snr": 21.214225708044165,
@@ -115177,6 +115788,20 @@
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 376335784,
+      "previous_score": null,
+      "new_score": 81,
+      "period": 7.172604,
+      "diagnostic_snr": 9.367569584118474,
+      "covered_events": 19,
+      "detected_events": 5,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -116358,6 +116983,22 @@
       "coverage_status": "PARTIAL_ARCHIVE_COVERAGE"
     },
     {
+      "tic": 381925184,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 0.735302,
+      "diagnostic_snr": 37.0564975540386,
+      "covered_events": 1097,
+      "detected_events": 146,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 381949245,
       "previous_score": 59.8,
       "new_score": 83,
@@ -117321,6 +117962,20 @@
       "covered_events": 2,
       "detected_events": 2,
       "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 385084708,
+      "previous_score": null,
+      "new_score": 78,
+      "period": 0.7370932734569849,
+      "diagnostic_snr": 9.472006295086299,
+      "covered_events": 261,
+      "detected_events": 4,
+      "review_flags": [
+        "SECONDARY_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
@@ -118684,7 +119339,7 @@
     },
     {
       "tic": 388039429,
-      "previous_score": null,
+      "previous_score": 55.0,
       "new_score": 75,
       "period": 14.185744,
       "diagnostic_snr": 15.109741788797661,
@@ -119122,7 +119777,7 @@
       "tic": 389198736,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 29.164533480925222,
+      "period": 29.1644954369212,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -119245,7 +119900,7 @@
     },
     {
       "tic": 389315309,
-      "previous_score": 59.8,
+      "previous_score": 64.0,
       "new_score": 90,
       "period": 1.3879895385212297,
       "diagnostic_snr": 16.76357286212784,
@@ -119486,7 +120141,7 @@
     },
     {
       "tic": 390017761,
-      "previous_score": null,
+      "previous_score": 30.6,
       "new_score": 51,
       "period": 296.99303679417125,
       "diagnostic_snr": 0.9964394191523929,
@@ -119642,12 +120297,12 @@
     },
     {
       "tic": 390726303,
-      "previous_score": null,
+      "previous_score": 54.0,
       "new_score": 90,
-      "period": 0.6608785912781954,
-      "diagnostic_snr": 21.828790780194034,
+      "period": 0.6614826200981808,
+      "diagnostic_snr": 23.951017037572495,
       "covered_events": 49,
-      "detected_events": 21,
+      "detected_events": 22,
       "review_flags": [
         "SECONDARY_REVIEW"
       ],
@@ -120270,7 +120925,7 @@
     },
     {
       "tic": 394210384,
-      "previous_score": null,
+      "previous_score": 58.0,
       "new_score": 85,
       "period": 15.494209288631284,
       "diagnostic_snr": 11.594675932315615,
@@ -120920,6 +121575,21 @@
       "detected_events": 2,
       "review_flags": [
         "DEPTH_VARIATION_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 397189086,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 1.1475132044444445,
+      "diagnostic_snr": 22.881381136989994,
+      "covered_events": 262,
+      "detected_events": 69,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -122482,7 +123152,7 @@
     },
     {
       "tic": 403211785,
-      "previous_score": null,
+      "previous_score": 33.0,
       "new_score": 55,
       "period": 17.117753,
       "diagnostic_snr": 4.249231562470792,
@@ -123465,7 +124135,7 @@
     },
     {
       "tic": 406507295,
-      "previous_score": null,
+      "previous_score": 50.8,
       "new_score": 68,
       "period": 31.518316,
       "diagnostic_snr": 6.705321832880377,
@@ -124442,6 +125112,19 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 409008459,
+      "previous_score": null,
+      "new_score": 87,
+      "period": 0.698978778434114,
+      "diagnostic_snr": 8.61907924874669,
+      "covered_events": 72,
+      "detected_events": 3,
+      "review_flags": [
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 409182150,
       "previous_score": 26.4,
       "new_score": 44,
@@ -124456,7 +125139,7 @@
     },
     {
       "tic": 409206715,
-      "previous_score": null,
+      "previous_score": 63.4,
       "new_score": 89,
       "period": 0.558403,
       "diagnostic_snr": 14.688107828613482,
@@ -124834,7 +125517,7 @@
     },
     {
       "tic": 410654317,
-      "previous_score": null,
+      "previous_score": 58.0,
       "new_score": 85,
       "period": 36.39727,
       "diagnostic_snr": 136.23687252778865,
@@ -125424,7 +126107,7 @@
       "tic": 413623346,
       "previous_score": 19.2,
       "new_score": 32,
-      "period": 12.188939379764193,
+      "period": 12.193814955516098,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -126243,6 +126926,19 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 416915896,
+      "previous_score": null,
+      "new_score": 72,
+      "period": 15.200377671737451,
+      "diagnostic_snr": 10.489826378138233,
+      "covered_events": 9,
+      "detected_events": 6,
+      "review_flags": [
+        "SECONDARY_REVIEW"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 416932153,
       "previous_score": 59.8,
       "new_score": 83,
@@ -126914,7 +127610,7 @@
       "tic": 420116666,
       "previous_score": 16.2,
       "new_score": 27,
-      "period": 43.33891072836502,
+      "period": 43.1222161747232,
       "diagnostic_snr": 0.0,
       "covered_events": 0,
       "detected_events": 0,
@@ -127299,7 +127995,7 @@
     },
     {
       "tic": 422130833,
-      "previous_score": null,
+      "previous_score": 39.6,
       "new_score": 66,
       "period": 17.961338,
       "diagnostic_snr": 4.973251034708986,
@@ -127696,7 +128392,7 @@
     },
     {
       "tic": 422688794,
-      "previous_score": null,
+      "previous_score": 40.8,
       "new_score": 68,
       "period": 36.816575,
       "diagnostic_snr": 5.690086627403555,
@@ -128075,7 +128771,7 @@
     },
     {
       "tic": 423454257,
-      "previous_score": null,
+      "previous_score": 60.4,
       "new_score": 84,
       "period": 12.602276,
       "diagnostic_snr": 11.289578331242303,
@@ -129799,7 +130495,7 @@
     },
     {
       "tic": 431107890,
-      "previous_score": null,
+      "previous_score": 48.4,
       "new_score": 64,
       "period": 21.719550154073357,
       "diagnostic_snr": 4.825103118724889,
@@ -129937,6 +130633,19 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 431373652,
+      "previous_score": null,
+      "new_score": 88,
+      "period": 1.312204,
+      "diagnostic_snr": 12.663033640160755,
+      "covered_events": 51,
+      "detected_events": 9,
+      "review_flags": [
+        "DEPTH_VARIATION_REVIEW"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -130379,6 +131088,21 @@
       "detected_events": 1,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 434109650,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 1.1072438128222655,
+      "diagnostic_snr": 16.141621956144043,
+      "covered_events": 105,
+      "detected_events": 12,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
@@ -131233,6 +131957,19 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 436758975,
+      "previous_score": null,
+      "new_score": 56,
+      "period": 15.048121507714285,
+      "diagnostic_snr": 3.291044059378473,
+      "covered_events": 2,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 436803692,
       "previous_score": 39.6,
       "new_score": 66,
@@ -131493,6 +132230,21 @@
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 437072547,
+      "previous_score": null,
+      "new_score": 83,
+      "period": 1.0671310978571429,
+      "diagnostic_snr": 26.811123070030785,
+      "covered_events": 168,
+      "detected_events": 45,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -132971,7 +133723,7 @@
     },
     {
       "tic": 441713616,
-      "previous_score": null,
+      "previous_score": 31.2,
       "new_score": 52,
       "period": 27.78,
       "diagnostic_snr": 8.61164089295245,
@@ -133058,7 +133810,7 @@
     },
     {
       "tic": 441736057,
-      "previous_score": null,
+      "previous_score": 30.0,
       "new_score": 50,
       "period": 382.6643565797453,
       "diagnostic_snr": 7.79593963102559,
@@ -133090,7 +133842,7 @@
     },
     {
       "tic": 441766827,
-      "previous_score": null,
+      "previous_score": 29.4,
       "new_score": 49,
       "period": 226.45253062730626,
       "diagnostic_snr": 7.091949333354008,
@@ -133177,12 +133929,12 @@
     },
     {
       "tic": 441807438,
-      "previous_score": null,
-      "new_score": 57,
-      "period": 11.643798332225353,
-      "diagnostic_snr": 1.0554924943483162,
-      "covered_events": 72,
-      "detected_events": 16,
+      "previous_score": 34.2,
+      "new_score": 58,
+      "period": 11.624001532244003,
+      "diagnostic_snr": 1.8856340640916545,
+      "covered_events": 66,
+      "detected_events": 5,
       "review_flags": [
         "SIGNAL_NOT_ESTABLISHED",
         "DEPTH_VARIATION_REVIEW"
@@ -133717,7 +134469,7 @@
     },
     {
       "tic": 445753554,
-      "previous_score": null,
+      "previous_score": 55.0,
       "new_score": 75,
       "period": 19.526312,
       "diagnostic_snr": 6.802928748631104,
@@ -134640,7 +135392,7 @@
     },
     {
       "tic": 451461720,
-      "previous_score": 62.8,
+      "previous_score": 67.0,
       "new_score": 100,
       "period": 8.38394456497832,
       "diagnostic_snr": 208.03123403035266,
@@ -135248,6 +136000,19 @@
         "DEPTH_VARIATION_REVIEW",
         "QLP_FLUX_NOT_DILUTION_CORRECTED",
         "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
+      "tic": 454720424,
+      "previous_score": null,
+      "new_score": 60,
+      "period": 15.698436,
+      "diagnostic_snr": 5.0475450389420216,
+      "covered_events": 5,
+      "detected_events": 1,
+      "review_flags": [
+        "SIGNAL_NOT_ESTABLISHED"
       ],
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
@@ -135958,7 +136723,7 @@
     },
     {
       "tic": 458191673,
-      "previous_score": null,
+      "previous_score": 36.0,
       "new_score": 60,
       "period": 37.01,
       "diagnostic_snr": 7.504174021318378,
@@ -136311,7 +137076,7 @@
     },
     {
       "tic": 459266955,
-      "previous_score": null,
+      "previous_score": 56.2,
       "new_score": 77,
       "period": 0.5004319297163121,
       "diagnostic_snr": 12.475409914970633,
@@ -136383,7 +137148,7 @@
     },
     {
       "tic": 459603118,
-      "previous_score": null,
+      "previous_score": 53.4,
       "new_score": 89,
       "period": 0.645426,
       "diagnostic_snr": 9.930625727212172,
@@ -137030,7 +137795,7 @@
     },
     {
       "tic": 461598913,
-      "previous_score": null,
+      "previous_score": 29.4,
       "new_score": 49,
       "period": 76.7,
       "diagnostic_snr": 7.18166279958348,
@@ -139326,6 +140091,22 @@
       "coverage_status": "KNOWN_SECTORS_COVERED"
     },
     {
+      "tic": 800283156,
+      "previous_score": null,
+      "new_score": 76,
+      "period": 1.2444390918305084,
+      "diagnostic_snr": 11.742354870181934,
+      "covered_events": 119,
+      "detected_events": 51,
+      "review_flags": [
+        "SECONDARY_REVIEW",
+        "DEPTH_VARIATION_REVIEW",
+        "QLP_FLUX_NOT_DILUTION_CORRECTED",
+        "QLP_LEGACY_SAP_ONLY"
+      ],
+      "coverage_status": "KNOWN_SECTORS_COVERED"
+    },
+    {
       "tic": 806647328,
       "previous_score": 68.8,
       "new_score": 98,
@@ -139540,7 +140321,7 @@
     },
     {
       "tic": 1271039046,
-      "previous_score": null,
+      "previous_score": 27.0,
       "new_score": 45,
       "period": 194.26,
       "diagnostic_snr": 5.4904725931387315,
@@ -139855,7 +140636,7 @@
     },
     {
       "tic": 1967705747,
-      "previous_score": null,
+      "previous_score": 27.6,
       "new_score": 51,
       "period": 49.69,
       "diagnostic_snr": 8.14184251125552,
@@ -139918,7 +140699,7 @@
     },
     {
       "tic": 1985463289,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.5216937531040268,
       "diagnostic_snr": 92.96242972646638,
@@ -139948,7 +140729,7 @@
     },
     {
       "tic": 2046001679,
-      "previous_score": null,
+      "previous_score": 59.8,
       "new_score": 83,
       "period": 0.807332,
       "diagnostic_snr": 26.89609250661503,
