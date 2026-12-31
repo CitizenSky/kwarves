@@ -2092,3 +2092,7 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   K-Zwerg-Teil nicht schlechter, Kalibrierungsfehler ≤ 0,05.
 - **Beobachtung:** Morphologie-Prüfung schließt heiße Jupiter mit sehr starkem Signal wegen fester Sekundär-SNR-Schwelle
   aus; Tiefenverhältnis wäre besser (vorgemerkt).
+- **Ergebnis 31.12.:** Gradient Boosting AUC 0,953 gegenüber heutigem Evidenzwert 0,729 (Test + Bestätigung; K-Zwerge
+  0,973 gegenüber 0,773), Kalibrierungsfehler 0,019. Kontrolle: fehlende Sternparameter in der TOI-Tabelle hängen am
+  Urteil (Radius fehlt bei 109 Fehlalarmen, 9 Planeten); ohne Sternparameter weiter AUC 0,941. Unabhängige Prüfung am
+  eigenen Benchmark vorab festgelegt (`special/ml_vetting/README.md`). Produktion unverändert.

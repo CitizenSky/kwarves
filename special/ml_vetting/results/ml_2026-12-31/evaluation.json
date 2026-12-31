@@ -1,0 +1,140 @@
+{
+ "signals": {
+  "dev": 1601,
+  "held": 1125,
+  "heldKDwarf": 113
+ },
+ "baseline": {
+  "all": {
+   "n": 1125,
+   "planets": 596,
+   "auc": 0.7287,
+   "ap": 0.7545
+  },
+  "kDwarf": {
+   "n": 113,
+   "planets": 92,
+   "auc": 0.7728,
+   "ap": 0.9383
+  }
+ },
+ "models": {
+  "logistic": {
+   "params": [
+    0.1
+   ],
+   "cvAuc": 0.9185,
+   "all": {
+    "n": 1125,
+    "planets": 596,
+    "auc": 0.9149,
+    "ap": 0.9055,
+    "brier": 0.1135,
+    "ece": 0.0235
+   },
+   "kDwarf": {
+    "n": 113,
+    "planets": 92,
+    "auc": 0.9418,
+    "ap": 0.9865,
+    "brier": 0.0823,
+    "ece": 0.0726
+   },
+   "topCoefficients": [
+    [
+     "t23_t14",
+     1.023
+    ],
+    [
+     "rstar",
+     -0.799
+    ],
+    [
+     "snr",
+     0.657
+    ],
+    [
+     "mstar",
+     -0.64
+    ],
+    [
+     "flag=SIGNAL_NOT_ESTABLISHED",
+     -0.436
+    ],
+    [
+     "teff",
+     -0.426
+    ],
+    [
+     "k",
+     0.376
+    ],
+    [
+     "centroid_p",
+     0.357
+    ],
+    [
+     "duration",
+     0.318
+    ],
+    [
+     "depth",
+     -0.316
+    ],
+    [
+     "val_source=FAILED",
+     -0.276
+    ],
+    [
+     "tmag",
+     -0.27
+    ],
+    [
+     "rotation_power",
+     -0.238
+    ],
+    [
+     "secondary_snr",
+     -0.219
+    ],
+    [
+     "val_morphology=FAILED",
+     -0.214
+    ]
+   ]
+  },
+  "boosting": {
+   "params": [
+    0.1,
+    31,
+    50,
+    0.0
+   ],
+   "cvAuc": 0.9476,
+   "all": {
+    "n": 1125,
+    "planets": 596,
+    "auc": 0.9525,
+    "ap": 0.9496,
+    "brier": 0.0795,
+    "ece": 0.0194
+   },
+   "kDwarf": {
+    "n": 113,
+    "planets": 92,
+    "auc": 0.9731,
+    "ap": 0.9929,
+    "brier": 0.0556,
+    "ece": 0.07
+   }
+  }
+ },
+ "best": "boosting",
+ "criteria": {
+  "aucGain": 0.2238,
+  "aucGainAtLeast003": true,
+  "kDwarfNotWorse": true,
+  "eceAtMost005": true
+ },
+ "verdict": "EINFÜHRUNG MÖGLICH"
+}
