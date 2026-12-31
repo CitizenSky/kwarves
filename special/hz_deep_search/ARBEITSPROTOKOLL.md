@@ -2031,3 +2031,41 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   Etappe 75 min gegen 13 min. Tests `main/tests/test_source_cache.py` (3, inkl. gleicher Zeitstempel und geänderter
   Läufe); `test_analysis_integration` 22/22.
 - **Weiter möglich:** alte Gaia-Läufe aufräumen (wachsen um ≈ 10.000 Dateien je Etappe), restliche 13 min genauer messen.
+
+## 2026-12-30 · Hash-Blockade nach #149 und ihre Lösung
+
+- **Befund:** #149 änderte `validation_checks.py` und damit den Regel-Hash in `externalChecks.policySha256`. Der Messlauf,
+  der die Bewertungen neu veröffentlichen sollte, scheiterte (11 von 12 Jobs am Job-Limit, Budget nur alle 150 Sterne
+  geprüft). Folge: jeder Deploy ab 29.12. 18:52 abgelehnt; die Mac-Etappen 30.12. 08:45 und 10:17 brachen in der
+  Vorab-Qualitätskontrolle ab (742 Kandidaten mit altem Hash).
+- **Lösung (Freigabe Koni, „Beides“):** auf dem Mac unter Pipeline-Sperre `validation_checks.py publish` mit den
+  vorhandenen Messungen, Qualitätskontrolle 9.994/0, Daten-Branch und Übersicht veröffentlicht (`c878b4d6`); nach dem Merge
+  von #152 dasselbe noch einmal (`93136c18`). Beide Male kein Evidenzwert und keine Farbe geändert. Deploys danach
+  erfolgreich.
+- **Messlauf mit #152:** 10 von 12 Jobs fertig, 2 nach 130 min abgebrochen (ein Prozess hing, vermutlich MAST ohne
+  Zeitgrenze); Veröffentlichung dadurch übersprungen. Die zehn Teile wurden am 31.12. mit „nur veröffentlichen“
+  (`measurements_run`) veröffentlicht. Neu: harte Grenze 105 min je Messprozess im Workflow, ohne Änderung an
+  `validation_checks.py` (kein neuer Hash).
+- **Lehre:** Jede Änderung an `validation_checks.py` braucht einen sofortigen Neuaufbau der veröffentlichten Bewertungen.
+  Offen: den Regel-Hash auf die Bewertungsregeln beschränken statt auf die ganze Datei.
+
+## 2026-12-31 · Erste Delta-Etappen gemessen
+
+- **Ablauf:** 30.12. 11:19–22:40 vollständige Etappe (setzt den Wochenstempel); danach drei Delta-Etappen.
+
+  | Etappe | Dauer | Neubewertung | Gaia-Astrometrie | Matrix/Dashboard nach Gaia | Begleiter | Änderungsliste |
+  |---|---|---|---|---|---|---|
+  | 31.12. 00:01 | 2 h 46 min | 68 min | 9 min (10.001 übernommen, 55 abgefragt) | 16 min | 34 min | 31 geändert, 3 Kategoriewechsel (Violett → Orange), 55 neu |
+  | 31.12. 04:09 | 2 h 16 min | 62 min | 10 min (10.056 / 38) | 15 min | 13 min | 17 geändert, 38 neu |
+  | 31.12. 07:48 | 2 h 32 min | 54 min | 6 min (10.094 / 46) | 11 min | 45 min | 13 geändert, 46 neu |
+
+- **Ergebnis:** gut 2–3 h statt 10–11 h. In der Etappe 07:48 wurden 188 von 10.140 Kandidaten neu gerechnet, 9.952
+  übernommen; 142 Lichtkurvenbilder neu gezeichnet. QK, Tests und Veröffentlichung jeweils erfolgreich.
+- **Neue Survey-Kandidaten:** 55 + 38 + 46 in drei Etappen (zweiter Survey-Durchgang mit Regel C).
+- **Größte verbleibende Posten:** Neubewertungsstufen (54–68 min, darin Matrix- und Dashboard-Aufbau sowie
+  Einzeltransit-Suche) und die Gaia-Begleiterprüfung (13–45 min).
+- **Nachtrag 31.12.:** Die Veröffentlichung der zehn Messteile enthielt keine Formmessung: `validation_checks.star_parameters`
+  liest die Survey-Zielliste mit `pandas`, das in der GitHub-Umgebung (`requirements-quality.txt`) fehlte; jede
+  Formmessung brach mit „No module named 'pandas'“ ab, die alten Messungen blieben stehen (keine Bewertung geändert).
+  Korrektur: `pandas==3.0.1` in `requirements-quality.txt` (keine Änderung an `validation_checks.py`, kein neuer Hash);
+  danach den Messlauf neu starten.
