@@ -48,7 +48,9 @@ jobs:
           mkdir -p parts
           for k in 0 1 2 3; do
             shard=$(( ${{ matrix.job }} * 4 + k ))
-            python3 main/validation_checks.py run --shard "$shard/48" --minutes ${{ inputs.minutes || '85' }} \
+            # hard limit per process: a MAST call without a timeout once hung for over 45 min (2026-12-30); a process
+            # killed here loses only its own part, the job still ends before its 130-min limit and the others publish
+            timeout --signal=KILL 105m python3 main/validation_checks.py run --shard "$shard/48" --minutes ${{ inputs.minutes || '85' }} \
               --work "work-$k" --output "parts/part-$shard.json" > "parts/log-$shard.txt" 2>&1 &
           done
           wait
