@@ -2,7 +2,7 @@
  "schema": 1,
  "description": "Stellar mass (TIC 'mass', solar masses) and Johnson V magnitude (TIC 'Vmag') for the dashboard targets, from the TESS Input Catalog at MAST (Mast.Catalogs.Filtered.Tic). Used only for the RV feasibility estimate; never for transit vetting scores.",
  "source": "https://mast.stsci.edu/api/v0/invoke \u00b7 service Mast.Catalogs.Filtered.Tic",
- "retrieved": "2026-12-31",
+ "retrieved": "2027-01-01",
  "stars": {
   "31655": {
    "mstar": 0.61189,
@@ -138,6 +138,14 @@
    "teff_err": 127.073,
    "rad_err": 0.0597488,
    "mass_err": 0.111557,
+   "lumclass": "DWARF"
+  },
+  "776155": {
+   "mstar": 0.72,
+   "vmag": 11.021,
+   "teff_err": 116.946,
+   "rad_err": 0.0576282,
+   "mass_err": 0.0806677,
    "lumclass": "DWARF"
   },
   "816191": {
@@ -1428,6 +1436,14 @@
    "mass_err": 0.0968745,
    "lumclass": "DWARF"
   },
+  "7205673": {
+   "mstar": 0.91,
+   "vmag": 10.146,
+   "teff_err": 120.994,
+   "rad_err": 0.0549497,
+   "mass_err": 0.114444,
+   "lumclass": "DWARF"
+  },
   "7242537": {
    "mstar": 0.71,
    "vmag": 11.136,
@@ -1546,6 +1562,14 @@
    "teff_err": 121.219,
    "rad_err": 0.0636784,
    "mass_err": 0.0808332,
+   "lumclass": "DWARF"
+  },
+  "7852048": {
+   "mstar": 0.722,
+   "vmag": 11.645,
+   "teff_err": 126.648,
+   "rad_err": 0.0621909,
+   "mass_err": 0.0897794,
    "lumclass": "DWARF"
   },
   "7854637": {
@@ -2690,6 +2714,22 @@
    "teff_err": 110.215,
    "rad_err": 0.0389095,
    "mass_err": 0.10334,
+   "lumclass": "DWARF"
+  },
+  "11737172": {
+   "mstar": 0.68,
+   "vmag": 11.052,
+   "teff_err": 111.666,
+   "rad_err": 0.0644246,
+   "mass_err": 0.0841703,
+   "lumclass": "DWARF"
+  },
+  "11750259": {
+   "mstar": 0.91,
+   "vmag": 11.21,
+   "teff_err": 133.531,
+   "rad_err": 0.044593,
+   "mass_err": 0.113875,
    "lumclass": "DWARF"
   },
   "11797893": {
@@ -5924,6 +5964,14 @@
    "mass_err": 0.0804116,
    "lumclass": "DWARF"
   },
+  "21282362": {
+   "mstar": 0.629311,
+   "vmag": 13.503,
+   "teff_err": 157.0,
+   "rad_err": 0.0192395,
+   "mass_err": 0.0201955,
+   "lumclass": "DWARF"
+  },
   "21288204": {
    "mstar": 0.756,
    "vmag": 11.833,
@@ -5978,6 +6026,14 @@
    "teff_err": 123.586,
    "rad_err": 0.0561709,
    "mass_err": 0.0947417,
+   "lumclass": "DWARF"
+  },
+  "21347755": {
+   "mstar": 0.74,
+   "vmag": 11.414,
+   "teff_err": 123.21,
+   "rad_err": 0.0532663,
+   "mass_err": 0.0876416,
    "lumclass": "DWARF"
   },
   "21349136": {
@@ -6268,6 +6324,14 @@
    "mass_err": 0.116293,
    "lumclass": "DWARF"
   },
+  "22200696": {
+   "mstar": 0.77,
+   "vmag": 11.482,
+   "teff_err": 122.867,
+   "rad_err": 0.0515628,
+   "mass_err": 0.0902129,
+   "lumclass": "DWARF"
+  },
   "22238932": {
    "mstar": 0.876,
    "vmag": 11.549,
@@ -6442,6 +6506,14 @@
    "teff_err": 121.993,
    "rad_err": 0.0637739,
    "mass_err": 0.078934,
+   "lumclass": "DWARF"
+  },
+  "22670632": {
+   "mstar": 0.73,
+   "vmag": 10.423,
+   "teff_err": 125.497,
+   "rad_err": 0.0601507,
+   "mass_err": 0.0855467,
    "lumclass": "DWARF"
   },
   "22707383": {
@@ -8300,12 +8372,28 @@
    "mass_err": 0.0818204,
    "lumclass": "DWARF"
   },
+  "27064602": {
+   "mstar": 0.574282,
+   "vmag": 13.062,
+   "teff_err": 157.0,
+   "rad_err": 0.0172269,
+   "mass_err": 0.0202214,
+   "lumclass": "DWARF"
+  },
   "27071700": {
    "mstar": 0.75,
    "vmag": 10.994,
    "teff_err": 121.59,
    "rad_err": 0.0550226,
    "mass_err": 0.0886244,
+   "lumclass": "DWARF"
+  },
+  "27076023": {
+   "mstar": 0.711,
+   "vmag": 11.859,
+   "teff_err": 119.971,
+   "rad_err": 0.0691131,
+   "mass_err": 0.0840259,
    "lumclass": "DWARF"
   },
   "27080284": {
@@ -9740,6 +9828,14 @@
    "mass_err": 0.0803422,
    "lumclass": "DWARF"
   },
+  "30194759": {
+   "mstar": 0.64,
+   "vmag": 13.598,
+   "teff_err": 119.476,
+   "rad_err": 0.0647412,
+   "mass_err": 0.0792612,
+   "lumclass": "DWARF"
+  },
   "30204414": {
    "mstar": 0.86,
    "vmag": 11.819,
@@ -10122,6 +10218,14 @@
    "teff_err": 122.043,
    "rad_err": 0.0731558,
    "mass_err": 0.0838823,
+   "lumclass": "DWARF"
+  },
+  "31780699": {
+   "mstar": 0.68,
+   "vmag": 13.13,
+   "teff_err": 127.669,
+   "rad_err": 0.059201,
+   "mass_err": 0.0835442,
    "lumclass": "DWARF"
   },
   "31796864": {
@@ -10810,6 +10914,14 @@
    "teff_err": 121.858,
    "rad_err": 0.0542714,
    "mass_err": 0.084539,
+   "lumclass": "DWARF"
+  },
+  "33579422": {
+   "mstar": 0.65,
+   "vmag": 12.324,
+   "teff_err": 125.132,
+   "rad_err": 0.0651959,
+   "mass_err": 0.0775838,
    "lumclass": "DWARF"
   },
   "33592921": {
@@ -13116,6 +13228,14 @@
    "mass_err": 0.0886817,
    "lumclass": "DWARF"
   },
+  "39948837": {
+   "mstar": 0.641127,
+   "vmag": 12.3985,
+   "teff_err": 158.0,
+   "rad_err": 0.0200219,
+   "mass_err": 0.0203595,
+   "lumclass": "DWARF"
+  },
   "39949330": {
    "mstar": 0.843,
    "vmag": 11.937,
@@ -13362,6 +13482,14 @@
    "teff_err": 121.048,
    "rad_err": 0.0470528,
    "mass_err": 0.0962263,
+   "lumclass": "DWARF"
+  },
+  "41326954": {
+   "mstar": 0.816,
+   "vmag": 11.491,
+   "teff_err": 128.923,
+   "rad_err": 0.0494095,
+   "mass_err": 0.0962676,
    "lumclass": "DWARF"
   },
   "41456207": {
@@ -14420,6 +14548,14 @@
    "mass_err": 0.0831299,
    "lumclass": "DWARF"
   },
+  "45777724": {
+   "mstar": 0.8,
+   "vmag": 11.267,
+   "teff_err": 123.017,
+   "rad_err": 0.0561407,
+   "mass_err": 0.0891974,
+   "lumclass": "DWARF"
+  },
   "45798523": {
    "mstar": 0.475954,
    "vmag": 12.723,
@@ -15066,6 +15202,14 @@
    "teff_err": 130.102,
    "rad_err": 0.0542714,
    "mass_err": 0.116851,
+   "lumclass": "DWARF"
+  },
+  "47427430": {
+   "mstar": 0.76,
+   "vmag": 11.771,
+   "teff_err": 124.477,
+   "rad_err": 0.0551458,
+   "mass_err": 0.0918086,
    "lumclass": "DWARF"
   },
   "47428494": {
@@ -16132,6 +16276,14 @@
    "mass_err": 0.0827577,
    "lumclass": "DWARF"
   },
+  "50345278": {
+   "mstar": 0.72,
+   "vmag": 11.72,
+   "teff_err": 127.607,
+   "rad_err": 0.0601181,
+   "mass_err": 0.0845398,
+   "lumclass": "DWARF"
+  },
   "50398840": {
    "mstar": 0.789,
    "vmag": 12.419,
@@ -16226,6 +16378,14 @@
    "teff_err": 99.9653,
    "rad_err": 0.0357111,
    "mass_err": 0.101176,
+   "lumclass": "DWARF"
+  },
+  "50952372": {
+   "mstar": 0.84,
+   "vmag": 10.4,
+   "teff_err": 120.789,
+   "rad_err": 0.0533216,
+   "mass_err": 0.0986765,
    "lumclass": "DWARF"
   },
   "51064827": {
@@ -16778,6 +16938,14 @@
    "teff_err": 124.233,
    "rad_err": 0.0577161,
    "mass_err": 0.0819679,
+   "lumclass": "DWARF"
+  },
+  "52308707": {
+   "mstar": 0.67,
+   "vmag": 12.799,
+   "teff_err": 128.657,
+   "rad_err": 0.0623719,
+   "mass_err": 0.079436,
    "lumclass": "DWARF"
   },
   "52311100": {
@@ -17962,6 +18130,14 @@
    "teff_err": 121.283,
    "rad_err": 0.0617638,
    "mass_err": 0.08141,
+   "lumclass": "DWARF"
+  },
+  "55989757": {
+   "mstar": 0.68,
+   "vmag": 12.24,
+   "teff_err": 120.292,
+   "rad_err": 0.0605979,
+   "mass_err": 0.0805791,
    "lumclass": "DWARF"
   },
   "55999985": {
@@ -20026,6 +20202,14 @@
    "teff_err": 102.334,
    "rad_err": 0.036392,
    "mass_err": 0.119364,
+   "lumclass": "DWARF"
+  },
+  "62695032": {
+   "mstar": 0.693,
+   "vmag": 12.224,
+   "teff_err": 129.275,
+   "rad_err": 0.0632463,
+   "mass_err": 0.0836951,
    "lumclass": "DWARF"
   },
   "62850171": {
@@ -24308,6 +24492,14 @@
    "mass_err": 0.081691,
    "lumclass": "DWARF"
   },
+  "79023088": {
+   "mstar": 0.85,
+   "vmag": 10.688,
+   "teff_err": 123.035,
+   "rad_err": 0.0579624,
+   "mass_err": 0.102838,
+   "lumclass": "DWARF"
+  },
   "79174325": {
    "mstar": 0.746,
    "vmag": 12.348,
@@ -25116,6 +25308,14 @@
    "mass_err": 0.105492,
    "lumclass": "DWARF"
   },
+  "84758181": {
+   "mstar": 0.76,
+   "vmag": 11.495,
+   "teff_err": 128.504,
+   "rad_err": 0.0542563,
+   "mass_err": 0.0907572,
+   "lumclass": "DWARF"
+  },
   "84825123": {
    "mstar": 0.697,
    "vmag": 13.142,
@@ -25602,6 +25802,14 @@
    "teff_err": 123.307,
    "rad_err": 0.0598945,
    "mass_err": 0.0818961,
+   "lumclass": "DWARF"
+  },
+  "88418711": {
+   "mstar": 0.72,
+   "vmag": 10.671,
+   "teff_err": 120.598,
+   "rad_err": 0.0572487,
+   "mass_err": 0.0818631,
    "lumclass": "DWARF"
   },
   "88477531": {
@@ -26244,6 +26452,14 @@
    "mass_err": 0.107765,
    "lumclass": "DWARF"
   },
+  "91741319": {
+   "mstar": 0.84,
+   "vmag": 9.738,
+   "teff_err": 124.97,
+   "rad_err": 0.0708593,
+   "mass_err": 0.100567,
+   "lumclass": "DWARF"
+  },
   "91782070": {
    "mstar": 0.662,
    "vmag": 12.824,
@@ -26538,6 +26754,14 @@
    "teff_err": 117.629,
    "rad_err": 0.0526231,
    "mass_err": 0.0783098,
+   "lumclass": "DWARF"
+  },
+  "92988221": {
+   "mstar": 0.749,
+   "vmag": 11.815,
+   "teff_err": 127.095,
+   "rad_err": 0.0559247,
+   "mass_err": 0.087249,
    "lumclass": "DWARF"
   },
   "92991270": {
@@ -26946,6 +27170,14 @@
    "teff_err": 184.829,
    "rad_err": 0.0498894,
    "mass_err": 0.117866,
+   "lumclass": "DWARF"
+  },
+  "95599660": {
+   "mstar": 0.602896,
+   "vmag": 12.606,
+   "teff_err": 157.0,
+   "rad_err": 0.0183282,
+   "mass_err": 0.0202544,
    "lumclass": "DWARF"
   },
   "95607635": {
@@ -28668,6 +28900,14 @@
    "mass_err": 0.0927716,
    "lumclass": "DWARF"
   },
+  "107011251": {
+   "mstar": 0.68,
+   "vmag": 12.406,
+   "teff_err": 124.683,
+   "rad_err": 0.0591457,
+   "mass_err": 0.0819606,
+   "lumclass": "DWARF"
+  },
   "107114581": {
    "mstar": 0.798,
    "vmag": 11.924,
@@ -29202,6 +29442,14 @@
    "teff_err": 126.478,
    "rad_err": 0.0598341,
    "mass_err": 0.093763,
+   "lumclass": "DWARF"
+  },
+  "115010803": {
+   "mstar": 0.66,
+   "vmag": 12.386,
+   "teff_err": 129.919,
+   "rad_err": 0.0583166,
+   "mass_err": 0.0836419,
    "lumclass": "DWARF"
   },
   "115018213": {
@@ -30876,6 +31124,14 @@
    "mass_err": 0.105366,
    "lumclass": "DWARF"
   },
+  "127912530": {
+   "mstar": 0.69,
+   "vmag": 11.566,
+   "teff_err": 125.787,
+   "rad_err": 0.0637437,
+   "mass_err": 0.0787143,
+   "lumclass": "DWARF"
+  },
   "127956054": {
    "mstar": 0.626,
    "vmag": 13.889,
@@ -31164,6 +31420,14 @@
    "mass_err": 0.083649,
    "lumclass": "DWARF"
   },
+  "130255614": {
+   "mstar": 0.60489,
+   "vmag": 13.5,
+   "teff_err": 157.0,
+   "rad_err": 0.0183855,
+   "mass_err": 0.0202443,
+   "lumclass": "DWARF"
+  },
   "130295887": {
    "mstar": 0.65,
    "vmag": 13.26,
@@ -31314,6 +31578,14 @@
    "teff_err": 126.376,
    "rad_err": 0.0536683,
    "mass_err": 0.0778712,
+   "lumclass": "DWARF"
+  },
+  "132451514": {
+   "mstar": 0.78,
+   "vmag": 12.051,
+   "teff_err": 128.887,
+   "rad_err": 0.050794,
+   "mass_err": 0.0913663,
    "lumclass": "DWARF"
   },
   "132764448": {
@@ -32948,6 +33220,14 @@
    "mass_err": 0.0812699,
    "lumclass": "DWARF"
   },
+  "143772798": {
+   "mstar": 0.81,
+   "vmag": 10.749,
+   "teff_err": 130.228,
+   "rad_err": 0.0703517,
+   "mass_err": 0.0969872,
+   "lumclass": "DWARF"
+  },
   "143842198": {
    "mstar": 0.86,
    "vmag": 10.534,
@@ -33308,6 +33588,14 @@
    "mass_err": 0.081575,
    "lumclass": "DWARF"
   },
+  "147022413": {
+   "mstar": 0.82,
+   "vmag": 11.415,
+   "teff_err": 129.596,
+   "rad_err": 0.0481784,
+   "mass_err": 0.0982243,
+   "lumclass": "DWARF"
+  },
   "147096598": {
    "mstar": 0.83,
    "vmag": 11.639,
@@ -33500,12 +33788,28 @@
    "mass_err": 0.0977807,
    "lumclass": "DWARF"
   },
+  "148095486": {
+   "mstar": 0.67,
+   "vmag": 13.322,
+   "teff_err": 125.171,
+   "rad_err": 0.0444196,
+   "mass_err": 0.0818586,
+   "lumclass": "DWARF"
+  },
   "148232864": {
    "mstar": 0.7,
    "vmag": 12.133,
    "teff_err": 133.492,
    "rad_err": 0.059201,
    "mass_err": 0.0804752,
+   "lumclass": "DWARF"
+  },
+  "148271166": {
+   "mstar": 0.84,
+   "vmag": 10.817,
+   "teff_err": 132.721,
+   "rad_err": 0.0576507,
+   "mass_err": 0.103532,
    "lumclass": "DWARF"
   },
   "148274490": {
@@ -33594,6 +33898,14 @@
    "teff_err": 105.754,
    "rad_err": 0.0387538,
    "mass_err": 0.107479,
+   "lumclass": "DWARF"
+  },
+  "148797193": {
+   "mstar": 0.625167,
+   "vmag": 12.551,
+   "teff_err": 157.0,
+   "rad_err": 0.0191514,
+   "mass_err": 0.0202353,
    "lumclass": "DWARF"
   },
   "148895152": {
@@ -34372,6 +34684,14 @@
    "mass_err": 0.0842623,
    "lumclass": "DWARF"
   },
+  "153518901": {
+   "mstar": 0.89,
+   "vmag": 9.881,
+   "teff_err": 122.196,
+   "rad_err": null,
+   "mass_err": null,
+   "lumclass": "DWARF"
+  },
   "153710618": {
    "mstar": 0.9,
    "vmag": 10.448,
@@ -34450,6 +34770,14 @@
    "teff_err": 126.829,
    "rad_err": 0.0598341,
    "mass_err": 0.0801072,
+   "lumclass": "DWARF"
+  },
+  "154067919": {
+   "mstar": 0.894,
+   "vmag": 11.11,
+   "teff_err": 123.185,
+   "rad_err": 0.0445402,
+   "mass_err": 0.110985,
    "lumclass": "DWARF"
   },
   "154087390": {
@@ -35052,6 +35380,14 @@
    "mass_err": 0.0894886,
    "lumclass": "DWARF"
   },
+  "157633138": {
+   "mstar": 0.77,
+   "vmag": 11.865,
+   "teff_err": 108.788,
+   "rad_err": 0.0523944,
+   "mass_err": 0.0889634,
+   "lumclass": "DWARF"
+  },
   "157754446": {
    "mstar": 0.648,
    "vmag": 13.375,
@@ -35450,6 +35786,14 @@
    "teff_err": 119.984,
    "rad_err": 0.0446232,
    "mass_err": 0.102787,
+   "lumclass": "DWARF"
+  },
+  "159740970": {
+   "mstar": 0.731,
+   "vmag": 12.073,
+   "teff_err": 122.754,
+   "rad_err": 0.0551558,
+   "mass_err": 0.0846789,
    "lumclass": "DWARF"
   },
   "159761346": {
@@ -36130,6 +36474,14 @@
    "teff_err": 132.97,
    "rad_err": 0.0479448,
    "mass_err": 0.100117,
+   "lumclass": "DWARF"
+  },
+  "165213985": {
+   "mstar": 0.68,
+   "vmag": 11.476,
+   "teff_err": 124.641,
+   "rad_err": 0.070412,
+   "mass_err": 0.080089,
    "lumclass": "DWARF"
   },
   "165218140": {
@@ -37084,6 +37436,14 @@
    "mass_err": 0.100767,
    "lumclass": "DWARF"
   },
+  "171410734": {
+   "mstar": 0.777,
+   "vmag": 12.145,
+   "teff_err": 123.943,
+   "rad_err": 0.0498392,
+   "mass_err": 0.0950029,
+   "lumclass": "DWARF"
+  },
   "171428688": {
    "mstar": 0.752,
    "vmag": 12.499,
@@ -37450,6 +37810,14 @@
    "teff_err": 124.328,
    "rad_err": 0.0652714,
    "mass_err": 0.0823745,
+   "lumclass": "DWARF"
+  },
+  "173953302": {
+   "mstar": 0.641721,
+   "vmag": 13.014,
+   "teff_err": 157.0,
+   "rad_err": 0.0199575,
+   "mass_err": 0.0203131,
    "lumclass": "DWARF"
   },
   "174000626": {
@@ -39436,6 +39804,14 @@
    "mass_err": 0.0818344,
    "lumclass": "DWARF"
   },
+  "192848409": {
+   "mstar": 0.88,
+   "vmag": 11.403,
+   "teff_err": 126.701,
+   "rad_err": 0.048505,
+   "mass_err": 0.111121,
+   "lumclass": "DWARF"
+  },
   "192931939": {
    "mstar": 0.677,
    "vmag": 12.451,
@@ -39562,6 +39938,14 @@
    "teff_err": 122.425,
    "rad_err": 0.0518442,
    "mass_err": 0.0969152,
+   "lumclass": "DWARF"
+  },
+  "193860851": {
+   "mstar": 0.646,
+   "vmag": 13.417,
+   "teff_err": 128.217,
+   "rad_err": 0.0549949,
+   "mass_err": 0.0804678,
    "lumclass": "DWARF"
   },
   "193886356": {
@@ -39980,6 +40364,14 @@
    "mass_err": 0.0787162,
    "lumclass": "DWARF"
   },
+  "198205886": {
+   "mstar": 0.658,
+   "vmag": 13.018,
+   "teff_err": 125.975,
+   "rad_err": 0.0734925,
+   "mass_err": 0.0809198,
+   "lumclass": "DWARF"
+  },
   "198213522": {
    "mstar": 0.573069,
    "vmag": 14.612,
@@ -40228,6 +40620,14 @@
    "mass_err": 0.0201424,
    "lumclass": "DWARF"
   },
+  "199521795": {
+   "mstar": 0.624,
+   "vmag": 13.39,
+   "teff_err": 126.981,
+   "rad_err": 0.0871658,
+   "mass_err": 0.0797682,
+   "lumclass": "DWARF"
+  },
   "199547911": {
    "mstar": 0.703,
    "vmag": 12.719,
@@ -40306,6 +40706,14 @@
    "teff_err": 156.57,
    "rad_err": null,
    "mass_err": null,
+   "lumclass": "DWARF"
+  },
+  "199665337": {
+   "mstar": 0.678,
+   "vmag": 12.448,
+   "teff_err": 124.966,
+   "rad_err": 0.0838417,
+   "mass_err": 0.0863479,
    "lumclass": "DWARF"
   },
   "199667092": {
@@ -40754,6 +41162,14 @@
    "teff_err": 106.22,
    "rad_err": 0.0509347,
    "mass_err": 0.0795315,
+   "lumclass": "DWARF"
+  },
+  "202294533": {
+   "mstar": 0.9,
+   "vmag": 10.55,
+   "teff_err": 125.108,
+   "rad_err": 0.0504925,
+   "mass_err": 0.112307,
    "lumclass": "DWARF"
   },
   "202296456": {
@@ -42012,6 +42428,14 @@
    "mass_err": 0.118788,
    "lumclass": "DWARF"
   },
+  "216411514": {
+   "mstar": 0.66,
+   "vmag": 12.284,
+   "teff_err": 126.798,
+   "rad_err": 0.0622588,
+   "mass_err": 0.0786583,
+   "lumclass": "DWARF"
+  },
   "216611426": {
    "mstar": 0.65,
    "vmag": 10.22,
@@ -42474,6 +42898,14 @@
    "teff_err": 141.824,
    "rad_err": 0.0617638,
    "mass_err": 0.0819606,
+   "lumclass": "DWARF"
+  },
+  "219755268": {
+   "mstar": 0.608323,
+   "vmag": 14.189,
+   "teff_err": 157.0,
+   "rad_err": 0.0183727,
+   "mass_err": 0.0201648,
    "lumclass": "DWARF"
   },
   "219758120": {
@@ -43052,6 +43484,14 @@
    "mass_err": 0.0203266,
    "lumclass": "DWARF"
   },
+  "223258876": {
+   "mstar": 0.85,
+   "vmag": 10.916,
+   "teff_err": 129.712,
+   "rad_err": 0.0507939,
+   "mass_err": 0.101608,
+   "lumclass": "DWARF"
+  },
   "223456058": {
    "mstar": 0.67,
    "vmag": 9.99,
@@ -43330,6 +43770,14 @@
    "teff_err": 122.0,
    "rad_err": null,
    "mass_err": null,
+   "lumclass": "DWARF"
+  },
+  "229438567": {
+   "mstar": 0.669,
+   "vmag": 13.326,
+   "teff_err": 125.138,
+   "rad_err": 0.0611533,
+   "mass_err": 0.0829223,
    "lumclass": "DWARF"
   },
   "229444785": {
@@ -43876,6 +44324,14 @@
    "mass_err": 0.0805873,
    "lumclass": "DWARF"
   },
+  "230124865": {
+   "mstar": 0.633,
+   "vmag": 14.177,
+   "teff_err": 126.428,
+   "rad_err": 0.0602311,
+   "mass_err": 0.079228,
+   "lumclass": "DWARF"
+  },
   "230132258": {
    "mstar": 0.9,
    "vmag": 10.391,
@@ -43948,6 +44404,14 @@
    "mass_err": 0.0830726,
    "lumclass": "DWARF"
   },
+  "230302138": {
+   "mstar": 0.81,
+   "vmag": 10.866,
+   "teff_err": 124.515,
+   "rad_err": 0.0526532,
+   "mass_err": 0.0984602,
+   "lumclass": "DWARF"
+  },
   "230350413": {
    "mstar": 0.63,
    "vmag": 12.518,
@@ -44010,6 +44474,14 @@
    "teff_err": 138.876,
    "rad_err": 0.0525528,
    "mass_err": 0.0971906,
+   "lumclass": "DWARF"
+  },
+  "230737560": {
+   "mstar": 0.87,
+   "vmag": 10.434,
+   "teff_err": 122.321,
+   "rad_err": 0.0574372,
+   "mass_err": 0.110361,
    "lumclass": "DWARF"
   },
   "230837774": {
@@ -44506,6 +44978,14 @@
    "teff_err": 130.372,
    "rad_err": 0.0415477,
    "mass_err": 0.109626,
+   "lumclass": "DWARF"
+  },
+  "232946933": {
+   "mstar": 0.64,
+   "vmag": 11.997,
+   "teff_err": 119.515,
+   "rad_err": 0.0781507,
+   "mass_err": 0.0783432,
    "lumclass": "DWARF"
   },
   "232963583": {
@@ -45220,6 +45700,14 @@
    "mass_err": 0.0976111,
    "lumclass": "DWARF"
   },
+  "235674879": {
+   "mstar": 0.559182,
+   "vmag": 14.45,
+   "teff_err": 157.0,
+   "rad_err": 0.0168675,
+   "mass_err": 0.0203244,
+   "lumclass": "DWARF"
+  },
   "235680190": {
    "mstar": 0.717,
    "vmag": 12.73,
@@ -45788,6 +46276,14 @@
    "mass_err": 0.0800372,
    "lumclass": "DWARF"
   },
+  "238026175": {
+   "mstar": 0.557501,
+   "vmag": 14.32,
+   "teff_err": 157.0,
+   "rad_err": 0.016803,
+   "mass_err": 0.0203202,
+   "lumclass": "DWARF"
+  },
   "238036031": {
    "mstar": 0.575596,
    "vmag": 14.313,
@@ -46100,6 +46596,14 @@
    "mass_err": 0.020223,
    "lumclass": "DWARF"
   },
+  "239400496": {
+   "mstar": 0.71,
+   "vmag": 11.694,
+   "teff_err": 119.012,
+   "rad_err": 0.0558542,
+   "mass_err": 0.0855075,
+   "lumclass": "DWARF"
+  },
   "239625707": {
    "mstar": 0.632,
    "vmag": 14.294,
@@ -46146,6 +46650,14 @@
    "teff_err": 157.0,
    "rad_err": 0.0187215,
    "mass_err": 0.020127,
+   "lumclass": "DWARF"
+  },
+  "239849663": {
+   "mstar": 0.885,
+   "vmag": 11.333,
+   "teff_err": 104.668,
+   "rad_err": 0.0397236,
+   "mass_err": 0.11327,
    "lumclass": "DWARF"
   },
   "239882710": {
@@ -49004,6 +49516,14 @@
    "mass_err": 0.0780983,
    "lumclass": "DWARF"
   },
+  "258807975": {
+   "mstar": 0.64,
+   "vmag": 12.822,
+   "teff_err": 122.351,
+   "rad_err": 0.0623241,
+   "mass_err": 0.0826591,
+   "lumclass": "DWARF"
+  },
   "258819392": {
    "mstar": 0.852,
    "vmag": 11.265,
@@ -49018,6 +49538,14 @@
    "teff_err": 145.927,
    "rad_err": 0.072211,
    "mass_err": 0.109926,
+   "lumclass": "DWARF"
+  },
+  "258874179": {
+   "mstar": 0.63,
+   "vmag": 14.91,
+   "teff_err": 122.0,
+   "rad_err": null,
+   "mass_err": null,
    "lumclass": "DWARF"
   },
   "258874985": {
@@ -49578,6 +50106,14 @@
    "teff_err": 130.053,
    "rad_err": 0.0604573,
    "mass_err": 0.0810416,
+   "lumclass": "DWARF"
+  },
+  "261620228": {
+   "mstar": 0.85,
+   "vmag": 10.856,
+   "teff_err": 125.501,
+   "rad_err": 0.0507362,
+   "mass_err": 0.100263,
    "lumclass": "DWARF"
   },
   "261655664": {
@@ -50484,6 +51020,14 @@
    "mass_err": 0.0789713,
    "lumclass": "DWARF"
   },
+  "267973421": {
+   "mstar": 0.85,
+   "vmag": 12.347,
+   "teff_err": 125.59,
+   "rad_err": 0.039701,
+   "mass_err": 0.10101,
+   "lumclass": "DWARF"
+  },
   "267992882": {
    "mstar": 0.580627,
    "vmag": 13.551,
@@ -50714,6 +51258,14 @@
    "teff_err": 125.763,
    "rad_err": 0.073005,
    "mass_err": 0.0818153,
+   "lumclass": "DWARF"
+  },
+  "269289243": {
+   "mstar": 0.879,
+   "vmag": 10.79,
+   "teff_err": 126.951,
+   "rad_err": 0.0527538,
+   "mass_err": 0.110067,
    "lumclass": "DWARF"
   },
   "269356997": {
@@ -51132,6 +51684,14 @@
    "mass_err": 0.0853883,
    "lumclass": "DWARF"
   },
+  "270921604": {
+   "mstar": 0.678,
+   "vmag": 12.555,
+   "teff_err": 127.838,
+   "rad_err": 0.0553643,
+   "mass_err": 0.0808702,
+   "lumclass": "DWARF"
+  },
   "271016943": {
    "mstar": 0.659,
    "vmag": 12.787,
@@ -51386,6 +51946,14 @@
    "teff_err": 127.421,
    "rad_err": 0.0547111,
    "mass_err": 0.0904981,
+   "lumclass": "DWARF"
+  },
+  "272431439": {
+   "mstar": 0.67,
+   "vmag": 13.958,
+   "teff_err": 125.993,
+   "rad_err": 0.0515453,
+   "mass_err": 0.0822852,
    "lumclass": "DWARF"
   },
   "272433057": {
@@ -51876,6 +52444,14 @@
    "mass_err": 0.102823,
    "lumclass": "DWARF"
   },
+  "275690378": {
+   "mstar": 0.658,
+   "vmag": 13.496,
+   "teff_err": 126.561,
+   "rad_err": 0.066,
+   "mass_err": 0.0810162,
+   "lumclass": "DWARF"
+  },
   "275693166": {
    "mstar": 0.659,
    "vmag": 13.015,
@@ -52156,6 +52732,14 @@
    "mass_err": 0.10874,
    "lumclass": "DWARF"
   },
+  "278408499": {
+   "mstar": 0.588676,
+   "vmag": 14.039,
+   "teff_err": 157.0,
+   "rad_err": 0.0177904,
+   "mass_err": 0.0202491,
+   "lumclass": "DWARF"
+  },
   "278412499": {
    "mstar": 0.68,
    "vmag": 13.564,
@@ -52210,6 +52794,14 @@
    "teff_err": 120.397,
    "rad_err": 0.0481357,
    "mass_err": 0.0916275,
+   "lumclass": "DWARF"
+  },
+  "278685328": {
+   "mstar": 0.626516,
+   "vmag": 14.001,
+   "teff_err": 157.0,
+   "rad_err": 0.0192046,
+   "mass_err": 0.0202354,
    "lumclass": "DWARF"
   },
   "278685793": {
@@ -52908,6 +53500,14 @@
    "mass_err": 0.104265,
    "lumclass": "DWARF"
   },
+  "282088992": {
+   "mstar": 0.81,
+   "vmag": 12.423,
+   "teff_err": 134.059,
+   "rad_err": 0.0438342,
+   "mass_err": 0.0988618,
+   "lumclass": "DWARF"
+  },
   "282188615": {
    "mstar": 0.742,
    "vmag": 11.819,
@@ -53340,6 +53940,14 @@
    "mass_err": 0.111858,
    "lumclass": "DWARF"
   },
+  "284943307": {
+   "mstar": 0.608809,
+   "vmag": 13.367,
+   "teff_err": 157.0,
+   "rad_err": 0.0187127,
+   "mass_err": 0.0203434,
+   "lumclass": "DWARF"
+  },
   "285021917": {
    "mstar": 0.77,
    "vmag": 11.971,
@@ -53386,6 +53994,14 @@
    "teff_err": 143.809,
    "rad_err": 0.0926834,
    "mass_err": 0.0843424,
+   "lumclass": "DWARF"
+  },
+  "285698823": {
+   "mstar": 0.85,
+   "vmag": 11.329,
+   "teff_err": 132.561,
+   "rad_err": 0.0470352,
+   "mass_err": 0.104306,
    "lumclass": "DWARF"
   },
   "285766872": {
@@ -53834,6 +54450,14 @@
    "teff_err": 126.661,
    "rad_err": 0.0729874,
    "mass_err": 0.0913042,
+   "lumclass": "DWARF"
+  },
+  "288241405": {
+   "mstar": 0.526358,
+   "vmag": 14.342,
+   "teff_err": 157.0,
+   "rad_err": 0.0157551,
+   "mass_err": 0.0203073,
    "lumclass": "DWARF"
   },
   "288250317": {
@@ -54516,6 +55140,14 @@
    "mass_err": 0.0948114,
    "lumclass": "DWARF"
   },
+  "290496304": {
+   "mstar": 0.66,
+   "vmag": 12.723,
+   "teff_err": 119.336,
+   "rad_err": 0.0574875,
+   "mass_err": 0.0801981,
+   "lumclass": "DWARF"
+  },
   "290497301": {
    "mstar": 0.64,
    "vmag": 12.607,
@@ -54610,6 +55242,14 @@
    "teff_err": 123.718,
    "rad_err": 0.0450603,
    "mass_err": 0.0946708,
+   "lumclass": "DWARF"
+  },
+  "291638130": {
+   "mstar": 0.84,
+   "vmag": 11.7,
+   "teff_err": 124.297,
+   "rad_err": 0.0511306,
+   "mass_err": 0.103357,
    "lumclass": "DWARF"
   },
   "291651765": {
@@ -54940,12 +55580,28 @@
    "mass_err": 0.0920201,
    "lumclass": "DWARF"
   },
+  "293968629": {
+   "mstar": 0.64,
+   "vmag": 13.816,
+   "teff_err": 128.717,
+   "rad_err": 0.0577939,
+   "mass_err": 0.074832,
+   "lumclass": "DWARF"
+  },
   "293968698": {
    "mstar": 0.62,
    "vmag": 11.45,
    "teff_err": 127.728,
    "rad_err": 0.0883266,
    "mass_err": 0.0824104,
+   "lumclass": "DWARF"
+  },
+  "293972667": {
+   "mstar": 0.64,
+   "vmag": 13.902,
+   "teff_err": 122.222,
+   "rad_err": 0.0628643,
+   "mass_err": 0.0801206,
    "lumclass": "DWARF"
   },
   "293991735": {
@@ -55284,6 +55940,14 @@
    "mass_err": null,
    "lumclass": null
   },
+  "296140806": {
+   "mstar": 0.91,
+   "vmag": 10.16,
+   "teff_err": 122.388,
+   "rad_err": 0.0487537,
+   "mass_err": 0.108405,
+   "lumclass": "DWARF"
+  },
   "296179330": {
    "mstar": 0.573575,
    "vmag": 11.896,
@@ -55370,6 +56034,14 @@
    "teff_err": 123.46,
    "rad_err": 0.0549397,
    "mass_err": 0.0843915,
+   "lumclass": "DWARF"
+  },
+  "297135032": {
+   "mstar": 0.89,
+   "vmag": 11.714,
+   "teff_err": 121.37,
+   "rad_err": 0.0384724,
+   "mass_err": 0.109153,
    "lumclass": "DWARF"
   },
   "297244783": {
@@ -55794,6 +56466,14 @@
    "teff_err": 121.559,
    "rad_err": 0.0594447,
    "mass_err": 0.0828208,
+   "lumclass": "DWARF"
+  },
+  "300140519": {
+   "mstar": 0.64,
+   "vmag": 14.037,
+   "teff_err": 124.468,
+   "rad_err": 0.0620603,
+   "mass_err": 0.0832383,
    "lumclass": "DWARF"
   },
   "300141025": {
@@ -57324,6 +58004,14 @@
    "mass_err": 0.1167,
    "lumclass": "DWARF"
   },
+  "307438308": {
+   "mstar": 0.71,
+   "vmag": 12.513,
+   "teff_err": 118.984,
+   "rad_err": 0.0567085,
+   "mass_err": 0.0812884,
+   "lumclass": "DWARF"
+  },
   "307471114": {
    "mstar": 0.676,
    "vmag": 12.781,
@@ -57876,6 +58564,14 @@
    "mass_err": 0.105457,
    "lumclass": "DWARF"
   },
+  "310149172": {
+   "mstar": 0.67,
+   "vmag": 12.542,
+   "teff_err": 122.15,
+   "rad_err": 0.0554246,
+   "mass_err": 0.0808909,
+   "lumclass": "DWARF"
+  },
   "310282182": {
    "mstar": 0.64,
    "vmag": 14.284,
@@ -58148,6 +58844,14 @@
    "mass_err": 0.081536,
    "lumclass": "DWARF"
   },
+  "311374624": {
+   "mstar": 0.69,
+   "vmag": 11.694,
+   "teff_err": 121.685,
+   "rad_err": 0.0625478,
+   "mass_err": 0.0810347,
+   "lumclass": "DWARF"
+  },
   "311431858": {
    "mstar": 0.63582,
    "vmag": 13.621,
@@ -58402,6 +59106,14 @@
    "teff_err": 157.0,
    "rad_err": 0.0167107,
    "mass_err": 0.0203927,
+   "lumclass": "DWARF"
+  },
+  "313109846": {
+   "mstar": 0.7,
+   "vmag": 12.705,
+   "teff_err": 124.978,
+   "rad_err": 0.0575729,
+   "mass_err": 0.0842747,
    "lumclass": "DWARF"
   },
   "313142133": {
@@ -59348,6 +60060,14 @@
    "mass_err": 0.0779201,
    "lumclass": "DWARF"
   },
+  "320270246": {
+   "mstar": 0.66,
+   "vmag": 12.011,
+   "teff_err": 126.517,
+   "rad_err": 0.0688543,
+   "mass_err": 0.0770151,
+   "lumclass": "DWARF"
+  },
   "320321302": {
    "mstar": 0.69,
    "vmag": 12.758,
@@ -59458,6 +60178,14 @@
    "teff_err": 122.929,
    "rad_err": 0.0495829,
    "mass_err": 0.0902071,
+   "lumclass": "DWARF"
+  },
+  "321082820": {
+   "mstar": 0.84,
+   "vmag": 10.36,
+   "teff_err": 124.21,
+   "rad_err": 0.0505779,
+   "mass_err": 0.0976613,
    "lumclass": "DWARF"
   },
   "321087545": {
@@ -59620,6 +60348,14 @@
    "mass_err": 0.0878432,
    "lumclass": "DWARF"
   },
+  "321980862": {
+   "mstar": 0.69,
+   "vmag": 12.126,
+   "teff_err": 120.306,
+   "rad_err": 0.0541457,
+   "mass_err": 0.0830715,
+   "lumclass": "DWARF"
+  },
   "321983787": {
    "mstar": 0.78,
    "vmag": 10.209,
@@ -59666,6 +60402,14 @@
    "teff_err": 132.512,
    "rad_err": 0.0788291,
    "mass_err": 0.0813191,
+   "lumclass": "DWARF"
+  },
+  "322219420": {
+   "mstar": 0.8,
+   "vmag": 10.483,
+   "teff_err": 131.625,
+   "rad_err": 0.058701,
+   "mass_err": 0.100565,
    "lumclass": "DWARF"
   },
   "322264686": {
@@ -59770,6 +60514,14 @@
    "teff_err": 119.668,
    "rad_err": 0.069196,
    "mass_err": 0.0833488,
+   "lumclass": "DWARF"
+  },
+  "323349313": {
+   "mstar": 0.62,
+   "vmag": 12.124,
+   "teff_err": 126.326,
+   "rad_err": 0.0998215,
+   "mass_err": 0.0841273,
    "lumclass": "DWARF"
   },
   "323400285": {
@@ -60090,6 +60842,14 @@
    "teff_err": 126.117,
    "rad_err": 0.0544221,
    "mass_err": 0.089392,
+   "lumclass": "DWARF"
+  },
+  "326258210": {
+   "mstar": 0.626,
+   "vmag": 14.31,
+   "teff_err": 126.576,
+   "rad_err": 0.0639824,
+   "mass_err": 0.0779129,
    "lumclass": "DWARF"
   },
   "326360703": {
@@ -61276,6 +62036,14 @@
    "mass_err": 0.0806364,
    "lumclass": "DWARF"
   },
+  "334653501": {
+   "mstar": 0.67,
+   "vmag": 12.027,
+   "teff_err": 220.055,
+   "rad_err": 0.104684,
+   "mass_err": 0.0868664,
+   "lumclass": "DWARF"
+  },
   "334739031": {
    "mstar": 0.68,
    "vmag": 13.02,
@@ -61330,6 +62098,14 @@
    "teff_err": 124.442,
    "rad_err": 0.0492513,
    "mass_err": 0.103069,
+   "lumclass": "DWARF"
+  },
+  "334854821": {
+   "mstar": 0.62,
+   "vmag": 12.644,
+   "teff_err": 121.192,
+   "rad_err": 0.0618166,
+   "mass_err": 0.0803806,
    "lumclass": "DWARF"
   },
   "334897822": {
@@ -61412,6 +62188,14 @@
    "mass_err": 0.0934727,
    "lumclass": "DWARF"
   },
+  "335683411": {
+   "mstar": 0.901,
+   "vmag": 11.258,
+   "teff_err": 120.677,
+   "rad_err": 0.0489874,
+   "mass_err": 0.115865,
+   "lumclass": "DWARF"
+  },
   "335695386": {
    "mstar": 0.689,
    "vmag": 13.02,
@@ -61450,6 +62234,14 @@
    "teff_err": 118.961,
    "rad_err": 0.0759246,
    "mass_err": 0.0890003,
+   "lumclass": "DWARF"
+  },
+  "336007898": {
+   "mstar": 0.626,
+   "vmag": 14.419,
+   "teff_err": 122.0,
+   "rad_err": null,
+   "mass_err": null,
    "lumclass": "DWARF"
   },
   "336087445": {
@@ -61732,6 +62524,14 @@
    "mass_err": 0.0940818,
    "lumclass": "DWARF"
   },
+  "337263957": {
+   "mstar": 0.77,
+   "vmag": 10.569,
+   "teff_err": 108.219,
+   "rad_err": 0.068382,
+   "mass_err": 0.0879956,
+   "lumclass": "DWARF"
+  },
   "337375551": {
    "mstar": 0.831,
    "vmag": 11.521,
@@ -61900,6 +62700,14 @@
    "mass_err": 0.0794187,
    "lumclass": "DWARF"
   },
+  "339767239": {
+   "mstar": 0.69,
+   "vmag": 13.136,
+   "teff_err": 126.216,
+   "rad_err": 0.05651,
+   "mass_err": 0.0834668,
+   "lumclass": "DWARF"
+  },
   "339996972": {
    "mstar": 0.587215,
    "vmag": 14.217,
@@ -61922,6 +62730,14 @@
    "teff_err": 120.078,
    "rad_err": 0.0519573,
    "mass_err": 0.0819699,
+   "lumclass": "DWARF"
+  },
+  "340063541": {
+   "mstar": 0.68,
+   "vmag": 13.154,
+   "teff_err": 128.104,
+   "rad_err": 0.0556282,
+   "mass_err": 0.0874768,
    "lumclass": "DWARF"
   },
   "340098052": {
@@ -62042,6 +62858,14 @@
    "teff_err": 123.16,
    "rad_err": 0.0551457,
    "mass_err": 0.0851687,
+   "lumclass": "DWARF"
+  },
+  "340701235": {
+   "mstar": 0.614879,
+   "vmag": 13.76,
+   "teff_err": 157.0,
+   "rad_err": 0.0186775,
+   "mass_err": 0.0201951,
    "lumclass": "DWARF"
   },
   "340901044": {
@@ -62298,6 +63122,14 @@
    "teff_err": 157.0,
    "rad_err": 0.0172167,
    "mass_err": 0.0202803,
+   "lumclass": "DWARF"
+  },
+  "341818394": {
+   "mstar": 0.652,
+   "vmag": 14.178,
+   "teff_err": 125.031,
+   "rad_err": 0.0516935,
+   "mass_err": 0.0753003,
    "lumclass": "DWARF"
   },
   "341848356": {
@@ -63412,6 +64244,14 @@
    "mass_err": 0.0832096,
    "lumclass": "DWARF"
   },
+  "349193214": {
+   "mstar": 0.526391,
+   "vmag": 14.6,
+   "teff_err": 157.0,
+   "rad_err": 0.0156477,
+   "mass_err": 0.0202337,
+   "lumclass": "DWARF"
+  },
   "349274841": {
    "mstar": 0.64,
    "vmag": 13.314,
@@ -63554,6 +64394,14 @@
    "teff_err": 144.387,
    "rad_err": 0.0584372,
    "mass_err": 0.0881141,
+   "lumclass": "DWARF"
+  },
+  "350139128": {
+   "mstar": 0.7,
+   "vmag": 13.127,
+   "teff_err": 123.405,
+   "rad_err": 0.0553869,
+   "mass_err": 0.0821505,
    "lumclass": "DWARF"
   },
   "350182625": {
@@ -63714,6 +64562,14 @@
    "teff_err": 117.253,
    "rad_err": 0.0552965,
    "mass_err": 0.0889618,
+   "lumclass": "DWARF"
+  },
+  "350714974": {
+   "mstar": 0.66,
+   "vmag": 13.776,
+   "teff_err": 123.429,
+   "rad_err": 0.0592462,
+   "mass_err": 0.0796421,
    "lumclass": "DWARF"
   },
   "350715212": {
@@ -63882,6 +64738,14 @@
    "teff_err": 123.61,
    "rad_err": 0.0532035,
    "mass_err": 0.0906364,
+   "lumclass": "DWARF"
+  },
+  "351929614": {
+   "mstar": 0.771,
+   "vmag": 11.915,
+   "teff_err": 179.309,
+   "rad_err": 0.0498995,
+   "mass_err": 0.0957588,
    "lumclass": "DWARF"
   },
   "352025861": {
@@ -64756,6 +65620,14 @@
    "mass_err": 0.0819798,
    "lumclass": "DWARF"
   },
+  "356524374": {
+   "mstar": 0.63,
+   "vmag": 13.286,
+   "teff_err": 122.066,
+   "rad_err": 0.0620552,
+   "mass_err": 0.0822636,
+   "lumclass": "DWARF"
+  },
   "356561187": {
    "mstar": 0.723,
    "vmag": 12.776,
@@ -64834,6 +65706,14 @@
    "teff_err": 127.51,
    "rad_err": 0.0470352,
    "mass_err": 0.0900209,
+   "lumclass": "DWARF"
+  },
+  "356849927": {
+   "mstar": 0.599879,
+   "vmag": 13.053,
+   "teff_err": 157.0,
+   "rad_err": 0.0181316,
+   "mass_err": 0.0202073,
    "lumclass": "DWARF"
   },
   "356871683": {
@@ -65452,6 +66332,14 @@
    "mass_err": 0.0858532,
    "lumclass": "DWARF"
   },
+  "359773320": {
+   "mstar": 0.86,
+   "vmag": 11.932,
+   "teff_err": 123.756,
+   "rad_err": 0.0434598,
+   "mass_err": 0.103994,
+   "lumclass": "DWARF"
+  },
   "359791122": {
    "mstar": 0.829,
    "vmag": 11.131,
@@ -65594,6 +66482,14 @@
    "teff_err": 126.022,
    "rad_err": 0.0588844,
    "mass_err": 0.0893034,
+   "lumclass": "DWARF"
+  },
+  "361744115": {
+   "mstar": 0.76,
+   "vmag": 12.531,
+   "teff_err": 123.47,
+   "rad_err": 0.0443819,
+   "mass_err": 0.0903111,
    "lumclass": "DWARF"
   },
   "361785157": {
@@ -65852,6 +66748,14 @@
    "mass_err": 0.114942,
    "lumclass": "DWARF"
   },
+  "364118079": {
+   "mstar": 0.613,
+   "vmag": 11.853,
+   "teff_err": 125.087,
+   "rad_err": 0.0606935,
+   "mass_err": 0.0793759,
+   "lumclass": "DWARF"
+  },
   "364132387": {
    "mstar": 0.82,
    "vmag": 10.666,
@@ -65884,6 +66788,14 @@
    "mass_err": 0.0856777,
    "lumclass": "DWARF"
   },
+  "364324228": {
+   "mstar": 0.542286,
+   "vmag": 14.219,
+   "teff_err": 157.0,
+   "rad_err": 0.0164392,
+   "mass_err": 0.0204179,
+   "lumclass": "DWARF"
+  },
   "364367967": {
    "mstar": 0.79,
    "vmag": 11.065,
@@ -65898,6 +66810,14 @@
    "teff_err": 125.25,
    "rad_err": 0.0621131,
    "mass_err": 0.0890688,
+   "lumclass": "DWARF"
+  },
+  "364481834": {
+   "mstar": 0.68,
+   "vmag": 12.833,
+   "teff_err": 141.335,
+   "rad_err": 0.0535327,
+   "mass_err": 0.082179,
    "lumclass": "DWARF"
   },
   "364570703": {
@@ -66210,6 +67130,14 @@
    "teff_err": 128.128,
    "rad_err": 0.0553041,
    "mass_err": 0.0861735,
+   "lumclass": "DWARF"
+  },
+  "366047737": {
+   "mstar": 0.806,
+   "vmag": 11.333,
+   "teff_err": 155.186,
+   "rad_err": 0.0525302,
+   "mass_err": 0.100544,
    "lumclass": "DWARF"
   },
   "366047768": {
@@ -66612,6 +67540,14 @@
    "mass_err": 0.0819679,
    "lumclass": "DWARF"
   },
+  "367588615": {
+   "mstar": 0.67,
+   "vmag": 12.333,
+   "teff_err": 129.751,
+   "rad_err": 0.0596583,
+   "mass_err": 0.0794574,
+   "lumclass": "DWARF"
+  },
   "367681735": {
    "mstar": 0.687,
    "vmag": 12.889,
@@ -66714,6 +67650,14 @@
    "teff_err": 126.707,
    "rad_err": 0.0702714,
    "mass_err": 0.0817374,
+   "lumclass": "DWARF"
+  },
+  "367948262": {
+   "mstar": 0.732,
+   "vmag": 12.18,
+   "teff_err": 129.172,
+   "rad_err": 0.0560578,
+   "mass_err": 0.0854351,
    "lumclass": "DWARF"
   },
   "367987991": {
@@ -66908,6 +67852,14 @@
    "mass_err": 0.106786,
    "lumclass": "DWARF"
   },
+  "369936171": {
+   "mstar": 0.67,
+   "vmag": 13.28,
+   "teff_err": 128.605,
+   "rad_err": 0.0500653,
+   "mass_err": 0.0837579,
+   "lumclass": "DWARF"
+  },
   "370005100": {
    "mstar": 0.63,
    "vmag": 12.89,
@@ -66930,6 +67882,14 @@
    "teff_err": 174.539,
    "rad_err": 0.0883015,
    "mass_err": 0.0837961,
+   "lumclass": "DWARF"
+  },
+  "370111393": {
+   "mstar": 0.8,
+   "vmag": 11.394,
+   "teff_err": 120.835,
+   "rad_err": 0.0495678,
+   "mass_err": 0.0930298,
    "lumclass": "DWARF"
   },
   "370112123": {
@@ -67658,6 +68618,14 @@
    "teff_err": 128.562,
    "rad_err": 0.0630402,
    "mass_err": 0.106913,
+   "lumclass": "DWARF"
+  },
+  "375624960": {
+   "mstar": 0.64,
+   "vmag": 13.145,
+   "teff_err": 124.728,
+   "rad_err": 0.059799,
+   "mass_err": 0.0764728,
    "lumclass": "DWARF"
   },
   "375640924": {
@@ -68674,6 +69642,22 @@
    "teff_err": 125.888,
    "rad_err": 0.0735276,
    "mass_err": 0.0801305,
+   "lumclass": "DWARF"
+  },
+  "383648401": {
+   "mstar": 0.636,
+   "vmag": 13.931,
+   "teff_err": 127.683,
+   "rad_err": 0.0645904,
+   "mass_err": 0.0833353,
+   "lumclass": "DWARF"
+  },
+  "383676434": {
+   "mstar": 0.628,
+   "vmag": 14.136,
+   "teff_err": 123.721,
+   "rad_err": 0.0626834,
+   "mass_err": 0.0810209,
    "lumclass": "DWARF"
   },
   "383707447": {
@@ -70012,6 +70996,14 @@
    "mass_err": 0.0851577,
    "lumclass": "DWARF"
   },
+  "389127828": {
+   "mstar": 0.513337,
+   "vmag": 14.046,
+   "teff_err": 157.0,
+   "rad_err": 0.0153136,
+   "mass_err": 0.0202841,
+   "lumclass": "DWARF"
+  },
   "389151851": {
    "mstar": 0.81,
    "vmag": 10.714,
@@ -70420,6 +71412,14 @@
    "mass_err": 0.0885151,
    "lumclass": "DWARF"
   },
+  "391901108": {
+   "mstar": 0.68,
+   "vmag": 13.543,
+   "teff_err": 126.923,
+   "rad_err": 0.0577286,
+   "mass_err": 0.0775973,
+   "lumclass": "DWARF"
+  },
   "391904746": {
    "mstar": 0.512869,
    "vmag": 14.619,
@@ -70498,6 +71498,14 @@
    "teff_err": 127.025,
    "rad_err": 0.0558542,
    "mass_err": 0.0918638,
+   "lumclass": "DWARF"
+  },
+  "392536582": {
+   "mstar": 0.628,
+   "vmag": 14.57,
+   "teff_err": 122.0,
+   "rad_err": null,
+   "mass_err": null,
    "lumclass": "DWARF"
   },
   "392664683": {
@@ -71106,6 +72114,14 @@
    "teff_err": 121.926,
    "rad_err": 0.061608,
    "mass_err": 0.08482,
+   "lumclass": "DWARF"
+  },
+  "397140200": {
+   "mstar": 0.742,
+   "vmag": 12.513,
+   "teff_err": 126.844,
+   "rad_err": 0.0487588,
+   "mass_err": 0.0906214,
    "lumclass": "DWARF"
   },
   "397189086": {
@@ -73412,6 +74428,14 @@
    "mass_err": 0.103453,
    "lumclass": "DWARF"
   },
+  "410317653": {
+   "mstar": 0.69,
+   "vmag": 12.361,
+   "teff_err": 123.506,
+   "rad_err": 0.0559598,
+   "mass_err": 0.0839584,
+   "lumclass": "DWARF"
+  },
   "410346480": {
    "mstar": 0.72,
    "vmag": 12.254,
@@ -74450,6 +75474,14 @@
    "teff_err": 126.001,
    "rad_err": 0.0590051,
    "mass_err": 0.0867798,
+   "lumclass": "DWARF"
+  },
+  "418341830": {
+   "mstar": 0.842,
+   "vmag": 11.328,
+   "teff_err": 131.645,
+   "rad_err": 0.048603,
+   "mass_err": 0.100324,
    "lumclass": "DWARF"
   },
   "418362917": {
@@ -76340,6 +77372,14 @@
    "mass_err": 0.0883337,
    "lumclass": "DWARF"
   },
+  "430882834": {
+   "mstar": 0.79,
+   "vmag": 11.308,
+   "teff_err": 122.43,
+   "rad_err": 0.0530276,
+   "mass_err": 0.0974048,
+   "lumclass": "DWARF"
+  },
   "430918305": {
    "mstar": 0.608776,
    "vmag": 13.43,
@@ -76508,6 +77548,14 @@
    "mass_err": null,
    "lumclass": null
   },
+  "431833502": {
+   "mstar": 0.66,
+   "vmag": 11.86,
+   "teff_err": 105.554,
+   "rad_err": 0.0556282,
+   "mass_err": 0.0814795,
+   "lumclass": "DWARF"
+  },
   "431851860": {
    "mstar": 0.727,
    "vmag": 12.46,
@@ -76626,6 +77674,14 @@
    "teff_err": 111.166,
    "rad_err": 0.0599748,
    "mass_err": 0.0792219,
+   "lumclass": "DWARF"
+  },
+  "432744049": {
+   "mstar": 0.71,
+   "vmag": 12.008,
+   "teff_err": 121.82,
+   "rad_err": 0.0534673,
+   "mass_err": 0.0845859,
    "lumclass": "DWARF"
   },
   "432758339": {
@@ -77394,6 +78450,14 @@
    "teff_err": 128.5,
    "rad_err": 0.0549975,
    "mass_err": 0.0960606,
+   "lumclass": "DWARF"
+  },
+  "437122313": {
+   "mstar": 0.71,
+   "vmag": 12.223,
+   "teff_err": 122.794,
+   "rad_err": 0.055799,
+   "mass_err": 0.0818184,
    "lumclass": "DWARF"
   },
   "437144927": {
@@ -78276,6 +79340,14 @@
    "mass_err": 0.0783816,
    "lumclass": "DWARF"
   },
+  "441725980": {
+   "mstar": 0.629,
+   "vmag": 14.525,
+   "teff_err": 122.0,
+   "rad_err": null,
+   "mass_err": null,
+   "lumclass": "DWARF"
+  },
   "441730422": {
    "mstar": 0.691,
    "vmag": 12.236,
@@ -79044,6 +80116,14 @@
    "mass_err": 0.0879892,
    "lumclass": "DWARF"
   },
+  "449031142": {
+   "mstar": 0.638035,
+   "vmag": 13.269,
+   "teff_err": 157.0,
+   "rad_err": 0.0197647,
+   "mass_err": 0.0202897,
+   "lumclass": "DWARF"
+  },
   "449056417": {
    "mstar": 0.72,
    "vmag": 13.154,
@@ -79162,6 +80242,14 @@
    "teff_err": 157.0,
    "rad_err": 0.0179812,
    "mass_err": 0.020315,
+   "lumclass": "DWARF"
+  },
+  "450739905": {
+   "mstar": 0.78,
+   "vmag": 11.608,
+   "teff_err": 133.968,
+   "rad_err": 0.0519875,
+   "mass_err": 0.0904928,
    "lumclass": "DWARF"
   },
   "450782099": {
@@ -80708,6 +81796,14 @@
    "mass_err": 0.0821748,
    "lumclass": "DWARF"
   },
+  "462697554": {
+   "mstar": 0.78,
+   "vmag": 12.354,
+   "teff_err": 132.911,
+   "rad_err": 0.0537965,
+   "mass_err": 0.0920626,
+   "lumclass": "DWARF"
+  },
   "462830232": {
    "mstar": 0.89,
    "vmag": 11.797,
@@ -81564,6 +82660,14 @@
    "mass_err": 0.0833625,
    "lumclass": "DWARF"
   },
+  "469970997": {
+   "mstar": 0.71,
+   "vmag": 12.318,
+   "teff_err": 112.69,
+   "rad_err": 0.0492462,
+   "mass_err": 0.0832639,
+   "lumclass": "DWARF"
+  },
   "470063894": {
    "mstar": 0.85,
    "vmag": 11.389,
@@ -82298,6 +83402,14 @@
    "teff_err": 122.342,
    "rad_err": 0.0650653,
    "mass_err": 0.0809913,
+   "lumclass": "DWARF"
+  },
+  "2047578167": {
+   "mstar": 0.63,
+   "vmag": 13.4064,
+   "teff_err": 121.617,
+   "rad_err": 0.0513467,
+   "mass_err": 0.078994,
    "lumclass": "DWARF"
   },
   "2048748989": {
