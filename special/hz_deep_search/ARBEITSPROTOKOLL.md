@@ -2146,3 +2146,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   oder Matrix-Status (Vergleich aller 10.443 Kandidaten). Deploy erfolgreich.
 - **Hinweis:** Der monatliche Qualitätsbericht (geplant 11:30 UTC) lief noch auf dem Stand der Etappe mit dem alten
   Prüfwert und scheiterte deshalb; auf dem neuen Stand neu angestoßen (Lauf 53133853371).
+
+## 2027-01-01 – SETI-Modul, S0: Plan und Kriterien festgelegt
+
+- **Ziel:** Abgleich unserer Sterne mit öffentlichen Radiobeobachtungen (Auftrag „SETI-Ergänzung“), auf Wunsch von
+  Koni parallel zur Evidenz-Matrix. Eigener Branch `claude/seti`, Ordner `special/seti/`, conda-Umgebung `seti`.
+- **Bestand:** Breakthrough-Listen-Archiv erreichbar (Kegelsuche über die API). VizieR/CDS nicht erreichbar, der
+  Isaacson-Katalog fehlt deshalb vorerst. Die Liste der 1.327 Sterne gibt es nur als PDF. Für MeerKAT (BLUSE) und
+  VLA (COSMIC) ist keine öffentliche Beobachtungsliste gefunden.
+- **Vorab festgelegt:** Treffer-Definition (Ziel ≤ 1′, Sichtfeld bis halbe Halbwertsbreite), ON/OFF-Regel,
+  Bedeckungsfenster mit Unsicherheit, Stopp-Regel (< 10 Sterne). Details in `special/seti/README.md`.
