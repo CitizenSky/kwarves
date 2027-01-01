@@ -14,6 +14,28 @@ Auftrag: `Auftrag_Evidenzmatrix_v3.md` vom 2027-01-01. Dieser erste Teil umfasst
 - Der Katalogstatus (NASA-Archiv, TFOPWG) fließt nie in Merkmale, Startwert oder Test ein.
 - Kein Ergebnis heißt „bestätigter Planet“. Fehlen Daten oder Zugriff, wird das gemeldet und nicht simuliert.
 
+## Grundgerüst: drei Thesen statt Punkte (festgelegt mit Koni, 2027-01-01)
+
+Jeder Kandidat bekommt keine Punktzahl, sondern eine Wahrscheinlichkeit für jede von drei Thesen. Zusammen ergeben
+sie 100 %:
+
+- **Planet**
+- **Doppelstern**: auf dem Stern selbst oder auf einem Nachbarstern im selben Pixel
+- **Rauschen, Aktivität oder Systematik**
+
+Startwert ist die Häufigkeit jeder These für ein Signal dieser Größe und Periode (Schritte 1 bis 3). Jede Messquelle
+verschiebt die Gewichte mit ihrem Likelihood-Verhältnis:
+
+- Fit der Lichtkurve: `special/hypothesis_vetting`, Planet gegen Doppelstern gegen Systematik
+- Lichtschwerpunkt
+- Gaia-Begleiter mit passender Periode
+- Radialgeschwindigkeit
+- weitere Sektoren
+
+Fehlt eine Messung, verschiebt sie nichts; der Unsicherheitsbereich bleibt breit. Eine hohe Planeten-Wahrscheinlichkeit
+(Anzeige nahe 100) setzt voraus, dass beide anderen Thesen durch Messungen widerlegt sind. Nicht geprüft reicht dafür
+nicht.
+
 ## Schritt 0: Bestand (geprüft am 2027-01-01, Stand `274ff712`)
 
 | Angabe im Auftrag | geprüft | Quelle |
