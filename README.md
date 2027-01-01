@@ -20,8 +20,9 @@ repetition in two sectors. The [validation checks workflow](.github/workflows/va
 (`main/validation_checks.py`, monthly) measures for every active candidate on the original TESS light
 curves whether the centre of light moves during the transits (dimming on a neighbour star) and
 whether the transit period matches the star's rotation or the TESS orbit. A passed check earns its 10
-points; a failed check adds a plain-text warning and blocks a green status. The score is a
-prioritisation, not a planet probability.
+points; a failed check adds a plain-text warning and blocks a green status. The workflow only records
+its measurements (`main/data/validation_checks_incoming.json`); the next pipeline stage adopts them and
+rebuilds the assessments. The score is a prioritisation, not a planet probability.
 
 ## Data Sources
 

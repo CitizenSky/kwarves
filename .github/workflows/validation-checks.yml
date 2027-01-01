@@ -1,8 +1,11 @@
 name: Candidate validation checks
 # Centroid (source localisation) and rotation/systematics checks for all active matrix candidates
 # (main/validation_checks.py) on the original TESS light curves. Fills two of the four validations of
-# the assessment (up to 10 points each) or adds a warning flag; measurements in
-# main/data/validation_checks.json, then the published assessments are rebuilt. Monthly, and by hand.
+# the assessment (up to 10 points each) or adds a warning flag. Monthly, and by hand.
+# The run only commits its measurements to main/data/validation_checks_incoming.json. The next pipeline stage on the
+# Mac adopts them into validation_checks.json and rebuilds the assessments, so the published assessments and the
+# measurements they use always come from the same stage (a run publishing itself was overwritten by a running stage,
+# 2026-12-31).
 # Only stars whose native transit hypothesis changed are measured again.
 on:
   schedule:
@@ -14,7 +17,7 @@ on:
         required: false
         default: '85'
       measurements_run:
-        description: 'Only publish: take the measurements of this earlier run (ID, kept 3 days) instead of measuring'
+        description: 'Only commit: take the measurements of this earlier run (ID, kept 3 days) instead of measuring'
         required: false
         default: ''
 permissions:
@@ -66,7 +69,7 @@ jobs:
     needs: measure
     if: ${{ always() && needs.measure.result != 'cancelled' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45   # the quality control downloads its control light curves
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
         with:
@@ -83,29 +86,20 @@ jobs:
           path: parts
           run-id: ${{ inputs.measurements_run || github.run_id }}
           github-token: ${{ github.token }}
-      - name: Merge, rebuild assessments and publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Merge and commit the measurements (adopted by the next pipeline stage)
         run: |
           parts=$(find parts -name 'part-*.json' | sort)
           [ -n "$parts" ] || { echo 'no measurements'; exit 1; }
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python3 dashboard/data_branch.py pull
           python3 main/validation_checks.py merge $parts
-          python3 main/validation_checks.py publish
-          # release gate: the rebuilt assessments must pass the scientific quality control
-          python3 main/quality_control.py --native --cache .qc-native --output "$RUNNER_TEMP/quality-control.json"
-          python3 dashboard/data_branch.py push -m 'Publish candidate validation checks (centroid, rotation)'
-          git add main/data/validation_checks.json dashboard/candidates-summary.json
-          git diff --cached --quiet && { gh workflow run deploy.yml --ref main; exit 0; }
-          git commit -q -m 'Publish candidate validation checks (centroid, rotation)'
+          git add main/data/validation_checks_incoming.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Record candidate validation measurements (adopted by the next stage)'
           for attempt in 1 2 3; do
-            # the rebase rewrites the commit and needs an identity; a failed rebase is undone before the next try
+            # only this run writes the incoming file, so a rebase onto newer stage commits cannot conflict
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull -q --rebase origin main && git push -q origin HEAD:main && break
             git rebase --abort 2>/dev/null || true
             sleep 15
           done
           git fetch -q origin main && git merge-base --is-ancestor HEAD origin/main \
             || { echo '::error::push to main failed'; exit 1; }
-          gh workflow run deploy.yml --ref main
