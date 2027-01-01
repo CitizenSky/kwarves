@@ -14,27 +14,98 @@ Auftrag: `Auftrag_Evidenzmatrix_v3.md` vom 2027-01-01. Dieser erste Teil umfasst
 - Der Katalogstatus (NASA-Archiv, TFOPWG) fließt nie in Merkmale, Startwert oder Test ein.
 - Kein Ergebnis heißt „bestätigter Planet“. Fehlen Daten oder Zugriff, wird das gemeldet und nicht simuliert.
 
-## Grundgerüst: drei Thesen statt Punkte (festgelegt mit Koni, 2027-01-01)
+## Grundgerüst (festgelegt mit Koni, 2027-01-01)
 
-Jeder Kandidat bekommt keine Punktzahl, sondern eine Wahrscheinlichkeit für jede von drei Thesen. Zusammen ergeben
-sie 100 %:
+### Drei Hypothesen
 
-- **Planet**
-- **Doppelstern**: auf dem Stern selbst oder auf einem Nachbarstern im selben Pixel
-- **Rauschen, Aktivität oder Systematik**
+Jeder Kandidat bekommt keine Punktzahl, sondern eine Wahrscheinlichkeit für jede von drei Hypothesen. Zusammen
+ergeben sie 100 %.
 
-Startwert ist die Häufigkeit jeder These für ein Signal dieser Größe und Periode (Schritte 1 bis 3). Jede Messquelle
-verschiebt die Gewichte mit ihrem Likelihood-Verhältnis:
+| Hypothese | umfasst intern (getrennt gerechnet, für die Anzeige zusammengefasst) |
+|---|---|
+| **Planet** | nur ein Planet um den **Zielstern** (`P`) |
+| **Doppelstern** | Doppelstern auf dem Zielstern, auch hierarchisch (`EB_Ziel`); Doppelstern auf einem Nachbarstern (`EB_Nachbar`); Planet um einen Nachbarstern (`P_Nachbar`) |
+| **Rauschen/Systematik** | Rauschen, Sternaktivität, Instrument und Datenlücken (`RS`) |
 
-- Fit der Lichtkurve: `special/hypothesis_vetting`, Planet gegen Doppelstern gegen Systematik
-- Lichtschwerpunkt
-- Gaia-Begleiter mit passender Periode
-- Radialgeschwindigkeit
-- weitere Sektoren
+**Planet um einen Nachbarstern:** Er zählt zur Hypothese **Doppelstern**, intern als eigene Klasse `P_Nachbar`. Für
+den Zielstern ist er ein Fehlalarm durch fremdes Licht. Er wird mit denselben Messungen wie ein Doppelstern auf einem
+Nachbarstern geprüft: Lichtschwerpunkt, Nachbarsterne aus Gaia, Verdünnung. `EB_Ziel`, `EB_Nachbar` und `P_Nachbar`
+werden getrennt geschätzt und berichtet, weil verschiedene Messungen sie ausschließen. Die Einteilung entspricht den
+Szenarien von TRICERATOPS (TP gegen EB/EBx2P, NTP, NEB/NEBx2P).
 
-Fehlt eine Messung, verschiebt sie nichts; der Unsicherheitsbereich bleibt breit. Eine hohe Planeten-Wahrscheinlichkeit
-(Anzeige nahe 100) setzt voraus, dass beide anderen Thesen durch Messungen widerlegt sind. Nicht geprüft reicht dafür
-nicht.
+### Drei Methoden
+
+1. **Bayes als Rahmen**
+   - Startwert: die Häufigkeit jeder Klasse für ein Signal dieser Größe und Periode (Schritte 1 bis 3).
+   - Jeder unabhängige Beleg multipliziert die Gewichte mit seinem Likelihood-Verhältnis.
+   - Fehlt ein Beleg, ist sein Beitrag neutral, und der Unsicherheitsbereich bleibt breit.
+   - „Nichts gefunden“ zählt nur dann, wenn das Instrument das Signal hätte sehen müssen.
+2. **Regression für die Lichtkurve**
+   - Eine geeichte logistische Regression mit drei Klassen (multinomial) liefert den Lichtkurven-Beleg.
+   - Ihre Ausgabe wird in ein Likelihood-Verhältnis umgerechnet. Das Klassenverhältnis der Trainingsdaten wird
+     dabei herausgerechnet.
+   - Training und Test werden nach Stern getrennt (Schritt 4).
+3. **TRICERATOPS als Gegenprobe**
+   - Unabhängige Berechnung von FPP und NFPP für die Spitzengruppe (Giacalone et al. 2021).
+   - Sie fließt **nicht** in die Bayes-Rechnung ein, denn sie nutzt dieselbe Lichtkurve und dieselben Nachbarsterne.
+     Das wäre eine Doppelzählung.
+   - Sie dient als Bedingung für die Anzeige (s. u.). Widersprüche zum eigenen Modellwert werden gemeldet.
+   - Eigene Umgebung, nicht `tess`.
+
+### Belege ohne Doppelzählung
+
+| Beleg | Inhalt | Regel |
+|---|---|---|
+| **Lichtkurve** (Regression) | Transitform (`f_dur`, `t23/t14`, `k`), gerade/ungerade, Sekundäreinbruch, SAP/PDCSAP, Tiefenstabilität, Bestätigung in weiteren Sektoren; der Fit aus `special/hypothesis_vetting` höchstens als **ein** Merkmal | SPOC, TESS-SPOC und QLP sind dieselben TESS-Aufnahmen und bilden einen Beleg. **Weitere Sektoren gehören hierher** und zählen nicht einzeln. **Periode, Tiefe und Größe stecken im Startwert** und sind keine Merkmale. |
+| **Lichtschwerpunkt und Nachbarsterne** | Verschiebung während der Transits, Nachweisgrenze, Gaia-Nachbarn hell genug für die Tiefe | **einzeln**, nicht in der Regression. Er trennt vor allem `EB_Nachbar` und `P_Nachbar`, und er ist nur für einen Teil der Kandidaten gemessen. |
+| **Gaia** | Begleiter mit Bahnlösung, deren Periode zum Transit passt; Massenobergrenze | ein weiter Doppelstern allein ist kein Beleg gegen einen Planeten; allgemeines Zusatzrauschen trennt kaum |
+| **Radialgeschwindigkeit** | Obergrenze der Masse, Bahn | nur wo nutzbare Daten vorliegen (158 aktive Kandidaten) |
+| **weitere Missionen** | CHEOPS, PLATO, bodengebundene Photometrie | Platzhalter; neue Aufnahmen desselben Instruments zählen zur Lichtkurve |
+
+**hypothesis_vetting ist kein direkter Beleg.** Im Test (2026-12-28) hat es 3 von 10 echten Planeten als Aktivität
+eingestuft. Sein Urteil geht weder als eigener Faktor in die Bayes-Rechnung ein noch als Ausschlussgrund. Verwendet
+wird höchstens ein Maß daraus, etwa ΔBIC zwischen Transit und bester Nicht-Transit-Erklärung, als Merkmal der
+Regression. Dessen Gewicht ergibt sich aus der Eichung.
+
+### Eigener Modellwert und angezeigte Evidenz
+
+Es gibt zwei getrennte Felder.
+
+- **Eigener Modellwert:** die berechnete Wahrscheinlichkeit der Hypothese Planet mit Unsicherheitsbereich
+  (Bootstrap), nur aus Messdaten. Er wird nie durch Katalogwissen oder Anzeigeregeln verändert. Der Katalogstatus
+  fließt nie in Merkmale, Startwert oder Test ein.
+- **Angezeigte Evidenz:** ein Wert von 0 bis 100 mit Angabe der Herkunft, „Katalog“ oder „eigene Messung“.
+
+**Katalogvorgabe** (nur für die Anzeige, nur wenn die Periode des Signals zum Katalogobjekt passt):
+
+| Katalogstatus | angezeigte Evidenz |
+|---|---|
+| bestätigter Planet (NASA-Archiv, TFOPWG `CP`/`KP`) | 100 |
+| offener TOI (`PC`, `APC`) | über 90 |
+| als Fehlalarm beurteilter TOI (`FP`, `FA`) | kein Katalogwert, als Fehlalarm geführt |
+| kein Katalogeintrag | aus dem eigenen Modellwert (s. u.) |
+
+**Bedingung für hohe Anzeigewerte:**
+- Das ist eine eigene Regel für die Anzeige. Die berechnete Wahrscheinlichkeit bleibt davon unverändert und wird
+  daneben gezeigt.
+- Angezeigt wird die untere Grenze des eigenen Modellwerts.
+- Über **90** geht die Anzeige bei eigenen Kandidaten nur, wenn alle folgenden Prüfungen vorliegen und die beiden
+  anderen Hypothesen danach **sehr unwahrscheinlich** sind. Sonst wird bei 90 gekappt, und die fehlenden Prüfungen
+  werden genannt.
+
+1. **Lichtkurve:** mindestens 3 Transits in mindestens 2 Sektoren; gerade/ungerade, Sekundäreinbruch, Transitform
+   und SAP/PDCSAP gemessen und unauffällig.
+2. **Lichtschwerpunkt** gemessen, ohne Verschiebung und mit einer Nachweisgrenze von höchstens einem TESS-Pixel.
+3. **Nachbarsterne (Gaia):** Kein Nachbar innerhalb von 2,5 Pixeln ist hell genug, um die Tiefe zu erzeugen. Ist
+   einer hell genug, muss der Lichtschwerpunkt ihn ausschließen.
+4. **Gaia-Begleiter:** keine Bahnlösung mit passender Periode; RUWE und Bahnkatalog geprüft.
+5. **Aktivität und Systematik:** Die Periode passt nicht zur Rotation und nicht zum TESS-Umlauf.
+6. **TRICERATOPS:** FPP < 0,015 und NFPP < 0,001.
+
+- Radialgeschwindigkeit und hochaufgelöste Bilder sind keine Pflicht, weil sie meist fehlen. Liegen sie vor, gehen
+  sie als Belege ein.
+- 100 bleibt Katalog-bestätigten Planeten vorbehalten. Eigene Kandidaten werden höchstens mit 99 angezeigt.
+- Kein Anzeigewert heißt „bestätigter Planet“.
 
 ## Schritt 0: Bestand (geprüft am 2027-01-01, Stand `274ff712`)
 
