@@ -2099,3 +2099,17 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Unabhängige Prüfung 31.12. (eigener Benchmark, 56 Signale): nicht bestätigt.** AUC Modell 0,902 gegenüber heute
   0,840, aber 2 echte Planeten deutlich zu niedrig (heute 1). Keine Einführung; nächster Schritt: breitere
   Trainingsdaten, Kombination beider Verfahren, vorausschauende Prüfung an neu beurteilten TOIs.
+
+## 2026-12-31 – Dashboard-Tests nach Wiederherstellung der Morphologie-Bewertungen
+
+- **Ziel:** Deploy 53018536249 war am Build-Job gescheitert, nachdem die Bewertungen mit Morphologie wiederhergestellt
+  wurden (Commit `98920eb7`). Die Daten waren korrekt; zwei Dashboard-Tests passten nicht dazu.
+- **Ursache:** (1) Der neue Fehlertext der Doppelstern-Prüfung („Transitform spricht für einen Doppelstern …“) hatte
+  keine englische und französische Übersetzung. (2) `pipelineConsistency.test.js` erwartete Evidenzwerte ≤ 90; mit
+  bestandenen Validierungen sind seit der Evidenzpolitik (60 Signal + 4 × 10 Validierung) bis zu 100 Punkte möglich.
+- **Änderung:** Übersetzung in `dashboard/src/logic/pipelineText.js`; Testgrenze auf 100; Seite neu gebaut.
+  Keine Änderung an Daten, Score, Farben oder Tier-Liste.
+- **Ergebnis:** Dashboard-Tests 286 bestanden. Ein Test schlägt nur lokal fehl: Er vergleicht die lokale Matrix-CSV
+  mit der veröffentlichten Übersicht (`decision_reason`). Die lokale Matrix stammt noch aus der Etappe vor dem
+  Neuaufbau; die nächste Etappe gleicht sie an. In GitHub Actions gibt es die lokale Matrix nicht, dort wird der
+  Vergleich übersprungen.
