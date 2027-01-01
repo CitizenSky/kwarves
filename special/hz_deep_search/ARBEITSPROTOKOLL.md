@@ -2136,3 +2136,13 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
 - **Tests:** neue Tests für die Übernahme und den Prüfwert; `main/tests` 313 bestanden, 2 übersprungen.
 - **Offen:** Die neue Prüfwert-Definition ändert den Wert einmalig. Nach dem Merge deshalb einmal den Neuaufbau unter
   der Pipeline-Sperre ausführen (wie am 30.12.); danach lösen Änderungen außerhalb der Regeln keine Blockade mehr aus.
+
+## 2027-01-01 – Neuaufbau mit dem neuen Prüfwert (nach #157)
+
+- **Vorgehen:** Nach dem Ende der Etappe 2027-01-01_0851 (noch mit altem Code gestartet) um 12:27 die
+  Pipeline-Sperre genommen; Daten-Branch geladen, `validation_checks.py publish`, Qualitätskontrolle, Daten-Branch
+  `a2f0b0ab` veröffentlicht, Commit `daeba667`, Sperre freigegeben.
+- **Ergebnis:** 3.894 Kandidaten neu gestempelt; Qualitätskontrolle PASS 10.480 / 0. Keine Änderung an Score, Farbe
+  oder Matrix-Status (Vergleich aller 10.443 Kandidaten). Deploy erfolgreich.
+- **Hinweis:** Der monatliche Qualitätsbericht (geplant 11:30 UTC) lief noch auf dem Stand der Etappe mit dem alten
+  Prüfwert und scheiterte deshalb; auf dem neuen Stand neu angestoßen (Lauf 53133853371).
