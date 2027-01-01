@@ -2146,3 +2146,15 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   oder Matrix-Status (Vergleich aller 10.443 Kandidaten). Deploy erfolgreich.
 - **Hinweis:** Der monatliche Qualitätsbericht (geplant 11:30 UTC) lief noch auf dem Stand der Etappe mit dem alten
   Prüfwert und scheiterte deshalb; auf dem neuen Stand neu angestoßen (Lauf 53133853371).
+
+## 2027-01-01 – Evidenz-Matrix, Schritt 0: Bestand geprüft, Kriterien für die Fehlalarmquote festgelegt
+
+- **Ziel:** Auftrag „Neue Evidenz-Matrix“ (Schritte 0 bis 2). Eigener Branch `claude/evidence-matrix`, Ordner
+  `special/evidence_matrix/`; keine Änderung an der Produktion.
+- **Ergebnis Schritt 0:** Alle Zahlen des Auftrags stimmen mit dem Stand `274ff712` überein (Tabelle in
+  `special/evidence_matrix/README.md`). Neu gemeldet: Im Survey sind erst 33.849 Sterne mit Suche 1.4.0
+  durchsucht, 70.047 noch mit 1.2.0. Unbenutzte Teststerne: 32 Planeten (31 mit Lichtkurve), 0 Doppelsterne.
+- **Vorab festgelegt:** Stichprobe, Kontrollen (gespiegelt, verschoben), Zählregeln, Intervalle, Schichtung und
+  die Regel für die Größe des großen Laufs (README, Schritt 1). Skript `false_alarm_controls.py`, an 3 Sternen
+  getestet (ein Fehlalarm in der verschobenen Kontrolle, QLP).
+- **Nächster Schritt:** Pilotlauf mit 200 Sternen (Seed 20270101) auf dem Mac.
