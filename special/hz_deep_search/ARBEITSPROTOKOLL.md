@@ -2156,3 +2156,16 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   VLA (COSMIC) ist keine öffentliche Beobachtungsliste gefunden.
 - **Vorab festgelegt:** Treffer-Definition (Ziel ≤ 1′, Sichtfeld bis halbe Halbwertsbreite), ON/OFF-Regel,
   Bedeckungsfenster mit Unsicherheit, Stopp-Regel (< 10 Sterne). Details in `special/seti/README.md`.
+
+## 2027-01-01 – SETI-Modul, S0: Abgleich mit dem Breakthrough-Listen-Archiv
+
+- **Vorgehen:** `special/seti/overlap.py` (Umgebung `seti`). Archivkatalog über Kegelsuchen, dichte Bereiche geteilt
+  (614.314 Dateien); TIC-Eigenbewegung für alle 10.356 Sterne; Abgleich, ON/OFF-Folgen und Bedeckungsfenster nach den
+  vorab festgelegten Regeln. Keine Beobachtungsdaten geladen.
+- **Ergebnis:** 640 unserer Sterne in Radiodaten, 135 mit vollständiger ON/OFF-Folge, davon 18 in der HZ und 1
+  bestätigter Planet (TOI-2443 b). 3 brauchbare Bedeckungsfenster, alle Sterne „zu heiß“. Median etwa 93 GB je Folge,
+  etwa 21 TB für je eine Folge aller 135 Sterne. Stopp-Regel nicht ausgelöst.
+- **Korrekturen vor dem Ergebnis:** Dateigröße falsch gelesen (pandas `size`), Größe der Folge zuerst mit allen
+  Dateien des Teleskops in ±2 h gerechnet; beides behoben. Bestätigte Planeten nutzen wie festgelegt die
+  NASA-Ephemeride.
+- **Offen:** Isaacson-Katalog (CDS nicht erreichbar); S1 erst nach Freigabe.

@@ -74,3 +74,47 @@ Nutzung der 1.327-Sterne-Daten Price et al. 2020.
    - wie viele GB
 8. **Stopp:** Liegen für weniger als 10 Sterne brauchbare Daten vor, wird das Modul nicht weitergebaut. Brauchbar
    heißt: Ziel oder im Sichtfeld, Radio, vollständige ON/OFF-Folge.
+
+## Ergebnis S0 (2027-01-01)
+
+Dateien: `results/overlap.csv` (eine Zeile je Stern, Teleskop, Band, Tag und Art des Treffers) und
+`results/overlap_summary.json`. Die Archivkataloge liegen außerhalb des Repos in `reports/seti/`.
+
+- **Archiv:** 614.314 Dateien (GBT, Parkes, APF) aus den Jahren 2015 bis 2022.
+  - Die Schnittstelle liefert höchstens 10.000 Dateien je Abfrage. Deshalb wurden dichte Kacheln rekursiv geteilt.
+  - Nur ein Fleck um RA 83,0°, Dec +33,2° (Radius etwa 0,2°) erreicht auch dann noch die Grenze und kann
+    unvollständig sein.
+- **Abgeglichen:** 10.356 Sterne (aktive Kandidaten und bestätigte Planeten). Alle haben eine TIC-Eigenbewegung.
+- **Treffer:**
+
+| | Sterne |
+|---|---|
+| in irgendeiner Datei | 643 |
+| Radio (GBT, Parkes) | 640 (155 als Ziel, 485 nur im Sichtfeld) |
+| nur optisch (APF) | 56 |
+| **vollständige ON/OFF-Folge (Radio)** | **135** (108 als Ziel, 29 im Sichtfeld; 117 GBT, 18 Parkes) |
+| davon in der HZ | 18 (17 als Ziel, alle GBT) |
+| davon bis 163 Lj | 117, davon 17 in der HZ |
+| davon bestätigter Planet | 1 (TOI-2443 b) |
+
+- **Bedeckungen** (256 Beobachtungen mit vollständiger ON/OFF-Folge):
+  - 3 fallen in ein brauchbares Fenster. Alle gehören zu Sternen der Klasse „zu heiß“, alle Fenster stammen aus
+    der eigenen Schätzung.
+  - 196 liegen außerhalb des Fensters.
+  - 57 sind unbrauchbar, weil die Unsicherheit größer als die Transitdauer ist.
+  - TOI-2443 b hat mit der NASA-Ephemeride drei brauchbare Fenster, aber keine Beobachtung fällt hinein.
+- **Datenmenge:**
+  - Die Produkte mit hoher Frequenzauflösung (`.0000.h5`, Filterbank) sind im Median 2,4 GB je Datei. 9 von 6.167
+    Dateien liegen über 20 GB (höchstens 105 GB).
+  - Eine vollständige ON/OFF-Folge (ON und OFF) umfasst im Median etwa 93 GB.
+  - Je eine Folge für alle 135 Sterne ergäbe etwa 21 TB.
+  - Die ON-Dateien aller vollständigen Beobachtungen zusammen sind 11,9 TB.
+- **Stopp-Regel:** 135 ≥ 10 Sterne, also lohnt sich das Modul nach der vorab festgelegten Regel.
+- **Einschränkungen:**
+  - Die Dauer ist eine Schätzung (5 min je Scan).
+  - Die Bedeckungsfenster der eigenen Kandidaten sind grob, weil die Produktion keine Unsicherheit speichert.
+  - Im Sichtfeld heißt nur: innerhalb der halben Halbwertsbreite des Hauptstrahls. Die Empfindlichkeit ist dort
+    geringer als in der Mitte.
+  - Der Isaacson-Katalog fehlt noch, weil CDS nicht erreichbar war.
+  - MeerKAT und VLA fehlen, weil es keine öffentlichen Listen gibt.
+  - TIC 165602023 und 165602000 sind ein weiter Doppelstern in derselben Zeigerichtung.
