@@ -2113,3 +2113,26 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   mit der veröffentlichten Übersicht (`decision_reason`). Die lokale Matrix stammt noch aus der Etappe vor dem
   Neuaufbau; die nächste Etappe gleicht sie an. In GitHub Actions gibt es die lokale Matrix nicht, dort wird der
   Vergleich übersprungen.
+
+## 2027-01-01 – Messlauf und Etappe überschreiben sich nicht mehr; Prüfwert nur über die Regeln
+
+- **Ziel:** Zwei Ursachen der Blockaden vom 25.12., 30.12. und 31.12. beheben (Freigabe des Nutzers).
+  (1) Der Messlauf auf GitHub veröffentlichte die Bewertungen selbst. Eine Etappe, die vorher gestartet war,
+  überschrieb sie danach mit alten Messungen, und die nächste Etappe scheiterte in der Vorprüfung, weil
+  `validation_checks.json` und die veröffentlichten Bewertungen nicht mehr zusammenpassten.
+  (2) `validation_checks.py` stempelte die SHA-256 der ganzen Datei in jede Bewertung. Jede Änderung an Mess- oder
+  Veröffentlichungscode machte alle Bewertungen ungültig und blockierte die Deploys bis zu einem Neuaufbau.
+- **Vorgehen:**
+  - Der Messlauf (`.github/workflows/validation-checks.yml`) schreibt nur noch `main/data/validation_checks_incoming.json`
+    und committet diese Datei. Er baut keine Bewertungen mehr, pusht nicht auf den Daten-Branch und stößt keinen Deploy an.
+  - Neuer Befehl `validation_checks.py adopt`: übernimmt neuere Einträge aus der Eingangsdatei nach
+    `validation_checks.json`. Er läuft als Schritt 2 in `run_project_reassessment.py`, nach der Vorprüfung des
+    veröffentlichten Stands und vor dem Matrixlauf. Bewertungen und Messungen kommen so immer aus derselben Etappe.
+    Die Eingangsdatei bleibt liegen; eine zweite Übernahme ändert nichts.
+  - `run` verwendet Einträge aus beiden Dateien wieder (nichts wird doppelt gemessen).
+  - `policy_hash()` umfasst nur noch die Regeln: die Regelkonstanten, die Funktionen, die aus einer Messung Punkte und
+    Warnungen machen, und die Morphologie-Klassifikation (`morphology_check.classify`, `t14_max_central`,
+    `MORPHOLOGY_VERSION`). Die Klassifikation war bisher gar nicht erfasst.
+- **Tests:** neue Tests für die Übernahme und den Prüfwert; `main/tests` 313 bestanden, 2 übersprungen.
+- **Offen:** Die neue Prüfwert-Definition ändert den Wert einmalig. Nach dem Merge deshalb einmal den Neuaufbau unter
+  der Pipeline-Sperre ausführen (wie am 30.12.); danach lösen Änderungen außerhalb der Regeln keine Blockade mehr aus.

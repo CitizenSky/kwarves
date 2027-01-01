@@ -31,8 +31,13 @@ duration) is unchanged. The rules above are applied when the assessment is built
 rules needs no new measurement.
 
   run      measure (one job of several: --shard i/N), write a part file
-  merge    combine the part files into main/data/validation_checks.json
-  publish  rebuild the assessments in the published dashboard files (summary, details)
+  merge    combine the part files into main/data/validation_checks_incoming.json (measurement run)
+  adopt    take the incoming records into main/data/validation_checks.json (start of a pipeline stage)
+  publish  rebuild the assessments in the published dashboard files (summary, details; by hand only)
+
+New measurements wait in the incoming file until the next stage adopts them, so the published assessments and
+validation_checks.json always come from the same stage: a measurement run never publishes assessments itself, and a
+stage that started before it cannot overwrite its results (2026-12-31).
 
 Used by merge_candidate_analyses.integrate (matrix run on the Mac) and quality_control.py.
 """
@@ -57,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from candidate_assessment import assess_candidate  # noqa: E402
 
 CHECKS = ROOT / 'main' / 'data' / 'validation_checks.json'
+INCOMING = ROOT / 'main' / 'data' / 'validation_checks_incoming.json'
 DASHBOARD = ROOT / 'dashboard'
 MEASUREMENT_VERSION = 2       # 2: centroid test calibrated with phases without a transit
 NATIVE_PROVIDERS = ('SPOC', 'TESS-SPOC')
@@ -81,8 +87,27 @@ FAILURE_TEXT = {   # plain sentences in the decision reason (translated in dashb
     'MORPHOLOGY_EB_LIKE': 'Transitform spricht für einen Doppelstern (Dauer, V-Form, Tiefe oder Sekundäreinbruch).'}
 
 
+RULE_CONSTANTS = ('MEASUREMENT_VERSION', 'NATIVE_PROVIDERS', 'PIXEL_ARCSEC', 'MARGINAL_SHIFT_P', 'SATURATION_TMAG',
+                  'ROTATION_MIN_POWER', 'ROTATION_MIN_AMPLITUDE_NOISE', 'PERIOD_MATCH', 'TESS_ORBIT_DAYS', 'MIN_EVENTS',
+                  'MIN_EVENT_SECTORS', 'SECTOR_DAYS', 'ROTATION_SEARCH_MAX', 'ORBIT_MATCH', 'BLEND_ACTIVITY_PENDING',
+                  'FAILURE_TEXT')
+RULE_FUNCTIONS = ('hypothesis', 'checks_for', '_ratio_match', 'source_validation', 'established_events',
+                  'rotation_baseline', 'activity_validation', 'morphology_validation', 'assess_with_checks')
+MORPHOLOGY_RULES = ('MORPHOLOGY_VERSION', 't14_max_central', 'classify')
+
+
+@lru_cache(maxsize=1)
 def policy_hash() -> str:
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    """SHA-256 of the rules only: the constants and functions that turn a stored measurement into validation points
+    and flags, and the morphology classification. Measuring, merging and publishing code is left out, so a change there
+    no longer invalidates every published assessment (it did after #114 and #149). Stamped into externalChecks."""
+    import inspect
+    import morphology_check as M
+    module = sys.modules[__name__]
+    parts = [json.dumps({k: getattr(module, k) for k in RULE_CONSTANTS}, sort_keys=True, ensure_ascii=False)]
+    parts += [inspect.getsource(getattr(module, f)) for f in RULE_FUNCTIONS]
+    parts += [repr(M.MORPHOLOGY_VERSION)] + [inspect.getsource(getattr(M, f)) for f in MORPHOLOGY_RULES[1:]]
+    return hashlib.sha256('\n'.join(parts).encode()).hexdigest()
 
 
 def now() -> str:
@@ -356,7 +381,8 @@ def run(args) -> int:
     import inventory as I
     start = time.monotonic()
     shard = tuple(int(x) for x in args.shard.split('/'))
-    old = _load(Path(args.previous)) if args.previous else {}
+    previous = [args.previous] if isinstance(args.previous, (str, Path)) else list(args.previous or [])
+    old = newest(*(_load(Path(p)) for p in previous))
     selected = [t for t in targets(args.summary) if t['tic'] % shard[1] == shard[0]]
     todo = [t for t in selected if not reusable(old.get(str(t['tic'])), t)]
     result = {str(t['tic']): old[str(t['tic'])] for t in selected if str(t['tic']) not in {str(x['tic']) for x in todo}}
@@ -401,14 +427,20 @@ def run(args) -> int:
     return 0
 
 
-def merge(parts: list[Path], output: Path, previous: Path | None = None) -> int:
-    """Newest record per TIC of all jobs; earlier records of TICs no job reached are kept."""
-    result = dict(_load(previous)) if previous else {}
-    payloads = [json.loads(p.read_text(encoding='utf-8')) for p in parts if p.is_file()]
-    for payload in payloads:
-        for tic, record in (payload.get('checks') or {}).items():
+def newest(*sources: dict) -> dict:
+    """Newest record per TIC (by checkedAtUtc; a later source wins a tie)."""
+    result: dict = {}
+    for checks in sources:
+        for tic, record in checks.items():
             if (record.get('checkedAtUtc') or '') >= (result.get(tic, {}).get('checkedAtUtc') or ''):
                 result[tic] = record
+    return result
+
+
+def merge(parts: list[Path], output: Path, previous: Path | None = None) -> int:
+    """Newest record per TIC of all jobs; earlier records of TICs no job reached are kept."""
+    payloads = [json.loads(p.read_text(encoding='utf-8')) for p in parts if p.is_file()]
+    result = newest(dict(_load(previous)) if previous else {}, *((p.get('checks') or {}) for p in payloads))
     merged = {'schema': 1, 'generated': now(), 'measurementVersion': MEASUREMENT_VERSION,
               'measured': sum(p.get('measured') or 0 for p in payloads),
               'deferred': sum(p.get('deferred') or 0 for p in payloads),
@@ -417,6 +449,24 @@ def merge(parts: list[Path], output: Path, previous: Path | None = None) -> int:
     output.write_text(json.dumps(merged, ensure_ascii=False, indent=1, allow_nan=False) + '\n')
     _load.cache_clear()
     print(f'validation checks merged from {len(payloads)} jobs: {len(result)} records, {merged["deferred"]} deferred -> {output}')
+    return 0
+
+
+def adopt(incoming: Path = INCOMING, checks: Path = CHECKS) -> int:
+    """Start of a pipeline stage: take the newer incoming records into validation_checks.json. The incoming file is
+    kept (a measurement run may be writing it meanwhile); adopting again changes nothing."""
+    current, new = _load(checks), _load(incoming)
+    taken = {t: r for t, r in new.items() if (r.get('checkedAtUtc') or '') > (current.get(t, {}).get('checkedAtUtc') or '')}
+    if not taken:
+        print(f'validation checks: nothing new to adopt ({len(new)} incoming records already in {checks.name})')
+        return 0
+    payload = json.loads(checks.read_text(encoding='utf-8')) if checks.is_file() else {'schema': 1}
+    result = {**current, **taken}
+    payload.update(generated=now(), measurementVersion=MEASUREMENT_VERSION,
+                   checks={k: result[k] for k in sorted(result, key=int)})
+    checks.write_text(json.dumps(payload, ensure_ascii=False, indent=1, allow_nan=False) + '\n')
+    _load.cache_clear()
+    print(f'validation checks: {len(taken)} new records adopted into {checks.name} ({len(result)} in total)')
     return 0
 
 
@@ -494,18 +544,21 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--shard', default='0/1')
     p.add_argument('--minutes', type=float, default=90.0, help='stop starting new stars after this many minutes')
     p.add_argument('--summary', type=Path, default=DASHBOARD / 'candidates-summary.json')
-    p.add_argument('--previous', type=Path, default=CHECKS, help='earlier records to reuse')
+    p.add_argument('--previous', type=Path, nargs='*', default=[CHECKS, INCOMING], help='earlier records to reuse')
     p.add_argument('--work', type=Path, default=ROOT.parent / 'validation_work')
     p.add_argument('--output', type=Path, required=True)
     p = sub.add_parser('merge')
     p.add_argument('parts', type=Path, nargs='+')
-    p.add_argument('--output', type=Path, default=CHECKS)
-    p = sub.add_parser('publish')
+    p.add_argument('--output', type=Path, default=INCOMING)
+    sub.add_parser('adopt')
+    sub.add_parser('publish')
     args = parser.parse_args(argv)
     if args.command == 'run':
         return run(args)
     if args.command == 'merge':
-        return merge(args.parts, args.output, CHECKS)
+        return merge(args.parts, args.output, args.output)
+    if args.command == 'adopt':
+        return adopt()
     return publish()
 
 

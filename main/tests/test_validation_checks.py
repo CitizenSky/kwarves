@@ -203,6 +203,48 @@ class Publish(unittest.TestCase):
             self.assertEqual(list(merged['checks']), sorted(['7', str(TIC)], key=int))
         V._load.cache_clear()
 
+    def test_adopt_takes_only_newer_incoming_records(self):
+        m = metrics()
+        with tempfile.TemporaryDirectory() as tmp:
+            checks, incoming = Path(tmp) / 'checks.json', Path(tmp) / 'incoming.json'
+            old = record(m)
+            new = {**old, 'checkedAtUtc': '2026-12-05T00:00:00+00:00', 'tessmag': 9.0}
+            stale = {**old, 'tic': 7, 'checkedAtUtc': '2026-01-01T00:00:00+00:00', 'tessmag': 1.0}
+            checks.write_text(json.dumps({'schema': 1, 'checks': {str(TIC): old, '7': {**old, 'tic': 7}}}))
+            incoming.write_text(json.dumps({'schema': 1, 'checks': {str(TIC): new, '7': stale, '8': {**old, 'tic': 8}}}))
+            with redirect_stdout(io.StringIO()):
+                V.adopt(incoming, checks)
+            adopted = json.loads(checks.read_text())['checks']
+            self.assertEqual(adopted[str(TIC)]['tessmag'], 9.0)        # newer measurement taken
+            self.assertNotEqual(adopted['7'].get('tessmag'), 1.0)      # older incoming record does not replace
+            self.assertIn('8', adopted)                                 # star only in the incoming file
+            self.assertTrue(incoming.is_file())                         # kept: a measurement run may be writing it
+            before = checks.read_text()
+            with redirect_stdout(io.StringIO()):
+                V.adopt(incoming, checks)
+            self.assertEqual(checks.read_text(), before)                # adopting again changes nothing
+        V._load.cache_clear()
+
+    def test_policy_hash_covers_only_the_rules(self):
+        import inspect
+        source = inspect.getsource(V)
+        for name in V.RULE_FUNCTIONS + ('publish', 'run', 'measure', 'merge', 'adopt'):
+            self.assertIn(f'def {name}(', source)
+        for name in V.RULE_CONSTANTS:
+            self.assertTrue(hasattr(V, name), name)
+        base = V.policy_hash()
+        self.assertEqual(len(base), 64)
+        V.policy_hash.cache_clear()
+        saved = V.ORBIT_MATCH
+        try:
+            V.ORBIT_MATCH = saved + 0.01                                  # a rule change changes the stamp
+            self.assertNotEqual(V.policy_hash(), base)
+        finally:
+            V.ORBIT_MATCH = saved
+            V.policy_hash.cache_clear()
+        self.assertEqual(V.policy_hash(), base)
+        self.assertNotIn('def run(', '\n'.join(inspect.getsource(getattr(V, f)) for f in V.RULE_FUNCTIONS))
+
 
 if __name__ == '__main__':
     unittest.main()

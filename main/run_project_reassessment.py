@@ -59,6 +59,10 @@ def main():
         inventory.write_text(json.dumps(rows))
     stages=[
         ['main/quality_control.py','--native'],
+        # new centroid/rotation/morphology measurements (validation_checks_incoming.json, written by the measurement
+        # run on GitHub) are taken over only here: after the pre-check of the published state, before the matrix is
+        # built, so the published assessments and validation_checks.json always come from the same stage (2026-12-31)
+        ['main/validation_checks.py','adopt'],
         ['main/reassess_v3.py','--run-dir',str(args.run_dir),'--inventory',str(inventory),'--workers',str(args.workers),
          *(['--reuse-from',str(args.reuse_from)] if args.reuse_from else [])],
         ['main/publish_reassessment_v3.py','--run-dir',str(args.run_dir)],
