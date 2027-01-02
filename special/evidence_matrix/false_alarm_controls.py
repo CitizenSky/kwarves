@@ -21,6 +21,12 @@ control a real periodic signal can survive inside one segment: a control signal 
   python3 special/evidence_matrix/false_alarm_controls.py run --state survey.db --stars 200 --seed 20270101 \
       --workers 3 --out reports/evidence_matrix/false_alarms_pilot
   python3 special/evidence_matrix/false_alarm_controls.py summary reports/evidence_matrix/false_alarms_pilot
+
+Large run (frozen sample, one job of several, resumable; README "Großer Lauf"):
+  python3 special/evidence_matrix/false_alarm_controls.py run --sample special/evidence_matrix/data/false_alarm_sample_v1.json.gz \
+      --shard 0/16 --minutes 300 --workers 4 --out results_dir
+  python3 special/evidence_matrix/false_alarm_controls.py summary results_dir \
+      --population special/evidence_matrix/data/population_v1.json --strata-from special/evidence_matrix/data/false_alarm_sample_v1.json.gz
 """
 from __future__ import annotations
 
@@ -149,7 +155,8 @@ def one(target: dict, cache: str, out_dir: str, seed: int) -> dict:
     start = time.monotonic()
     result = {'tic': tic, 'searchVersion': C.VERSION, 'surveyStatus': target['surveyStatus'],
               'surveyVersion': target['surveyVersion'], 'tmag': star.get('tmag'), 'teff': star.get('teff'),
-              'rstar': star.get('rstar'), 'distanceLy': star.get('distanceLy')}
+              'rstar': star.get('rstar'), 'distanceLy': star.get('distanceLy'),
+              'sectorBin': target.get('sectorBin'), 'source': target.get('source')}
     try:
         products, errors = [], []
         for item in I.product_files(target['observations']):
@@ -201,23 +208,53 @@ def run(args) -> int:
         raise SystemExit(f'survey search is {C.VERSION}, the pre-registered run needs {EXPECTED_VERSION}')
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    targets = sample(args.state, args.stars, args.seed)
-    (out / 'sample.json').write_text(json.dumps({'seed': args.seed, 'stars': [t['tic'] for t in targets],
-                                                 'drawnAt': now(), 'state': str(args.state)}, indent=1) + '\n')
+    if args.sample:                      # large run: frozen sample, never survey-state
+        frozen = load_sample(args.sample)
+        from build_sample import code_hash
+        if frozen['searchVersion'] != C.VERSION or frozen['searchCodeSha256'] != code_hash():
+            raise SystemExit('search code differs from the frozen sample (version or SHA-256): not mixing versions')
+        seed = int(frozen['seed'])
+        i, n = (int(x) for x in args.shard.split('/'))
+        targets = [t for t in frozen['sample'] if t['tic'] % n == i]
+    else:                                # pilot: drawn from the state copy
+        seed = args.seed
+        targets = sample(args.state, args.stars, seed)
+        (out / 'sample.json').write_text(json.dumps({'seed': seed, 'stars': [t['tic'] for t in targets],
+                                                     'drawnAt': now(), 'state': str(args.state)}, indent=1) + '\n')
+    todo = [t for t in targets if not finished(out / f"TIC_{t['tic']}.json")]
     start = time.monotonic()
-    done = 0
+    over = lambda: args.minutes is not None and time.monotonic() - start > args.minutes * 60
+    done, pending, queue = 0, set(), list(todo)
     with ProcessPoolExecutor(max_workers=args.workers) as ex:
-        futures = {ex.submit(one, t, str(args.cache), str(out), args.seed): t['tic'] for t in targets}
-        for fut in as_completed(futures):
-            r = fut.result()
+        while queue or pending:
+            while queue and len(pending) < args.workers and not over():   # budget: no new star after --minutes
+                pending.add(ex.submit(one, queue.pop(0), str(args.cache), str(out), seed))
+            if not pending:
+                break
+            finished_now = next(as_completed(pending))
+            pending.discard(finished_now)
+            r = finished_now.result()
             done += 1
             c = r.get('controls') or {}
-            print(f"[{done}/{len(targets)}] TIC {r['tic']}: {r.get('status')} {r.get('seconds')} s "
+            print(f"[{done}/{len(todo)}] TIC {r['tic']}: {r.get('status')} {r.get('seconds')} s "
                   + ' '.join(f"{k}={v['status']}" for k, v in c.items()), flush=True)
-    (out / 'run.json').write_text(json.dumps({'seed': args.seed, 'stars': len(targets), 'workers': args.workers,
-                                              'wallMinutes': round((time.monotonic() - start) / 60, 1),
-                                              'finishedAt': now()}, indent=1) + '\n')
+    left = sum(1 for t in targets if not finished(out / f"TIC_{t['tic']}.json"))
+    (out / f"run_{args.shard.replace('/', 'of')}.json").write_text(json.dumps(
+        {'seed': seed, 'shard': args.shard, 'stars': len(targets), 'computedNow': done, 'left': left,
+         'workers': args.workers, 'wallMinutes': round((time.monotonic() - start) / 60, 1), 'finishedAt': now()},
+        indent=1) + '\n')
+    print(f'shard {args.shard}: {len(targets)} stars, {done} computed now, {left} left')
     return 0
+
+
+def load_sample(path: Path) -> dict:
+    import gzip
+    with gzip.open(path, 'rt', encoding='utf-8') as f:
+        return json.load(f)
+
+
+def finished(path: Path) -> bool:
+    return path.is_file() and json.loads(path.read_text()).get('status') != 'ERROR'
 
 
 # ---------------------------------------------------------------------------------------- summary
@@ -292,17 +329,89 @@ def strata(stars: list[dict], control: str) -> dict:
     return out
 
 
+PERIOD_GROUPS = ((0.0, 10.0, '<10 d'), (10.0, 30.0, '10-30 d'), (30.0, float('inf'), '>=30 d'))
+MIN_STRATUM = 20            # fewer sample stars: rate of the same sector bin (all sources), then the overall rate
+BOOTSTRAP = 2000
+
+
+def false_alarms(r: dict, control: str, group: str | None = None) -> int:
+    return sum(1 for s in r['controls'][control]['signals'] if s['status'] == 'CANDIDATE' and not s['survivingRealPeriod']
+               and (group is None or next(g for lo, hi, g in PERIOD_GROUPS if lo <= s['period'] < hi) == group))
+
+
+def by_period(stars: list[dict], control: str) -> dict:
+    return {g: {'falseAlarms': sum(false_alarms(r, control, g) for r in stars),
+                'perStar95': garwood(sum(false_alarms(r, control, g) for r in stars), len(stars))}
+            for _, _, g in PERIOD_GROUPS}
+
+
+def expected(stars: list[dict], control: str, population: list[dict], group: str | None) -> float:
+    """Post-stratified number of noise false alarms among the stars searched with 1.4.0."""
+    total = sum(false_alarms(r, control, group) for r in stars) / len(stars)
+    value = 0.0
+    for cell in population:
+        same = [r for r in stars if r['sectorBin'] == cell['sectorBin'] and r['source'] == cell['source']]
+        if len(same) < MIN_STRATUM:
+            same = [r for r in stars if r['sectorBin'] == cell['sectorBin']]
+        rate = sum(false_alarms(r, control, group) for r in same) / len(same) if len(same) >= MIN_STRATUM else total
+        value += cell['stars'] * rate
+    return value
+
+
+def extrapolation(stars: list[dict], control: str, population: list[dict]) -> dict:
+    rng = np.random.default_rng(20270102)
+    out = {}
+    for group in (None, *[g for _, _, g in PERIOD_GROUPS]):
+        point = expected(stars, control, population, group)
+        boot = [expected([stars[i] for i in rng.integers(0, len(stars), len(stars))], control, population, group)
+                for _ in range(BOOTSTRAP)]
+        found = sum(c['candidateSignals'] if group is None else c['candidateSignalsByPeriod'][group] for c in population)
+        out[group or 'all'] = {'expectedNoiseFalseAlarms': round(point, 1),
+                               'expected95': [round(float(np.percentile(boot, 2.5)), 1), round(float(np.percentile(boot, 97.5)), 1)],
+                               'candidateSignals140': found,
+                               'noiseShare': round(point / found, 3) if found else None,
+                               'noiseShare95': [round(float(np.percentile(boot, 2.5)) / found, 3),
+                                                round(float(np.percentile(boot, 97.5)) / found, 3)] if found else None}
+    return out
+
+
+def attach_strata(rows: list[dict], source_path: Path | None) -> None:
+    """Stratum of each star from its frozen observation list (sample file) or the survey state copy (pilot)."""
+    from build_sample import stratum
+    missing = [r for r in rows if not r.get('sectorBin')]
+    if not missing or source_path is None:
+        return
+    if source_path.suffix == '.gz':
+        obs = {t['tic']: t['observations'] for t in load_sample(source_path)['sample']}
+    else:
+        import sqlite3
+        conn = sqlite3.connect(f'file:{source_path}?mode=ro', uri=True)
+        obs = {int(t): json.loads(o or '[]') for t, o in conn.execute('SELECT tic, observations FROM targets')}
+        conn.close()
+    for r in missing:
+        r.update(stratum(obs[r['tic']]))
+
+
 def summary(args) -> int:
     out = Path(args.out)
     rows = [json.loads(p.read_text()) for p in sorted(out.glob('TIC_*.json'))]
     ok = [r for r in rows if r.get('status') == 'OK']
-    res = {'generated': now(), 'starsDrawn': len(json.loads((out / 'sample.json').read_text())['stars']),
+    attach_strata(ok, args.strata_from)
+    drawn = len(load_sample(args.strata_from)['sample']) if args.strata_from and args.strata_from.suffix == '.gz' \
+        else len(json.loads((out / 'sample.json').read_text())['stars'])
+    res = {'generated': now(), 'starsDrawn': drawn,
            'starsWritten': len(rows), 'status': {s: sum(1 for r in rows if r.get('status') == s) for s in ('OK', 'NO_PRODUCTS', 'ERROR')},
            'surveyStatusOfSample': {s: sum(1 for r in ok if r['surveyStatus'] == s) for s in sorted({r['surveyStatus'] for r in ok})},
            'secondsPerStar': {'median': round(float(np.median([r['seconds'] for r in ok])), 1) if ok else None,
                               'mean': round(float(np.mean([r['seconds'] for r in ok])), 1) if ok else None,
                               'downloadMedian': round(float(np.median([r['downloadSeconds'] for r in ok])), 1) if ok else None},
-           'controls': {c: {'rates': rates(ok, c), 'cells': cells(ok, c), 'strata': strata(ok, c)} for c in CONTROLS}}
+           'controls': {c: {'rates': rates(ok, c), 'byPeriod': by_period(ok, c), 'cells': cells(ok, c),
+                            'strata': strata(ok, c)} for c in CONTROLS}}
+    if args.population:
+        population = json.loads(args.population.read_text())['strata']
+        res['populationStars140'] = sum(c['stars'] for c in population)
+        for c in CONTROLS:
+            res['controls'][c]['extrapolation140'] = extrapolation(ok, c, population)
     m, s = res['controls']['MIRRORED']['rates'], res['controls']['SHIFTED']['rates']
     a, b = m['candidatesPerStar95'], s['candidatesPerStar95']
     res['controlsAgree'] = bool(a and b and a[0] <= b[1] and b[0] <= a[1])
@@ -317,7 +426,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest='command', required=True)
     p = sub.add_parser('run')
-    p.add_argument('--state', type=Path, required=True)
+    p.add_argument('--state', type=Path, help='survey state copy (pilot only)')
+    p.add_argument('--sample', type=Path, help='frozen sample (large run)')
+    p.add_argument('--shard', default='0/1', help='i/N: stars with tic %% N == i (large run)')
+    p.add_argument('--minutes', type=float, help='no new star after this many minutes (resumable)')
     p.add_argument('--stars', type=int, default=200)
     p.add_argument('--seed', type=int, default=20270101)
     p.add_argument('--workers', type=int, default=3)
@@ -325,6 +437,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument('--out', required=True)
     p = sub.add_parser('summary')
     p.add_argument('out')
+    p.add_argument('--population', type=Path, help='population_v1.json: post-stratified extrapolation to 1.4.0')
+    p.add_argument('--strata-from', type=Path, help='frozen sample (.json.gz) or survey state copy for the strata')
     a = ap.parse_args(argv)
     return run(a) if a.command == 'run' else summary(a)
 

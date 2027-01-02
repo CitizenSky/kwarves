@@ -230,7 +230,8 @@ dreimal an MAST und fehlt; er zählt nicht als „kein Fehlalarm“. Im Survey i
 | echte Periode überlebt | – | 5 Signale bei 2 Sternen (nicht gezählt) |
 
 - **Fehlalarme:** Die beiden Kontrollen stimmen überein. Die 6 Fehlalarme haben einige Gemeinsamkeiten:
-  - 5 haben genau 4 Ereignisse, also die Mindestzahl von Version 1.4.0. Einer hat 7, einer 52 Ereignisse (0,57 d).
+  - 4 haben genau 4 Ereignisse, also die Mindestzahl von Version 1.4.0. Einer hat 7, einer 52 Ereignisse (0,57 d).
+    Korrigiert am 2027-01-02; zuerst stand hier fälschlich „5“.
   - Tiefe 0,5–3 ppt, scheinbarer Radius 1,5–4,7 R⊕.
   - Bei 4 von 6 Sternen stammen die Daten ganz oder teilweise aus QLP (138 von 199 Sternen haben QLP).
   - Kein Fehlalarm liegt an einer Nahtstelle der Verschiebung.
@@ -240,11 +241,24 @@ dreimal an MAST und fehlt; er zählt nicht als „kein Fehlalarm“. Im Survey i
   passt zu gespiegelten Flares und Helligkeitsspitzen.
 - **Schichtung:** Mit 3 Fehlalarmen je Kontrolle gibt es noch keine belastbaren Unterschiede nach Quelle, Sektorzahl
   oder Aktivität. Unter den 12–17 aktiven Sternen gab es keinen Fehlalarm.
-- **Bedeutung für den Survey (Version 1.4.0):** 33.836 Sterne mit Daten sind mit 1.4.0 durchsucht. Erwartet werden
-  etwa **510 Rausch-Fehlalarme (95 %: 105–1.490)**. Dem stehen **803 `CANDIDATE`-Signale** bei 704 Sternen gegenüber.
-  - Ein großer, noch sehr unsicherer Teil der 1.4.0-Kandidaten kann also Rauschen oder Systematik sein, grob 13 % bis
-    über 100 %.
-  - Für die 1.2.0-Kandidaten gilt die Rate nicht. Dort galten andere Schwellen (SDE ≥ 7, 3 Ereignisse).
+- **Bedeutung für den Survey (Version 1.4.0), korrigiert am 2027-01-02:**
+  - Die erste Hochrechnung (Rate mal 33.836 Sterne, etwa 510) war ungewichtet und ist überholt. Sterne mit 1.4.0 haben
+    im Median 6 Sektoren, die Stichprobe stammt überwiegend aus 1.2.0-Sternen mit im Median 3.
+  - Neu ist die Rechnung nachgeschichtet nach Sektorzahl × Datenquelle, gewichtet mit den 1.4.0-Sternen
+    (`data/population_v1.json`), mit Bootstrap-Intervall. Verglichen wird nur mit den 803 `CANDIDATE`-Signalen aus 1.4.0.
+
+| | gespiegelt | verschoben | `CANDIDATE` 1.4.0 |
+|---|---|---|---|
+| alle Perioden | 612 (95 %: 0–1.433) | 858 (0–1.662) | 803 |
+| unter 10 d | 482 (0–1.247) | 0 (0–0) | 368 |
+| 10–30 d | 130 (0–456) | 482 (0–1.294) | 268 |
+| ab 30 d | 0 (0–0) | 376 (0–981) | 167 |
+
+  - Der Pilot grenzt den Rauschanteil unter den 1.4.0-Kandidaten also **nicht** ein. Die Intervalle reichen von 0 bis
+    weit über die Zahl der Kandidaten.
+  - Mit je 3 Fehlalarmen ist die Verteilung auf Periodengruppen Zufall. Ein Intervall „0–0“ heißt nur, dass im Pilot
+    kein Fehlalarm in dieser Gruppe lag; das ist kein Nachweis.
+  - Für die 1.2.0-Kandidaten gilt die Rate nicht, dort galten andere Schwellen.
 - **Laufzeit:**
   - Median 197 s je Stern, Mittel 292 s, längster Stern 52 min. Der Download braucht im Median nur 17 s; die Zeit
     geht in die Suche, vor allem in die Einzeltransit-Suche.
@@ -254,3 +268,97 @@ dreimal an MAST und fehlt; er zählt nicht als „kein Fehlalarm“. Im Survey i
   - Das sind etwa 540 CPU-Stunden: auf dem Mac mit 4 Prozessen etwa 5,6 Tage Dauerlast, auf GitHub mit 4 Jobs × 4
     Prozessen (die Survey behält ihre 8 Jobs) etwa 35–40 h.
   - Start nur nach Freigabe.
+
+## Großer Lauf Schritt 1 (vorab festgelegt am 2027-01-02, vor dem Start)
+
+- **Stichprobe einmal gezogen und eingefroren:** `data/false_alarm_sample_v1.json.gz` (`build_sample.py`).
+  - 6.623 Sterne, Seed **20270102**, aus denselben 102.818 durchsuchten Sternen wie der Pilot (`survey-state`-Kopie vom
+    2027-01-01, Zustand DONE ohne `NO_DATA`). Die 200 Pilotsterne sind ausgeschlossen.
+  - Je Stern sind eingefroren: Sternparameter, Beobachtungsliste (Sektor, Quelle, `obsid`), Survey-Ergebnis und
+    Schicht.
+  - Kein Job liest `survey-state`. Die Dateien werden aus den eingefrorenen `obsid`s bestimmt.
+  - Suchversion 1.4.0 und SHA-256 des Suchcodes sind festgehalten (`survey/search.py`, `survey/config.py`,
+    `main/photometry_v3.py`, `main/single_transit_search.py`). Weicht der Code ab, bricht jeder Job ab, es werden keine
+    Versionen gemischt.
+  - In der Stichprobe: 4.425 Sterne mit 1.2.0-Ergebnis, 2.198 mit 1.4.0. Die Kontrollen laufen für alle mit 1.4.0.
+- **Kontrollen und Zählung:** wie im Pilot (Schritt 1 oben), unverändert.
+- **Schicht** eines Sterns: Sektorzahl (1, 2–3, 4–9, ≥ 10) × Datenquelle (nur SPOC, SPOC/TESS-SPOC, mit QLP), aus der
+  eingefrorenen Beobachtungsliste. Nicht aus den später geladenen Dateien, damit Stichprobe und Grundgesamtheit
+  gleich eingeteilt sind.
+- **Hochrechnung:**
+  - Nachschichtung auf die 33.836 Sterne mit 1.4.0 (`data/population_v1.json`), getrennt je Kontrolle.
+  - Eine Schicht mit weniger als 20 Stichprobensternen nimmt die Rate derselben Sektorzahl über alle Quellen. Reicht
+    auch das nicht, gilt die Gesamtrate.
+  - Intervall: Bootstrap über Sterne (2.000 Ziehungen, 2,5 / 97,5 %).
+  - Verglichen wird nur mit `CANDIDATE`-Signalen aus 1.4.0, gesamt und je Periodengruppe.
+- **Auswertung zusätzlich nach Periode:** unter 10 d, 10–30 d, ab 30 d. Dazu Fehlalarme je Stern und Hochrechnung je
+  Gruppe.
+- **Zwischenbericht** nach 2.000 auswertbaren Sternen. Regeln und Stichprobengröße werden danach nicht geändert, der
+  Lauf wird zu Ende gerechnet.
+- **Workflow** `.github/workflows/evidence-false-alarms.yml`:
+  - Start nur von Hand.
+  - 4 Jobs mit je 4 Prozessen (16 Teile nach TIC mod 16), gleichzeitig höchstens 4.
+  - **Standard 2 gleichzeitig:** Die Survey-Suche nutzt 18 Jobs, GitHub erlaubt bei öffentlichen Repos 20 gleichzeitig.
+  - Rechte nur `contents: read` und `actions: read`. Ergebnisse nur als Artefakte (30 Tage).
+  - Kein Push auf `main`, `survey-state` oder `dashboard-data`, kein Deploy.
+  - Fortsetzbar: `resume_from` = Lauf-ID des vorigen Laufs. Fertige Sterne werden übersprungen, Sterne mit Fehler neu
+    gerechnet.
+- **Aufwand:** etwa 540 CPU-Stunden. Mit 2 Jobs gleichzeitig (8 Prozesse) sind das etwa 70 Stunden in etwa 14 Läufen
+  à 5 Stunden, mit 4 Jobs etwa die Hälfte.
+
+## Schritt 2: Kriterien (vorab festgelegt am 2027-01-02, vor jedem Lauf)
+
+Skript `injection_v14.py`. `survey/injection_recovery.py` bleibt unverändert; dessen Einsetzen (Kasten) und
+Wiederfinde-Regel werden nur aufgerufen.
+
+- **Sterne:** `data/injection_stars_v1.json.gz`.
+  - 2.000 Sterne mit `NO_SIGNAL` und vollständigen Sternparametern, Seed **20270103**, aus derselben
+    `survey-state`-Kopie.
+  - Ohne die Sterne aus Pilot und großem Lauf.
+  - Suchversion und Code-Prüfsumme wie oben.
+- **Ziehungen:** je Stern 3, fest je Stern (`[Seed, TIC, k]`).
+  - k = 0: breit wie in der Produktion, Radius log-gleich 0,7–4 R⊕, Periode log-gleich 0,5–200 d.
+  - k = 1, 2: Auffüllung, Periode log-gleich 100–200 d.
+  - Das gibt etwa 4.000 Versuche bei 100–200 d.
+- **Reihenfolge:**
+  - **Phase A:** Kastentransit wie in der Produktion (Stoßparameter 0–0,8), Suche 1.4.0.
+  - **Phase B:** erst nach Phase A, auf denselben Sternen und Ziehungen. Transit mit quadratischer Randverdunklung
+    (`batman`) und streifende Transits (Stoßparameter 0–(1 + k)).
+  - Koeffizienten aus Claret 2017 (A&A 600, A30, TESS-Band, nächstes log g, linear in Teff). Die Tabelle muss vorher
+    von VizieR geladen werden (derzeit nicht erreichbar). Ohne Tabelle gibt es keine Phase B und keinen Ersatz.
+- **Wiedergefunden:** unveränderte Regel der Produktion (`recovered`: `CANDIDATE` oder `REVIEW` bei der Periode, ihrem
+  Doppelten oder ihrer Hälfte, oder ein Einzel- oder Doppeltransit zur richtigen Zeit).
+- **Tabelle** je Radius × Periode (Felder wie `survey-completeness.json`), Wilson-Intervall 95 %:
+  - Spalte „≥ 4 Transits in den Daten“ (Hauptwert, weil 1.4.0 für periodische Kandidaten 4 Ereignisse verlangt)
+  - Spalte „1–3 Transits“
+  - beide zusammen
+  - Versuche ganz ohne Transit in den Daten getrennt gezählt
+  - breite und auffüllende Ziehungen zusammen; die Art der Ziehung bleibt je Versuch gespeichert
+- **Vergleich A gegen B:** je Feld der Unterschied der Trefferquote (gepaart, gleiche Ziehungen), getrennt für
+  Stoßparameter ≤ 0,8 und streifend.
+- **Aufwand:** 3 Suchen je Stern, etwa 0,2 CPU-Stunden je Stern, also etwa 400 CPU-Stunden je Phase. Lauf nur nach
+  Freigabe; ein Workflow dafür folgt dem Muster von Schritt 1.
+
+## HZ-Chance (Plan; steht neben dem Modellwert und verändert ihn nicht)
+
+- **Definition:** der Anteil der möglichen Umlaufzeiten und Sternparameter, bei denen der Planet in der HZ liegt.
+  Angegeben wird er getrennt für die konservative HZ (Kopparapu et al. 2014: runaway bis maximum greenhouse) und für
+  die optimistische (recent Venus bis early Mars).
+- **Monte-Carlo je Kandidat** mit 10.000 Ziehungen:
+  - **Sternparameter:** Teff, R★ und M★ normalverteilt mit den TIC-Fehlern. Fehlt ein Fehler, gelten 100 K, 7 % und
+    10 %. Negative Werte werden verworfen.
+  - **Umlaufzeit:**
+    - Periodischer Kandidat mit mindestens 3 Transits: gemessene Periode. Mögliche Aliase (½ P, 2 P) gehen nur ein,
+      wenn die Lichtkurve sie nicht ausschließt, etwa wenn ein Transit bei ½ P in eine Lücke fiele. Ihr Gewicht ist
+      dann gleich.
+    - Doppeltransit: die möglichen Perioden P/n aus dem Abstand, gewichtet wie in `hz_weights`
+      (`main/single_transit_search.py`), also mit P^(−5/3).
+    - Einzeltransit: Periodenverteilung aus der Transitdauer und der Sterndichte, mit der Nebenbedingung, dass kein
+      zweiter Transit in den Daten liegt. Das Verfahren ist das von `hz_weights`.
+  - **Einstrahlung:** S = (R★/R☉)² (Teff/5772 K)⁴ / a², mit a aus dem dritten Keplerschen Gesetz; Kreisbahn.
+  - **HZ-Chance** = Anteil der Ziehungen mit S innerhalb der Grenzen, die selbst von Teff abhängen.
+- **Regeln:**
+  - Die HZ-Chance ist eine Aussage über die Lage, nicht über die Wahrscheinlichkeit eines Planeten.
+  - Sie wird nie mit dem Modellwert multipliziert und verändert ihn nicht.
+  - Für die Rangliste (Schritt 6) steht sie als eigene Spalte.
+  - Ohne Sternparameter wird sie nicht angegeben („unbekannt“), nicht 0.
