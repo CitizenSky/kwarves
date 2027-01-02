@@ -2158,3 +2158,14 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   die Regel für die Größe des großen Laufs (README, Schritt 1). Skript `false_alarm_controls.py`, an 3 Sternen
   getestet (ein Fehlalarm in der verschobenen Kontrolle, QLP).
 - **Nächster Schritt:** Pilotlauf mit 200 Sternen (Seed 20270101) auf dem Mac.
+
+## 2027-01-02 – Evidenz-Matrix, Schritt 1: Pilot der Fehlalarmquote (200 Sterne)
+
+- **Vorgehen:** `special/evidence_matrix/false_alarm_controls.py`, Seed 20270101, 4 Prozesse auf dem Mac, in drei
+  Stücken wegen der 2-h-Grenze der Hintergrundaufgaben. Sterne mit MAST-Abbruch wurden beim Neustart erneut
+  gerechnet (Codeänderung ohne Einfluss auf die Regeln).
+- **Ergebnis:** 199 Sterne; je 3 Fehlalarme in beiden Kontrollen (0,015 je Stern, 95 %: 0,003–0,044). Auf die mit
+  1.4.0 durchsuchten Sterne hochgerechnet sind das etwa 510 (105–1.490) Rausch-Fehlalarme gegenüber 803
+  `CANDIDATE`-Signalen. `REVIEW` und Einzeltransits weichen zwischen den Kontrollen stark ab und werden getrennt
+  berichtet. Laufzeit 0,08 CPU-h je Stern.
+- **Vorschlag:** großer Lauf mit 6.623 Sternen (Regel aus der README), etwa 540 CPU-h; wartet auf Freigabe.

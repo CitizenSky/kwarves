@@ -142,7 +142,9 @@ def one(target: dict, cache: str, out_dir: str, seed: int) -> dict:
     tic, star = target['tic'], target['star']
     path = Path(out_dir) / f'TIC_{tic}.json'
     if path.is_file():
-        return json.loads(path.read_text())
+        done = json.loads(path.read_text())
+        if done.get('status') != 'ERROR':       # a star that failed (e.g. MAST dropped the connection) is tried again
+            return done
     folder = Path(cache) / f'TIC_{tic}'
     start = time.monotonic()
     result = {'tic': tic, 'searchVersion': C.VERSION, 'surveyStatus': target['surveyStatus'],

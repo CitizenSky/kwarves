@@ -215,3 +215,42 @@ Skript: `false_alarm_controls.py`. Nur lesend; die Ergebnisse liegen außerhalb 
 
 **Nach Schritt 2:** Bericht mit beiden Tabellen und ihrer Bedeutung für die heutige Kandidatenliste, dazu ein
 Vorschlag für Schritt 3. Danach wird auf Freigabe gewartet.
+
+## Ergebnis Pilot Schritt 1 (2027-01-02)
+
+`results/false_alarms_pilot_2027-01-01/summary.json`. 200 Sterne gezogen, 199 auswertbar. Ein Stern scheiterte
+dreimal an MAST und fehlt; er zählt nicht als „kein Fehlalarm“. Im Survey ist die Stichprobe 184 × `NO_SIGNAL`,
+7 × `REVIEW`, 5 × Einzeltransit und 3 × `CANDIDATE`.
+
+| je Stern (95 %) | gespiegelt | verschoben |
+|---|---|---|
+| Fehlalarme (`CANDIDATE`) | 3 → 0,015 (0,003–0,044) | 3 → 0,015 (0,003–0,044) |
+| `REVIEW` | 20 → 0,10 (0,061–0,155) | 0 → 0 (0–0,019) |
+| Einzeltransit-Kandidaten | 21 → 0,11 (0,065–0,161) | 10 → 0,05 (0,024–0,092) |
+| echte Periode überlebt | – | 5 Signale bei 2 Sternen (nicht gezählt) |
+
+- **Fehlalarme:** Die beiden Kontrollen stimmen überein. Die 6 Fehlalarme haben einige Gemeinsamkeiten:
+  - 5 haben genau 4 Ereignisse, also die Mindestzahl von Version 1.4.0. Einer hat 7, einer 52 Ereignisse (0,57 d).
+  - Tiefe 0,5–3 ppt, scheinbarer Radius 1,5–4,7 R⊕.
+  - Bei 4 von 6 Sternen stammen die Daten ganz oder teilweise aus QLP (138 von 199 Sternen haben QLP).
+  - Kein Fehlalarm liegt an einer Nahtstelle der Verschiebung.
+  - Perioden von 0,57 bis 194 d.
+- **`REVIEW` und Einzeltransits:** Die Kontrollen weichen stark voneinander ab, die Intervalle überlappen nicht. Nach
+  der Regel werden deshalb beide Werte berichtet und nicht gemittelt. Der Überschuss in der gespiegelten Kontrolle
+  passt zu gespiegelten Flares und Helligkeitsspitzen.
+- **Schichtung:** Mit 3 Fehlalarmen je Kontrolle gibt es noch keine belastbaren Unterschiede nach Quelle, Sektorzahl
+  oder Aktivität. Unter den 12–17 aktiven Sternen gab es keinen Fehlalarm.
+- **Bedeutung für den Survey (Version 1.4.0):** 33.836 Sterne mit Daten sind mit 1.4.0 durchsucht. Erwartet werden
+  etwa **510 Rausch-Fehlalarme (95 %: 105–1.490)**. Dem stehen **803 `CANDIDATE`-Signale** bei 704 Sternen gegenüber.
+  - Ein großer, noch sehr unsicherer Teil der 1.4.0-Kandidaten kann also Rauschen oder Systematik sein, grob 13 % bis
+    über 100 %.
+  - Für die 1.2.0-Kandidaten gilt die Rate nicht. Dort galten andere Schwellen (SDE ≥ 7, 3 Ereignisse).
+- **Laufzeit:**
+  - Median 197 s je Stern, Mittel 292 s, längster Stern 52 min. Der Download braucht im Median nur 17 s; die Zeit
+    geht in die Suche, vor allem in die Einzeltransit-Suche.
+  - Insgesamt 16,2 CPU-Stunden, also 0,08 CPU-Stunden je Stern.
+- **Vorschlag für den großen Lauf** nach der festgelegten Regel: r = 0,015, also N = ⌈100 / 0,015⌉ = **6.623 Sterne**,
+  mit neuem Seed.
+  - Das sind etwa 540 CPU-Stunden: auf dem Mac mit 4 Prozessen etwa 5,6 Tage Dauerlast, auf GitHub mit 4 Jobs × 4
+    Prozessen (die Survey behält ihre 8 Jobs) etwa 35–40 h.
+  - Start nur nach Freigabe.
