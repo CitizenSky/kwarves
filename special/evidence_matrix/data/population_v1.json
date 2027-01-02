@@ -1,0 +1,152 @@
+{
+ "schema": 1,
+ "generated": "2027-01-02T08:19:13+00:00",
+ "seed": 20270102,
+ "stars": null,
+ "poolSize": 102818,
+ "excluded": 200,
+ "state": "survey_2027-01-01.db",
+ "searchVersion": "1.4.0",
+ "searchCode": [
+  "survey/search.py",
+  "survey/config.py",
+  "main/photometry_v3.py",
+  "main/single_transit_search.py"
+ ],
+ "searchCodeSha256": "8e77f2e1f1bb821bfaebff3a863010784ffaf067ccf9a00c9793bbf5035a610b",
+ "description": "Stars searched with 1.4.0 (state DONE, with data) and their CANDIDATE signals per stratum",
+ "strata": [
+  {
+   "sectorBin": "1",
+   "source": "SPOC only",
+   "stars": 459,
+   "candidateSignals": 1,
+   "candidateSignalsByPeriod": {
+    "<10 d": 1,
+    "10-30 d": 0,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "1",
+   "source": "SPOC/TESS-SPOC",
+   "stars": 82,
+   "candidateSignals": 0,
+   "candidateSignalsByPeriod": {
+    "<10 d": 0,
+    "10-30 d": 0,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "1",
+   "source": "with QLP",
+   "stars": 123,
+   "candidateSignals": 0,
+   "candidateSignalsByPeriod": {
+    "<10 d": 0,
+    "10-30 d": 0,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "2-3",
+   "source": "SPOC only",
+   "stars": 821,
+   "candidateSignals": 21,
+   "candidateSignalsByPeriod": {
+    "<10 d": 15,
+    "10-30 d": 6,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "2-3",
+   "source": "SPOC/TESS-SPOC",
+   "stars": 2724,
+   "candidateSignals": 20,
+   "candidateSignalsByPeriod": {
+    "<10 d": 8,
+    "10-30 d": 12,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "2-3",
+   "source": "with QLP",
+   "stars": 2354,
+   "candidateSignals": 32,
+   "candidateSignalsByPeriod": {
+    "<10 d": 18,
+    "10-30 d": 14,
+    ">=30 d": 0
+   }
+  },
+  {
+   "sectorBin": "4-9",
+   "source": "SPOC only",
+   "stars": 480,
+   "candidateSignals": 89,
+   "candidateSignalsByPeriod": {
+    "<10 d": 50,
+    "10-30 d": 32,
+    ">=30 d": 7
+   }
+  },
+  {
+   "sectorBin": "4-9",
+   "source": "SPOC/TESS-SPOC",
+   "stars": 6041,
+   "candidateSignals": 150,
+   "candidateSignalsByPeriod": {
+    "<10 d": 52,
+    "10-30 d": 71,
+    ">=30 d": 27
+   }
+  },
+  {
+   "sectorBin": "4-9",
+   "source": "with QLP",
+   "stars": 13309,
+   "candidateSignals": 278,
+   "candidateSignalsByPeriod": {
+    "<10 d": 154,
+    "10-30 d": 85,
+    ">=30 d": 39
+   }
+  },
+  {
+   "sectorBin": ">=10",
+   "source": "SPOC only",
+   "stars": 94,
+   "candidateSignals": 29,
+   "candidateSignalsByPeriod": {
+    "<10 d": 9,
+    "10-30 d": 10,
+    ">=30 d": 10
+   }
+  },
+  {
+   "sectorBin": ">=10",
+   "source": "SPOC/TESS-SPOC",
+   "stars": 2320,
+   "candidateSignals": 89,
+   "candidateSignalsByPeriod": {
+    "<10 d": 28,
+    "10-30 d": 21,
+    ">=30 d": 40
+   }
+  },
+  {
+   "sectorBin": ">=10",
+   "source": "with QLP",
+   "stars": 5029,
+   "candidateSignals": 94,
+   "candidateSignalsByPeriod": {
+    "<10 d": 33,
+    "10-30 d": 17,
+    ">=30 d": 44
+   }
+  }
+ ]
+}

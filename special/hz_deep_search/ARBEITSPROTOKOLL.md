@@ -2146,3 +2146,45 @@ Hintergrund und frühere Schritte (Kalibrierung, Methodenvergleich, KPCD): `HZ_D
   oder Matrix-Status (Vergleich aller 10.443 Kandidaten). Deploy erfolgreich.
 - **Hinweis:** Der monatliche Qualitätsbericht (geplant 11:30 UTC) lief noch auf dem Stand der Etappe mit dem alten
   Prüfwert und scheiterte deshalb; auf dem neuen Stand neu angestoßen (Lauf 53133853371).
+
+## 2027-01-01 – Evidenz-Matrix, Schritt 0: Bestand geprüft, Kriterien für die Fehlalarmquote festgelegt
+
+- **Ziel:** Auftrag „Neue Evidenz-Matrix“ (Schritte 0 bis 2). Eigener Branch `claude/evidence-matrix`, Ordner
+  `special/evidence_matrix/`; keine Änderung an der Produktion.
+- **Ergebnis Schritt 0:** Alle Zahlen des Auftrags stimmen mit dem Stand `274ff712` überein (Tabelle in
+  `special/evidence_matrix/README.md`). Neu gemeldet: Im Survey sind erst 33.849 Sterne mit Suche 1.4.0
+  durchsucht, 70.047 noch mit 1.2.0. Unbenutzte Teststerne: 32 Planeten (31 mit Lichtkurve), 0 Doppelsterne.
+- **Vorab festgelegt:** Stichprobe, Kontrollen (gespiegelt, verschoben), Zählregeln, Intervalle, Schichtung und
+  die Regel für die Größe des großen Laufs (README, Schritt 1). Skript `false_alarm_controls.py`, an 3 Sternen
+  getestet (ein Fehlalarm in der verschobenen Kontrolle, QLP).
+- **Nächster Schritt:** Pilotlauf mit 200 Sternen (Seed 20270101) auf dem Mac.
+
+## 2027-01-02 – Evidenz-Matrix, Schritt 1: Pilot der Fehlalarmquote (200 Sterne)
+
+- **Vorgehen:** `special/evidence_matrix/false_alarm_controls.py`, Seed 20270101, 4 Prozesse auf dem Mac, in drei
+  Stücken wegen der 2-h-Grenze der Hintergrundaufgaben. Sterne mit MAST-Abbruch wurden beim Neustart erneut
+  gerechnet (Codeänderung ohne Einfluss auf die Regeln).
+- **Ergebnis:** 199 Sterne; je 3 Fehlalarme in beiden Kontrollen (0,015 je Stern, 95 %: 0,003–0,044). Auf die mit
+  1.4.0 durchsuchten Sterne hochgerechnet sind das etwa 510 (105–1.490) Rausch-Fehlalarme gegenüber 803
+  `CANDIDATE`-Signalen. `REVIEW` und Einzeltransits weichen zwischen den Kontrollen stark ab und werden getrennt
+  berichtet. Laufzeit 0,08 CPU-h je Stern.
+- **Vorschlag:** großer Lauf mit 6.623 Sternen (Regel aus der README), etwa 540 CPU-h; wartet auf Freigabe.
+
+## 2027-01-02 – Evidenz-Matrix: großer Lauf vorbereitet, Schritt 2 geplant, HZ-Chance festgelegt
+
+- **Ziel:** Entscheidung von Koni umsetzen: großer Lauf als PR, Schritt 2 parallel planen; nichts starten oder mergen.
+- **Großer Lauf:** Stichprobe eingefroren (6.623 Sterne, Seed 20270102, ohne Pilotsterne, mit Suchversion und
+  Code-Prüfsumme). Hochrechnung nachgeschichtet nach Sektorzahl × Quelle auf die 1.4.0-Sterne, nur gegen
+  1.4.0-`CANDIDATE`. Auswertung zusätzlich nach Periode; Zwischenbericht nach 2.000 Sternen. Workflow
+  `evidence-false-alarms.yml` mit Leserechten, nur Artefakte, fortsetzbar. Standard 2 Jobs gleichzeitig, weil die
+  Survey 18 der 20 möglichen Jobs belegt.
+- **Pilot korrigiert:**
+  - Die Zählung der Ereignisse war falsch: 4 Fehlalarme mit 4 Ereignissen, nicht 5.
+  - Die gewichtete Hochrechnung ergibt 612 (0–1.433) bzw. 858 (0–1.662) gegenüber 803 Kandidaten. Der Pilot grenzt
+    den Rauschanteil nicht ein.
+- **Schritt 2:**
+  - `injection_v14.py` und 2.000 eingefrorene Sterne (Seed 20270103).
+  - Phase A mit Kastentransit und Auffüllung 100–200 d, Phase B mit `batman` und streifenden Transits.
+  - Kriterien in der README. Phase B braucht die Claret-Tabelle von VizieR, das derzeit nicht erreichbar ist.
+- **HZ-Chance:** Monte-Carlo über Sternparameter und mögliche Umlaufzeiten, konservativ und optimistisch. Sie steht
+  neben dem Modellwert und verändert ihn nicht.

@@ -1,0 +1,1241 @@
+{
+ "generated": "2027-01-02T08:19:24+00:00",
+ "starsDrawn": 200,
+ "starsWritten": 200,
+ "status": {
+  "OK": 199,
+  "NO_PRODUCTS": 0,
+  "ERROR": 1
+ },
+ "surveyStatusOfSample": {
+  "CANDIDATE": 3,
+  "NO_SIGNAL": 184,
+  "REVIEW": 7,
+  "SINGLE_TRANSIT_CANDIDATE": 5
+ },
+ "secondsPerStar": {
+  "median": 196.5,
+  "mean": 292.2,
+  "downloadMedian": 17.3
+ },
+ "controls": {
+  "MIRRORED": {
+   "rates": {
+    "stars": 199,
+    "candidateSignals": 3,
+    "candidatesPerStar": 0.0151,
+    "candidatesPerStar95": [
+     0.0031,
+     0.0441
+    ],
+    "starsWithCandidate": 3,
+    "starFraction95": [
+     0.0031,
+     0.0434
+    ],
+    "reviewSignals": 20,
+    "reviewPerStar95": [
+     0.0614,
+     0.1552
+    ],
+    "singleTransitCandidates": 21,
+    "singlePerStar95": [
+     0.0653,
+     0.1613
+    ],
+    "survivingRealPeriod": 0
+   },
+   "byPeriod": {
+    "<10 d": {
+     "falseAlarms": 2,
+     "perStar95": [
+      0.0012,
+      0.0363
+     ]
+    },
+    "10-30 d": {
+     "falseAlarms": 1,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    ">=30 d": {
+     "falseAlarms": 0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    }
+   },
+   "cells": [
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 1,
+     "perStar": 0.00503,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 1,
+     "perStar": 0.00503,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 1,
+     "perStar": 0.00503,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": "outside 0.7-4 R_earth or unknown",
+     "falseAlarms": 0
+    }
+   ],
+   "strata": {
+    "source": {
+     "SPOC only": {
+      "stars": 11,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.3354
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "SPOC/TESS-SPOC": {
+      "stars": 50,
+      "candidateSignals": 1,
+      "candidatesPerStar95": [
+       0.0005,
+       0.1114
+      ],
+      "starsWithCandidate": 1,
+      "reviewSignals": 5
+     },
+     "with QLP": {
+      "stars": 138,
+      "candidateSignals": 2,
+      "candidatesPerStar95": [
+       0.0018,
+       0.0524
+      ],
+      "starsWithCandidate": 2,
+      "reviewSignals": 15
+     }
+    },
+    "sectors": {
+     "1": {
+      "stars": 18,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.2049
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "2-3": {
+      "stars": 65,
+      "candidateSignals": 1,
+      "candidatesPerStar95": [
+       0.0004,
+       0.0857
+      ],
+      "starsWithCandidate": 1,
+      "reviewSignals": 3
+     },
+     "4-9": {
+      "stars": 96,
+      "candidateSignals": 2,
+      "candidatesPerStar95": [
+       0.0025,
+       0.0753
+      ],
+      "starsWithCandidate": 2,
+      "reviewSignals": 12
+     },
+     ">=10": {
+      "stars": 20,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.1844
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 5
+     }
+    },
+    "activity": {
+     "active (rotation removed)": {
+      "stars": 17,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.217
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "quiet": {
+      "stars": 182,
+      "candidateSignals": 3,
+      "candidatesPerStar95": [
+       0.0034,
+       0.0482
+      ],
+      "starsWithCandidate": 3,
+      "reviewSignals": 20
+     }
+    }
+   },
+   "extrapolation140": {
+    "all": {
+     "expectedNoiseFalseAlarms": 611.9,
+     "expected95": [
+      0.0,
+      1433.3
+     ],
+     "candidateSignals140": 803,
+     "noiseShare": 0.762,
+     "noiseShare95": [
+      0.0,
+      1.785
+     ]
+    },
+    "<10 d": {
+     "expectedNoiseFalseAlarms": 482.4,
+     "expected95": [
+      0.0,
+      1247.2
+     ],
+     "candidateSignals140": 368,
+     "noiseShare": 1.311,
+     "noiseShare95": [
+      0.0,
+      3.389
+     ]
+    },
+    "10-30 d": {
+     "expectedNoiseFalseAlarms": 129.5,
+     "expected95": [
+      0.0,
+      456.0
+     ],
+     "candidateSignals140": 268,
+     "noiseShare": 0.483,
+     "noiseShare95": [
+      0.0,
+      1.701
+     ]
+    },
+    ">=30 d": {
+     "expectedNoiseFalseAlarms": 0.0,
+     "expected95": [
+      0.0,
+      0.0
+     ],
+     "candidateSignals140": 167,
+     "noiseShare": 0.0,
+     "noiseShare95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "SHIFTED": {
+   "rates": {
+    "stars": 199,
+    "candidateSignals": 3,
+    "candidatesPerStar": 0.0151,
+    "candidatesPerStar95": [
+     0.0031,
+     0.0441
+    ],
+    "starsWithCandidate": 3,
+    "starFraction95": [
+     0.0031,
+     0.0434
+    ],
+    "reviewSignals": 0,
+    "reviewPerStar95": [
+     0.0,
+     0.0185
+    ],
+    "singleTransitCandidates": 10,
+    "singlePerStar95": [
+     0.0241,
+     0.0924
+    ],
+    "survivingRealPeriod": 5
+   },
+   "byPeriod": {
+    "<10 d": {
+     "falseAlarms": 0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    "10-30 d": {
+     "falseAlarms": 2,
+     "perStar95": [
+      0.0012,
+      0.0363
+     ]
+    },
+    ">=30 d": {
+     "falseAlarms": 1,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    }
+   },
+   "cells": [
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      0.7,
+      1.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.0,
+      1.5
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      1.5,
+      2.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 1,
+     "perStar": 0.00503,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      2.0,
+      3.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 1,
+     "perStar": 0.00503,
+     "perStar95": [
+      0.0001,
+      0.028
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      0.5,
+      3.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      3.0,
+      10.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      10.0,
+      30.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      30.0,
+      100.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": [
+      3.0,
+      4.0
+     ],
+     "period": [
+      100.0,
+      200.0
+     ],
+     "falseAlarms": 0,
+     "perStar": 0.0,
+     "perStar95": [
+      0.0,
+      0.0185
+     ]
+    },
+    {
+     "radius": "outside 0.7-4 R_earth or unknown",
+     "falseAlarms": 1
+    }
+   ],
+   "strata": {
+    "source": {
+     "SPOC only": {
+      "stars": 11,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.3354
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "SPOC/TESS-SPOC": {
+      "stars": 50,
+      "candidateSignals": 1,
+      "candidatesPerStar95": [
+       0.0005,
+       0.1114
+      ],
+      "starsWithCandidate": 1,
+      "reviewSignals": 0
+     },
+     "with QLP": {
+      "stars": 138,
+      "candidateSignals": 2,
+      "candidatesPerStar95": [
+       0.0018,
+       0.0524
+      ],
+      "starsWithCandidate": 2,
+      "reviewSignals": 0
+     }
+    },
+    "sectors": {
+     "1": {
+      "stars": 18,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.2049
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "2-3": {
+      "stars": 65,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.0568
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "4-9": {
+      "stars": 96,
+      "candidateSignals": 2,
+      "candidatesPerStar95": [
+       0.0025,
+       0.0753
+      ],
+      "starsWithCandidate": 2,
+      "reviewSignals": 0
+     },
+     ">=10": {
+      "stars": 20,
+      "candidateSignals": 1,
+      "candidatesPerStar95": [
+       0.0013,
+       0.2786
+      ],
+      "starsWithCandidate": 1,
+      "reviewSignals": 0
+     }
+    },
+    "activity": {
+     "active (rotation removed)": {
+      "stars": 12,
+      "candidateSignals": 0,
+      "candidatesPerStar95": [
+       0.0,
+       0.3074
+      ],
+      "starsWithCandidate": 0,
+      "reviewSignals": 0
+     },
+     "quiet": {
+      "stars": 187,
+      "candidateSignals": 3,
+      "candidatesPerStar95": [
+       0.0033,
+       0.0469
+      ],
+      "starsWithCandidate": 3,
+      "reviewSignals": 0
+     }
+    }
+   },
+   "extrapolation140": {
+    "all": {
+     "expectedNoiseFalseAlarms": 857.9,
+     "expected95": [
+      0.0,
+      1661.9
+     ],
+     "candidateSignals140": 803,
+     "noiseShare": 1.068,
+     "noiseShare95": [
+      0.0,
+      2.07
+     ]
+    },
+    "<10 d": {
+     "expectedNoiseFalseAlarms": 0.0,
+     "expected95": [
+      0.0,
+      0.0
+     ],
+     "candidateSignals140": 368,
+     "noiseShare": 0.0,
+     "noiseShare95": [
+      0.0,
+      0.0
+     ]
+    },
+    "10-30 d": {
+     "expectedNoiseFalseAlarms": 482.4,
+     "expected95": [
+      0.0,
+      1294.2
+     ],
+     "candidateSignals140": 268,
+     "noiseShare": 1.8,
+     "noiseShare95": [
+      0.0,
+      4.829
+     ]
+    },
+    ">=30 d": {
+     "expectedNoiseFalseAlarms": 375.5,
+     "expected95": [
+      0.0,
+      980.8
+     ],
+     "candidateSignals140": 167,
+     "noiseShare": 2.248,
+     "noiseShare95": [
+      0.0,
+      5.873
+     ]
+    }
+   }
+  }
+ },
+ "populationStars140": 33836,
+ "controlsAgree": true
+}
