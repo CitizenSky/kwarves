@@ -362,3 +362,91 @@ Wiederfinde-Regel werden nur aufgerufen.
   - Sie wird nie mit dem Modellwert multipliziert und verändert ihn nicht.
   - Für die Rangliste (Schritt 6) steht sie als eigene Spalte.
   - Ohne Sternparameter wird sie nicht angegeben („unbekannt“), nicht 0.
+
+## Berechnung im Schatten: Schritte 3 bis 6 (Freigabe Koni 2027-01-02, vorab festgelegt vor jedem Lauf)
+
+Koni hat entschieden, die Berechnung schon parallel zu den Läufen aus Schritt 1 und 2 zu bauen. Alles läuft im
+Schatten: keine Änderung an Produktion, Matrix oder Dashboard. Solange Fehlalarm- und Trefferquote nicht gemessen sind,
+setzen die Skripte vorläufige Werte mit Herkunft ein, und jedes Ergebnis trägt den Vermerk **vorläufig**. Ersetzt
+werden sie erst durch die Messungen aus Schritt 1 und 2, ohne neue Justierung.
+
+### Schritt 4: Lichtkurven-Regression mit drei Klassen (`lightcurve_regression.py`)
+
+- **Daten:** TOI-Referenz (`special/ml_vetting/toi_reference.json`, Merkmale in
+  `/Volumes/Astro/reports/ml_vetting/features_2026-12-31`, berechnet mit dem Produktionscode).
+- **Labels aus der TFOPWG-Disposition**, nicht aus unserer Pipeline:
+  - CP und KP → **Planet** (1.420)
+  - FP → **Doppelstern** (1.344), also astrophysikalische Fehlalarme auf dem Zielstern oder einem Nachbarstern
+  - FA → **Rauschen/Systematik** (94)
+- **Merkmale:** nur Messungen der Lichtkurve, keine Punkte.
+  - SNR, Anteil erkannter an abgedeckten Ereignissen, Zahl erkannter Ereignisse
+  - Sekundär-SNR
+  - Status von gerade/ungerade, Sekundäreinbruch, Tiefenstabilität und SAP/PDCSAP
+  - Transitform: `f_dur`, `t23/t14`, Morphologie-Status
+  - Aktivitätsprüfung: Status und Stärke der Rotation
+  - Bestätigung in weiteren Sektoren (`val_sector`, Sektorzahl)
+  - Fehlende Werte mit Fehl-Anzeiger.
+- **Nicht als Merkmale:**
+  - Periode, Dauer, Tiefe, `k` = √Tiefe und Radius (stecken im Startwert)
+  - Tmag, Teff, R★, M★ (Abkürzung über die TOI-Tabelle, s. `ml_vetting`)
+  - Lichtschwerpunkt und `val_source` (eigener Beleg)
+  - alle Punktwerte (`comp_*`, `full_score`) und der Katalogstatus
+- **Modell:** multinomiale logistische Regression, standardisiert, L2.
+  - C wird per 5-facher Kreuzvalidierung nach Stern auf dem Entwicklungsdatensatz gewählt, Maßstab Log-Loss.
+  - Das Klassenverhältnis des Trainings wird herausgerechnet: Likelihood-Verhältnis je Klasse = p(Klasse | Merkmale)
+    / Anteil der Klasse im Training.
+- **Bewertung einmal** auf Test + Bestätigung und auf dem K-Zwerg-Teil:
+  - AUC Planet gegen Rest, im Vergleich zum heutigen Wert
+  - Log-Loss gegen den Klassenanteil
+  - Kalibrierungsfehler (ECE, 10 Stufen) für Planet
+  - AUC Doppelstern gegen Rest
+  - Diese Signale wurden am 31.12. einmal für ein anderes Modell bewertet, aber an ihnen wurde nichts eingestellt.
+    Die Entscheidung über die Einführung fällt erst in Schritt 7 an neuen Teststernen.
+- **Kriterium für die Nutzung als Beleg im Schatten:**
+  - AUC Planet gegen Rest mindestens 0,03 über dem heutigen Wert
+  - auf K-Zwergen nicht schlechter als heute
+  - ECE höchstens 0,05
+  - Log-Loss besser als der Klassenanteil
+  - Sonst wird sie nicht verwendet, und das wird berichtet.
+- **Grenze:** Die Klasse Rauschen hat nur 94 Beispiele, ihre Werte sind unsicher. Sobald Schritt 1 fertig ist, kommen
+  Kontrollsignale als weitere Beispiele hinzu. Das ist ein neuer, eigens festgelegter Lauf.
+
+### Schritt 3: Startwert (`prior.py`)
+
+- **Felder:** Radius × Periode wie `survey-completeness.json`.
+- **Erwartete Planeten je Stern und Feld:** f_occ × P_transit × Trefferquote.
+  - f_occ: Planetenhäufigkeit für K-Zwerge aus der Literatur; Quelle, Wert und Unsicherheit je Feld festgehalten.
+  - P_transit ≈ R★ / a.
+  - Trefferquote: vorläufig die Tabelle von 1.2.0 (`survey-completeness.json`), nach Schritt 2 die von 1.4.0.
+- **Erwartete Fehlalarme je Stern und Feld:**
+  - Rauschen: vorläufig die Pilotrate, nach Schritt 1 der große Lauf.
+  - Doppelstern auf dem Zielstern und auf Nachbarsternen: aus der Literatur (Anteil von Bedeckungsveränderlichen,
+    Verdünnung), je Feld mit Unsicherheit.
+- **Startwert je Klasse:** Anteil der erwarteten Zahl an der Summe aller Klassen im Feld.
+- Alle Literaturwerte stehen mit Zitat in `data/prior_inputs.json`. Fehlt ein belastbarer Wert, wird das vermerkt und
+  die Unsicherheit weit gesetzt. Nichts wird erfunden.
+
+### Schritt 5: Gaia und Radialgeschwindigkeit (`context_evidence.py`)
+
+- **Lichtschwerpunkt und Nachbarsterne** (Klassen `EB_Nachbar`, `P_Nachbar`): Likelihood-Verhältnisse aus der
+  Verteilung der Messwerte bei TOI-Planeten und bei FP mit Kommentar „NEB“ oder „Versatz“. Es wird nach Stern
+  getrennt wie oben.
+- **Gaia-Begleiter:** Eine Bahnlösung mit passender Periode (± 5 %, auch das Doppelte) zählt für `EB_Ziel`. Geeicht
+  wird an bekannten Planeten und Doppelsternen im TOI-Satz. Allgemeines Zusatzrauschen wird nicht verwendet.
+- **Radialgeschwindigkeit:** nur bei Kandidaten mit nutzbaren Daten. Eine Massenobergrenze unter 13 M_Jup spricht gegen
+  `EB_Ziel`, Bahnen mit Sternmasse dafür.
+- Wo sich ein Beleg nicht eichen lässt, ist er neutral. Das wird vermerkt.
+
+### Schritt 6: Rechnung und Rangliste im Schatten (`engine.py`)
+
+- **Rechnung:** Startwert × Belege → Wahrscheinlichkeiten für Planet, Doppelstern (intern `EB_Ziel`, `EB_Nachbar`,
+  `P_Nachbar`) und Rauschen.
+- **Unsicherheit:** Bootstrap über Trainingsdaten und Startwert-Unsicherheit, 200 Ziehungen, Bereich 5–95 %.
+- **Ausgabe je aktivem Kandidat** in `reports/evidence_matrix/shadow/` (außerhalb des Repos):
+  - Modellwert mit Bereich
+  - HZ-Chance
+  - Datenlage: welche Belege gemessen sind
+  - Vermerk „vorläufig“, solange Schritt 1 und 2 fehlen
+- **Rangliste** nach der unteren Grenze.
+- **Vergleich** mit der heutigen Matrix: Rangkorrelation und die größten Verschiebungen. Der Vergleich wird nur
+  berichtet, nicht veröffentlicht.
