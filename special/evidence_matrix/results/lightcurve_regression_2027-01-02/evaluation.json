@@ -1,0 +1,208 @@
+{
+ "signals": {
+  "dev": 1601,
+  "held": 1125,
+  "heldKDwarf": 113
+ },
+ "C": 0.03,
+ "cvLogLoss": {
+  "0.01": 0.5466,
+  "0.03": 0.5375,
+  "0.1": 0.5408,
+  "0.3": 0.5477,
+  "1.0": 0.5565,
+  "3.0": 0.5658
+ },
+ "trainingClassShare": [
+  0.5103,
+  0.4578,
+  0.0319
+ ],
+ "all": {
+  "n": 1125,
+  "perClass": {
+   "PLANET": 596,
+   "EB": 491,
+   "NOISE": 38
+  },
+  "aucPlanet": 0.8671,
+  "aucPlanetToday": 0.7287,
+  "ecePlanet": 0.0397,
+  "aucEb": 0.8531,
+  "logLoss": 0.5414,
+  "logLossClassShare": 0.8138
+ },
+ "kDwarf": {
+  "n": 113,
+  "perClass": {
+   "PLANET": 92,
+   "EB": 18,
+   "NOISE": 3
+  },
+  "aucPlanet": 0.9022,
+  "aucPlanetToday": 0.7728,
+  "ecePlanet": 0.1994,
+  "aucEb": 0.9175,
+  "logLoss": 0.4635,
+  "logLossClassShare": 0.7637
+ },
+ "coefficients": {
+  "PLANET": [
+   [
+    "t23_t14",
+    0.595
+   ],
+   [
+    "snr",
+    0.413
+   ],
+   [
+    "missing_1",
+    -0.376
+   ],
+   [
+    "morph_status=FAILED",
+    -0.225
+   ],
+   [
+    "event_fraction",
+    0.191
+   ],
+   [
+    "val_sector=INSUFFICIENT_SECTOR_REPLICATION",
+    -0.182
+   ],
+   [
+    "val_sector=PASS",
+    0.182
+   ],
+   [
+    "morph_status=PASS",
+    0.174
+   ],
+   [
+    "secondary_snr",
+    -0.17
+   ],
+   [
+    "odd_even=SIGNIFICANT_DIFFERENCE_REVIEW",
+    -0.152
+   ],
+   [
+    "depth_status=DEPTH_VARIATION_REVIEW",
+    -0.113
+   ],
+   [
+    "depth_status=CONSISTENT_WITH_ERRORS",
+    0.111
+   ]
+  ],
+  "EB": [
+   [
+    "t23_t14",
+    -0.48
+   ],
+   [
+    "snr",
+    -0.263
+   ],
+   [
+    "morph_status=PASS",
+    -0.192
+   ],
+   [
+    "morph_status=FAILED",
+    0.187
+   ],
+   [
+    "event_fraction",
+    0.166
+   ],
+   [
+    "f_dur",
+    -0.151
+   ],
+   [
+    "odd_even=SIGNIFICANT_DIFFERENCE_REVIEW",
+    0.151
+   ],
+   [
+    "secondary_snr",
+    0.097
+   ],
+   [
+    "odd_even=INSUFFICIENT_PARITY_COVERAGE",
+    -0.096
+   ],
+   [
+    "rotation_power",
+    0.054
+   ],
+   [
+    "detected_events",
+    0.051
+   ],
+   [
+    "val_activity=FAILED",
+    0.051
+   ]
+  ],
+  "NOISE": [
+   [
+    "event_fraction",
+    -0.357
+   ],
+   [
+    "missing_1",
+    0.352
+   ],
+   [
+    "val_sector=INSUFFICIENT_SECTOR_REPLICATION",
+    0.175
+   ],
+   [
+    "val_sector=PASS",
+    -0.175
+   ],
+   [
+    "snr",
+    -0.15
+   ],
+   [
+    "depth_status=CONSISTENT_WITH_ERRORS",
+    -0.122
+   ],
+   [
+    "depth_status=DEPTH_VARIATION_REVIEW",
+    0.119
+   ],
+   [
+    "t23_t14",
+    -0.115
+   ],
+   [
+    "f_dur",
+    0.107
+   ],
+   [
+    "odd_even=INSUFFICIENT_PARITY_COVERAGE",
+    0.084
+   ],
+   [
+    "odd_even=NO_SIGNIFICANT_DIFFERENCE",
+    -0.081
+   ],
+   [
+    "missing_2",
+    -0.08
+   ]
+  ]
+ },
+ "criteria": {
+  "aucGainAtLeast003": true,
+  "kDwarfNotWorse": true,
+  "eceAtMost005": true,
+  "logLossBetterThanClassShare": true
+ },
+ "verdict": "ALS BELEG NUTZBAR (Schatten)"
+}

@@ -450,3 +450,28 @@ werden sie erst durch die Messungen aus Schritt 1 und 2, ohne neue Justierung.
 - **Rangliste** nach der unteren Grenze.
 - **Vergleich** mit der heutigen Matrix: Rangkorrelation und die größten Verschiebungen. Der Vergleich wird nur
   berichtet, nicht veröffentlicht.
+
+### Ergebnis Schritt 4 (2027-01-02)
+
+`results/lightcurve_regression_2027-01-02/evaluation.json`. Training auf 1.601 Signalen (Entwicklung), C = 0,03 per
+Kreuzvalidierung. Bewertet einmal auf 1.125 Signalen (Test + Bestätigung), davon 113 auf K-Zwergen der Survey.
+
+| | alle | K-Zwerge |
+|---|---|---|
+| AUC Planet gegen Rest | **0,867** (heute 0,729) | **0,902** (heute 0,773) |
+| AUC Doppelstern gegen Rest | 0,853 | 0,918 |
+| ECE Planet | 0,040 | 0,199 |
+| Log-Loss (Klassenanteil) | 0,541 (0,814) | 0,464 (0,764) |
+
+- **Alle vier Kriterien erfüllt:** Die Regression wird im Schatten als Lichtkurven-Beleg genutzt.
+- **Gewichte physikalisch plausibel:**
+  - Planet: flacher Boden (hohes t23/t14), SNR, bestandene Form, Bestätigung in weiteren Sektoren.
+  - Doppelstern: V-Form, durchgefallene Form, Unterschied gerade/ungerade, Sekundäreinbruch.
+  - Rauschen: geringer Anteil erkannter Ereignisse, keine Wiederholung in Sektoren, schwankende Tiefe.
+- **Vorbehalte:**
+  - Auf K-Zwergen ist die Wahrscheinlichkeit schlecht kalibriert (ECE 0,20). Dort sind 81 % Planeten, im Training 51 %.
+    Genau deshalb geht die Regression nur als Likelihood-Verhältnis ein, geteilt durch den Trainingsanteil, und der
+    Startwert kommt aus Schritt 3. Ob das trägt, zeigt erst Schritt 7.
+  - Die Klasse Rauschen hat im Test nur 38 Beispiele.
+  - SNR hängt auch von der Tiefe ab, die schon im Startwert steckt. SNR bleibt ein Merkmal, weil es das Rauschen der
+    Messung beschreibt. Der Punkt wird in Schritt 7 geprüft, nicht jetzt umgestellt.
