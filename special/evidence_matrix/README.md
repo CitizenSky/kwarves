@@ -475,3 +475,17 @@ Kreuzvalidierung. Bewertet einmal auf 1.125 Signalen (Test + Bestätigung), davo
   - Die Klasse Rauschen hat im Test nur 38 Beispiele.
   - SNR hängt auch von der Tiefe ab, die schon im Startwert steckt. SNR bleibt ein Merkmal, weil es das Rauschen der
     Messung beschreibt. Der Punkt wird in Schritt 7 geprüft, nicht jetzt umgestellt.
+
+### Stand Schritt 3 (2027-01-02)
+
+- **Planetenhäufigkeit eingetragen:** `data/prior_inputs.json`. Quelle ist Kunimoto & Matthews 2020 (AJ 159, 248,
+  arXiv:2004.05296), Abbildung „K Occurrence Rates“ (K-Zwerge 3.900–5.300 K). Am 2027-01-02 aus der veröffentlichten
+  Abbildung abgelesen: 90 Felder von 0,5–16 R⊕ und 0,78–400 d, davon 25 nur mit Obergrenze.
+  - Beispiel: 1–1,41 R⊕ bei 6,25–12,5 d sind 4,26 ± 1,36 % Planeten je Stern.
+- **Vorab festgelegte Regeln** für diese Tabelle:
+  - Felder mit nur einer Obergrenze U: log-gleichverteilt zwischen U/10 und U, absichtlich weit.
+  - 0,5–0,78 d: der Wert von 0,78–1,56 d, skaliert mit dem Verhältnis der log-Breiten.
+  - Felder mit Wert: log-normal mit dem angegebenen Median und Fehler.
+- **Offen:** Startwerte für Doppelsterne auf dem Zielstern und auf Nachbarsternen. Quellen in Arbeit: Anteil der
+  Bedeckungsveränderlichen und ihre Periodenverteilung (Kepler-EB-Katalog), Mehrfachsterne (Moe & Di Stefano 2017),
+  Verdünnung durch Nachbarsterne aus Gaia. Die Priors von TRICERATOPS dienen zum Vergleich.
